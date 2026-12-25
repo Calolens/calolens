@@ -163,7 +163,7 @@ Future<List<Food>> suggestFoods(Ref ref, File model, Uint8List jpeg) async {
   final vectors = Uint8List.sublistView(data);
   final List<double> scores;
   try {
-    scores = await _score(model.path, jpeg, vectors, ids.length);
+    scores = await scoreFoods(model.path, jpeg, vectors, ids.length);
   } on Object {
     throw const QuickMatchException();
   }
@@ -188,15 +188,22 @@ List<String> bestMatches(List<String?> ids, List<double> scores) {
   return [for (final i in order) ?ids[i]].take(5).toList();
 }
 
-Future<List<double>> _score(
+/// How closely the photo matches each food, in the order of [vectors].
+Future<List<double>> scoreFoods(
   String model,
   Uint8List jpeg,
   Uint8List vectors,
   int count,
 ) => Isolate.run(() {
   final photo = quickMatchInput(jpeg);
+  final threads = math.min(4, Platform.numberOfProcessors);
+  // The interpreter does not use its fast CPU path unless it is added here.
+  final fast = XNNPackDelegate(
+    options: XNNPackDelegateOptions(numThreads: threads),
+  );
   final options = InterpreterOptions()
-    ..threads = math.min(4, Platform.numberOfProcessors);
+    ..threads = threads
+    ..addDelegate(fast);
   final net = Interpreter.fromFile(File(model), options: options);
   try {
     net.allocateTensors();
@@ -219,6 +226,7 @@ Future<List<double>> _score(
     ];
   } finally {
     net.close();
+    fast.delete();
   }
 });
 
