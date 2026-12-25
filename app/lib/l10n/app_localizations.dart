@@ -367,18 +367,6 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get tryAgain;
 
-  /// No description provided for @previousDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous day'**
-  String get previousDay;
-
-  /// No description provided for @nextDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Next day'**
-  String get nextDay;
-
   /// No description provided for @mealsLogged.
   ///
   /// In en, this message translates to:
@@ -2214,6 +2202,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary.'**
   String get startOverBody;
+
+  /// No description provided for @addMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meal'**
+  String get addMeal;
+
+  /// No description provided for @addAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Add again'**
+  String get addAgain;
+
+  /// No description provided for @addedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food added} other{{count} foods added}}'**
+  String addedMany(int count);
+
+  /// No description provided for @addTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {slot}'**
+  String addTo(String slot);
+
+  /// No description provided for @chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food} other{{count} foods}}'**
+  String chosen(int count);
+
+  /// No description provided for @lessOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {food}'**
+  String lessOf(String food);
+
+  /// No description provided for @moreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'More {food}'**
+  String moreOf(String food);
+
+  /// No description provided for @quickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {food}'**
+  String quickAdd(String food);
+
+  /// No description provided for @quickRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out {food}'**
+  String quickRemove(String food);
+
+  /// No description provided for @chooseDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day'**
+  String get chooseDay;
+
+  /// No description provided for @dayLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, something logged'**
+  String dayLogged(String day);
+
+  /// No description provided for @setGoalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'See how each day compares'**
+  String get setGoalNote;
+
+  /// No description provided for @emptyDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you eat?'**
+  String get emptyDayTitle;
+
+  /// No description provided for @tryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one of these'**
+  String get tryExample;
+
+  /// No description provided for @example1.
+  ///
+  /// In en, this message translates to:
+  /// **'2 idli, sambar and filter coffee'**
+  String get example1;
+
+  /// No description provided for @example2.
+  ///
+  /// In en, this message translates to:
+  /// **'1 katori dal, 2 roti and curd'**
+  String get example2;
+
+  /// No description provided for @example3.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken biryani, half a plate'**
+  String get example3;
+
+  /// No description provided for @allSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is matched. Save, or change an amount.'**
+  String get allSet;
 }
 
 class _AppLocalizationsDelegate

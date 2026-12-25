@@ -18,7 +18,7 @@ CaloLens gives estimates. It is not a medical device and does not replace advice
 
 Download the APK from [Releases](../../releases). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
 
-**About v0.1.0:** it is a preview signed with a temporary key. A later version with the permanent key needs an uninstall first, so save an encrypted backup in Settings before you update.
+**Updating:** the previews are signed with temporary keys, so Android refuses to install one over another. Save an encrypted backup in Settings, uninstall the old version, install the new one and restore the backup.
 
 ## AI is optional
 
@@ -58,7 +58,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for the checks and the code layout, [docs/re
 
 ## Documents
 
-[System design](docs/system-design.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
+[System design](docs/system-design.md) · [Design system](docs/design-system.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
 
 ## Licences and sources
 
@@ -66,6 +66,7 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 
 - USDA FoodData Central: public domain (CC0 1.0)
 - Our recipes: CC0 1.0
+- [Inter](https://github.com/rsms/inter) typeface: SIL Open Font License 1.1
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

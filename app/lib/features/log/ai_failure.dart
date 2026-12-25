@@ -41,16 +41,21 @@ class AiFailure extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
+          if (setup || offlineLabel != null) const SizedBox(height: 12),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               if (setup)
-                TextButton(
+                OutlinedButton(
                   onPressed: () => context.push('/ai'),
                   child: Text(context.l.openAiSettings),
                 ),
               if (offlineLabel != null)
-                TextButton(onPressed: onOffline, child: Text(offlineLabel!)),
+                OutlinedButton(
+                  onPressed: onOffline,
+                  child: Text(offlineLabel!),
+                ),
             ],
           ),
         ],

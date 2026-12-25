@@ -1,9 +1,10 @@
-<!-- A thali with four katoris. -->
+<!-- A thali with four katoris. The rim shows the day filling up. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#E9ECF1" android:pathData="M54,24a30,30 0,1 1,0 60a30,30 0,1 1,0 -60z"/>
-    <path android:strokeColor="#C98F1E" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M54,26a28,28 0,0 1,28 28a28,28 0,0 1,-28 28"/>
-    <path android:fillColor="#4B2560" android:pathData="M43,36a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z"/>
-    <path android:fillColor="#4B2560" android:pathData="M65,36a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z"/>
-    <path android:fillColor="#17805A" android:pathData="M65,58a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z"/>
-    <path android:fillColor="#A8402A" android:pathData="M43,58a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,23a31,31 0,1 1,0 62a31,31 0,1 1,0 -62z"/>
+    <path android:strokeColor="#DCE2EE" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M54,29a25,25 0,1 1,0 50a25,25 0,1 1,0 -50z"/>
+    <path android:strokeColor="#415EEE" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M54,29a25,25 0,1 1,-25 25"/>
+    <path android:fillColor="#1F2025" android:pathData="M46,40a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#1F2025" android:pathData="M62,40a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#1F2025" android:pathData="M62,56a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#DCE2EE" android:pathData="M46,56a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
 </vector>

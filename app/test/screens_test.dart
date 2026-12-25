@@ -8,11 +8,13 @@ import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/main.dart';
+import 'package:calolens/widgets/controls.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -49,18 +51,17 @@ void main() {
       Platform.environment['FLUTTER_ROOT']!,
       'bin/cache/artifacts/material_fonts',
     );
+    const inter = 'assets/fonts/Inter-';
     for (final (family, files) in [
       (
-        'Roboto',
-        ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf'],
+        'Inter',
+        ['${inter}Regular.ttf', '${inter}Medium.ttf', '${inter}SemiBold.ttf'],
       ),
-      ('MaterialIcons', ['MaterialIcons-Regular.otf']),
+      ('MaterialIcons', [p.join(fonts, 'MaterialIcons-Regular.otf')]),
     ]) {
       final loader = FontLoader(family);
       for (final f in files) {
-        loader.addFont(
-          File(p.join(fonts, f)).readAsBytes().then(ByteData.sublistView),
-        );
+        loader.addFont(File(f).readAsBytes().then(ByteData.sublistView));
       }
       await loader.load();
     }
@@ -191,6 +192,77 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('add several foods from search without leaving it', (t) async {
+    await start(t);
+    await t.tap(find.text('Search'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'idli');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
+    await settle(t);
+    expect(find.text('1 food'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'sambar');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ss]ambar')).first);
+    await settle(t);
+    expect(find.text('2 foods'), findsOneWidget);
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    expect(find.text('2 foods added'), findsOneWidget);
+    expect(await finish(t, db.select(db.mealEntries).get()), hasLength(2));
+
+    // One tap adds the same food again.
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
+    expect(find.text('Add again'), findsOneWidget);
+    await t.tap(find.textContaining('dli').last);
+    await settle(t);
+    expect(await finish(t, db.select(db.meals).get()), hasLength(2));
+    await stop(t);
+  });
+
+  testWidgets('swipe a meal away and undo', (t) async {
+    await start(t);
+    await t.tap(find.text('Search'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'idli');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
+    await settle(t);
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    final row = find.byWidgetPredicate(
+      (w) => w is Dismissible && w.direction == DismissDirection.endToStart,
+    );
+    await t.ensureVisible(row);
+    await settle(t);
+    await t.fling(row, const Offset(-300, 0), 1500);
+    await settle(t);
+    expect(find.text('Meal deleted'), findsOneWidget);
+    expect(await finish(t, db.select(db.meals).get()), isEmpty);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await finish(t, db.select(db.meals).get()), hasLength(1));
+    expect(row, findsOneWidget);
+    await stop(t);
+  });
+
+  test('amount steps', () {
+    double up(double q, PortionUnit u) => stepAmount(q, u, up: true);
+    double down(double q, PortionUnit u) => stepAmount(q, u, up: false);
+    expect(up(1, PortionUnit.katori), 1.5);
+    expect(up(1.25, PortionUnit.katori), 1.5);
+    expect(up(0.25, PortionUnit.katori), 0.5);
+    expect(down(1, PortionUnit.katori), 0.5);
+    expect(down(0.5, PortionUnit.katori), 0.25);
+    expect(down(0.25, PortionUnit.katori), 0.25);
+    expect(up(100, PortionUnit.gram), 110);
+    expect(up(104, PortionUnit.gram), 110);
+    expect(down(104, PortionUnit.gram), 100);
+    expect(down(100, PortionUnit.gram), 90);
+    expect(down(10, PortionUnit.gram), 10);
+  });
+
   testWidgets('hide-numbers mode shows no calories', (t) async {
     await start(
       t,
@@ -207,6 +279,7 @@ void main() {
     t,
   ) async {
     await start(t, textScale: 1.6, size: const Size(320, 640));
+    expect(t.takeException(), isNull);
     final problems = <String>[];
     for (final path in [
       '/trends',
@@ -302,15 +375,17 @@ void main() {
       final p = theme.extension<Palette>()!;
       for (final (name, fg, bg) in [
         ('text', c.onSurface, c.surface),
-        ('text on cards', c.onSurface, c.surfaceContainerLowest),
+        ('text on cards', c.onSurface, p.card),
         ('quiet text', c.onSurfaceVariant, c.surface),
-        ('links', c.primary, c.surface),
+        ('quiet text on cards', c.onSurfaceVariant, p.card),
+        ('quiet text on controls', c.onSurfaceVariant, p.onCard.control),
+        ('quiet text on the sky', c.onSurfaceVariant, p.skyTop),
         ('buttons', c.onPrimary, c.primary),
-        ('selected', c.onSecondaryContainer, c.secondaryContainer),
         ('questions', p.onAsk, p.ask),
-        ('links in questions', c.primary, p.ask),
-        ('plate', c.onSurface, p.steel),
+        ('controls in questions', c.onSurface, p.onCard.control),
+        ('plate', c.onSurface, p.plate),
         ('errors', c.error, c.surface),
+        ('errors on cards', c.error, p.card),
       ]) {
         expect(
           contrast(fg, bg),

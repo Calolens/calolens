@@ -116,8 +116,6 @@
   "search": "Search",
   "clear": "Clear",
   "tryAgain": "Try again",
-  "previousDay": "Previous day",
-  "nextDay": "Next day",
   "mealsLogged": "{count, plural, =1{meal logged} other{meals logged}}",
   "@mealsLogged": {
     "placeholders": {
@@ -857,5 +855,79 @@
   "startKeyLost": "The key that unlocks your diary is missing or does not fit. Restarting the phone sometimes helps. Your diary file has not been changed.",
   "startOver": "Start a new diary",
   "startOverTitle": "Start a new diary?",
-  "startOverBody": "The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary."
+  "startOverBody": "The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary.",
+  "addMeal": "Add a meal",
+  "addAgain": "Add again",
+  "addedMany": "{count, plural, =1{1 food added} other{{count} foods added}}",
+  "@addedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addTo": "Add to {slot}",
+  "@addTo": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "chosen": "{count, plural, =1{1 food} other{{count} foods}}",
+  "@chosen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessOf": "Less {food}",
+  "@lessOf": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "moreOf": "More {food}",
+  "@moreOf": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAdd": "Add {food}",
+  "@quickAdd": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "quickRemove": "Take out {food}",
+  "@quickRemove": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseDay": "Choose a day",
+  "dayLogged": "{day}, something logged",
+  "@dayLogged": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "setGoalNote": "See how each day compares",
+  "emptyDayTitle": "What did you eat?",
+  "tryExample": "Try one of these",
+  "example1": "2 idli, sambar and filter coffee",
+  "example2": "1 katori dal, 2 roti and curd",
+  "example3": "Chicken biryani, half a plate",
+  "allSet": "Everything is matched. Save, or change an amount."
 }

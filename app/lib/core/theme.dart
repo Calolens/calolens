@@ -1,50 +1,110 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Colours with a fixed meaning in this app. Named after the kitchen: a steel
-/// thali, brinjal, turmeric, curry leaf and tamarind.
+import 'motion.dart';
+
+/// Colours with a fixed meaning. See docs/design-system.md.
 @immutable
 class Palette extends ThemeExtension<Palette> {
   const Palette({
-    required this.steel,
-    required this.steelEdge,
+    required this.card,
+    required this.control,
+    required this.track,
+    required this.skyTop,
+    required this.skyBottom,
+    required this.plate,
+    required this.bar,
+    required this.shadow,
+    required this.energy,
     required this.protein,
     required this.carbs,
     required this.fat,
+    required this.good,
     required this.ask,
     required this.onAsk,
   });
 
-  /// The plate and its rim.
-  final Color steel;
-  final Color steelEdge;
+  /// Cards. They have no border and no shadow.
+  final Color card;
 
-  /// Checked with a colour-blindness and contrast validator for both themes.
+  /// Quiet controls. White on a card, the card colour on the page.
+  final Color control;
+
+  /// The empty part of a ring, a bar or a switch.
+  final Color track;
+
+  final Color skyTop;
+  final Color skyBottom;
+  final Color plate;
+
+  /// The floating navigation bar, over a blur.
+  final Color bar;
+  final Color shadow;
+
+  /// Colours for health data. A name or number always stands beside them.
+  final Color energy;
   final Color protein;
   final Color carbs;
   final Color fat;
+  final Color good;
 
-  /// Background and text of anything the app wants the user to check.
+  /// Anything the app wants the user to check.
   final Color ask;
   final Color onAsk;
 
   static const light = Palette(
-    steel: Color(0xFFE9ECF1),
-    steelEdge: Color(0xFFCCD2DC),
-    protein: Color(0xFF17805A),
-    carbs: Color(0xFFBD7A00),
-    fat: Color(0xFFA8402A),
-    ask: Color(0xFFFFF0CC),
-    onAsk: Color(0xFF4A3300),
+    card: Color(0xFFEBF0F8),
+    control: Color(0xFFEBF0F8),
+    track: Color(0xFFDCE3EE),
+    skyTop: Color(0xFFD2E5FF),
+    skyBottom: Color(0xFFFFF9EE),
+    plate: Color(0xFFFFFFFF),
+    bar: Color(0xE6FFFFFF),
+    shadow: Color(0x26000000),
+    energy: Color(0xFF415EEE),
+    protein: Color(0xFFB9A6FF),
+    carbs: Color(0xFFFFCA00),
+    fat: Color(0xFFFFAB94),
+    good: Color(0xFF31CE01),
+    ask: Color(0xFFFFF1C2),
+    onAsk: Color(0xFF3D3100),
   );
 
   static const dark = Palette(
-    steel: Color(0xFF2B2733),
-    steelEdge: Color(0xFF484252),
-    protein: Color(0xFF2FA878),
-    carbs: Color(0xFFC98F1E),
-    fat: Color(0xFFBE4B3A),
-    ask: Color(0xFF3F3010),
-    onAsk: Color(0xFFFFE2A3),
+    card: Color(0xFF1F2127),
+    control: Color(0xFF1F2127),
+    track: Color(0xFF363A44),
+    skyTop: Color(0xFF20304F),
+    skyBottom: Color(0xFF191A20),
+    plate: Color(0xFF1F2127),
+    bar: Color(0xE62A2D35),
+    shadow: Color(0x66000000),
+    energy: Color(0xFF7D92FF),
+    protein: Color(0xFFB9A6FF),
+    carbs: Color(0xFFFFCA00),
+    fat: Color(0xFFFFAB94),
+    good: Color(0xFF31CE01),
+    ask: Color(0xFF3A3115),
+    onAsk: Color(0xFFFFEBAE),
+  );
+
+  /// The same colours for the inside of a card.
+  Palette get onCard => Palette(
+    card: card,
+    control: this == light ? const Color(0xFFFFFFFF) : const Color(0xFF2D3038),
+    track: track,
+    skyTop: skyTop,
+    skyBottom: skyBottom,
+    plate: plate,
+    bar: bar,
+    shadow: shadow,
+    energy: energy,
+    protein: protein,
+    carbs: carbs,
+    fat: fat,
+    good: good,
+    ask: ask,
+    onAsk: onAsk,
   );
 
   @override
@@ -54,74 +114,345 @@ class Palette extends ThemeExtension<Palette> {
   Palette lerp(Palette? other, double t) => t < 0.5 ? this : other ?? this;
 }
 
-ThemeData buildTheme(Brightness brightness) {
+/// Corner sizes. Cards are the largest, buttons are always pills.
+abstract final class Radii {
+  static const card = BorderRadius.all(Radius.circular(28));
+  static const image = BorderRadius.all(Radius.circular(24));
+  static const field = BorderRadius.all(Radius.circular(20));
+  static const sheet = BorderRadius.vertical(top: Radius.circular(32));
+}
+
+final _themes = <(Brightness, bool), ThemeData>{};
+
+/// The theme of a page, or with [onCard] of the inside of a card.
+ThemeData buildTheme(Brightness brightness, {bool onCard = false}) =>
+    _themes[(brightness, onCard)] ??= _build(brightness, onCard);
+
+/// Inter for Latin text. Other scripts use the phone's own fonts, and running
+/// text keeps its normal spacing so that joined letters stay joined.
+TextTheme _type(Color ink, Color quiet) {
+  TextStyle s(
+    double size,
+    double height,
+    FontWeight w, {
+    double tight = 0,
+    Color? color,
+  }) => TextStyle(
+    fontFamily: 'Inter',
+    fontSize: size,
+    height: height,
+    fontWeight: w,
+    letterSpacing: size * tight,
+    color: color ?? ink,
+  );
+  const w4 = FontWeight.w400, w5 = FontWeight.w500, w6 = FontWeight.w600;
+  return TextTheme(
+    displayLarge: s(64, 1, w6, tight: -0.03),
+    displayMedium: s(48, 1, w6, tight: -0.03),
+    displaySmall: s(40, 1, w6, tight: -0.03),
+    headlineLarge: s(34, 1.1, w6, tight: -0.03),
+    headlineMedium: s(28, 1.15, w6, tight: -0.03),
+    headlineSmall: s(24, 1.2, w6, tight: -0.025),
+    titleLarge: s(20, 1.25, w6, tight: -0.02),
+    titleMedium: s(17, 1.3, w6, tight: -0.01),
+    titleSmall: s(15, 1.35, w6),
+    bodyLarge: s(16, 1.45, w4),
+    bodyMedium: s(15, 1.45, w4),
+    bodySmall: s(13, 1.4, w4, color: quiet),
+    labelLarge: s(16, 1.25, w5),
+    labelMedium: s(13, 1.3, w5),
+    labelSmall: s(12, 1.2, w5),
+  );
+}
+
+ThemeData _build(Brightness brightness, bool onCard) {
   final dark = brightness == Brightness.dark;
-  final scheme =
-      ColorScheme.fromSeed(
-        seedColor: const Color(0xFF4B2560),
-        brightness: brightness,
-      ).copyWith(
-        primary: dark ? const Color(0xFFD9B8EA) : const Color(0xFF4B2560),
-        onPrimary: dark ? const Color(0xFF331545) : Colors.white,
-        surface: dark ? const Color(0xFF17141C) : const Color(0xFFF6F7F9),
-        surfaceContainerLowest: dark ? const Color(0xFF211D28) : Colors.white,
-        surfaceContainerLow: dark ? const Color(0xFF211D28) : Colors.white,
-        outlineVariant: dark
-            ? const Color(0xFF3A3543)
-            : const Color(0xFFDDE1E8),
-      );
-  final base = ThemeData(colorScheme: scheme, brightness: brightness);
-  final text = base.textTheme;
-  return base.copyWith(
-    extensions: [dark ? Palette.dark : Palette.light],
-    scaffoldBackgroundColor: scheme.surface,
-    textTheme: text.copyWith(
-      displaySmall: text.displaySmall?.copyWith(
-        fontWeight: FontWeight.w700,
-        letterSpacing: -1,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
-      titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-      titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+  final base = dark ? Palette.dark : Palette.light;
+  final p = onCard ? base.onCard : base;
+  const charcoal = Color(0xFF1F2025), cloud = Color(0xFFEBF0F8);
+  final canvas = dark ? const Color(0xFF121317) : Colors.white;
+  final ink = dark ? const Color(0xFFF2F5FA) : const Color(0xFF222326);
+  final quiet = dark ? const Color(0xFFA9AEB8) : const Color(0xFF5B5E63);
+  final fill = dark ? cloud : charcoal, onFill = dark ? charcoal : cloud;
+  final scheme = ColorScheme(
+    brightness: brightness,
+    primary: fill,
+    onPrimary: onFill,
+    primaryContainer: p.card,
+    onPrimaryContainer: ink,
+    secondary: fill,
+    onSecondary: onFill,
+    secondaryContainer: fill,
+    onSecondaryContainer: onFill,
+    tertiary: p.energy,
+    onTertiary: dark ? charcoal : Colors.white,
+    error: dark ? const Color(0xFFFFB0A1) : const Color(0xFFB3261E),
+    onError: dark ? charcoal : Colors.white,
+    surface: canvas,
+    onSurface: ink,
+    onSurfaceVariant: quiet,
+    surfaceContainerLowest: canvas,
+    surfaceContainerLow: p.card,
+    surfaceContainer: p.card,
+    surfaceContainerHigh: p.card,
+    surfaceContainerHighest: p.track,
+    outline: quiet,
+    outlineVariant: p.track,
+    inverseSurface: fill,
+    onInverseSurface: onFill,
+    inversePrimary: onFill,
+    surfaceTint: Colors.transparent,
+    shadow: Colors.black,
+  );
+  final text = _type(ink, quiet);
+
+  ButtonStyle pill(Color bg, Color fg) => ButtonStyle(
+    minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
+    padding: const WidgetStatePropertyAll(
+      EdgeInsets.symmetric(horizontal: 24, vertical: 14),
     ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: scheme.surface,
-      scrolledUnderElevation: 0,
-      centerTitle: false,
-      titleTextStyle: text.titleLarge?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: scheme.onSurface,
+    shape: const WidgetStatePropertyAll(StadiumBorder()),
+    elevation: const WidgetStatePropertyAll(0),
+    side: const WidgetStatePropertyAll(BorderSide.none),
+    // The background is painted below, so that it shrinks with the label.
+    backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+    splashFactory: NoSplash.splashFactory,
+    textStyle: WidgetStatePropertyAll(text.labelLarge),
+    iconSize: const WidgetStatePropertyAll(20),
+    foregroundColor: WidgetStateProperty.resolveWith(
+      (s) => s.contains(WidgetState.disabled) ? quiet : fg,
+    ),
+    iconColor: WidgetStateProperty.resolveWith(
+      (s) => s.contains(WidgetState.disabled) ? quiet : fg,
+    ),
+    backgroundBuilder: (context, states, child) => PressScale(
+      pressed: states.contains(WidgetState.pressed),
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.quick),
+        decoration: ShapeDecoration(
+          color: states.contains(WidgetState.disabled) ? p.track : bg,
+          shape: StadiumBorder(
+            side: states.contains(WidgetState.focused)
+                ? BorderSide(
+                    color: p.energy,
+                    width: 3,
+                    strokeAlign: BorderSide.strokeAlignOutside,
+                  )
+                : BorderSide.none,
+          ),
+        ),
+        child: child,
       ),
+    ),
+  );
+
+  OutlineInputBorder border([BorderSide side = BorderSide.none]) =>
+      OutlineInputBorder(borderRadius: Radii.field, borderSide: side);
+
+  return ThemeData(
+    colorScheme: scheme,
+    brightness: brightness,
+    fontFamily: 'Inter',
+    textTheme: text,
+    extensions: [p],
+    scaffoldBackgroundColor: canvas,
+    splashFactory: NoSplash.splashFactory,
+    splashColor: Colors.transparent,
+    highlightColor: ink.withValues(alpha: 0.05),
+    appBarTheme: AppBarTheme(
+      backgroundColor: canvas,
+      foregroundColor: ink,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+      toolbarHeight: 64,
+      titleTextStyle: text.titleMedium,
+      systemOverlayStyle: systemBars(brightness),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
       margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: scheme.outlineVariant),
+      color: p.card,
+      shape: const RoundedRectangleBorder(borderRadius: Radii.card),
+    ),
+    filledButtonTheme: FilledButtonThemeData(style: pill(fill, onFill)),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: pill(p.control, ink)),
+    textButtonTheme: TextButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 16),
+        ),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
+        textStyle: WidgetStatePropertyAll(text.labelLarge),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled) ? quiet : ink,
+        ),
+        iconColor: WidgetStatePropertyAll(ink),
+        overlayColor: WidgetStatePropertyAll(ink.withValues(alpha: 0.06)),
       ),
     ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(minimumSize: const Size(64, 48)),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
+    iconTheme: IconThemeData(color: ink, size: 24),
+    inputDecorationTheme: InputDecorationThemeData(
       filled: true,
-      fillColor: scheme.surfaceContainerLowest,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: scheme.outlineVariant),
+      fillColor: p.control,
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: 20,
+        vertical: 19.5,
+      ),
+      border: border(),
+      enabledBorder: border(),
+      disabledBorder: border(),
+      focusedBorder: border(BorderSide(color: fill, width: 2)),
+      errorBorder: border(BorderSide(color: scheme.error, width: 2)),
+      focusedErrorBorder: border(BorderSide(color: scheme.error, width: 2)),
+      hintStyle: text.bodyLarge?.copyWith(color: quiet),
+      labelStyle: text.bodyLarge?.copyWith(color: quiet),
+      floatingLabelStyle: text.labelMedium?.copyWith(color: quiet),
+      helperStyle: text.bodySmall,
+      errorStyle: text.bodySmall?.copyWith(color: scheme.error),
+      suffixStyle: text.bodyLarge?.copyWith(color: quiet),
+      prefixIconColor: quiet,
+      suffixIconColor: quiet,
+    ),
+    chipTheme: ChipThemeData(
+      shape: const StadiumBorder(),
+      side: BorderSide.none,
+      showCheckmark: false,
+      elevation: 0,
+      pressElevation: 0,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+      labelStyle: text.labelMedium?.copyWith(
+        fontSize: 14,
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? onFill : ink,
+        ),
+      ),
+      iconTheme: IconThemeData(color: ink, size: 18),
+      color: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? fill : p.control,
       ),
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: scheme.surfaceContainerLowest,
-      height: 68,
+    switchTheme: SwitchThemeData(
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+      trackOutlineWidth: const WidgetStatePropertyAll(0),
+      thumbIcon: const WidgetStatePropertyAll(Icon(null)),
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? onFill : Colors.white,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected)
+            ? fill
+            : dark
+            ? const Color(0xFF555A66)
+            : const Color(0xFFA9B1BF),
+      ),
+      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
-    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+    checkboxTheme: CheckboxThemeData(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(7)),
+      ),
+      side: BorderSide(color: quiet, width: 1.5),
+      fillColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? fill : Colors.transparent,
+      ),
+      checkColor: WidgetStatePropertyAll(onFill),
+    ),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+      minTileHeight: 60,
+      titleTextStyle: text.labelLarge,
+      subtitleTextStyle: text.bodySmall,
+      iconColor: ink,
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: canvas,
+      modalBackgroundColor: canvas,
+      modalBarrierColor: const Color(0x731F2025),
+      elevation: 0,
+      dragHandleColor: p.track,
+      dragHandleSize: const Size(40, 5),
+      // A dark sheet needs an edge to stand out from the dark page behind it.
+      shape: RoundedRectangleBorder(
+        borderRadius: Radii.sheet,
+        side: dark ? BorderSide(color: p.track) : BorderSide.none,
+      ),
+      constraints: const BoxConstraints(maxWidth: 600),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: canvas,
+      elevation: 0,
+      barrierColor: const Color(0x731F2025),
+      shape: const RoundedRectangleBorder(borderRadius: Radii.card),
+      titleTextStyle: text.titleLarge,
+      contentTextStyle: text.bodyMedium?.copyWith(color: quiet),
+      actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: canvas,
+      elevation: 8,
+      shadowColor: const Color(0x40000000),
+      shape: const RoundedRectangleBorder(borderRadius: Radii.field),
+      textStyle: text.labelLarge,
+      menuPadding: const EdgeInsets.symmetric(vertical: 8),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      elevation: 0,
+      backgroundColor: fill,
+      contentTextStyle: text.bodyMedium?.copyWith(color: onFill),
+      actionTextColor: dark ? const Color(0xFF2F48C8) : Palette.light.carbs,
+      shape: const RoundedRectangleBorder(borderRadius: Radii.field),
+      insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: fill,
+      linearTrackColor: p.track,
+      borderRadius: BorderRadius.circular(9999),
+    ),
+    dividerTheme: DividerThemeData(color: p.track, thickness: 1, space: 1),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: ink,
+      selectionColor: p.energy.withValues(alpha: 0.25),
+      selectionHandleColor: p.energy,
+    ),
+  );
+}
+
+/// Clear system bars, with icons that can be read on the page.
+SystemUiOverlayStyle systemBars(Brightness b) {
+  final icons = b == Brightness.dark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarBrightness: b,
+    statusBarIconBrightness: icons,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarIconBrightness: icons,
+    systemNavigationBarContrastEnforced: false,
+  );
+}
+
+/// Shrinks a control a little while a finger is on it.
+class PressScale extends StatelessWidget {
+  const PressScale({
+    required this.pressed,
+    required this.child,
+    super.key,
+    this.scale = 0.965,
+  });
+
+  final bool pressed;
+  final double scale;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => AnimatedScale(
+    scale: pressed && !MediaQuery.disableAnimationsOf(context) ? scale : 1,
+    duration: pressed ? Motion.press : Motion.quick,
+    curve: pressed ? Curves.easeOut : Curves.easeOutBack,
+    child: child,
   );
 }
 

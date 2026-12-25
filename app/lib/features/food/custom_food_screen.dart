@@ -4,9 +4,11 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../widgets/common.dart';
+import '../../widgets/controls.dart';
 
 /// Values to start the form with, for example from an AI estimate.
 class FoodSeed {
@@ -102,6 +104,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
           servings: [if (grams != null) Serving(_unit, grams)],
           source: widget.food?.source ?? widget.seed?.source ?? FoodSource.user,
         );
+    Feel.success();
     if (mounted) context.pop(saved);
   }
 
@@ -113,6 +116,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   }) => TextFormField(
     controller: c,
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    textInputAction: TextInputAction.next,
     inputFormatters: [
       FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
       LengthLimitingTextInputFormatter(7),
@@ -129,29 +133,37 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   Widget build(BuildContext context) {
     final l = context.l, editing = widget.food != null;
     final estimate = widget.seed?.source == FoodSource.aiEstimate;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(editing ? l.editFood : l.addOwnFood),
-        actions: [
-          if (editing)
-            IconButton(
-              tooltip: l.delete,
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () async {
-                if (!await confirm(
-                  context,
-                  title: l.deleteFoodTitle,
-                  body: l.deleteFoodBody,
-                  action: l.delete,
-                )) {
-                  return;
-                }
-                await ref.read(foodsProvider).archive(widget.food!.id);
-                if (context.mounted) context.pop();
-              },
-            ),
-        ],
-      ),
+    Widget pair(Widget a, Widget b) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 10,
+      children: [
+        Expanded(child: a),
+        Expanded(child: b),
+      ],
+    );
+    return AppPage(
+      title: editing ? l.editFood : l.addOwnFood,
+      actions: [
+        if (editing)
+          CircleButton(
+            icon: Icons.delete_outline_rounded,
+            label: l.delete,
+            onTap: () async {
+              if (!await confirm(
+                context,
+                title: l.deleteFoodTitle,
+                body: l.deleteFoodBody,
+                action: l.delete,
+              )) {
+                return;
+              }
+              await ref.read(foodsProvider).archive(widget.food!.id);
+              Feel.warn();
+              if (context.mounted) context.pop();
+            },
+          ),
+      ],
+      action: FilledButton(onPressed: _save, child: Text(l.save)),
       body: Form(
         key: _form,
         child: PageBody(
@@ -164,6 +176,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
               controller: _name,
               maxLength: 80,
               textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: l.foodName,
                 counterText: '',
@@ -171,71 +184,48 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
               validator: (t) =>
                   t == null || t.trim().isEmpty ? l.required : null,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             TextFormField(
               controller: _brand,
               maxLength: 60,
+              textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: l.brandOptional,
                 counterText: '',
               ),
             ),
-            const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                Expanded(
-                  child: DropdownButtonFormField<PortionUnit>(
-                    initialValue: _unit,
-                    isExpanded: true,
-                    decoration: InputDecoration(labelText: l.usualMeasure),
-                    items: [
-                      for (final u in PortionUnit.values)
-                        if (!u.isWeight)
-                          DropdownMenuItem(value: u, child: Text(l.unit(u, 1))),
-                    ],
-                    onChanged: (u) => _unit = u!,
-                  ),
-                ),
-                Expanded(child: _numberField(_grams, l.weighs)),
-              ],
+            const SizedBox(height: 10),
+            pair(
+              ChoiceField<PortionUnit>(
+                label: l.usualMeasure,
+                value: _unit,
+                options: [
+                  for (final u in PortionUnit.values)
+                    if (!u.isWeight) (u, l.unit(u, 1)),
+                ],
+                onChanged: (u) => setState(() => _unit = u),
+              ),
+              _numberField(_grams, l.weighs),
             ),
             const SizedBox(height: 20),
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(value: false, label: Text(l.per100g)),
-                ButtonSegment(value: true, label: Text(l.perServing)),
-              ],
-              selected: {_perServing},
-              onSelectionChanged: (s) => setState(() => _perServing = s.first),
+            Segments<bool>(
+              options: [(false, l.per100g), (true, l.perServing)],
+              value: _perServing,
+              onChanged: (v) => setState(() => _perServing = v),
             ),
             const SizedBox(height: 16),
             _numberField(_kcal, l.energy, needed: true, unit: 'kcal'),
-            const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                Expanded(child: _numberField(_protein, l.protein)),
-                Expanded(child: _numberField(_carbs, l.carbs)),
-              ],
+            const SizedBox(height: 10),
+            pair(
+              _numberField(_protein, l.protein),
+              _numberField(_carbs, l.carbs),
             ),
-            const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                Expanded(child: _numberField(_fat, l.fatName)),
-                Expanded(child: _numberField(_fiber, l.fiber)),
-              ],
-            ),
+            const SizedBox(height: 10),
+            pair(_numberField(_fat, l.fatName), _numberField(_fiber, l.fiber)),
             if (_problem != null) ...[
               const SizedBox(height: 16),
               AskBox(child: Text(_problem!)),
             ],
-            const SizedBox(height: 24),
-            FilledButton(onPressed: _save, child: Text(l.save)),
           ],
         ),
       ),

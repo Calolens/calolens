@@ -8,15 +8,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
 import '../../core/ai_log.dart';
-import '../../core/diary.dart';
+import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/controls.dart';
+import '../../widgets/surfaces.dart';
 import '../food/custom_food_screen.dart';
 import '../food/portion_sheet.dart';
 import 'analyser.dart';
 import 'draft.dart';
+import 'log_actions.dart';
 
 /// Check a new meal before saving it, or edit a saved one.
 class ReviewScreen extends ConsumerStatefulWidget {
@@ -53,6 +56,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         ],
       ),
     );
+    Feel.warn();
     showMessage(
       context,
       context.l.removed(item.food?.title ?? item.heard),
@@ -64,8 +68,11 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   }
 
   Future<void> _add() async {
-    final item = await context.push<DraftItem>('/search');
-    if (item != null) _update(_draft.copyWith(items: [..._draft.items, item]));
+    final items = await context.push<List<DraftItem>>(
+      '/search?slot=${_draft.slot.name}',
+    );
+    if (items == null || items.isEmpty) return;
+    _update(_draft.copyWith(items: [..._draft.items, ...items]));
   }
 
   Future<void> _save() async {
@@ -81,6 +88,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     }
     final meal = _draft.toMeal(photoPath: photoPath);
     await diary.save(meal);
+    Feel.success();
     final run = _draft.aiRunId;
     if (_draft.isNew && run != null) {
       for (final i in _draft.items) {
@@ -110,6 +118,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final diary = ref.read(diaryProvider), l = context.l;
     final meal = await diary.meal(_draft.id);
     await diary.delete(_draft.id);
+    Feel.warn();
     if (!mounted) return;
     showMessage(
       context,
@@ -147,69 +156,69 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           });
         }
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(d.isNew ? l.reviewTitle : l.editMeal),
-          actions: [
-            if (!d.isNew)
-              IconButton(
-                tooltip: l.delete,
-                onPressed: () {
-                  setState(() => _saving = true);
-                  _delete();
-                },
-                icon: const Icon(Icons.delete_outline),
-              ),
-          ],
-        ),
-        body: PageBody(
-          children: [
-            _Source(d),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final s in MealSlot.values)
-                  ChoiceChip(
-                    label: Text(l.slot(s)),
-                    selected: s == d.slot,
-                    onSelected: (_) => _update(d.copyWith(slot: s)),
-                  ),
-              ],
+      child: AppPage(
+        title: d.isNew ? l.reviewTitle : l.editMeal,
+        actions: [
+          if (!d.isNew)
+            CircleButton(
+              icon: Icons.delete_outline_rounded,
+              label: l.delete,
+              onTap: () {
+                setState(() => _saving = true);
+                _delete();
+              },
             ),
-            if (d.decisionsFailed) ...[
-              const SizedBox(height: 12),
-              AskBox(child: Text(l.decisionsFailed)),
-            ] else if (d.isNew && open > 0) ...[
-              const SizedBox(height: 12),
-              Text(l.pleaseCheck(open), style: context.text.titleSmall),
-            ],
-            for (final i in d.items)
-              Padding(
-                key: ValueKey(i.key),
-                padding: const EdgeInsets.only(top: 12),
+        ],
+        action: _Total(d, onSave: d.canSave && !_saving ? _save : null),
+        children: [
+          _Source(d),
+          SlotPicker(
+            value: d.slot,
+            onChanged: (s) => _update(d.copyWith(slot: s)),
+          ),
+          if (d.decisionsFailed) ...[
+            const SizedBox(height: 12),
+            AskBox(child: Text(l.decisionsFailed)),
+          ] else if (d.isNew && d.items.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                open > 0 ? l.pleaseCheck(open) : l.allSet,
+                style: open > 0
+                    ? context.text.titleSmall
+                    : context.text.bodySmall,
+              ),
+            ),
+          ],
+          for (final (n, i) in d.items.indexed)
+            Padding(
+              key: ValueKey(i.key),
+              padding: const EdgeInsets.only(top: 12),
+              child: Appear(
+                index: n < 6 ? n : 6,
                 child: _ItemCard(
                   i,
                   onChanged: _replace,
                   onRemove: () => _remove(i),
                 ),
               ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: _add,
-              icon: const Icon(Icons.add),
-              label: Text(l.addFood),
             ),
-            if (d.photo != null) ...[
-              const SizedBox(height: 16),
-              Text(l.photoLimits, style: context.text.bodySmall),
-            ],
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: _add,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(l.addFood),
+          ),
+          if (d.photo != null) ...[
+            const SizedBox(height: 16),
+            Text(
+              l.photoLimits,
+              textAlign: TextAlign.center,
+              style: context.text.bodySmall,
+            ),
           ],
-        ),
-        bottomNavigationBar: _Total(
-          d,
-          onSave: d.canSave && !_saving ? _save : null,
-        ),
+        ],
       ),
     );
   }
@@ -229,38 +238,56 @@ class _Source extends StatelessWidget {
         : d.photoPath != null && File(d.photoPath!).existsSync()
         ? Image.file(File(d.photoPath!), fit: BoxFit.cover)
         : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
-      children: [
-        if (photo != null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: SizedBox(
-              height: 180,
-              width: double.infinity,
-              child: Semantics(label: l.mealPhoto, image: true, child: photo),
+    if (photo == null && d.heardText == null && !d.isNew) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          if (photo != null)
+            ClipRRect(
+              borderRadius: Radii.image,
+              child: SizedBox(
+                height: 184,
+                width: double.infinity,
+                child: Semantics(label: l.mealPhoto, image: true, child: photo),
+              ),
             ),
-          ),
-        if (d.heardText != null)
-          Text(l.youSaid(d.heardText!), style: context.text.bodyLarge),
-        if (d.isNew)
-          Row(
-            spacing: 6,
-            children: [
-              Icon(
-                d.sentTo == null ? Icons.phone_android : Icons.cloud_outlined,
-                size: 16,
+          if (d.heardText != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                l.youSaid(d.heardText!),
+                style: context.text.titleMedium,
               ),
-              Expanded(
-                child: Text(
-                  d.sentTo == null ? l.workedOutHere : l.sentTo(d.sentTo!),
-                  style: context.text.bodySmall,
-                ),
+            ),
+          if (d.isNew)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Row(
+                spacing: 6,
+                children: [
+                  Icon(
+                    d.sentTo == null
+                        ? Icons.phone_android_rounded
+                        : Icons.cloud_outlined,
+                    size: 16,
+                    color: context.colors.onSurfaceVariant,
+                  ),
+                  Expanded(
+                    child: Text(
+                      d.sentTo == null ? l.workedOutHere : l.sentTo(d.sentTo!),
+                      style: context.text.bodySmall,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-      ],
+            ),
+        ],
+      ),
     );
   }
 }
@@ -308,147 +335,174 @@ class _ItemCard extends ConsumerWidget {
     final askAmount =
         item.doubts.contains(Doubt.amount) ||
         item.doubts.contains(Doubt.hidden);
-    final unit = item.portion.unit;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(food.title, style: context.text.titleMedium),
-                ),
-                WithNumbers(
-                  child: Text(
-                    l.kcal(fmt(item.nutrients.kcal)),
-                    style: context.text.titleMedium,
-                  ),
-                ),
-                PopupMenuButton<VoidCallback>(
-                  tooltip: l.moreFor(food.title),
-                  onSelected: (f) => f(),
-                  itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: () => _changeFood(context),
-                      child: Text(l.changeFood),
+    final portion = item.portion, unit = portion.unit;
+
+    bool resize(double q) {
+      final p = Portion.resolve(
+        q,
+        unit,
+        food.servings,
+        guess: unit.isWeight || portion.quantity <= 0
+            ? null
+            : portion.grams / portion.quantity,
+      );
+      if (!p.isPlausible) return false;
+      onChanged(item.withPortion(p));
+      return true;
+    }
+
+    final from = normalise(item.heard) != normalise(food.name)
+        ? l.heardAs(item.heard)
+        : null;
+    return CloudCard(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          Row(
+            children: [
+              const SizedBox(width: 4),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    const SizedBox(height: 4),
+                    Text(food.title, style: context.text.titleMedium),
+                    Text(
+                      [l.source(food.source), ?from].join(' · '),
+                      style: context.text.bodySmall,
                     ),
-                    PopupMenuItem(value: onRemove, child: Text(l.remove)),
                   ],
                 ),
-              ],
-            ),
-            Text(
-              [
-                l.source(food.source),
-                if (normalise(item.heard) != normalise(food.name))
-                  l.heardAs(item.heard),
-              ].join(' · '),
-              style: context.text.bodySmall,
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
+              ),
+              const SizedBox(width: 8),
+              WithNumbers(
+                child: CountTo(
+                  item.nutrients.kcal,
+                  format: (v) => l.kcal(fmt(v)),
+                ),
+              ),
+              PopupMenuButton<VoidCallback>(
+                tooltip: l.moreFor(food.title),
+                icon: const Icon(Icons.more_vert_rounded),
+                onSelected: (f) => f(),
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: () => _changeFood(context),
+                    child: Text(l.changeFood),
+                  ),
+                  PopupMenuItem(value: onRemove, child: Text(l.remove)),
+                ],
+              ),
+            ],
+          ),
+          if (askFood)
+            AskBox(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 12,
+                spacing: 8,
                 children: [
-                  if (askFood)
-                    AskBox(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          Text(l.askFood),
-                          Wrap(
-                            spacing: 8,
-                            children: [
-                              ActionChip(
-                                avatar: const Icon(Icons.check, size: 18),
-                                label: Text(food.name),
-                                onPressed: () => onChanged(item.withFood(food)),
-                              ),
-                              for (final o in others)
-                                ActionChip(
-                                  label: Text(o.name),
-                                  onPressed: () => onChanged(item.withFood(o)),
-                                ),
-                              ActionChip(
-                                avatar: const Icon(Icons.search, size: 18),
-                                label: Text(l.somethingElse),
-                                onPressed: () => _changeFood(context),
-                              ),
-                            ],
-                          ),
-                        ],
+                  Text(l.askFood),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      ActionChip(
+                        avatar: const Icon(Icons.check_rounded, size: 18),
+                        label: Text(food.name),
+                        onPressed: () {
+                          Feel.select();
+                          onChanged(item.withFood(food));
+                        },
                       ),
-                    ),
-                  if (askAmount)
-                    AskBox(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          Text(
-                            item.doubts.contains(Doubt.hidden)
-                                ? l.askHidden
-                                : l.askAmount,
-                          ),
-                          Wrap(
-                            spacing: 8,
-                            children: [
-                              if (!unit.isWeight)
-                                for (final s in portionSteps)
-                                  ChoiceChip(
-                                    label: Text(formatQuantity(s)),
-                                    selected: s == item.portion.quantity,
-                                    onSelected: (_) => onChanged(
-                                      item.withPortion(
-                                        Portion.resolve(s, unit, food.servings),
-                                      ),
-                                    ),
-                                  )
-                              else
-                                ActionChip(
-                                  label: Text(l.amountIsRight),
-                                  onPressed: () =>
-                                      onChanged(item.withPortion(item.portion)),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  OutlinedButton.icon(
-                    onPressed: () => _changePortion(context),
-                    icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: Text(
-                      l.portion(
-                        item.portion.quantity,
-                        unit,
-                        item.portion.grams,
-                      ),
-                    ),
-                  ),
-                  if (item.asksFat && item.fat != null)
-                    if (item.doubts.contains(Doubt.fat))
-                      AskBox(
-                        child: FatPicker(
-                          value: item.fat!,
-                          onChanged: (f) => onChanged(item.withFat(f)),
+                      for (final o in others)
+                        ActionChip(
+                          label: Text(o.name),
+                          onPressed: () {
+                            Feel.select();
+                            onChanged(item.withFood(o));
+                          },
                         ),
-                      )
-                    else
-                      FatPicker(
-                        value: item.fat!,
-                        onChanged: (f) => onChanged(item.withFat(f)),
+                      ActionChip(
+                        avatar: const Icon(Icons.search_rounded, size: 18),
+                        label: Text(l.somethingElse),
+                        onPressed: () => _changeFood(context),
                       ),
+                    ],
+                  ),
                 ],
               ),
             ),
-          ],
-        ),
+          if (askAmount)
+            AskBox(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  Text(
+                    item.doubts.contains(Doubt.hidden)
+                        ? l.askHidden
+                        : l.askAmount,
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      if (!unit.isWeight)
+                        for (final s in portionSteps)
+                          ChoiceChip(
+                            label: Text(formatQuantity(s)),
+                            selected: s == portion.quantity,
+                            onSelected: (_) {
+                              Feel.select();
+                              resize(s);
+                            },
+                          )
+                      else
+                        ActionChip(
+                          label: Text(l.amountIsRight),
+                          onPressed: () {
+                            Feel.select();
+                            onChanged(item.withPortion(portion));
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          // While the amounts to pick from are on screen, a second control for
+          // the same thing would only confuse.
+          if (!askAmount || unit.isWeight)
+            AmountStepper(
+              quantity: portion.quantity,
+              unit: unit,
+              of: food.title,
+              onChanged: resize,
+              onTapAmount: () => _changePortion(context),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  l.portion(portion.quantity, unit, portion.grams),
+                  textAlign: TextAlign.center,
+                  style: context.text.labelLarge,
+                ),
+              ),
+            ),
+          if (item.asksFat && item.fat != null)
+            if (item.doubts.contains(Doubt.fat))
+              AskBox(
+                child: FatPicker(
+                  value: item.fat!,
+                  onChanged: (f) => onChanged(item.withFat(f)),
+                ),
+              )
+            else
+              FatPicker(
+                value: item.fat!,
+                onChanged: (f) => onChanged(item.withFat(f)),
+              ),
+        ],
       ),
     );
   }
@@ -537,7 +591,7 @@ class _UnmatchedState extends ConsumerState<_Unmatched> {
             spacing: 8,
             children: [
               ActionChip(
-                avatar: const Icon(Icons.search, size: 18),
+                avatar: const Icon(Icons.search_rounded, size: 18),
                 label: Text(l.search),
                 onPressed: () async {
                   final f = await context.push<Food>(
@@ -550,7 +604,7 @@ class _UnmatchedState extends ConsumerState<_Unmatched> {
                 },
               ),
               ActionChip(
-                avatar: const Icon(Icons.add, size: 18),
+                avatar: const Icon(Icons.add_rounded, size: 18),
                 label: Text(l.addOwnFood),
                 onPressed: _own,
               ),
@@ -566,7 +620,7 @@ class _UnmatchedState extends ConsumerState<_Unmatched> {
                   onPressed: _busy ? null : () => _estimate(ai),
                 ),
               ActionChip(
-                avatar: const Icon(Icons.close, size: 18),
+                avatar: const Icon(Icons.close_rounded, size: 18),
                 label: Text(l.remove),
                 onPressed: widget.onRemove,
               ),
@@ -588,39 +642,39 @@ class _Total extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l, n = draft.total, r = draft.range;
     String tens(double v) => fmt((v / 10).round() * 10);
-    return Material(
-      color: context.colors.surfaceContainerLowest,
-      shape: Border(top: BorderSide(color: context.colors.outlineVariant)),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Row(
-            spacing: 16,
-            children: [
-              Expanded(
-                child: WithNumbers(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.kcal(fmt(n.kcal)), style: context.text.titleLarge),
-                      Text(
-                        l.rangeAndMacros(
-                          tens(r.low),
-                          tens(r.high),
-                          fmtGrams(n.protein),
-                        ),
-                        style: context.text.bodySmall,
-                      ),
-                    ],
+    return Row(
+      spacing: 12,
+      children: [
+        const SizedBox(width: 4),
+        Expanded(
+          child: WithNumbers(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 2,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: CountTo(
+                    n.kcal,
+                    format: (v) => l.kcal(fmt(v)),
+                    style: context.text.headlineSmall,
                   ),
                 ),
-              ),
-              FilledButton(onPressed: onSave, child: Text(l.saveMeal)),
-            ],
+                Text(
+                  l.rangeAndMacros(
+                    tens(r.low),
+                    tens(r.high),
+                    fmtGrams(n.protein),
+                  ),
+                  style: context.text.bodySmall,
+                ),
+              ],
+            ),
           ),
         ),
-      ),
+        FilledButton(onPressed: onSave, child: Text(l.saveMeal)),
+      ],
     );
   }
 }
@@ -635,15 +689,19 @@ class EditMealScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ref
       .watch(_savedDraftProvider(id))
       .when(
-        loading: () =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
+        loading: () => const Scaffold(body: SizedBox.expand()),
         error: (_, _) => _missing(context),
         data: (d) => d == null ? _missing(context) : ReviewScreen(d),
       );
 
-  Widget _missing(BuildContext context) => Scaffold(
-    appBar: AppBar(),
-    body: Center(child: Text(context.l.mealMissing)),
+  Widget _missing(BuildContext context) => AppPage(
+    title: context.l.editMeal,
+    body: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(context.l.mealMissing, textAlign: TextAlign.center),
+      ),
+    ),
   );
 }
 

@@ -203,6 +203,7 @@ class MealDraft {
     required this.loggedAt,
     required this.slot,
     this.items = const [],
+    this.order = const [],
     this.heardText,
     this.note,
     this.photo,
@@ -227,6 +228,10 @@ class MealDraft {
   final DateTime loggedAt;
   final MealSlot slot;
   final List<DraftItem> items;
+
+  /// Item keys in the order they were said. The review shows doubtful foods
+  /// first, but the diary keeps the user's order.
+  final List<String> order;
 
   /// The typed or spoken text behind this meal.
   final String? heardText;
@@ -257,6 +262,7 @@ class MealDraft {
     loggedAt: loggedAt ?? this.loggedAt,
     slot: slot ?? this.slot,
     items: items ?? this.items,
+    order: order,
     heardText: heardText,
     note: note,
     photo: photo,
@@ -279,6 +285,12 @@ class MealDraft {
       aiRunId: aiRunId,
       updatedAt: DateTime.now(),
     ),
-    [for (final (i, item) in items.indexed) item.toEntry(id, i)],
+    [for (final (i, item) in _saidOrder.indexed) item.toEntry(id, i)],
   );
+
+  /// Foods added later come last.
+  List<DraftItem> get _saidOrder => [
+    for (final k in order) ...items.where((i) => i.key == k),
+    ...items.where((i) => !order.contains(i.key)),
+  ];
 }

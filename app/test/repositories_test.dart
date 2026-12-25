@@ -6,6 +6,7 @@ import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
+import 'package:calolens/core/text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
 
@@ -16,6 +17,7 @@ Meal meal(
   DateTime at,
   List<(String, double)> foods, {
   String slot = 'lunch',
+  double grams = 100,
 }) => Meal(
   MealRow(id: id, loggedAt: at, day: dayKey(at), slot: slot, updatedAt: at),
   [
@@ -27,7 +29,7 @@ Meal meal(
         foodId: f.$1,
         foodSource: 'recipe',
         foodName: f.$1,
-        grams: 100,
+        grams: grams,
         quantity: 1,
         unit: 'katori',
         origin: 'search',
@@ -127,7 +129,7 @@ void main() {
       expect(await diary.day(day), hasLength(1));
     });
 
-    test('adds up days and lists recent foods', () async {
+    test('adds up days', () async {
       await diary.save(meal('m1', day, [('a', 100)]));
       await diary.save(
         meal('m2', day.add(const Duration(hours: 5)), [('b', 20)]),
@@ -136,7 +138,23 @@ void main() {
       final totals = await diary.watchTotals(addDays(day, -6), day).first;
       expect(totals['2026-12-25']!.kcal, 120);
       expect(totals['2026-12-24']!.kcal, 7);
-      expect(await foods.recentIds(limit: 2), ['b', 'a']);
+    });
+
+    test('recent foods keep the amount used last', () async {
+      Future<String> own(String name) async => (await foods.saveCustom(
+        name: name,
+        per100g: const Nutrients(kcal: 100, protein: 1, carbs: 1, fat: 1),
+        servings: const [Serving(PortionUnit.katori, 150)],
+      )).id;
+      final a = await own('A'), b = await own('B');
+      await diary.save(meal('m1', day, [(a, 100), (b, 60)]));
+      await diary.save(
+        meal('m2', day.add(const Duration(hours: 5)), [(a, 1)], grams: 250),
+      );
+      final recent = await foods.recent();
+      expect([for (final r in recent) r.food.id], [a, b]);
+      expect(recent.first.portion.grams, 250);
+      expect(await foods.recent(limit: 1), hasLength(1));
     });
 
     test('uses the goal that was in force on that day', () async {
@@ -155,6 +173,13 @@ void main() {
       expect((await diary.watchGoal(day).first)!.kcal, 2000);
       expect(await diary.watchGoal(DateTime(2026, 11)).first, isNull);
     });
+  });
+
+  test('the shown version is the built version', () {
+    expect(
+      File('pubspec.yaml').readAsStringSync(),
+      contains('\nversion: $appVersion+'),
+    );
   });
 
   test('settings survive a round trip', () async {

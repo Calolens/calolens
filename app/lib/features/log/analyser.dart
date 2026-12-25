@@ -222,6 +222,7 @@ class MealAnalyser {
         ...items.where((i) => i.food != null && i.doubts.isNotEmpty),
         ...items.where((i) => i.food != null && i.doubts.isEmpty),
       ],
+      order: [for (final i in items) i.key],
       heardText: heardText,
       note: note,
       photo: photo?.jpeg,

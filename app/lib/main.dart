@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +15,12 @@ import 'widgets/common.dart' as ui;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'Inter',
+    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
   runApp(const Bootstrap());
 }
 
@@ -34,9 +42,7 @@ class _BootstrapState extends State<Bootstrap> {
     future: _data,
     builder: (context, s) {
       if (s.connectionState != ConnectionState.done) {
-        return const _Shell(
-          home: Scaffold(body: Center(child: CircularProgressIndicator())),
-        );
+        return const _Shell(home: Scaffold(body: SizedBox.expand()));
       }
       if (s.hasError) {
         return _Shell(
@@ -75,6 +81,10 @@ class CaloLensApp extends ConsumerWidget {
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),
+    builder: (context, child) => AnnotatedRegion(
+      value: systemBars(Theme.of(context).brightness),
+      child: child!,
+    ),
   );
 }
 

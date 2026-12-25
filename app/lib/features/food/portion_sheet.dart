@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
-import '../log/analyser.dart';
+import '../../widgets/controls.dart';
+import '../../widgets/surfaces.dart';
 
 /// Asks how much of [food] was eaten. Returns null when dismissed.
 Future<(Portion, FatLevel?)?> showPortionSheet(
@@ -44,8 +46,9 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
       widget.fat ?? (widget.food.cookedInFat ? FatLevel.normal : null);
   late final _field = TextEditingController(text: _plain(_quantity!));
 
-  static String _plain(double q) =>
-      q == q.roundToDouble() ? '${q.round()}' : q.toStringAsFixed(2);
+  static String _plain(double q) => q == q.roundToDouble()
+      ? '${q.round()}'
+      : q.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
 
   List<PortionUnit> get _units => {
     for (final s in widget.food.servings) s.unit,
@@ -53,8 +56,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
     PortionUnit.gram,
   }.toList();
 
-  Portion? get _portion {
-    final q = _quantity;
+  Portion? _resolve(double? q) {
     if (q == null || q <= 0) return null;
     // Keep the weight of a saved entry while its amount is unchanged.
     if (q == widget.initial.quantity && _unit == widget.initial.unit) {
@@ -77,115 +79,183 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, food = widget.food, p = _portion;
+    final l = context.l, food = widget.food, p = _resolve(_quantity);
     final n = p == null ? null : calculate(food, p.grams, fat: _fat);
     final favourites = ref.watch(favouritesProvider).value ?? const <String>{};
     final starred = favourites.contains(food.id);
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        0,
-        16,
-        16 + MediaQuery.viewInsetsOf(context).bottom,
-      ),
+    final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(food.title, style: context.text.titleLarge),
-                    Text(l.source(food.source), style: context.text.bodySmall),
-                  ],
-                ),
-              ),
-              IconButton(
-                tooltip: starred ? l.removeFavourite : l.addFavourite,
-                onPressed: () =>
-                    ref.read(foodsProvider).setFavourite(food.id, on: !starred),
-                icon: Icon(starred ? Icons.star : Icons.star_border),
-              ),
-            ],
-          ),
-          Row(
-            spacing: 12,
-            children: [
-              SizedBox(
-                width: 110,
-                child: TextField(
-                  controller: _field,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-                    LengthLimitingTextInputFormatter(7),
-                  ],
-                  decoration: InputDecoration(labelText: l.amount),
-                  onChanged: (t) => setState(
-                    () => _quantity = double.tryParse(t.replaceAll(',', '.')),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final u in _units)
-                      ChoiceChip(
-                        label: Text(l.unit(u, _quantity ?? 1)),
-                        selected: u == _unit,
-                        onSelected: (_) {
-                          _unit = u;
-                          _set(u.isWeight ? 100 : 1);
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 4,
+                          children: [
+                            Semantics(
+                              header: true,
+                              child: Text(
+                                food.title,
+                                style: context.text.headlineSmall,
+                              ),
+                            ),
+                            Text(
+                              l.source(food.source),
+                              style: context.text.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      CircleButton(
+                        icon: starred
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
+                        label: starred ? l.removeFavourite : l.addFavourite,
+                        onTap: () {
+                          Feel.select();
+                          ref
+                              .read(foodsProvider)
+                              .setFavourite(food.id, on: !starred);
                         },
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  AmountStepper(
+                    quantity: _quantity ?? 0,
+                    unit: _unit,
+                    of: food.title,
+                    onChanged: (q) {
+                      if (_resolve(q) == null) return false;
+                      _set(q);
+                      return true;
+                    },
+                    child: Semantics(
+                      label: l.amount,
+                      child: TextField(
+                        controller: _field,
+                        textAlign: TextAlign.center,
+                        style: context.text.headlineMedium,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+                          LengthLimitingTextInputFormatter(7),
+                        ],
+                        decoration: const InputDecoration(
+                          isDense: true,
+                          filled: false,
+                          contentPadding: EdgeInsets.symmetric(vertical: 14),
+                          focusedBorder: InputBorder.none,
+                        ),
+                        onTap: () => _field.selection = TextSelection(
+                          baseOffset: 0,
+                          extentOffset: _field.text.length,
+                        ),
+                        onChanged: (t) => setState(
+                          () => _quantity = double.tryParse(
+                            t.replaceAll(',', '.'),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    children: [
+                      for (final u in _units)
+                        ChoiceChip(
+                          label: Text(l.unit(u, _quantity ?? 1)),
+                          selected: u == _unit,
+                          onSelected: (_) {
+                            if (u == _unit) return;
+                            Feel.select();
+                            // The same food in another measure, not another
+                            // amount of it.
+                            final grams = p?.grams;
+                            _unit = u;
+                            final one = Portion.resolve(
+                              1,
+                              u,
+                              food.servings,
+                            ).grams;
+                            _set(
+                              u.isWeight
+                                  ? (grams ?? 100).roundToDouble()
+                                  : grams == null
+                                  ? 1
+                                  : ((grams / one * 4).round() / 4).clamp(
+                                      0.25,
+                                      20,
+                                    ),
+                            );
+                          },
+                        ),
+                    ],
+                  ),
+                  if (food.cookedInFat) ...[
+                    const SizedBox(height: 16),
+                    FatPicker(
+                      value: _fat!,
+                      onChanged: (f) => setState(() => _fat = f),
+                    ),
                   ],
-                ),
+                  const SizedBox(height: 20),
+                  if (n == null)
+                    AskBox(child: Text(l.amountInvalid))
+                  else
+                    CloudCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: 16,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: hide
+                                    ? const SizedBox.shrink()
+                                    : CountTo(
+                                        n.kcal,
+                                        format: (v) => l.kcal(fmt(v)),
+                                        style: context.text.headlineMedium,
+                                      ),
+                              ),
+                              Text(
+                                '${fmt(p!.grams)} g',
+                                style: context.text.titleMedium,
+                              ),
+                            ],
+                          ),
+                          if (!hide) MacroRow(n),
+                        ],
+                      ),
+                    ),
+                ],
               ),
-            ],
-          ),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final s
-                  in _unit.isWeight
-                      ? const [50.0, 100.0, 150.0, 200.0, 250.0]
-                      : portionSteps)
-                ActionChip(
-                  label: Text(formatQuantity(s)),
-                  onPressed: () => _set(s),
-                ),
-            ],
-          ),
-          if (food.cookedInFat)
-            FatPicker(value: _fat!, onChanged: (f) => setState(() => _fat = f)),
-          if (n == null)
-            Text(l.amountInvalid)
-          else ...[
-            Text(
-              [
-                '${fmt(p!.grams)} g',
-                if (!ref.watch(settingsProvider).hideNumbers)
-                  l.kcal(fmt(n.kcal)),
-              ].join(' · '),
-              style: context.text.titleMedium,
             ),
-            WithNumbers(child: MacroRow(n)),
-          ],
-          FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
+          ),
+          BottomAction(
+            child: FilledButton(
+              onPressed: p == null
+                  ? null
+                  : () => Navigator.pop(context, (p, _fat)),
+              child: Text(widget.action ?? l.add),
             ),
-            onPressed: p == null
-                ? null
-                : () => Navigator.pop(context, (p, _fat)),
-            child: Text(widget.action ?? l.add),
           ),
         ],
       ),
@@ -205,17 +275,11 @@ class FatPicker extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 8,
     children: [
-      Text(context.l.fatQuestion),
-      Wrap(
-        spacing: 8,
-        children: [
-          for (final f in FatLevel.values)
-            ChoiceChip(
-              label: Text(context.l.fat(f)),
-              selected: f == value,
-              onSelected: (_) => onChanged(f),
-            ),
-        ],
+      Text(context.l.fatQuestion, style: context.text.labelMedium),
+      Segments<FatLevel>(
+        options: [for (final f in FatLevel.values) (f, context.l.fat(f))],
+        value: value,
+        onChanged: onChanged,
       ),
     ],
   );

@@ -51,6 +51,17 @@ void main() {
     // The unknown food comes first.
     expect(d.items.first.food, isNull);
     expect(d.canSave, isFalse);
+    // The diary keeps the order in which the foods were said.
+    final known = d.copyWith(
+      items: [
+        for (final i in d.items.reversed)
+          if (i.food != null) i,
+      ],
+    );
+    expect(
+      [for (final e in known.toMeal().entries) e.foodId],
+      ['recipe:idli', 'recipe:sambar'],
+    );
     final idli = d.items.firstWhere((i) => i.food?.id == 'recipe:idli');
     expect(idli.portion.grams, 80);
     expect(idli.doubts, isEmpty);

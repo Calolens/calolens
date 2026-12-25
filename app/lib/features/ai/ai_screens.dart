@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/motion.dart';
 import '../../core/secrets.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
+import '../../widgets/surfaces.dart';
 import '../log/ai_failure.dart';
 
 /// Pick who analyses meals, or stay offline.
@@ -21,44 +23,78 @@ class AiProvidersScreen extends ConsumerWidget {
     final l = context.l;
     final active = ref.watch(settingsProvider.select((s) => s.providerId));
     final setups = ref.watch(providerSetupsProvider).value;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.aiTitle)),
-      body: PageBody(
-        children: [
-          Text(l.aiIntro),
-          const SizedBox(height: 16),
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final v in AiVendor.values)
-                  ListTile(
-                    title: Text(vendorName(l, v)),
-                    subtitle: Text(vendorNote(l, v)),
-                    isThreeLine: true,
-                    trailing: active == v.name && (setups?[v]?.ready ?? false)
-                        ? Icon(
-                            Icons.check_circle,
+    return AppPage(
+      title: l.aiTitle,
+      children: [
+        Text(l.aiIntro, style: context.text.bodyMedium),
+        const SizedBox(height: 16),
+        for (final v in AiVendor.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: MergeSemantics(
+              child: Semantics(
+                button: true,
+                child: CloudCard(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
+                  onTap: () => context.push('/ai/${v.name}'),
+                  child: Row(
+                    spacing: 12,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 4,
+                          children: [
+                            Text(
+                              vendorName(l, v),
+                              style: context.text.titleMedium,
+                            ),
+                            Text(
+                              vendorNote(l, v),
+                              style: context.text.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (active == v.name && (setups?[v]?.ready ?? false))
+                        Semantics(
+                          label: l.inUse,
+                          child: IconDisc(
+                            Icons.check_rounded,
+                            size: 32,
                             color: context.colors.primary,
-                            semanticLabel: l.inUse,
-                          )
-                        : const Icon(Icons.chevron_right),
-                    onTap: () => context.push('/ai/${v.name}'),
+                            ink: context.colors.onPrimary,
+                          ),
+                        )
+                      else
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                    ],
                   ),
-              ],
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 16),
+        const SizedBox(height: 6),
+        if (active == null)
+          Text(
+            l.offlineNow,
+            textAlign: TextAlign.center,
+            style: context.text.bodySmall,
+          )
+        else
           OutlinedButton(
-            onPressed: active == null
-                ? null
-                : () => ref
-                      .read(settingsProvider.notifier)
-                      .change((s) => s.copyWith(providerId: () => null)),
-            child: Text(active == null ? l.offlineNow : l.goOffline),
+            onPressed: () {
+              Feel.select();
+              ref
+                  .read(settingsProvider.notifier)
+                  .change((s) => s.copyWith(providerId: () => null));
+            },
+            child: Text(l.goOffline),
           ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -199,6 +235,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           .read(settingsProvider.notifier)
           .change((s) => s.copyWith(providerId: () => _v.name));
       _key.clear();
+      Feel.success();
       if (!mounted) return;
       showMessage(context, l.providerReady(name));
       context.pop();
@@ -216,149 +253,155 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   Widget build(BuildContext context) {
     final l = context.l, name = vendorName(l, _v);
     final setup = ref.watch(providerSetupsProvider).value?[_v];
-    if (setup == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
+    if (setup == null) return AppPage(title: name);
     _load(setup);
     final links = _links[_v];
-    return Scaffold(
-      appBar: AppBar(title: Text(name)),
-      body: PageBody(
-        children: [
-          Text(l.whatIsSent, style: context.text.titleMedium),
-          const SizedBox(height: 8),
-          for (final t in [
-            l.sendsPhoto,
-            if (_v != AiVendor.anthropic) l.sendsVoice,
-            l.sendsNumbers,
-            l.neverSends,
-          ])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('•  '),
-                  Expanded(child: Text(t)),
-                ],
-              ),
-            ),
-          const SizedBox(height: 8),
-          AskBox(child: Text(_dataNote(l, _v))),
-          if (links != null)
-            Wrap(
-              children: [
-                TextButton(
-                  onPressed: () => _open(links.$1),
-                  child: Text(l.getKey),
-                ),
-                TextButton(
-                  onPressed: () => _open(links.$2),
-                  child: Text(l.readPrivacyPolicy),
-                ),
-              ],
-            ),
-          const SizedBox(height: 12),
-          if (_v == AiVendor.custom) ...[
-            TextField(
-              controller: _url,
-              keyboardType: TextInputType.url,
-              autocorrect: false,
-              decoration: InputDecoration(
-                labelText: l.serverAddress,
-                hintText: 'https://ai.example.org/v1',
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          TextField(
-            controller: _key,
-            obscureText: true,
-            autocorrect: false,
-            enableSuggestions: false,
-            keyboardType: TextInputType.visiblePassword,
-            decoration: InputDecoration(
-              labelText: _v == AiVendor.custom ? l.apiKeyOptional : l.apiKey,
-              helperText: setup.hasKey ? l.keySaved : l.keyStored,
-              helperMaxLines: 2,
-            ),
-          ),
-          const SizedBox(height: 8),
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            shape: const Border(),
-            initiallyExpanded: _v == AiVendor.custom,
-            title: Text(l.models),
-            subtitle: Text(l.modelsHelp),
+    return AppPage(
+      title: name,
+      action: FilledButton(
+        onPressed: _agreed && _adult && !_busy ? () => _use(setup) : null,
+        child: BusyLabel(_busy ? l.checkingKey : l.checkAndUse, busy: _busy),
+      ),
+      children: [
+        CloudCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 14,
             children: [
-              for (final j in _jobs)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: TextField(
-                    controller: _models[j],
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: switch (j) {
-                        AiJob.photo => l.jobPhoto,
-                        AiJob.text => l.jobText,
-                        AiJob.photoDecision => l.jobPhotoDecision,
-                        AiJob.textDecision => l.jobTextDecision,
-                        AiJob.summary => l.jobSummary,
-                        AiJob.speech => l.jobSpeech,
-                        AiJob.voice => l.jobVoice,
-                      },
-                    ),
-                  ),
+              Text(l.whatIsSent, style: context.text.titleMedium),
+              for (final (icon, t) in [
+                (Icons.photo_outlined, l.sendsPhoto),
+                if (_v != AiVendor.anthropic)
+                  (Icons.mic_none_rounded, l.sendsVoice),
+                (Icons.notes_rounded, l.sendsNumbers),
+                (Icons.lock_outline_rounded, l.neverSends),
+              ])
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 12,
+                  children: [
+                    Icon(icon, size: 20),
+                    Expanded(child: Text(t, style: context.text.bodyMedium)),
+                  ],
                 ),
-              const SizedBox(height: 12),
             ],
           ),
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _adult,
-            onChanged: (v) => setState(() => _adult = v!),
-            title: Text(l.adultConfirm),
+        ),
+        const SizedBox(height: 12),
+        AskBox(child: Text(_dataNote(l, _v))),
+        if (links != null) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => _open(links.$1),
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: Text(l.getKey),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => _open(links.$2),
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: Text(l.readPrivacyPolicy),
+              ),
+            ],
           ),
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _agreed,
-            onChanged: (v) => setState(() => _agreed = v!),
-            title: Text(l.consent(name)),
-          ),
-          if (_problem != null) ...[
-            const SizedBox(height: 8),
-            AskBox(child: Text(_problem!)),
-          ],
-          if (_error != null) ...[
-            const SizedBox(height: 8),
-            AiFailure(error: _error!, provider: name),
-          ],
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _agreed && _adult && !_busy ? () => _use(setup) : null,
-            child: Text(_busy ? l.checkingKey : l.checkAndUse),
-          ),
-          if (setup.hasKey || setup.consented) ...[
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _busy
-                  ? null
-                  : () async {
-                      await ref
-                          .read(providerSetupsProvider.notifier)
-                          .forget(_v);
-                      if (context.mounted) {
-                        showMessage(context, l.keyRemoved);
-                        context.pop();
-                      }
-                    },
-              child: Text(l.removeKey),
-            ),
-          ],
         ],
-      ),
+        const SizedBox(height: 16),
+        if (_v == AiVendor.custom) ...[
+          TextField(
+            controller: _url,
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            decoration: InputDecoration(
+              labelText: l.serverAddress,
+              hintText: 'https://ai.example.org/v1',
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+        TextField(
+          controller: _key,
+          obscureText: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          keyboardType: TextInputType.visiblePassword,
+          decoration: InputDecoration(
+            labelText: _v == AiVendor.custom ? l.apiKeyOptional : l.apiKey,
+            helperText: setup.hasKey ? l.keySaved : l.keyStored,
+            helperMaxLines: 2,
+          ),
+        ),
+        const SizedBox(height: 8),
+        ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+          shape: const Border(),
+          collapsedShape: const Border(),
+          initiallyExpanded: _v == AiVendor.custom,
+          title: Text(l.models),
+          subtitle: Text(l.modelsHelp),
+          children: [
+            for (final j in _jobs)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: TextField(
+                  controller: _models[j],
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    labelText: switch (j) {
+                      AiJob.photo => l.jobPhoto,
+                      AiJob.text => l.jobText,
+                      AiJob.photoDecision => l.jobPhotoDecision,
+                      AiJob.textDecision => l.jobTextDecision,
+                      AiJob.summary => l.jobSummary,
+                      AiJob.speech => l.jobSpeech,
+                      AiJob.voice => l.jobVoice,
+                    },
+                  ),
+                ),
+              ),
+            const SizedBox(height: 12),
+          ],
+        ),
+        for (final (value, set, label) in [
+          (_adult, (bool v) => _adult = v, l.adultConfirm),
+          (_agreed, (bool v) => _agreed = v, l.consent(name)),
+        ])
+          CheckboxListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+            controlAffinity: ListTileControlAffinity.leading,
+            value: value,
+            onChanged: (v) {
+              Feel.select();
+              setState(() => set(v!));
+            },
+            title: Text(label),
+          ),
+        if (_problem != null) ...[
+          const SizedBox(height: 8),
+          AskBox(child: Text(_problem!)),
+        ],
+        if (_error != null) ...[
+          const SizedBox(height: 8),
+          AiFailure(error: _error!, provider: name),
+        ],
+        if (setup.hasKey || setup.consented) ...[
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () async {
+                    await ref.read(providerSetupsProvider.notifier).forget(_v);
+                    if (context.mounted) {
+                      showMessage(context, l.keyRemoved);
+                      context.pop();
+                    }
+                  },
+            child: Text(l.removeKey),
+          ),
+        ],
+      ],
     );
   }
 

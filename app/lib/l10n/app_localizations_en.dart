@@ -222,12 +222,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryAgain => 'Try again';
 
   @override
-  String get previousDay => 'Previous day';
-
-  @override
-  String get nextDay => 'Next day';
-
-  @override
   String mealsLogged(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1353,4 +1347,86 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get startOverBody =>
       'The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary.';
+
+  @override
+  String get addMeal => 'Add a meal';
+
+  @override
+  String get addAgain => 'Add again';
+
+  @override
+  String addedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods added',
+      one: '1 food added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addTo(String slot) {
+    return 'Add to $slot';
+  }
+
+  @override
+  String chosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods',
+      one: '1 food',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessOf(String food) {
+    return 'Less $food';
+  }
+
+  @override
+  String moreOf(String food) {
+    return 'More $food';
+  }
+
+  @override
+  String quickAdd(String food) {
+    return 'Add $food';
+  }
+
+  @override
+  String quickRemove(String food) {
+    return 'Take out $food';
+  }
+
+  @override
+  String get chooseDay => 'Choose a day';
+
+  @override
+  String dayLogged(String day) {
+    return '$day, something logged';
+  }
+
+  @override
+  String get setGoalNote => 'See how each day compares';
+
+  @override
+  String get emptyDayTitle => 'What did you eat?';
+
+  @override
+  String get tryExample => 'Try one of these';
+
+  @override
+  String get example1 => '2 idli, sambar and filter coffee';
+
+  @override
+  String get example2 => '1 katori dal, 2 roti and curd';
+
+  @override
+  String get example3 => 'Chicken biryani, half a plate';
+
+  @override
+  String get allSet => 'Everything is matched. Save, or change an amount.';
 }

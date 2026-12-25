@@ -9,6 +9,7 @@ import '../features/food/custom_food_screen.dart';
 import '../features/food/search_screen.dart';
 import '../features/goals/goal_screen.dart';
 import '../features/log/draft.dart';
+import '../features/log/log_actions.dart';
 import '../features/log/photo_screen.dart';
 import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
@@ -17,6 +18,7 @@ import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
+import '../widgets/capsule_nav.dart';
 import 'diary.dart';
 import 'state.dart';
 import 'text.dart';
@@ -28,8 +30,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: ref.read(settingsProvider).onboarded ? '/' : '/welcome',
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         builder: (_, _, shell) => _Tabs(shell),
+        navigatorContainerBuilder: (_, shell, children) =>
+            FadeTabs(index: shell.currentIndex, children: children),
         branches: [
           for (final (path, screen) in [
             ('/', const TodayScreen()),
@@ -67,6 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => SearchScreen(
           query: s.uri.queryParameters['q'] ?? '',
           foodOnly: s.uri.queryParameters['food'] == '1',
+          slot: slot(s),
         ),
       ),
       GoRoute(path: '/barcode', builder: (_, _) => const BarcodeScreen()),
@@ -100,36 +105,26 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class _Tabs extends StatelessWidget {
+class _Tabs extends ConsumerWidget {
   const _Tabs(this.shell);
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     return Scaffold(
+      extendBody: true,
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
+      bottomNavigationBar: CapsuleNav(
+        index: shell.currentIndex,
+        onSelect: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.today_outlined),
-            selectedIcon: const Icon(Icons.today),
-            label: l.diary,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.bar_chart_outlined),
-            selectedIcon: const Icon(Icons.bar_chart),
-            label: l.trends,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: l.settings,
-          ),
+        onAdd: () => showLogActions(context, ref),
+        items: [
+          (Icons.today_outlined, Icons.today_rounded, l.diary),
+          (Icons.bar_chart_rounded, Icons.bar_chart_rounded, l.trends),
+          (Icons.settings_outlined, Icons.settings_rounded, l.settings),
         ],
       ),
     );
