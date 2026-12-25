@@ -12,6 +12,7 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../quick_match/quick_match_card.dart';
 
 const appVersion = '0.1.0';
 
@@ -83,6 +84,8 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ]),
+          const SizedBox(height: 16),
+          const QuickMatchCard(),
           SectionTitle(l.foodISeeMost),
           Wrap(
             spacing: 8,
@@ -264,6 +267,7 @@ class SourcesScreen extends ConsumerWidget {
             ('USDA FoodData Central', l.usdaBody),
             (l.recipesTitle, l.recipesBody),
             ('Open Food Facts', l.offBody),
+            (l.quickMatch, l.quickMatchSource),
           ]) ...[SectionTitle(title), Text(body)],
           SectionTitle(l.rangesTitle),
           Text(l.rangesBody),

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the bundled food database.
 
-    python3 build.py --usda DIR --out ../../app/assets/food/core.sqlite
+    python3 build.py --usda DIR --version 2026.12 --out ../../app/assets/food/core.sqlite
 
 DIR holds the unzipped USDA FoodData Central JSON files (see sources/fetch.py).
 The output holds only public domain data: USDA FoodData Central (CC0) and the
@@ -9,6 +9,7 @@ project's own recipes, whose nutrients are calculated from USDA ingredients.
 """
 
 import argparse
+import hashlib
 import json
 import pathlib
 import sqlite3
@@ -312,7 +313,11 @@ def main():
         dishes, kept, dropped = build(a.usda, a.out, version=a.version)
     except BuildError as e:
         sys.exit(f"Build stopped: {e}")
-    size = pathlib.Path(a.out).stat().st_size / 1e6
+    out = pathlib.Path(a.out)
+    # The app checks this before it opens the file.
+    manifest = {"version": a.version, "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+    out.with_name("manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    size = out.stat().st_size / 1e6
     print(f"{len(dishes)} dishes, {len(kept)} USDA foods, {len(dropped)} dropped, {size:.1f} MB")
     for d in sorted(dishes, key=lambda d: -d["kcal"]):
         s = d["servings"][0]

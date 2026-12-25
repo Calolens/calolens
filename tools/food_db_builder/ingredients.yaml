@@ -11,7 +11,7 @@ moong_dal: {usda: "Mung beans, mature seeds, raw"}
 chickpeas: {usda: "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"}
 besan: {usda: "Chickpea flour (besan)"}
 rajma: {usda: "Beans, kidney, red, mature seeds, raw"}
-atta: {usda: "Wheat flour, whole-grain"}
+atta: {usda: "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"}
 maida: {usda: "Wheat flour, white, all-purpose, unenriched"}
 semolina: {usda: "Semolina, unenriched"}
 oil: {usda: "Oil, sunflower, linoleic, (approx. 65%)", fat: true, note: "Sunflower oil stands for any vegetable oil"}

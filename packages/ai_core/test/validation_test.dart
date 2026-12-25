@@ -116,6 +116,18 @@ Here you go:
     });
   });
 
+  test('summaries: JSON, plain text, and the wrong language', () {
+    expect(parseSummary('{"summary": "Idli and sambar."}'), 'Idli and sambar.');
+    expect(parseSummary(' Idli and sambar. '), 'Idli and sambar.');
+    expect(
+      () => parseSummary('{"summary": "..."}'),
+      throwsA(isA<AiException>()),
+    );
+    expect(summaryIsInLanguage('ഇഡ്ഡലി, 200 kcal ഊർജ്ജം', 'Malayalam'), isTrue);
+    expect(summaryIsInLanguage('You had idli, 200 kcal', 'Tamil'), isFalse);
+    expect(summaryIsInLanguage('You had idli, 200 kcal', 'English'), isTrue);
+  });
+
   group('summaryKeepsNumbers', () {
     const facts = 'Energy 412 kcal. Protein 11.5 g. Day so far 1,240 kcal.';
     test('accepts given numbers in any script', () {

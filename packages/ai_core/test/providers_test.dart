@@ -72,7 +72,7 @@ void main() {
       ).fromText('2 idli', const AnalysisContext());
       expect(r.value.items, hasLength(1));
       expect(r.usage.inputTokens, 20);
-      expect(h.json(0)['model'], 'sarvam-105b');
+      expect(h.json(0)['model'], 'gemma4');
     });
 
     test('gives up after two unusable replies', () async {
@@ -137,7 +137,11 @@ void main() {
       });
       await p.decide('state', qs, image: photo);
       expect(h.json(1)['model'], 'clef');
-      expect(h.json(1)['images'], isNotEmpty);
+      // Sarvam refuses bare base64.
+      expect(
+        (h.json(1)['images']! as List).single,
+        startsWith('data:image/jpeg;base64,'),
+      );
     });
 
     test('transcribes with food terms and returns speech audio', () async {

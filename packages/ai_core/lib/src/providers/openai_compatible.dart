@@ -198,23 +198,25 @@ class OpenAiCompatibleProvider extends AiProvider {
   );
 
   @override
-  Future<AiResult<String>> summarise(String facts, String language) async {
-    final (text, usage) = await chat(
+  Future<AiResult<String>> summarise(String facts, String language) => askTwice(
+    () => chat(
       job: AiJob.summary,
       system: summaryPrompt.replaceAll('{language}', language),
       user: facts,
+      schema: ('summary', summarySchema),
       maxTokens: 3000,
-    );
-    return AiResult(text.trim(), usage);
-  }
+    ),
+    parseSummary,
+  );
 
   @override
   Future<AiResult<NutrientEstimate>> estimate(String food) => askTwice(
     () => chat(
       job: AiJob.text,
       system:
-          '$estimatePrompt\nReply with one JSON object with the keys known, '
-          'kcal, protein_g, carbs_g, fat_g, fiber_g and typical_serving_g.',
+          '$estimatePrompt\nReply with one JSON object with the keys description, '
+          'known, typical_serving_g, protein_g, carbs_g, fat_g, fiber_g and '
+          'kcal.',
       user: 'Food: """$food"""',
       schema: ('nutrient_estimate', estimateSchema),
     ),

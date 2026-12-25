@@ -155,14 +155,15 @@ class AnthropicProvider extends AiProvider {
   );
 
   @override
-  Future<AiResult<String>> summarise(String facts, String language) async {
-    final (text, usage) = await _ask(
+  Future<AiResult<String>> summarise(String facts, String language) => askTwice(
+    () => _ask(
       job: AiJob.summary,
       system: summaryPrompt.replaceAll('{language}', language),
       user: facts,
-    );
-    return AiResult(text.trim(), usage);
-  }
+      schema: summarySchema,
+    ),
+    parseSummary,
+  );
 
   @override
   Future<AiResult<NutrientEstimate>> estimate(String food) => askTwice(
