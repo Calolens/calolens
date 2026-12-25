@@ -227,7 +227,12 @@ Future<String> openBackup(Uint8List file, String passphrase) async {
     throw const BackupException(BackupProblem.notABackup);
   }
   // A crafted file must not be able to use up the phone's memory or battery.
-  if (memory < 8 || memory > 65536 || passes < 1 || passes > 10) {
+  if (memory < 8 ||
+      memory > 65536 ||
+      passes < 1 ||
+      passes > 10 ||
+      salt.length != 16 ||
+      nonce.length != 12) {
     throw const BackupException(BackupProblem.notABackup);
   }
   final List<int> clear;
