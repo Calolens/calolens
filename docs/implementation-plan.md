@@ -49,7 +49,7 @@ Stack: Flutter 3.50.4, Riverpod, go_router, Drift with FTS5, dio, `flutter_secur
 ## Git and release
 
 1. **`main`:** first commit with your design doc unchanged (`docs/system-design.md`), this plan (`docs/implementation-plan.md`), README, AGPL-3.0 licence and `.gitignore`. A PR needs a base to compare against.
-2. **`claude/epic-shannon-m4nqdt`:** all app work, one commit and push per checkpoint, then a PR to `main`. I do not merge it.
+2. **Work branch:** all app work, one commit and push per checkpoint, then a PR to `main`. I do not merge it.
 3. **GitHub Release `v0.1.0`**, marked pre-release, from the tested PR commit: arm64 and universal APKs with SHA-256 checksums. If uploads are blocked here, a tag-triggered workflow builds and attaches them, and I re-test that APK.
 
 ## Checkpoints

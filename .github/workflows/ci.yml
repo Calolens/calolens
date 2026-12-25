@@ -3,12 +3,14 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The release workflow runs the tests too.
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -39,6 +41,8 @@ jobs:
           python3 -m pytest -q
 
   android:
+    # The release workflow builds its own APKs.
+    if: github.workflow != 'Release'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -51,6 +55,6 @@ jobs:
         run: |
           git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      # Debug signed, to prove that the app builds. Releases are signed by hand.
+      # Debug signed, to prove that the app builds. See release.yml for releases.
       - run: flutter build apk --release --target-platform android-arm64
         working-directory: app
