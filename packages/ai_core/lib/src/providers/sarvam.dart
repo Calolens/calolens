@@ -23,17 +23,19 @@ class SarvamProvider extends OpenAiCompatibleProvider {
          modelsPath: 'v2/models',
        );
 
+  /// Gemma 4 reads meals and writes summaries because it did better than
+  /// Sarvam 105B in our checks. See docs/model-checks.md.
   static const defaultModels = {
     AiJob.photo: 'gemma4',
-    AiJob.text: 'sarvam-105b',
+    AiJob.text: 'gemma4',
     AiJob.photoDecision: 'clef',
     AiJob.textDecision: 'sarvam-prism',
-    AiJob.summary: 'sarvam-105b',
+    AiJob.summary: 'gemma4',
     AiJob.speech: 'saaras:v4',
     AiJob.voice: 'bulbul:v4-flash',
   };
 
-  /// Languages that Sarvam 105B, Prism and Bulbul cover, by BCP-47 code.
+  /// Languages that both the summary and voice models cover, by BCP-47 code.
   static const summaryLanguages = {
     'en-IN': 'English',
     'hi-IN': 'Hindi',
@@ -63,7 +65,7 @@ class SarvamProvider extends OpenAiCompatibleProvider {
       'model': model,
       'state': state,
       'questions': {for (final q in questions) q.id: _question(q)},
-      if (image != null) 'images': [image.base64],
+      if (image != null) 'images': [image.dataUrl],
     });
     final answers = r['answers'];
     if (answers is! Map) {

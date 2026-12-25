@@ -807,6 +807,50 @@
   "useSarvam": "Use Sarvam AI",
   "chooseOther": "Choose another provider",
   "continueOffline": "Continue offline",
+  "quickMatch": "Quick match",
+  "quickMatchBody": "Suggests dishes from a photo on this phone, without AI provider and without internet. You choose the right one and the amount.",
+  "quickMatchGet": "Download ({mb} MB)",
+  "@quickMatchGet": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "quickMatchAskTitle": "Download {mb} MB?",
+  "@quickMatchAskTitle": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "quickMatchAskBody": "The file comes from Hugging Face and takes the same space on your phone. Use Wi-Fi if your data is limited.",
+  "quickMatchFailed": "The download stopped. It continues where it left off.",
+  "quickMatchRemove": "Remove from this phone ({mb} MB)",
+  "@quickMatchRemove": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "quickMatchUse": "Suggest on this phone",
+  "quickMatchPick": "Which one is it?",
+  "quickMatchBroken": "Quick match did not work on this phone. Search for the food instead.",
+  "quickMatchSource": "Photo suggestions use SigLIP 2 by Google, converted for phones by litert-community, under the Apache 2.0 licence.",
+  "download": "Download",
+  "downloaded": "{percent}% of {mb} MB",
+  "@downloaded": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
   "startFailedTitle": "Your diary did not open",
   "startFailed": "Something went wrong while opening the app's data. Your diary has not been changed.",
   "startKeyLost": "The key that unlocks your diary is missing or does not fit. Restarting the phone sometimes helps. Your diary file has not been changed.",

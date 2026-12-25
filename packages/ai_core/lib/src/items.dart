@@ -194,26 +194,30 @@ class NutrientEstimate {
   final double servingGrams;
 }
 
+// The order matters: models fill the fields in turn, and describing the food
+// first makes the numbers after it better.
 const estimateSchema = <String, Object?>{
   'type': 'object',
   'additionalProperties': false,
   'required': [
+    'description',
     'known',
-    'kcal',
+    'typical_serving_g',
     'protein_g',
     'carbs_g',
     'fat_g',
     'fiber_g',
-    'typical_serving_g',
+    'kcal',
   ],
   'properties': {
+    'description': {'type': 'string'},
     'known': {'type': 'boolean'},
-    'kcal': {'type': 'number'},
+    'typical_serving_g': {'type': 'number'},
     'protein_g': {'type': 'number'},
     'carbs_g': {'type': 'number'},
     'fat_g': {'type': 'number'},
     'fiber_g': _nullableNumber,
-    'typical_serving_g': {'type': 'number'},
+    'kcal': {'type': 'number'},
   },
 };
 
@@ -252,4 +256,25 @@ NutrientEstimate parseEstimate(String text) {
     AiErrorKind.badResponse,
     'The estimate did not add up',
   );
+}
+
+/// A fixed reply shape also stops reasoning models from spending the whole
+/// reply on thinking.
+const summarySchema = <String, Object?>{
+  'type': 'object',
+  'additionalProperties': false,
+  'required': ['summary'],
+  'properties': {
+    'summary': {'type': 'string'},
+  },
+};
+
+/// Accepts plain text too, for servers without structured output.
+String parseSummary(String text) {
+  final t = text.trim();
+  final s = t.contains('{') ? extractJson(t)['summary'] : t;
+  if (s is! String || s.trim().length < 10) {
+    throw const AiException(AiErrorKind.badResponse, 'The summary was empty');
+  }
+  return s.trim();
 }

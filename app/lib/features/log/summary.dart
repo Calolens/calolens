@@ -26,13 +26,20 @@ String summaryFacts(
       'Do not mention any numbers, calories or goals.'
     else ...[
       'This meal: ${_line(n)}',
-      'Day so far: ${_line(dayTotal)}',
+      // The comparison is worked out here. Models get it wrong.
       if (goal != null)
-        'Daily goal: ${fmt(goal.kcal)} kcal, protein ${fmt(goal.protein)} g, '
-            'carbohydrate ${fmt(goal.carbs)} g, fat ${fmt(goal.fat)} g',
+        'The day so far: ${fmt(dayTotal.kcal)} kcal. '
+            '${_compare(dayTotal.kcal.round(), goal.kcal.round())}'
+      else
+        'The day so far: ${fmt(dayTotal.kcal)} kcal.',
     ],
   ].join('\n');
 }
+
+String _compare(int day, int goal) => day == goal
+    ? 'That is the daily goal of $goal kcal.'
+    : 'That is ${(day - goal).abs()} kcal ${day < goal ? 'below' : 'above'} '
+          'the daily goal of $goal kcal.';
 
 String _line(Nutrients n) => [
   '${fmt(n.kcal)} kcal',
@@ -91,18 +98,19 @@ class Summaries {
       goal: await diary.watchGoal(day).first,
       hideNumbers: hide,
     );
+    final language =
+        SarvamProvider.summaryLanguages[settings.language] ?? 'English';
     try {
       final (r, _) = await _ref
           .read(aiLogProvider)
           .run(
             ai.provider.id,
             'summary',
-            () => ai.provider.summarise(
-              facts,
-              SarvamProvider.summaryLanguages[settings.language] ?? 'English',
-            ),
+            () => ai.provider.summarise(facts, language),
           );
-      if (r.value.length > 900 || !summaryKeepsNumbers(r.value, facts)) {
+      if (r.value.length > 900 ||
+          !summaryKeepsNumbers(r.value, facts) ||
+          !summaryIsInLanguage(r.value, language)) {
         return MealSummary(plain, byAi: false);
       }
       await diary.setSummary(meal.row.id, r.value);

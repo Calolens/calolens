@@ -2095,6 +2095,84 @@ abstract class AppLocalizations {
   /// **'Continue offline'**
   String get continueOffline;
 
+  /// No description provided for @quickMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick match'**
+  String get quickMatch;
+
+  /// No description provided for @quickMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggests dishes from a photo on this phone, without AI provider and without internet. You choose the right one and the amount.'**
+  String get quickMatchBody;
+
+  /// No description provided for @quickMatchGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Download ({mb} MB)'**
+  String quickMatchGet(int mb);
+
+  /// No description provided for @quickMatchAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {mb} MB?'**
+  String quickMatchAskTitle(int mb);
+
+  /// No description provided for @quickMatchAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The file comes from Hugging Face and takes the same space on your phone. Use Wi-Fi if your data is limited.'**
+  String get quickMatchAskBody;
+
+  /// No description provided for @quickMatchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The download stopped. It continues where it left off.'**
+  String get quickMatchFailed;
+
+  /// No description provided for @quickMatchRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this phone ({mb} MB)'**
+  String quickMatchRemove(int mb);
+
+  /// No description provided for @quickMatchUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest on this phone'**
+  String get quickMatchUse;
+
+  /// No description provided for @quickMatchPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is it?'**
+  String get quickMatchPick;
+
+  /// No description provided for @quickMatchBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick match did not work on this phone. Search for the food instead.'**
+  String get quickMatchBroken;
+
+  /// No description provided for @quickMatchSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo suggestions use SigLIP 2 by Google, converted for phones by litert-community, under the Apache 2.0 licence.'**
+  String get quickMatchSource;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of {mb} MB'**
+  String downloaded(int percent, int mb);
+
   /// No description provided for @startFailedTitle.
   ///
   /// In en, this message translates to:

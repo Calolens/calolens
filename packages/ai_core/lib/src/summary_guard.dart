@@ -31,3 +31,29 @@ String _ascii(String s) => String.fromCharCodes([
     else
       r,
 ]);
+
+/// First code point of each script's Unicode block. Each block is 0x80 wide.
+const _scripts = {
+  'Hindi': 0x0900,
+  'Marathi': 0x0900,
+  'Bengali': 0x0980,
+  'Punjabi': 0x0A00,
+  'Gujarati': 0x0A80,
+  'Odia': 0x0B00,
+  'Tamil': 0x0B80,
+  'Telugu': 0x0C00,
+  'Kannada': 0x0C80,
+  'Malayalam': 0x0D00,
+};
+
+/// Whether [summary] is mostly in the script of [language]. Models sometimes
+/// answer in English instead.
+bool summaryIsInLanguage(String summary, String language) {
+  final start = _scripts[language];
+  if (start == null) return true;
+  final native = summary.runes
+      .where((r) => r >= start && r < start + 0x80)
+      .length;
+  final latin = RegExp('[A-Za-z]').allMatches(summary).length;
+  return native > latin;
+}

@@ -1266,6 +1266,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueOffline => 'Continue offline';
 
   @override
+  String get quickMatch => 'Quick match';
+
+  @override
+  String get quickMatchBody =>
+      'Suggests dishes from a photo on this phone, without AI provider and without internet. You choose the right one and the amount.';
+
+  @override
+  String quickMatchGet(int mb) {
+    return 'Download ($mb MB)';
+  }
+
+  @override
+  String quickMatchAskTitle(int mb) {
+    return 'Download $mb MB?';
+  }
+
+  @override
+  String get quickMatchAskBody =>
+      'The file comes from Hugging Face and takes the same space on your phone. Use Wi-Fi if your data is limited.';
+
+  @override
+  String get quickMatchFailed =>
+      'The download stopped. It continues where it left off.';
+
+  @override
+  String quickMatchRemove(int mb) {
+    return 'Remove from this phone ($mb MB)';
+  }
+
+  @override
+  String get quickMatchUse => 'Suggest on this phone';
+
+  @override
+  String get quickMatchPick => 'Which one is it?';
+
+  @override
+  String get quickMatchBroken =>
+      'Quick match did not work on this phone. Search for the food instead.';
+
+  @override
+  String get quickMatchSource =>
+      'Photo suggestions use SigLIP 2 by Google, converted for phones by litert-community, under the Apache 2.0 licence.';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String downloaded(int percent, int mb) {
+    return '$percent% of $mb MB';
+  }
+
+  @override
   String get startFailedTitle => 'Your diary did not open';
 
   @override
