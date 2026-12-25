@@ -1,0 +1,442 @@
+import 'package:ai_core/ai_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:food_core/food_core.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../core/ai_log.dart';
+import '../../core/diary.dart';
+import '../../core/foods.dart';
+import '../../core/state.dart';
+import 'draft.dart';
+
+/// Preselect without asking at or above this probability. A starting value
+/// from the design, to be tuned with weighed test meals.
+const trustThreshold = 0.8;
+
+/// Turns a photo, speech or text into a draft meal.
+///
+/// The AI names foods and answers fixed questions. Matching and all nutrition
+/// maths happen on the phone.
+class MealAnalyser {
+  MealAnalyser(this._foods, this._log, {this.cuisines = const {}});
+
+  final FoodRepository _foods;
+  final AiLog _log;
+  final Set<String> cuisines;
+
+  /// Works without any provider, using fixed rules only.
+  Future<MealDraft> offlineText(
+    String text,
+    DateTime day,
+    MealSlot slot,
+  ) async {
+    final found = [
+      for (final p in parseMealText(text))
+        await _match(
+          MealItem(
+            name: p.name,
+            portionValue: p.quantity,
+            portionUnit: p.unit?.id,
+          ),
+          Origin.text,
+        ),
+    ];
+    return _draft(day, slot, [
+      for (final f in found) f.byRules(),
+    ], heardText: text);
+  }
+
+  Future<MealDraft> aiText(
+    ActiveAi ai,
+    String text,
+    DateTime day,
+    MealSlot slot, {
+    bool spoken = false,
+  }) async {
+    final (r, runId) = await _log.run(
+      ai.provider.id,
+      'text',
+      () => ai.provider.fromText(text, _context(slot, null)),
+    );
+    return _finish(
+      ai,
+      r.value,
+      runId,
+      day,
+      slot,
+      spoken ? Origin.voice : Origin.text,
+      heardText: text,
+    );
+  }
+
+  Future<MealDraft> aiPhoto(
+    ActiveAi ai,
+    ImageInput photo,
+    DateTime day,
+    MealSlot slot, {
+    String? note,
+  }) async {
+    final (r, runId) = await _log.run(
+      ai.provider.id,
+      'photo',
+      () => ai.provider.fromPhoto(photo, _context(slot, note)),
+    );
+    return _finish(
+      ai,
+      r.value,
+      runId,
+      day,
+      slot,
+      Origin.photo,
+      photo: photo,
+      note: note,
+    );
+  }
+
+  AnalysisContext _context(MealSlot slot, String? note) => AnalysisContext(
+    mealSlot: slot.name,
+    note: note,
+    cuisines: [for (final c in cuisines) c.replaceAll('_', ' ')],
+  );
+
+  Future<MealDraft> _finish(
+    ActiveAi ai,
+    MealItems found,
+    String runId,
+    DateTime day,
+    MealSlot slot,
+    Origin origin, {
+    ImageInput? photo,
+    String? heardText,
+    String? note,
+  }) async {
+    final items = [for (final i in found.items) await _match(i, origin)];
+    final questions = [
+      for (final (i, m) in items.indexed) ...m.questions(i),
+      if (photo != null && items.isNotEmpty)
+        const YesNoQuestion(
+          'hidden',
+          'Is a meaningful part of the food hidden under other food or out '
+              'of the photo?',
+        ),
+    ];
+    var answers = const <String, Decision>{}, failed = false;
+    if (questions.isNotEmpty) {
+      try {
+        final (r, _) = await _log.run(
+          ai.provider.id,
+          'decide',
+          () => ai.provider.decide(
+            _state(items, heardText, note),
+            questions,
+            image: photo,
+          ),
+        );
+        answers = {for (final d in r.value) d.questionId: d};
+      } on AiException {
+        // The items are still useful. Fixed rules pick, and the user checks.
+        failed = true;
+      }
+    }
+    final hidden = answers['hidden'];
+    return _draft(
+      day,
+      slot,
+      [
+        for (final (i, m) in items.indexed)
+          m.byDecisions(
+            i,
+            answers,
+            hidden: hidden != null && hidden.probabilities['yes']! >= 0.5,
+          ),
+      ],
+      heardText: heardText,
+      note: note,
+      photo: photo,
+      aiRunId: runId,
+      sentTo: ai.name,
+      decisionsFailed: failed,
+    );
+  }
+
+  static String _state(List<Matched> items, String? text, String? note) => [
+    if (text != null) 'The user said: """$text"""',
+    if (note != null) 'Note from the user: """$note"""',
+    'Foods found in the meal:',
+    for (final (i, m) in items.indexed)
+      '${i + 1}. ${[m.item.name, if (m.item.localName != null) '(${m.item.localName})', if (m.item.components.isNotEmpty) 'with ${m.item.components.join(', ')}', if (m.item.cookingMethod != null) 'cooked: ${m.item.cookingMethod}', if (m.item.estimatedGrams != null) 'about ${m.item.estimatedGrams!.round()} g'].join(' ')}',
+  ].join('\n');
+
+  Future<Matched> _match(MealItem item, Origin origin) async {
+    var best = await _foods.search(item.name, cuisines: cuisines, limit: 6);
+    if (item.localName != null && !(best.firstOrNull?.exact ?? false)) {
+      final local = await _foods.search(
+        item.localName!,
+        cuisines: cuisines,
+        limit: 6,
+      );
+      final byId = <String, FoodMatch>{};
+      for (final m in [...best, ...local]) {
+        final old = byId[m.food.id];
+        if (old == null || m.score > old.score) byId[m.food.id] = m;
+      }
+      best = (byId.values.toList()..sort((a, b) => b.score.compareTo(a.score)))
+          .take(6)
+          .toList();
+    }
+    // One or two letters match too much as the start of a name.
+    if (item.name.trim().length < 3) {
+      best = [
+        for (final m in best)
+          if (m.exact) m,
+      ];
+    }
+    // Two foods with one name cannot be told apart in a question. The first is
+    // the better match, and search still lists both.
+    final names = <String>{};
+    return Matched(item, origin, [
+      for (final m in best)
+        if (names.add(m.food.name.toLowerCase())) m,
+    ]);
+  }
+
+  static MealDraft _draft(
+    DateTime day,
+    MealSlot slot,
+    List<DraftItem> items, {
+    String? heardText,
+    String? note,
+    ImageInput? photo,
+    String? aiRunId,
+    String? sentTo,
+    bool decisionsFailed = false,
+  }) {
+    final e = MealDraft.empty(day, slot);
+    return MealDraft(
+      id: e.id,
+      loggedAt: e.loggedAt,
+      slot: slot,
+      // Least certain first.
+      items: [
+        ...items.where((i) => i.food == null),
+        ...items.where((i) => i.food != null && i.doubts.isNotEmpty),
+        ...items.where((i) => i.food != null && i.doubts.isEmpty),
+      ],
+      heardText: heardText,
+      note: note,
+      photo: photo?.jpeg,
+      aiRunId: aiRunId,
+      sentTo: sentTo,
+      decisionsFailed: decisionsFailed,
+    );
+  }
+}
+
+/// A named item with its database candidates.
+class Matched {
+  Matched(this.item, this.origin, this.matches);
+
+  final MealItem item;
+  final Origin origin;
+  final List<FoodMatch> matches;
+
+  List<Food> get options => [for (final m in matches) m.food];
+
+  PortionUnit? get _unit => PortionUnit.parse(item.portionUnit);
+  bool get _userGaveAmount =>
+      origin != Origin.photo && item.portionValue != null;
+
+  /// The household measure asked about, taken from the likeliest food.
+  PortionUnit get _askUnit {
+    final servings = matches.firstOrNull?.food.servings ?? const [];
+    if (_unit != null && servings.any((s) => s.unit == _unit)) return _unit!;
+    if (servings.isNotEmpty) return servings.first.unit;
+    return _unit ?? PortionUnit.serving;
+  }
+
+  bool get _asksAmount =>
+      origin == Origin.photo &&
+      !_askUnit.isWeight &&
+      (item.portionValue ?? 0) <= portionSteps.last;
+
+  bool get _asksFat => matches.any((m) => m.food.cookedInFat);
+
+  List<Question> questions(int i) => [
+    if (matches.isNotEmpty)
+      ChoiceQuestion(
+        'food_$i',
+        'Which database food is item ${i + 1}, "${item.name}"?',
+        {
+          for (final (n, f) in options.indexed)
+            'c$n':
+                f.name +
+                (f.aliases.isEmpty ? '' : ' (${f.aliases.take(3).join(', ')})'),
+          'none': 'None of these foods',
+        },
+      ),
+    if (_asksAmount)
+      ScoreQuestion(
+        'amount_$i',
+        'How much of item ${i + 1}, "${item.name}", is in the photo?',
+        [for (final s in portionSteps) '${formatQuantity(s)} ${_askUnit.id}'],
+      ),
+    if (_asksFat)
+      ScoreQuestion(
+        'fat_$i',
+        'How much oil, ghee or butter does item ${i + 1}, "${item.name}", '
+            'probably contain?',
+        const [
+          'None',
+          'A little, less than usual for this dish',
+          'The usual amount for this dish',
+          'A lot, more than usual',
+        ],
+      ),
+  ];
+
+  DraftItem byRules() => byDecisions(0, const {});
+
+  DraftItem byDecisions(
+    int i,
+    Map<String, Decision> answers, {
+    bool hidden = false,
+  }) {
+    final doubts = <Doubt>{if (hidden) Doubt.hidden};
+
+    // Food
+    FoodMatch? chosen;
+    double? confidence;
+    final d = answers['food_$i'];
+    if (d != null) {
+      confidence = d.topProbability;
+      if (d.top != 'none') chosen = matches[int.parse(d.top.substring(1))];
+      final sure =
+          confidence >= trustThreshold &&
+          (d.calibrated || (chosen?.exact ?? false));
+      if (!sure) {
+        // The user's own word for a food beats an unsure model. There is
+        // nothing to ask when the model agrees and no other food has the name.
+        final exact = matches.where((m) => m.exact).toList();
+        final settled =
+            origin != Origin.photo &&
+            exact.length == 1 &&
+            exact.single == chosen;
+        if (!settled) doubts.add(Doubt.food);
+        final best = matches.firstOrNull;
+        if (best != null && best.exact) chosen = best;
+      }
+    } else {
+      final top = matches.firstOrNull;
+      if (top != null && top.score >= 0.5) chosen = top;
+      if (!(chosen?.exact ?? false)) doubts.add(Doubt.food);
+    }
+    final food = chosen?.food;
+    final servings = food?.servings ?? const <Serving>[];
+
+    // Amount
+    var portion = _namedPortion(food);
+    final a = answers['amount_$i'];
+    if (a != null) {
+      portion = Portion.resolve(
+        portionSteps[int.parse(a.top)],
+        _askUnit,
+        servings,
+        guess: _unitGuess(_askUnit),
+      );
+      if (!a.calibrated || a.topProbability < trustThreshold) {
+        doubts.add(Doubt.amount);
+      }
+    } else if (origin == Origin.photo || item.portionValue == null) {
+      doubts.add(Doubt.amount);
+    }
+    if (!portion.measured) doubts.add(Doubt.amount);
+    if (!_userGaveAmount && portion.disagreesWith(item.estimatedGrams)) {
+      doubts.add(Doubt.amount);
+    }
+
+    // Oil and ghee
+    FatLevel? fat;
+    if (food?.cookedInFat ?? false) {
+      final f = answers['fat_$i'];
+      fat = f == null ? FatLevel.normal : FatLevel.values[int.parse(f.top)];
+      if (f == null || !f.calibrated || f.topProbability < trustThreshold) {
+        doubts.add(Doubt.fat);
+      }
+    }
+
+    return DraftItem(
+      key: const Uuid().v4(),
+      heard: item.name,
+      food: food,
+      options: options,
+      portion: portion,
+      fat: fat,
+      origin: origin,
+      basis: origin == Origin.photo
+          ? PortionBasis.photo
+          : PortionBasis.typedOrSpoken,
+      doubts: doubts,
+      confidence: confidence,
+      aiFoodId: food?.id,
+      aiGrams: portion.grams,
+    );
+  }
+
+  /// The naming model's weight for one [unit]. A bowl of spice powder weighs
+  /// far less than a usual bowl.
+  double? _unitGuess(PortionUnit unit) {
+    final value = item.portionValue, grams = item.estimatedGrams;
+    if (value == null || value <= 0 || grams == null || unit != _unit) {
+      return null;
+    }
+    return grams / value;
+  }
+
+  /// The amount the user or the naming model gave, or one usual serving.
+  Portion _namedPortion(Food? food) {
+    final servings = food?.servings ?? const <Serving>[];
+    if (item.portionValue != null) {
+      final unit =
+          _unit ??
+          (servings.isEmpty ? PortionUnit.serving : servings.first.unit);
+      final p = Portion.resolve(
+        item.portionValue!,
+        unit,
+        servings,
+        guess: _unitGuess(unit),
+      );
+      if (p.isPlausible) return p;
+    }
+    if (origin == Origin.photo && item.estimatedGrams != null) {
+      return Portion.resolve(
+        item.estimatedGrams!.roundToDouble(),
+        PortionUnit.gram,
+        servings,
+      );
+    }
+    return food?.defaultPortion ??
+        Portion.resolve(1, PortionUnit.serving, servings);
+  }
+}
+
+/// 0.5 as "1/2" and 1.5 as "1 1/2".
+String formatQuantity(double q) {
+  final whole = q.floor(), rest = q - whole;
+  final part = switch (rest) {
+    0.25 => '¼',
+    0.5 => '½',
+    0.75 => '¾',
+    _ => null,
+  };
+  if (rest == 0) return '$whole';
+  if (part != null) return whole == 0 ? part : '$whole$part';
+  return q.toStringAsFixed(q < 10 ? 1 : 0);
+}
+
+final analyserProvider = Provider<MealAnalyser>(
+  (ref) => MealAnalyser(
+    ref.watch(foodsProvider),
+    ref.watch(aiLogProvider),
+    cuisines: ref.watch(settingsProvider.select((s) => s.cuisines)),
+  ),
+);

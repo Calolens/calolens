@@ -1,0 +1,59 @@
+# Maps recipe ingredient keys to USDA FoodData Central foods.
+#
+# `usda` must equal the USDA description exactly. The build stops if a
+# description is missing, so a wrong name can never turn into wrong numbers.
+# `fat: true` marks cooking fat, which drives the oil and ghee question.
+# `note` records any substitution, and is shown in the build report.
+rice: {usda: "Rice, white, long-grain, regular, raw, unenriched"}
+urad_dal: {usda: "Mungo beans, mature seeds, raw"}
+toor_dal: {usda: "Pigeon peas (red gram), mature seeds, raw"}
+moong_dal: {usda: "Mung beans, mature seeds, raw"}
+chickpeas: {usda: "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"}
+besan: {usda: "Chickpea flour (besan)"}
+rajma: {usda: "Beans, kidney, red, mature seeds, raw"}
+atta: {usda: "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"}
+maida: {usda: "Wheat flour, white, all-purpose, unenriched"}
+semolina: {usda: "Semolina, unenriched"}
+oil: {usda: "Oil, sunflower, linoleic, (approx. 65%)", fat: true, note: "Sunflower oil stands for any vegetable oil"}
+coconut_oil: {usda: "Oil, coconut", fat: true}
+ghee: {usda: "Butter oil, anhydrous", fat: true}
+butter: {usda: "Butter, salted", fat: true}
+coconut: {usda: "Nuts, coconut meat, raw"}
+coconut_milk: {usda: "Nuts, coconut milk, raw (liquid expressed from grated meat and water)"}
+cashew: {usda: "Nuts, cashew nuts, raw"}
+peanuts: {usda: "Peanuts, all types, raw"}
+raisins: {usda: "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"}
+onion: {usda: "Onions, raw"}
+tomato: {usda: "Tomatoes, red, ripe, raw, year round average"}
+potato: {usda: "Potatoes, flesh and skin, raw"}
+carrot: {usda: "Carrots, raw"}
+green_beans: {usda: "Beans, snap, green, raw"}
+peas: {usda: "Peas, green, raw"}
+cabbage: {usda: "Cabbage, raw"}
+cauliflower: {usda: "Cauliflower, raw"}
+spinach: {usda: "Spinach, raw"}
+okra: {usda: "Okra, raw"}
+eggplant: {usda: "Eggplant, raw"}
+drumstick: {usda: "Drumstick pods, raw"}
+waxgourd: {usda: "Waxgourd, (chinese preserving melon), raw"}
+yam: {usda: "Yam, raw"}
+plantain: {usda: "Plantains, yellow, raw"}
+cucumber: {usda: "Cucumber, with peel, raw"}
+garlic: {usda: "Garlic, raw"}
+ginger: {usda: "Ginger root, raw"}
+tamarind: {usda: "Tamarinds, raw"}
+milk: {usda: "Milk, whole, 3.25% milkfat, with added vitamin D"}
+milk_powder: {usda: "Milk, dry, whole, without added vitamin D"}
+yogurt: {usda: "Yogurt, plain, whole milk"}
+cream: {usda: "Cream, fluid, heavy whipping"}
+paneer: {usda: "Cheese, paneer"}
+egg: {usda: "Egg, whole, raw, fresh"}
+chicken: {usda: "Chicken, broilers or fryers, meat only, raw"}
+goat: {usda: "Game meat, goat, raw"}
+beef: {usda: "Beef, chuck, arm pot roast, separable lean only, trimmed to 1/8\" fat, all grades, raw"}
+fish: {usda: "Fish, mackerel, king, raw", note: "King mackerel (seer fish) stands for curry fish"}
+sugar: {usda: "Sugars, granulated"}
+salt: {usda: "Salt, table"}
+spices: {usda: "Spices, curry powder", note: "Curry powder stands for mixed ground spices"}
+coffee: {usda: "Beverages, coffee, brewed, prepared with tap water"}
+tea: {usda: "Beverages, tea, black, brewed, prepared with tap water"}

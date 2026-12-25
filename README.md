@@ -1,15 +1,71 @@
 # CaloLens
 
-A free, open-source, privacy-first calorie and macro tracker built with Flutter, with Indian meals as a core feature.
+A free, open-source calorie and macro tracker for Android, made for Indian meals. Say it, type it or take a photo, check the result, and save it to a diary that stays on your phone.
 
-- **No project server.** Your diary stays encrypted on your phone. No account, no tracking.
-- **Your own AI key, or none.** Photo, voice and text logging call the AI provider you choose, directly from your phone. Sarvam AI is suggested first. Search and manual logging work fully offline.
-- **Numbers come from data.** AI names the dishes. A food database and plain code calculate the nutrients, and you confirm the result.
+| Diary | Photo to foods | Check before saving | Summary |
+| - | - | - | - |
+| ![Diary with a thali-shaped day view](docs/images/diary.png) | ![A photo of dal, rice and salad ready to analyse](docs/images/photo.png) | ![Foods found in the photo with portion questions](docs/images/review.png) | ![Saved meal with a short summary in Malayalam](docs/images/summary.png) |
 
-**Status:** in development. See the [implementation plan](docs/implementation-plan.md) and the [system design](docs/system-design.md).
+- **Your own words.** Log by voice, text or photo. English, Hindi, Malayalam, Tamil and other Indian languages work for input and for the summary, which can also be read aloud.
+- **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
+- **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central.
+- **Works offline.** Search, typed meals, your own foods, scanned products, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
+- **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Backup is a file you encrypt with your own passphrase.
 
-CaloLens is not a medical device. It does not diagnose, treat, cure or prevent any condition. Talk to a professional about your diet.
+CaloLens gives estimates. It is not a medical device and does not replace advice from a professional.
 
-## Licence
+## Install
 
-[AGPL-3.0](LICENSE). Food data packs carry their own licences.
+Download the APK from [Releases](../../releases). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
+
+**About v0.1.0:** it is a preview signed with a temporary key. A later version with the permanent key needs an uninstall first, so save an encrypted backup in Settings before you update.
+
+## AI is optional
+
+You use your own key, and the app talks to the provider directly. The provider bills you.
+
+| Provider | Photo | Text | Voice | Read aloud |
+| - | - | - | - | - |
+| Sarvam AI (suggested) | Yes | Yes | Yes | Yes |
+| OpenAI | Yes | Yes | Yes | No |
+| Anthropic | Yes | Yes | No | No |
+| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | No | No |
+
+Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The key stays in the phone's secure storage. The privacy screen lists each call, and for Sarvam an estimated cost.
+
+Only the Sarvam connection was tested with a real key. The others are tested against their documented formats.
+
+## Limits of this version
+
+- **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
+- **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
+- Tested on an Android 11 emulator with real Sarvam calls. The camera, the microphone and real phones still need testing.
+- **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
+- The app's own screens are in English. All text is ready for translation.
+- Built to run on iOS too, but not yet built or tested there.
+- Not included yet: reminders, app lock, health app sync.
+
+## Build
+
+You need Flutter 3.50.4, JDK 21 and the Android SDK (platform 36).
+
+```sh
+flutter pub get
+cd app && flutter run
+```
+
+See [CONTRIBUTING](CONTRIBUTING.md) for the checks and the code layout, [docs/releasing.md](docs/releasing.md) for signed builds, and [SECURITY](SECURITY.md) to report a problem.
+
+## Documents
+
+[System design](docs/system-design.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
+
+## Licences and sources
+
+The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
+
+- USDA FoodData Central: public domain (CC0 1.0)
+- Our recipes: CC0 1.0
+- Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
+- SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
+- Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

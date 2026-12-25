@@ -1,0 +1,202 @@
+import 'package:drift/drift.dart';
+import 'package:food_core/food_core.dart';
+import 'package:intl/intl.dart';
+import 'package:uuid/uuid.dart';
+
+import 'db/database.dart';
+
+enum MealSlot {
+  breakfast,
+  lunch,
+  snack,
+  dinner;
+
+  static MealSlot parse(String s) =>
+      values.firstWhere((v) => v.name == s, orElse: () => snack);
+
+  static MealSlot at(DateTime t) => switch (t.hour) {
+    >= 4 && < 11 => breakfast,
+    >= 11 && < 16 => lunch,
+    >= 16 && < 19 => snack,
+    _ => dinner,
+  };
+}
+
+final _dayFormat = DateFormat('yyyy-MM-dd', 'en_US');
+
+/// A calendar day as stored in the database.
+String dayKey(DateTime d) => _dayFormat.format(d);
+
+/// Adds calendar days, which stays correct across daylight saving changes.
+DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
+
+/// A saved meal with its entries.
+class Meal {
+  const Meal(this.row, this.entries);
+
+  final MealRow row;
+  final List<MealEntryRow> entries;
+
+  MealSlot get slot => MealSlot.parse(row.slot);
+  Nutrients get total => sumNutrients(entries.map((e) => e.nutrients));
+}
+
+Nutrients sumNutrients(Iterable<Nutrients> all) =>
+    all.isEmpty ? Nutrients.zero : all.reduce((a, b) => a + b);
+
+class DiaryRepository {
+  DiaryRepository(this._db);
+
+  final AppDatabase _db;
+
+  Stream<List<Meal>> watchDay(DateTime day) {
+    final query =
+        _db.select(_db.meals).join([
+            leftOuterJoin(
+              _db.mealEntries,
+              _db.mealEntries.mealId.equalsExp(_db.meals.id),
+            ),
+          ])
+          ..where(_db.meals.day.equals(dayKey(day)))
+          ..orderBy([
+            OrderingTerm.asc(_db.meals.loggedAt),
+            OrderingTerm.asc(_db.mealEntries.position),
+          ]);
+    return query.watch().map((rows) {
+      final meals = <String, Meal>{};
+      for (final r in rows) {
+        final m = r.readTable(_db.meals);
+        final e = r.readTableOrNull(_db.mealEntries);
+        final meal = meals.putIfAbsent(m.id, () => Meal(m, []));
+        if (e != null) meal.entries.add(e);
+      }
+      return meals.values.toList();
+    });
+  }
+
+  Future<List<Meal>> day(DateTime day) => watchDay(day).first;
+
+  Future<Meal?> meal(String id) async {
+    final row = await (_db.select(
+      _db.meals,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (row == null) return null;
+    final entries =
+        await (_db.select(_db.mealEntries)
+              ..where((t) => t.mealId.equals(id))
+              ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+            .get();
+    return Meal(row, entries);
+  }
+
+  /// Creates or replaces a meal and all of its entries.
+  Future<void> save(Meal meal) => _db.transaction(() async {
+    await _db.into(_db.meals).insertOnConflictUpdate(meal.row);
+    await (_db.delete(
+      _db.mealEntries,
+    )..where((t) => t.mealId.equals(meal.row.id))).go();
+    await _db.batch((b) => b.insertAll(_db.mealEntries, meal.entries));
+  });
+
+  Future<void> setSummary(String mealId, String summary) =>
+      (_db.update(_db.meals)..where((t) => t.id.equals(mealId))).write(
+        MealsCompanion(summary: Value(summary)),
+      );
+
+  /// Deletes a meal. The caller can pass it back to [save] to undo.
+  Future<void> delete(String mealId) =>
+      (_db.delete(_db.meals)..where((t) => t.id.equals(mealId))).go();
+
+  /// Copies meals to another day and returns the new IDs.
+  Future<List<String>> copyTo(DateTime day, Iterable<Meal> meals) async {
+    const uuid = Uuid();
+    final now = DateTime.now(), ids = <String>[];
+    for (final m in meals) {
+      final id = uuid.v4();
+      final t = m.row.loggedAt;
+      await save(
+        Meal(
+          MealRow(
+            id: id,
+            loggedAt: DateTime(day.year, day.month, day.day, t.hour, t.minute),
+            day: dayKey(day),
+            slot: m.row.slot,
+            note: m.row.note,
+            updatedAt: now,
+          ),
+          [
+            for (final e in m.entries)
+              e.copyWith(id: uuid.v4(), mealId: id, origin: 'copy'),
+          ],
+        ),
+      );
+      ids.add(id);
+    }
+    return ids;
+  }
+
+  /// Totals for each logged day from [from] to [to], both included.
+  Stream<Map<String, Nutrients>> watchTotals(DateTime from, DateTime to) => _db
+      .customSelect(
+        'SELECT m.day AS day, sum(e.kcal) AS kcal, sum(e.protein) AS protein, '
+        'sum(e.carbs) AS carbs, sum(e.fat) AS fat, sum(e.fiber) AS fiber '
+        'FROM meals m JOIN meal_entries e ON e.meal_id = m.id '
+        'WHERE m.day BETWEEN ? AND ? GROUP BY m.day',
+        variables: [Variable(dayKey(from)), Variable(dayKey(to))],
+        readsFrom: {_db.meals, _db.mealEntries},
+      )
+      .watch()
+      .map(
+        (rows) => {
+          for (final r in rows)
+            r.read<String>('day'): Nutrients(
+              kcal: r.read<double>('kcal'),
+              protein: r.read<double>('protein'),
+              carbs: r.read<double>('carbs'),
+              fat: r.read<double>('fat'),
+              fiber: r.readNullable<double>('fiber'),
+            ),
+        },
+      );
+
+  /// The goal in force on [day], if any.
+  Stream<GoalRow?> watchGoal(DateTime day) =>
+      (_db.select(_db.goals)
+            ..where((t) => t.startDay.isSmallerOrEqualValue(dayKey(day)))
+            ..orderBy([(t) => OrderingTerm.desc(t.startDay)])
+            ..limit(1))
+          .watchSingleOrNull();
+
+  Future<void> saveGoal(Goal g, {required String method}) => _db
+      .into(_db.goals)
+      .insertOnConflictUpdate(
+        GoalRow(
+          startDay: dayKey(DateTime.now()),
+          kcal: g.kcal,
+          protein: g.protein,
+          carbs: g.carbs,
+          fat: g.fat,
+          method: method,
+          updatedAt: DateTime.now(),
+        ),
+      );
+
+  Stream<List<BodyMetricRow>> watchWeights(DateTime from) =>
+      (_db.select(_db.bodyMetrics)
+            ..where((t) => t.day.isBiggerOrEqualValue(dayKey(from)))
+            ..orderBy([(t) => OrderingTerm.asc(t.day)]))
+          .watch();
+
+  Future<void> saveWeight(DateTime day, double kg) => _db
+      .into(_db.bodyMetrics)
+      .insertOnConflictUpdate(
+        BodyMetricRow(
+          day: dayKey(day),
+          weightKg: kg,
+          updatedAt: DateTime.now(),
+        ),
+      );
+
+  Future<void> deleteWeight(String day) =>
+      (_db.delete(_db.bodyMetrics)..where((t) => t.day.equals(day))).go();
+}
