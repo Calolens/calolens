@@ -1,0 +1,14 @@
+name: calolens_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - app
+  - packages/ai_core
+  - packages/food_core
+
+# Encrypted SQLite. Build hooks read this from the workspace root.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc

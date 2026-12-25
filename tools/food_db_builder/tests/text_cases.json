@@ -1,0 +1,11 @@
+[
+  {"in": "Sambhar", "normalised": "sambhar", "folded": "sambar"},
+  {"in": "Daal  (yellow)", "normalised": "daal yellow", "folded": "dal yelov"},
+  {"in": "Chapathi", "normalised": "chapathi", "folded": "chapati"},
+  {"in": "Poori", "normalised": "poori", "folded": "puri"},
+  {"in": "Apples, raw, 50% juice", "normalised": "apples raw 50 juice", "folded": "aples rav 50 juice"},
+  {"in": "ഇഡ്ഡലി", "normalised": "ഇഡ്ഡലി", "folded": "ഇഡ്ഡലി"},
+  {"in": "दाल तड़का", "normalised": "दाल तड़का", "folded": "दाल तड़का"},
+  {"in": "தேங்காய் சட்னி", "normalised": "தேங்காய் சட்னி", "folded": "தேங்காய் சட்னி"},
+  {"in": "", "normalised": "", "folded": ""}
+]
