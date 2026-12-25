@@ -1,0 +1,108 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
+import 'db/database.dart';
+import 'secrets.dart';
+import 'settings.dart';
+import 'temp_files.dart';
+
+const _dbName = 'diary.db';
+
+/// Everything that must be ready before the first screen.
+class AppData {
+  const AppData({
+    required this.db,
+    required this.pack,
+    required this.settings,
+    required this.dir,
+  });
+
+  final AppDatabase db;
+  final PackDatabase pack;
+  final AppSettings settings;
+  final Directory dir;
+}
+
+Future<AppData> openAppData(SecretStore secrets) async {
+  await clearTemporaryFiles(olderThan: const Duration(minutes: 10));
+  final dir = await getApplicationSupportDirectory();
+  final db = await openDiary(File(p.join(dir.path, _dbName)), secrets);
+  final pack = PackDatabase.open(await installPack(dir, rootBundle));
+  return AppData(
+    db: db,
+    pack: pack,
+    settings: await SettingsStore(db).load(),
+    dir: dir,
+  );
+}
+
+/// Opens the diary, creating its key on first use.
+Future<AppDatabase> openDiary(File file, SecretStore secrets) async {
+  var key = await secrets.read(databaseKeyName);
+  if (key == null) {
+    // A diary without its key cannot be read. Never replace it silently.
+    if (file.existsSync()) throw const DatabaseKeyException();
+    final random = Random.secure();
+    key = [
+      for (var i = 0; i < 32; i++)
+        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ].join();
+    await secrets.write(databaseKeyName, key);
+    if (await secrets.read(databaseKeyName) != key) {
+      throw const DatabaseKeyException();
+    }
+  }
+  final db = AppDatabase.encrypted(file, key);
+  try {
+    await db.customSelect('SELECT 1').get();
+  } on Object {
+    await db.close();
+    rethrow;
+  }
+  return db;
+}
+
+/// Moves an unreadable diary aside so a new one can start. Nothing is deleted.
+Future<void> setDiaryAside(SecretStore secrets) async {
+  final dir = await getApplicationSupportDirectory();
+  final stamp = DateTime.now().millisecondsSinceEpoch;
+  for (final suffix in ['', '-wal', '-shm']) {
+    final f = File(p.join(dir.path, '$_dbName$suffix'));
+    if (f.existsSync()) {
+      await f.rename(p.join(dir.path, 'unreadable-$stamp-$_dbName$suffix'));
+    }
+  }
+  await secrets.delete(databaseKeyName);
+}
+
+/// Copies the bundled food database to a file SQLite can open.
+Future<File> installPack(Directory dir, AssetBundle assets) async {
+  final manifest = jsonDecode(
+    await assets.loadString('assets/food/manifest.json'),
+  ) as Map<String, Object?>;
+  final hash = manifest['sha256']! as String;
+  final target = File(p.join(dir.path, 'food-${hash.substring(0, 16)}.sqlite'));
+  if (target.existsSync()) return target;
+
+  final data = await assets.load('assets/food/core.sqlite');
+  final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  if (sha256.convert(bytes).toString() != hash) {
+    throw StateError('The bundled food database is damaged');
+  }
+  final temp = File('${target.path}.part');
+  await temp.writeAsBytes(bytes, flush: true);
+  await temp.rename(target.path);
+  for (final old in dir.listSync().whereType<File>()) {
+    final name = p.basename(old.path);
+    if (name.startsWith('food-') && old.path != target.path) {
+      await old.delete();
+    }
+  }
+  return target;
+}

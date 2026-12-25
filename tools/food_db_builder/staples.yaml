@@ -1,0 +1,191 @@
+# Everyday names for common USDA foods, so that "dahi" or "പാൽ" finds the
+# plain food first. Key: exact USDA description. The build stops if one is
+# missing. Do not add a name here that one of our recipes already uses.
+"Rice, white, cooked, no added fat":
+  en: [rice, white rice, plain rice, cooked rice, steamed rice, boiled rice, chawal, choru, sadam]
+  hi: [चावल, भात]
+  ml: [ചോറ്, വെള്ളച്ചോറ്]
+  ta: [சாதம், சோறு]
+"Rice, brown, cooked, no added fat":
+  en: [brown rice]
+"Milk, whole":
+  en: [milk, full cream milk, doodh, paal]
+  hi: [दूध]
+  ml: [പാൽ]
+  ta: [பால்]
+"Milk, fat free (skim)":
+  en: [skimmed milk, skim milk]
+"Yogurt, whole milk, plain":
+  en: [curd, yogurt, yoghurt, plain curd, dahi, thairu, thayir]
+  hi: [दही]
+  ml: [തൈര്]
+  ta: [தயிர்]
+"Egg, whole, boiled or poached":
+  en: [egg, boiled egg, hard boiled egg, anda, mutta]
+  hi: [अंडा, उबला अंडा]
+  ml: [മുട്ട, പുഴുങ്ങിയ മുട്ട]
+  ta: [முட்டை]
+"Egg, whole, fried with oil":
+  en: [fried egg, bullseye egg, half fry]
+"Egg omelet or scrambled egg, made with oil":
+  en: [scrambled egg, scrambled eggs]
+"Banana, raw":
+  en: [banana, kela, pazham]
+  hi: [केला]
+  ml: [പഴം, വാഴപ്പഴം]
+  ta: [வாழைப்பழம்]
+"Apple, raw":
+  en: [apple, seb]
+  hi: [सेब]
+  ml: [ആപ്പിൾ]
+  ta: [ஆப்பிள்]
+"Orange, raw":
+  en: [orange, santra]
+  hi: [संतरा]
+  ml: [ഓറഞ്ച്]
+  ta: [ஆரஞ்சு]
+"Mango, raw":
+  en: [mango, aam]
+  hi: [आम]
+  ml: [മാമ്പഴം, മാങ്ങ]
+  ta: [மாம்பழம்]
+"Papaya, raw":
+  en: [papaya]
+  hi: [पपीता]
+  ta: [பப்பாளி]
+"Guava, raw":
+  en: [guava]
+  hi: [अमरूद]
+"Watermelon, raw":
+  en: [watermelon]
+  hi: [तरबूज]
+"Pineapple, raw":
+  en: [pineapple]
+"Grapes, raw":
+  en: [grapes, grape]
+  hi: [अंगूर]
+"Pomegranate, raw":
+  en: [pomegranate, anar]
+  hi: [अनार]
+"Avocado, raw":
+  en: [avocado]
+"Date":
+  en: [dates, khajur]
+  hi: [खजूर]
+"Bread, white":
+  en: [bread, white bread]
+  hi: [ब्रेड]
+  ml: [ബ്രെഡ്]
+"Bread, whole wheat":
+  en: [brown bread, whole wheat bread]
+"Butter, NFS":
+  en: [butter, makhan]
+  hi: [मक्खन]
+  ml: [വെണ്ണ]
+  ta: [வெண்ணெய்]
+"Ghee, clarified butter":
+  en: [ghee, neyyu, nei]
+  hi: [घी]
+  ml: [നെയ്യ്]
+  ta: [நெய்]
+"Sugar, NFS":
+  en: [sugar, cheeni]
+  hi: [चीनी]
+  ml: [പഞ്ചസാര]
+  ta: [சர்க்கரை]
+"Honey":
+  en: [honey]
+  hi: [शहद]
+  ml: [തേൻ]
+  ta: [தேன்]
+"Jam or jelly, NFS":
+  en: [jam]
+"Cheese, paneer":
+  en: [paneer]
+  hi: [पनीर]
+  ml: [പനീർ]
+  ta: [பன்னீர்]
+"Cheese, NFS":
+  en: [cheese]
+"Vegetable oil, NFS":
+  en: [oil, cooking oil]
+"Oil, coconut":
+  en: [coconut oil]
+"Potato, boiled, NFS":
+  en: [potato, boiled potato]
+"Onions, raw":
+  en: [onion, raw onion]
+"Tomatoes, raw":
+  en: [tomato, raw tomato]
+"Cucumber, raw":
+  en: [cucumber]
+"Carrots, raw":
+  en: [carrot, raw carrot]
+"Chickpeas, from dried, no added fat":
+  en: [boiled chickpeas, boiled chana]
+"Chicken, NS as to part and cooking method, skin not eaten":
+  en: [chicken]
+  hi: [चिकन]
+  ml: [ചിക്കൻ]
+  ta: [கோழி]
+"Chicken breast, NS as to cooking method, skin not eaten":
+  en: [chicken breast]
+"Fish, NFS":
+  en: [fish]
+  hi: [मछली]
+  ml: [മീൻ]
+  ta: [மீன்]
+"Shrimp, NFS":
+  en: [shrimp, shrimps, prawn, prawns]
+"Beef, NFS":
+  en: [beef]
+"Oatmeal, NFS":
+  en: [oats, oatmeal, porridge]
+"Almonds, NFS":
+  en: [almonds, almond, badam]
+  hi: [बादाम]
+  ml: [ബദാം]
+  ta: [பாதாம்]
+"Cashews, NFS":
+  en: [cashews, cashew, kaju]
+  hi: [काजू]
+"Peanuts, NFS":
+  en: [peanuts, peanut, groundnuts]
+  hi: [मूंगफली]
+  ml: [കപ്പലണ്ടി, നിലക്കടല]
+  ta: [வேர்க்கடலை]
+"Pizza, cheese, from restaurant or fast food, NS as to type of crust":
+  en: [pizza, cheese pizza]
+"Hamburger, NFS":
+  en: [burger, hamburger]
+"Noodles, cooked":
+  en: [noodles]
+"Pasta, cooked":
+  en: [pasta]
+"Potato, french fries, NFS":
+  en: [french fries, fries, chips]
+"Potato chips, NFS":
+  en: [potato chips, crisps]
+"Cookie, NFS":
+  en: [biscuit, biscuits, cookie, cookies]
+"Ice cream, NFS":
+  en: [ice cream]
+"Orange juice, 100%, NFS":
+  en: [orange juice]
+"Soft drink, cola":
+  en: [cola, coke]
+"Coconut water, unsweetened":
+  en: [coconut water, tender coconut water]
+"Beer":
+  en: [beer]
+"Water, NFS":
+  en: [water]
+  hi: [पानी]
+  ml: [വെള്ളം]
+  ta: [தண்ணீர்]
+"Tea, hot, leaf, black":
+  en: [black tea, plain tea]
+"Tea, hot, leaf, green":
+  en: [green tea]
+"Coffee, brewed":
+  en: [black coffee, plain coffee]
