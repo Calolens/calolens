@@ -1,0 +1,33 @@
+# Dart and Flutter
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+.packages
+*.iml
+.idea/
+.vscode/
+coverage/
+
+# Android and signing. Never commit keys.
+local.properties
+key.properties
+*.jks
+*.keystore
+*.p12
+.gradle/
+
+# Secrets
+.env
+.env.*
+
+# Python tools
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Downloaded source data and models, rebuilt by tools/
+tools/food_db_builder/downloads/
+tools/quick_match/downloads/
+*.tflite
+.DS_Store
