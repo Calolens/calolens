@@ -209,6 +209,19 @@ class OpenAiCompatibleProvider extends AiProvider {
   }
 
   @override
+  Future<AiResult<NutrientEstimate>> estimate(String food) => askTwice(
+    () => chat(
+      job: AiJob.text,
+      system:
+          '$estimatePrompt\nReply with one JSON object with the keys known, '
+          'kcal, protein_g, carbs_g, fat_g, fiber_g and typical_serving_g.',
+      user: 'Food: """$food"""',
+      schema: ('nutrient_estimate', estimateSchema),
+    ),
+    parseEstimate,
+  );
+
+  @override
   Transcriber? get transcriber =>
       models[AiJob.speech] == null ? null : _OpenAiTranscriber(this);
 

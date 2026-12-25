@@ -95,6 +95,12 @@ abstract interface class Summariser {
   Future<AiResult<String>> summarise(String facts, String language);
 }
 
+/// Last resort for a food that is in no database. The result is always shown
+/// as an AI estimate.
+abstract interface class NutrientEstimator {
+  Future<AiResult<NutrientEstimate>> estimate(String food);
+}
+
 abstract interface class Transcriber {
   Future<AiResult<String>> transcribe(AudioInput audio);
 }
@@ -108,7 +114,8 @@ abstract interface class Speaker {
 enum AiJob { photo, text, photoDecision, textDecision, summary, speech, voice }
 
 /// A configured provider. Optional jobs are null when it cannot do them.
-abstract class AiProvider implements MealNamer, DecisionModel, Summariser {
+abstract class AiProvider
+    implements MealNamer, DecisionModel, Summariser, NutrientEstimator {
   String get id;
 
   Transcriber? get transcriber => null;

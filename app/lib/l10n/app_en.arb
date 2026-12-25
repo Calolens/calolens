@@ -1,0 +1,816 @@
+{
+  "@@locale": "en",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "diary": "Diary",
+  "trends": "Trends",
+  "settings": "Settings",
+  "slotBreakfast": "Breakfast",
+  "slotLunch": "Lunch",
+  "slotSnack": "Snack",
+  "slotDinner": "Dinner",
+  "kcal": "{value} kcal",
+  "@kcal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "protein": "Protein",
+  "carbs": "Carbs",
+  "fatName": "Fat",
+  "fiber": "Fibre",
+  "energy": "Energy",
+  "unitPiece": "{n, plural, =1{piece} other{pieces}}",
+  "@unitPiece": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitKatori": "{n, plural, =1{katori} other{katoris}}",
+  "@unitKatori": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitBowl": "{n, plural, =1{bowl} other{bowls}}",
+  "@unitBowl": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitCup": "{n, plural, =1{cup} other{cups}}",
+  "@unitCup": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitGlass": "{n, plural, =1{glass} other{glasses}}",
+  "@unitGlass": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitPlate": "{n, plural, =1{plate} other{plates}}",
+  "@unitPlate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitLadle": "{n, plural, =1{ladle} other{ladles}}",
+  "@unitLadle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitTablespoon": "tbsp",
+  "unitTeaspoon": "tsp",
+  "unitSlice": "{n, plural, =1{slice} other{slices}}",
+  "@unitSlice": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitServing": "{n, plural, =1{serving} other{servings}}",
+  "@unitServing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fatNone": "None",
+  "fatLittle": "A little",
+  "fatNormal": "Usual",
+  "fatLots": "A lot",
+  "fatQuestion": "How much oil, ghee or butter?",
+  "sourceUsda": "USDA",
+  "sourceRecipe": "Our recipe, draft",
+  "sourceOff": "Open Food Facts",
+  "sourceUser": "Your food",
+  "sourceAi": "AI estimate",
+  "cancel": "Cancel",
+  "save": "Save",
+  "done": "Done",
+  "undo": "Undo",
+  "delete": "Delete",
+  "remove": "Remove",
+  "add": "Add",
+  "search": "Search",
+  "clear": "Clear",
+  "tryAgain": "Try again",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "mealsLogged": "{count, plural, =1{meal logged} other{meals logged}}",
+  "@mealsLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofGoal": "of {goal} kcal",
+  "@ofGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "katoriFull": "{slot}, {kcal} kcal logged. Add more",
+  "@katoriFull": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "katoriLogged": "{slot}, logged. Add more",
+  "@katoriLogged": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "katoriEmpty": "{slot}, nothing logged. Add a meal",
+  "@katoriEmpty": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "setGoal": "Set a daily goal",
+  "nothingLogged": "Nothing logged for this day yet.",
+  "copyPreviousDay": "{count, plural, =1{Copy 1 meal from the day before} other{Copy {count} meals from the day before}}",
+  "@copyPreviousDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copied": "Copied from the day before",
+  "logSpeak": "Say or type",
+  "logPhoto": "Photo",
+  "logSearch": "Search",
+  "logBarcode": "Barcode",
+  "logTo": "Add to {slot}",
+  "@logTo": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "added": "{food} added",
+  "@added": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "amount": "Amount",
+  "amountInvalid": "Enter an amount between 1 g and 2 kg.",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "searchHint": "Search foods in any language",
+  "favourites": "Favourites",
+  "recent": "Recent",
+  "searchIntro": "Search works offline. Try \"idli\", \"ചോറ്\" or \"दाल\".",
+  "searchFailed": "Search did not work. Try again.",
+  "noResults": "No food matches \"{query}\".",
+  "@noResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "addOwnFood": "Add your own food",
+  "editFood": "Edit food",
+  "deleteFoodTitle": "Delete this food?",
+  "deleteFoodBody": "It disappears from search. Meals you already logged stay as they are.",
+  "required": "Needed",
+  "notANumber": "Enter a number",
+  "servingWeightNeeded": "Enter how much one serving weighs.",
+  "valuesImplausible": "These numbers cannot be right for 100 g of food. Check them and try again.",
+  "aiEstimateNote": "These numbers are an AI estimate, not from a food database. Check them before you save.",
+  "foodName": "Food name",
+  "brandOptional": "Brand (optional)",
+  "usualMeasure": "Usual measure",
+  "weighs": "Weight of one",
+  "per100g": "Per 100 g",
+  "perServing": "Per measure",
+  "speakTitle": "Say or type your meal",
+  "speakHint": "2 idli, sambar and filter coffee with sugar",
+  "listening": "Listening. Tap to stop.",
+  "transcribing": "{provider} is turning your speech into text",
+  "@transcribing": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "analysing": "{provider} is finding the foods",
+  "@analysing": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "matching": "Finding the foods",
+  "tapToSpeak": "Tap and say what you ate, in your language",
+  "speakNeedsProvider": "Speaking needs an AI provider. Typing works offline.",
+  "speakUnsupported": "{provider} does not turn speech into text here. Type your meal.",
+  "@speakUnsupported": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpAi": "Set up AI",
+  "micDenied": "CaloLens may not use the microphone. Allow it in your phone's settings, or type your meal.",
+  "micFailed": "The microphone did not start. Type your meal, or try again.",
+  "noFoodInText": "No food found in that. Try naming the dishes, for example \"2 idli and sambar\".",
+  "workOffline": "Match on this phone instead",
+  "findFoods": "Find foods",
+  "staysOnPhone": "Matched on this phone. Nothing is sent.",
+  "textGoesTo": "Your words go to {provider} with your key.",
+  "@textGoesTo": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "stopRecording": "Stop recording",
+  "openAiSettings": "Open AI settings",
+  "photoTitle": "Photo of your meal",
+  "photoTips": "Take the photo from slightly above, with the whole plate in view.",
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "noteOptional": "Note (optional)",
+  "noteHint": "Cooked in ghee, half eaten",
+  "cameraFailed": "The camera or gallery did not open. Check the app's permissions.",
+  "photoUnreadable": "This file is not a photo the app can read.",
+  "noFoodInPhoto": "No food found in this photo. Try another photo, or search for the food.",
+  "photoGoesTo": "The photo goes to {provider} with your key, without its location.",
+  "@photoGoesTo": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "photoNeedsAi": "Finding food in photos needs an AI provider.",
+  "mealPhoto": "Your meal photo",
+  "reviewTitle": "Check your meal",
+  "editMeal": "Edit meal",
+  "pleaseCheck": "{count, plural, =1{Please check 1 food} other{Please check {count} foods}}",
+  "@pleaseCheck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decisionsFailed": "The second AI step did not answer, so simple rules picked these. Please check each food.",
+  "youSaid": "\"{text}\"",
+  "@youSaid": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "workedOutHere": "Worked out on this phone",
+  "sentTo": "Sent to {provider} with your key",
+  "@sentTo": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "addFood": "Add food",
+  "photoLimits": "A photo cannot show hidden oil or food underneath, so amounts are estimates.",
+  "removed": "{food} removed",
+  "@removed": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "mealDeleted": "Meal deleted",
+  "discardTitle": "Leave without saving?",
+  "discardBody": "Your changes to this meal will be lost.",
+  "discard": "Leave",
+  "moreFor": "More options for {food}",
+  "@moreFor": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "changeFood": "Change food",
+  "heardAs": "from \"{name}\"",
+  "@heardAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "askFood": "Is this the right food?",
+  "somethingElse": "Something else",
+  "askAmount": "How much was it?",
+  "askHidden": "Some food may be hidden. How much was it?",
+  "amountIsRight": "This amount is right",
+  "noMatch": "No match for \"{name}\"",
+  "@noMatch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noMatchBody": "Search for it, add it yourself, or remove it.",
+  "askForEstimate": "Ask {provider} for an estimate",
+  "@askForEstimate": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeAndMacros": "{low} to {high} kcal, {protein} g protein",
+  "@rangeAndMacros": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "saveMeal": "Save meal",
+  "mealMissing": "This meal is no longer in your diary.",
+  "savedTitle": "Meal saved",
+  "writingSummary": "Writing a summary",
+  "writtenBy": "Written by {provider} from your confirmed numbers",
+  "@writtenBy": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "writtenHere": "Written on this phone",
+  "readAloud": "Read aloud",
+  "preparingVoice": "Preparing audio",
+  "summaryPlain": "You logged {foods}.",
+  "@summaryPlain": {
+    "placeholders": {
+      "foods": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTemplate": "{foods}: {kcal} kcal, with {protein} g protein, {carbs} g carbs and {fat} g fat.",
+  "@summaryTemplate": {
+    "placeholders": {
+      "foods": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      }
+    }
+  },
+  "barcodeTitle": "Barcode",
+  "scanBarcode": "Scan a barcode",
+  "barcodeNumber": "Barcode number",
+  "lookUp": "Look up",
+  "barcodeInvalid": "A food barcode has 8 to 14 digits.",
+  "barcodeNotFound": "Open Food Facts does not have this product yet.",
+  "barcodeIncomplete": "Open Food Facts has this product, but its nutrition values are missing or wrong.",
+  "barcodeOffline": "No connection. Products you scanned before still work offline.",
+  "barcodeUnavailable": "Open Food Facts is not answering. Try again later.",
+  "barcodeOff": "Online lookup is turned off in Settings, and this product is not saved on your phone.",
+  "barcodePrivacy": "Only the barcode number is sent, to Open Food Facts. Its data comes from volunteers, so check it against the label.",
+  "addFromLabel": "Add it from the label",
+  "lastDays": "{count} days",
+  "@lastDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energyByDay": "Energy by day",
+  "daysLoggedTitle": "Days logged",
+  "daysLogged": "{count} of {days} days logged",
+  "@daysLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trendsEmpty": "Log a few meals to see how your days compare.",
+  "averageKcal": "{value} kcal on average",
+  "@averageKcal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "averagePerDay": "Average on logged days",
+  "goalLine": "Dashed line: your goal of {goal} kcal",
+  "@goalLine": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "weight": "Weight",
+  "addWeight": "Add weight",
+  "weightToday": "Weight today",
+  "weightInvalid": "Enter a weight between 20 and 400 kg.",
+  "weightEmpty": "No weight added in this period.",
+  "goalTitle": "Daily goal",
+  "goalCalculate": "Work it out",
+  "goalOwn": "I have a goal",
+  "dailyEnergy": "Daily energy",
+  "age": "Age",
+  "height": "Height",
+  "sex": "Sex",
+  "sexHelp": "The formula uses this. Without it, the app uses the middle value.",
+  "female": "Female",
+  "male": "Male",
+  "preferNotToSay": "Prefer not to say",
+  "activity": "Activity",
+  "activitySedentary": "Mostly sitting",
+  "activityLight": "Light exercise 1 to 3 days a week",
+  "activityModerate": "Exercise 3 to 5 days a week",
+  "activityActive": "Exercise 6 to 7 days a week",
+  "activityVeryActive": "Physical job or hard training",
+  "pace": "Aim",
+  "paceMaintain": "Keep my weight",
+  "paceLose": "Lose {kg} kg a week",
+  "@paceLose": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "paceGain": "Gain {kg} kg a week",
+  "@paceGain": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "goalAdultsOnly": "The calculator is made for adults. If you are under 18, please ask a doctor or dietitian.",
+  "perDay": "{kcal} kcal a day",
+  "@perDay": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "goalMacros": "{protein} g protein, {carbs} g carbs, {fat} g fat",
+  "@goalMacros": {
+    "placeholders": {
+      "protein": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenance": "You probably use about {kcal} kcal a day.",
+  "@maintenance": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "warnFloor": "The app does not set goals below {kcal} kcal. Eating less than this is something to plan with a doctor.",
+  "@warnFloor": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "warnDeficit": "This is far below what you probably use. A slower pace is easier to keep up.",
+  "warnUnderweight": "Your weight is already low for your height. Please talk to a doctor before losing more.",
+  "notMedical": "CaloLens gives estimates, not medical advice. If you are pregnant, ill or have had an eating disorder, please ask a professional first.",
+  "saveGoal": "Save goal",
+  "aiTitle": "AI provider",
+  "aiIntro": "AI can find foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.",
+  "inUse": "In use",
+  "offlineNow": "Staying offline",
+  "goOffline": "Stop using AI",
+  "customServer": "Your own server",
+  "sarvamNote": "Best for speech and summaries in Indian languages. Photos use open models hosted by Sarvam.",
+  "openaiNote": "Photos, speech and text.",
+  "anthropicNote": "Photos and text. No speech.",
+  "customNote": "Any OpenAI-compatible server with HTTPS.",
+  "sarvamData": "Sarvam's documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.",
+  "openaiData": "OpenAI's own terms decide how long your data is kept and how it is used. Read them before you agree.",
+  "anthropicData": "Anthropic's own terms decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read the terms before you agree.",
+  "customData": "Whoever runs this server can read what you send. Only use a server you trust.",
+  "whatIsSent": "What this provider gets",
+  "sendsPhoto": "Meal photos you choose to analyse, made smaller and without location",
+  "sendsVoice": "Voice recordings, which this phone deletes right after sending",
+  "sendsNumbers": "What you type, and the foods and numbers of saved meals for a summary",
+  "neverSends": "Never your weight, your earlier diary days or your other settings",
+  "getKey": "Get a key",
+  "readPrivacyPolicy": "Privacy policy",
+  "serverAddress": "Server address",
+  "apiKey": "API key",
+  "apiKeyOptional": "API key (if needed)",
+  "keySaved": "A key is saved. Leave empty to keep it.",
+  "keyStored": "Kept only in this phone's secure storage. Your provider bills you for use.",
+  "models": "Models",
+  "modelsHelp": "Change these only if a model name stops working",
+  "jobPhoto": "Photos",
+  "jobText": "Text",
+  "jobPhotoDecision": "Photo decisions",
+  "jobTextDecision": "Text decisions",
+  "jobSummary": "Summaries",
+  "jobSpeech": "Speech to text",
+  "jobVoice": "Reading aloud",
+  "adultConfirm": "I am 18 or older",
+  "consent": "I agree to send this data to {provider}",
+  "@consent": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "httpsNeeded": "Enter an address that starts with https://",
+  "modelNeeded": "Enter a model name for photos.",
+  "keyNeeded": "Enter your API key.",
+  "checkingKey": "Checking the key",
+  "checkAndUse": "Check key and use",
+  "providerReady": "{provider} is ready",
+  "@providerReady": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "keyRemoved": "Key removed from this phone",
+  "removeKey": "Remove key and consent",
+  "errorAuth": "{provider} did not accept the key. Check that it is complete and still active.",
+  "@errorAuth": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorPayment": "Your {provider} account is out of credit.",
+  "@errorPayment": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorRateLimited": "{provider} is getting too many requests from your account. Wait a minute and try again.",
+  "@errorRateLimited": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorModel": "{provider} does not know the model set in the app. Check the model names.",
+  "@errorModel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorRefused": "{provider} declined to answer. Try different words or another photo.",
+  "@errorRefused": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorTooLarge": "This is too large to send. Try a smaller photo.",
+  "errorNetwork": "Could not reach {provider}. Check your connection.",
+  "@errorNetwork": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorTimeout": "{provider} took too long to answer. Try again.",
+  "@errorTimeout": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorBadResponse": "{provider} gave an answer the app could not use. Try again.",
+  "@errorBadResponse": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorServer": "{provider} has a problem right now. Try again later.",
+  "@errorServer": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNotFood": "The AI does not know this food. Add it yourself.",
+  "errorCancelled": "Stopped.",
+  "backupTitle": "Backup",
+  "backupIntro": "A backup file holds your diary, foods, goals and weight, locked with a passphrase. It leaves out photos, API keys and AI history. Restoring adds to your diary and deletes nothing.",
+  "passphrase": "Passphrase",
+  "passphraseAgain": "Passphrase again, for a new backup",
+  "passphraseShort": "Use at least {count} characters.",
+  "@passphraseShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passphraseMismatch": "The two passphrases are different.",
+  "passphraseNeeded": "Enter the passphrase of the backup.",
+  "passphraseWarning": "Nobody can recover a lost passphrase. Write it down somewhere safe.",
+  "showPassphrase": "Show passphrase",
+  "hidePassphrase": "Hide passphrase",
+  "createBackup": "Create backup file",
+  "restoreBackup": "Restore from a file",
+  "backupSaved": "Backup saved.",
+  "backupRestored": "Restored {meals} meals and {foods} foods.",
+  "@backupRestored": {
+    "placeholders": {
+      "meals": {
+        "type": "int"
+      },
+      "foods": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNotABackup": "This is not a CaloLens backup.",
+  "backupTooNew": "This backup comes from a newer version. Update CaloLens first.",
+  "backupWrongPassphrase": "The passphrase is wrong, or the file was changed.",
+  "backupDamaged": "The backup is damaged. Nothing was changed.",
+  "backupFailed": "That did not work. Nothing was changed.",
+  "summaries": "Summaries",
+  "aiSummaries": "AI summaries",
+  "aiSummariesNote": "Written by your AI provider from confirmed numbers",
+  "summaryLanguage": "Language for AI summaries",
+  "foodISeeMost": "Food I eat most",
+  "southIndian": "South Indian",
+  "northIndian": "North Indian",
+  "privacyAndNumbers": "Privacy and numbers",
+  "hideNumbers": "Hide numbers",
+  "hideNumbersNote": "Log what you eat without seeing calories",
+  "keepPhotos": "Keep meal photos",
+  "keepPhotosNote": "Otherwise they are deleted after logging",
+  "barcodeLookup": "Look up barcodes online",
+  "barcodeLookupNote": "Sends the barcode number to Open Food Facts",
+  "dataTitle": "Data",
+  "aiActivity": "What was sent to AI",
+  "privacyIntro": "Every request to an AI provider is listed here, on this phone only. Photos and recordings are not kept in this list.",
+  "nothingSent": "Nothing has been sent.",
+  "requests": "{count, plural, =1{1 request} other{{count} requests}}",
+  "@requests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimatedCost": "About Rs {amount} before tax, from Sarvam's December 2026 prices. Your Sarvam account shows the real cost.",
+  "@estimatedCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "latestRequests": "Latest requests",
+  "failed": "{kind}, failed",
+  "@failed": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "kindPhoto": "Photo of a meal",
+  "kindText": "Typed or spoken text",
+  "kindDecide": "Questions about a meal",
+  "kindSummary": "Meal numbers for a summary",
+  "kindSpeech": "Voice recording",
+  "kindVoice": "Summary text to read aloud",
+  "kindEstimate": "Name of a food",
+  "deleteHistory": "Delete this history",
+  "deleteHistoryTitle": "Delete the AI history?",
+  "deleteHistoryBody": "This clears the list on your phone. It does not delete what a provider may have kept.",
+  "sourcesTitle": "Food data and licences",
+  "usdaBody": "Basic foods come from the U.S. Department of Agriculture. This data is in the public domain (CC0). USDA does not endorse this app.",
+  "recipesTitle": "CaloLens recipes",
+  "recipesBody": "Indian dishes are calculated from our own recipes and USDA ingredients. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.",
+  "offBody": "Scanned products come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.",
+  "rangesTitle": "About the calorie ranges",
+  "rangesBody": "The range on the review screen is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.",
+  "databaseVersion": "Food database {version}",
+  "@databaseVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "softwareLicences": "Software licences",
+  "legalese": "Free software under the AGPL-3.0 licence.",
+  "welcomeTitle": "Say it or snap it",
+  "welcomeBody": "Log Indian and other meals by voice, photo or search. Your diary is encrypted and stays on this phone. There is no account and no CaloLens server.",
+  "useSarvam": "Use Sarvam AI",
+  "chooseOther": "Choose another provider",
+  "continueOffline": "Continue offline",
+  "startFailedTitle": "Your diary did not open",
+  "startFailed": "Something went wrong while opening the app's data. Your diary has not been changed.",
+  "startKeyLost": "The key that unlocks your diary is missing or does not fit. Restarting the phone sometimes helps. Your diary file has not been changed.",
+  "startOver": "Start a new diary",
+  "startOverTitle": "Start a new diary?",
+  "startOverBody": "The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary."
+}

@@ -22,6 +22,9 @@ enum AiErrorKind {
   /// The provider answered, but not in a form the app can use.
   badResponse,
   server,
+
+  /// The model does not know the food.
+  notFood,
   cancelled,
 }
 

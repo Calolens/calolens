@@ -1,0 +1,272 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:ai_core/ai_core.dart';
+import 'package:calolens/core/ai_log.dart';
+import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/diary.dart';
+import 'package:calolens/core/foods.dart';
+import 'package:calolens/core/state.dart';
+import 'package:calolens/features/log/analyser.dart';
+import 'package:calolens/features/log/draft.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:food_core/food_core.dart';
+
+import 'support.dart';
+
+void main() {
+  late AppDatabase db;
+  late PackDatabase pack;
+  late MealAnalyser analyser;
+  final day = DateTime(2026, 12, 25);
+
+  setUp(() {
+    db = memoryDb();
+    pack = fixturePack();
+    analyser = MealAnalyser(FoodRepository(db, pack), AiLog(db));
+  });
+  tearDown(() async {
+    await db.close();
+    await pack.close();
+  });
+
+  ActiveAi sarvam(FakeAi http) => ActiveAi(
+    SarvamProvider(apiKey: 'test-key', adapter: http),
+    ProviderSetup(
+      vendor: AiVendor.sarvam,
+      hasKey: true,
+      models: SarvamProvider.defaultModels,
+      consented: true,
+    ),
+    'Sarvam AI',
+  );
+
+  test('offline text is matched on the phone', () async {
+    final d = await analyser.offlineText(
+      '2 idli, 1 katori sambar and dragonfruit surprise',
+      day,
+      MealSlot.breakfast,
+    );
+    expect(d.sentTo, isNull);
+    // The unknown food comes first.
+    expect(d.items.first.food, isNull);
+    expect(d.canSave, isFalse);
+    final idli = d.items.firstWhere((i) => i.food?.id == 'recipe:idli');
+    expect(idli.portion.grams, 80);
+    expect(idli.doubts, isEmpty);
+    final sambar = d.items.firstWhere((i) => i.food?.id == 'recipe:sambar');
+    expect(sambar.portion.grams, 150);
+    expect(await db.select(db.aiRuns).get(), isEmpty);
+  });
+
+  test('a stray letter is not matched to a food', () async {
+    final d = await analyser.offlineText('2 idli and f', day, MealSlot.lunch);
+    expect(d.items.map((i) => i.food?.id), [null, 'recipe:idli']);
+  });
+
+  test('spoken text: Prism picks and unsure answers are flagged', () async {
+    final http = FakeAi({
+      'v2/chat/completions': [
+        chat({
+          'is_food': true,
+          'notes': null,
+          'items': [
+            item('idli', value: 2, unit: 'piece'),
+            item('masala dosa', value: 1, unit: 'piece'),
+          ],
+        }),
+      ],
+      'v2/systemone': [
+        {
+          'answers': {
+            'food_0': choice({'c0': 0.95, 'none': 0.05}),
+            'food_1': choice({'c0': 0.55, 'c1': 0.45}),
+            'fat_1': choice({'0': 0.0, '1': 0.0, '2': 0.1, '3': 0.9}),
+          },
+        },
+      ],
+    });
+    final d = await analyser.aiText(
+      sarvam(http),
+      'രണ്ട് ഇഡ്ഡലി, മസാല ദോശ',
+      day,
+      MealSlot.breakfast,
+      spoken: true,
+    );
+    // The unsure item is first.
+    expect(d.items.first.food!.id, 'recipe:masala_dosa');
+    expect(d.items.first.doubts, {Doubt.food});
+    expect(d.items.first.fat, FatLevel.lots);
+    expect(d.items.last.food!.id, 'recipe:idli');
+    expect(d.items.last.doubts, isEmpty);
+    expect(d.items.last.origin, Origin.voice);
+    expect(d.sentTo, 'Sarvam AI');
+    final runs = await db.select(db.aiRuns).get();
+    expect(runs.map((r) => r.kind), containsAll(['text', 'decide']));
+    expect(runs.every((r) => r.success), isTrue);
+  });
+
+  test(
+    'photo: Clef sees the photo, amounts and hidden food are asked',
+    () async {
+      final http = FakeAi({
+        'v2/chat/completions': [
+          chat({
+            'is_food': true,
+            'notes': null,
+            'items': [item('sambar', grams: 160)],
+          }),
+        ],
+        'v2/systemone': [
+          {
+            'answers': {
+              'food_0': choice({'c0': 0.97, 'none': 0.03}),
+              'amount_0': choice({'2': 0.9, '1': 0.1}),
+              'fat_0': choice({'2': 0.5, '1': 0.5}),
+              'hidden': {'noul': 0.7},
+            },
+          },
+        ],
+      });
+      final d = await analyser.aiPhoto(
+        sarvam(http),
+        ImageInput(Uint8List.fromList([1, 2, 3])),
+        day,
+        MealSlot.lunch,
+      );
+      expect(http.sent('v2/systemone')['images'], hasLength(1));
+      final i = d.items.single;
+      expect(i.portion.quantity, 1);
+      expect(i.portion.unit, PortionUnit.katori);
+      expect(i.doubts, containsAll([Doubt.hidden]));
+      expect(i.doubts, isNot(contains(Doubt.food)));
+      expect(i.basis, PortionBasis.photo);
+      // Answering clears the question and changes the basis.
+      final fixed = i.withPortion(
+        Portion.resolve(2, PortionUnit.katori, i.food!.servings),
+      );
+      expect(fixed.doubts, isNot(contains(Doubt.hidden)));
+      expect(fixed.basis, PortionBasis.householdMeasure);
+    },
+  );
+
+  test('a photo weight far from the chosen amount is questioned', () async {
+    final http = FakeAi({
+      'v2/chat/completions': [
+        chat({
+          'is_food': true,
+          'notes': null,
+          'items': [item('sambar', grams: 600)],
+        }),
+      ],
+      'v2/systemone': [
+        {
+          'answers': {
+            'food_0': choice({'c0': 1.0}),
+            'amount_0': choice({'2': 1.0}),
+          },
+        },
+      ],
+    });
+    final d = await analyser.aiPhoto(
+      sarvam(http),
+      ImageInput(Uint8List(3)),
+      day,
+      MealSlot.lunch,
+    );
+    expect(d.items.single.doubts, contains(Doubt.amount));
+  });
+
+  test('when decisions fail, rules pick and the failure is recorded', () async {
+    final http = FakeAi({
+      'v2/chat/completions': [
+        chat({
+          'is_food': true,
+          'notes': null,
+          'items': [item('sambar', value: 1, unit: 'katori')],
+        }),
+      ],
+      'v2/systemone': [503],
+    });
+    final d = await analyser.aiText(
+      sarvam(http),
+      'sambar',
+      day,
+      MealSlot.lunch,
+    );
+    expect(d.decisionsFailed, isTrue);
+    expect(d.items.single.food!.id, 'recipe:sambar');
+    final failed = (await db.select(db.aiRuns).get())
+        .where((r) => !r.success)
+        .single;
+    expect(failed.rawResponse, 'server');
+    expect(jsonEncode(failed.toJson()), isNot(contains('test-key')));
+  });
+
+  test('"none of these" leaves the item for the user', () async {
+    final http = FakeAi({
+      'v2/chat/completions': [
+        chat({
+          'is_food': true,
+          'notes': null,
+          'items': [item('sambar', value: 1, unit: 'katori')],
+        }),
+      ],
+      'v2/systemone': [
+        {
+          'answers': {
+            'food_0': choice({'c0': 0.1, 'none': 0.9}),
+          },
+        },
+      ],
+    });
+    final d = await analyser.aiText(sarvam(http), 'x', day, MealSlot.lunch);
+    expect(d.items.single.food, isNull);
+    expect(d.canSave, isFalse);
+  });
+
+  test('a saved meal opens again with the same numbers', () async {
+    final foods = FoodRepository(db, pack), diary = DiaryRepository(db);
+    final d = await analyser.offlineText('2 idli', day, MealSlot.lunch);
+    await diary.save(d.toMeal());
+    final meal = (await diary.day(day)).single;
+    final entry = meal.entries.single;
+    final again = DraftItem.saved(entry, await foods.byId(entry.foodId));
+    expect(again.nutrients.kcal, entry.kcal);
+    // Without the food, the saved numbers stand in.
+    final orphan = DraftItem.saved(entry, null);
+    final half = orphan.withPortion(
+      Portion.resolve(1, PortionUnit.piece, orphan.food!.servings),
+    );
+    expect(half.nutrients.kcal, closeTo(entry.kcal / 2, 0.01));
+  });
+}
+
+Map<String, Object?> item(
+  String name, {
+  double? value,
+  String? unit,
+  double? grams,
+}) => {
+  'name': name,
+  'local_name': null,
+  'cuisine': null,
+  'components': <String>[],
+  'cooking_method': null,
+  'portion_value': value,
+  'portion_unit': unit,
+  'estimated_grams': grams,
+  'hidden_fat_likely': false,
+};
+
+Map<String, Object?> chat(Object content) => {
+  'choices': [
+    {
+      'message': {'content': content is String ? content : jsonEncode(content)},
+      'finish_reason': 'stop',
+    },
+  ],
+  'usage': {'prompt_tokens': 100, 'completion_tokens': 50},
+};
+
+Map<String, Object?> choice(Map<String, double> p) => {'probabilities': p};

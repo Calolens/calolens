@@ -1,0 +1,210 @@
+import 'dart:io';
+
+import 'package:calolens/core/bootstrap.dart';
+import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/diary.dart';
+import 'package:calolens/core/foods.dart';
+import 'package:calolens/core/secrets.dart';
+import 'package:calolens/core/settings.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:food_core/food_core.dart';
+
+import 'support.dart';
+
+Meal meal(
+  String id,
+  DateTime at,
+  List<(String, double)> foods, {
+  String slot = 'lunch',
+}) => Meal(
+  MealRow(id: id, loggedAt: at, day: dayKey(at), slot: slot, updatedAt: at),
+  [
+    for (final (i, f) in foods.indexed)
+      MealEntryRow(
+        id: '$id-$i',
+        mealId: id,
+        position: i,
+        foodId: f.$1,
+        foodSource: 'recipe',
+        foodName: f.$1,
+        grams: 100,
+        quantity: 1,
+        unit: 'katori',
+        origin: 'search',
+        basis: 'householdMeasure',
+        kcal: f.$2,
+        protein: 1,
+        carbs: 1,
+        fat: 1,
+      ),
+  ],
+);
+
+void main() {
+  late AppDatabase db;
+  late PackDatabase pack;
+  late FoodRepository foods;
+  late DiaryRepository diary;
+
+  setUp(() {
+    db = memoryDb();
+    pack = fixturePack();
+    foods = FoodRepository(db, pack);
+    diary = DiaryRepository(db);
+  });
+  tearDown(() async {
+    await db.close();
+    await pack.close();
+  });
+
+  Future<String?> top(String q) async =>
+      (await foods.search(q)).firstOrNull?.food.id;
+
+  group('search', () {
+    test('finds dishes by name, local name and other spellings', () async {
+      expect(await top('sambar'), 'recipe:sambar');
+      expect(await top('sambhar'), 'recipe:sambar');
+      expect(await top('സാമ്പാർ'), 'recipe:sambar');
+      expect(await top('இட்லி'), 'recipe:idli');
+      expect(await top('डोसा'), 'recipe:dosa');
+      expect(await top('masala dos'), 'recipe:masala_dosa');
+    });
+
+    test('survives a typo', () async {
+      expect(await top('smabar'), isNotNull);
+      expect(await top('biriyanni'), contains('biryani'));
+    });
+
+    test('ignores odd input instead of failing', () async {
+      for (final q in ['', '  ', '"', "';--", '*', 'NOT OR (', '🍛']) {
+        await foods.search(q);
+      }
+      expect(await foods.search('"'), isEmpty);
+    });
+
+    test('puts often eaten and own foods first', () async {
+      final own = await foods.saveCustom(
+        name: 'Amma sambar',
+        per100g: const Nutrients(kcal: 60, protein: 2, carbs: 8, fat: 2),
+        servings: const [Serving(PortionUnit.katori, 160)],
+      );
+      final results = await foods.search('amma');
+      expect(results.first.food.id, own.id);
+      expect(results.first.food.servings.single.grams, 160);
+      await foods.archive(own.id);
+      expect(
+        (await foods.search('amma')).where((m) => m.food.id == own.id),
+        isEmpty,
+      );
+      expect((await foods.byId(own.id))?.name, 'Amma sambar');
+    });
+  });
+
+  group('diary', () {
+    final day = DateTime(2026, 12, 25, 13);
+
+    test('saves, replaces, deletes and restores a meal', () async {
+      final m = meal('m1', day, [('a', 100), ('b', 50)]);
+      await diary.save(m);
+      expect((await diary.day(day)).single.total.kcal, 150);
+      await diary.save(meal('m1', day, [('a', 70)]));
+      expect((await diary.day(day)).single.total.kcal, 70);
+      await diary.delete('m1');
+      expect(await diary.day(day), isEmpty);
+      expect(await db.select(db.mealEntries).get(), isEmpty);
+      await diary.save(m);
+      expect((await diary.day(day)).single.entries, hasLength(2));
+    });
+
+    test('copies yesterday without touching it', () async {
+      await diary.save(meal('m1', day, [('a', 100)]));
+      final next = addDays(day, 1);
+      await diary.copyTo(next, await diary.day(day));
+      final copy = (await diary.day(next)).single;
+      expect(copy.row.id, isNot('m1'));
+      expect(copy.row.day, '2026-12-26');
+      expect(copy.total.kcal, 100);
+      expect(await diary.day(day), hasLength(1));
+    });
+
+    test('adds up days and lists recent foods', () async {
+      await diary.save(meal('m1', day, [('a', 100)]));
+      await diary.save(
+        meal('m2', day.add(const Duration(hours: 5)), [('b', 20)]),
+      );
+      await diary.save(meal('m3', addDays(day, -1), [('c', 7)]));
+      final totals = await diary.watchTotals(addDays(day, -6), day).first;
+      expect(totals['2026-12-25']!.kcal, 120);
+      expect(totals['2026-12-24']!.kcal, 7);
+      expect(await foods.recentIds(limit: 2), ['b', 'a']);
+    });
+
+    test('uses the goal that was in force on that day', () async {
+      GoalRow goal(String start, double kcal) => GoalRow(
+        startDay: start,
+        kcal: kcal,
+        protein: 1,
+        carbs: 1,
+        fat: 1,
+        method: 'manual',
+        updatedAt: day,
+      );
+      await db.into(db.goals).insert(goal('2026-12-01', 1800));
+      await db.into(db.goals).insert(goal('2026-12-20', 2000));
+      expect((await diary.watchGoal(DateTime(2026, 12, 19)).first)!.kcal, 1800);
+      expect((await diary.watchGoal(day).first)!.kcal, 2000);
+      expect(await diary.watchGoal(DateTime(2026, 11)).first, isNull);
+    });
+  });
+
+  test('settings survive a round trip', () async {
+    final store = SettingsStore(db);
+    expect((await store.load()).onboarded, isFalse);
+    await store.save(
+      const AppSettings(
+        onboarded: true,
+        providerId: 'sarvam',
+        hideNumbers: true,
+        language: 'ml-IN',
+        cuisines: {'kerala', 'south_indian'},
+      ),
+    );
+    final s = await store.load();
+    expect(s.providerId, 'sarvam');
+    expect(s.hideNumbers, isTrue);
+    expect(s.cuisines, {'kerala', 'south_indian'});
+    await store.save(s.copyWith(providerId: () => null));
+    expect((await store.load()).providerId, isNull);
+  });
+
+  group('opening the diary', () {
+    late Directory dir;
+    setUp(() => dir = Directory.systemTemp.createTempSync('calolens'));
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    test('makes a key once and reuses it', () async {
+      final secrets = MemorySecrets(), file = File('${dir.path}/d.db');
+      final a = await openDiary(file, secrets);
+      await SettingsStore(a).save(const AppSettings(onboarded: true));
+      await a.close();
+      expect(secrets.values[databaseKeyName], hasLength(64));
+      final b = await openDiary(file, secrets);
+      expect((await SettingsStore(b).load()).onboarded, isTrue);
+      await b.close();
+    });
+
+    test('refuses to replace a diary whose key is lost or wrong', () async {
+      final secrets = MemorySecrets(), file = File('${dir.path}/d.db');
+      await (await openDiary(file, secrets)).close();
+      final before = file.readAsBytesSync();
+      secrets.values.clear();
+      await expectLater(
+        openDiary(file, secrets),
+        throwsA(isA<DatabaseKeyException>()),
+      );
+      secrets.values[databaseKeyName] = '0' * 64;
+      await expectLater(openDiary(file, secrets), throwsA(anything));
+      expect(file.readAsBytesSync(), before);
+    });
+  });
+}

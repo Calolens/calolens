@@ -173,3 +173,83 @@ double? _positive(Object? v) {
   final n = v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
   return n != null && n.isFinite && n > 0 ? n : null;
 }
+
+/// Typical values per 100 g, guessed by a model.
+@immutable
+class NutrientEstimate {
+  const NutrientEstimate({
+    required this.kcal,
+    required this.protein,
+    required this.carbs,
+    required this.fat,
+    required this.servingGrams,
+    this.fiber,
+  });
+
+  final double kcal;
+  final double protein;
+  final double carbs;
+  final double fat;
+  final double? fiber;
+  final double servingGrams;
+}
+
+const estimateSchema = <String, Object?>{
+  'type': 'object',
+  'additionalProperties': false,
+  'required': [
+    'known',
+    'kcal',
+    'protein_g',
+    'carbs_g',
+    'fat_g',
+    'fiber_g',
+    'typical_serving_g',
+  ],
+  'properties': {
+    'known': {'type': 'boolean'},
+    'kcal': {'type': 'number'},
+    'protein_g': {'type': 'number'},
+    'carbs_g': {'type': 'number'},
+    'fat_g': {'type': 'number'},
+    'fiber_g': _nullableNumber,
+    'typical_serving_g': {'type': 'number'},
+  },
+};
+
+/// Rejects estimates that are physically impossible or do not add up.
+NutrientEstimate parseEstimate(String text) {
+  final j = extractJson(text);
+  if (j['known'] == false) {
+    throw const AiException(AiErrorKind.notFood);
+  }
+  double? n(String k) {
+    final v = j[k];
+    return v is num && v.isFinite && v >= 0 ? v.toDouble() : null;
+  }
+
+  final kcal = n('kcal'), p = n('protein_g'), c = n('carbs_g'), f = n('fat_g');
+  final serving = n('typical_serving_g');
+  if (kcal != null && p != null && c != null && f != null && serving != null) {
+    final fromMacros = 4 * p + 4 * c + 9 * f;
+    if (kcal <= 900 &&
+        p + c + f <= 101 &&
+        serving >= 1 &&
+        serving <= 2000 &&
+        (kcal - fromMacros).abs() <= 40 + 0.25 * fromMacros) {
+      final fiber = n('fiber_g');
+      return NutrientEstimate(
+        kcal: kcal,
+        protein: p,
+        carbs: c,
+        fat: f,
+        fiber: fiber != null && fiber <= 100 ? fiber : null,
+        servingGrams: serving,
+      );
+    }
+  }
+  throw const AiException(
+    AiErrorKind.badResponse,
+    'The estimate did not add up',
+  );
+}

@@ -35,6 +35,9 @@ class Food {
   final String name;
   final String? brand;
   final String? cuisine;
+
+  /// Name with the brand, for display.
+  String get title => brand == null ? name : '$name ($brand)';
   final Nutrients per100g;
   final List<Serving> servings;
   final List<String> aliases;

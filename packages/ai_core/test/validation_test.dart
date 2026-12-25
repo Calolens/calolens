@@ -65,6 +65,27 @@ Here you go:
     }
   });
 
+  group('parseEstimate', () {
+    String json(num kcal, num p, num c, num f, {bool known = true}) =>
+        '{"known":$known,"kcal":$kcal,"protein_g":$p,"carbs_g":$c,'
+        '"fat_g":$f,"fiber_g":null,"typical_serving_g":120}';
+
+    test('accepts numbers that add up', () {
+      expect(parseEstimate(json(150, 5, 20, 5)).servingGrams, 120);
+    });
+    test('rejects impossible or inconsistent numbers', () {
+      for (final bad in [
+        json(950, 0, 0, 100),
+        json(400, 5, 20, 5),
+        json(500, 60, 60, 10),
+        json(150, -5, 20, 5),
+        json(0, 0, 0, 0, known: false),
+      ]) {
+        expect(() => parseEstimate(bad), throwsA(isA<AiException>()));
+      }
+    });
+  });
+
   group('Decision', () {
     const q = ChoiceQuestion('fat', 'How much fat?', {
       'none': 'No fat',
