@@ -360,6 +360,14 @@
       }
     }
   },
+  "chooseFirst": "Choose a food for \"{name}\" or remove it, then save.",
+  "@chooseFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "noMatchBody": "Search for it, add it yourself, or remove it.",
   "askForEstimate": "Ask {provider} for an estimate",
   "@askForEstimate": {
@@ -715,7 +723,7 @@
   "createBackup": "Create backup file",
   "restoreBackup": "Restore from a file",
   "backupSaved": "Backup saved.",
-  "backupRestored": "Restored {meals, plural, =1{1 meal} other{{meals} meals}} and {foods, plural, =1{1 food} other{{foods} foods}}.",
+  "backupRestored": "Restored {meals, plural, =1{1 meal} other{{meals} meals}}{foods, plural, =0{} =1{ and 1 food} other{ and {foods} foods}}.",
   "@backupRestored": {
     "placeholders": {
       "meals": {

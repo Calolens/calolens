@@ -147,6 +147,30 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('saving waits for a food without a match, and says why', (
+    t,
+  ) async {
+    await start(t);
+    await t.tap(find.text('Say or type'));
+    await settle(t);
+    await t.enterText(find.byType(TextField).first, '2 idli and zzqqxx');
+    await settle(t);
+    await see(t, find.text('Find foods'));
+    await t.tap(find.text('Find foods'));
+    await settle(t);
+    await t.tap(find.text('Save meal'));
+    await settle(t);
+    expect(find.textContaining('Choose a food for "zzqqxx"'), findsOneWidget);
+    expect(find.text('No match for "zzqqxx"'), findsOneWidget);
+
+    await t.tap(find.text('Remove'));
+    await settle(t);
+    await t.tap(find.text('Save meal'));
+    await settle(t);
+    expect(find.text('Meal saved'), findsOneWidget);
+    await stop(t);
+  });
+
   testWidgets('an AI provider needs consent, age and a working key', (t) async {
     final http = FakeAi({
       'v2/models': [

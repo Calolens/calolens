@@ -37,6 +37,8 @@ class CircleButton extends StatelessWidget {
       message: label,
       excludeFromSemantics: true,
       child: Semantics(
+        // Its own stop for screen readers, not part of the card around it.
+        container: true,
         button: true,
         enabled: !off,
         label: label,
@@ -114,18 +116,26 @@ class _TapState extends State<_Tap> {
   );
 }
 
-/// Two to four choices in one pill. The dark thumb slides to the chosen one.
+/// Two to five choices in one pill. The dark thumb slides to the chosen one.
 class Segments<T> extends StatelessWidget {
   const Segments({
     required this.options,
     required this.value,
     required this.onChanged,
     super.key,
+    this.confirms = false,
+    this.describe,
   });
 
   final List<(T, String)> options;
   final T value;
   final void Function(T) onChanged;
+
+  /// Tapping the chosen one counts too: "yes, that is right".
+  final bool confirms;
+
+  /// What a screen reader says for a short label such as "1½".
+  final String Function(T)? describe;
 
   @override
   Widget build(BuildContext context) {
@@ -166,11 +176,12 @@ class Segments<T> extends StatelessWidget {
                     button: true,
                     selected: v == value,
                     inMutuallyExclusiveGroup: true,
+                    label: describe?.call(v),
                     child: InkWell(
                       customBorder: const StadiumBorder(),
                       highlightColor: Colors.transparent,
                       onTap: () {
-                        if (v == value) return;
+                        if (v == value && !confirms) return;
                         Feel.select();
                         onChanged(v);
                       },
@@ -187,7 +198,10 @@ class Segments<T> extends StatelessWidget {
                                   fontSize: 14,
                                   color: v == value ? c.onPrimary : c.onSurface,
                                 ),
-                                child: Text(label),
+                                child: ExcludeSemantics(
+                                  excluding: describe != null,
+                                  child: Text(label),
+                                ),
                               ),
                             ),
                           ),
@@ -356,6 +370,8 @@ Future<T?> showAppSheet<T>(
   Widget? action,
 }) => showModalBottomSheet<T>(
   context: context,
+  // Above the floating navigation bar.
+  useRootNavigator: true,
   isScrollControlled: true,
   showDragHandle: true,
   useSafeArea: true,
@@ -468,7 +484,7 @@ class ChoiceField<T> extends StatelessWidget {
                     Text(label, style: context.text.bodySmall),
                     Text(
                       options.firstWhere((o) => o.$1 == value).$2,
-                      style: context.text.labelLarge,
+                      style: context.text.bodyLarge,
                     ),
                   ],
                 ),

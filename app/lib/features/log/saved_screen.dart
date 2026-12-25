@@ -73,6 +73,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   Widget build(BuildContext context) {
     final l = context.l, meal = _meal, s = _summary;
     final ai = ref.watch(activeAiProvider).value;
+    final aiWrites = ai != null && ref.watch(settingsProvider).aiSummaries;
     return Scaffold(
       body: SafeArea(
         child: PageBody(
@@ -89,14 +90,17 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               ),
             ),
             if (meal != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                meal.entries.map((e) => e.foodName).join(', '),
-                textAlign: TextAlign.center,
-                style: context.text.bodyLarge?.copyWith(
-                  color: context.colors.onSurfaceVariant,
+              // The app's own summary already names the foods.
+              if (aiWrites) ...[
+                const SizedBox(height: 8),
+                Text(
+                  meal.entries.map((e) => e.foodName).join(' · '),
+                  textAlign: TextAlign.center,
+                  style: context.text.bodyLarge?.copyWith(
+                    color: context.colors.onSurfaceVariant,
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: 24),
               WithNumbers(
                 child: Padding(

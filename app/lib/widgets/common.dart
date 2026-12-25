@@ -385,7 +385,13 @@ void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(content: Text(text), action: action, persist: false),
+      SnackBar(
+        content: Text(text),
+        action: action,
+        persist: false,
+        // Longer when there is something to decide.
+        duration: Duration(seconds: action == null ? 4 : 7),
+      ),
     );
 }
 

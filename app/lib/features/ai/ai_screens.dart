@@ -132,6 +132,11 @@ const _links = {
   ),
 };
 
+/// Narrow enough for both links to share a row.
+final _linkStyle = OutlinedButton.styleFrom(
+  padding: const EdgeInsets.symmetric(horizontal: 18),
+);
+
 /// Consent, key and models for one provider.
 class AiProviderScreen extends ConsumerStatefulWidget {
   const AiProviderScreen(this.vendor, {super.key});
@@ -296,11 +301,13 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             runSpacing: 8,
             children: [
               OutlinedButton.icon(
+                style: _linkStyle,
                 onPressed: () => _open(links.$1),
                 icon: const Icon(Icons.open_in_new_rounded),
                 label: Text(l.getKey),
               ),
               OutlinedButton.icon(
+                style: _linkStyle,
                 onPressed: () => _open(links.$2),
                 icon: const Icon(Icons.open_in_new_rounded),
                 label: Text(l.readPrivacyPolicy),
@@ -335,12 +342,17 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         ),
         const SizedBox(height: 8),
         ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 20),
           shape: const Border(),
           collapsedShape: const Border(),
           initiallyExpanded: _v == AiVendor.custom,
           title: Text(l.models),
-          subtitle: Text(l.modelsHelp),
+          subtitle: Text(
+            l.modelsHelp,
+            style: context.text.bodySmall?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
           children: [
             for (final j in _jobs)
               Padding(
@@ -369,7 +381,8 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           (_agreed, (bool v) => _agreed = v, l.consent(name)),
         ])
           CheckboxListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+            // The box itself lines up with the text in the fields.
+            contentPadding: const EdgeInsets.only(left: 9, right: 20),
             controlAffinity: ListTileControlAffinity.leading,
             value: value,
             onChanged: (v) {

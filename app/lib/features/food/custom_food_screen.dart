@@ -40,7 +40,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   final _form = GlobalKey<FormState>();
   late final Nutrients? _start = widget.food?.per100g ?? widget.seed?.per100g;
   late final _serving = widget.food?.servings.firstOrNull;
-  late final _name = _text(widget.food?.name ?? widget.seed?.name);
+  late final _name = _text(widget.food?.name ?? _capital(widget.seed?.name));
   late final _brand = _text(widget.food?.brand);
   late final _grams = _number(_serving?.grams ?? widget.seed?.servingGrams);
   late final _kcal = _number(_start?.kcal);
@@ -51,6 +51,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   late PortionUnit _unit = _serving?.unit ?? PortionUnit.serving;
   bool _perServing = false;
   String? _problem;
+
+  /// Names from speech or a photo come in small letters.
+  static String? _capital(String? s) =>
+      s == null || s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
   static TextEditingController _text(String? s) =>
       TextEditingController(text: s);

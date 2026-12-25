@@ -29,6 +29,7 @@ class LogActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final large = MediaQuery.textScalerOf(context).scale(1) > 1.15;
     return Row(
       spacing: 8,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,10 +53,22 @@ class LogActions extends StatelessWidget {
                       spacing: 8,
                       children: [
                         IconDisc(icon, size: 56),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(label, style: context.text.labelMedium),
-                        ),
+                        // Large text goes on two lines, so the four names keep
+                        // one size.
+                        if (large)
+                          MediaQuery.withClampedTextScaling(
+                            maxScaleFactor: 1.5,
+                            child: Text(
+                              label,
+                              textAlign: TextAlign.center,
+                              style: context.text.labelMedium,
+                            ),
+                          )
+                        else
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(label, style: context.text.labelMedium),
+                          ),
                       ],
                     ),
                   ),
@@ -78,6 +91,8 @@ Future<void> showLogActions(
   var to = slot ?? MealSlot.at(DateTime.now());
   final picked = await showModalBottomSheet<Object>(
     context: context,
+    // Above the floating navigation bar.
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,

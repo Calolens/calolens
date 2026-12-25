@@ -194,6 +194,11 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     final canSpeak = ai?.provider.transcriber != null;
     final busy = _step == _Step.transcribing || _step == _Step.analysing;
     final recording = _step == _Step.recording;
+    // Someone typing needs the room above the keyboard for the text.
+    final typing =
+        MediaQuery.viewInsetsOf(context).bottom > 0 &&
+        _text.text.isNotEmpty &&
+        _step == _Step.idle;
     return AppPage(
       title: l.speakTitle,
       note: ai == null ? l.staysOnPhone : l.textGoesTo(ai.name),
@@ -230,6 +235,9 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           const SizedBox(height: 4),
           Wrap(
             spacing: 8,
+            runSpacing: MediaQuery.textScalerOf(context).scale(1) > 1.15
+                ? 8
+                : 0,
             children: [
               for (final e in [l.example1, l.example2, l.example3])
                 ActionChip(
@@ -246,7 +254,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           ),
         ],
         const SizedBox(height: 20),
-        if (canSpeak || ai != null) ...[
+        if (!typing && (canSpeak || ai != null)) ...[
           Center(
             child: _MicButton(
               recording: recording,
@@ -258,23 +266,25 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           ),
           const SizedBox(height: 8),
         ],
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            switch (_step) {
-              _Step.recording => l.listening,
-              _Step.transcribing => l.transcribing(ai?.name ?? ''),
-              _Step.analysing => ai == null ? l.matching : l.analysing(ai.name),
-              _Step.idle when canSpeak => l.tapToSpeak,
-              _Step.idle when ai == null => l.speakNeedsProvider,
-              _Step.idle => l.speakUnsupported(ai!.name),
-            },
-            textAlign: TextAlign.center,
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
+        if (!typing)
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              switch (_step) {
+                _Step.recording => l.listening,
+                _Step.transcribing => l.transcribing(ai?.name ?? ''),
+                _Step.analysing =>
+                  ai == null ? l.matching : l.analysing(ai.name),
+                _Step.idle when canSpeak => l.tapToSpeak,
+                _Step.idle when ai == null => l.speakNeedsProvider,
+                _Step.idle => l.speakUnsupported(ai!.name),
+              },
+              textAlign: TextAlign.center,
+              style: context.text.bodyMedium?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
             ),
           ),
-        ),
         if (ai == null && !busy) ...[
           const SizedBox(height: 12),
           Center(

@@ -55,7 +55,9 @@ String templateSummary(
   Meal meal, {
   required bool hideNumbers,
 }) {
-  final names = meal.entries.map((e) => e.foodName).join(', '), n = meal.total;
+  final foods = [for (final e in meal.entries) e.foodName], n = meal.total;
+  // Some names hold commas themselves: "Rice, white, cooked".
+  final names = foods.join(foods.any((f) => f.contains(',')) ? '; ' : ', ');
   return hideNumbers
       ? l.summaryPlain(names)
       : l.summaryTemplate(

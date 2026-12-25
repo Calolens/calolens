@@ -931,6 +931,12 @@ abstract class AppLocalizations {
   /// **'No match for \"{name}\"'**
   String noMatch(String name);
 
+  /// No description provided for @chooseFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a food for \"{name}\" or remove it, then save.'**
+  String chooseFirst(String name);
+
   /// No description provided for @noMatchBody.
   ///
   /// In en, this message translates to:
@@ -1774,7 +1780,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestored.
   ///
   /// In en, this message translates to:
-  /// **'Restored {meals, plural, =1{1 meal} other{{meals} meals}} and {foods, plural, =1{1 food} other{{foods} foods}}.'**
+  /// **'Restored {meals, plural, =1{1 meal} other{{meals} meals}}{foods, plural, =0{} =1{ and 1 food} other{ and {foods} foods}}.'**
   String backupRestored(int meals, int foods);
 
   /// No description provided for @backupNotABackup.

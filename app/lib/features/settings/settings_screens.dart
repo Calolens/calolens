@@ -24,6 +24,9 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, s = ref.watch(settingsProvider);
     final ai = ref.watch(activeAiProvider).value;
+    final goal = ref
+        .watch(goalProvider(DateUtils.dateOnly(DateTime.now())))
+        .value;
     void change(AppSettings Function(AppSettings) f) =>
         ref.read(settingsProvider.notifier).change(f);
 
@@ -74,7 +77,12 @@ class SettingsScreen extends ConsumerWidget {
                 '/ai',
                 ai?.name ?? l.offlineNow,
               ),
-              link(Icons.flag_outlined, l.goalTitle, '/goal'),
+              link(
+                Icons.flag_outlined,
+                l.goalTitle,
+                '/goal',
+                goal == null || s.hideNumbers ? null : l.kcal(fmt(goal.kcal)),
+              ),
             ]),
             SectionTitle(l.summaries),
             _Group([

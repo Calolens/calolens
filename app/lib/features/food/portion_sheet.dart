@@ -20,6 +20,8 @@ Future<(Portion, FatLevel?)?> showPortionSheet(
   String? action,
 }) => showModalBottomSheet<(Portion, FatLevel?)>(
   context: context,
+  // Above the floating navigation bar.
+  useRootNavigator: true,
   isScrollControlled: true,
   showDragHandle: true,
   useSafeArea: true,

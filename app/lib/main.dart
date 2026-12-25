@@ -15,7 +15,6 @@ import 'widgets/common.dart' as ui;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
       'Inter',
@@ -81,12 +80,15 @@ class CaloLensApp extends ConsumerWidget {
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),
-    builder: (context, child) => AnnotatedRegion(
-      value: systemBars(Theme.of(context).brightness),
-      child: child!,
-    ),
+    builder: _withBars,
   );
 }
+
+/// Clear bars on every page. MaterialApp alone would make the bottom bar black.
+Widget _withBars(BuildContext context, Widget? child) => AnnotatedRegion(
+  value: systemBars(Theme.of(context).brightness),
+  child: child!,
+);
 
 const localizationDelegates = [
   AppLocalizations.delegate,
@@ -105,6 +107,7 @@ class _Shell extends StatelessWidget {
     darkTheme: buildTheme(Brightness.dark),
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
+    builder: _withBars,
     home: home,
   );
 }

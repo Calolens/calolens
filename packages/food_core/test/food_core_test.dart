@@ -218,6 +218,7 @@ void main() {
         ParsedItem('cake', quantity: 1, unit: PortionUnit.cup),
       ]);
       expect(parseMealText('  '), isEmpty);
+      expect(parseMealText('roti and a glass of'), const [ParsedItem('roti')]);
       expect(parseMealText('1/0 dosa').single.quantity, isNull);
     });
   });

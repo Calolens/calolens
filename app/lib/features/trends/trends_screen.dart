@@ -183,88 +183,95 @@ class _EnergyChart extends StatelessWidget {
           excludeSemantics: true,
           child: SizedBox(
             height: 200,
-            child: BarChart(
-              BarChartData(
-                maxY: top,
-                alignment: BarChartAlignment.spaceAround,
-                borderData: FlBorderData(show: false),
-                gridData: FlGridData(
-                  drawVerticalLine: false,
-                  horizontalInterval: step,
-                  getDrawingHorizontalLine: (_) =>
-                      FlLine(color: context.palette.track, strokeWidth: 1),
-                ),
-                extraLinesData: ExtraLinesData(
-                  horizontalLines: [
-                    if (goal != null)
-                      HorizontalLine(
-                        y: goal!,
-                        color: colors.onSurface,
-                        strokeWidth: 1.5,
-                        dashArray: [6, 4],
+            // The labels have fixed room, so they grow only a little.
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.15,
+              child: BarChart(
+                BarChartData(
+                  maxY: top,
+                  alignment: BarChartAlignment.spaceAround,
+                  borderData: FlBorderData(show: false),
+                  gridData: FlGridData(
+                    drawVerticalLine: false,
+                    horizontalInterval: step,
+                    getDrawingHorizontalLine: (_) =>
+                        FlLine(color: context.palette.track, strokeWidth: 1),
+                  ),
+                  extraLinesData: ExtraLinesData(
+                    horizontalLines: [
+                      if (goal != null)
+                        HorizontalLine(
+                          y: goal!,
+                          color: colors.onSurface,
+                          strokeWidth: 1.5,
+                          dashArray: [6, 4],
+                        ),
+                    ],
+                  ),
+                  titlesData: FlTitlesData(
+                    topTitles: const AxisTitles(),
+                    rightTitles: const AxisTitles(),
+                    leftTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 40,
+                        interval: step,
+                        getTitlesWidget: (v, _) => Text(_axis(v), style: small),
+                      ),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 24,
+                        getTitlesWidget: (v, _) {
+                          final i = v.toInt();
+                          if (days.length > 7 &&
+                              (days.length - 1 - i) % 7 != 0) {
+                            return const SizedBox.shrink();
+                          }
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              (days.length > 7 ? short : weekday).format(
+                                days[i],
+                              ),
+                              style: small,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  barTouchData: BarTouchData(
+                    touchTooltipData: BarTouchTooltipData(
+                      getTooltipColor: (_) => colors.inverseSurface,
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      getTooltipItem: (g, _, rod, _) => rod.toY == 0
+                          ? null
+                          : BarTooltipItem(
+                              '${l.day(days[g.x])}\n${l.kcal(fmt(rod.toY))}',
+                              TextStyle(color: colors.onInverseSurface),
+                            ),
+                    ),
+                  ),
+                  barGroups: [
+                    for (final (i, v) in values.indexed)
+                      BarChartGroupData(
+                        x: i,
+                        barRods: [
+                          BarChartRodData(
+                            toY: v,
+                            width: days.length > 7 ? 6 : 22,
+                            color: context.palette.energy,
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(days.length > 7 ? 3 : 8),
+                            ),
+                          ),
+                        ],
                       ),
                   ],
                 ),
-                titlesData: FlTitlesData(
-                  topTitles: const AxisTitles(),
-                  rightTitles: const AxisTitles(),
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 40,
-                      interval: step,
-                      getTitlesWidget: (v, _) => Text(_axis(v), style: small),
-                    ),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 24,
-                      getTitlesWidget: (v, _) {
-                        final i = v.toInt();
-                        if (days.length > 7 && (days.length - 1 - i) % 7 != 0) {
-                          return const SizedBox.shrink();
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            (days.length > 7 ? short : weekday).format(days[i]),
-                            style: small,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                barTouchData: BarTouchData(
-                  touchTooltipData: BarTouchTooltipData(
-                    getTooltipColor: (_) => colors.inverseSurface,
-                    fitInsideHorizontally: true,
-                    fitInsideVertically: true,
-                    getTooltipItem: (g, _, rod, _) => rod.toY == 0
-                        ? null
-                        : BarTooltipItem(
-                            '${l.day(days[g.x])}\n${l.kcal(fmt(rod.toY))}',
-                            TextStyle(color: colors.onInverseSurface),
-                          ),
-                  ),
-                ),
-                barGroups: [
-                  for (final (i, v) in values.indexed)
-                    BarChartGroupData(
-                      x: i,
-                      barRods: [
-                        BarChartRodData(
-                          toY: v,
-                          width: days.length > 7 ? 6 : 22,
-                          color: context.palette.energy,
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(days.length > 7 ? 3 : 8),
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
               ),
             ),
           ),
@@ -385,64 +392,68 @@ class _Weight extends ConsumerWidget {
           const SizedBox(height: 16),
           SizedBox(
             height: 160,
-            child: LineChart(
-              LineChartData(
-                minX: 0,
-                maxX: days - 1,
-                minY: (low - 1).floorToDouble(),
-                maxY: (high + 1).ceilToDouble(),
-                borderData: FlBorderData(show: false),
-                gridData: FlGridData(
-                  drawVerticalLine: false,
-                  getDrawingHorizontalLine: (_) =>
-                      FlLine(color: context.palette.track, strokeWidth: 1),
-                ),
-                titlesData: FlTitlesData(
-                  topTitles: const AxisTitles(),
-                  rightTitles: const AxisTitles(),
-                  bottomTitles: const AxisTitles(),
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 40,
-                      minIncluded: false,
-                      maxIncluded: false,
-                      getTitlesWidget: (v, _) =>
-                          Text(fmtGrams(v), style: context.text.bodySmall),
-                    ),
+            // The labels have fixed room, so they grow only a little.
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.15,
+              child: LineChart(
+                LineChartData(
+                  minX: 0,
+                  maxX: days - 1,
+                  minY: (low - 1).floorToDouble(),
+                  maxY: (high + 1).ceilToDouble(),
+                  borderData: FlBorderData(show: false),
+                  gridData: FlGridData(
+                    drawVerticalLine: false,
+                    getDrawingHorizontalLine: (_) =>
+                        FlLine(color: context.palette.track, strokeWidth: 1),
                   ),
-                ),
-                lineTouchData: LineTouchData(
-                  touchTooltipData: LineTouchTooltipData(
-                    getTooltipColor: (_) => colors.inverseSurface,
-                    fitInsideHorizontally: true,
-                    fitInsideVertically: true,
-                    getTooltipItems: (spots) => [
-                      for (final s in spots)
-                        LineTooltipItem(
-                          '${l.day(addDays(from, s.x.round()))}\n'
-                          '${s.y.toStringAsFixed(1)} kg',
-                          TextStyle(color: colors.onInverseSurface),
-                        ),
-                    ],
-                  ),
-                ),
-                lineBarsData: [
-                  LineChartBarData(
-                    spots: points,
-                    color: context.palette.energy,
-                    barWidth: 2.5,
-                    isStrokeCapRound: true,
-                    dotData: FlDotData(
-                      getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-                        radius: 4,
-                        color: context.palette.energy,
-                        strokeWidth: 2,
-                        strokeColor: context.palette.card,
+                  titlesData: FlTitlesData(
+                    topTitles: const AxisTitles(),
+                    rightTitles: const AxisTitles(),
+                    bottomTitles: const AxisTitles(),
+                    leftTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 40,
+                        minIncluded: false,
+                        maxIncluded: false,
+                        getTitlesWidget: (v, _) =>
+                            Text(fmtGrams(v), style: context.text.bodySmall),
                       ),
                     ),
                   ),
-                ],
+                  lineTouchData: LineTouchData(
+                    touchTooltipData: LineTouchTooltipData(
+                      getTooltipColor: (_) => colors.inverseSurface,
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      getTooltipItems: (spots) => [
+                        for (final s in spots)
+                          LineTooltipItem(
+                            '${l.day(addDays(from, s.x.round()))}\n'
+                            '${s.y.toStringAsFixed(1)} kg',
+                            TextStyle(color: colors.onInverseSurface),
+                          ),
+                      ],
+                    ),
+                  ),
+                  lineBarsData: [
+                    LineChartBarData(
+                      spots: points,
+                      color: context.palette.energy,
+                      barWidth: 2.5,
+                      isStrokeCapRound: true,
+                      dotData: FlDotData(
+                        getDotPainter: (_, _, _, _) => FlDotCirclePainter(
+                          radius: 4,
+                          color: context.palette.energy,
+                          strokeWidth: 2,
+                          strokeColor: context.palette.card,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

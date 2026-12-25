@@ -311,7 +311,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
               ],
             ),
           ],
-        ] else
+        ] else if (ai == null || _error != null)
+          // An offer only for people without AI, or when it just failed.
           const QuickMatchCard(),
       ],
     );

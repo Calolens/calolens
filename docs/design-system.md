@@ -87,7 +87,7 @@ Text follows the phone's text size. Only fixed graphics hold it back: the bowls 
 | Main button | `FilledButton` | One on a screen. |
 | Quiet button | `OutlinedButton` | Same shape, card colour. |
 | Round button | `CircleButton` | An icon with a spoken name. |
-| One of a few | `Segments` | Two to four short options. The dark pill slides to the choice. |
+| One of a few | `Segments` | Two to five short options. The dark pill slides to the choice. |
 | One of many | `ChoiceField` | Opens a sheet with a tick on the choice. The app has no drop-down menus. |
 | Text field | `TextField` with the theme | Filled, with the label inside above the text. As high as a choice. |
 | Amount | `AmountStepper` | Minus and plus. Hold to repeat. Tap the amount for exact entry. |
@@ -95,7 +95,7 @@ Text follows the phone's text size. Only fixed graphics hold it back: the bowls 
 | Plate | `Thali` | The rim fills towards the goal. Each meal is a bowl: dark with a number when logged, pale with a plus when empty. |
 | Macros | `MacroRow` | Dot, name, amount, goal and bar. |
 | Clock area | `ClockShade` | Scrolled content never shows behind the clock, and the page fades out behind the phone's navigation buttons. |
-| Sheet | `showAppSheet` | Drag handle, title, content. Moves up with the keyboard. |
+| Sheet | `showAppSheet` | Drag handle, title, content. Opens above the navigation bar and moves up with the keyboard. |
 | Message | `showMessage` | Short text, with Undo when something was deleted. |
 
 ## States
@@ -104,7 +104,7 @@ Text follows the phone's text size. Only fixed graphics hold it back: the bowls 
 | - | - |
 | Pressed | Shrinks to 96.5% in 90 ms, and springs back in 200 ms. Large rows shrink less. There is no ripple. |
 | Focused by keyboard | A 3 px blue line around the control. Fields get a 2 px dark line. |
-| Disabled | Track colour with quiet text. It does not react. |
+| Disabled | Track colour with quiet text. It does not react. Use it only when the reason is plain to see. Otherwise the button stays active, says what is missing and scrolls to it. |
 | Busy | The button keeps its place and size, shows a small spinner and cannot be tapped again. |
 | Waiting for a photo | A light moves over the photo. |
 | Waiting for text | Grey lines with a slow shine, in the place of the text. |
@@ -132,7 +132,7 @@ The same action always feels the same. Plain navigation has no feedback.
 | `Feel.select` | An option, a switch or one step of an amount |
 | `Feel.add` | A food was added, a recording started or stopped |
 | `Feel.success` | A meal, a goal or a food was saved |
-| `Feel.warn` | Something was deleted |
+| `Feel.warn` | Something was deleted, or something is still missing |
 
 ## Words
 

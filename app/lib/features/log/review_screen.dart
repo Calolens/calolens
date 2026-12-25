@@ -75,7 +75,25 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     _update(_draft.copyWith(items: [..._draft.items, ...items]));
   }
 
+  /// The first food that still needs a choice, to scroll to.
+  final _missing = GlobalKey();
+
   Future<void> _save() async {
+    final open = _draft.items.where((i) => i.food == null).firstOrNull;
+    if (open != null) {
+      Feel.warn();
+      showMessage(context, context.l.chooseFirst(open.heard));
+      final card = _missing.currentContext;
+      if (card != null) {
+        await Scrollable.ensureVisible(
+          card,
+          alignment: 0.1,
+          duration: Motion.of(context, Motion.move),
+          curve: Motion.curve,
+        );
+      }
+      return;
+    }
     setState(() => _saving = true);
     final diary = ref.read(diaryProvider), log = ref.read(aiLogProvider);
     String? photoPath;
@@ -139,6 +157,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final open = d.items
         .where((i) => i.food == null || i.doubts.isNotEmpty)
         .length;
+    final missing = d.items.where((i) => i.food == null).firstOrNull;
     return PopScope(
       canPop: _saving || !(d.isNew || _changed),
       onPopInvokedWithResult: (didPop, _) async {
@@ -169,7 +188,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               },
             ),
         ],
-        action: _Total(d, onSave: d.canSave && !_saving ? _save : null),
+        action: _Total(
+          d,
+          onSave: d.items.isNotEmpty && !_saving ? _save : null,
+        ),
         children: [
           _Source(d),
           SlotPicker(
@@ -199,6 +221,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 index: n < 6 ? n : 6,
                 child: _ItemCard(
                   i,
+                  key: i == missing ? _missing : null,
                   onChanged: _replace,
                   onRemove: () => _remove(i),
                 ),
@@ -293,7 +316,12 @@ class _Source extends StatelessWidget {
 }
 
 class _ItemCard extends ConsumerWidget {
-  const _ItemCard(this.item, {required this.onChanged, required this.onRemove});
+  const _ItemCard(
+    this.item, {
+    required this.onChanged,
+    required this.onRemove,
+    super.key,
+  });
 
   final DraftItem item;
   final void Function(DraftItem) onChanged;
@@ -337,6 +365,9 @@ class _ItemCard extends ConsumerWidget {
         item.doubts.contains(Doubt.hidden);
     final portion = item.portion, unit = portion.unit;
 
+    final question = item.doubts.contains(Doubt.hidden)
+        ? l.askHidden
+        : l.askAmount;
     bool resize(double q) {
       final p = Portion.resolve(
         q,
@@ -440,34 +471,68 @@ class _ItemCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 8,
                 children: [
-                  Text(
-                    item.doubts.contains(Doubt.hidden)
-                        ? l.askHidden
-                        : l.askAmount,
-                  ),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      if (!unit.isWeight)
-                        for (final s in portionSteps)
-                          ChoiceChip(
-                            label: Text(formatQuantity(s)),
-                            selected: s == portion.quantity,
-                            onSelected: (_) {
-                              Feel.select();
-                              resize(s);
-                            },
-                          )
-                      else
-                        ActionChip(
-                          label: Text(l.amountIsRight),
-                          onPressed: () {
-                            Feel.select();
-                            onChanged(item.withPortion(portion));
-                          },
+                  if (unit.isWeight)
+                    Text(question, style: context.text.labelMedium)
+                  else
+                    // The question, and what the numbers below count.
+                    InkWell(
+                      borderRadius: Radii.field,
+                      onTap: () => _changePortion(context),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          spacing: 12,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 2,
+                                children: [
+                                  Text(
+                                    question,
+                                    style: context.text.labelMedium,
+                                  ),
+                                  Text(
+                                    l.portion(
+                                      portion.quantity,
+                                      unit,
+                                      portion.grams,
+                                    ),
+                                    style: context.text.labelLarge,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(Icons.tune_rounded, size: 20),
+                          ],
                         ),
-                    ],
-                  ),
+                      ),
+                    ),
+                  if (unit.isWeight)
+                    ActionChip(
+                      label: Text(l.amountIsRight),
+                      onPressed: () {
+                        Feel.select();
+                        onChanged(item.withPortion(portion));
+                      },
+                    )
+                  else
+                    Segments<double>(
+                      confirms: true,
+                      // A quarter is rare. The amount above opens the sheet
+                      // for it and for anything else.
+                      options: [
+                        for (final s in portionSteps.skip(1))
+                          (s, formatQuantity(s)),
+                      ],
+                      describe: (s) => l.portion(
+                        s,
+                        unit,
+                        portion.grams / portion.quantity * s,
+                      ),
+                      value: portion.quantity,
+                      onChanged: resize,
+                    ),
                 ],
               ),
             ),
@@ -642,6 +707,10 @@ class _Total extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l, n = draft.total, r = draft.range;
     String tens(double v) => fmt((v / 10).round() * 10);
+    final range = Text(
+      l.rangeAndMacros(tens(r.low), tens(r.high), fmtGrams(n.protein)),
+      style: context.text.bodySmall,
+    );
     return Row(
       spacing: 12,
       children: [
@@ -661,14 +730,12 @@ class _Total extends StatelessWidget {
                     style: context.text.headlineSmall,
                   ),
                 ),
-                Text(
-                  l.rangeAndMacros(
-                    tens(r.low),
-                    tens(r.high),
-                    fmtGrams(n.protein),
-                  ),
-                  style: context.text.bodySmall,
-                ),
+                // On one line unless the phone uses large text, so the bar keeps
+                // its height while amounts change.
+                if (MediaQuery.textScalerOf(context).scale(1) > 1.15)
+                  range
+                else
+                  FittedBox(fit: BoxFit.scaleDown, child: range),
               ],
             ),
           ),

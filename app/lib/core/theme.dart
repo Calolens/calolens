@@ -348,7 +348,11 @@ ThemeData _build(Brightness brightness, bool onCard) {
       focusedErrorBorder: border(BorderSide(color: scheme.error, width: 2)),
       hintStyle: text.bodyLarge?.copyWith(color: quiet),
       labelStyle: text.bodyLarge?.copyWith(color: quiet),
-      floatingLabelStyle: text.labelMedium?.copyWith(color: quiet),
+      // Flutter draws the raised label at three quarters of its size. This
+      // makes it as large as the label of a choice.
+      floatingLabelStyle: text.bodySmall?.copyWith(
+        fontSize: text.bodySmall!.fontSize! / 0.75,
+      ),
       helperStyle: text.bodySmall,
       errorStyle: text.bodySmall?.copyWith(color: scheme.error),
       suffixStyle: text.bodyLarge?.copyWith(color: quiet),

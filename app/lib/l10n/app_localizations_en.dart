@@ -577,6 +577,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String chooseFirst(String name) {
+    return 'Choose a food for \"$name\" or remove it, then save.';
+  }
+
+  @override
   String get noMatchBody => 'Search for it, add it yourself, or remove it.';
 
   @override
@@ -1089,10 +1094,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       foods,
       locale: localeName,
-      other: '$foods foods',
-      one: '1 food',
+      other: ' and $foods foods',
+      one: ' and 1 food',
+      zero: '',
     );
-    return 'Restored $_temp0 and $_temp1.';
+    return 'Restored $_temp0$_temp1.';
   }
 
   @override
