@@ -45,9 +45,15 @@ class SettingsScreen extends ConsumerWidget {
       value: value,
       onChanged: onChanged,
     );
+    // Each row is its own area for screen readers. Otherwise the areas of the
+    // rows in a card overlap.
     Widget group(List<Widget> children) => Card(
       clipBehavior: Clip.antiAlias,
-      child: Column(children: children),
+      child: Column(
+        children: [
+          for (final c in children) Semantics(container: true, child: c),
+        ],
+      ),
     );
 
     return Scaffold(
@@ -73,18 +79,14 @@ class SettingsScreen extends ConsumerWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-              // Without this, a screen reader sees the picker over the switch.
-              child: Semantics(
-                container: true,
-                child: DropdownButtonFormField<String>(
-                  initialValue: s.language,
-                  decoration: InputDecoration(labelText: l.summaryLanguage),
-                  items: [
-                    for (final e in SarvamProvider.summaryLanguages.entries)
-                      DropdownMenuItem(value: e.key, child: Text(e.value)),
-                  ],
-                  onChanged: (v) => change((s) => s.copyWith(language: v)),
-                ),
+              child: DropdownButtonFormField<String>(
+                initialValue: s.language,
+                decoration: InputDecoration(labelText: l.summaryLanguage),
+                items: [
+                  for (final e in SarvamProvider.summaryLanguages.entries)
+                    DropdownMenuItem(value: e.key, child: Text(e.value)),
+                ],
+                onChanged: (v) => change((s) => s.copyWith(language: v)),
               ),
             ),
           ]),

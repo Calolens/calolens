@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -196,7 +195,8 @@ Future<List<double>> scoreFoods(
   int count,
 ) => Isolate.run(() {
   final photo = quickMatchInput(jpeg);
-  final threads = math.min(4, Platform.numberOfProcessors);
+  // One core stays free, so the screen keeps moving.
+  final threads = (Platform.numberOfProcessors - 1).clamp(1, 4);
   // The interpreter does not use its fast CPU path unless it is added here.
   final fast = XNNPackDelegate(
     options: XNNPackDelegateOptions(numThreads: threads),

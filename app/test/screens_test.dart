@@ -9,6 +9,7 @@ import 'package:calolens/core/state.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/main.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -233,6 +234,45 @@ void main() {
       }
     }
     expect(problems.join('\n'), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('settings rows do not overlap for screen readers', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).go('/settings');
+    await settle(t);
+
+    final areas = <(String, Rect)>[];
+    void visit(SemanticsNode node, Matrix4 to) {
+      final m = to.multiplied(node.transform ?? Matrix4.identity());
+      if (node.getSemanticsData().hasAction(SemanticsAction.tap)) {
+        areas.add((node.label, MatrixUtils.transformRect(m, node.rect)));
+      }
+      // A switch inside its own row is one control.
+      if (node.mergeAllDescendantsIntoThisNode) return;
+      node.visitChildren((c) {
+        visit(c, m);
+        return true;
+      });
+    }
+
+    visit(
+      t.binding.renderViews.first.owner!.semanticsOwner!.rootSemanticsNode!,
+      Matrix4.identity(),
+    );
+    expect(areas.length, greaterThan(4));
+    for (final (i, a) in areas.indexed) {
+      for (final b in areas.skip(i + 1)) {
+        final both = a.$2.intersect(b.$2);
+        expect(
+          both.width > 1 && both.height > 1,
+          isFalse,
+          reason: '"${a.$1}" overlaps "${b.$1}"',
+        );
+      }
+    }
+    semantics.dispose();
     await stop(t);
   });
 
