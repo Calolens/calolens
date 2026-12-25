@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
+import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/surfaces.dart';
 import 'summary.dart';
 
 /// Shown after saving: the totals and a short summary.
@@ -71,84 +73,137 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   Widget build(BuildContext context) {
     final l = context.l, meal = _meal, s = _summary;
     final ai = ref.watch(activeAiProvider).value;
+    final aiWrites = ai != null && ref.watch(settingsProvider).aiSummaries;
     return Scaffold(
-      appBar: AppBar(title: Text(l.savedTitle)),
-      body: PageBody(
-        children: [
-          if (meal != null) ...[
-            Text(
-              meal.entries.map((e) => e.foodName).join(', '),
-              style: context.text.titleMedium,
-            ),
-            const SizedBox(height: 16),
-            WithNumbers(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 16,
-                children: [
-                  Text(
-                    l.kcal(fmt(meal.total.kcal)),
-                    style: context.text.displaySmall,
-                  ),
-                  MacroRow(meal.total),
-                ],
+      body: SafeArea(
+        child: PageBody(
+          top: 32,
+          children: [
+            const Center(child: _Tick()),
+            const SizedBox(height: 20),
+            Semantics(
+              header: true,
+              child: Text(
+                l.savedTitle,
+                textAlign: TextAlign.center,
+                style: context.text.headlineLarge,
               ),
             ),
-            const SizedBox(height: 24),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: s == null
-                    ? Row(
-                        spacing: 12,
-                        children: [
-                          const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                          Expanded(child: Text(l.writingSummary)),
-                        ],
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          SelectableText(
-                            s.text,
-                            style: context.text.bodyLarge?.copyWith(
-                              height: 1.5,
-                            ),
-                          ),
-                          Text(
-                            s.byAi && ai != null
-                                ? l.writtenBy(ai.name)
-                                : l.writtenHere,
-                            style: context.text.bodySmall,
-                          ),
-                          if (s.error != null && ai != null)
+            if (meal != null) ...[
+              // The app's own summary already names the foods.
+              if (aiWrites) ...[
+                const SizedBox(height: 8),
+                Text(
+                  meal.entries.map((e) => e.foodName).join(' · '),
+                  textAlign: TextAlign.center,
+                  style: context.text.bodyLarge?.copyWith(
+                    color: context.colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 24),
+              WithNumbers(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: CloudCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 20,
+                      children: [
+                        CountTo(
+                          meal.total.kcal,
+                          format: (v) => l.kcal(fmt(v)),
+                          style: context.text.displaySmall,
+                        ),
+                        MacroRow(meal.total),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              CloudCard(
+                child: AnimatedSize(
+                  duration: Motion.of(context, Motion.move),
+                  curve: Motion.curve,
+                  alignment: Alignment.topCenter,
+                  child: s == null
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 14,
+                          children: [
                             Text(
-                              l.aiError(s.error!, ai.name),
+                              l.writingSummary,
                               style: context.text.bodySmall,
                             ),
-                          if (ai?.provider.speaker != null)
-                            TextButton.icon(
-                              onPressed: _speaking ? null : _speak,
-                              icon: const Icon(Icons.volume_up_outlined),
-                              label: Text(
-                                _speaking ? l.preparingVoice : l.readAloud,
+                            const TextShimmer(),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 10,
+                          children: [
+                            SelectableText(
+                              s.text,
+                              style: context.text.bodyLarge?.copyWith(
+                                height: 1.5,
                               ),
                             ),
-                          if (_voiceError != null && ai != null)
-                            Text(l.aiError(_voiceError!, ai.name)),
-                        ],
-                      ),
+                            Text(
+                              s.byAi && ai != null
+                                  ? l.writtenBy(ai.name)
+                                  : l.writtenHere,
+                              style: context.text.bodySmall,
+                            ),
+                            if (s.error != null && ai != null)
+                              Text(
+                                l.aiError(s.error!, ai.name),
+                                style: context.text.bodySmall,
+                              ),
+                            if (ai?.provider.speaker != null)
+                              OutlinedButton.icon(
+                                onPressed: _speaking ? null : _speak,
+                                icon: const Icon(Icons.volume_up_outlined),
+                                label: Text(
+                                  _speaking ? l.preparingVoice : l.readAloud,
+                                ),
+                              ),
+                            if (_voiceError != null && ai != null)
+                              Text(l.aiError(_voiceError!, ai.name)),
+                          ],
+                        ),
+                ),
               ),
-            ),
+            ],
           ],
-          const SizedBox(height: 24),
-          FilledButton(onPressed: () => context.go('/'), child: Text(l.done)),
-        ],
+        ),
+      ),
+      bottomNavigationBar: BottomAction(
+        child: FilledButton(
+          onPressed: () => context.go('/'),
+          child: Text(l.done),
+        ),
       ),
     );
   }
+}
+
+/// A tick that pops in once.
+class _Tick extends StatelessWidget {
+  const _Tick();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Motion.of(context, Motion.count),
+      curve: Curves.easeOutBack,
+      builder: (_, v, child) => Transform.scale(scale: v, child: child),
+      child: IconDisc(
+        Icons.check_rounded,
+        size: 72,
+        color: context.palette.good,
+        ink: const Color(0xFF1F2025),
+      ),
+    ),
+  );
 }

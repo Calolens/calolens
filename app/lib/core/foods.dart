@@ -6,6 +6,9 @@ import 'package:uuid/uuid.dart';
 
 import 'db/database.dart';
 
+/// A food and how it was logged last time.
+typedef RecentFood = ({Food food, Portion portion, FatLevel? fat});
+
 /// Finds foods in the bundled database, the user's own foods and scanned
 /// products. Everything here works offline.
 class FoodRepository {
@@ -136,17 +139,33 @@ class FoodRepository {
             )
       : (_db.delete(_db.favourites)..where((t) => t.foodId.equals(id))).go();
 
-  /// Food IDs from recent meals, latest first.
-  Future<List<String>> recentIds({int limit = 12}) async {
+  /// Foods from recent meals with the amount used last, latest first.
+  Future<List<RecentFood>> recent({int limit = 12}) async {
+    // With max(), SQLite takes the other columns from the same row.
     final rows = await _db
         .customSelect(
-          'SELECT e.food_id AS id, max(m.logged_at) AS t FROM meal_entries e '
-          'JOIN meals m ON m.id = e.meal_id GROUP BY e.food_id '
-          'ORDER BY t DESC LIMIT ?',
+          'SELECT e.food_id AS id, e.quantity AS q, e.unit AS u, '
+          'e.grams AS g, e.fat_level AS f, max(m.logged_at) AS t '
+          'FROM meal_entries e JOIN meals m ON m.id = e.meal_id '
+          'GROUP BY e.food_id ORDER BY t DESC LIMIT ?',
           variables: [Variable(limit)],
         )
         .get();
-    return [for (final r in rows) r.read<String>('id')];
+    return [
+      for (final r in rows)
+        if (await byId(r.read<String>('id')) case final food?)
+          (
+            food: food,
+            portion: Portion(
+              quantity: r.read<double>('q'),
+              unit: PortionUnit.parse(r.read<String>('u')) ?? PortionUnit.gram,
+              grams: r.read<double>('g'),
+            ),
+            fat: FatLevel.values
+                .where((f) => f.name == r.readNullable<String>('f'))
+                .firstOrNull,
+          ),
+    ];
   }
 
   Future<RankContext> _rankContext(Set<String> cuisines) async {

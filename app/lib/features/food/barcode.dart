@@ -8,7 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/db/database.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
+import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/surfaces.dart';
 import '../log/draft.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
@@ -35,7 +37,7 @@ class ProductLookup {
               baseUrl: 'https://world.openfoodfacts.org/api/v2/product/',
               connectTimeout: const Duration(seconds: 15),
               receiveTimeout: const Duration(seconds: 20),
-              headers: {'User-Agent': 'CaloLens/0.1.0 (open source app)'},
+              headers: {'User-Agent': 'CaloLens/$appVersion (open source app)'},
               validateStatus: (s) => s == 200 || s == 404,
             ),
           );
@@ -143,7 +145,7 @@ OffProductRow parseProduct(String barcode, Map<Object?, Object?> p) {
 
 final productLookupProvider = Provider<ProductLookup>(ProductLookup.new);
 
-/// Scans or accepts a typed barcode. Pops with a [DraftItem].
+/// Scans or accepts a typed barcode. Pops with a list of one [DraftItem].
 class BarcodeScreen extends ConsumerStatefulWidget {
   const BarcodeScreen({super.key});
 
@@ -163,15 +165,18 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   }
 
   Future<void> _scan() async {
-    final code = await zxing.scanBarcode(
-      context,
-      formats: {
-        zxing.BarcodeFormat.ean13,
-        zxing.BarcodeFormat.ean8,
-        zxing.BarcodeFormat.upcA,
-        zxing.BarcodeFormat.upcE,
-      },
-    );
+    darkPageOpen.value = true;
+    final code = await zxing
+        .scanBarcode(
+          context,
+          formats: {
+            zxing.BarcodeFormat.ean13,
+            zxing.BarcodeFormat.ean8,
+            zxing.BarcodeFormat.upcA,
+            zxing.BarcodeFormat.upcE,
+          },
+        )
+        .whenComplete(() => darkPageOpen.value = false);
     if (code == null || !mounted) return;
     _code.text = code.text;
     await _find();
@@ -201,7 +206,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   Future<void> _portion(Food food) async {
     final r = await showPortionSheet(context, food);
     if (r != null && mounted) {
-      context.pop(DraftItem.pick(food, r.$1, Origin.barcode, fat: r.$2));
+      context.pop([DraftItem.pick(food, r.$1, Origin.barcode, fat: r.$2)]);
     }
   }
 
@@ -216,60 +221,65 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l, problem = _problem?.problem;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.barcodeTitle)),
-      body: PageBody(
-        children: [
-          FilledButton.icon(
-            onPressed: _busy ? null : _scan,
-            icon: const Icon(Icons.qr_code_scanner),
-            label: Text(l.scanBarcode),
-          ),
-          const SizedBox(height: 20),
-          TextField(
-            controller: _code,
-            keyboardType: TextInputType.number,
-            maxLength: 14,
-            decoration: InputDecoration(
-              labelText: l.barcodeNumber,
-              counterText: '',
-            ),
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _find(),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            onPressed: _busy || _code.text.isEmpty ? null : _find,
-            child: Text(l.lookUp),
-          ),
-          if (_busy) ...[
-            const SizedBox(height: 24),
-            const Center(child: CircularProgressIndicator()),
-          ],
-          if (problem != null) ...[
-            const SizedBox(height: 16),
-            AskBox(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(switch (problem) {
-                    LookupProblem.invalid => l.barcodeInvalid,
-                    LookupProblem.notFound => l.barcodeNotFound,
-                    LookupProblem.incomplete => l.barcodeIncomplete,
-                    LookupProblem.offline => l.barcodeOffline,
-                    LookupProblem.unavailable => l.barcodeUnavailable,
-                    LookupProblem.off => l.barcodeOff,
-                  }),
-                  if (problem != LookupProblem.invalid)
-                    TextButton(onPressed: _addOwn, child: Text(l.addFromLabel)),
-                ],
-              ),
-            ),
-          ],
-          const SizedBox(height: 24),
-          Text(l.barcodePrivacy, style: Theme.of(context).textTheme.bodySmall),
-        ],
+    return AppPage(
+      title: l.barcodeTitle,
+      note: l.barcodePrivacy,
+      action: FilledButton(
+        onPressed: _busy || _code.text.isEmpty ? null : _find,
+        child: BusyLabel(l.lookUp, busy: _busy),
       ),
+      children: [
+        Semantics(
+          button: true,
+          child: CloudCard(
+            onTap: _busy ? null : _scan,
+            padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 20),
+            child: Column(
+              spacing: 16,
+              children: [
+                const IconDisc(Icons.qr_code_scanner_rounded, size: 72),
+                Text(l.scanBarcode, style: context.text.titleMedium),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _code,
+          keyboardType: TextInputType.number,
+          maxLength: 14,
+          decoration: InputDecoration(
+            labelText: l.barcodeNumber,
+            counterText: '',
+          ),
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (_) => _find(),
+        ),
+        if (problem != null) ...[
+          const SizedBox(height: 16),
+          AskBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                Text(switch (problem) {
+                  LookupProblem.invalid => l.barcodeInvalid,
+                  LookupProblem.notFound => l.barcodeNotFound,
+                  LookupProblem.incomplete => l.barcodeIncomplete,
+                  LookupProblem.offline => l.barcodeOffline,
+                  LookupProblem.unavailable => l.barcodeUnavailable,
+                  LookupProblem.off => l.barcodeOff,
+                }),
+                if (problem != LookupProblem.invalid)
+                  OutlinedButton(
+                    onPressed: _addOwn,
+                    child: Text(l.addFromLabel),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

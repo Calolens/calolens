@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +15,11 @@ import 'widgets/common.dart' as ui;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'Inter',
+    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
   runApp(const Bootstrap());
 }
 
@@ -34,9 +41,7 @@ class _BootstrapState extends State<Bootstrap> {
     future: _data,
     builder: (context, s) {
       if (s.connectionState != ConnectionState.done) {
-        return const _Shell(
-          home: Scaffold(body: Center(child: CircularProgressIndicator())),
-        );
+        return const _Shell(home: Scaffold(body: SizedBox.expand()));
       }
       if (s.hasError) {
         return _Shell(
@@ -75,8 +80,19 @@ class CaloLensApp extends ConsumerWidget {
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: ref.watch(routerProvider),
+    builder: _withBars,
   );
 }
+
+/// Clear bars on every page. MaterialApp alone would make the bottom bar black.
+Widget _withBars(BuildContext context, Widget? child) => ValueListenableBuilder(
+  valueListenable: darkPageOpen,
+  builder: (context, dark, child) => AnnotatedRegion(
+    value: systemBars(dark ? Brightness.dark : Theme.of(context).brightness),
+    child: child!,
+  ),
+  child: child,
+);
 
 const localizationDelegates = [
   AppLocalizations.delegate,
@@ -95,6 +111,7 @@ class _Shell extends StatelessWidget {
     darkTheme: buildTheme(Brightness.dark),
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
+    builder: _withBars,
     home: home,
   );
 }

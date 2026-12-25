@@ -1,6 +1,6 @@
 # Releasing
 
-1. Raise `version` in `app/pubspec.yaml`. The number after `+` must grow with every release.
+1. Raise `version` in `app/pubspec.yaml` and `appVersion` in `app/lib/core/text.dart`. The number after `+` must grow with every release.
 2. Add `docs/releases/<version>.md` with the release notes.
 3. Do the manual checks below, then merge to `main`.
 
@@ -30,7 +30,7 @@ The extra property keeps one version code, so the universal APK can replace the 
 
 ## Signing key
 
-Android installs an update only when it is signed with the same key. **v0.1.0 is signed with a temporary key that was not kept.** The first release with a permanent key needs an uninstall. Before that, users should save an encrypted backup in Settings and restore it afterwards. API keys are not part of the backup and must be entered again.
+Android installs an update only when it is signed with the same key. **v0.1.0 and v0.2.0 are signed with temporary keys that were not kept.** Each update from them needs an uninstall. Before that, users should save an encrypted backup in Settings and restore it afterwards. API keys are not part of the backup and must be entered again.
 
 Create the permanent key once, keep it outside the repository, and store two copies safely:
 

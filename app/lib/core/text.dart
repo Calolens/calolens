@@ -7,6 +7,9 @@ import '../features/log/analyser.dart';
 import '../l10n/app_localizations.dart';
 import 'diary.dart';
 
+/// Keep in step with pubspec.yaml. A test checks it.
+const appVersion = '0.2.0';
+
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
 }
@@ -91,6 +94,11 @@ extension Labels on AppLocalizations {
     if (key == dayKey(addDays(now, -1))) return yesterday;
     return DateFormat('EEE d MMM', localeName).format(d);
   }
+
+  /// The narrow space that newer date data puts before "AM" is too thin to
+  /// read, so a normal one is used.
+  String time(DateTime d) =>
+      DateFormat.jm(localeName).format(d).replaceAll('\u202f', '\u00a0');
 }
 
 IconData slotIcon(MealSlot s) => switch (s) {

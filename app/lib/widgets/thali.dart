@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/diary.dart';
+import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
+import 'surfaces.dart';
 
 /// The day as a thali: the rim fills towards the goal, and each meal is a
 /// katori on the plate.
@@ -30,28 +32,35 @@ class Thali extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final size = math.min(box.maxWidth, 320.0);
-      final katori = size * 0.235, orbit = size * 0.315;
+      final size = math.min(box.maxWidth, 296.0), p = context.palette;
+      final katori = size * 0.21, orbit = size * 0.3;
       return Center(
         child: SizedBox.square(
           dimension: size,
-          child: CustomPaint(
-            painter: _Plate(
-              steel: context.palette.steel,
-              edge: context.palette.steelEdge,
-              fill: context.colors.primary,
-              progress: progress,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: (progress ?? 0).clamp(0, 1).toDouble()),
+            duration: Motion.of(context, Motion.count),
+            curve: Motion.curve,
+            builder: (_, v, child) => CustomPaint(
+              painter: _Plate(
+                plate: p.plate,
+                track: p.track,
+                fill: p.energy,
+                shadow: p.shadow,
+                progress: v,
+              ),
+              child: child,
             ),
             child: Stack(
               alignment: Alignment.center,
               children: [
-                SizedBox(width: size * 0.42, child: center),
+                SizedBox(width: size * 0.38, child: center),
                 for (final (i, slot) in MealSlot.values.indexed)
                   Transform.translate(
                     // Clockwise from the top left, in the order of the day.
                     offset: Offset.fromDirection(
                       math.pi * (1.25 + 0.5 * i),
-                      orbit * 1.06,
+                      orbit,
                     ),
                     child: _Katori(
                       slot: slot,
@@ -87,8 +96,8 @@ class _Katori extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final full = kcal != null, l = context.l;
-    final ink = full ? context.colors.onPrimary : context.colors.onSurface;
+    final full = kcal != null, l = context.l, c = context.colors;
+    final ink = full ? c.onPrimary : c.onSurface;
     return Semantics(
       button: true,
       label: full
@@ -97,34 +106,38 @@ class _Katori extends StatelessWidget {
                 : l.katoriLogged(l.slot(slot)))
           : l.katoriEmpty(l.slot(slot)),
       excludeSemantics: true,
-      child: Material(
-        color: full ? context.colors.primary : context.colors.surface,
-        shape: CircleBorder(
-          side: BorderSide(color: context.palette.steelEdge, width: 2),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox.square(
-            dimension: size,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(slotIcon(slot), size: size * 0.3, color: ink),
-                const SizedBox(height: 2),
-                if (full && !showNumber)
-                  Icon(Icons.check, size: size * 0.22, color: ink)
-                else
-                  Text(
-                    full ? fmt(kcal!) : '+',
-                    textScaler: TextScaler.noScaling,
-                    style: context.text.labelLarge?.copyWith(
-                      color: ink,
-                      height: 1.1,
-                    ),
+      onTap: onTap,
+      child: Pressable(
+        onTap: onTap,
+        shape: const CircleBorder(),
+        scale: 0.92,
+        child: AnimatedContainer(
+          duration: Motion.of(context, Motion.move),
+          curve: Motion.curve,
+          width: size,
+          height: size,
+          color: full
+              ? c.primary
+              : context.palette.track.withValues(alpha: 0.6),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 2,
+            children: [
+              Icon(slotIcon(slot), size: size * 0.32, color: ink),
+              if (!full)
+                Icon(Icons.add_rounded, size: size * 0.24, color: ink)
+              else if (!showNumber)
+                Icon(Icons.check_rounded, size: size * 0.24, color: ink)
+              else
+                Text(
+                  fmt(kcal!),
+                  textScaler: TextScaler.noScaling,
+                  style: context.text.labelMedium?.copyWith(
+                    color: ink,
+                    height: 1.2,
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
         ),
       ),
@@ -134,56 +147,51 @@ class _Katori extends StatelessWidget {
 
 class _Plate extends CustomPainter {
   const _Plate({
-    required this.steel,
-    required this.edge,
+    required this.plate,
+    required this.track,
     required this.fill,
+    required this.shadow,
     required this.progress,
   });
 
-  final Color steel;
-  final Color edge;
+  final Color plate;
+  final Color track;
   final Color fill;
-  final double? progress;
+  final Color shadow;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero), r = size.width / 2;
-    const rim = 10.0;
+    const rim = 10.0, inset = 10.0;
+    final ring = Rect.fromCircle(center: c, radius: r - inset - rim / 2);
+    Paint stroke(Color color) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = rim
+      ..strokeCap = StrokeCap.round
+      ..color = color;
     canvas
-      ..drawCircle(c, r - rim / 2, Paint()..color = steel)
       ..drawCircle(
-        c,
-        r - rim / 2,
+        c + const Offset(0, 6),
+        r - 6,
         Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = rim
-          ..color = edge,
+          ..color = shadow
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 16),
       )
-      ..drawCircle(
-        c,
-        r - rim - 6,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = edge,
-      );
-    final p = progress;
-    if (p != null && p > 0) {
+      ..drawCircle(c, r, Paint()..color = plate)
+      ..drawArc(ring, 0, 2 * math.pi, false, stroke(track));
+    if (progress > 0) {
       canvas.drawArc(
-        Rect.fromCircle(center: c, radius: r - rim / 2),
+        ring,
         -math.pi / 2,
-        2 * math.pi * math.min(p, 1),
+        2 * math.pi * progress,
         false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = rim
-          ..strokeCap = StrokeCap.round
-          ..color = fill,
+        stroke(fill),
       );
     }
   }
 
   @override
   bool shouldRepaint(_Plate old) =>
-      old.progress != progress || old.steel != steel || old.fill != fill;
+      old.progress != progress || old.plate != plate || old.fill != fill;
 }

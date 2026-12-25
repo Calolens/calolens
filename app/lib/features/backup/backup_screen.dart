@@ -89,59 +89,67 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.backupTitle)),
-      body: PageBody(
+    return AppPage(
+      title: l.backupTitle,
+      action: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
         children: [
-          Text(l.backupIntro),
-          const SizedBox(height: 20),
-          TextField(
-            controller: _pass,
-            obscureText: !_show,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: l.passphrase,
-              suffixIcon: IconButton(
-                tooltip: _show ? l.hidePassphrase : l.showPassphrase,
-                onPressed: () => setState(() => _show = !_show),
-                icon: Icon(_show ? Icons.visibility_off : Icons.visibility),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _again,
-            obscureText: !_show,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(labelText: l.passphraseAgain),
-          ),
-          const SizedBox(height: 12),
-          AskBox(child: Text(l.passphraseWarning)),
-          if (_message != null) ...[
-            const SizedBox(height: 16),
-            Semantics(
-              liveRegion: true,
-              child: Text(_message!, style: context.text.titleSmall),
-            ),
-          ],
-          if (_busy) ...[
-            const SizedBox(height: 16),
-            const Center(child: CircularProgressIndicator()),
-          ],
-          const SizedBox(height: 20),
           FilledButton(
             onPressed: _busy ? null : _create,
-            child: Text(l.createBackup),
+            child: BusyLabel(l.createBackup, busy: _busy),
           ),
-          const SizedBox(height: 12),
           OutlinedButton(
             onPressed: _busy ? null : _restore,
             child: Text(l.restoreBackup),
           ),
         ],
       ),
+      children: [
+        Text(l.backupIntro, style: context.text.bodyMedium),
+        const SizedBox(height: 20),
+        TextField(
+          controller: _pass,
+          obscureText: !_show,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            labelText: l.passphrase,
+            suffixIcon: IconButton(
+              tooltip: _show ? l.hidePassphrase : l.showPassphrase,
+              onPressed: () => setState(() => _show = !_show),
+              icon: Icon(
+                _show
+                    ? Icons.visibility_off_outlined
+                    : Icons.visibility_outlined,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _again,
+          obscureText: !_show,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(labelText: l.passphraseAgain),
+        ),
+        const SizedBox(height: 16),
+        AskBox(child: Text(l.passphraseWarning)),
+        if (_message != null) ...[
+          const SizedBox(height: 16),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _message!,
+              textAlign: TextAlign.center,
+              style: context.text.titleSmall,
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

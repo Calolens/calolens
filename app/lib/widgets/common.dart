@@ -2,16 +2,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/motion.dart';
 import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
+import 'controls.dart';
 
 /// Page padding that also keeps lines readable on tablets.
 class PageBody extends StatelessWidget {
-  const PageBody({required this.children, super.key, this.controller});
+  const PageBody({
+    required this.children,
+    super.key,
+    this.controller,
+    this.top = 8,
+  });
 
   final List<Widget> children;
   final ScrollController? controller;
+  final double top;
 
   @override
   Widget build(BuildContext context) => Align(
@@ -20,10 +28,181 @@ class PageBody extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 600),
       child: ListView(
         controller: controller,
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(
+          16,
+          top,
+          16,
+          32 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: children,
       ),
     ),
+  );
+}
+
+/// A screen above the tabs: a round back button, a title, and the main action
+/// always in reach at the bottom, above the keyboard too.
+class AppPage extends StatelessWidget {
+  const AppPage({
+    required this.title,
+    super.key,
+    this.children = const [],
+    this.body,
+    this.actions = const [],
+    this.action,
+    this.note,
+  });
+
+  final String title;
+  final List<Widget> children;
+
+  /// Used in place of [children] when the page scrolls by itself.
+  final Widget? body;
+  final List<Widget> actions;
+
+  /// The main button.
+  final Widget? action;
+
+  /// A short line under the main button.
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      automaticallyImplyLeading: false,
+      leadingWidth: 64,
+      leading: Navigator.canPop(context)
+          ? const Center(child: BackCircle())
+          : null,
+      title: Text(title),
+      actions: [...actions, const SizedBox(width: 8)],
+    ),
+    body: action == null
+        ? NavShade(child: body ?? PageBody(children: children))
+        : body ?? PageBody(children: children),
+    bottomNavigationBar: action == null
+        ? null
+        : BottomAction(note: note, child: action!),
+  );
+}
+
+/// Fades a page out behind the phone's own navigation buttons.
+class NavShade extends StatelessWidget {
+  const NavShade({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.paddingOf(context).bottom;
+    final c = context.colors.surface;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        child,
+        if (height > 0)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: height + 16,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [c.withValues(alpha: 0), c.withValues(alpha: 0.96)],
+                    stops: const [0, 0.5],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class BackCircle extends StatelessWidget {
+  const BackCircle({super.key});
+
+  @override
+  Widget build(BuildContext context) => CircleButton(
+    icon: Icons.arrow_back_rounded,
+    label: MaterialLocalizations.of(context).backButtonTooltip,
+    onTap: () => Navigator.maybePop(context),
+  );
+}
+
+/// The place for the main button. It moves up with the keyboard.
+class BottomAction extends StatelessWidget {
+  const BottomAction({required this.child, super.key, this.note});
+
+  final Widget child;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: ColoredBox(
+      color: context.colors.surface,
+      child: SafeArea(
+        top: false,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  child,
+                  if (note != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        note!,
+                        textAlign: TextAlign.center,
+                        style: context.text.bodySmall,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Keeps the label's place while the button is busy.
+class BusyLabel extends StatelessWidget {
+  const BusyLabel(this.label, {required this.busy, super.key});
+
+  final String label;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: 10,
+    children: [
+      if (busy)
+        SizedBox.square(
+          dimension: 18,
+          child: CircularProgressIndicator(
+            strokeWidth: 2.5,
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
+      Flexible(child: Text(label, textAlign: TextAlign.center)),
+    ],
   );
 }
 
@@ -41,6 +220,57 @@ class WithNumbers extends ConsumerWidget {
       : child;
 }
 
+/// A number that counts to its new value. Screen readers get the end value.
+class CountTo extends StatelessWidget {
+  const CountTo(this.value, {required this.format, super.key, this.style});
+
+  final double value;
+  final String Function(double) format;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: format(value),
+    excludeSemantics: true,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(end: value),
+      duration: Motion.of(context, Motion.count),
+      curve: Motion.curve,
+      builder: (_, v, _) => Text(
+        format(v),
+        maxLines: 1,
+        style: (style ?? context.text.titleMedium)?.copyWith(
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The name of a tab, at the top of its page.
+class LargeTitle extends StatelessWidget {
+  const LargeTitle(this.title, {super.key, this.trailing});
+
+  final String title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 12, 0, 16),
+    child: Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(title, style: context.text.headlineLarge),
+          ),
+        ),
+        ?trailing,
+      ],
+    ),
+  );
+}
+
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.title, {super.key, this.action});
 
@@ -49,13 +279,13 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(0, 24, 0, 8),
+    padding: const EdgeInsets.fromLTRB(4, 28, 0, 12),
     child: Row(
       children: [
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: context.text.titleMedium),
+            child: Text(title, style: context.text.titleLarge),
           ),
         ),
         ?action,
@@ -71,17 +301,17 @@ class AskBox extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      color: context.palette.ask,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: DefaultTextStyle.merge(
-      style: TextStyle(color: context.palette.onAsk),
-      child: IconTheme.merge(
-        data: IconThemeData(color: context.palette.onAsk),
+  Widget build(BuildContext context) => Theme(
+    data: buildTheme(Theme.of(context).brightness, onCard: true),
+    child: Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.palette.ask,
+        borderRadius: Radii.field,
+      ),
+      child: DefaultTextStyle.merge(
+        style: context.text.bodyMedium?.copyWith(color: context.palette.onAsk),
         child: child,
       ),
     ),
@@ -102,6 +332,7 @@ class MacroRow extends StatelessWidget {
     final p = context.palette, l = context.l;
     return Row(
       spacing: 16,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final (name, value, target, color) in [
           (l.protein, n.protein, goal?.$1, p.protein),
@@ -113,42 +344,53 @@ class MacroRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: context.text.labelMedium),
-                  const SizedBox(height: 2),
-                  Text.rich(
-                    TextSpan(
-                      text: '${fmtGrams(value)} g',
-                      style: context.text.titleMedium,
+                  // The colour is a key next to the name, never on its own.
+                  Row(
+                    spacing: 6,
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.labelMedium?.copyWith(
+                            color: context.colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
                       children: [
+                        CountTo(value, format: (v) => '${fmtGrams(v)} g'),
                         if (target != null)
-                          TextSpan(
-                            text: ' / ${fmt(target)}',
+                          Text(
+                            ' / ${fmt(target)}',
                             style: context.text.bodySmall,
                           ),
                       ],
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
-                  ExcludeSemantics(
-                    // Without a goal there is nothing to fill, so the bar is
-                    // only a colour key.
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: target == null || target <= 0
-                          ? ColoredBox(
-                              color: color,
-                              child: const SizedBox(width: 20, height: 6),
-                            )
-                          : LinearProgressIndicator(
-                              minHeight: 6,
-                              value: (value / target).clamp(0, 1),
-                              color: color,
-                              backgroundColor: p.steel,
-                            ),
+                  if (target != null && target > 0) ...[
+                    const SizedBox(height: 8),
+                    ExcludeSemantics(
+                      child: Bar(value: value / target, color: color),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),
@@ -158,11 +400,38 @@ class MacroRow extends StatelessWidget {
   }
 }
 
+/// A thin bar that fills to [value].
+class Bar extends StatelessWidget {
+  const Bar({required this.value, required this.color, super.key});
+
+  final double value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(end: value.clamp(0, 1).toDouble()),
+    duration: Motion.of(context, Motion.count),
+    curve: Motion.curve,
+    builder: (_, v, _) => LinearProgressIndicator(
+      minHeight: 6,
+      value: v,
+      color: color,
+      backgroundColor: context.palette.track,
+    ),
+  );
+}
+
 void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(content: Text(text), action: action, persist: false),
+      SnackBar(
+        content: Text(text),
+        action: action,
+        persist: false,
+        // Longer when there is something to decide.
+        duration: Duration(seconds: action == null ? 4 : 7),
+      ),
     );
 }
 

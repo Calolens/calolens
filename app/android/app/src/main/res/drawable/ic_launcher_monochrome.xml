@@ -1,0 +1,8 @@
+<!-- For phones that tint app icons to match the wallpaper. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M54,29a25,25 0,1 1,0 50a25,25 0,1 1,0 -50z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M46,40a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M62,40a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M62,56a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M46,56a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+</vector>

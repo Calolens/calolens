@@ -7,6 +7,7 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/surfaces.dart';
 import '../../widgets/thali.dart';
 
 /// First start: what the app does with data, and who analyses meals.
@@ -26,56 +27,96 @@ class OnboardingScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      body: SafeArea(
-        child: PageBody(
-          children: [
-            const SizedBox(height: 16),
-            ExcludeSemantics(
-              child: IgnorePointer(
-                child: Center(
-                  child: SizedBox(
-                    width: 240,
-                    child: Thali(
-                      kcalBySlot: const {
-                        MealSlot.breakfast: 0,
-                        MealSlot.lunch: 0,
-                      },
-                      showNumbers: false,
-                      progress: 0.4,
-                      onTapSlot: (_) {},
-                      center: Text(
-                        'CaloLens',
-                        textAlign: TextAlign.center,
-                        style: context.text.titleMedium,
+      body: Stack(
+        children: [
+          const Sky(),
+          SafeArea(
+            child: PageBody(
+              top: 16,
+              children: [
+                ExcludeSemantics(
+                  child: IgnorePointer(
+                    child: Appear(
+                      child: Center(
+                        child: SizedBox(
+                          width: 228,
+                          child: Thali(
+                            kcalBySlot: const {
+                              MealSlot.breakfast: 0,
+                              MealSlot.lunch: 0,
+                            },
+                            showNumbers: false,
+                            progress: 0.4,
+                            onTapSlot: (_) {},
+                            center: FittedBox(
+                              child: Text(
+                                'CaloLens',
+                                textScaler: TextScaler.noScaling,
+                                style: context.text.titleLarge,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 24),
+                Appear(
+                  index: 1,
+                  child: Column(
+                    spacing: 12,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l.welcomeTitle,
+                          textAlign: TextAlign.center,
+                          style: context.text.displaySmall,
+                        ),
+                      ),
+                      Text(
+                        l.welcomeBody,
+                        textAlign: TextAlign.center,
+                        style: context.text.bodyLarge?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Appear(
+                  index: 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 10,
+                    children: [
+                      FilledButton(
+                        onPressed: () => done('/ai/sarvam'),
+                        child: Text(l.useSarvam),
+                      ),
+                      OutlinedButton(
+                        onPressed: () => done('/ai'),
+                        child: Text(l.chooseOther),
+                      ),
+                      TextButton(
+                        onPressed: () => done(null),
+                        child: Text(l.continueOffline),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  l.notMedical,
+                  textAlign: TextAlign.center,
+                  style: context.text.bodySmall,
+                ),
+              ],
             ),
-            const SizedBox(height: 24),
-            Text(l.welcomeTitle, style: context.text.headlineMedium),
-            const SizedBox(height: 12),
-            Text(l.welcomeBody, style: context.text.bodyLarge),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => done('/ai/sarvam'),
-              child: Text(l.useSarvam),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: () => done('/ai'),
-              child: Text(l.chooseOther),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () => done(null),
-              child: Text(l.continueOffline),
-            ),
-            const SizedBox(height: 16),
-            Text(l.notMedical, style: context.text.bodySmall),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

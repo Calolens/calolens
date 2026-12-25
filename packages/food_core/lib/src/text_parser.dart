@@ -128,7 +128,8 @@ ParsedItem? _parsePart(String part) {
     words = words.sublist(1);
   }
   final name = words.join(' ').trim();
-  if (name.isEmpty) return null;
+  // "a glass of" with nothing after it.
+  if (name.isEmpty || name.toLowerCase() == 'of') return null;
   if (quantity != null && (quantity <= 0 || quantity > 5000)) quantity = null;
   return ParsedItem(name, quantity: quantity, unit: unit);
 }
