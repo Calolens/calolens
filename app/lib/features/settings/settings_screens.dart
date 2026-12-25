@@ -73,14 +73,18 @@ class SettingsScreen extends ConsumerWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-              child: DropdownButtonFormField<String>(
-                initialValue: s.language,
-                decoration: InputDecoration(labelText: l.summaryLanguage),
-                items: [
-                  for (final e in SarvamProvider.summaryLanguages.entries)
-                    DropdownMenuItem(value: e.key, child: Text(e.value)),
-                ],
-                onChanged: (v) => change((s) => s.copyWith(language: v)),
+              // Without this, a screen reader sees the picker over the switch.
+              child: Semantics(
+                container: true,
+                child: DropdownButtonFormField<String>(
+                  initialValue: s.language,
+                  decoration: InputDecoration(labelText: l.summaryLanguage),
+                  items: [
+                    for (final e in SarvamProvider.summaryLanguages.entries)
+                      DropdownMenuItem(value: e.key, child: Text(e.value)),
+                  ],
+                  onChanged: (v) => change((s) => s.copyWith(language: v)),
+                ),
               ),
             ),
           ]),
