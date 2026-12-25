@@ -130,6 +130,47 @@ class Sky extends StatelessWidget {
   );
 }
 
+/// Keeps scrolled content from showing behind the clock.
+class ClockShade extends StatefulWidget {
+  const ClockShade({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  State<ClockShade> createState() => _ClockShadeState();
+}
+
+class _ClockShadeState extends State<ClockShade> {
+  bool _on = false;
+
+  @override
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollUpdateNotification>(
+        onNotification: (n) {
+          final on = n.metrics.pixels > 8;
+          if (n.metrics.axis == Axis.vertical && on != _on) {
+            setState(() => _on = on);
+          }
+          return false;
+        },
+        child: Stack(
+          children: [
+            widget.child,
+            IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: _on ? 0.94 : 0,
+                duration: Motion.of(context, Motion.quick),
+                child: Container(
+                  height: MediaQuery.paddingOf(context).top,
+                  color: context.colors.surface,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
 /// Grey lines that shimmer where text is about to appear.
 class TextShimmer extends StatefulWidget {
   const TextShimmer({super.key, this.lines = 3});

@@ -201,6 +201,10 @@ void main() {
     await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
     await settle(t);
     expect(find.text('1 food'), findsOneWidget);
+    // Ready for the next word.
+    final field = t.widget<TextField>(find.byType(TextField));
+    expect(field.focusNode!.hasFocus, isTrue);
+    expect(field.controller!.selection.textInside('idli'), 'idli');
     await t.enterText(find.byType(TextField), 'sambar');
     await settle(t);
     await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ss]ambar')).first);

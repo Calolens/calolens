@@ -335,7 +335,10 @@ class _HoldState extends State<_Hold> {
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: context.palette.card,
+              // On the page the stepper has the card colour itself.
+              color: context.palette.control == context.palette.card
+                  ? context.colors.surface
+                  : context.palette.card,
             ),
             child: Icon(widget.icon, size: 22),
           ),
@@ -361,7 +364,7 @@ Future<T?> showAppSheet<T>(
     child: SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

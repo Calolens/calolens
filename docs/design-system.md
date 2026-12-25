@@ -89,10 +89,12 @@ Text follows the phone's text size. Only fixed graphics hold it back: the bowls 
 | Round button | `CircleButton` | An icon with a spoken name. |
 | One of a few | `Segments` | Two to four short options. The dark pill slides to the choice. |
 | One of many | `ChoiceField` | Opens a sheet with a tick on the choice. The app has no drop-down menus. |
+| Text field | `TextField` with the theme | Filled, with the label inside above the text. As high as a choice. |
 | Amount | `AmountStepper` | Minus and plus. Hold to repeat. Tap the amount for exact entry. |
 | Question | `AskBox` | Yellow box with the answers as buttons inside. |
 | Plate | `Thali` | The rim fills towards the goal. Each meal is a bowl: dark with a number when logged, pale with a plus when empty. |
 | Macros | `MacroRow` | Dot, name, amount, goal and bar. |
+| Clock area | `ClockShade` | Scrolled content never shows behind the clock, and the page fades out behind the phone's navigation buttons. |
 | Sheet | `showAppSheet` | Drag handle, title, content. Moves up with the keyboard. |
 | Message | `showMessage` | Short text, with Undo when something was deleted. |
 

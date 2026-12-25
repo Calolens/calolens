@@ -484,7 +484,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search foods in any language'**
+  /// **'Search foods'**
   String get searchHint;
 
   /// No description provided for @favourites.

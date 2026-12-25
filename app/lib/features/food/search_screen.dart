@@ -56,6 +56,7 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   late final _field = TextEditingController(text: widget.query);
   late String _query = widget.query;
+  final _focus = FocusNode();
   final _chosen = <String, DraftItem>{};
   Timer? _wait;
 
@@ -63,6 +64,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   void dispose() {
     _wait?.cancel();
     _field.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -82,6 +84,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         _chosen[f.id] = DraftItem.pick(f, p, Origin.search, fat: fat);
       }
     });
+    // The next word replaces this one, so the next food can follow at once.
+    if (_focus.hasFocus) {
+      _field.selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: _field.text.length,
+      );
+    }
   }
 
   Future<void> _open(Food f, [Portion? p, FatLevel? fat]) async {
@@ -146,6 +155,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             padding: const EdgeInsets.only(right: 16),
             child: TextField(
               controller: _field,
+              focusNode: _focus,
               autofocus: true,
               textInputAction: TextInputAction.search,
               onChanged: _typed,
@@ -166,6 +176,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             _wait?.cancel();
                             _field.clear();
                             setState(() => _query = '');
+                            _focus.requestFocus();
                           },
                         ),
                 ),

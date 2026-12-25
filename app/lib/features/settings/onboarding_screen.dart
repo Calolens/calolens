@@ -32,14 +32,14 @@ class OnboardingScreen extends ConsumerWidget {
           const Sky(),
           SafeArea(
             child: PageBody(
-              top: 24,
+              top: 16,
               children: [
                 ExcludeSemantics(
                   child: IgnorePointer(
                     child: Appear(
                       child: Center(
                         child: SizedBox(
-                          width: 248,
+                          width: 228,
                           child: Thali(
                             kcalBySlot: const {
                               MealSlot.breakfast: 0,
@@ -48,11 +48,12 @@ class OnboardingScreen extends ConsumerWidget {
                             showNumbers: false,
                             progress: 0.4,
                             onTapSlot: (_) {},
-                            center: Text(
-                              'CaloLens',
-                              textAlign: TextAlign.center,
-                              textScaler: TextScaler.noScaling,
-                              style: context.text.titleLarge,
+                            center: FittedBox(
+                              child: Text(
+                                'CaloLens',
+                                textScaler: TextScaler.noScaling,
+                                style: context.text.titleLarge,
+                              ),
                             ),
                           ),
                         ),
@@ -60,7 +61,7 @@ class OnboardingScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
                 Appear(
                   index: 1,
                   child: Column(
@@ -84,7 +85,7 @@ class OnboardingScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
                 Appear(
                   index: 2,
                   child: Column(

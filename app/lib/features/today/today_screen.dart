@@ -34,83 +34,85 @@ class TodayScreen extends ConsumerWidget {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
 
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Stack(
-          children: [
-            const Sky(),
-            SafeArea(
-              bottom: false,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 600),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      16,
-                      8,
-                      16,
-                      24 + MediaQuery.paddingOf(context).bottom,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _Header(day),
-                        const SizedBox(height: 8),
-                        WeekStrip(day),
-                        const SizedBox(height: 16),
-                        Thali(
-                          kcalBySlot: bySlot,
-                          showNumbers: !hide,
-                          progress: g == null || hide
-                              ? null
-                              : total.kcal / g.kcal,
-                          onTapSlot: (s) => showLogActions(context, ref, s),
-                          center: _Center(
-                            total.kcal,
-                            g?.kcal,
-                            meals.length,
-                            hide: hide,
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-                        LogActions(
-                          onChoose: (way) => startLog(
-                            context,
-                            ref,
-                            MealSlot.at(DateTime.now()),
-                            way,
-                          ),
-                        ),
-                        if (!hide) ...[
-                          const SizedBox(height: 20),
-                          CloudCard(
-                            child: MacroRow(
-                              total,
-                              goal: g == null
-                                  ? null
-                                  : (g.protein, g.carbs, g.fat),
+      body: ClockShade(
+        child: SingleChildScrollView(
+          child: Stack(
+            children: [
+              const Sky(),
+              SafeArea(
+                bottom: false,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 600),
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        8,
+                        16,
+                        24 + MediaQuery.paddingOf(context).bottom,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _Header(day),
+                          const SizedBox(height: 8),
+                          WeekStrip(day),
+                          const SizedBox(height: 16),
+                          Thali(
+                            kcalBySlot: bySlot,
+                            showNumbers: !hide,
+                            progress: g == null || hide
+                                ? null
+                                : total.kcal / g.kcal,
+                            onTapSlot: (s) => showLogActions(context, ref, s),
+                            center: _Center(
+                              total.kcal,
+                              g?.kcal,
+                              meals.length,
+                              hide: hide,
                             ),
                           ),
-                        ],
-                        if (goal.hasValue && g == null && !hide) ...[
-                          const SizedBox(height: 12),
-                          const _GoalPrompt(),
-                        ],
-                        if (loaded != null && meals.isEmpty) _EmptyDay(day),
-                        for (final slot in MealSlot.values)
-                          if (meals.any((m) => m.slot == slot)) ...[
-                            const SizedBox(height: 12),
-                            _SlotCard(slot, [
-                              for (final m in meals)
-                                if (m.slot == slot) m,
-                            ]),
+                          const SizedBox(height: 24),
+                          LogActions(
+                            onChoose: (way) => startLog(
+                              context,
+                              ref,
+                              MealSlot.at(DateTime.now()),
+                              way,
+                            ),
+                          ),
+                          if (!hide) ...[
+                            const SizedBox(height: 20),
+                            CloudCard(
+                              child: MacroRow(
+                                total,
+                                goal: g == null
+                                    ? null
+                                    : (g.protein, g.carbs, g.fat),
+                              ),
+                            ),
                           ],
-                      ],
+                          if (goal.hasValue && g == null && !hide) ...[
+                            const SizedBox(height: 12),
+                            const _GoalPrompt(),
+                          ],
+                          if (loaded != null && meals.isEmpty) _EmptyDay(day),
+                          for (final slot in MealSlot.values)
+                            if (meals.any((m) => m.slot == slot)) ...[
+                              const SizedBox(height: 12),
+                              _SlotCard(slot, [
+                                for (final m in meals)
+                                  if (m.slot == slot) m,
+                              ]),
+                            ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -312,7 +312,10 @@ class _Weight extends ConsumerWidget {
                 FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
                 LengthLimitingTextInputFormatter(6),
               ],
-              decoration: const InputDecoration(suffixText: 'kg'),
+              decoration: const InputDecoration(
+                suffixText: 'kg',
+                contentPadding: EdgeInsets.all(18),
+              ),
               onSubmitted: (_) => done(),
             ),
             FilledButton(onPressed: done, child: Text(c.l.save)),

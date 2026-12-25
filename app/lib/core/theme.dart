@@ -122,6 +122,45 @@ abstract final class Radii {
   static const sheet = BorderRadius.vertical(top: Radius.circular(32));
 }
 
+/// A round field that keeps its label inside, above the text, and never cuts
+/// its outline open for it.
+class _FieldBorder extends OutlineInputBorder {
+  const _FieldBorder({super.borderSide}) : super(borderRadius: Radii.field);
+
+  @override
+  bool get isOutline => false;
+
+  @override
+  _FieldBorder copyWith({
+    BorderSide? borderSide,
+    BorderRadius? borderRadius,
+    double? gapPadding,
+  }) => _FieldBorder(borderSide: borderSide ?? this.borderSide);
+
+  @override
+  _FieldBorder scale(double t) => _FieldBorder(borderSide: borderSide.scale(t));
+
+  @override
+  ShapeBorder? lerpFrom(ShapeBorder? a, double t) => a is _FieldBorder
+      ? _FieldBorder(borderSide: BorderSide.lerp(a.borderSide, borderSide, t))
+      : super.lerpFrom(a, t);
+
+  @override
+  ShapeBorder? lerpTo(ShapeBorder? b, double t) => b is _FieldBorder
+      ? _FieldBorder(borderSide: BorderSide.lerp(borderSide, b.borderSide, t))
+      : super.lerpTo(b, t);
+
+  @override
+  void paint(
+    Canvas canvas,
+    Rect rect, {
+    double? gapStart,
+    double gapExtent = 0,
+    double gapPercentage = 0,
+    TextDirection? textDirection,
+  }) => super.paint(canvas, rect, textDirection: textDirection);
+}
+
 final _themes = <(Brightness, bool), ThemeData>{};
 
 /// The theme of a page, or with [onCard] of the inside of a card.
@@ -247,8 +286,8 @@ ThemeData _build(Brightness brightness, bool onCard) {
     ),
   );
 
-  OutlineInputBorder border([BorderSide side = BorderSide.none]) =>
-      OutlineInputBorder(borderRadius: Radii.field, borderSide: side);
+  _FieldBorder border([BorderSide side = BorderSide.none]) =>
+      _FieldBorder(borderSide: side);
 
   return ThemeData(
     colorScheme: scheme,
@@ -298,8 +337,8 @@ ThemeData _build(Brightness brightness, bool onCard) {
       filled: true,
       fillColor: p.control,
       contentPadding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 19.5,
+        horizontal: 16,
+        vertical: 11.5,
       ),
       border: border(),
       enabledBorder: border(),

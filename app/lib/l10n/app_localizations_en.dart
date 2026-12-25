@@ -307,7 +307,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removeFavourite => 'Remove from favourites';
 
   @override
-  String get searchHint => 'Search foods in any language';
+  String get searchHint => 'Search foods';
 
   @override
   String get favourites => 'Favourites';
