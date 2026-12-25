@@ -1,0 +1,13 @@
+name: ai_core
+description: Pure Dart AI provider interfaces, adapters and response validation.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dependencies:
+  dio: any
+  meta: any
+dev_dependencies:
+  lints: any
+  test: any
