@@ -117,7 +117,14 @@ class DraftItem {
 
   DraftItem withFood(Food f) => _copy(
     food: f,
-    portion: Portion.resolve(portion.quantity, portion.unit, f.servings),
+    portion: Portion.resolve(
+      portion.quantity,
+      portion.unit,
+      f.servings,
+      guess: portion.measured || portion.quantity <= 0
+          ? null
+          : portion.grams / portion.quantity,
+    ),
     fat: () => f.cookedInFat ? fat ?? FatLevel.normal : null,
     doubts: {...doubts}..remove(Doubt.food),
   );

@@ -74,7 +74,8 @@ def usda_nutrients(food):
 
 def usda_servings(food):
     """Household measures worth offering, at most one per unit."""
-    found = {}
+    found = {}  # unit: (preference, grams)
+    head = normalise(food.get("description", "")).split()[:1]
     for p in food.get("foodPortions", []):
         grams = p.get("gramWeight")
         amount = p.get("amount") or 1
@@ -87,16 +88,24 @@ def usda_servings(food):
             )
             if x and x != "undetermined"
         ).lower()
-        if not grams or "quantity not specified" in text:
+        if not grams or "guideline" in text:
             continue
-        words = set(normalise(text).split())
+        ordered = [w for w in normalise(text).split() if not w.isdigit()]
+        words = set(ordered)
+        # "1 banana" for "Banana, raw" and "1 date" for "Dates".
+        itself = len(ordered) == 1 and head and head[0].startswith(ordered[0])
         unit = None
-        if words & {"tablespoon", "tbsp"}:
+        if "quantity not specified" in text:
+            # USDA's typical amount when someone does not say how much.
+            unit = "serving"
+        elif words & {"tablespoon", "tbsp"}:
             unit = "tbsp"
         elif words & {"teaspoon", "tsp"}:
             unit = "tsp"
         elif "cup" in words:
             unit = "cup"
+        elif itself:
+            unit = "piece"
         elif words & {"slice", "slices"}:
             unit = "slice"
         elif words & {"medium", "piece", "fruit", "egg", "large", "whole", "each"}:
@@ -104,11 +113,29 @@ def usda_servings(food):
         if unit is None:
             continue
         per_unit = round(float(grams) / float(amount), 1)
-        # Prefer a "medium" item over whichever size happens to come first.
-        if per_unit > 0 and (unit not in found or "medium" in words):
-            found[unit] = per_unit
-    order = ["piece", "slice", "cup", "tbsp", "tsp"]
-    return [{"unit": u, "grams": found[u]} for u in order if u in found]
+        # The plain measure is best ("1 cup" before "1 cup, mashed"), then the
+        # medium size, then whichever comes first.
+        plain = itself or (len(ordered) == 1 and ordered[0] not in ("medium", "large"))
+        # "1 piece, large pizza" beats "1 medium pizza".
+        plain = plain or ordered[:1] == ["piece"]
+        preference = 2 if plain else 1 if "medium" in words else 0
+        if per_unit > 0 and (unit not in found or preference > found[unit][0]):
+            found[unit] = (preference, per_unit)
+    grams = {u: g for u, (_, g) in found.items()}
+    usual = grams.get("serving")
+    drink = any("fl oz" in str(p.get("portionDescription")) for p in food.get("foodPortions", []))
+    # A whole melon or roast is not a portion, and a drink has no pieces.
+    piece = grams.get("piece", 0)
+    if drink or piece > 600 or (usual and piece > 4 * usual):
+        grams.pop("piece", None)
+    order = ["piece", "serving", "slice", "cup", "tbsp", "tsp"]
+    # "1 slice" says more than "1 serving" when both weigh the same.
+    same = next((u for u in ("piece", "slice", "cup", "tbsp", "tsp") if usual and grams.get(u) == usual), None)
+    if same:
+        del grams["serving"]
+        if "piece" not in grams:
+            order.sort(key=lambda u: u != same)
+    return [{"unit": u, "grams": grams[u]} for u in order if u in grams]
 
 
 def load_usda(folder):
@@ -227,6 +254,33 @@ def load_recipes(folder, ingredients, by_name):
     return foods
 
 
+def add_staples(file, foods, dishes):
+    """Gives common USDA foods their everyday names. Returns those foods."""
+    path = pathlib.Path(file)
+    if not path.exists():
+        return []
+    taken = {fold_spelling(n) for d in dishes for n in [d["name"]] + [a for a, _ in d["aliases"]]}
+    by_name = {}
+    for f in foods:
+        # Survey foods are described as eaten and have the best measures.
+        if f["name"] not in by_name or f["dataset"] == "SurveyFoods":
+            by_name[f["name"]] = f
+    staples = []
+    for name, aliases in yaml.safe_load(path.read_text(encoding="utf-8")).items():
+        food = by_name.get(name)
+        if food is None:
+            raise BuildError(f"staples: no USDA food {name!r}")
+        for lang, names in aliases.items():
+            for alias in names:
+                key = fold_spelling(alias)
+                if key in taken:
+                    raise BuildError(f"staples: {alias!r} is already used")
+                food["aliases"].append((alias, lang))
+        taken |= {fold_spelling(a) for a, _ in food["aliases"]}
+        staples.append(food)
+    return staples
+
+
 def write_pack(path, foods, meta):
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -277,7 +331,14 @@ def write_pack(path, foods, meta):
     db.close()
 
 
-def build(usda_dir, out, recipes=HERE / "recipes", ingredients_file=HERE / "ingredients.yaml", version="dev"):
+def build(
+    usda_dir,
+    out,
+    recipes=HERE / "recipes",
+    ingredients_file=HERE / "ingredients.yaml",
+    staples_file=HERE / "staples.yaml",
+    version="dev",
+):
     ingredients = yaml.safe_load(pathlib.Path(ingredients_file).read_text(encoding="utf-8"))
     usda, files = load_usda(usda_dir)
     by_name = {}
@@ -289,9 +350,12 @@ def build(usda_dir, out, recipes=HERE / "recipes", ingredients_file=HERE / "ingr
     kept, dropped = [], []
     for f in usda:
         (dropped if check_plausible(f) else kept).append(f)
+    staples = add_staples(staples_file, kept, dishes)
+    first = {f["id"] for f in staples}
     write_pack(
         out,
-        dishes + kept,
+        # The app searches the first rows more thoroughly.
+        dishes + staples + [f for f in kept if f["id"] not in first],
         {
             "version": version,
             "usda_files": ", ".join(sorted(set(files))),

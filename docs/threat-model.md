@@ -1,0 +1,37 @@
+# Threat model
+
+What CaloLens protects, from whom, and what it does not cover. It adds detail to section 11 of the [system design](system-design.md).
+
+## What matters
+
+| Item | Where it is |
+| - | - |
+| Diary, weight, goals, custom foods | SQLite database encrypted with SQLite3 Multiple Ciphers, in the app's private storage |
+| Database key | Random 256-bit key in the platform's secure storage (Android Keystore) |
+| AI provider keys | Secure storage only. Never in the database, logs or backup |
+| Meal photos | In memory while you review. Kept in private storage only if you turn that on |
+| Voice recordings | A temporary file, deleted after sending |
+| Backup file | Wherever you save it, encrypted with your passphrase |
+
+## Threats and answers
+
+| Threat | Answer |
+| - | - |
+| Someone reads the app's files from a lost phone or a disk image | The database is encrypted. The app checks at start that the cipher is active and refuses to run without it. The phone's own lock and encryption matter most |
+| A cloud backup or phone transfer copies the diary | Android backup and device transfer are off |
+| Someone gets the backup file | AES-256-GCM with a key from Argon2id (19 MiB, 2 passes). A weak passphrase can still be guessed, so the app asks for at least 10 characters |
+| A changed or hostile backup file | The file is authenticated, its settings are limited before use, and the restore is one database transaction |
+| Someone listens on the network | HTTPS only. Cleartext traffic is off, and custom provider addresses must use HTTPS |
+| Photo metadata gives away a place | Every photo is decoded and written again from its pixels before it is sent, so no metadata is left |
+| An AI provider gets more than the user expects | Consent per provider with a list of what is sent. No automatic switch to another provider. Privacy screen with every call |
+| Text in a photo or a note gives the AI instructions | The model can only fill a fixed JSON format, which the code checks. It has no tools, and it never supplies nutrients for foods found in the database |
+| A model invents numbers | Code calculates the nutrients. AI estimates for unknown foods are checked against their protein, carbohydrate and fat, labelled, and need the user's approval |
+| The Quick match download is replaced | Fixed revision and SHA-256 check before the file is used |
+| A signing key or API key is committed | Keys are kept outside the repository and `.gitignore` covers the usual file names |
+
+## Not covered
+
+- A phone that is rooted, infected or unlocked in someone else's hands. The app has no lock of its own yet.
+- What an AI provider does with data after it receives it. Read its terms.
+- Screenshots and the recent apps view.
+- Certificate pinning. The app trusts the certificates that the phone trusts.

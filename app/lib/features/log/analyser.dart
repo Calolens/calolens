@@ -307,7 +307,12 @@ class Matched {
       final sure =
           confidence >= trustThreshold &&
           (d.calibrated || (chosen?.exact ?? false));
-      if (!sure) doubts.add(Doubt.food);
+      if (!sure) {
+        doubts.add(Doubt.food);
+        // The user's own word for a food beats an unsure model.
+        final best = matches.firstOrNull;
+        if (best != null && best.exact) chosen = best;
+      }
     } else {
       final top = matches.firstOrNull;
       if (top != null && top.score >= 0.5) chosen = top;
@@ -324,6 +329,7 @@ class Matched {
         portionSteps[int.parse(a.top)],
         _askUnit,
         servings,
+        guess: _unitGuess(_askUnit),
       );
       if (!a.calibrated || a.topProbability < trustThreshold) {
         doubts.add(Doubt.amount);
@@ -364,6 +370,16 @@ class Matched {
     );
   }
 
+  /// The naming model's weight for one [unit]. A bowl of spice powder weighs
+  /// far less than a usual bowl.
+  double? _unitGuess(PortionUnit unit) {
+    final value = item.portionValue, grams = item.estimatedGrams;
+    if (value == null || value <= 0 || grams == null || unit != _unit) {
+      return null;
+    }
+    return grams / value;
+  }
+
   /// The amount the user or the naming model gave, or one usual serving.
   Portion _namedPortion(Food? food) {
     final servings = food?.servings ?? const <Serving>[];
@@ -371,7 +387,12 @@ class Matched {
       final unit =
           _unit ??
           (servings.isEmpty ? PortionUnit.serving : servings.first.unit);
-      final p = Portion.resolve(item.portionValue!, unit, servings);
+      final p = Portion.resolve(
+        item.portionValue!,
+        unit,
+        servings,
+        guess: _unitGuess(unit),
+      );
       if (p.isPlausible) return p;
     }
     if (origin == Origin.photo && item.estimatedGrams != null) {

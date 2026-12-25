@@ -808,7 +808,7 @@
   "chooseOther": "Choose another provider",
   "continueOffline": "Continue offline",
   "quickMatch": "Quick match",
-  "quickMatchBody": "Suggests dishes from a photo on this phone, without AI provider and without internet. You choose the right one and the amount.",
+  "quickMatchBody": "Suggests dishes from a photo on this phone, without an AI provider and without internet. You choose the right one and the amount.",
   "quickMatchGet": "Download ({mb} MB)",
   "@quickMatchGet": {
     "placeholders": {

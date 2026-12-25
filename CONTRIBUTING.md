@@ -1,0 +1,49 @@
+# Contributing
+
+Thank you for helping. Corrections to recipes and food names are as welcome as code.
+
+## Set up
+
+You need Flutter 3.50.4 and, for Android, JDK 21 and the Android SDK (platform 36).
+
+```sh
+flutter pub get
+cd app && flutter run
+```
+
+## Checks
+
+CI runs these for every pull request:
+
+```sh
+dart format app/lib app/test packages
+flutter analyze
+(cd packages/food_core && dart test)
+(cd packages/ai_core && dart test)
+(cd app && flutter test)
+(cd tools/food_db_builder && python3 -m pytest)
+```
+
+## Where things are
+
+| Folder | What |
+| - | - |
+| `app/` | The Flutter app |
+| `packages/food_core/` | Nutrition maths, portions, matching, offline text parser. Plain Dart |
+| `packages/ai_core/` | AI providers, reply checks. Plain Dart |
+| `prompts/` | The text sent to AI models. Run `dart run tool/embed_prompts.dart` in `packages/ai_core` after a change |
+| `tools/food_db_builder/` | Builds the food database from USDA data and our recipes |
+| `tools/quick_match/` | Builds the dish vectors for on-device photo suggestions |
+
+## Recipes
+
+Our dishes are YAML files in `tools/food_db_builder/recipes/`. Each lists ingredients in grams, the cooked weight and household measures. Weigh a real one if you can and say so in the pull request. Please do not copy values from IFCT, INDB or commercial apps: their licences do not allow it.
+
+## Rules for changes
+
+- Nutrients come from a food database or the user. AI values are allowed only for unmatched foods, and always labelled.
+- No analytics, no ads, no server.
+- New text goes in `app/lib/l10n/app_en.arb`. Write plainly, without praise or blame about food.
+- Never commit API keys or signing keys.
+
+By contributing you agree that your work is licensed under AGPL-3.0.

@@ -110,6 +110,23 @@ void main() {
       expect(p.measured, isFalse);
     });
 
+    test('a rough weight beats the generic one, not the food\'s own', () {
+      final p = Portion.resolve(2, PortionUnit.bowl, const [], guess: 50);
+      expect(p.grams, 100);
+      expect(p.measured, isFalse);
+      expect(
+        Portion.resolve(2, PortionUnit.piece, _idli.servings, guess: 5).grams,
+        80,
+      );
+    });
+
+    test('a katori is worked out from the cup weight', () {
+      const cup = [Serving(PortionUnit.cup, 245)];
+      final p = Portion.resolve(1, PortionUnit.katori, cup);
+      expect(p.grams, 155);
+      expect(p.measured, isTrue);
+    });
+
     test('flags large disagreement with a second estimate', () {
       final p = Portion.resolve(1, PortionUnit.katori, _dal.servings);
       expect(p.disagreesWith(180), isFalse);
