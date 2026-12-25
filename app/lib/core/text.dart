@@ -80,6 +80,7 @@ extension Labels on AppLocalizations {
         AiErrorKind.badResponse => errorBadResponse(provider),
         AiErrorKind.server => errorServer(provider),
         AiErrorKind.notFood => errorNotFood,
+        AiErrorKind.noSpeech => errorNoSpeech,
         AiErrorKind.cancelled => errorCancelled,
       };
 
