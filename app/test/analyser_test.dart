@@ -72,7 +72,7 @@ void main() {
           'notes': null,
           'items': [
             item('idli', value: 2, unit: 'piece'),
-            item('masala dosa', value: 1, unit: 'piece'),
+            item('masala dosa crispy', value: 1, unit: 'piece'),
           ],
         }),
       ],
@@ -208,6 +208,44 @@ void main() {
     );
     expect(i.withFood(own).portion.grams, 50);
   });
+
+  test(
+    'a food named exactly is only asked about when the model differs',
+    () async {
+      Future<DraftItem> ask(Map<String, double> answer) async {
+        final http = FakeAi({
+          'v2/chat/completions': [
+            chat({
+              'is_food': true,
+              'notes': null,
+              'items': [item('idli', value: 2, unit: 'piece')],
+            }),
+          ],
+          'v2/systemone': [
+            {
+              'answers': {'food_0': choice(answer)},
+            },
+          ],
+        });
+        final d = await analyser.aiText(
+          sarvam(http),
+          '2 idli',
+          day,
+          MealSlot.breakfast,
+        );
+        return d.items.single;
+      }
+
+      final agrees = await ask({'c0': 0.55, 'none': 0.45});
+      expect(agrees.food!.id, 'recipe:idli');
+      expect(agrees.doubts, isEmpty);
+      final differs = await ask({'c0': 0.45, 'none': 0.55});
+      expect(differs.food!.id, 'recipe:idli');
+      expect(differs.doubts, {Doubt.food});
+      final names = [for (final o in agrees.options) o.name.toLowerCase()];
+      expect(names.toSet().length, names.length);
+    },
+  );
 
   test('when decisions fail, rules pick and the failure is recorded', () async {
     final http = FakeAi({

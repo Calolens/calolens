@@ -153,7 +153,7 @@ class _SarvamTranscriber implements Transcriber {
     );
     final text = r['transcript'];
     if (text is! String || text.trim().isEmpty) {
-      throw const AiException(AiErrorKind.badResponse, 'No speech was heard');
+      throw const AiException(AiErrorKind.noSpeech);
     }
     return AiResult(
       text.trim(),

@@ -678,6 +678,7 @@
       }
     }
   },
+  "errorNoSpeech": "No words were heard. Hold the phone closer and try again, or type your meal.",
   "errorBadResponse": "{provider} gave an answer the app could not use. Try again.",
   "@errorBadResponse": {
     "placeholders": {
@@ -716,7 +717,7 @@
   "createBackup": "Create backup file",
   "restoreBackup": "Restore from a file",
   "backupSaved": "Backup saved.",
-  "backupRestored": "Restored {meals} meals and {foods} foods.",
+  "backupRestored": "Restored {meals, plural, =1{1 meal} other{{meals} meals}} and {foods, plural, =1{1 food} other{{foods} foods}}.",
   "@backupRestored": {
     "placeholders": {
       "meals": {

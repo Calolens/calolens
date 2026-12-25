@@ -253,7 +253,7 @@ class _OpenAiTranscriber implements Transcriber {
     );
     final text = r['text'];
     if (text is! String || text.trim().isEmpty) {
-      throw const AiException(AiErrorKind.badResponse, 'No speech was heard');
+      throw const AiException(AiErrorKind.noSpeech);
     }
     return AiResult(
       text.trim(),

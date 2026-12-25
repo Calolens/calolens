@@ -191,7 +191,13 @@ class MealAnalyser {
           if (m.exact) m,
       ];
     }
-    return Matched(item, origin, best);
+    // Two foods with one name cannot be told apart in a question. The first is
+    // the better match, and search still lists both.
+    final names = <String>{};
+    return Matched(item, origin, [
+      for (final m in best)
+        if (names.add(m.food.name.toLowerCase())) m,
+    ]);
   }
 
   static MealDraft _draft(
@@ -308,8 +314,14 @@ class Matched {
           confidence >= trustThreshold &&
           (d.calibrated || (chosen?.exact ?? false));
       if (!sure) {
-        doubts.add(Doubt.food);
-        // The user's own word for a food beats an unsure model.
+        // The user's own word for a food beats an unsure model. There is
+        // nothing to ask when the model agrees and no other food has the name.
+        final exact = matches.where((m) => m.exact).toList();
+        final settled =
+            origin != Origin.photo &&
+            exact.length == 1 &&
+            exact.single == chosen;
+        if (!settled) doubts.add(Doubt.food);
         final best = matches.firstOrNull;
         if (best != null && best.exact) chosen = best;
       }

@@ -1675,6 +1675,12 @@ abstract class AppLocalizations {
   /// **'{provider} took too long to answer. Try again.'**
   String errorTimeout(String provider);
 
+  /// No description provided for @errorNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'No words were heard. Hold the phone closer and try again, or type your meal.'**
+  String get errorNoSpeech;
+
   /// No description provided for @errorBadResponse.
   ///
   /// In en, this message translates to:
@@ -1780,7 +1786,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestored.
   ///
   /// In en, this message translates to:
-  /// **'Restored {meals} meals and {foods} foods.'**
+  /// **'Restored {meals, plural, =1{1 meal} other{{meals} meals}} and {foods, plural, =1{1 food} other{{foods} foods}}.'**
   String backupRestored(int meals, int foods);
 
   /// No description provided for @backupNotABackup.

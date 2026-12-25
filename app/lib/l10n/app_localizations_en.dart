@@ -1022,6 +1022,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get errorNoSpeech =>
+      'No words were heard. Hold the phone closer and try again, or type your meal.';
+
+  @override
   String errorBadResponse(String provider) {
     return '$provider gave an answer the app could not use. Try again.';
   }
@@ -1082,7 +1086,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String backupRestored(int meals, int foods) {
-    return 'Restored $meals meals and $foods foods.';
+    String _temp0 = intl.Intl.pluralLogic(
+      meals,
+      locale: localeName,
+      other: '$meals meals',
+      one: '1 meal',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      foods,
+      locale: localeName,
+      other: '$foods foods',
+      one: '1 food',
+    );
+    return 'Restored $_temp0 and $_temp1.';
   }
 
   @override

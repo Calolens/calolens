@@ -25,6 +25,9 @@ enum AiErrorKind {
 
   /// The model does not know the food.
   notFood,
+
+  /// The recording holds no words.
+  noSpeech,
   cancelled,
 }
 
