@@ -176,40 +176,50 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    children: [
-                      for (final u in _units)
-                        ChoiceChip(
-                          label: Text(l.unit(u, _quantity ?? 1)),
-                          selected: u == _unit,
-                          onSelected: (_) {
-                            if (u == _unit) return;
-                            Feel.select();
-                            // The same food in another measure, not another
-                            // amount of it.
-                            final grams = p?.grams;
-                            _unit = u;
-                            final one = Portion.resolve(
-                              1,
-                              u,
-                              food.servings,
-                            ).grams;
-                            _set(
-                              u.isWeight
-                                  ? (grams ?? 100).roundToDouble()
-                                  : grams == null
-                                  ? 1
-                                  : ((grams / one * 4).round() / 4).clamp(
-                                      0.25,
-                                      20,
-                                    ),
-                            );
-                          },
-                        ),
-                    ],
-                  ),
+                  // One measure is no choice, so it is only named.
+                  if (_units.length == 1)
+                    Text(
+                      l.unit(_unit, _quantity ?? 1),
+                      textAlign: TextAlign.center,
+                      style: context.text.bodyMedium?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
+                    )
+                  else
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      children: [
+                        for (final u in _units)
+                          ChoiceChip(
+                            label: Text(l.unit(u, _quantity ?? 1)),
+                            selected: u == _unit,
+                            onSelected: (_) {
+                              if (u == _unit) return;
+                              Feel.select();
+                              // The same food in another measure, not another
+                              // amount of it.
+                              final grams = p?.grams;
+                              _unit = u;
+                              final one = Portion.resolve(
+                                1,
+                                u,
+                                food.servings,
+                              ).grams;
+                              _set(
+                                u.isWeight
+                                    ? (grams ?? 100).roundToDouble()
+                                    : grams == null
+                                    ? 1
+                                    : ((grams / one * 4).round() / 4).clamp(
+                                        0.25,
+                                        20,
+                                      ),
+                              );
+                            },
+                          ),
+                      ],
+                    ),
                   if (food.cookedInFat) ...[
                     const SizedBox(height: 16),
                     FatPicker(

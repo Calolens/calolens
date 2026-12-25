@@ -464,6 +464,9 @@ ThemeData _build(Brightness brightness, bool onCard) {
   );
 }
 
+/// True while a dark page that is not ours, such as the scanner, is open.
+final darkPageOpen = ValueNotifier(false);
+
 /// Clear system bars, with icons that can be read on the page.
 SystemUiOverlayStyle systemBars(Brightness b) {
   final icons = b == Brightness.dark ? Brightness.light : Brightness.dark;

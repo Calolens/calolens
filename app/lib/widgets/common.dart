@@ -78,11 +78,51 @@ class AppPage extends StatelessWidget {
       title: Text(title),
       actions: [...actions, const SizedBox(width: 8)],
     ),
-    body: body ?? PageBody(children: children),
+    body: action == null
+        ? NavShade(child: body ?? PageBody(children: children))
+        : body ?? PageBody(children: children),
     bottomNavigationBar: action == null
         ? null
         : BottomAction(note: note, child: action!),
   );
+}
+
+/// Fades a page out behind the phone's own navigation buttons.
+class NavShade extends StatelessWidget {
+  const NavShade({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.paddingOf(context).bottom;
+    final c = context.colors.surface;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        child,
+        if (height > 0)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: height + 16,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [c.withValues(alpha: 0), c.withValues(alpha: 0.96)],
+                    stops: const [0, 0.5],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 }
 
 class BackCircle extends StatelessWidget {

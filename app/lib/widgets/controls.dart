@@ -472,7 +472,7 @@ class ChoiceField<T> extends StatelessWidget {
         borderRadius: Radii.field,
         scale: 0.985,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 11, 16, 11),
+          padding: const EdgeInsets.fromLTRB(20, 9.5, 16, 9.5),
           child: Row(
             spacing: 8,
             children: [

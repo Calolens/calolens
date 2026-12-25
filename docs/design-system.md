@@ -94,7 +94,7 @@ Text follows the phone's text size. Only fixed graphics hold it back: the bowls 
 | Question | `AskBox` | Yellow box with the answers as buttons inside. |
 | Plate | `Thali` | The rim fills towards the goal. Each meal is a bowl: dark with a number when logged, pale with a plus when empty. |
 | Macros | `MacroRow` | Dot, name, amount, goal and bar. |
-| Clock area | `ClockShade` | Scrolled content never shows behind the clock, and the page fades out behind the phone's navigation buttons. |
+| Clock area and navigation buttons | `ClockShade`, `NavShade` | Scrolled content never shows behind the clock, and the page fades out behind the phone's navigation buttons. |
 | Sheet | `showAppSheet` | Drag handle, title, content. Opens above the navigation bar and moves up with the keyboard. |
 | Message | `showMessage` | Short text, with Undo when something was deleted. |
 
@@ -108,7 +108,7 @@ Text follows the phone's text size. Only fixed graphics hold it back: the bowls 
 | Busy | The button keeps its place and size, shows a small spinner and cannot be tapped again. |
 | Waiting for a photo | A light moves over the photo. |
 | Waiting for text | Grey lines with a slow shine, in the place of the text. |
-| Listening | Rings around the microphone follow the voice. A line around it shows the time left. |
+| Listening | Rings around the microphone follow the voice. A line around it shows the time left. The button stays in one place between start and stop, and messages appear right under it. |
 | Empty | One sentence on what will be here, and the action that fills it. |
 | Error | Says what happened and what to do next, with the button for it. |
 

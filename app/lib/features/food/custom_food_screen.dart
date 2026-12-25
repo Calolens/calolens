@@ -205,7 +205,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                 value: _unit,
                 options: [
                   for (final u in PortionUnit.values)
-                    if (!u.isWeight) (u, l.unit(u, 1)),
+                    if (!u.isWeight) (u, _capital(l.unit(u, 1))!),
                 ],
                 onChanged: (u) => setState(() => _unit = u),
               ),

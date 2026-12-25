@@ -226,33 +226,6 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           ),
           onChanged: (_) => setState(() => _spoken = false),
         ),
-        if (_text.text.isEmpty && _step == _Step.idle) ...[
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(l.tryExample, style: context.text.bodySmall),
-          ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            runSpacing: MediaQuery.textScalerOf(context).scale(1) > 1.15
-                ? 8
-                : 0,
-            children: [
-              for (final e in [l.example1, l.example2, l.example3])
-                ActionChip(
-                  label: Text(e),
-                  onPressed: () {
-                    Feel.select();
-                    setState(() {
-                      _spoken = false;
-                      _text.text = e;
-                    });
-                  },
-                ),
-            ],
-          ),
-        ],
         const SizedBox(height: 20),
         if (!typing && (canSpeak || ai != null)) ...[
           Center(
@@ -306,6 +279,34 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
             provider: ai.name,
             offlineLabel: _text.text.trim().isEmpty ? null : l.workOffline,
             onOffline: () => _analyse(null),
+          ),
+        ],
+        // Below the microphone, which must not move between start and stop.
+        if (_text.text.isEmpty && _step == _Step.idle) ...[
+          const SizedBox(height: 28),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(l.tryExample, style: context.text.bodySmall),
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: MediaQuery.textScalerOf(context).scale(1) > 1.15
+                ? 8
+                : 0,
+            children: [
+              for (final e in [l.example1, l.example2, l.example3])
+                ActionChip(
+                  label: Text(e),
+                  onPressed: () {
+                    Feel.select();
+                    setState(() {
+                      _spoken = false;
+                      _text.text = e;
+                    });
+                  },
+                ),
+            ],
           ),
         ],
       ],

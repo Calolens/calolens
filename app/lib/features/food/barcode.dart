@@ -165,15 +165,18 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   }
 
   Future<void> _scan() async {
-    final code = await zxing.scanBarcode(
-      context,
-      formats: {
-        zxing.BarcodeFormat.ean13,
-        zxing.BarcodeFormat.ean8,
-        zxing.BarcodeFormat.upcA,
-        zxing.BarcodeFormat.upcE,
-      },
-    );
+    darkPageOpen.value = true;
+    final code = await zxing
+        .scanBarcode(
+          context,
+          formats: {
+            zxing.BarcodeFormat.ean13,
+            zxing.BarcodeFormat.ean8,
+            zxing.BarcodeFormat.upcA,
+            zxing.BarcodeFormat.upcE,
+          },
+        )
+        .whenComplete(() => darkPageOpen.value = false);
     if (code == null || !mounted) return;
     _code.text = code.text;
     await _find();

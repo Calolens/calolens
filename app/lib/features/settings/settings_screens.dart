@@ -338,10 +338,7 @@ class PrivacyScreen extends ConsumerWidget {
                         [
                           name(r.providerId),
                           if (r.model.isNotEmpty) r.model,
-                          DateFormat(
-                            'd MMM, HH:mm',
-                            l.localeName,
-                          ).format(r.createdAt),
+                          '${DateFormat('d MMM', l.localeName).format(r.createdAt)}, ${l.time(r.createdAt)}',
                         ].join(' · '),
                         style: context.text.bodySmall,
                       ),

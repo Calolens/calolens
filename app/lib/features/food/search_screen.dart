@@ -184,11 +184,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ),
         ),
-        body: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: _query.isEmpty ? _shortcuts() : _results(),
+        body: NavShade(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: _query.isEmpty ? _shortcuts() : _results(),
+            ),
           ),
         ),
         bottomNavigationBar: AnimatedSize(
