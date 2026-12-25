@@ -15,9 +15,11 @@
 4. Build from `app/`:
 
    ```sh
-   flutter build apk --release --split-per-abi
+   flutter build apk --release --target-platform android-arm64
    flutter build apk --release
    ```
+
+   Copy the first file before the second build replaces it. Do not use `--split-per-abi`: it changes the version code, and then the universal APK cannot replace the arm64 one.
 
 5. Check the signer with `apksigner verify --print-certs`, then publish the APKs and their SHA-256 checksums in a GitHub Release.
 
