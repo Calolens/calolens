@@ -31,3 +31,4 @@ tools/food_db_builder/downloads/
 tools/quick_match/downloads/
 *.tflite
 .DS_Store
+.kotlin/
