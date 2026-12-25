@@ -1,27 +1,32 @@
 # Releasing
 
 1. Raise `version` in `app/pubspec.yaml`. The number after `+` must grow with every release.
-2. Run the checks from [CONTRIBUTING](../CONTRIBUTING.md) and the manual checks below.
-3. Put the signing details in `app/android/key.properties`, which Git ignores:
+2. Add `docs/releases/<version>.md` with the release notes.
+3. Do the manual checks below, then merge to `main`.
 
-   ```properties
-   storeFile=/absolute/path/to/release.jks
-   storePassword=...
-   keyAlias=calolens
-   keyPassword=...
-   ```
+The [release workflow](../.github/workflows/release.yml) does the rest. It runs the tests, builds and signs the arm64 and universal APKs, uploads them to a draft, downloads them again, compares checksums and signer, and publishes. A version that already has a tag is not released again. In the pull request, the same workflow builds the APKs without publishing them.
 
-   Without this file, a release build is signed with the debug key and must not be published.
-4. Build from `app/`:
+If a run fails, fix the cause and choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` and versions with a temporary key are marked as pre-releases.
 
-   ```sh
-   flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
-   flutter build apk --release
-   ```
+## Build a signed APK by hand
 
-   The extra property keeps one version code, so the universal APK can replace the arm64 one. Do not use `--target-platform` for the small APK: it leaves plugin libraries for other processors in the file, and phones that cannot run the app would accept it.
+Put the signing details in `app/android/key.properties`, which Git ignores:
 
-5. Check the signer with `apksigner verify --print-certs`, then publish the APKs and their SHA-256 checksums in a GitHub Release.
+```properties
+storeFile=/absolute/path/to/release.jks
+storePassword=...
+keyAlias=calolens
+keyPassword=...
+```
+
+Without this file, a release build is signed with the debug key and must not be published. Build from `app/`:
+
+```sh
+flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
+flutter build apk --release
+```
+
+The extra property keeps one version code, so the universal APK can replace the arm64 one. Do not use `--target-platform` for the small APK: it leaves plugin libraries for other processors in the file, and phones that cannot run the app would accept it.
 
 ## Signing key
 
@@ -33,6 +38,8 @@ Create the permanent key once, keep it outside the repository, and store two cop
 keytool -genkeypair -v -keystore release.jks -alias calolens \
   -keyalg RSA -keysize 4096 -validity 10000
 ```
+
+Then add four repository secrets under Settings, Secrets and variables, Actions: `ANDROID_KEYSTORE_BASE64` (the output of `base64 -w0 release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them, the workflow signs each version with a new temporary key and says so in the release notes.
 
 ## Manual checks
 
