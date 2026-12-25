@@ -111,6 +111,22 @@ void main() {
     );
   });
 
+  test('a file with a damaged header is refused', () async {
+    for (final (salt, nonce) in [(16, 5), (3, 12)]) {
+      final head = jsonEncode({
+        'memoryKiB': 8,
+        'passes': 1,
+        'salt': base64Encode(List.filled(salt, 0)),
+        'nonce': base64Encode(List.filled(nonce, 0)),
+      });
+      final file = utf8.encode('CALOLENS-BACKUP-1\n$head\n${'x' * 40}');
+      await expectLater(
+        openBackup(Uint8List.fromList(file), _pass),
+        problem(BackupProblem.notABackup),
+      );
+    }
+  });
+
   test('damaged contents change nothing', () async {
     await log(db, 'recipe:idli');
     final file = await sealBackup('{"schema":1,"meals":[{"id":1}]}', _pass);
