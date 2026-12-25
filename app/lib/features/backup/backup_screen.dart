@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
 import '../../core/state.dart';
+import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
@@ -77,8 +78,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     if (_pass.text.isEmpty) return l.passphraseNeeded;
     final file = await FilePicker.pickFile();
     if (file == null) return null;
+    final bytes = await file.readAsBytes();
+    await clearTemporaryFiles();
     final r = await BackupService(ref.read(databaseProvider))
-        .restore(await file.readAsBytes(), _pass.text);
+        .restore(bytes, _pass.text);
     await ref.read(settingsProvider.notifier).reload();
     return l.backupRestored(r.meals, r.foods);
   });
