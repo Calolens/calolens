@@ -134,12 +134,13 @@ class Portion {
   });
 
   /// Resolves [quantity] of [unit] using a food's own [servings] first, then
-  /// the generic weights.
+  /// [guess], a rough weight of one unit, then the generic weights.
   factory Portion.resolve(
     double quantity,
     PortionUnit unit,
-    List<Serving> servings,
-  ) {
+    List<Serving> servings, {
+    double? guess,
+  }) {
     if (unit.isWeight) {
       return Portion(quantity: quantity, unit: unit, grams: quantity);
     }
@@ -150,6 +151,18 @@ class Portion {
           unit: unit,
           grams: quantity * s.grams,
         );
+      }
+    }
+    // A katori holds 150 ml and a US cup 237 ml.
+    if (unit == PortionUnit.katori) {
+      for (final s in servings) {
+        if (s.unit == PortionUnit.cup) {
+          return Portion(
+            quantity: quantity,
+            unit: unit,
+            grams: (quantity * s.grams * 150 / 237).roundToDouble(),
+          );
+        }
       }
     }
     // "One serving" means the first household measure listed for the food.
@@ -164,7 +177,7 @@ class Portion {
     return Portion(
       quantity: quantity,
       unit: unit,
-      grams: quantity * genericUnitGrams[unit]!,
+      grams: quantity * (guess ?? genericUnitGrams[unit]!),
       measured: false,
     );
   }
@@ -173,7 +186,7 @@ class Portion {
   final PortionUnit unit;
   final double grams;
 
-  /// False when the weight came from [genericUnitGrams].
+  /// False when the weight is a guess or came from [genericUnitGrams].
   final bool measured;
 
   bool get isPlausible => grams >= minPortionGrams && grams <= maxPortionGrams;

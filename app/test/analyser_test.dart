@@ -177,6 +177,38 @@ void main() {
     expect(d.items.single.doubts, contains(Doubt.amount));
   });
 
+  test('an unmatched food keeps the weight the AI saw', () async {
+    final http = FakeAi({
+      'v2/chat/completions': [
+        chat({
+          'is_food': true,
+          'items': [item('zzgunpowder', value: 1, unit: 'bowl', grams: 50)],
+          'notes': null,
+        }),
+      ],
+      'v2/systemone': [
+        {'error': 'unavailable'},
+      ],
+    });
+    final d = await analyser.aiPhoto(
+      sarvam(http),
+      ImageInput(Uint8List(8)),
+      day,
+      MealSlot.lunch,
+    );
+    final i = d.items.single;
+    expect(i.food, isNull);
+    expect(i.portion.grams, 50);
+    const own = Food(
+      id: 'custom:1',
+      source: FoodSource.user,
+      name: 'Gunpowder',
+      per100g: Nutrients(kcal: 310, protein: 12, carbs: 18, fat: 14),
+      servings: [Serving(PortionUnit.serving, 15)],
+    );
+    expect(i.withFood(own).portion.grams, 50);
+  });
+
   test('when decisions fail, rules pick and the failure is recorded', () async {
     final http = FakeAi({
       'v2/chat/completions': [

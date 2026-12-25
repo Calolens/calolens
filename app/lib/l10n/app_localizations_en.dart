@@ -1270,7 +1270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickMatchBody =>
-      'Suggests dishes from a photo on this phone, without AI provider and without internet. You choose the right one and the amount.';
+      'Suggests dishes from a photo on this phone, without an AI provider and without internet. You choose the right one and the amount.';
 
   @override
   String quickMatchGet(int mb) {

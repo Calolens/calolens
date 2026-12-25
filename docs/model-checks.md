@@ -1,0 +1,26 @@
+# Model checks
+
+Small checks done in December 2026 to choose default models and to see whether Quick match is worth its download. They are not a benchmark. The samples are small, the tasks were written by the developers, and no portion or calorie accuracy was measured. Run your own checks before you rely on them.
+
+## Text and summaries: Gemma 4 instead of Sarvam 105B
+
+The [system design](system-design.md) planned Sarvam 105B for text and summaries. Both models were called through the Sarvam API with the same prompts and a fixed JSON reply format.
+
+| Check | Gemma 4 (`gemma4`) | Sarvam 105B (`sarvam-105b`) |
+| - | - | - |
+| Summary keeps the given numbers, adds none, and is in the right language: 2 meals in 11 languages | 22 of 22 | 8 of 22 |
+| Foods named correctly in typed text: 12 messages in English, Hindi, Malayalam, Tamil and mixes | 11 of 12 | 11 of 12 |
+
+The common failures of Sarvam 105B on summaries were a reply in another language, a goal that was not in the facts, and an empty sentence. On text both missed the same message, and that miss was partly a too strict check. Sarvam 105B sometimes added details such as "with sugar" that the person did not say.
+
+So `gemma4` is the default for photos, text and summaries. Anyone can change the model of each job in the AI settings. The app also checks each summary in code and shows a fixed sentence instead if a number or the script is wrong.
+
+## Quick match
+
+Quick match compares a photo with 113 foods and 12 things that are not food, using SigLIP 2 (ViT-B/16, 224 pixels). Checked with `tools/quick_match/evaluate.py` on 72 photos, 8 for each of 9 dishes, from the CC0 dataset [bharat-raghunathan/indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset):
+
+| | Right dish first | Right dish in the five suggestions |
+| - | - | - |
+| 72 photos | 69 | 72 |
+
+These are clear web photos of one dish each. Expect worse results with thalis, home cooking, poor light and dishes outside the list. That is why the user always picks from the suggestions and sets the amount.

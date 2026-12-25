@@ -2104,7 +2104,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickMatchBody.
   ///
   /// In en, this message translates to:
-  /// **'Suggests dishes from a photo on this phone, without AI provider and without internet. You choose the right one and the amount.'**
+  /// **'Suggests dishes from a photo on this phone, without an AI provider and without internet. You choose the right one and the amount.'**
   String get quickMatchBody;
 
   /// No description provided for @quickMatchGet.

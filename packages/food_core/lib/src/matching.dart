@@ -67,33 +67,59 @@ class FoodMatch {
   final bool exact;
 }
 
+/// USDA's "not further specified", which says nothing to a reader.
+final _nfs = RegExp(r',?\s*\bNFS\b');
+
+/// How well a typed word fits a word of a name: 1 for the whole word, less for
+/// its beginning, 0 for no fit.
+double _wordFit(String typed, String folded, List<(String, String)> name) {
+  var best = 0.0;
+  for (final (n, nf) in name) {
+    if (n == typed || nf == folded) return 1;
+    // Folding shortens words, so a short folded word is no proof: "ghee"
+    // folds to "gi" and would fit "gin".
+    if (n.startsWith(typed) || (folded.length > 3 && nf.startsWith(folded))) {
+      best = 0.85;
+    }
+  }
+  return best;
+}
+
+List<(String, String)> _words(String s) => [
+  for (final w in normalise(s).split(' '))
+    if (w.isNotEmpty) (w, foldSpelling(w)),
+];
+
 /// Text similarity between [query] and the best of the food's names.
 double textScore(String query, Food food) {
   final q = normalise(query), qf = foldSpelling(query);
   if (q.isEmpty) return 0;
+  final typed = _words(query);
   var best = 0.0;
-  for (final name in [food.name, ...food.aliases]) {
+  for (final name in [food.name.replaceAll(_nfs, ''), ...food.aliases]) {
     final n = normalise(name);
     if (n.isEmpty) continue;
     final nf = foldSpelling(name);
-    if (n == q) return 1;
+    // A name given on purpose beats one shortened by dropping "NFS".
+    if (n == q && normalise(food.name) != '$q nfs') return 1;
     if (nf == qf) {
       best = math.max(best, 0.97);
       continue;
     }
-    final qTokens = qf.split(' '), nTokens = nf.split(' ');
-    final hits = qTokens
-        .where((t) => nTokens.any((u) => u.startsWith(t)))
-        .length;
+    final words = _words(name);
+    var hits = 0.0;
+    for (final (t, f) in typed) {
+      hits += _wordFit(t, f, words);
+    }
     // Coverage both ways, so "dal" prefers "dal" over "dal makhani with rice".
-    final cover = hits / qTokens.length;
-    final spec = math.min(1, qTokens.length / nTokens.length);
+    final cover = hits / typed.length;
+    final spec = math.min(1, typed.length / words.length);
     // The first word of a food name is usually the food itself.
-    final head = nTokens.first.startsWith(qTokens.first) ? 0.06 : 0.0;
+    final head = 0.06 * _wordFit(typed.first.$1, typed.first.$2, [words.first]);
     final token = cover == 0 ? 0.0 : cover * (0.62 + 0.24 * spec) + head;
     best = math.max(best, math.max(token, 0.85 * similarity(qf, nf)));
   }
-  return math.min(best, 0.96 + (best >= 0.97 ? 0.01 : 0));
+  return math.min(best, best >= 0.97 ? 0.97 : 0.96);
 }
 
 /// Orders [candidates]: exact names first, then text match with boosts for

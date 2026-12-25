@@ -44,7 +44,13 @@ def world(tmp_path):
         (tmp_path / "recipes/r.yaml").write_text(yaml.safe_dump({"cuisine": "test", "dishes": [dish]}))
         (tmp_path / "i.yaml").write_text(yaml.safe_dump({"grain": {"usda": "Test grain"}, "oil": {"usda": "Test oil", "fat": True}}))
         out = tmp_path / "out.sqlite"
-        build.build(tmp_path / "usda", out, tmp_path / "recipes", tmp_path / "i.yaml")
+        build.build(
+            tmp_path / "usda",
+            out,
+            tmp_path / "recipes",
+            tmp_path / "i.yaml",
+            tmp_path / "staples.yaml",
+        )
         return sqlite3.connect(out)
 
     return go
@@ -110,7 +116,11 @@ def test_servings_prefer_medium_and_divide_by_amount():
         {"gramWeight": 180, "amount": 1, "modifier": "medium (3\" dia)"},
         {"gramWeight": 100, "portionDescription": "Quantity not specified"},
     ]}
-    assert build.usda_servings(f) == [{"unit": "piece", "grams": 180.0}, {"unit": "cup", "grams": 120.0}]
+    assert build.usda_servings(f) == [
+        {"unit": "piece", "grams": 180.0},
+        {"unit": "serving", "grams": 100.0},
+        {"unit": "cup", "grams": 120.0},
+    ]
 
 
 def test_text_rules_match_the_shared_cases():
@@ -128,3 +138,45 @@ def test_real_recipes_use_known_ingredients_and_unique_exact_names():
             assert set(d["servings"]) <= build.UNITS, d["id"]
             for alias in {normalise(a) for a in [d["name"], *sum(d["aliases"].values(), [])]}:
                 assert names.setdefault(alias, d["id"]) == d["id"], f"{alias} is claimed by {names[alias]} and {d['id']}"
+
+
+def test_servings_know_the_item_itself_and_the_usual_amount():
+    portions = [
+        {"portionDescription": "1 cup, mashed", "gramWeight": 225},
+        {"portionDescription": "1 banana", "modifier": "10205", "gramWeight": 126},
+        {"portionDescription": "1 cup", "gramWeight": 150},
+        {"portionDescription": "Quantity not specified", "gramWeight": 120},
+        {"portionDescription": "Guideline amount per cup of cereal", "gramWeight": 61},
+    ]
+    assert build.usda_servings({"description": "Banana, raw", "foodPortions": portions}) == [
+        {"unit": "piece", "grams": 126},
+        {"unit": "serving", "grams": 120},
+        {"unit": "cup", "grams": 150},
+    ]
+
+
+def test_servings_leave_out_whole_melons_and_pieces_of_drinks():
+    def units(*portions):
+        f = {"foodPortions": [{"portionDescription": d, "gramWeight": g} for d, g in portions]}
+        return [(s["unit"], s["grams"]) for s in build.usda_servings(f)]
+
+    usual = "Quantity not specified"
+    assert units(("1 medium melon", 5200), (usual, 78), ("1 slice", 325)) == [("serving", 78), ("slice", 325)]
+    assert units(("1 medium pizza", 691), ("1 piece, large pizza", 119)) == [("piece", 119)]
+    assert units(("1 fl oz", 30), ("1 medium", 480), ("1 cup", 240)) == [("cup", 240)]
+    assert units((usual, 28), ("1 cup", 40), ("1 slice", 28)) == [("slice", 28), ("cup", 40)]
+
+
+def test_staples_get_names_and_reject_mistakes(tmp_path):
+    def food(name):
+        return {"id": name, "name": name, "dataset": "SurveyFoods", "aliases": []}
+
+    file = tmp_path / "staples.yaml"
+    dish = {"name": "Roti", "aliases": [("chapati", "en")]}
+    file.write_text("'Milk, whole': {en: [milk], hi: [दूध]}")
+    [milk] = build.add_staples(file, [food("Tea"), food("Milk, whole")], [dish])
+    assert milk["aliases"] == [("milk", "en"), ("दूध", "hi")]
+    for bad in ("'Milk, whole': {en: [chapati]}", "'No such food': {en: [x]}"):
+        file.write_text(bad)
+        with pytest.raises(build.BuildError):
+            build.add_staples(file, [food("Milk, whole")], [dish])
