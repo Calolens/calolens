@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
 import '../../core/state.dart';
+import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
@@ -86,7 +87,12 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       _error = null;
       _notice = null;
     });
-    final ready = await preparePhoto(await file.readAsBytes());
+    final Uint8List? ready;
+    try {
+      ready = await preparePhoto(await file.readAsBytes());
+    } finally {
+      await clearTemporaryFiles();
+    }
     if (!mounted) return;
     setState(() {
       _busy = false;

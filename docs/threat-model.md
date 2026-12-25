@@ -9,7 +9,7 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Diary, weight, goals, custom foods | SQLite database encrypted with SQLite3 Multiple Ciphers, in the app's private storage |
 | Database key | Random 256-bit key in the platform's secure storage (Android Keystore) |
 | AI provider keys | Secure storage only. Never in the database, logs or backup |
-| Meal photos | In memory while you review. Kept in private storage only if you turn that on |
+| Meal photos | In memory while you review. The photo picker's temporary copy is deleted as soon as it is read. Photos are kept in private storage only if you turn that on |
 | Voice recordings | A temporary file, deleted after sending |
 | Backup file | Wherever you save it, encrypted with your passphrase |
 

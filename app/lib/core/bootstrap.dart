@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'db/database.dart';
 import 'secrets.dart';
 import 'settings.dart';
+import 'temp_files.dart';
 
 const _dbName = 'diary.db';
 
@@ -29,6 +30,7 @@ class AppData {
 }
 
 Future<AppData> openAppData(SecretStore secrets) async {
+  await clearTemporaryFiles(olderThan: const Duration(minutes: 10));
   final dir = await getApplicationSupportDirectory();
   final db = await openDiary(File(p.join(dir.path, _dbName)), secrets);
   final pack = PackDatabase.open(await installPack(dir, rootBundle));
