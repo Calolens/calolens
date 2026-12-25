@@ -1,0 +1,191 @@
+# Publishes a GitHub Release when main holds a version that has none yet.
+# A pull request that touches these files builds the APKs but publishes nothing.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - app/pubspec.yaml
+      - docs/releases/**
+      - .github/workflows/release.yml
+  pull_request:
+    paths:
+      - app/pubspec.yaml
+      - docs/releases/**
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.read.outputs.tag }}
+      publish: ${{ steps.read.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAY_PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/\1/p' app/pubspec.yaml)
+          [ -n "$version" ] || { echo "::error::app/pubspec.yaml has no version like 1.2.3+4"; exit 1; }
+          [ -s "docs/releases/$version.md" ] || { echo "::error::docs/releases/$version.md is missing"; exit 1; }
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq '.[].ref')
+          publish=$MAY_PUBLISH
+          if grep -qx "refs/tags/v$version" <<< "$tags"; then
+            echo "::notice::v$version is already released"
+            publish=false
+          fi
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+  checks:
+    needs: version
+    if: needs.version.outputs.publish == 'true'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: version
+    if: needs.version.outputs.publish == 'true' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Flutter
+        run: |
+          git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Prepare the signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          jks="$RUNNER_TEMP/release.jks"
+          if [ -n "$KEYSTORE" ]; then
+            base64 -d <<< "$KEYSTORE" > "$jks"
+            echo "TEMPORARY_KEY=false" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing secrets, so this build uses a temporary key"
+            STORE_PASSWORD=$(openssl rand -hex 24)
+            echo "::add-mask::$STORE_PASSWORD"
+            KEY_PASSWORD=$STORE_PASSWORD
+            KEY_ALIAS=calolens
+            export STORE_PASSWORD
+            keytool -genkeypair -keystore "$jks" -alias "$KEY_ALIAS" \
+              -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=CaloLens preview" \
+              -storepass:env STORE_PASSWORD
+            echo "TEMPORARY_KEY=true" >> "$GITHUB_ENV"
+          fi
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$jks" "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > app/android/key.properties
+      # Not --target-platform: see docs/releasing.md.
+      - name: Build
+        working-directory: app
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          apk=build/app/outputs/flutter-apk
+          flutter build apk --release
+          cp "$apk/app-release.apk" "$RUNNER_TEMP/out/calolens-$TAG-universal.apk"
+          flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
+          cp "$apk/app-arm64-v8a-release.apk" "$RUNNER_TEMP/out/calolens-$TAG-arm64.apk"
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks" app/android/key.properties
+      - name: Check the APKs and write the notes
+        run: |
+          set -euo pipefail
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
+          cd "$RUNNER_TEMP/out"
+          for f in *.apk; do
+            info=$("$tools/aapt2" dump badging "$f")
+            grep -q "^package: name='app.calolens' .*versionName='${TAG#v}'" <<< "$info"
+            if grep -q '^application-debuggable' <<< "$info"; then echo "::error::$f is debuggable"; exit 1; fi
+            "$tools/zipalign" -c -P 16 4 "$f"
+            "$tools/apksigner" verify --print-certs "$f" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p'
+          done | tee certs
+          "$tools/aapt2" dump badging "calolens-$TAG-arm64.apk" | grep -x "native-code: 'arm64-v8a'"
+          [ "$(sort -u certs | wc -l)" = 1 ]
+          cert=$(head -1 certs)
+          [ -n "$cert" ]
+          rm certs
+          sha256sum -- *.apk | tee SHA256SUMS.txt
+          {
+            cat "$GITHUB_WORKSPACE/docs/releases/${TAG#v}.md"
+            if [ "$TEMPORARY_KEY" = true ]; then
+              printf '\n## Temporary signing key\n\n'
+              echo 'This version is signed with a key that was not kept. Before you install a later version, save an encrypted backup in Settings and uninstall this one. Then install the new version and restore.'
+            fi
+            printf '\n## Check your download\n\n'
+            echo "Compare with \`SHA256SUMS.txt\`. The signing certificate's SHA-256 is \`$cert\`."
+          } > notes.md
+          echo "$cert" > certificate.txt
+          echo "$TEMPORARY_KEY" > temporary-key.txt
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [version, checks, build]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: out
+      - name: Upload to a draft
+        run: |
+          set -euo pipefail
+          # A failed earlier run can leave a draft. Published releases stay.
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            gh release delete "$TAG" --yes
+          fi
+          pre=()
+          if [ "$(cat out/temporary-key.txt)" = true ] || [[ $TAG == v0.* ]]; then pre=(--prerelease); fi
+          gh release create "$TAG" out/*.apk out/SHA256SUMS.txt --draft "${pre[@]}" \
+            --target "$GITHUB_SHA" --title "CaloLens $TAG" --notes-file out/notes.md
+      - name: Download again and check
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --dir check
+          cmp out/SHA256SUMS.txt check/SHA256SUMS.txt
+          cd check
+          sha256sum -c SHA256SUMS.txt
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
+          for f in *.apk; do
+            "$tools/apksigner" verify --print-certs "$f" | grep -F "$(cat ../out/certificate.txt)"
+          done
+      - name: Publish
+        run: gh release edit "$TAG" --draft=false
