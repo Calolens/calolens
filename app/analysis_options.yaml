@@ -5,3 +5,5 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    - '**/*.g.dart'
+    - lib/l10n/**

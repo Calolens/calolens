@@ -1,0 +1,100 @@
+import 'package:ai_core/ai_core.dart';
+import 'package:food_core/food_core.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/log/analyser.dart';
+import '../l10n/app_localizations.dart';
+import 'diary.dart';
+
+extension L10n on BuildContext {
+  AppLocalizations get l => AppLocalizations.of(this);
+}
+
+final _whole = NumberFormat('#,##0');
+final _tenth = NumberFormat('#,##0.#');
+
+/// Whole numbers for energy. Finer digits would suggest false precision.
+String fmt(double v) => _whole.format(v);
+
+/// One decimal below 10, whole numbers above.
+String fmtGrams(double v) => v < 10 ? _tenth.format(v) : _whole.format(v);
+
+extension Labels on AppLocalizations {
+  String slot(MealSlot s) => switch (s) {
+    MealSlot.breakfast => slotBreakfast,
+    MealSlot.lunch => slotLunch,
+    MealSlot.snack => slotSnack,
+    MealSlot.dinner => slotDinner,
+  };
+
+  String unit(PortionUnit u, double quantity) {
+    final n = quantity <= 1 ? 1 : 2;
+    return switch (u) {
+      PortionUnit.gram => 'g',
+      PortionUnit.ml => 'ml',
+      PortionUnit.piece => unitPiece(n),
+      PortionUnit.katori => unitKatori(n),
+      PortionUnit.bowl => unitBowl(n),
+      PortionUnit.cup => unitCup(n),
+      PortionUnit.glass => unitGlass(n),
+      PortionUnit.plate => unitPlate(n),
+      PortionUnit.ladle => unitLadle(n),
+      PortionUnit.tablespoon => unitTablespoon,
+      PortionUnit.teaspoon => unitTeaspoon,
+      PortionUnit.slice => unitSlice(n),
+      PortionUnit.serving => unitServing(n),
+    };
+  }
+
+  /// "2 pieces, 80 g" or "120 g".
+  String portion(double quantity, PortionUnit u, double grams) => u.isWeight
+      ? '${fmtGrams(quantity)} ${unit(u, quantity)}'
+      : '${formatQuantity(quantity)} ${unit(u, quantity)}, ${fmt(grams)} g';
+
+  String fat(FatLevel f) => switch (f) {
+    FatLevel.none => fatNone,
+    FatLevel.little => fatLittle,
+    FatLevel.normal => fatNormal,
+    FatLevel.lots => fatLots,
+  };
+
+  String source(FoodSource s) => switch (s) {
+    FoodSource.usda => sourceUsda,
+    FoodSource.recipe => sourceRecipe,
+    FoodSource.off => sourceOff,
+    FoodSource.user => sourceUser,
+    FoodSource.aiEstimate => sourceAi,
+  };
+
+  String aiError(Object e, String provider) =>
+      switch (AiException.from(e).kind) {
+        AiErrorKind.auth => errorAuth(provider),
+        AiErrorKind.payment => errorPayment(provider),
+        AiErrorKind.rateLimited => errorRateLimited(provider),
+        AiErrorKind.modelNotFound => errorModel(provider),
+        AiErrorKind.refused => errorRefused(provider),
+        AiErrorKind.tooLarge => errorTooLarge,
+        AiErrorKind.network => errorNetwork(provider),
+        AiErrorKind.timeout => errorTimeout(provider),
+        AiErrorKind.badResponse => errorBadResponse(provider),
+        AiErrorKind.server => errorServer(provider),
+        AiErrorKind.notFood => errorNotFood,
+        AiErrorKind.cancelled => errorCancelled,
+      };
+
+  String day(DateTime d) {
+    final now = DateTime.now();
+    final key = dayKey(d);
+    if (key == dayKey(now)) return today;
+    if (key == dayKey(addDays(now, -1))) return yesterday;
+    return DateFormat('EEE d MMM', localeName).format(d);
+  }
+}
+
+IconData slotIcon(MealSlot s) => switch (s) {
+  MealSlot.breakfast => Icons.wb_twilight,
+  MealSlot.lunch => Icons.wb_sunny_outlined,
+  MealSlot.snack => Icons.local_cafe_outlined,
+  MealSlot.dinner => Icons.nights_stay_outlined,
+};

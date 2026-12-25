@@ -1,0 +1,253 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:math';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:drift/drift.dart';
+
+import '../../core/db/database.dart';
+
+/// The file is a magic line, one line of JSON with the key settings, then the
+/// gzipped diary encrypted with AES-256-GCM. The header is authenticated too.
+const _magic = 'CALOLENS-BACKUP-1';
+
+const minPassphrase = 10;
+
+/// OWASP's Argon2id baseline: 19 MiB, 2 passes, 1 lane.
+const _memoryKiB = 19456;
+const _passes = 2;
+
+class BackupException implements Exception {
+  const BackupException(this.kind);
+
+  final BackupProblem kind;
+
+  @override
+  String toString() => 'BackupException(${kind.name})';
+}
+
+enum BackupProblem { notABackup, tooNew, wrongPassphrase, damaged }
+
+class RestoreResult {
+  const RestoreResult({required this.meals, required this.foods});
+
+  final int meals;
+  final int foods;
+}
+
+/// Settings that belong to this phone and are left out of backups.
+const _localSettings = {'onboarded', 'provider'};
+
+class BackupService {
+  BackupService(this._db);
+
+  final AppDatabase _db;
+
+  /// Everything except API keys, AI history, photos and cached products.
+  Future<Uint8List> create(String passphrase) async {
+    Future<List<Map<String, Object?>>> all<T extends Table, D>(
+      TableInfo<T, D> t,
+    ) async => [
+      for (final r in await _db.select(t).get()) (r as DataClass).toJson(),
+    ];
+    final data = {
+      'schema': _db.schemaVersion,
+      'created': DateTime.now().toUtc().toIso8601String(),
+      'meals': [
+        for (final m in await all(_db.meals))
+          {...m, 'photoPath': null, 'aiRunId': null},
+      ],
+      'entries': await all(_db.mealEntries),
+      'foods': await all(_db.customFoods),
+      'goals': await all(_db.goals),
+      'weights': await all(_db.bodyMetrics),
+      'favourites': await all(_db.favourites),
+      'settings': [
+        for (final s in await all(_db.settings))
+          if (!_localSettings.contains(s['key'])) s,
+      ],
+    };
+    final json = jsonEncode(data);
+    return _sealInBackground(json, passphrase);
+  }
+
+  /// Merges a backup into the diary. For meals and foods in both places, the
+  /// one changed last wins. Nothing is deleted.
+  Future<RestoreResult> restore(Uint8List file, String passphrase) async {
+    final json = await _openInBackground(file, passphrase);
+    final Map<String, Object?> data;
+    final List<MealRow> meals;
+    final List<MealEntryRow> entries;
+    final List<CustomFoodRow> foods;
+    final List<GoalRow> goals;
+    final List<BodyMetricRow> weights;
+    final List<FavouriteRow> favourites;
+    final List<SettingRow> settings;
+    try {
+      data = jsonDecode(json) as Map<String, Object?>;
+      if ((data['schema']! as int) > _db.schemaVersion) {
+        throw const BackupException(BackupProblem.tooNew);
+      }
+      List<T> read<T>(String k, T Function(Map<String, Object?>) f) => [
+        for (final r in data[k]! as List<Object?>)
+          f(r! as Map<String, Object?>),
+      ];
+      meals = read('meals', MealRow.fromJson);
+      entries = read('entries', MealEntryRow.fromJson);
+      foods = read('foods', CustomFoodRow.fromJson);
+      goals = read('goals', GoalRow.fromJson);
+      weights = read('weights', BodyMetricRow.fromJson);
+      favourites = read('favourites', FavouriteRow.fromJson);
+      settings = read('settings', SettingRow.fromJson);
+    } on BackupException {
+      rethrow;
+    } on Object {
+      throw const BackupException(BackupProblem.damaged);
+    }
+
+    // All or nothing, so a bad file cannot leave half a diary.
+    return _db.transaction(() async {
+      final mine = {
+        for (final m in await _db.select(_db.meals).get()) m.id: m.updatedAt,
+      };
+      final myFoods = {
+        for (final f in await _db.select(_db.customFoods).get())
+          f.id: f.updatedAt,
+      };
+      final takeMeals = {
+        for (final m in meals)
+          if (mine[m.id]?.isBefore(m.updatedAt) ?? true) m.id: m,
+      };
+      final takeFoods = [
+        for (final f in foods)
+          if (myFoods[f.id]?.isBefore(f.updatedAt) ?? true) f,
+      ];
+      for (final m in takeMeals.values) {
+        await _db.into(_db.meals).insertOnConflictUpdate(m);
+        await (_db.delete(
+          _db.mealEntries,
+        )..where((t) => t.mealId.equals(m.id))).go();
+      }
+      await _db.batch((b) {
+        b
+          ..insertAll(_db.mealEntries, [
+            for (final e in entries)
+              if (takeMeals.containsKey(e.mealId)) e,
+          ])
+          ..insertAll(
+            _db.customFoods,
+            takeFoods,
+            mode: InsertMode.insertOrReplace,
+          )
+          ..insertAll(_db.goals, goals, mode: InsertMode.insertOrIgnore)
+          ..insertAll(_db.bodyMetrics, weights, mode: InsertMode.insertOrIgnore)
+          ..insertAll(
+            _db.favourites,
+            favourites,
+            mode: InsertMode.insertOrIgnore,
+          )
+          ..insertAll(_db.settings, [
+            for (final s in settings)
+              if (!_localSettings.contains(s.key)) s,
+          ], mode: InsertMode.insertOrReplace);
+      });
+      return RestoreResult(meals: takeMeals.length, foods: takeFoods.length);
+    });
+  }
+}
+
+// Key stretching is slow on purpose, so it runs off the UI thread. These are
+// top-level because a closure in the service would try to send the database.
+Future<Uint8List> _sealInBackground(String json, String passphrase) =>
+    Isolate.run(() => sealBackup(json, passphrase));
+
+Future<String> _openInBackground(Uint8List file, String passphrase) =>
+    Isolate.run(() => openBackup(file, passphrase));
+
+Future<SecretKey> _deriveKey(
+  String passphrase,
+  List<int> salt,
+  int memory,
+  int passes,
+) => Argon2id(
+  parallelism: 1,
+  memory: memory,
+  iterations: passes,
+  hashLength: 32,
+).deriveKey(secretKey: SecretKey(utf8.encode(passphrase)), nonce: salt);
+
+Future<Uint8List> sealBackup(String json, String passphrase) async {
+  final random = Random.secure();
+  List<int> bytes(int n) => [for (var i = 0; i < n; i++) random.nextInt(256)];
+  final salt = bytes(16), nonce = bytes(12);
+  final header = utf8.encode(
+    '$_magic\n${jsonEncode({'kdf': 'argon2id', 'memoryKiB': _memoryKiB, 'passes': _passes, 'salt': base64Encode(salt), 'nonce': base64Encode(nonce)})}\n',
+  );
+  final box = await AesGcm.with256bits().encrypt(
+    gzip.encode(utf8.encode(json)),
+    secretKey: await _deriveKey(passphrase, salt, _memoryKiB, _passes),
+    nonce: nonce,
+    aad: header,
+  );
+  return Uint8List.fromList([...header, ...box.cipherText, ...box.mac.bytes]);
+}
+
+Future<String> openBackup(Uint8List file, String passphrase) async {
+  final first = file.indexOf(10);
+  final second = first < 0 ? -1 : file.indexOf(10, first + 1);
+  if (first < 0 ||
+      first > 40 ||
+      second < 0 ||
+      second > 1000 ||
+      file.length < second + 17) {
+    throw const BackupException(BackupProblem.notABackup);
+  }
+  final int memory, passes;
+  final List<int> salt, nonce;
+  try {
+    final magic = ascii.decode(file.sublist(0, first));
+    if (magic != _magic) {
+      throw BackupException(
+        magic.startsWith('CALOLENS-BACKUP-')
+            ? BackupProblem.tooNew
+            : BackupProblem.notABackup,
+      );
+    }
+    final h = jsonDecode(
+      utf8.decode(file.sublist(first + 1, second)),
+    ) as Map<String, Object?>;
+    memory = h['memoryKiB']! as int;
+    passes = h['passes']! as int;
+    salt = base64Decode(h['salt']! as String);
+    nonce = base64Decode(h['nonce']! as String);
+  } on FormatException {
+    throw const BackupException(BackupProblem.notABackup);
+  } on TypeError {
+    throw const BackupException(BackupProblem.notABackup);
+  }
+  // A crafted file must not be able to use up the phone's memory or battery.
+  if (memory < 8 || memory > 65536 || passes < 1 || passes > 10) {
+    throw const BackupException(BackupProblem.notABackup);
+  }
+  final List<int> clear;
+  try {
+    clear = await AesGcm.with256bits().decrypt(
+      SecretBox(
+        file.sublist(second + 1, file.length - 16),
+        nonce: nonce,
+        mac: Mac(file.sublist(file.length - 16)),
+      ),
+      secretKey: await _deriveKey(passphrase, salt, memory, passes),
+      aad: file.sublist(0, second + 1),
+    );
+  } on SecretBoxAuthenticationError {
+    // A wrong passphrase and a changed file look the same.
+    throw const BackupException(BackupProblem.wrongPassphrase);
+  }
+  try {
+    return utf8.decode(gzip.decode(clear));
+  } on FormatException {
+    throw const BackupException(BackupProblem.damaged);
+  }
+}

@@ -165,5 +165,16 @@ class AnthropicProvider extends AiProvider {
   }
 
   @override
+  Future<AiResult<NutrientEstimate>> estimate(String food) => askTwice(
+    () => _ask(
+      job: AiJob.text,
+      system: estimatePrompt,
+      user: 'Food: """$food"""',
+      schema: estimateSchema,
+    ),
+    parseEstimate,
+  );
+
+  @override
   Future<void> checkKey() async => _http.get('models?limit=1');
 }
