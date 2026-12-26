@@ -22,66 +22,6 @@ final recentFoodsProvider = FutureProvider.autoDispose<List<RecentFood>>(
   (ref) => ref.watch(foodsProvider).recent(),
 );
 
-class LogActions extends StatelessWidget {
-  const LogActions({required this.onChoose, super.key});
-
-  final void Function(LogWay) onChoose;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    final large = MediaQuery.textScalerOf(context).scale(1) > 1.15;
-    return Row(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (way, icon, label) in [
-          (LogWay.speak, AppIcons.mic, l.logSpeak),
-          (LogWay.photo, AppIcons.camera, l.logPhoto),
-          (LogWay.search, AppIcons.search, l.logSearch),
-          (LogWay.barcode, AppIcons.barcode, l.logBarcode),
-        ])
-          Expanded(
-            child: MergeSemantics(
-              child: Semantics(
-                button: true,
-                child: Pressable(
-                  borderRadius: Radii.card,
-                  onTap: () => onChoose(way),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Column(
-                      spacing: 8,
-                      children: [
-                        IconDisc(icon, size: 56),
-                        // Large text goes on two lines, so the four names keep
-                        // one size.
-                        if (large)
-                          MediaQuery.withClampedTextScaling(
-                            maxScaleFactor: 1.5,
-                            child: Text(
-                              label,
-                              textAlign: TextAlign.center,
-                              style: context.text.labelMedium,
-                            ),
-                          )
-                        else
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(label, style: context.text.labelMedium),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
 /// Every way to add to a meal: speak, photo, search, scan, or one tap on a
 /// food eaten before.
 Future<void> showLogActions(
@@ -90,37 +30,20 @@ Future<void> showLogActions(
   MealSlot? slot,
 ]) async {
   var to = slot ?? MealSlot.at(DateTime.now());
-  final picked = await showModalBottomSheet<Object>(
-    context: context,
-    // Above the floating navigation bar.
-    useRootNavigator: true,
-    isScrollControlled: true,
-    showDragHandle: true,
-    useSafeArea: true,
-    builder: (sheet) => StatefulBuilder(
-      builder: (sheet, setState) => SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  sheet.l.logTo(sheet.l.slot(to)),
-                  style: sheet.text.headlineSmall,
-                ),
-              ),
-              const SizedBox(height: 16),
+  final picked = await showAppSheet<Object>(
+    context,
+    title: context.l.whatDidYouEat,
+    builder: (sheet) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StatefulBuilder(
+          builder: (_, setState) =>
               SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
-              const SizedBox(height: 20),
-              LogActions(onChoose: (w) => Navigator.pop(sheet, w)),
-              _AddAgain(onPick: (r) => Navigator.pop(sheet, r)),
-            ],
-          ),
         ),
-      ),
+        const SizedBox(height: Gap.x18),
+        _Ways(onChoose: (w) => Navigator.pop(sheet, w)),
+        _AddAgain(onPick: (r) => Navigator.pop(sheet, r)),
+      ],
     ),
   );
   if (picked == null || !context.mounted) return;
@@ -131,7 +54,99 @@ Future<void> showLogActions(
   ]);
 }
 
-/// Breakfast, lunch, snack or dinner.
+/// The four ways, two by two. With large text they are four wide rows.
+class _Ways extends StatelessWidget {
+  const _Ways({required this.onChoose});
+
+  final void Function(LogWay) onChoose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    Widget way(LogWay w, IconData icon, String label, Color color) => WayButton(
+      icon: icon,
+      label: label,
+      color: color,
+      onTap: () => onChoose(w),
+    );
+    final speak = way(LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow);
+    final photo = way(LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink);
+    final search = way(LogWay.search, AppIcons.search, l.logSearch, Hue.blue);
+    final code = way(LogWay.barcode, AppIcons.barcode, l.logBarcode, Hue.bone);
+    if (context.largeText) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x7,
+        children: [speak, photo, search, code],
+      );
+    }
+    return Column(
+      spacing: Gap.x9,
+      children: [
+        for (final (a, b) in [(speak, photo), (search, code)])
+          Row(
+            spacing: Gap.x9,
+            children: [
+              Expanded(child: a),
+              Expanded(child: b),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+/// One way to log a meal: a coloured card with a thin icon and a short name.
+class WayButton extends StatelessWidget {
+  const WayButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+    super.key,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final sign = Icon(icon, size: 31);
+    final name = Text(label, style: context.text.titleMedium);
+    return Semantics(
+      button: true,
+      child: Sticker(
+        color: color,
+        padding: const EdgeInsets.all(Gap.x18),
+        onTap: onTap,
+        child: context.largeText
+            ? Row(
+                spacing: Gap.x13,
+                children: [
+                  sign,
+                  Expanded(child: name),
+                ],
+              )
+            : SizedBox(
+                width: double.infinity,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: Gap.x18,
+                  children: [
+                    sign,
+                    // One line, also in the half of a narrow phone.
+                    FittedBox(fit: BoxFit.scaleDown, child: name),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+}
+
+/// Breakfast, lunch, snack or dinner. Two by two when the names need room.
 class SlotPicker extends StatelessWidget {
   const SlotPicker({required this.value, required this.onChanged, super.key});
 
@@ -139,13 +154,24 @@ class SlotPicker extends StatelessWidget {
   final void Function(MealSlot) onChanged;
 
   @override
-  Widget build(BuildContext context) => Segments<MealSlot>(
-    options: [for (final s in MealSlot.values) (s, context.l.slot(s))],
-    value: value,
-    onChanged: onChanged,
-  );
+  Widget build(BuildContext context) {
+    Widget row(List<MealSlot> slots) => Segments<MealSlot>(
+      options: [for (final s in slots) (s, context.l.slot(s))],
+      value: value,
+      onChanged: onChanged,
+    );
+    if (!context.largeText) return row(MealSlot.values);
+    return Column(
+      spacing: Gap.x4,
+      children: [
+        row(MealSlot.values.sublist(0, 2)),
+        row(MealSlot.values.sublist(2)),
+      ],
+    );
+  }
 }
 
+/// What was eaten lately, with the amount of last time. One tap logs it.
 class _AddAgain extends ConsumerWidget {
   const _AddAgain({required this.onPick});
 
@@ -155,47 +181,38 @@ class _AddAgain extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
-    if (recent.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionTitle(l.addAgain),
-        for (final r in recent.take(4))
-          Semantics(
-            button: true,
-            child: Pressable(
-              borderRadius: Radii.card,
-              scale: 0.985,
-              onTap: () => onPick(r),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-                child: Row(
-                  spacing: 12,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 2,
-                        children: [
-                          Text(r.food.title, style: context.text.labelLarge),
-                          Text(
-                            l.portion(
-                              r.portion.quantity,
-                              r.portion.unit,
-                              r.portion.grams,
-                            ),
-                            style: context.text.bodySmall,
-                          ),
-                        ],
+    // As many as fit without scrolling.
+    final rows = MediaQuery.sizeOf(context).height > 820 ? 4 : 3;
+    // The sheet grows when the foods arrive, in place of a jump.
+    return AnimatedSize(
+      duration: Motion.of(context, Motion.quick),
+      curve: Motion.curve,
+      alignment: Alignment.topCenter,
+      child: recent.isEmpty
+          ? const SizedBox(width: double.infinity)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionTitle(l.addAgain, top: Gap.x26),
+                for (final (i, r) in recent.take(rows).indexed)
+                  Padding(
+                    padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
+                    child: Semantics(
+                      button: true,
+                      child: RowTile(
+                        title: r.food.title,
+                        note: l.portion(
+                          r.portion.quantity,
+                          r.portion.unit,
+                          r.portion.grams,
+                        ),
+                        trailing: const PlusMark(Mark.plus),
+                        onTap: () => onPick(r),
                       ),
                     ),
-                    const IconDisc(AppIcons.add, size: 38),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
-          ),
-      ],
     );
   }
 }

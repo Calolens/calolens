@@ -436,6 +436,32 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('the add sheet fits a small phone with large text', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t, textScale: 1.6, size: const Size(320, 640));
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    for (final way in ['Say or type', 'Photo', 'Search', 'Barcode']) {
+      expect(find.text(way), findsOneWidget);
+    }
+    await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+    await t.ensureVisible(find.text('Barcode'));
+    await settle(t);
+    await t.tap(find.text('Barcode'));
+    await settle(t);
+    // Without a camera the number can still be typed.
+    expect(find.text('Scan a barcode'), findsOneWidget);
+    await t.enterText(find.byType(TextField), '123');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Look up'));
+    await settle(t);
+    expect(find.text('A food barcode has 8 to 14 digits.'), findsOneWidget);
+    semantics.dispose();
+    await stop(t);
+  });
+
   testWidgets('settings rows do not overlap for screen readers', (t) async {
     final semantics = t.ensureSemantics();
     // The whole page at once, so that no row is cut off by the bar.
@@ -489,6 +515,10 @@ void main() {
       '/ai',
       '/ai/sarvam',
       '/welcome',
+      '/photo',
+      '/barcode',
+      '/goal',
+      '/ai/sarvam',
     ]) {
       GoRouter.of(t.element(find.byType(Scaffold).last)).go(path);
       await settle(t);
