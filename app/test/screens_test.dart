@@ -87,9 +87,25 @@ class _Picker extends Fake
   final PlatformFile file;
 
   @override
-  dynamic noSuchMethod(Invocation i) => i.memberName == #pickFile
-      ? Future<PlatformFile?>.value(file)
-      : super.noSuchMethod(i);
+  dynamic noSuchMethod(Invocation i) => switch (i.memberName) {
+    #pickFile => Future<PlatformFile?>.value(file),
+    // The phone has no room for a new file.
+    #saveFile => Future<Uri?>.error(const FileSystemException('full')),
+    _ => super.noSuchMethod(i),
+  };
+}
+
+/// Waits for a backup to be locked or opened, which is slow on purpose.
+Future<void> _untilShown(WidgetTester t, String text) async {
+  final found = find.textContaining(text);
+  for (var i = 0; i < 100 && found.evaluate().isEmpty; i++) {
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await t.pump(const Duration(milliseconds: 100));
+  }
+  // A page that is still sliding away shows the same message.
+  expect(found, findsWidgets);
 }
 
 /// The secure storage of a phone that is slow, or that refuses.
@@ -1984,9 +2000,40 @@ void main() {
     await t.tap(find.text('Save goal'));
     await settle(t);
     expect((await goals()).single.kcal, 2005);
+    expect(find.text('Your goal is 2,005 kcal a day'), findsOneWidget);
     await t.tap(find.text('Undo'));
     await settle(t);
     expect(await goals(), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('the goal steps stop at the lowest and the highest', (t) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
+    await settle(t);
+    await t.tap(find.text('My number'));
+    await settle(t);
+    Future<void> check(String typed, {String? less, String? more}) async {
+      for (final (name, next) in [('Less', less), ('More', more)]) {
+        await t.enterText(find.byType(TextField), typed);
+        await settle(t);
+        final button = find.bySemanticsLabel(RegExp('^$name '));
+        expect(
+          t.getSemantics(button),
+          isSemantics(isEnabled: next != null, hasEnabledState: true),
+        );
+        await t.tap(button);
+        await settle(t);
+        final field = t.widget<TextField>(find.byType(TextField));
+        expect(field.controller!.text, next ?? typed);
+      }
+    }
+
+    await check('1200', more: '1250');
+    await check('8000', less: '7950');
+    // Less never makes a number larger, more never makes it smaller.
+    await check('50', more: '1200');
+    await check('9000', less: '8000');
     await stop(t);
   });
 
@@ -2100,6 +2147,71 @@ void main() {
     }
     expect(find.text('Restore it'), findsNothing);
     expect(app.read(settingsProvider).hideNumbers, isTrue);
+    await _untilShown(t, 'Backup restored');
+    await stop(t);
+  });
+
+  testWidgets('a restore that fails after leaving can be opened again', (
+    t,
+  ) async {
+    await start(t);
+    final old = memoryDb();
+    final file = await t.runAsync(() async {
+      final file = await BackupService(old).create('six ripe mangoes');
+      await old.close();
+      return file;
+    });
+    _pickBackup('calolens-2026-12-20.calolens', file!);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'six green mangoes');
+    await t.tap(find.text('Restore it'));
+    await t.pump();
+    await t.tap(find.bySemanticsLabel('Back'));
+    await _untilShown(t, 'Backup not restored');
+    await settle(t);
+    await t.tap(find.text('Open'));
+    await settle(t);
+    // The file is still chosen, and the reason stands at the field.
+    const wrong = 'The passphrase is wrong, or the file was changed.';
+    expect(find.text(wrong), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'six blue mangoes');
+    await t.tap(find.text('Restore it'));
+    await t.pump();
+    expect(find.text(wrong), findsNothing);
+    await _untilShown(t, 'Tried 2 times. $wrong');
+    await stop(t);
+  });
+
+  testWidgets('a backup that is not saved says so, also after leaving', (
+    t,
+  ) async {
+    await start(t);
+    _pickBackup('', Uint8List(0));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.byTooltip('Show passphrase'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'six ripe mangoes');
+    const failed = 'The backup was not saved. Try again, or choose another';
+    for (final said in [failed, 'Tried 2 times. $failed']) {
+      await t.tap(find.text('Save the file'));
+      await t.pump();
+      await _untilShown(t, said);
+      await settle(t);
+    }
+    await t.tap(find.text('Save the file'));
+    await t.pump();
+    await t.tap(find.bySemanticsLabel('Back'));
+    await _untilShown(t, 'Backup not saved');
+    await settle(t);
+    await t.tap(find.text('Open'));
+    await settle(t);
+    expect(find.text('Save the file'), findsOneWidget);
     await stop(t);
   });
 

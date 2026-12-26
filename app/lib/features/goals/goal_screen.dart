@@ -76,11 +76,17 @@ class _Entry {
 
   void set(double v) => text.text = show(v);
 
+  /// False at the last step, and when a step would go the wrong way.
+  bool canMove({required bool up}) {
+    final v = typed ?? value;
+    return missing || (up ? v < max : v > min);
+  }
+
   bool move({required bool up}) {
+    if (!canMove(up: up)) return false;
     final v = typed ?? value;
     final next = ((up ? (v / step).floor() + 1 : (v / step).ceil() - 1) * step)
         .clamp(min, max);
-    if (next == v && !missing) return false;
     set(next.toDouble());
     return true;
   }
@@ -679,6 +685,7 @@ class _NumberRow extends StatelessWidget {
           HoldButton(
             icon: AppIcons.remove,
             label: l.lessOf(name.toLowerCase()),
+            enabled: entry.canMove(up: false),
             onStep: () => step(false),
           ),
           Expanded(
@@ -721,6 +728,7 @@ class _NumberRow extends StatelessWidget {
           HoldButton(
             icon: AppIcons.add,
             label: l.moreOf(name.toLowerCase()),
+            enabled: entry.canMove(up: true),
             onStep: () => step(true),
           ),
         ],

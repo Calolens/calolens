@@ -222,10 +222,6 @@ class _CuisineChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilterChip(
-    avatar: Icon(
-      on ? AppIcons.check : AppIcons.add,
-      color: on ? Hue.white : Hue.obsidian,
-    ),
     label: Text(name),
     selected: on,
     onSelected: (v) {

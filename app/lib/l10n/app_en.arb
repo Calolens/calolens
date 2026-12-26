@@ -608,7 +608,6 @@
   "backupTooNew": "This backup comes from a newer version. Update CaloLens first.",
   "backupWrongPassphrase": "The passphrase is wrong, or the file was changed.",
   "backupDamaged": "The backup is damaged. Nothing was changed.",
-  "backupFailed": "That did not work. Nothing was changed.",
   "summaries": "Summaries",
   "aiSummaries": "AI summaries",
   "aiSummariesNote": "Written by your AI provider from numbers you confirmed",
@@ -1464,7 +1463,7 @@
   "aimLose": "Lose",
   "aimKeep": "Keep",
   "aimGain": "Gain",
-  "goalSaved": "Your goal is {kcal} kcal a day.",
+  "goalSaved": "Your goal is {kcal} kcal a day",
   "@goalSaved": {
     "placeholders": {
       "kcal": {
@@ -1506,8 +1505,8 @@
     }
   },
   "passphraseGood": "Long enough. Longer is safer.",
-  "backupLocking": "Locking the file",
-  "backupOpening": "Opening the file",
+  "backupLocking": "Locking",
+  "backupOpening": "Opening",
   "backupIs": "your backup is",
   "backupSavedWord": "Saved",
   "backupSavedNote": "{file}\nKeep the file and its passphrase in two safe places.",
@@ -1800,5 +1799,13 @@
   "aiNotOpened": "Your AI settings did not open.",
   "keyNotRemoved": "The key was not removed.",
   "serverNotRemoved": "The server was not removed.",
-  "setupNotRestored": "Not restored. Set it up again."
+  "setupNotRestored": "Not restored. Set it up again.",
+  "backupSaveFailed": "The backup was not saved. Try again, or choose another place.",
+  "backupReadFailed": "The file could not be read. Choose it again.",
+  "backupRestoreFailed": "The backup was not restored. Nothing was changed. Try again.",
+  "backupSaved": "Backup saved",
+  "backupNotSaved": "Backup not saved",
+  "backupRestored": "Backup restored",
+  "backupNotRestored": "Backup not restored",
+  "openAgain": "Open"
 }

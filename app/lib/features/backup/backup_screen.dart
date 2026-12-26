@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
@@ -16,6 +17,16 @@ import '../../widgets/surfaces.dart';
 import '../../widgets/signed_line.dart';
 import 'backup.dart';
 import '../../widgets/grow.dart';
+
+/// What a page that was left in the middle of its work leaves to the next one:
+/// its side, the chosen file, what is wrong and how often it was tried.
+typedef _Left = ({
+  bool restoring,
+  (String, Uint8List)? file,
+  String? passProblem,
+  String? problem,
+  (String, int) tried,
+});
 
 /// Saves the diary to one locked file, or reads such a file back.
 class BackupScreen extends ConsumerStatefulWidget {
@@ -38,6 +49,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   /// What is wrong with a field, and what went wrong with the file.
   String? _passProblem, _againProblem, _problem;
 
+  /// The last thing that failed, and how many times in a row.
+  (String, int) _tried = ('', 0);
+  bool _opened = false;
+
   /// Shown in place of the form when the work is done.
   _Success? _done;
 
@@ -54,6 +69,25 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_opened) return;
+    _opened = true;
+    if (GoRouterState.of(context).extra case final _Left left) {
+      _restoring = left.restoring;
+      _file = left.file;
+      _passProblem = left.passProblem;
+      _problem = left.problem;
+      _tried = left.tried;
+      if (_passProblem != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _passFocus.requestFocus();
+        });
+      }
+    }
+  }
+
+  @override
   void dispose() {
     _pass.dispose();
     _again.dispose();
@@ -64,13 +98,23 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   void _clearProblems() => _passProblem = _againProblem = _problem = null;
 
-  Future<void> _run(Future<_Success?> Function() work) async {
+  /// The user went back. The page can still be sliding away.
+  bool get _gone => !mounted || !ModalRoute.of(context)!.isActive;
+
+  /// [failed] is shown when nothing better is known. [left] is told on the
+  /// page behind when this one was left: that it worked, or that it did not.
+  Future<void> _run(
+    Future<_Success?> Function() work, {
+    required String failed,
+    (String, String)? left,
+  }) async {
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _clearProblems();
     });
-    final l = context.l;
+    final l = context.l, router = GoRouter.of(context);
+    final navigator = Navigator.of(context);
     _Success? done;
     String? problem;
     var wrong = false;
@@ -84,22 +128,42 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         BackupProblem.wrongPassphrase => l.backupWrongPassphrase,
         BackupProblem.damaged => l.backupDamaged,
       };
+      // Another file is needed. The passphrase can stay.
+      if (!wrong) _file = null;
     } on Object {
-      problem = l.backupFailed;
+      problem = failed;
+    }
+    if (problem == null) {
+      _tried = ('', 0);
+    } else {
+      _tried = (failed, _tried.$1 == failed ? _tried.$2 + 1 : 1);
+      problem = l.again(_tried.$2, problem);
+    }
+    if (_gone) {
+      if (left == null || !navigator.mounted) return;
+      if (done != null) return showMessage(navigator.context, left.$1);
+      final _Left rest = (
+        restoring: _restoring,
+        file: _file,
+        passProblem: wrong ? problem : null,
+        problem: wrong ? null : problem,
+        tried: _tried,
+      );
+      return showMessage(
+        navigator.context,
+        left.$2,
+        action: SnackBarAction(
+          label: l.openAgain,
+          onPressed: () => router.push('/backup', extra: rest),
+        ),
+      );
     }
     if (done != null) Feel.success();
     if (problem != null) Feel.warn();
-    if (!mounted) return;
     setState(() {
       _busy = false;
       _done = done;
-      if (wrong) {
-        _passProblem = problem;
-      } else {
-        _problem = problem;
-        // Another file is needed. The passphrase can stay.
-        if (problem != null) _file = null;
-      }
+      wrong ? _passProblem = problem : _problem = problem;
     });
     if (wrong) _passFocus.requestFocus();
     if (_problem != null) {
@@ -132,26 +196,31 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       (short ? _passFocus : _againFocus).requestFocus();
       return;
     }
-    _run(() async {
-      final bytes = await BackupService(ref.read(databaseProvider))
-          .create(_pass.text);
-      if (!mounted) return null;
-      final name = 'calolens-${dayKey(DateTime.now())}.calolens';
-      final saved = await FilePicker.saveFile(fileName: name, bytes: bytes);
-      return saved == null
-          ? null
-          : _Success(
-              eyebrow: l.backupIs,
-              word: l.backupSavedWord,
-              note: l.backupSavedNote(_short(name)),
-            );
-    });
+    _run(
+      () async {
+        final bytes = await BackupService(ref.read(databaseProvider))
+            .create(_pass.text);
+        if (_gone) return null;
+        final name = 'calolens-${dayKey(DateTime.now())}.calolens';
+        final saved = await FilePicker.saveFile(fileName: name, bytes: bytes);
+        return saved == null
+            ? null
+            : _Success(
+                eyebrow: l.backupIs,
+                word: l.backupSavedWord,
+                note: l.backupSavedNote(_short(name)),
+              );
+      },
+      failed: l.backupSaveFailed,
+      left: (l.backupSaved, l.backupNotSaved),
+    );
   }
 
   Future<void> _pick() async {
     await _run(() async {
       final file = await FilePicker.pickFile();
       if (file == null) return null;
+      _file = null;
       final bytes = await file.readAsBytes();
       await clearTemporaryFiles();
       if (!looksLikeBackup(bytes)) {
@@ -159,7 +228,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       }
       _file = (file.name, bytes);
       return null;
-    });
+    }, failed: context.l.backupReadFailed);
     if (mounted && _file != null) _passFocus.requestFocus();
   }
 
@@ -172,18 +241,22 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     }
     // Settings are read again even when this page is left in the meantime.
     final settings = ref.read(settingsProvider.notifier);
-    _run(() async {
-      final r = await BackupService(ref.read(databaseProvider))
-          .restore(_file!.$2, _pass.text);
-      await settings.reload();
-      return _Success(
-        eyebrow: l.mealsRestored(r.meals),
-        count: r.meals,
-        note: r.meals + r.foods == 0
-            ? l.backupNothingNew
-            : l.backupUpToDate(r.foods),
-      );
-    });
+    _run(
+      () async {
+        final r = await BackupService(ref.read(databaseProvider))
+            .restore(_file!.$2, _pass.text);
+        await settings.reload();
+        return _Success(
+          eyebrow: l.mealsRestored(r.meals),
+          count: r.meals,
+          note: r.meals + r.foods == 0
+              ? l.backupNothingNew
+              : l.backupUpToDate(r.foods),
+        );
+      },
+      failed: l.backupRestoreFailed,
+      left: (l.backupRestored, l.backupNotRestored),
+    );
   }
 
   @override
