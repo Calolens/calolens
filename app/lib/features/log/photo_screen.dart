@@ -755,17 +755,26 @@ class _QuickMatchRow extends ConsumerWidget {
     return RowTile(
       icon: AppIcons.phone,
       title: l.quickMatch,
-      note: s is QuickMatchAbsent && s.failed
-          ? l.quickMatchFailed
-          : l.quickMatchNote(mb),
+      note: switch (s is QuickMatchAbsent ? s.problem : null) {
+        DownloadProblem.damaged => l.quickMatchDamaged,
+        DownloadProblem.full => l.quickMatchFull(mb),
+        DownloadProblem.stopped => l.quickMatchFailed,
+        null => l.quickMatchNote(mb),
+      },
       trailing: const Icon(AppIcons.download, size: 21),
       onTap: () async {
-        if (await confirm(
-          context,
-          title: l.quickMatchAskTitle(mb),
-          body: l.quickMatchAskBody,
-          action: l.download,
-        )) {
+        // Going on with a download was agreed to before.
+        final goOn =
+            s is QuickMatchAbsent &&
+            (s.problem == DownloadProblem.stopped ||
+                s.problem == DownloadProblem.full);
+        if (goOn ||
+            await confirm(
+              context,
+              title: l.quickMatchAskTitle(mb),
+              body: l.quickMatchAskBody,
+              action: l.download,
+            )) {
           await model.download();
         }
       },

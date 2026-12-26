@@ -59,7 +59,7 @@ class _Entry {
 
   bool get missing => text.text.isEmpty;
 
-  double? get typed => double.tryParse(text.text.replaceAll(',', '.'));
+  double? get typed => readNumber(text.text, thousands: max > 1000);
 
   /// The user's own number, if it can be used.
   double? get own {
@@ -102,7 +102,7 @@ class GoalScreen extends ConsumerStatefulWidget {
 class _GoalScreenState extends ConsumerState<GoalScreen> {
   final _age = _Entry(example: 30, min: 18, max: 110);
   final _height = _Entry(example: 165, min: 100, max: 250);
-  final _weight = _Entry(example: 65, min: 25, max: 400, step: 0.5);
+  final _weight = _Entry(example: 65, min: leastKg, max: mostKg, step: 0.5);
   final _kcal = _Entry(
     example: 2000,
     min: absoluteFloorKcal,

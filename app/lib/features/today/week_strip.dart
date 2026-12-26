@@ -90,7 +90,7 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
       // for a finger on a small phone.
       child: LayoutBuilder(
         builder: (context, box) => OverflowBox(
-          maxWidth: box.maxWidth + 2 * Gap.x9,
+          maxWidth: box.maxWidth + Gap.x18,
           child: PageView.builder(
             controller: _pages,
             reverse: true,

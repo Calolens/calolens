@@ -1430,6 +1430,16 @@ void main() {
     await stop(t);
   });
 
+  test('a comma is a decimal point, or groups thousands where they fit', () {
+    expect(readNumber('71,4'), 71.4);
+    expect(readNumber('1,200'), 1.2);
+    expect(readNumber('1,200', thousands: true), 1200);
+    expect(readNumber('12,5', thousands: true), 12.5);
+    expect(readNumber('5.'), 5);
+    expect(readNumber(''), isNull);
+    expect(readNumber('1.2.3'), isNull);
+  });
+
   test('amount steps', () {
     double up(double q, PortionUnit u) => stepAmount(q, u, up: true);
     double down(double q, PortionUnit u) => stepAmount(q, u, up: false);
@@ -1992,7 +2002,7 @@ void main() {
     expect(find.text('Do what you like.'), findsOneWidget);
     await t.tap(find.bySemanticsLabel('Back').last);
     await settle(t);
-    expect(find.text('Food data and licences'), findsOneWidget);
+    expect(find.text('Data and licences'), findsOneWidget);
     await stop(t);
   });
 

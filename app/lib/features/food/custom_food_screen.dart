@@ -147,17 +147,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       ? '${v.round()}'
       : v.toStringAsFixed(1);
 
-  static final _thousands = RegExp(r'^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$');
-
   /// A comma can be a decimal point, as in 71,4. In kcal and in a weight it
   /// can also stand for thousands, as in 1,200.
-  double? _parse(TextEditingController c) {
-    final t = c.text.trim();
-    final big = (c == _kcal || c == _grams) && _thousands.hasMatch(t);
-    return double.tryParse(
-      t.replaceAll(',', big ? '' : '.').replaceFirst(RegExp(r'\.$'), ''),
-    );
-  }
+  double? _parse(TextEditingController c) =>
+      readNumber(c.text, thousands: c == _kcal || c == _grams);
 
   /// Whether something was typed that is not a number, or a weight of 0.
   bool _isWrong(TextEditingController c) {
@@ -464,10 +457,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   }
 
   /// A problem under a field, with a sign so that it is not only text.
-  Widget _problem(String text) => Semantics(
-    liveRegion: true,
-    child: SignedLine(AppIcons.warning, text, small: true),
-  );
+  Widget _problem(String text) => ProblemLine(text, small: true);
 
   /// Side by side, or one under the other when text is large.
   Widget _pair(Widget a, Widget b) => context.largeText

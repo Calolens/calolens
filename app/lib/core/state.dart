@@ -252,7 +252,7 @@ class ProviderSetups extends AsyncNotifier<Map<AiVendor, ProviderSetup>> {
                 ? consentVersion
                 : old?.consentVersion,
             updatedAt: DateTime.now(),
-          ),
+          ).toCompanion(false),
         );
     ref.invalidateSelf();
     await future;

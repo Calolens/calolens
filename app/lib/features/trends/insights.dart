@@ -233,9 +233,6 @@ class Habits {
   );
 }
 
-/// A weight outside of these is a slip of the finger.
-const leastKg = 25.0, mostKg = 400.0;
-
 /// How the weight moved between the first and the last entry, in kg. Null
 /// with a single entry. 0 for a small change, as weight goes up and down by
 /// itself from day to day.

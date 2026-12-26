@@ -703,7 +703,7 @@ class _MatchState extends ConsumerState<_Match> {
   Future<void> _own([FoodSeed? seed]) async => _use(
     await context.push<Food>(
       '/food/new',
-      extra: seed ?? FoodSeed(name: widget.item.heard),
+      extra: seed ?? FoodSeed(name: widget.item.heard, onLate: _use),
     ),
   );
 
@@ -727,6 +727,7 @@ class _MatchState extends ConsumerState<_Match> {
       await _own(
         FoodSeed(
           name: widget.item.heard,
+          onLate: _use,
           source: FoodSource.aiEstimate,
           servingGrams: e.servingGrams.roundToDouble(),
           per100g: Nutrients(
@@ -773,14 +774,7 @@ class _MatchState extends ConsumerState<_Match> {
               busy: _busy,
               onTap: _busy ? null : () => _estimate(ai),
             ),
-          if (_error != null)
-            Semantics(
-              liveRegion: true,
-              child: SignedLine(
-                AppIcons.warning,
-                l.aiError(_error!, ai?.name ?? ''),
-              ),
-            ),
+          if (_error != null) ProblemLine(l.aiError(_error!, ai?.name ?? '')),
           _Line(l.addOwnFood, icon: AppIcons.add, onTap: _own),
           _Line(l.remove, icon: AppIcons.close, onTap: widget.onRemove),
         ],

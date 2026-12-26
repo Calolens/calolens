@@ -273,8 +273,6 @@
     }
   },
   "mealDeleted": "Meal deleted",
-  "discardTitle": "Leave without saving?",
-  "discard": "Leave",
   "changeFood": "Change food",
   "heardAs": "from “{name}”",
   "@heardAs": {
@@ -695,7 +693,7 @@
     }
   },
   "startFailedTitle": "Your diary did not open",
-  "startFailed": "Something went wrong while opening the app's data. Your diary has not been changed.",
+  "startFailed": "Something went wrong while opening the app’s data. Your diary has not been changed.",
   "startKeyLost": "The key that unlocks your diary is missing or does not fit. Restarting the phone sometimes helps. Your diary file has not been changed.",
   "startOver": "Start a new diary",
   "startOverTitle": "Start a new diary?",
@@ -1033,7 +1031,6 @@
   "newFood": "New food",
   "saveFood": "Save food",
   "foodDeleted": "Food deleted. Logged meals stay.",
-  "leaveFoodBody": "What you typed for this food will be lost.",
   "nameNeeded": "Give the food a name.",
   "kcalNeeded": "Enter the kcal.",
   "energyIn": "Energy in",

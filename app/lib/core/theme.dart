@@ -250,7 +250,9 @@ final limePill = _pill(Hue.lime, Hue.obsidian);
 /// Smaller pills, for the end of a row.
 const smallPill = ButtonStyle(
   minimumSize: WidgetStatePropertyAll(Size(48, 48)),
-  padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: Gap.x18)),
+  padding: WidgetStatePropertyAll(
+    EdgeInsets.symmetric(horizontal: Gap.x18, vertical: Gap.x7),
+  ),
   textStyle: WidgetStatePropertyAll(
     TextStyle(
       fontFamily: 'SpaceGrotesk',

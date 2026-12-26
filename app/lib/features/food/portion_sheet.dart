@@ -91,10 +91,10 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
       ? formatQuantity(q)
       : q.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
 
-  static double? _read(String text) {
+  double? _read(String text) {
     final t = text.trim().replaceAll(',', '.');
     final part = t.isEmpty ? null : _parts[t[t.length - 1]];
-    if (part == null) return double.tryParse(t);
+    if (part == null) return readNumber(text, thousands: true);
     if (t.length == 1) return part;
     final whole = int.tryParse(t.substring(0, t.length - 1));
     return whole == null ? null : whole + part;
@@ -218,10 +218,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                     _amount(context),
                     if (p == null) ...[
                       const SizedBox(height: Gap.x11),
-                      Semantics(
-                        liveRegion: true,
-                        child: SignedLine(AppIcons.warning, l.amountInvalid),
-                      ),
+                      ProblemLine(l.amountInvalid),
                     ],
                     const SizedBox(height: Gap.x13),
                     // One measure is no choice, so it is only named.
@@ -382,10 +379,12 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
     return Row(
       spacing: Gap.x7,
       children: [
-        _StepButton(
+        HoldButton(
           icon: AppIcons.remove,
           label: l.lessOf(title),
-          onStep: _next(up: false) == null ? null : () => _step(up: false),
+          size: Gap.x70,
+          enabled: _next(up: false) != null,
+          onStep: () => _step(up: false),
         ),
         Expanded(
           child: Semantics(
@@ -440,54 +439,16 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
             ),
           ),
         ),
-        _StepButton(
+        HoldButton(
           icon: AppIcons.add,
           label: l.moreOf(title),
-          onStep: _next(up: true) == null ? null : () => _step(up: true),
+          size: Gap.x70,
+          enabled: _next(up: true) != null,
+          onStep: () => _step(up: true),
         ),
       ],
     );
   }
-}
-
-/// The large minus or plus. Pale, and off for screen readers, at the end.
-class _StepButton extends StatelessWidget {
-  const _StepButton({
-    required this.icon,
-    required this.label,
-    required this.onStep,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool Function()? onStep;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    button: true,
-    enabled: onStep != null,
-    label: label,
-    onTap: onStep,
-    child: ExcludeSemantics(
-      child: onStep == null
-          ? Container(
-              width: Gap.x70,
-              height: Gap.x70,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: Hue.slate),
-              ),
-              child: Icon(icon, size: 22, color: Hue.slate),
-            )
-          : HoldButton(
-              size: Gap.x70,
-              icon: icon,
-              label: label,
-              onStep: onStep!,
-            ),
-    ),
-  );
 }
 
 /// What this amount comes to, always in view above the button.

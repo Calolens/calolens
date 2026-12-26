@@ -93,9 +93,7 @@ class AppPage extends StatelessWidget {
         const SizedBox(width: Gap.page - CircleButton.inset),
       ],
     ),
-    body: action == null
-        ? NavShade(child: body ?? PageBody(children: children))
-        : body ?? PageBody(children: children),
+    body: NavShade(child: body ?? PageBody(children: children)),
     bottomNavigationBar: action == null
         ? null
         : BottomAction(note: note, child: action!),

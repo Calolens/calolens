@@ -221,13 +221,19 @@ White or clear circle, 44px, 1px carbon border, black sign, also over a photo. T
 
 **Role:** An amount that goes up or down. `HoldButton`, `AmountStepper`
 
-White circle with a 1px carbon border and a thin plus or minus. A tap is one step, holding it keeps counting. A step is 10g, 1g up to 10g, or half a measure, and less never makes an amount larger. 40px in a Plaster row with the number between them, 70px in the portion sheet, where the number is the largest thing.
+White circle with a 1px carbon border and a thin plus or minus. A tap is one step, holding it keeps counting. A step is 10g, 1g up to 10g, or half a measure, and less never makes an amount larger. At the last step the line and the sign are Slate and the button is off for screen readers. 40px in a Plaster row with the number between them, 70px in the portion sheet, where the number is the largest thing and the kcal stay in view above the button.
 
 ### Question Pile
 
 **Role:** What the app is not sure about, before a meal is saved. `AskBox`
 
 One Sticker Yellow card with one question and its likely answers as pills. An answer brings the next card. The button says how many are left. A second question is never visible at the same time.
+
+### Swiped Card
+
+**Role:** A saved meal, or a food of a meal, that a swipe to the left deletes. `SwipeAway`
+
+The card slides over one Obsidian card of the same size with a white bin on the right, so all four corners stay round. The message that follows always offers undo, and a screen reader gets the same as an action.
 
 ### Problem Card
 

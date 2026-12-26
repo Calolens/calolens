@@ -142,7 +142,7 @@ class _Choice extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
+                      spacing: Gap.x4,
                       children: [
                         Wrap(
                           spacing: Gap.x9,

@@ -333,6 +333,7 @@ class AmountStepper extends StatelessWidget {
           HoldButton(
             icon: AppIcons.remove,
             label: l.lessOf(of),
+            enabled: stepAmount(quantity, unit, up: false) != quantity,
             onStep: () => step(false),
           ),
           Expanded(
@@ -353,6 +354,7 @@ class AmountStepper extends StatelessWidget {
           HoldButton(
             icon: AppIcons.add,
             label: l.moreOf(of),
+            enabled: stepAmount(quantity, unit, up: true) != quantity,
             onStep: () => step(true),
           ),
         ],
@@ -369,12 +371,17 @@ class HoldButton extends StatefulWidget {
     required this.onStep,
     super.key,
     this.size = 40,
+    this.enabled = true,
   });
 
   final IconData icon;
 
   /// Read by screen readers.
   final String label;
+
+  /// False at the last step. The button is pale then, and off for screen
+  /// readers.
+  final bool enabled;
 
   /// Does one step. Returns false when there is no next one.
   final bool Function() onStep;
@@ -400,28 +407,37 @@ class _HoldButtonState extends State<HoldButton> {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-    onLongPressStart: (_) => _timer = Timer.periodic(
-      const Duration(milliseconds: 110),
-      (_) => widget.onStep() ? null : _stop(),
-    ),
+    onLongPressStart: !widget.enabled
+        ? null
+        : (_) => _timer = Timer.periodic(
+            const Duration(milliseconds: 110),
+            (_) => widget.onStep() ? null : _stop(),
+          ),
     onLongPressEnd: (_) => _stop(),
     onLongPressCancel: _stop,
     excludeFromSemantics: true,
     child: Semantics(
       button: true,
+      enabled: widget.enabled,
       label: widget.label,
       child: _Tap(
-        onTap: widget.onStep,
+        onTap: widget.enabled ? widget.onStep : null,
         minSize: math.max(CircleButton.area, widget.size),
         child: Container(
           width: widget.size,
           height: widget.size,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Hue.white,
-            border: Border.fromBorderSide(hairline),
+            border: Border.fromBorderSide(
+              widget.enabled ? hairline : hairline.copyWith(color: Hue.slate),
+            ),
           ),
-          child: Icon(widget.icon, size: 22),
+          child: Icon(
+            widget.icon,
+            size: 22,
+            color: widget.enabled ? null : Hue.slate,
+          ),
         ),
       ),
     ),

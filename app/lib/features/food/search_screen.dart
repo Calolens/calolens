@@ -748,9 +748,9 @@ class _FoodRow extends ConsumerWidget {
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(
-                      top: Gap.x11,
+                      top: Gap.x13,
                       bottom: tag == null || onEdit == null
-                          ? Gap.x11
+                          ? Gap.x13
                           : large
                           ? Gap.x7
                           : 0,
@@ -758,7 +758,7 @@ class _FoodRow extends ConsumerWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
+                      spacing: Gap.x4,
                       children: [
                         Text(
                           food.title,
@@ -785,7 +785,7 @@ class _FoodRow extends ConsumerWidget {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.end,
-                    spacing: 2,
+                    spacing: Gap.x4,
                     children: [
                       Text(
                         kcal,

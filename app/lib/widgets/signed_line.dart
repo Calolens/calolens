@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/icons.dart';
 import '../core/theme.dart';
 
 /// A sign in front of a sentence, level with its first line at any text size.
@@ -46,4 +47,18 @@ class SignedLine extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A problem under a field. A screen reader tells it as soon as it is there.
+class ProblemLine extends StatelessWidget {
+  const ProblemLine(this.text, {super.key, this.small = false});
+
+  final String text;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: SignedLine(AppIcons.warning, text, small: small),
+  );
 }

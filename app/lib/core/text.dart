@@ -108,3 +108,15 @@ IconData slotIcon(MealSlot s) => switch (s) {
   MealSlot.snack => AppIcons.snack,
   MealSlot.dinner => AppIcons.moon,
 };
+
+final _thousands = RegExp(r'^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$');
+
+/// The number in a field. A comma is a decimal point, as in 71,4. With
+/// [thousands] it can also group the digits, as in 1,200.
+double? readNumber(String text, {bool thousands = false}) {
+  final t = text.trim();
+  final grouped = thousands && _thousands.hasMatch(t);
+  return double.tryParse(
+    t.replaceAll(',', grouped ? '' : '.').replaceFirst(RegExp(r'\.$'), ''),
+  );
+}

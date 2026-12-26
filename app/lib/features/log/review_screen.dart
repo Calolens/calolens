@@ -16,6 +16,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
@@ -362,6 +363,7 @@ class _Total extends ConsumerWidget {
     final l = context.l, n = draft.total, r = draft.range;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final photo = _photo(draft), side = photo != null;
+    final day = l.day(draft.loggedAt);
     String tens(double v) => fmt((v / 10).round() * 10);
     final number = Column(
       crossAxisAlignment: side
@@ -369,7 +371,11 @@ class _Total extends ConsumerWidget {
           : CrossAxisAlignment.center,
       children: [
         Eyebrow(
-          hide ? l.foodsInMeal(draft.items.length) : l.kcalInMeal,
+          [
+            hide ? l.foodsInMeal(draft.items.length) : l.kcalInMeal,
+            // A meal goes to the day that the Diary shows.
+            if (day != l.today) day,
+          ].join(', '),
           align: side ? TextAlign.start : TextAlign.center,
         ),
         SizedBox(height: side ? Gap.x11 : Gap.x18),
@@ -426,35 +432,15 @@ class _SlotPill extends StatelessWidget {
   final void Function(MealSlot) onChanged;
 
   Future<void> _open(BuildContext context) async {
-    final picked = await showAppSheet<MealSlot>(
+    final picked = await chooseOne(
       context,
       title: context.l.whichMeal,
-      builder: (sheet) => Column(
-        spacing: Gap.x7,
-        children: [
-          for (final s in MealSlot.values)
-            MergeSemantics(
-              child: Semantics(
-                selected: s == slot,
-                inMutuallyExclusiveGroup: true,
-                child: RowTile(
-                  icon: slotIcon(s),
-                  title: sheet.l.slot(s),
-                  color: s == slot ? Hue.bone : Hue.paper,
-                  trailing: s == slot
-                      ? const Icon(AppIcons.check)
-                      : const SizedBox.shrink(),
-                  onTap: () {
-                    Feel.select();
-                    Navigator.pop(sheet, s);
-                  },
-                ),
-              ),
-            ),
-        ],
-      ),
+      options: [
+        for (final s in MealSlot.values) (s, context.l.slot(s), slotIcon(s)),
+      ],
+      value: slot,
     );
-    if (picked != null && picked != slot) onChanged(picked);
+    if (picked != null && picked.$1 != slot) onChanged(picked.$1);
   }
 
   @override

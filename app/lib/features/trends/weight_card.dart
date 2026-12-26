@@ -194,11 +194,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
             OutlinedButton(
               style: smallPill,
               onPressed: () => setState(() => _open = true),
-              // Room above and below when large text needs two lines.
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: Gap.x7),
-                child: Text(l.weightChangeToday, textAlign: TextAlign.center),
-              ),
+              child: Text(l.weightChangeToday, textAlign: TextAlign.center),
             ),
         ],
       ),
@@ -348,13 +344,7 @@ class _EntryState extends State<_Entry> {
       child: Text(l.save),
     );
     final problem = _wrong
-        ? Semantics(
-            liveRegion: true,
-            child: SignedLine(
-              AppIcons.warning,
-              l.weightInvalid(fmt(leastKg), fmt(mostKg)),
-            ),
-          )
+        ? ProblemLine(l.weightInvalid(fmt(leastKg), fmt(mostKg)))
         : null;
     final title = Text(l.weightNow, style: context.text.titleMedium);
     return Column(

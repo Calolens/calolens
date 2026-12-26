@@ -45,7 +45,7 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
         : null;
     return AccordionRow(
       roomy: true,
-      icon: AppIcons.phone,
+      icon: context.largeText ? null : AppIcons.phone,
       title: l.quickMatch,
       note: note,
       open: open,

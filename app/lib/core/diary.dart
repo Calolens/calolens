@@ -44,6 +44,9 @@ class Meal {
 Nutrients sumNutrients(Iterable<Nutrients> all) =>
     all.isEmpty ? Nutrients.zero : all.reduce((a, b) => a + b);
 
+/// A weight in kg outside of these is a slip of the finger.
+const leastKg = 25.0, mostKg = 400.0;
+
 class DiaryRepository {
   DiaryRepository(this._db);
 

@@ -165,7 +165,7 @@ class WayButton extends StatelessWidget {
   }
 }
 
-/// Breakfast, lunch, snack or dinner. Two by two when the names need room.
+/// Breakfast, lunch, snack or dinner.
 class SlotPicker extends StatelessWidget {
   const SlotPicker({required this.value, required this.onChanged, super.key});
 
@@ -174,18 +174,10 @@ class SlotPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget row(List<MealSlot> slots) => Segments<MealSlot>(
-      options: [for (final s in slots) (s, context.l.slot(s))],
+    return Segments<MealSlot>(
+      options: [for (final s in MealSlot.values) (s, context.l.slot(s))],
       value: value,
       onChanged: onChanged,
-    );
-    if (!context.largeText) return row(MealSlot.values);
-    return Column(
-      spacing: Gap.x4,
-      children: [
-        row(MealSlot.values.sublist(0, 2)),
-        row(MealSlot.values.sublist(2)),
-      ],
     );
   }
 }

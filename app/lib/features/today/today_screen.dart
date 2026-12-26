@@ -17,12 +17,12 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/swipe_away.dart';
 import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import '../log/draft.dart';
 import '../log/log_actions.dart';
 import 'calendar.dart';
-import 'day_parts.dart';
 import 'week_strip.dart';
 
 /// All that the page shows of one day.
@@ -53,7 +53,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final goal = ref.watch(goalProvider(day));
     // A day older than the first goal is compared with the goal of today, as
     // in Trends.
-    final goalNow = ref.watch(goalProvider(today));
+    final goalNow = ref.watch(goalProvider(ref.watch(todayProvider)));
     final all = [meals, mealsBefore, goal, goalNow];
     if (all.any((v) => !v.hasValue && !v.hasError)) return;
     _shown = (
@@ -104,7 +104,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               key: ValueKey(ref.watch(todayProvider)),
               goal: shown?.goal?.kcal,
             ),
-            const SizedBox(height: Gap.x31),
+            const SizedBox(height: Gap.x42),
             if (shown != null) ..._day(l, shown),
           ],
         ),
@@ -176,7 +176,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           total,
           goal: goal == null ? null : (goal.protein, goal.carbs, goal.fat),
         ),
-        const SizedBox(height: Gap.x26),
+        const SizedBox(height: Gap.x42),
       ],
       for (final slot in MealSlot.values)
         Padding(
@@ -428,73 +428,55 @@ class _MealRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, row = meal.row, summary = row.summary;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
-    return ClipRRect(
-      borderRadius: Radii.card,
-      child: Stack(
-        children: [
-          // One black shape behind the whole card, which slides away over it.
-          Positioned.fill(
-            child: Container(
-              alignment: Alignment.centerRight,
-              padding: const EdgeInsets.only(right: Gap.x26),
-              color: Hue.carbon,
-              child: const Icon(AppIcons.delete, color: Hue.white),
-            ),
-          ),
-          Dismissible(
-            key: ValueKey('swipe-${row.id}'),
-            direction: DismissDirection.endToStart,
-            onDismissed: (_) => _delete(context, ref),
-            child: PaperCard(
-              padding: const EdgeInsets.symmetric(vertical: Gap.x7),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+    return SwipeAway(
+      key: ValueKey('swipe-${row.id}'),
+      onGone: () => _delete(context, ref),
+      child: PaperCard(
+        padding: const EdgeInsets.symmetric(vertical: Gap.x7),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final e in meal.entries)
+              _FoodLine(e, onTap: () => _open(context, ref, e)),
+            // Numbers in any script, because it was written once.
+            if (summary != null &&
+                !(hide && summary.contains(RegExp(r'\p{Nd}', unicode: true))))
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Gap.x18,
+                  vertical: Gap.x9,
+                ),
+                child: Semantics(
+                  container: true,
+                  child: Text(summary, style: context.text.bodyMedium),
+                ),
+              ),
+            _Line(
+              onTap: () => context.push('/meal/${row.id}'),
+              actions: {
+                CustomSemanticsAction(label: l.delete): () =>
+                    _delete(context, ref),
+              },
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: Gap.x13,
                 children: [
-                  for (final e in meal.entries)
-                    _FoodLine(e, onTap: () => _open(context, ref, e)),
-                  // Numbers in any script, because it was written once.
-                  if (summary != null &&
-                      !(hide &&
-                          summary.contains(RegExp(r'\p{Nd}', unicode: true))))
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Gap.x18,
-                        vertical: Gap.x9,
-                      ),
-                      child: Semantics(
-                        container: true,
-                        child: Text(summary, style: context.text.bodyMedium),
-                      ),
-                    ),
-                  _Line(
-                    onTap: () => context.push('/meal/${row.id}'),
-                    actions: {
-                      CustomSemanticsAction(label: l.delete): () =>
-                          _delete(context, ref),
-                    },
-                    child: Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      spacing: Gap.x13,
-                      children: [
-                        Text(
-                          [
-                            l.time(row.loggedAt),
-                            if (meal.entries.any(
-                              (e) => e.foodSource == FoodSource.aiEstimate.name,
-                            ))
-                              l.sourceAi,
-                          ].join(' · '),
-                          style: context.text.bodySmall,
-                        ),
-                        Text(l.editMeal, style: context.text.labelMedium),
-                      ],
-                    ),
+                  Text(
+                    [
+                      l.time(row.loggedAt),
+                      if (meal.entries.any(
+                        (e) => e.foodSource == FoodSource.aiEstimate.name,
+                      ))
+                        l.sourceAi,
+                    ].join(' · '),
+                    style: context.text.bodySmall,
                   ),
+                  Text(l.editMeal, style: context.text.labelMedium),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

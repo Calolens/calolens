@@ -157,28 +157,6 @@ class _PressableState extends State<Pressable> {
   );
 }
 
-/// An icon in a thin circle, in front of a row or a title. With [color] it is
-/// a soft filled circle and has no line.
-class IconDisc extends StatelessWidget {
-  const IconDisc(this.icon, {super.key, this.size = 44, this.color});
-
-  final IconData icon;
-  final double size;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      color: color,
-      shape: BoxShape.circle,
-      border: color == null ? const Border.fromBorderSide(hairline) : null,
-    ),
-    child: Icon(icon, size: size * 0.5, color: Hue.obsidian),
-  );
-}
-
 /// What a [PlusMark] shows.
 enum Mark { plus, minus, check }
 

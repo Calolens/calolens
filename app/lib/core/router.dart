@@ -85,7 +85,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           slot: slot(s),
         ),
       ),
-      GoRoute(path: '/barcode', builder: (_, _) => const BarcodeScreen()),
+      GoRoute(
+        path: '/barcode',
+        builder: (_, s) => BarcodeScreen(slot: slot(s)),
+      ),
       GoRoute(
         path: '/food/new',
         builder: (_, s) => CustomFoodScreen(

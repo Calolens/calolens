@@ -8,6 +8,7 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/diary.dart';
 import '../../core/db/database.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
@@ -168,7 +169,9 @@ final productLookupProvider = Provider<ProductLookup>(ProductLookup.new);
 /// Scans as soon as it opens, or accepts a typed barcode. Pops with a list of
 /// one [DraftItem].
 class BarcodeScreen extends ConsumerStatefulWidget {
-  const BarcodeScreen({super.key});
+  const BarcodeScreen({required this.slot, super.key});
+
+  final MealSlot slot;
 
   @override
   ConsumerState<BarcodeScreen> createState() => _BarcodeScreenState();
@@ -265,7 +268,13 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   }
 
   Future<void> _portion(Food food) async {
-    final r = await showPortionSheet(context, food, saves: true);
+    final l = context.l;
+    final r = await showPortionSheet(
+      context,
+      food,
+      action: l.addTo(l.slot(widget.slot).toLowerCase()),
+      saves: true,
+    );
     if (r != null && mounted) {
       context.pop([DraftItem.pick(food, r.$1, Origin.barcode, fat: r.$2)]);
     }
@@ -274,7 +283,11 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   Future<void> _addOwn() async {
     final f = await context.push<Food>(
       '/food/new',
-      extra: FoodSeed(id: labelFoodId(_seen!), name: _problem?.name),
+      extra: FoodSeed(
+        id: labelFoodId(_seen!),
+        name: _problem?.name,
+        onLate: (f) => mounted ? _portion(f) : null,
+      ),
     );
     if (f == null || !mounted) return;
     setState(() {
