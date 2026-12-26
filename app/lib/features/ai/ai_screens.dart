@@ -1,8 +1,8 @@
 import 'package:ai_core/ai_core.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/icons.dart';
@@ -13,88 +13,202 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
+import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
-import '../log/ai_failure.dart';
 
-/// Pick who analyses meals, or stay offline.
+/// Pick who finds foods, or keep everything on this phone. A provider that is
+/// already set up is chosen with one tap, any other opens its setup.
 class AiProvidersScreen extends ConsumerWidget {
   const AiProvidersScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
-    final active = ref.watch(settingsProvider.select((s) => s.providerId));
     final setups = ref.watch(providerSetupsProvider).value;
+    final chosen = AiVendor.parse(
+      ref.watch(settingsProvider.select((s) => s.providerId)),
+    );
+    final active = (setups?[chosen]?.ready ?? false) ? chosen : null;
+
+    void use(AiVendor? v) {
+      if (v == active) return;
+      final settings = ref.read(settingsProvider.notifier);
+      Feel.select();
+      settings.change((s) => s.copyWith(providerId: () => v?.name));
+      showMessage(
+        context,
+        v == null ? l.aiOff : l.nowInUse(vendorName(l, v)),
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () => settings.change(
+            (s) => s.copyWith(providerId: () => active?.name),
+          ),
+        ),
+      );
+    }
+
     return AppPage(
       title: l.aiTitle,
       children: [
-        Text(l.aiIntro, style: context.text.bodyMedium),
-        const SizedBox(height: 16),
-        for (final v in AiVendor.values)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: MergeSemantics(
-              child: Semantics(
-                button: true,
-                child: PaperCard(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
-                  onTap: () => context.push('/ai/${v.name}'),
+        Semantics(
+          header: true,
+          child: Text(l.aiQuestion, style: context.text.headlineLarge),
+        ),
+        const SizedBox(height: Gap.x13),
+        Text(
+          l.aiIntro,
+          style: context.text.bodyMedium?.copyWith(color: Hue.ash),
+        ),
+        const SizedBox(height: Gap.x26),
+        if (setups != null) ...[
+          _Choice(
+            title: l.offlineChoice,
+            note: l.offlineChoiceNote,
+            chosen: active == null,
+            onTap: () => use(null),
+          ),
+          const SizedBox(height: Gap.x26),
+          for (final v in AiVendor.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.x7),
+              child: _Choice(
+                title: vendorName(l, v),
+                note: vendorNote(l, v),
+                chosen: v == active,
+                opens: !setups[v]!.ready,
+                // The one in use has nothing left to choose, so it opens.
+                onTap: setups[v]!.ready && v != active
+                    ? () => use(v)
+                    : () => context.push('/ai/${v.name}'),
+                onSettings: setups[v]!.ready
+                    ? () => context.push('/ai/${v.name}')
+                    : null,
+                settingsLabel: l.providerSettings(vendorName(l, v)),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+/// One of the answers. The chosen one is white with a border, a check and the
+/// words "In use".
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.title,
+    required this.note,
+    required this.chosen,
+    required this.onTap,
+    this.opens = false,
+    this.onSettings,
+    this.settingsLabel = '',
+  });
+
+  final String title;
+  final String note;
+  final bool chosen;
+  final VoidCallback onTap;
+
+  /// A tap opens a page in place of choosing at once.
+  final bool opens;
+
+  /// Null while there is nothing to change.
+  final VoidCallback? onSettings;
+  final String settingsLabel;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: Motion.of(context, Motion.quick),
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      color: chosen ? Hue.white : Hue.bone,
+      borderRadius: Radii.card,
+      border: Border.all(color: chosen ? Hue.carbon : Hue.bone),
+    ),
+    child: Row(
+      children: [
+        Expanded(
+          child: MergeSemantics(
+            child: Semantics(
+              button: true,
+              selected: chosen,
+              child: Pressable(
+                borderRadius: Radii.card,
+                scale: 0.985,
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(Gap.x18),
                   child: Row(
-                    spacing: 12,
+                    spacing: Gap.x13,
                     children: [
+                      _CheckMark(on: chosen),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 4,
+                          spacing: 2,
                           children: [
-                            Text(
-                              vendorName(l, v),
-                              style: context.text.titleMedium,
+                            Wrap(
+                              spacing: Gap.x9,
+                              runSpacing: Gap.x4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(title, style: context.text.titleMedium),
+                                if (chosen)
+                                  Tag(context.l.inUse, color: Hue.bone),
+                              ],
                             ),
-                            Text(
-                              vendorNote(l, v),
-                              style: context.text.bodySmall,
-                            ),
+                            Text(note, style: context.text.bodySmall),
                           ],
                         ),
                       ),
-                      if (active == v.name && (setups?[v]?.ready ?? false))
-                        Semantics(
-                          label: l.inUse,
-                          child: IconDisc(
-                            AppIcons.check,
-                            size: 32,
-                            color: Hue.yellow,
-                          ),
-                        )
-                      else
-                        Icon(AppIcons.chevronRight, color: Hue.ash),
                     ],
                   ),
                 ),
               ),
             ),
           ),
-        const SizedBox(height: 6),
-        if (active == null)
-          Text(
-            l.offlineNow,
-            textAlign: TextAlign.center,
-            style: context.text.bodySmall,
+        ),
+        if (onSettings != null)
+          Padding(
+            padding: const EdgeInsets.only(right: Gap.x7),
+            child: CircleButton(
+              icon: AppIcons.tune,
+              label: settingsLabel,
+              bare: true,
+              onTap: onSettings,
+            ),
           )
-        else
-          OutlinedButton(
-            onPressed: () {
-              Feel.select();
-              ref
-                  .read(settingsProvider.notifier)
-                  .change((s) => s.copyWith(providerId: () => null));
-            },
-            child: Text(l.goOffline),
+        else if (opens)
+          const ExcludeSemantics(
+            child: Padding(
+              padding: EdgeInsets.only(right: Gap.x18),
+              child: Icon(AppIcons.chevronRight, size: 18),
+            ),
           ),
       ],
-    );
-  }
+    ),
+  );
+}
+
+/// An empty circle, or a check on black.
+class _CheckMark extends StatelessWidget {
+  const _CheckMark({required this.on});
+
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: Motion.of(context, Motion.quick),
+    width: 24,
+    height: 24,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: on ? Hue.carbon : Hue.white,
+      border: const Border.fromBorderSide(hairline),
+    ),
+    child: on ? const Icon(AppIcons.check, size: 14, color: Hue.white) : null,
+  );
 }
 
 String vendorName(AppLocalizations l, AiVendor v) =>
@@ -130,11 +244,6 @@ const _links = {
   ),
 };
 
-/// Narrow enough for both links to share a row.
-final _linkStyle = OutlinedButton.styleFrom(
-  padding: const EdgeInsets.symmetric(horizontal: 18),
-);
-
 /// Consent, key and models for one provider.
 class AiProviderScreen extends ConsumerStatefulWidget {
   const AiProviderScreen(this.vendor, {super.key});
@@ -146,25 +255,38 @@ class AiProviderScreen extends ConsumerStatefulWidget {
 }
 
 class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
-  final _key = TextEditingController();
-  final _url = TextEditingController();
+  final _key = TextEditingController(), _keyFocus = FocusNode();
+  final _url = TextEditingController(), _urlFocus = FocusNode();
+  final _modelFocus = FocusNode();
   final _models = {for (final j in AiJob.values) j: TextEditingController()};
   bool _agreed = false, _adult = false, _busy = false, _loaded = false;
+  bool _showKey = false, _showModels = false;
+
+  /// What the provider answered to the last try.
   Object? _error;
-  String? _problem;
+
+  /// The field that still needs something, and what.
+  (FocusNode, String)? _missing;
 
   AiVendor get _v => widget.vendor;
+  bool get _custom => _v == AiVendor.custom;
 
-  Iterable<AiJob> get _jobs => _v == AiVendor.custom
-      ? AiJob.values.where((j) => j != AiJob.voice)
+  /// The name in a sentence: "Your server" for a server of the user.
+  String _name(AppLocalizations l) => _custom ? l.yourServer : _v.label;
+
+  /// The jobs in the "Models" row. A server of the user has one main model,
+  /// which stands above it.
+  Iterable<AiJob> get _jobs => _custom
+      ? AiJob.values.where((j) => j != AiJob.voice && j != AiJob.photo)
       : _v.defaultModels.keys;
 
   @override
   void dispose() {
-    _key.dispose();
-    _url.dispose();
-    for (final c in _models.values) {
+    for (final c in [_key, _url, ..._models.values]) {
       c.dispose();
+    }
+    for (final f in [_keyFocus, _urlFocus, _modelFocus]) {
+      f.dispose();
     }
     super.dispose();
   }
@@ -175,73 +297,78 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     _url.text = s.baseUrl ?? '';
     _agreed = _adult = s.consented;
     for (final e in s.models.entries) {
-      _models[e.key]!.text = e.value;
+      // A copy of the main model stays empty, so that it follows a change.
+      final copy =
+          _custom && e.key != AiJob.photo && e.value == s.models[AiJob.photo];
+      _models[e.key]!.text = copy ? '' : e.value;
     }
   }
 
+  (FocusNode, String)? _check(AppLocalizations l, ProviderSetup old) {
+    if (!_custom) {
+      return _key.text.trim().isEmpty && !old.hasKey
+          ? (_keyFocus, l.keyNeeded)
+          : null;
+    }
+    final u = Uri.tryParse(_url.text.trim());
+    if (u == null || u.scheme != 'https' || u.host.isEmpty) {
+      return (_urlFocus, l.httpsNeeded);
+    }
+    return _models[AiJob.photo]!.text.trim().isEmpty
+        ? (_modelFocus, l.modelNeeded)
+        : null;
+  }
+
   Future<void> _use(ProviderSetup old) async {
-    final l = context.l, name = vendorName(l, _v);
-    FocusScope.of(context).unfocus();
+    final l = context.l, name = _name(l);
+    final missing = _check(l, old);
     setState(() {
-      _problem = null;
+      _missing = missing;
       _error = null;
     });
-    final key = _key.text.trim(), url = _url.text.trim();
-    if (_v == AiVendor.custom) {
-      final u = Uri.tryParse(url);
-      if (u == null || u.scheme != 'https' || u.host.isEmpty) {
-        setState(() => _problem = l.httpsNeeded);
-        return;
-      }
-      // One model name is enough for every job except speech.
-      final main = _models[AiJob.photo]!.text.trim();
-      if (main.isEmpty) {
-        setState(() => _problem = l.modelNeeded);
-        return;
-      }
-    } else if (key.isEmpty && !old.hasKey) {
-      setState(() => _problem = l.keyNeeded);
+    if (missing != null) {
+      missing.$1.requestFocus();
       return;
     }
+    FocusScope.of(context).unfocus();
+    final key = _key.text.trim(), url = _custom ? _url.text.trim() : null;
+    final main = _models[AiJob.photo]!.text.trim();
     final models = {
-      for (final j in _jobs)
+      for (final j in {if (_custom) AiJob.photo, ..._jobs})
         if (_models[j]!.text.trim().isNotEmpty)
           j: _models[j]!.text.trim()
-        else if (_v == AiVendor.custom && j != AiJob.speech)
-          j: _models[AiJob.photo]!.text.trim(),
+        // One model name is enough for every job except speech.
+        else if (_custom && j != AiJob.speech)
+          j: main,
     };
+    final router = GoRouter.of(context);
     setState(() => _busy = true);
     try {
       final used = key.isNotEmpty
           ? key
           : await ref.read(secretsProvider).read(apiKeyName(_v.name));
       await buildProvider(
-        ProviderSetup(
-          vendor: _v,
-          hasKey: true,
-          models: models,
-          baseUrl: _v == AiVendor.custom ? url : null,
-        ),
+        ProviderSetup(vendor: _v, hasKey: true, models: models, baseUrl: url),
         used,
         adapter: ref.read(aiHttpAdapterProvider),
       ).checkKey();
+      // Leaving the page while it checks means "not now".
+      if (!mounted) return;
+      final settings = ref.read(settingsProvider.notifier);
       await ref
           .read(providerSetupsProvider.notifier)
           .save(
             _v,
             apiKey: key.isEmpty ? null : key,
-            baseUrl: _v == AiVendor.custom ? url : null,
+            baseUrl: url,
             models: models,
             consent: true,
           );
-      await ref
-          .read(settingsProvider.notifier)
-          .change((s) => s.copyWith(providerId: () => _v.name));
-      _key.clear();
+      await settings.change((s) => s.copyWith(providerId: () => _v.name));
       Feel.success();
       if (!mounted) return;
       showMessage(context, l.providerReady(name));
-      context.pop();
+      _leave(router);
     } on Exception catch (e) {
       if (mounted) {
         setState(() {
@@ -252,165 +379,60 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l, name = vendorName(l, _v);
-    final setup = ref.watch(providerSetupsProvider).value?[_v];
-    if (setup == null) return AppPage(title: name);
-    _load(setup);
-    final links = _links[_v];
-    return AppPage(
-      title: name,
-      action: FilledButton(
-        onPressed: _agreed && _adult && !_busy ? () => _use(setup) : null,
-        child: BusyLabel(_busy ? l.checkingKey : l.checkAndUse, busy: _busy),
+  /// Nothing is left to choose, so the list of providers closes as well.
+  void _leave(GoRouter router) {
+    if (!router.canPop()) return router.go('/settings');
+    router.pop();
+    if (router.state.matchedLocation == '/ai' && router.canPop()) router.pop();
+  }
+
+  Future<void> _paste() async {
+    final l = context.l;
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    if (!mounted) return;
+    // A copied key often brings a line break along.
+    final text = data?.text?.replaceAll(RegExp(r'\s'), '') ?? '';
+    if (text.isEmpty) {
+      showMessage(context, l.nothingToPaste);
+      return;
+    }
+    Feel.select();
+    setState(() {
+      _key.text = text;
+      _missing = _error = null;
+    });
+  }
+
+  Future<void> _remove(ProviderSetup old) async {
+    // The page is gone when "Undo" is tapped.
+    final l = context.l, v = _v;
+    final setups = ref.read(providerSetupsProvider.notifier);
+    final settings = ref.read(settingsProvider.notifier);
+    final wasActive = ref.read(settingsProvider).providerId == v.name;
+    final key = await ref.read(secretsProvider).read(apiKeyName(v.name));
+    await setups.forget(v);
+    if (!mounted) return;
+    Feel.warn();
+    showMessage(
+      context,
+      l.keyRemoved,
+      action: SnackBarAction(
+        label: l.undo,
+        onPressed: () async {
+          await setups.save(
+            v,
+            apiKey: key,
+            baseUrl: old.baseUrl,
+            models: old.models,
+            consent: old.consented,
+          );
+          if (wasActive) {
+            await settings.change((s) => s.copyWith(providerId: () => v.name));
+          }
+        },
       ),
-      children: [
-        PaperCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 14,
-            children: [
-              Text(l.whatIsSent, style: context.text.titleMedium),
-              for (final (icon, t) in [
-                (AppIcons.photo, l.sendsPhoto),
-                if (_v != AiVendor.anthropic) (AppIcons.mic, l.sendsVoice),
-                (AppIcons.notes, l.sendsNumbers),
-                (AppIcons.lock, l.neverSends),
-              ])
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 12,
-                  children: [
-                    Icon(icon, size: 20),
-                    Expanded(child: Text(t, style: context.text.bodyMedium)),
-                  ],
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        AskBox(child: Text(_dataNote(l, _v))),
-        if (links != null) ...[
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              OutlinedButton.icon(
-                style: _linkStyle,
-                onPressed: () => _open(links.$1),
-                icon: const Icon(AppIcons.external),
-                label: Text(l.getKey),
-              ),
-              OutlinedButton.icon(
-                style: _linkStyle,
-                onPressed: () => _open(links.$2),
-                icon: const Icon(AppIcons.external),
-                label: Text(l.readPrivacyPolicy),
-              ),
-            ],
-          ),
-        ],
-        const SizedBox(height: 16),
-        if (_v == AiVendor.custom) ...[
-          TextField(
-            controller: _url,
-            keyboardType: TextInputType.url,
-            autocorrect: false,
-            decoration: InputDecoration(
-              labelText: l.serverAddress,
-              hintText: 'https://ai.example.org/v1',
-            ),
-          ),
-          const SizedBox(height: 10),
-        ],
-        TextField(
-          controller: _key,
-          obscureText: true,
-          autocorrect: false,
-          enableSuggestions: false,
-          keyboardType: TextInputType.visiblePassword,
-          decoration: InputDecoration(
-            labelText: _v == AiVendor.custom ? l.apiKeyOptional : l.apiKey,
-            helperText: setup.hasKey ? l.keySaved : l.keyStored,
-            helperMaxLines: 2,
-          ),
-        ),
-        const SizedBox(height: 8),
-        ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 20),
-          shape: const Border(),
-          collapsedShape: const Border(),
-          initiallyExpanded: _v == AiVendor.custom,
-          title: Text(l.models),
-          subtitle: Text(
-            l.modelsHelp,
-            style: context.text.bodySmall?.copyWith(color: Hue.ash),
-          ),
-          children: [
-            for (final j in _jobs)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: TextField(
-                  controller: _models[j],
-                  autocorrect: false,
-                  decoration: InputDecoration(
-                    labelText: switch (j) {
-                      AiJob.photo => l.jobPhoto,
-                      AiJob.text => l.jobText,
-                      AiJob.photoDecision => l.jobPhotoDecision,
-                      AiJob.textDecision => l.jobTextDecision,
-                      AiJob.summary => l.jobSummary,
-                      AiJob.speech => l.jobSpeech,
-                      AiJob.voice => l.jobVoice,
-                    },
-                  ),
-                ),
-              ),
-            const SizedBox(height: 12),
-          ],
-        ),
-        for (final (value, set, label) in [
-          (_adult, (bool v) => _adult = v, l.adultConfirm),
-          (_agreed, (bool v) => _agreed = v, l.consent(name)),
-        ])
-          CheckboxListTile(
-            // The box itself lines up with the text in the fields.
-            contentPadding: const EdgeInsets.only(left: 9, right: 20),
-            controlAffinity: ListTileControlAffinity.leading,
-            value: value,
-            onChanged: (v) {
-              Feel.select();
-              setState(() => set(v!));
-            },
-            title: Text(label),
-          ),
-        if (_problem != null) ...[
-          const SizedBox(height: 8),
-          AskBox(child: Text(_problem!)),
-        ],
-        if (_error != null) ...[
-          const SizedBox(height: 8),
-          AiFailure(error: _error!, provider: name),
-        ],
-        if (setup.hasKey || setup.consented) ...[
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: _busy
-                ? null
-                : () async {
-                    await ref.read(providerSetupsProvider.notifier).forget(_v);
-                    if (context.mounted) {
-                      showMessage(context, l.keyRemoved);
-                      context.pop();
-                    }
-                  },
-            child: Text(l.removeKey),
-          ),
-        ],
-      ],
     );
+    context.pop();
   }
 
   Future<void> _open(String url) async {
@@ -422,4 +444,342 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       showMessage(context, url);
     }
   }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final setup = ref.watch(providerSetupsProvider).value?[_v];
+    if (setup == null) return AppPage(title: vendorName(l, _v));
+    _load(setup);
+    final agreed = _agreed && _adult;
+    final active =
+        setup.ready &&
+        ref.watch(settingsProvider.select((s) => s.providerId)) == _v.name;
+    return AppPage(
+      title: vendorName(l, _v),
+      note: agreed ? null : l.tickBoth,
+      action: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x9,
+        children: [
+          if (_error != null) _Refused(_error!, _name(l)),
+          FilledButton(
+            onPressed: agreed && !_busy ? () => _use(setup) : null,
+            child: BusyLabel(
+              _busy
+                  ? l.checkingKey
+                  : active
+                  ? l.checkAndSave
+                  : l.checkAndUse,
+              busy: _busy,
+            ),
+          ),
+        ],
+      ),
+      // One column, so that a field with a problem is always built and the
+      // page can scroll to it.
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Someone who comes back wants to change the key, not read again.
+            if (setup.ready) ...[
+              _access(setup, top: 0),
+              const SizedBox(height: Gap.x42),
+              _whatItGets(context.text.headlineSmall),
+            ] else ...[
+              _whatItGets(context.text.headlineLarge),
+              _access(setup, top: Gap.x42),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// What leaves the phone, and the two answers it needs.
+  Widget _whatItGets(TextStyle? title) {
+    final l = context.l, links = _links[_v];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            _custom ? l.whatServerGets : l.whatItGets(_v.label),
+            style: title,
+          ),
+        ),
+        const SizedBox(height: Gap.x18),
+        for (final (icon, t) in [
+          (AppIcons.photo, l.sendsPhoto),
+          if (_v != AiVendor.anthropic) (AppIcons.mic, l.sendsVoice),
+          (AppIcons.notes, l.sendsNumbers),
+          (AppIcons.lock, l.neverSends),
+        ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.x13),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Gap.x13,
+              children: [
+                Icon(icon),
+                Expanded(child: Text(t, style: context.text.bodyMedium)),
+              ],
+            ),
+          ),
+        const SizedBox(height: Gap.x4),
+        AskBox(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: Gap.x13,
+            children: [
+              Text(_dataNote(l, _v)),
+              if (links != null)
+                OutlinedButton.icon(
+                  style: smallPill,
+                  onPressed: () => _open(links.$2),
+                  icon: const Icon(AppIcons.external),
+                  label: Text(l.readPrivacyPolicy),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: Gap.x18),
+        _Tick(
+          l.adultConfirm,
+          on: _adult,
+          onTap: () => setState(() => _adult = !_adult),
+        ),
+        const SizedBox(height: Gap.x7),
+        _Tick(
+          l.consent(_custom ? l.yourServer.toLowerCase() : _v.label),
+          on: _agreed,
+          onTap: () => setState(() => _agreed = !_agreed),
+        ),
+      ],
+    );
+  }
+
+  /// The address, the key and the models.
+  Widget _access(ProviderSetup setup, {required double top}) {
+    final l = context.l, links = _links[_v];
+    final getKey = links == null
+        ? null
+        : OutlinedButton.icon(
+            style: smallPill,
+            onPressed: () => _open(links.$1),
+            icon: const Icon(AppIcons.external),
+            label: Text(l.getKey),
+          );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(
+          _custom ? l.yourServer : l.yourKey,
+          top: top,
+          action: context.largeText ? null : getKey,
+        ),
+        if (context.largeText && getKey != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.x13),
+            child: Align(alignment: Alignment.centerLeft, child: getKey),
+          ),
+        if (_custom) ...[
+          _field(
+            _url,
+            l.serverAddress,
+            focus: _urlFocus,
+            hint: 'https://ai.example.org/v1',
+            keyboard: TextInputType.url,
+          ),
+          const SizedBox(height: Gap.x18),
+          _field(
+            _models[AiJob.photo]!,
+            l.modelName,
+            focus: _modelFocus,
+            helper: l.modelNameHelp,
+          ),
+          const SizedBox(height: Gap.x18),
+        ],
+        _field(
+          _key,
+          _custom ? l.apiKeyOptional : l.apiKey,
+          focus: _keyFocus,
+          keyboard: TextInputType.visiblePassword,
+          hidden: !_showKey,
+          helper: setup.hasKey ? l.keySaved : l.keyStored,
+          suffix: _key.text.isEmpty
+              ? TextButton(onPressed: _paste, child: Text(l.paste))
+              // Without a tooltip, which upsets the semantics tree when the
+              // page closes over a field.
+              : IconButton(
+                  icon: Icon(
+                    _showKey ? AppIcons.eyeOff : AppIcons.eye,
+                    semanticLabel: _showKey ? l.hideKey : l.showKey,
+                  ),
+                  onPressed: () => setState(() => _showKey = !_showKey),
+                ),
+        ),
+        const SizedBox(height: Gap.x18),
+        AccordionRow(
+          title: _custom ? l.otherModels : l.models,
+          note: _custom ? null : l.modelsNote,
+          open: _showModels,
+          onToggle: () => setState(() => _showModels = !_showModels),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Gap.x9,
+            children: [
+              Text(
+                _custom ? l.otherModelsHelp : l.modelsHelp,
+                style: context.text.bodySmall,
+              ),
+              for (final j in _jobs)
+                _field(
+                  _models[j]!,
+                  _job(l, j),
+                  fill: Hue.white,
+                  hint: _custom && j != AiJob.speech ? l.sameModel : null,
+                ),
+            ],
+          ),
+        ),
+        if (setup.hasKey || setup.consented) ...[
+          const SizedBox(height: Gap.x9),
+          OutlinedButton.icon(
+            onPressed: _busy ? null : () => _remove(setup),
+            icon: const Icon(AppIcons.delete),
+            label: Text(l.removeKey),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _field(
+    TextEditingController c,
+    String label, {
+    FocusNode? focus,
+    TextInputType? keyboard,
+    String? hint,
+    String? helper,
+    Widget? suffix,
+    Color? fill,
+    bool hidden = false,
+  }) {
+    final problem = focus != null && _missing?.$1 == focus
+        ? _missing!.$2
+        : null;
+    return TextField(
+      controller: c,
+      focusNode: focus,
+      keyboardType: keyboard,
+      obscureText: hidden,
+      autocorrect: false,
+      enableSuggestions: false,
+      // Clears the problem, and swaps "Paste" for the eye.
+      onChanged: (_) => setState(() => _missing = null),
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        helperText: helper,
+        fillColor: fill,
+        suffixIcon: suffix == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.only(right: Gap.x4),
+                child: suffix,
+              ),
+        error: problem == null
+            ? null
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Gap.x7,
+                children: [
+                  const Icon(AppIcons.warning, size: 18),
+                  Expanded(
+                    child: Text(
+                      problem,
+                      style: context.text.bodySmall?.copyWith(
+                        color: Hue.obsidian,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+String _job(AppLocalizations l, AiJob j) => switch (j) {
+  AiJob.photo => l.jobPhoto,
+  AiJob.text => l.jobText,
+  AiJob.photoDecision => l.jobPhotoDecision,
+  AiJob.textDecision => l.jobTextDecision,
+  AiJob.summary => l.jobSummary,
+  AiJob.speech => l.jobSpeech,
+  AiJob.voice => l.jobVoice,
+};
+
+/// Why the check failed and what to do, right above the button.
+class _Refused extends StatelessWidget {
+  const _Refused(this.error, this.provider);
+
+  final Object error;
+  final String provider;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = AiException.from(error);
+    return Semantics(
+      liveRegion: true,
+      child: AskBox.problem(
+        [
+          context.l.aiError(e, provider),
+          // Nothing to add to a wrong key or a missing connection.
+          if (e.detail != null &&
+              e.kind != AiErrorKind.network &&
+              e.kind != AiErrorKind.auth)
+            e.detail!,
+        ].join('\n'),
+      ),
+    );
+  }
+}
+
+/// Something the user agrees to. The whole row answers a tap.
+class _Tick extends StatelessWidget {
+  const _Tick(this.text, {required this.on, required this.onTap});
+
+  final String text;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      checked: on,
+      child: Pressable(
+        color: Hue.bone,
+        borderRadius: Radii.card,
+        scale: 0.985,
+        onTap: () {
+          Feel.select();
+          onTap();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(Gap.x18),
+          child: Row(
+            spacing: Gap.x13,
+            children: [
+              _CheckMark(on: on),
+              Expanded(child: Text(text, style: context.text.titleMedium)),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

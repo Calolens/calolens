@@ -184,8 +184,7 @@ void main() {
       ],
     });
     await start(t, settings: const AppSettings(), http: http);
-    await see(t, find.text('Use Sarvam AI'));
-    await t.tap(find.text('Use Sarvam AI'));
+    await t.tap(find.text('Connect Sarvam AI'));
     await settle(t);
 
     final use = find.widgetWithText(FilledButton, 'Check key and use');
@@ -213,11 +212,93 @@ void main() {
     await t.tap(use);
     await settle(t);
     expect(secrets.values[apiKeyName('sarvam')], 'my-key');
+    // Straight to the diary, not back through the list of providers.
+    expect(find.text('kcal eaten today'), findsOneWidget);
     // The key is nowhere in the database.
     final saved = await finish(t, db.select(db.settings).get());
     for (final s in saved) {
       expect(s.value, isNot(contains('my-key')));
     }
+    await stop(t);
+  });
+
+  testWidgets('the first start takes one tap and needs no AI', (t) async {
+    await start(t, settings: const AppSettings());
+    await t.tap(find.text('Start my diary'));
+    await settle(t);
+    expect(find.bySemanticsLabel('Add a meal'), findsOneWidget);
+    expect(find.text('Start my diary'), findsNothing);
+    // It does not come back at the next start.
+    expect(await finish(t, db.select(db.settings).get()), isNotEmpty);
+    await stop(t);
+  });
+
+  testWidgets('the other providers are one step back from Sarvam', (t) async {
+    await start(t, settings: const AppSettings());
+    await t.tap(find.text('Connect Sarvam AI'));
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('Anthropic'), findsOneWidget);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('kcal eaten today'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('switch AI off and on, and remove its key with undo', (t) async {
+    final http = FakeAi({
+      'v2/models': [
+        {'data': <Object>[]},
+      ],
+    });
+    await start(t, http: http);
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.push('/ai/sarvam').ignore();
+    await settle(t);
+    for (final text in [
+      'I am 18 or older',
+      'I agree to send this data to Sarvam AI',
+    ]) {
+      await see(t, find.text(text));
+      await t.tap(find.text(text));
+      await settle(t);
+    }
+    // Without a key it says what is missing and sends nothing.
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    expect(find.text('Enter your API key.'), findsOneWidget);
+    expect(http.calls, 0);
+    await t.enterText(find.widgetWithText(TextField, 'API key'), 'my-key');
+    await settle(t);
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+
+    final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
+    String? inUse() => c.read(settingsProvider).providerId;
+    expect(inUse(), 'sarvam');
+    router.push('/ai').ignore();
+    await settle(t);
+    await t.tap(find.text('This phone only'));
+    await settle(t);
+    expect(inUse(), isNull);
+    // Its key and consent are saved, so one tap is enough.
+    await t.tap(find.text('Sarvam AI'));
+    await settle(t);
+    expect(inUse(), 'sarvam');
+
+    await t.tap(find.bySemanticsLabel('Sarvam AI settings'));
+    await settle(t);
+    await t.tap(find.text('Remove key and consent'));
+    await settle(t);
+    expect(secrets.values, isEmpty);
+    expect(inUse(), isNull);
+    final setups = await finish(t, c.read(providerSetupsProvider.future));
+    expect(setups[AiVendor.sarvam]!.consented, isFalse);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(secrets.values[apiKeyName('sarvam')], 'my-key');
+    expect(inUse(), 'sarvam');
     await stop(t);
   });
 
@@ -400,7 +481,15 @@ void main() {
   ) async {
     final semantics = t.ensureSemantics();
     await start(t);
-    for (final path in ['/', '/settings', '/speak', '/goal', '/ai/sarvam']) {
+    for (final path in [
+      '/',
+      '/settings',
+      '/speak',
+      '/goal',
+      '/ai',
+      '/ai/sarvam',
+      '/welcome',
+    ]) {
       GoRouter.of(t.element(find.byType(Scaffold).last)).go(path);
       await settle(t);
       await expectLater(t, meetsGuideline(androidTapTargetGuideline));
