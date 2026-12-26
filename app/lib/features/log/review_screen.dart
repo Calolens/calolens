@@ -26,6 +26,8 @@ import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import 'draft.dart';
 import 'review_questions.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/grow.dart';
 
 /// Check a new meal before saving it, or edit a saved one. The number comes
 /// first, then one question at a time, then every food in a calm row.
@@ -374,7 +376,7 @@ class _Total extends ConsumerWidget {
           [
             hide ? l.foodsInMeal(draft.items.length) : l.kcalInMeal,
             // A meal goes to the day that the Diary shows.
-            if (day != l.today) day,
+            if (day != l.today) l.dayInText(draft.loggedAt),
           ].join(', '),
           align: side ? TextAlign.start : TextAlign.center,
         ),
@@ -599,9 +601,9 @@ class _SaveBar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AnimatedSize(
-          duration: Motion.of(context, Motion.quick),
-          curve: Motion.curve,
+        Grow(
+          alignment: Alignment.center,
+          duration: Motion.quick,
           child: blocked == null
               ? const SizedBox(width: double.infinity)
               : Padding(
@@ -613,10 +615,9 @@ class _SaveBar extends StatelessWidget {
                 ),
         ),
         if (onDelete != null)
-          FilledButton.icon(
+          FilledButton(
             onPressed: onDelete,
-            icon: const Icon(AppIcons.delete),
-            label: Text(l.deleteMeal),
+            child: PillLabel(AppIcons.delete, l.deleteMeal),
           )
         else
           ActionPill(

@@ -18,6 +18,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../quick_match/quick_match_card.dart';
 import '../../widgets/choice_row.dart';
+import '../../widgets/pill_label.dart';
 
 /// Every choice of the app, the ones people change most at the top.
 class SettingsScreen extends ConsumerWidget {
@@ -306,10 +307,9 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
             SectionTitle(l.latestRequests),
             ..._list(runs),
             const SizedBox(height: Gap.x31),
-            OutlinedButton.icon(
+            OutlinedButton(
               onPressed: _clear,
-              icon: const Icon(AppIcons.delete),
-              label: Text(l.deleteHistory),
+              child: PillLabel(AppIcons.delete, l.deleteHistory),
             ),
             const SizedBox(height: Gap.x11),
           ],

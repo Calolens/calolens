@@ -18,6 +18,8 @@ import '../../widgets/surfaces.dart';
 import '../log/draft.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/grow.dart';
 
 final _resultsProvider = FutureProvider.autoDispose
     .family<List<FoodMatch>, String>((ref, q) {
@@ -300,10 +302,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ),
         ),
-        bottomNavigationBar: AnimatedSize(
-          duration: Motion.of(context, Motion.move),
-          curve: Motion.curve,
-          alignment: Alignment.topCenter,
+        bottomNavigationBar: Grow(
           child: _chosen.isEmpty
               ? const SizedBox(width: double.infinity)
               : _Tray(
@@ -464,10 +463,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       const SizedBox(height: Gap.x13),
       Text(l.noResultsBody, style: context.text.bodyMedium),
       const SizedBox(height: Gap.x26),
-      FilledButton.icon(
-        icon: const Icon(AppIcons.edit),
-        label: Text(l.addOwnFood, textAlign: TextAlign.center),
+      FilledButton(
         onPressed: _addOwn,
+        child: PillLabel(AppIcons.edit, l.addOwnFood),
       ),
     ]);
   }
@@ -662,10 +660,9 @@ class _Tray extends StatelessWidget {
       maxScaleFactor: 1.25,
       child: logs
           ? ActionPill(icon: AppIcons.add, label: name, onPressed: onDone)
-          : FilledButton.icon(
-              icon: const Icon(AppIcons.add),
-              label: Text(name),
+          : FilledButton(
               onPressed: onDone,
+              child: PillLabel(AppIcons.add, name),
             ),
     );
     return BottomAction(

@@ -15,6 +15,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/signed_line.dart';
 import 'backup.dart';
+import '../../widgets/grow.dart';
 
 /// Saves the diary to one locked file, or reads such a file back.
 class BackupScreen extends ConsumerStatefulWidget {
@@ -289,10 +290,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       _passField(onDone: _show ? _create : _againFocus.requestFocus),
       const SizedBox(height: Gap.x11),
       if (_passProblem == null) _LengthHint(_pass.text.length),
-      AnimatedSize(
-        duration: Motion.of(context, Motion.move),
-        curve: Motion.curve,
-        alignment: Alignment.topCenter,
+      Grow(
         // A passphrase that can be read needs no second try.
         child: _show
             ? const SizedBox(width: double.infinity)

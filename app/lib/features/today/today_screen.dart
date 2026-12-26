@@ -24,6 +24,8 @@ import '../log/draft.dart';
 import '../log/log_actions.dart';
 import 'calendar.dart';
 import 'week_strip.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/grow.dart';
 
 /// All that the page shows of one day.
 typedef _Loaded = ({
@@ -135,26 +137,22 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
       const SizedBox(height: Gap.x26),
-      AnimatedSize(
-        duration: Motion.of(context, Motion.move),
-        curve: Motion.curve,
-        alignment: Alignment.topCenter,
+      Grow(
         child: s.meals.isEmpty && s.before.isNotEmpty
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Gap.x26),
                 child: SizedBox(
                   width: double.infinity,
-                  child: OutlinedButton.icon(
+                  child: OutlinedButton(
                     style: smallPill,
-                    icon: const Icon(AppIcons.copy),
-                    label: Text(
+                    onPressed: () => _copy(s),
+                    child: PillLabel(
+                      AppIcons.copy,
                       l.copyPreviousDay(
                         s.before.length,
                         l.dayInText(addDays(s.day, -1)),
                       ),
-                      textAlign: TextAlign.center,
                     ),
-                    onPressed: () => _copy(s),
                   ),
                 ),
               )
@@ -308,6 +306,7 @@ class _SlotRowState extends ConsumerState<_SlotRow>
       return RowTile(
         icon: slotIcon(slot),
         title: l.slot(slot),
+        label: l.addTo(l.slot(slot).toLowerCase()),
         trailing: const PlusMark(Mark.plus),
         onTap: () => showLogActions(context, ref, slot),
       );
@@ -335,11 +334,10 @@ class _SlotRowState extends ConsumerState<_SlotRow>
         spacing: Gap.x7,
         children: [
           for (final m in meals) _MealRow(m, key: ValueKey(m.row.id)),
-          OutlinedButton.icon(
+          OutlinedButton(
             style: smallPill,
-            icon: const Icon(AppIcons.add),
-            label: Text(l.addTo(l.slot(slot).toLowerCase())),
             onPressed: () => showLogActions(context, ref, slot),
+            child: PillLabel(AppIcons.add, l.addTo(l.slot(slot).toLowerCase())),
           ),
         ],
       ),

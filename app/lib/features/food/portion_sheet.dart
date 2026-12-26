@@ -15,6 +15,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/whole_words.dart';
+import '../../widgets/pill_label.dart';
 import '../log/analyser.dart' show formatQuantity;
 
 /// Asks how much of [food] was eaten. Returns null when dismissed.
@@ -293,12 +294,11 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                             (AppIcons.delete, l.remove, widget.onRemove, null),
                           ])
                             if (run != null)
-                              OutlinedButton.icon(
+                              OutlinedButton(
                                 style: smallPill,
-                                icon: Icon(icon),
-                                label: Text(name),
                                 onPressed: () =>
                                     Navigator.pop(context, (run, amount)),
+                                child: PillLabel(icon, name),
                               ),
                         ],
                       ),

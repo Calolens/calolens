@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
@@ -60,35 +61,43 @@ class _CalendarState extends State<_Calendar> {
     final l = context.l, names = MaterialLocalizations.of(context);
     return Column(
       children: [
-        Row(
-          spacing: Gap.x9,
-          children: [
-            CircleButton(
-              icon: AppIcons.chevronLeft,
-              label: names.previousMonthTooltip,
-              onTap: () => _go(_page + 1),
-            ),
-            Expanded(
-              child: Semantics(
-                liveRegion: true,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    DateFormat(
-                      'MMMM y',
-                      l.localeName,
-                    ).format(DateTime(today.year, today.month - _page)),
-                    style: context.text.titleLarge,
+        // Wider by the unseen edge of the circles, which then stand on the
+        // margin.
+        LayoutBuilder(
+          builder: (context, box) => OverflowBox(
+            fit: OverflowBoxFit.deferToChild,
+            maxWidth: box.maxWidth + 2 * CircleButton.inset,
+            child: Row(
+              spacing: Gap.x9,
+              children: [
+                CircleButton(
+                  icon: AppIcons.chevronLeft,
+                  label: names.previousMonthTooltip,
+                  onTap: () => _go(_page + 1),
+                ),
+                Expanded(
+                  child: Semantics(
+                    liveRegion: true,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        DateFormat(
+                          'MMMM y',
+                          l.localeName,
+                        ).format(DateTime(today.year, today.month - _page)),
+                        style: context.text.titleLarge,
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                CircleButton(
+                  icon: AppIcons.chevronRight,
+                  label: names.nextMonthTooltip,
+                  onTap: _page == 0 ? null : () => _go(_page - 1),
+                ),
+              ],
             ),
-            CircleButton(
-              icon: AppIcons.chevronRight,
-              label: names.nextMonthTooltip,
-              onTap: _page == 0 ? null : () => _go(_page - 1),
-            ),
-          ],
+          ),
         ),
         const SizedBox(height: Gap.x13),
         MediaQuery.withClampedTextScaling(

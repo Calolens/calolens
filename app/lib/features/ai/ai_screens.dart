@@ -16,6 +16,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/pill_label.dart';
 
 /// Pick who finds foods, or keep everything on this phone. A provider that is
 /// already set up is chosen with one tap, any other opens its setup.
@@ -516,10 +517,12 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             ],
             if (setup.hasKey || setup.consented) ...[
               const SizedBox(height: Gap.x18),
-              OutlinedButton.icon(
+              OutlinedButton(
                 onPressed: _busy ? null : () => _remove(setup),
-                icon: const Icon(AppIcons.delete),
-                label: Text(_custom ? l.removeServer : l.removeKey),
+                child: PillLabel(
+                  AppIcons.delete,
+                  _custom ? l.removeServer : l.removeKey,
+                ),
               ),
             ],
           ],
@@ -561,11 +564,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             children: [
               Text(_dataNote(l, _v)),
               if (links != null)
-                OutlinedButton.icon(
+                OutlinedButton(
                   style: smallPill,
                   onPressed: () => _open(links.$2),
-                  icon: const Icon(AppIcons.external),
-                  label: Text(l.readPrivacyPolicy),
+                  child: PillLabel(AppIcons.external, l.readPrivacyPolicy),
                 ),
             ],
           ),
@@ -600,11 +602,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final l = context.l, links = _links[_v];
     final getKey = links == null
         ? null
-        : OutlinedButton.icon(
+        : OutlinedButton(
             style: smallPill,
             onPressed: () => _open(links.$1),
-            icon: const Icon(AppIcons.external),
-            label: Text(l.getKey),
+            child: PillLabel(AppIcons.external, l.getKey),
           );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import 'quick_match.dart';
+import '../../widgets/pill_label.dart';
 
 /// Explains Quick match and downloads or removes its model.
 class QuickMatchCard extends ConsumerStatefulWidget {
@@ -67,11 +68,11 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
                     DownloadProblem.damaged => l.quickMatchDamaged,
                   },
                   actions: [
-                    FilledButton.icon(
+                    FilledButton(
                       style: pill,
                       onPressed: model.download,
-                      icon: const Icon(AppIcons.download),
-                      label: Text(
+                      child: PillLabel(
+                        AppIcons.download,
                         problem == DownloadProblem.damaged
                             ? l.downloadSize(mb)
                             : l.continueDownload,
@@ -92,10 +93,9 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
             ],
             QuickMatchAbsent() => [
               Text(l.quickMatchAskBody, style: context.text.bodySmall),
-              OutlinedButton.icon(
+              OutlinedButton(
                 onPressed: model.download,
-                icon: const Icon(AppIcons.download),
-                label: Text(l.downloadSize(mb)),
+                child: PillLabel(AppIcons.download, l.downloadSize(mb)),
               ),
             ],
             QuickMatchLoading(:final progress) => [
@@ -104,7 +104,7 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
               OutlinedButton(onPressed: model.cancel, child: Text(l.cancel)),
             ],
             QuickMatchReady() => [
-              OutlinedButton.icon(
+              OutlinedButton(
                 onPressed: () async {
                   if (await confirm(
                     context,
@@ -115,8 +115,7 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
                     await model.remove();
                   }
                 },
-                icon: const Icon(AppIcons.delete),
-                label: Text(l.quickMatchRemove(mb)),
+                child: PillLabel(AppIcons.delete, l.quickMatchRemove(mb)),
               ),
             ],
           },

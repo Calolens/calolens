@@ -12,6 +12,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
+import '../../widgets/grow.dart';
 
 /// Names the last of the user's own foods that was saved, deleted or brought
 /// back, so that an open list of foods loads again.
@@ -781,11 +782,9 @@ class _Fold extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => AnimatedSize(
-    duration: Motion.of(context, Motion.quick),
-    curve: Motion.curve,
-    alignment: Alignment.topCenter,
-    clipBehavior: Clip.none,
+  Widget build(BuildContext context) => Grow(
+    duration: Motion.quick,
+    clip: Clip.none,
     child: open ? child : const SizedBox(width: double.infinity),
   );
 }

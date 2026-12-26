@@ -9,11 +9,11 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import 'draft.dart';
+import '../../widgets/grow.dart';
 
 /// The ways to log a meal. Names are also route names.
 enum LogWay { speak, photo, search, barcode }
@@ -22,12 +22,6 @@ enum LogWay { speak, photo, search, barcode }
 final recentFoodsProvider = FutureProvider.autoDispose<List<RecentFood>>(
   (ref) => ref.watch(foodsProvider).recent(),
 );
-
-extension DayInText on AppLocalizations {
-  /// "yesterday" or "Tue 22 Dec", inside a sentence.
-  String dayInText(DateTime d) =>
-      day(d) == yesterday ? yesterday.toLowerCase() : day(d);
-}
 
 /// Every way to add to a meal: speak, photo, search, scan, or one tap on a
 /// food eaten before.
@@ -48,7 +42,7 @@ Future<void> showLogActions(
     title: switch (l.day(day)) {
       final d when d == l.today => l.whatDidYouEat,
       final d when d == l.yesterday => l.whatDidYouEatYesterday,
-      final d => l.whatDidYouEatOn(d),
+      _ => l.whatDidYouEatOn(l.dayInText(day)),
     },
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -195,10 +189,8 @@ class _AddAgain extends ConsumerWidget {
     // As many as fit without scrolling.
     final rows = MediaQuery.sizeOf(context).height > 820 ? 4 : 3;
     // The sheet grows when the foods arrive, in place of a jump.
-    return AnimatedSize(
-      duration: Motion.of(context, Motion.quick),
-      curve: Motion.curve,
-      alignment: Alignment.topCenter,
+    return Grow(
+      duration: Motion.quick,
       child: recent.isEmpty
           ? const SizedBox(width: double.infinity)
           : Column(
@@ -250,7 +242,7 @@ Future<void> _saveNow(
   List<DraftItem> items,
 ) async {
   final diary = ref.read(diaryProvider), l = context.l;
-  final day = ref.read(selectedDayProvider), isToday = l.day(day) == l.today;
+  final day = ref.read(selectedDayProvider);
   final draft = MealDraft.empty(day, slot).copyWith(items: items);
   await diary.save(draft.toMeal());
   Feel.success();
@@ -258,10 +250,8 @@ Future<void> _saveNow(
   showMessage(
     context,
     switch (items) {
-      [final i] when isToday => l.added(i.food!.title),
-      [final i] => l.addedToDay(i.food!.title, l.dayInText(day)),
-      _ when isToday => l.addedMany(items.length),
-      _ => l.addedManyToDay(items.length, l.dayInText(day)),
+      [final i] => l.added(i.food!.title),
+      _ => l.addedMany(items.length),
     },
     action: SnackBarAction(
       label: l.undo,

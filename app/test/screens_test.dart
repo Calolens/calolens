@@ -236,7 +236,7 @@ void main() {
 
   testWidgets('type a meal offline, check it, save it', (t) async {
     await start(t);
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     await t.tap(find.text('Say or type'));
     await settle(t);
@@ -263,7 +263,7 @@ void main() {
     t,
   ) async {
     await start(t);
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     await t.tap(find.text('Say or type'));
     await settle(t);
@@ -566,7 +566,7 @@ void main() {
     await start(t, settings: const AppSettings());
     await t.tap(find.text('Start my diary'));
     await settle(t);
-    expect(find.bySemanticsLabel('Add a meal'), findsOneWidget);
+    expect(find.bySemanticsLabel('Log a meal'), findsOneWidget);
     expect(find.text('Start my diary'), findsNothing);
     // It does not come back at the next start.
     expect(await finish(t, db.select(db.settings).get()), isNotEmpty);
@@ -724,7 +724,7 @@ void main() {
 
   testWidgets('add several foods from search without leaving it', (t) async {
     await start(t);
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     await t.tap(find.text('Search'));
     await settle(t);
@@ -748,7 +748,7 @@ void main() {
     expect(await finish(t, db.select(db.mealEntries).get()), hasLength(2));
 
     // One tap adds the same food again.
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     expect(find.text('Add again'), findsOneWidget);
     await t.tap(find.textContaining('dli').last);
@@ -792,7 +792,7 @@ void main() {
     t,
   ) async {
     await start(t);
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     await t.tap(find.text('Search'));
     await settle(t);
@@ -1011,7 +1011,7 @@ void main() {
 
   testWidgets('swipe a meal away and undo', (t) async {
     await start(t);
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     await t.tap(find.text('Search'));
     await settle(t);
@@ -1266,7 +1266,7 @@ void main() {
       for (final tab in ['Diary', 'Trends', 'Settings']) {
         expect(size(tab), greaterThanOrEqualTo(least), reason: '$tab $width');
       }
-      await t.tap(find.bySemanticsLabel('Add a meal'));
+      await t.tap(find.bySemanticsLabel('Log a meal'));
       await settle(t);
       for (final meal in ['Breakfast', 'Lunch', 'Snack', 'Dinner']) {
         expect(size(meal), greaterThanOrEqualTo(least), reason: '$meal $width');
@@ -1334,7 +1334,9 @@ void main() {
         .read(selectedDayProvider.notifier)
         .set(addDays(now, -3));
     await settle(t);
-    final name = DateFormat('EEE d MMM').format(addDays(now, -3));
+    final name = DateFormat('EEE d MMM')
+        .format(addDays(now, -3))
+        .replaceAll(' ', '\u00a0');
 
     Future<List<String>> addAgain() async {
       final row = find.widgetWithText(RowTile, 'Idli').hitTestable();
@@ -1349,7 +1351,7 @@ void main() {
     }
 
     // The first idli makes it one of the recent foods.
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     expect(find.text('What did you eat on $name?'), findsOneWidget);
     await t.tap(find.text('Search'));
@@ -1360,11 +1362,11 @@ void main() {
     await settle(t);
     await t.tap(find.textContaining('Add to '));
     await settle(t);
-    expect(find.text('Idli added to $name'), findsOneWidget);
+    expect(find.text('Idli added'), findsOneWidget);
 
     await t.tap(find.text('Trends'));
     await settle(t);
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     expect(find.text('What did you eat?'), findsOneWidget);
     expect(await addAgain(), [dayKey(addDays(now, -3)), dayKey(now)]);
@@ -1701,7 +1703,7 @@ void main() {
   testWidgets('the add sheet fits a small phone with large text', (t) async {
     final semantics = t.ensureSemantics();
     await start(t, textScale: 1.6, size: const Size(320, 640));
-    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     expect(t.takeException(), isNull);
     for (final way in ['Say or type', 'Photo', 'Search', 'Barcode']) {

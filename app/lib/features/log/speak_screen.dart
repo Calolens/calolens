@@ -24,6 +24,7 @@ import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
+import '../../widgets/grow.dart';
 
 /// The longest recording Sarvam accepts in one request.
 const maxRecording = Duration(seconds: 29);
@@ -326,10 +327,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 padding: EdgeInsets.only(bottom: problem == null ? 0 : Gap.x13),
                 child: problem,
               ),
-              AnimatedSize(
-                duration: Motion.of(context, Motion.move),
-                curve: Motion.curve,
-                alignment: Alignment.topCenter,
+              Grow(
                 child: !small
                     ? _Talk(
                         step: _step,

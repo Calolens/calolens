@@ -95,7 +95,7 @@ Vivid green (`#05c92f`) pill with black text, 35px radius, 18px vertical padding
 
 **Role:** Main action of a page that does not log a meal, and supporting action elsewhere. `FilledButton`
 
-Solid carbon (`#0f0f0f`) pill, 35px radius, white text at 18px weight 500 (14px where space is short), 14 to 18px vertical and 18 to 26px horizontal padding. Use it as a supporting action when green is already present on the page. A label that needs two lines is centred, in every pill.
+Solid carbon (`#0f0f0f`) pill, 35px radius, white text at 18px weight 500 (14px where space is short), 14 to 18px vertical and 18 to 26px horizontal padding. Use it as a supporting action when green is already present on the page. A label that needs two lines is centred and drops its sign, in every pill. `PillLabel` does this.
 
 ### Ghost Pill
 
@@ -197,7 +197,7 @@ Paper White, 1px carbon border, 35px radius, 26px padding on every side at every
 
 **Role:** Two to five short choices that are all visible. `Segments`
 
-Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill. After that a name takes a second line rather than get much smaller. No name is ever smaller than 13px.
+Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill, whose corners then follow the thumb with 4px around it. After that a name takes a second line rather than get much smaller. No name is ever smaller than 13px.
 
 ### Choice Chip
 
@@ -239,7 +239,7 @@ The card slides over one Obsidian card of the same size with a white bin on the 
 
 **Role:** Something went wrong and there is a way on. `AskBox.problem`
 
-Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both. When a whole page is about the problem, the pills stand at the bottom in reach of a thumb. Trying again shows that it is trying, and a second failure says something new.
+Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both. When a whole page is about the problem, the pills stand at the bottom in reach of a thumb. Trying again shows that it is trying, and a second failure says something new: how many times it was tried.
 
 ### Camera and Voice
 
@@ -339,7 +339,7 @@ The look is loud, the behaviour is calm.
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
-- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Nothing moves when the phone asks for less motion
+- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference

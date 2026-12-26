@@ -8,6 +8,7 @@ import '../../core/phone_settings.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/pill_label.dart';
 
 /// One way out of a problem.
 typedef WayOut = ({IconData icon, String label, VoidCallback onTap});
@@ -90,18 +91,16 @@ class ProblemCard extends StatelessWidget {
                 children: [
                   for (final (i, s) in steps.indexed)
                     if (i == 0)
-                      FilledButton.icon(
+                      FilledButton(
                         style: _pill,
                         onPressed: s.onTap,
-                        icon: Icon(s.icon),
-                        label: Text(s.label),
+                        child: PillLabel(s.icon, s.label),
                       )
                     else
-                      OutlinedButton.icon(
+                      OutlinedButton(
                         style: _pill,
                         onPressed: s.onTap,
-                        icon: Icon(s.icon),
-                        label: Text(s.label),
+                        child: PillLabel(s.icon, s.label),
                       ),
                 ],
               ),

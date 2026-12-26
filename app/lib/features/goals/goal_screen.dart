@@ -17,6 +17,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
+import '../../widgets/grow.dart';
 
 /// Age, height, sex, activity and aim of the last goal, so that nobody has to
 /// type them again to change one of them. The weight is in the diary.
@@ -423,10 +424,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                       tooYoung: _tooYoung,
                     ),
                     if (_manual) ..._ownNumber() else ..._questions(),
-                    AnimatedSize(
-                      duration: Motion.of(context, Motion.move),
-                      curve: Motion.curve,
-                      alignment: Alignment.topCenter,
+                    Grow(
                       child: _tooYoung || example || g.warnings.isEmpty
                           ? const SizedBox(width: double.infinity)
                           : Padding(
@@ -867,10 +865,7 @@ class _AimPicker extends StatelessWidget {
                 : GoalPace.maintain,
           ),
         ),
-        AnimatedSize(
-          duration: Motion.of(context, Motion.move),
-          curve: Motion.curve,
-          alignment: Alignment.topCenter,
+        Grow(
           child: speeds.isEmpty
               ? const SizedBox(width: double.infinity)
               : Padding(

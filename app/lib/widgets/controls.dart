@@ -10,6 +10,8 @@ import '../core/text.dart';
 import '../core/theme.dart';
 import 'surfaces.dart';
 import 'whole_words.dart';
+import 'grow.dart';
+import 'pill_label.dart';
 
 /// A round icon button. The touch area is always 48 wide and high.
 class CircleButton extends StatelessWidget {
@@ -191,9 +193,12 @@ class Segments<T> extends StatelessWidget {
       double place(int i, int of) => of == 1 ? 0 : -1 + 2 * i / (of - 1);
       return Container(
         height: height * down,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: Hue.bone,
-          borderRadius: Radii.button,
+          // In two rows the corners still follow the thumb.
+          borderRadius: BorderRadius.circular(
+            math.min(Radii.button.topLeft.x, height / 2),
+          ),
         ),
         child: Stack(
           children: [
@@ -468,10 +473,7 @@ Future<T?> showAppSheet<T>(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.only(
-                left: Gap.x26,
-                right: Gap.x26 - (action == null ? 0 : CircleButton.inset),
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: Gap.x26),
               child: Row(
                 children: [
                   Expanded(
@@ -539,26 +541,11 @@ class ActionPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
-    // More would push the sign away from its word.
     maxScaleFactor: 1.3,
     child: FilledButton(
       style: limePill,
       onPressed: busy ? null : onPressed,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: Gap.x9,
-        children: [
-          if (busy)
-            const SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          else if (icon != null)
-            Icon(icon),
-          Flexible(child: Text(label)),
-        ],
-      ),
+      child: PillLabel(icon, label, busy: busy),
     ),
   );
 }
@@ -578,11 +565,16 @@ class RowTile extends StatelessWidget {
     this.color = Hue.bone,
     this.isButton = true,
     this.roomy = false,
+    this.label,
   });
 
   final String title;
   final IconData? icon;
   final String? note;
+
+  /// What a screen reader says when the title alone does not tell what a tap
+  /// does.
+  final String? label;
 
   /// What stands at the end. A row that opens a page shows an arrow by itself.
   final Widget? trailing;
@@ -598,7 +590,13 @@ class RowTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => onTap != null && isButton
-      ? Semantics(button: true, child: _row(context))
+      ? Semantics(
+          button: true,
+          label: label,
+          excludeSemantics: label != null,
+          onTap: label == null ? null : onTap,
+          child: _row(context),
+        )
       : _row(context);
 
   Widget _row(BuildContext context) => Pressable(
@@ -737,10 +735,7 @@ class AccordionRow extends StatelessWidget {
             ),
           ),
         ),
-        AnimatedSize(
-          duration: Motion.of(context, Motion.move),
-          curve: Motion.curve,
-          alignment: Alignment.topCenter,
+        Grow(
           child: open
               ? Padding(
                   padding: const EdgeInsets.fromLTRB(

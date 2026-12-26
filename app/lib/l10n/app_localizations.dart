@@ -1915,12 +1915,6 @@ abstract class AppLocalizations {
   /// **'The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary.'**
   String get startOverBody;
 
-  /// No description provided for @addMeal.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a meal'**
-  String get addMeal;
-
   /// No description provided for @addAgain.
   ///
   /// In en, this message translates to:
@@ -3895,23 +3889,17 @@ abstract class AppLocalizations {
   /// **'What did you eat on {day}?'**
   String whatDidYouEatOn(String day);
 
-  /// No description provided for @addedToDay.
-  ///
-  /// In en, this message translates to:
-  /// **'{food} added to {day}'**
-  String addedToDay(String food, String day);
-
-  /// No description provided for @addedManyToDay.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 food added to {day}} other{{count} foods added to {day}}}'**
-  String addedManyToDay(int count, String day);
-
   /// No description provided for @foodChanged.
   ///
   /// In en, this message translates to:
   /// **'{food} changed'**
   String foodChanged(String food);
+
+  /// No description provided for @triedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Tried {count} times.'**
+  String triedTimes(int count);
 }
 
 class _AppLocalizationsDelegate

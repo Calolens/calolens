@@ -17,6 +17,8 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/surfaces.dart';
 import 'summary.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/grow.dart';
 
 /// Shown after saving: the meal's number, what is left of the day and a short
 /// summary.
@@ -272,10 +274,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     return [
       if (writes && (s == null || s.byAi || s.error != null)) ...[
         const SizedBox(height: Gap.x42),
-        AnimatedSize(
-          duration: Motion.of(context, Motion.move),
-          curve: Motion.curve,
-          alignment: Alignment.topCenter,
+        Grow(
           child: s?.error != null
               ? _problem(
                   s!.error!,
@@ -315,16 +314,16 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             ),
           )
         else
-          OutlinedButton.icon(
+          OutlinedButton(
             onPressed: _voice == _Voice.preparing ? null : _speak,
-            icon: Icon(
+            child: PillLabel(
               _voice == _Voice.playing ? AppIcons.stop : AppIcons.speaker,
+              switch (_voice) {
+                _Voice.off => l.readAloud,
+                _Voice.preparing => l.preparingVoice,
+                _Voice.playing => l.stopReading,
+              },
             ),
-            label: Text(switch (_voice) {
-              _Voice.off => l.readAloud,
-              _Voice.preparing => l.preparingVoice,
-              _Voice.playing => l.stopReading,
-            }),
           ),
       ],
     ];

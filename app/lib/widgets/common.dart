@@ -11,6 +11,7 @@ import 'controls.dart';
 import 'signed_line.dart';
 import 'surfaces.dart';
 import 'whole_words.dart';
+import 'grow.dart';
 
 /// Page padding that also keeps lines readable on tablets.
 class PageBody extends StatelessWidget {
@@ -288,11 +289,8 @@ class Display extends StatelessWidget {
   Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
     child: value == null
         ? _fit(Text(text, maxLines: 1, style: context.text.displayLarge))
-        : AnimatedSize(
-            duration: Motion.of(context, Motion.move),
-            curve: Motion.curve,
-            alignment: Alignment.topCenter,
-            clipBehavior: Clip.none,
+        : Grow(
+            clip: Clip.none,
             child: Builder(builder: _number),
           ),
   );

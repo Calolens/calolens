@@ -698,7 +698,6 @@
   "startOver": "Start a new diary",
   "startOverTitle": "Start a new diary?",
   "startOverBody": "The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary.",
-  "addMeal": "Add a meal",
   "addAgain": "Add again",
   "addedMany": "{count, plural, =1{1 food added} other{{count} foods added}}",
   "@addedMany": {
@@ -1772,33 +1771,19 @@
       }
     }
   },
-  "addedToDay": "{food} added to {day}",
-  "@addedToDay": {
-    "placeholders": {
-      "food": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "addedManyToDay": "{count, plural, =1{1 food added to {day}} other{{count} foods added to {day}}}",
-  "@addedManyToDay": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "foodChanged": "{food} changed",
   "@foodChanged": {
     "placeholders": {
       "food": {
         "type": "String"
+      }
+    }
+  },
+  "triedTimes": "Tried {count} times.",
+  "@triedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   }

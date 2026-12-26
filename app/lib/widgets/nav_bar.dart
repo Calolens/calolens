@@ -47,7 +47,7 @@ class NavBar extends StatelessWidget {
                 children: [
                   Expanded(child: _tabs(context)),
                   Semantics(
-                    label: context.l.addMeal,
+                    label: context.l.logMeal,
                     button: true,
                     excludeSemantics: true,
                     onTap: onAdd,

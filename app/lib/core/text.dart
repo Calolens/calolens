@@ -88,6 +88,10 @@ extension Labels on AppLocalizations {
         AiErrorKind.cancelled => errorCancelled,
       };
 
+  /// A second failed try says so, or nothing would seem to have happened.
+  String again(int tries, String problem) =>
+      tries < 2 ? problem : '${triedTimes(tries)} $problem';
+
   String day(DateTime d) {
     final now = DateTime.now();
     final key = dayKey(d);
@@ -95,6 +99,12 @@ extension Labels on AppLocalizations {
     if (key == dayKey(addDays(now, -1))) return yesterday;
     return DateFormat('EEE d MMM', localeName).format(d);
   }
+
+  /// "yesterday" or "Tue 22 Dec", inside a sentence. A date is never broken
+  /// over two lines.
+  String dayInText(DateTime d) => day(d) == yesterday
+      ? yesterday.toLowerCase()
+      : day(d).replaceAll(' ', '\u00a0');
 
   /// The narrow space that newer date data puts before "AM" is too thin to
   /// read, so a normal one is used.

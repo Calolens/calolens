@@ -19,6 +19,7 @@ import '../../widgets/whole_words.dart';
 import '../food/custom_food_screen.dart';
 import 'analyser.dart';
 import 'draft.dart';
+import '../../widgets/grow.dart';
 
 /// The search page for another food in place of [item].
 String searchFor(DraftItem item) => Uri(
@@ -165,12 +166,9 @@ class _QuestionDeckState extends State<QuestionDeck> {
   @override
   Widget build(BuildContext context) {
     final open = _questions(widget.items);
-    return AnimatedSize(
-      duration: Motion.of(context, Motion.move),
-      curve: Motion.curve,
-      alignment: Alignment.topCenter,
+    return Grow(
       // Notes leave over the edge of the phone.
-      clipBehavior: Clip.none,
+      clip: Clip.none,
       child: open.isEmpty
           ? const SizedBox(width: double.infinity)
           : Padding(

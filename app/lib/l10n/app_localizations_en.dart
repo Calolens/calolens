@@ -1169,9 +1169,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The old diary is set aside, not deleted, but the app can no longer read it. If you have a backup file, you can restore it into the new diary.';
 
   @override
-  String get addMeal => 'Add a meal';
-
-  @override
   String get addAgain => 'Add again';
 
   @override
@@ -2455,23 +2452,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String addedToDay(String food, String day) {
-    return '$food added to $day';
-  }
-
-  @override
-  String addedManyToDay(int count, String day) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count foods added to $day',
-      one: '1 food added to $day',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String foodChanged(String food) {
     return '$food changed';
+  }
+
+  @override
+  String triedTimes(int count) {
+    return 'Tried $count times.';
   }
 }

@@ -28,6 +28,7 @@ import 'ai_failure.dart';
 import 'analyser.dart';
 import 'draft.dart';
 import 'photo_prep.dart';
+import '../../widgets/pill_label.dart';
 
 /// Takes or imports a photo, then names the food with AI or with Quick match.
 class PhotoScreen extends ConsumerStatefulWidget {
@@ -252,15 +253,13 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     final gallery = _busy ? null : () => _pick(ImageSource.gallery);
     final steps = _steps(ai, quick, found);
     final problem = _problemCard(ai, quick, steps);
-    final takePhoto = FilledButton.icon(
+    final takePhoto = FilledButton(
       onPressed: camera,
-      icon: const Icon(AppIcons.camera),
-      label: Text(l.camera),
+      child: PillLabel(AppIcons.camera, l.camera),
     );
-    final choosePhoto = OutlinedButton.icon(
+    final choosePhoto = OutlinedButton(
       onPressed: gallery,
-      icon: const Icon(AppIcons.gallery),
-      label: Text(l.gallery),
+      child: PillLabel(AppIcons.gallery, l.gallery),
     );
     return AppPage(
       title: l.photoTitle,
@@ -277,18 +276,16 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
           ? switch (_trouble) {
               // The card already offers the one that failed.
               _Trouble.cameraDenied || _Trouble.camera => choosePhoto,
-              _Trouble.gallery => OutlinedButton.icon(
+              _Trouble.gallery => OutlinedButton(
                 onPressed: camera,
-                icon: const Icon(AppIcons.camera),
-                label: Text(l.camera),
+                child: PillLabel(AppIcons.camera, l.camera),
               ),
               _ => TwoPills(takePhoto, choosePhoto),
             }
           : found.isNotEmpty
-          ? OutlinedButton.icon(
+          ? OutlinedButton(
               onPressed: _busy ? null : _search,
-              icon: const Icon(AppIcons.search),
-              label: Text(l.noneOfThese),
+              child: PillLabel(AppIcons.search, l.noneOfThese),
             )
           : _error != null || steps.isNotEmpty
           ? null
@@ -297,10 +294,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
               onPressed: _busy ? null : () => _analyse(ai),
               child: BusyLabel(l.findFoods, busy: _busy),
             )
-          : FilledButton.icon(
+          : FilledButton(
               onPressed: _busy ? null : _search,
-              icon: const Icon(AppIcons.search),
-              label: Text(l.searchTheFood),
+              child: PillLabel(AppIcons.search, l.searchTheFood),
             ),
       body: PageBody(
         key: _page,
@@ -338,10 +334,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             if (ai != null)
               Padding(
                 padding: const EdgeInsets.only(top: Gap.x13),
-                child: OutlinedButton.icon(
+                child: OutlinedButton(
                   onPressed: _busy ? null : () => _analyse(ai),
-                  icon: const Icon(AppIcons.sparkle),
-                  label: Text(l.photoAsk(ai.name)),
+                  child: PillLabel(AppIcons.sparkle, l.photoAsk(ai.name)),
                 ),
               ),
           ] else if (photo != null && ai != null) ...[
@@ -360,10 +355,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             ),
             if (quick is QuickMatchReady && problem == null && !_busy) ...[
               const SizedBox(height: Gap.x13),
-              OutlinedButton.icon(
+              OutlinedButton(
                 onPressed: _suggestNow,
-                icon: const Icon(AppIcons.phone),
-                label: Text(l.quickMatchUse),
+                child: PillLabel(AppIcons.phone, l.quickMatchUse),
               ),
             ],
           ],
