@@ -1,32 +1,53 @@
-import 'dart:math' as math;
-
-import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/services.dart';
+import 'package:drift/drift.dart' show ComparableExpr;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
-import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
+import '../log/log_actions.dart';
+import 'charts.dart';
+import 'insights.dart';
+import 'weight_card.dart';
+
+/// Twice the longest period, so that another period needs no loading and each
+/// one can be compared with the one before.
+const _reach = 60;
 
 final _totalsProvider = StreamProvider.autoDispose
-    .family<Map<String, Nutrients>, (DateTime, DateTime)>(
-      (ref, r) => ref.watch(diaryProvider).watchTotals(r.$1, r.$2),
-    );
-final _weightsProvider = StreamProvider.autoDispose
-    .family<List<BodyMetricRow>, DateTime>(
-      (ref, from) => ref.watch(diaryProvider).watchWeights(from),
+    .family<Map<String, Nutrients>, DateTime>(
+      (ref, today) =>
+          ref.watch(diaryProvider).watchTotals(addDays(today, -_reach), today),
     );
 
+/// The meals of each day, without what was in them.
+final _mealsProvider = StreamProvider.autoDispose
+    .family<Map<String, List<MealSlot>>, DateTime>((ref, today) {
+      final db = ref.watch(databaseProvider);
+      final rows = db.select(db.meals)
+        ..where(
+          (t) => t.day.isBiggerOrEqualValue(dayKey(addDays(today, -_reach))),
+        );
+      return rows.watch().map((all) {
+        final days = <String, List<MealSlot>>{};
+        for (final m in all) {
+          (days[m.day] ??= []).add(MealSlot.parse(m.slot));
+        }
+        return days;
+      });
+    });
+
+/// The last 7 or 30 days: one number, what it means, what stands out, and
+/// then the days themselves.
 class TrendsScreen extends ConsumerStatefulWidget {
   const TrendsScreen({super.key});
 
@@ -35,431 +56,662 @@ class TrendsScreen extends ConsumerStatefulWidget {
 }
 
 class _TrendsScreenState extends ConsumerState<TrendsScreen> {
-  int _days = 7;
+  int _length = 7;
+
+  void _show(int length) => setState(() => _length = length);
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final from = addDays(today, 1 - _days);
-    final totals =
-        ref.watch(_totalsProvider((from, today))).value ??
-        const <String, Nutrients>{};
-    final goal = ref.watch(goalProvider(today)).value;
+    final today = DateUtils.dateOnly(DateTime.now());
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
-    final days = [for (var i = 0; i < _days; i++) addDays(from, i)];
-    final logged = totals.length;
-    final sum = sumNutrients(totals.values);
-
     return Scaffold(
       body: SafeArea(
         bottom: false,
         child: PageBody(
           children: [
-            LargeTitle(l.trends),
-            Segments<int>(
-              options: [(7, l.lastDays(7)), (30, l.lastDays(30))],
-              value: _days,
-              onChanged: (v) => setState(() => _days = v),
-            ),
-            const SizedBox(height: 16),
-            if (logged == 0)
-              PaperCard(
-                child: Row(
-                  spacing: 14,
-                  children: [
-                    const IconDisc(AppIcons.trends),
-                    Expanded(
-                      child: Text(
-                        l.trendsEmpty,
-                        style: context.text.bodyMedium,
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            else if (hide)
-              PaperCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 6,
-                  children: [
-                    Text(l.daysLoggedTitle, style: context.text.bodySmall),
-                    Text(
-                      l.daysLogged(logged, _days),
-                      style: context.text.titleLarge,
-                    ),
-                  ],
-                ),
-              )
+            _Header(_length, _show),
+            const SizedBox(height: Gap.x31),
+            if (hide)
+              ..._without(ref.watch(_mealsProvider(today)), today)
             else ...[
-              PaperCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(l.energyByDay, style: context.text.bodySmall),
-                    const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: FittedBox(
-                        child: CountTo(
-                          sum.kcal / logged,
-                          format: (v) => l.averageKcal(fmt(v)),
-                          style: context.text.headlineSmall,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l.daysLogged(logged, _days),
-                      style: context.text.bodySmall,
-                    ),
-                    const SizedBox(height: 20),
-                    _EnergyChart(days: days, totals: totals, goal: goal?.kcal),
-                  ],
-                ),
+              ..._with(
+                ref.watch(_totalsProvider(today)),
+                ref.watch(goalProvider(today)),
+                today,
               ),
-              const SizedBox(height: 12),
-              PaperCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
-                  children: [
-                    Text(l.averagePerDay, style: context.text.bodySmall),
-                    MacroRow(
-                      sum.scale(1 / logged),
-                      goal: goal == null
-                          ? null
-                          : (goal.protein, goal.carbs, goal.fat),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-            if (!hide) ...[
-              const SizedBox(height: 12),
-              PaperCard(
-                child: _Weight(from: from, today: today, days: _days),
-              ),
+              SectionTitle(context.l.weight),
+              WeightCard(today: today, length: _length),
             ],
           ],
         ),
       ),
     );
   }
+
+  List<Widget> _with(
+    AsyncValue<Map<String, Nutrients>> totals,
+    AsyncValue<GoalRow?> goal,
+    DateTime today,
+  ) {
+    final l = context.l;
+    final data = totals.value, g = goal.value;
+    // Together with the goal, so that nothing on the page changes its mind.
+    if (data == null || goal.isLoading && !goal.hasValue) {
+      return _waiting(totals, () => ref.invalidate(_totalsProvider(today)));
+    }
+    final p = Period(
+      data,
+      today: today,
+      length: _length,
+      goalKcal: g?.kcal,
+      goalProtein: g?.protein,
+    );
+    if (p.logged.isEmpty) return _nothing(data.keys, today);
+    final missing = enoughDays - p.counted.length;
+    return [
+      MergeSemantics(
+        child: Column(
+          children: [
+            Eyebrow(
+              p.onlyToday
+                  ? l.trendsTodayOnly
+                  : p.counted.length == 1
+                  ? l.trendsOneDay(_name(p.counted.single))
+                  : l.trendsAverage,
+            ),
+            const SizedBox(height: Gap.x18),
+            Display.number(p.average.kcal, format: fmt),
+            const SizedBox(height: Gap.x18),
+            if (_meaning(p) case final String words)
+              Text(
+                words,
+                textAlign: TextAlign.center,
+                style: context.text.titleLarge,
+              ),
+            if (!p.onlyToday)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.x7),
+                child: Text(
+                  [
+                    l.fromFullDays(p.counted.length),
+                    if (p.logged.last == today) l.todayLater,
+                  ].join(' '),
+                  textAlign: TextAlign.center,
+                  style: context.text.bodySmall,
+                ),
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: Gap.x26),
+      if (p.facts.isNotEmpty)
+        _Facts([for (final f in p.facts) _words(f, p)])
+      else if (!p.onlyToday)
+        Text(
+          l.factsSoon(missing),
+          textAlign: TextAlign.center,
+          style: context.text.bodyMedium,
+        ),
+      if (g == null && goal.hasValue)
+        Padding(
+          padding: EdgeInsets.only(top: p.onlyToday ? 0 : Gap.x18),
+          child: RowTile(
+            icon: AppIcons.goal,
+            title: l.setGoal,
+            note: l.setGoalNote,
+            onTap: () => context.push('/goal'),
+          ),
+        ),
+      const SizedBox(height: Gap.x26),
+      _DaysCard(
+        days: p.days,
+        values: [for (final d in p.days) p.kcal(d)],
+        format: (v) => l.kcal(fmt(v)),
+        line: g != null
+            ? (l.goalWord, g.kcal)
+            : p.counted.length >= enoughDays
+            ? (l.averageWord, p.average.kcal)
+            : null,
+      ),
+      SectionTitle(
+        p.onlyToday
+            ? l.todaySoFar
+            : p.counted.length == 1
+            ? _name(p.counted.single)
+            : l.averageDay,
+      ),
+      MacroRow(p.average, goal: g == null ? null : (g.protein, g.carbs, g.fat)),
+      if (g == null)
+        Padding(
+          padding: const EdgeInsets.only(top: Gap.x9),
+          child: Text(l.macroShare, style: context.text.bodySmall),
+        ),
+    ];
+  }
+
+  /// A weekday is clear within a week. A longer period needs the date.
+  String _name(DateTime d) => DateFormat(
+    _length > 7 ? 'EEE d MMM' : 'EEEE',
+    context.l.localeName,
+  ).format(d);
+
+  String? _meaning(Period p) {
+    final l = context.l;
+    if (p.onlyToday) return l.averageSoon;
+    final goal = p.goalKcal ?? 0, off = fmt((p.average.kcal - goal).abs());
+    return switch (p.closeness) {
+      Closeness.near => l.nearGoal(fmt(goal)),
+      Closeness.under => l.underGoal(off, fmt(goal)),
+      Closeness.over => l.overGoal(off, fmt(goal)),
+      null => switch (p.range) {
+        (final low, final high) => l.betweenDays(fmt(low), fmt(high)),
+        null => null,
+      },
+    };
+  }
+
+  _Said _words(Fact f, Period p) {
+    final l = context.l;
+    return switch (f) {
+      OnTarget(:final hit, :final of) => _Said(
+        AppIcons.goal,
+        l.factTarget(hit, of),
+        l.factTargetNote(fmt(p.goalKcal!)),
+      ),
+      Change(kcal: 0) => _Said(
+        AppIcons.repeat,
+        l.factSame,
+        l.factAsBefore(_length),
+      ),
+      Change(:final kcal) => _Said(
+        kcal > 0 ? AppIcons.trendUp : AppIcons.trendDown,
+        kcal > 0 ? l.factMore(fmt(kcal)) : l.factLess(fmt(-kcal)),
+        l.factThanBefore(_length),
+      ),
+      Weekend(:final kcal) => _Said(
+        AppIcons.calendar,
+        kcal > 0 ? l.factWeekendMore(fmt(kcal)) : l.factWeekendLess(fmt(-kcal)),
+        l.factWeekendNote,
+      ),
+      Highest(:final day, :final kcal) => _Said(
+        AppIcons.fire,
+        day == p.today ? l.factHighestToday : l.factHighest(_name(day)),
+        l.kcal(fmt(kcal)),
+      ),
+      Protein(:final grams, :final goal, :final short) => _Said(
+        AppIcons.bowl,
+        l.factProtein(fmt(grams)),
+        short > 0
+            ? l.factProteinShort(fmt(short))
+            : grams >= goal
+            ? l.factProteinReached
+            : l.factProteinNear,
+        color: Hue.protein,
+      ),
+    };
+  }
+
+  List<Widget> _without(
+    AsyncValue<Map<String, List<MealSlot>>> meals,
+    DateTime today,
+  ) {
+    final l = context.l, data = meals.value;
+    if (data == null) {
+      return _waiting(meals, () => ref.invalidate(_mealsProvider(today)));
+    }
+    final h = Habits(data, today: today, length: _length);
+    if (h.logged == 0) return _nothing(data.keys, today, hide: true);
+    return [
+      MergeSemantics(
+        child: Column(
+          children: [
+            Eyebrow(l.daysWithMeals(h.logged)),
+            const SizedBox(height: Gap.x18),
+            Display.number(h.logged.toDouble(), format: fmt),
+            const SizedBox(height: Gap.x18),
+            Text(
+              l.ofLastDays(_length),
+              textAlign: TextAlign.center,
+              style: context.text.titleLarge,
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: Gap.x26),
+      _Facts([
+        if (h.inARow > 0)
+          _Said(
+            AppIcons.calendar,
+            l.factInARow(h.inARow),
+            h.todayLogged ? l.upToToday : l.upToYesterday,
+          ),
+        if (h.most case (final slot, final days))
+          _Said(slotIcon(slot), l.factMost(l.slot(slot)), l.onDays(days)),
+      ]),
+      const SizedBox(height: Gap.x26),
+      _DaysCard(
+        days: h.days,
+        values: [
+          for (final d in h.days)
+            if (h.count(d) case final n) n == 0 ? null : n.toDouble(),
+        ],
+        format: (v) => l.mealCount(v.round()),
+      ),
+    ];
+  }
+
+  /// The data comes from the phone in a blink, so the wait is only shown when
+  /// it is not a blink.
+  List<Widget> _waiting(AsyncValue<Object?> v, VoidCallback retry) => [
+    if (v.hasError) ...[
+      AskBox.problem(context.l.trendsFailed),
+      const SizedBox(height: Gap.x18),
+      FilledButton(onPressed: retry, child: Text(context.l.tryAgain)),
+    ] else
+      const Appear(index: 8, child: TextShimmer(lines: 5)),
+  ];
+
+  List<Widget> _nothing(
+    Iterable<String> logged,
+    DateTime today, {
+    bool hide = false,
+  }) {
+    final l = context.l;
+    // Only a short period can be empty while a longer one is not.
+    final earlier =
+        _length == 7 &&
+        logged.any((d) => d.compareTo(dayKey(addDays(today, -29))) >= 0);
+    return [
+      _Preview(
+        hide
+            ? [l.slotBreakfast, l.slotDinner, l.slotLunch]
+            : [l.averageWord, l.highestWord, l.goalWord],
+      ),
+      const SizedBox(height: Gap.x26),
+      Semantics(
+        header: true,
+        child: Text(
+          logged.isEmpty ? l.trendsEmptyTitle : l.nothingInDays(_length),
+          textAlign: TextAlign.center,
+          style: context.text.headlineLarge,
+        ),
+      ),
+      const SizedBox(height: Gap.x11),
+      Text(
+        earlier ? l.lookBack : l.trendsEmpty,
+        textAlign: TextAlign.center,
+        style: context.text.bodyLarge?.copyWith(color: Hue.ash),
+      ),
+      const SizedBox(height: Gap.x26),
+      FilledButton(
+        onPressed: () => earlier ? _show(30) : showLogActions(context, ref),
+        child: Text(earlier ? l.showDays(30) : l.logMeal),
+      ),
+    ];
+  }
 }
 
-/// "1 k", "500": short axis labels.
-String _axis(double v) => v >= 1000
-    ? '${(v / 1000).toStringAsFixed(v % 1000 == 0 ? 0 : 1)}k'
-    : fmt(v);
+/// The title and the period, on one line so that the number comes first.
+class _Header extends StatelessWidget {
+  const _Header(this.length, this.onChanged);
 
-class _EnergyChart extends StatelessWidget {
-  const _EnergyChart({required this.days, required this.totals, this.goal});
-
-  final List<DateTime> days;
-  final Map<String, Nutrients> totals;
-  final double? goal;
+  final int length;
+  final ValueChanged<int> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final values = [for (final d in days) totals[dayKey(d)]?.kcal ?? 0.0];
-    final most = math.max(values.reduce(math.max), goal ?? 0);
-    final step = most <= 1500 ? 500.0 : 1000.0;
-    final top = math.max(step, (most * 1.08 / step).ceil() * step);
-    final small = context.text.bodySmall;
-    final weekday = DateFormat.E(l.localeName);
-    final short = DateFormat.d(l.localeName);
-    final sentence = [
-      for (final (i, d) in days.indexed)
-        if (values[i] > 0) '${l.day(d)}: ${l.kcal(fmt(values[i]))}',
-    ].join('. ');
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final title = Semantics(
+      header: true,
+      child: Text(l.trends, style: context.text.headlineLarge),
+    );
+    final period = Segments<int>(
+      options: [(7, l.lastDays(7)), (30, l.lastDays(30))],
+      value: length,
+      onChanged: onChanged,
+    );
+    if (context.largeText) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x11,
+        children: [title, period],
+      );
+    }
+    return Row(
+      spacing: Gap.x18,
       children: [
-        Semantics(
-          label: sentence,
-          excludeSemantics: true,
-          child: SizedBox(
-            height: 200,
-            // The labels have fixed room, so they grow only a little.
-            child: MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.15,
-              child: BarChart(
-                BarChartData(
-                  maxY: top,
-                  alignment: BarChartAlignment.spaceAround,
-                  borderData: FlBorderData(show: false),
-                  gridData: FlGridData(
-                    drawVerticalLine: false,
-                    horizontalInterval: step,
-                    getDrawingHorizontalLine: (_) =>
-                        FlLine(color: Hue.bone, strokeWidth: 1),
-                  ),
-                  extraLinesData: ExtraLinesData(
-                    horizontalLines: [
-                      if (goal != null)
-                        HorizontalLine(
-                          y: goal!,
-                          color: Hue.carbon,
-                          strokeWidth: 1.5,
-                          dashArray: [6, 4],
-                        ),
-                    ],
-                  ),
-                  titlesData: FlTitlesData(
-                    topTitles: const AxisTitles(),
-                    rightTitles: const AxisTitles(),
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        reservedSize: 40,
-                        interval: step,
-                        getTitlesWidget: (v, _) => Text(_axis(v), style: small),
-                      ),
-                    ),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        reservedSize: 24,
-                        getTitlesWidget: (v, _) {
-                          final i = v.toInt();
-                          if (days.length > 7 &&
-                              (days.length - 1 - i) % 7 != 0) {
-                            return const SizedBox.shrink();
-                          }
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: Text(
-                              (days.length > 7 ? short : weekday).format(
-                                days[i],
-                              ),
-                              style: small,
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  barTouchData: BarTouchData(
-                    touchTooltipData: BarTouchTooltipData(
-                      getTooltipColor: (_) => Hue.carbon,
-                      fitInsideHorizontally: true,
-                      fitInsideVertically: true,
-                      getTooltipItem: (g, _, rod, _) => rod.toY == 0
-                          ? null
-                          : BarTooltipItem(
-                              '${l.day(days[g.x])}\n${l.kcal(fmt(rod.toY))}',
-                              TextStyle(color: Hue.white),
-                            ),
-                    ),
-                  ),
-                  barGroups: [
-                    for (final (i, v) in values.indexed)
-                      BarChartGroupData(
-                        x: i,
-                        barRods: [
-                          BarChartRodData(
-                            toY: v,
-                            width: days.length > 7 ? 6 : 22,
-                            color: Hue.carbon,
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(days.length > 7 ? 3 : 8),
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
-                ),
-              ),
+        title,
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 184),
+              child: period,
             ),
           ),
         ),
-        if (goal != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(l.goalLine(fmt(goal!)), style: small),
+      ],
+    );
+  }
+}
+
+/// One fact: a sign, a short headline and the detail behind it.
+class _Said {
+  const _Said(this.icon, this.text, this.detail, {this.color});
+
+  final IconData icon;
+  final String text;
+  final String detail;
+  final Color? color;
+}
+
+/// Up to three stickers: the first across the page, the others side by side.
+class _Facts extends StatelessWidget {
+  const _Facts(this.facts);
+
+  final List<_Said> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    // Pink means protein, so it is the last colour to be given away.
+    Widget card(int i, {required bool wide}) => _FactCard(
+      facts[i],
+      color: facts[i].color ?? const [Hue.yellow, Hue.blue, Hue.pink][i],
+      wide: wide,
+    );
+    final n = facts.length;
+    if (context.largeText) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x9,
+        children: [for (var i = 0; i < n; i++) card(i, wide: false)],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Gap.x9,
+      children: [
+        if (n.isOdd) card(0, wide: true),
+        if (n > 1)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Gap.x9,
+              children: [
+                for (var i = n % 2; i < n; i++)
+                  Expanded(child: card(i, wide: false)),
+              ],
+            ),
           ),
       ],
     );
   }
 }
 
-class _Weight extends ConsumerWidget {
-  const _Weight({required this.from, required this.today, required this.days});
+class _FactCard extends StatelessWidget {
+  const _FactCard(this.fact, {required this.color, required this.wide});
 
-  final DateTime from;
-  final DateTime today;
-  final int days;
+  final _Said fact;
+  final Color color;
+  final bool wide;
 
-  Future<void> _add(BuildContext context, WidgetRef ref, double? last) async {
-    final field = TextEditingController(text: last?.toStringAsFixed(1));
-    final kg = await showAppSheet<double>(
-      context,
-      title: context.l.weightToday,
-      builder: (c) {
-        void done() => Navigator.pop(
-          c,
-          double.tryParse(field.text.replaceAll(',', '.')) ?? 0,
-        );
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 16,
-          children: [
-            TextField(
-              controller: field,
-              autofocus: true,
-              textAlign: TextAlign.center,
-              style: c.text.headlineMedium,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-                LengthLimitingTextInputFormatter(6),
-              ],
-              decoration: const InputDecoration(
-                suffixText: 'kg',
-                contentPadding: EdgeInsets.all(18),
-              ),
-              onSubmitted: (_) => done(),
-            ),
-            FilledButton(onPressed: done, child: Text(c.l.save)),
-          ],
-        );
-      },
+  @override
+  Widget build(BuildContext context) {
+    final icon = Icon(fact.icon, size: wide ? Gap.x42 : 24);
+    final text = Text(
+      fact.text,
+      style: wide ? context.text.headlineSmall : context.text.titleLarge,
     );
-    if (kg != null && kg >= 20 && kg <= 400) {
-      await ref.read(diaryProvider).saveWeight(today, kg);
-      Feel.success();
-    } else if (kg != null && context.mounted) {
-      showMessage(context, context.l.weightInvalid);
-    }
+    final tag = Tag(fact.detail);
+    return MergeSemantics(
+      child: Sticker(
+        color: color,
+        padding: const EdgeInsets.all(Gap.x18),
+        child: wide
+            ? Row(
+                spacing: Gap.x18,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: Gap.x11,
+                      children: [text, tag],
+                    ),
+                  ),
+                  icon,
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  icon,
+                  const SizedBox(height: Gap.x18),
+                  text,
+                  const SizedBox(height: Gap.x11),
+                  tag,
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// The bars, and above them the touched day with the way to its meals.
+class _DaysCard extends ConsumerStatefulWidget {
+  const _DaysCard({
+    required this.days,
+    required this.values,
+    required this.format,
+    this.line,
+  });
+
+  final List<DateTime> days;
+
+  /// Null for a day without entries.
+  final List<double?> values;
+  final String Function(double) format;
+  final (String, double)? line;
+
+  @override
+  ConsumerState<_DaysCard> createState() => _DaysCardState();
+}
+
+class _DaysCardState extends ConsumerState<_DaysCard> {
+  DateTime? _day;
+
+  String _value(int i) => switch (widget.values[i]) {
+    null => context.l.notLogged,
+    final v => widget.format(v),
+  };
+
+  /// The chart for a screen reader. Today is not over, so it is only called
+  /// the lowest day when it stands alone.
+  String _words() {
+    final v = widget.values, l = context.l;
+    final logged = [
+      for (final (i, x) in v.indexed)
+        if (x != null) i,
+    ]..sort((a, b) => v[a]!.compareTo(v[b]!));
+    final low = logged.firstWhere(
+      (i) => i < v.length - 1,
+      orElse: () => logged.first,
+    );
+    String at(int i) => '${l.day(widget.days[i])}, ${_value(i)}';
+    return l.barsWords(
+      v.length,
+      at(logged.last),
+      at(low),
+      v.length - logged.length,
+    );
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    final rows =
-        ref.watch(_weightsProvider(from)).value ?? const <BodyMetricRow>[];
-    final last = rows.lastOrNull;
-    final points = [
-      for (final r in rows)
-        FlSpot(DateTime.parse(r.day).difference(from).inHours / 24, r.weightKg),
-    ];
-    final low = points.map((p) => p.y).fold(double.infinity, math.min);
-    final high = points.map((p) => p.y).fold(0.0, math.max);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 4,
+  Widget build(BuildContext context) {
+    final l = context.l, days = widget.days, values = widget.values;
+    final at = _day == null ? -1 : days.indexOf(_day!);
+    return PaperCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Both take their room all the time, so the chart never jumps.
+          IndexedStack(
+            index: at < 0 ? 0 : 1,
+            alignment: Alignment.centerLeft,
+            children: [
+              _TwoLines(l.dayByDay, l.touchBar),
+              Row(
+                spacing: Gap.x9,
                 children: [
-                  Semantics(
-                    header: true,
-                    child: Text(l.weight, style: context.text.bodySmall),
+                  Expanded(
+                    child: _TwoLines(
+                      at < 0 ? '' : _value(at),
+                      at < 0 ? '' : l.day(days[at]),
+                    ),
                   ),
-                  if (last == null)
-                    Text(l.weightEmpty, style: context.text.bodyMedium)
-                  else ...[
-                    CountTo(
-                      last.weightKg,
-                      format: (v) => '${v.toStringAsFixed(1)} kg',
-                      style: context.text.headlineSmall,
-                    ),
-                    Text(
-                      l.day(DateTime.parse(last.day)),
-                      style: context.text.bodySmall,
-                    ),
-                  ],
+                  CircleButton(
+                    icon: AppIcons.forward,
+                    label: at < 0 ? '' : l.openDay(l.day(days[at])),
+                    onTap: () {
+                      ref.read(selectedDayProvider.notifier).set(days[at]);
+                      context.go('/');
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: Gap.x18),
+          DayBars(
+            days: days,
+            values: values,
+            line: widget.line,
+            words: _words(),
+            valueWords: (i) => '${l.day(days[i])}, ${_value(i)}',
+            picked: at < 0 ? null : at,
+            onPick: (i) => setState(() => _day = i == null ? null : days[i]),
+          ),
+          if (values.contains(null) || values.last != null)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.x9),
+              child: Wrap(
+                spacing: Gap.x18,
+                runSpacing: Gap.x4,
+                children: [
+                  if (values.last != null) _Key(l.todaySoFar, striped: true),
+                  if (values.contains(null)) _Key(l.notLogged, striped: false),
                 ],
               ),
             ),
-            const SizedBox(width: 12),
-            CircleButton(
-              icon: AppIcons.add,
-              label: l.addWeight,
-              onTap: () => _add(context, ref, last?.weightKg),
-            ),
-          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TwoLines extends StatelessWidget {
+  const _TwoLines(this.title, this.note);
+
+  final String title;
+  final String note;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(title, maxLines: 1, style: context.text.titleMedium),
         ),
-        if (points.length > 1) ...[
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 160,
-            // The labels have fixed room, so they grow only a little.
-            child: MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.15,
-              child: LineChart(
-                LineChartData(
-                  minX: 0,
-                  maxX: days - 1,
-                  minY: (low - 1).floorToDouble(),
-                  maxY: (high + 1).ceilToDouble(),
-                  borderData: FlBorderData(show: false),
-                  gridData: FlGridData(
-                    drawVerticalLine: false,
-                    getDrawingHorizontalLine: (_) =>
-                        FlLine(color: Hue.bone, strokeWidth: 1),
-                  ),
-                  titlesData: FlTitlesData(
-                    topTitles: const AxisTitles(),
-                    rightTitles: const AxisTitles(),
-                    bottomTitles: const AxisTitles(),
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        reservedSize: 40,
-                        minIncluded: false,
-                        maxIncluded: false,
-                        getTitlesWidget: (v, _) =>
-                            Text(fmtGrams(v), style: context.text.bodySmall),
-                      ),
-                    ),
-                  ),
-                  lineTouchData: LineTouchData(
-                    touchTooltipData: LineTouchTooltipData(
-                      getTooltipColor: (_) => Hue.carbon,
-                      fitInsideHorizontally: true,
-                      fitInsideVertically: true,
-                      getTooltipItems: (spots) => [
-                        for (final s in spots)
-                          LineTooltipItem(
-                            '${l.day(addDays(from, s.x.round()))}\n'
-                            '${s.y.toStringAsFixed(1)} kg',
-                            TextStyle(color: Hue.white),
+        Text(note, style: context.text.bodySmall),
+      ],
+    ),
+  );
+}
+
+/// What a mark in the chart means.
+class _Key extends StatelessWidget {
+  const _Key(this.text, {required this.striped});
+
+  final String text;
+  final bool striped;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: Gap.x7,
+    children: [
+      KeyMark(striped: striped),
+      Flexible(child: Text(text, style: context.text.bodySmall)),
+    ],
+  );
+}
+
+/// The chart as it will be: outlines, with stickers that say what comes.
+class _Preview extends StatelessWidget {
+  const _Preview(this.chips);
+
+  /// Three words.
+  final List<String> chips;
+
+  static const _height = 176.0;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.15,
+      child: SizedBox(
+        height: _height,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: Gap.x18),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: hairline),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  spacing: Gap.x9,
+                  children: [
+                    for (final h in [0.5, 0.72, 0.42, 0.6, 0.94, 0.66, 0.3])
+                      Expanded(
+                        child: Container(
+                          height: _height * h,
+                          decoration: BoxDecoration(
+                            color: Hue.white,
+                            borderRadius: BorderRadius.vertical(
+                              top: Radii.nav.topLeft,
+                            ),
+                            border: const Border.fromBorderSide(hairline),
                           ),
-                      ],
-                    ),
-                  ),
-                  lineBarsData: [
-                    LineChartBarData(
-                      spots: points,
-                      color: Hue.carbon,
-                      barWidth: 2.5,
-                      isStrokeCapRound: true,
-                      dotData: FlDotData(
-                        getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-                          radius: 4,
-                          color: Hue.carbon,
-                          strokeWidth: 2,
-                          strokeColor: Hue.white,
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
             ),
-          ),
-        ],
-      ],
-    );
-  }
+            for (final (i, (x, y, turn, color)) in const [
+              (-0.86, -0.4, -6.0, Hue.yellow),
+              (0.92, -1.0, 5.0, Hue.blue),
+              (0.1, 0.66, -3.0, Hue.pink),
+            ].indexed)
+              Align(
+                alignment: Alignment(x, y),
+                child: Sticker(
+                  color: color,
+                  turn: turn,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Gap.x18,
+                    vertical: Gap.x11,
+                  ),
+                  child: Text(chips[i], style: context.text.titleMedium),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

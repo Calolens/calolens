@@ -3,11 +3,13 @@ import 'dart:math' as math;
 
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/features/log/review_questions.dart';
+import 'package:calolens/features/trends/charts.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:dio/dio.dart';
@@ -124,6 +126,44 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await settle(t);
+  }
+
+  /// A lunch some days ago.
+  Future<void> addLunch(WidgetTester t, int ago, double kcal) {
+    final at = addDays(DateTime.now(), -ago), id = 'lunch-$ago';
+    return finish(
+      t,
+      DiaryRepository(db).save(
+        Meal(
+          MealRow(
+            id: id,
+            loggedAt: at,
+            day: dayKey(at),
+            slot: 'lunch',
+            updatedAt: at,
+          ),
+          [
+            MealEntryRow(
+              id: '$id-0',
+              mealId: id,
+              position: 0,
+              foodId: 'x',
+              foodSource: 'recipe',
+              foodName: 'Lunch of day $ago',
+              grams: 100,
+              quantity: 1,
+              unit: 'plate',
+              origin: 'search',
+              basis: 'householdMeasure',
+              kcal: kcal,
+              protein: 60,
+              carbs: 200,
+              fat: 50,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   testWidgets('type a meal offline, check it, save it', (t) async {
@@ -556,6 +596,108 @@ void main() {
     await t.tap(find.text('Trends'));
     await settle(t);
     expect(find.textContaining('kcal'), findsNothing);
+
+    // With meals it counts days and meals instead.
+    for (final ago in [1, 2, 3]) {
+      await addLunch(t, ago, 1800);
+    }
+    await settle(t);
+    expect(find.textContaining('kcal'), findsNothing);
+    expect(find.text('days with a meal logged'), findsOneWidget);
+    expect(find.text('Logged 3 days in a row'), findsOneWidget);
+    await see(t, find.text('Day by day'));
+    await t.drag(find.byType(ListView).hitTestable(), const Offset(0, -300));
+    await settle(t);
+    await t.tapAt(t.getCenter(find.byType(DayBars)));
+    await settle(t);
+    expect(find.text('1 meal'), findsOneWidget);
+    expect(find.textContaining('kcal'), findsNothing);
+    await stop(t);
+  });
+
+  testWidgets('trends say what the days mean and open a touched day', (
+    t,
+  ) async {
+    final semantics = t.ensureSemantics();
+    await start(t, size: const Size(360, 2000));
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    expect(find.text('Meet your week'), findsOneWidget);
+
+    for (final (ago, kcal) in [(0, 400), (1, 1900), (2, 2100), (3, 2600)]) {
+      await addLunch(t, ago, kcal.toDouble());
+    }
+    await finish(
+      t,
+      DiaryRepository(db).saveGoal(checkedGoal(kcal: 2000), method: 'manual'),
+    );
+    await settle(t);
+    // Today is not over, so it is not part of the average.
+    expect(find.bySemanticsLabel(RegExp('2,200')), findsWidgets);
+    expect(
+      find.textContaining('From 3 full days. Today counts once'),
+      findsOneWidget,
+    );
+    expect(find.text('On target 2\u00a0of\u00a03\u00a0days'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('^Bar chart of 7 days. .*3 days have no')),
+      findsOneWidget,
+    );
+    await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+
+    // The bar in the middle is three days ago.
+    final bars = t.getRect(find.byType(DayBars));
+    await t.tapAt(Offset(bars.left + (bars.width - 40) * 0.5, bars.center.dy));
+    await settle(t);
+    expect(find.text('2,600 kcal'), findsNWidgets(2));
+    await t.tap(find.bySemanticsLabel(RegExp('^Open ')));
+    await settle(t);
+    expect(find.text('Lunch of day 3'), findsOneWidget);
+    semantics.dispose();
+    await stop(t);
+  });
+
+  testWidgets('add a weight in two taps, delete it and undo', (t) async {
+    await start(t, size: const Size(360, 1800));
+    final diary = DiaryRepository(db);
+    Future<List<double>> saved() async => [
+      for (final r in await finish(t, db.select(db.bodyMetrics).get()))
+        r.weightKg,
+    ];
+    final before = addDays(DateTime.now(), -40);
+    await finish(t, diary.saveWeight(before, 71.2));
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    // An old weight is still the last one.
+    expect(find.text('71.2 kg'), findsOneWidget);
+
+    await t.tap(find.bySemanticsLabel('More weight'));
+    await settle(t);
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(find.text('Weight saved'), findsOneWidget);
+    expect(await saved(), [71.2, 71.3]);
+    expect(find.text('Change today'), findsOneWidget);
+
+    await t.tap(find.bySemanticsLabel(RegExp('^Delete the weight of Today')));
+    await settle(t);
+    expect(await saved(), [71.2]);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await saved(), [71.2, 71.3]);
+
+    await t.tap(find.text('Change today'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), '7');
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(find.text('Enter a weight between 20 and 400 kg.'), findsOneWidget);
+    expect(await saved(), [71.2, 71.3]);
+    await t.enterText(find.byType(TextField), '70,5');
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(await saved(), [71.2, 70.5]);
     await stop(t);
   });
 
@@ -681,6 +823,11 @@ void main() {
       '/search',
       '/search?q=dal',
       '/food/new?name=Kurma',
+      '/trends',
+      '/settings',
+      '/speak',
+      '/goal',
+      '/ai/sarvam',
     ]) {
       GoRouter.of(t.element(find.byType(Scaffold).last)).go(path);
       await settle(t);
