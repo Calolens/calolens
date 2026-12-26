@@ -8,8 +8,22 @@ import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
+import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+
+/// Goes up when one of the user's own foods was saved, deleted or brought
+/// back, so that an open list of foods loads again.
+final ownFoodsChangedProvider = NotifierProvider<OwnFoodsChanged, int>(
+  OwnFoodsChanged.new,
+);
+
+class OwnFoodsChanged extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void tell() => state++;
+}
 
 /// Values to start the form with, for example from an AI estimate.
 class FoodSeed {
@@ -27,6 +41,8 @@ class FoodSeed {
 }
 
 /// Adds or edits one of the user's own foods. Pops with the saved [Food].
+///
+/// Only a name and the kcal are needed. Everything else is folded away.
 class CustomFoodScreen extends ConsumerStatefulWidget {
   const CustomFoodScreen({super.key, this.food, this.seed});
 
@@ -37,35 +53,72 @@ class CustomFoodScreen extends ConsumerStatefulWidget {
   ConsumerState<CustomFoodScreen> createState() => _CustomFoodScreenState();
 }
 
+/// Something wrong with the numbers.
+enum _Clash { kcalTooHigh, macrosTooHeavy, macrosDiffer }
+
 class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
-  final _form = GlobalKey<FormState>();
   late final Nutrients? _start = widget.food?.per100g ?? widget.seed?.per100g;
   late final _serving = widget.food?.servings.firstOrNull;
-  late final _name = _text(widget.food?.name ?? _capital(widget.seed?.name));
-  late final _brand = _text(widget.food?.brand);
-  late final _grams = _number(_serving?.grams ?? widget.seed?.servingGrams);
-  late final _kcal = _number(_start?.kcal);
-  late final _protein = _number(_start?.protein);
-  late final _carbs = _number(_start?.carbs);
-  late final _fat = _number(_start?.fat);
-  late final _fiber = _number(_start?.fiber);
+  late final _name = TextEditingController(
+    text: widget.food?.name ?? _capital(widget.seed?.name),
+  );
+  late final _brand = TextEditingController(text: widget.food?.brand);
+  late final _grams = TextEditingController(
+    text: _plain(_serving?.grams ?? widget.seed?.servingGrams),
+  );
+  final _kcal = TextEditingController();
+  final _protein = TextEditingController();
+  final _carbs = TextEditingController();
+  final _fat = TextEditingController();
+  final _fiber = TextEditingController();
+  final _nameFocus = FocusNode(),
+      _kcalFocus = FocusNode(),
+      _gramsFocus = FocusNode(),
+      _proteinFocus = FocusNode(),
+      _carbsFocus = FocusNode(),
+      _fatFocus = FocusNode(),
+      _fiberFocus = FocusNode();
+  final _clashKey = GlobalKey();
+
   late PortionUnit _unit = _serving?.unit ?? PortionUnit.serving;
-  bool _perServing = false;
-  String? _problem;
+
+  /// Whether the user said which measure is usual.
+  late bool _hasMeasure = _serving != null;
+
+  /// Whether the numbers are for one [_unit] and not for 100 g.
+  late bool _perOne = _parse(_grams) != null;
+  late bool _macrosOpen = _estimate;
+  bool _moreOpen = false;
+
+  /// While false, the numbers are the ones the form started with.
+  bool _typed = false;
+  bool _changed = false;
+
+  /// Missing values are only named after a try to save.
+  bool _tried = false;
+  bool _saving = false;
+
+  bool get _estimate => widget.seed?.source == FoodSource.aiEstimate;
 
   /// Names from speech or a photo come in small letters.
   static String? _capital(String? s) =>
       s == null || s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
-  static TextEditingController _text(String? s) =>
-      TextEditingController(text: s);
-  static TextEditingController _number(double? v) => TextEditingController(
-    text: v == null
-        ? null
-        : v == v.roundToDouble()
-        ? '${v.round()}'
-        : v.toStringAsFixed(1),
+  static String? _plain(double? v) => v == null
+      ? null
+      : v == v.roundToDouble()
+      ? '${v.round()}'
+      : v.toStringAsFixed(1);
+
+  static double? _parse(TextEditingController c) => double.tryParse(
+    c.text.trim().replaceAll(',', '.').replaceFirst(RegExp(r'\.$'), ''),
   );
+
+  @override
+  void initState() {
+    super.initState();
+    _fill();
+  }
 
   @override
   void dispose() {
@@ -74,31 +127,119 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     ]) {
       c.dispose();
     }
+    for (final f in [
+      _nameFocus, _kcalFocus, _gramsFocus, _proteinFocus, _carbsFocus, //
+      _fatFocus, _fiberFocus,
+    ]) {
+      f.dispose();
+    }
     super.dispose();
   }
 
-  static double? _parse(TextEditingController c) =>
-      double.tryParse(c.text.trim().replaceAll(',', '.'));
-
-  Future<void> _save() async {
-    setState(() => _problem = null);
-    if (!_form.currentState!.validate()) return;
-    final grams = _parse(_grams), l = context.l;
-    if (_perServing && grams == null) {
-      setState(() => _problem = l.servingWeightNeeded);
-      return;
+  /// Shows the numbers the form started with for the chosen amount.
+  void _fill() {
+    final n = _start?.scale(_perOne ? _weight / 100 : 1);
+    if (n == null) return;
+    for (final (c, v) in [
+      (_kcal, n.kcal),
+      (_protein, n.protein),
+      (_carbs, n.carbs),
+      (_fat, n.fat),
+      (_fiber, n.fiber),
+    ]) {
+      c.text = _plain(v) ?? '';
     }
-    final n = Nutrients(
-      kcal: _parse(_kcal)!,
+  }
+
+  void _setPerOne(bool v) => setState(() {
+    _perOne = v;
+    if (!_typed) _fill();
+  });
+
+  /// The numbers stay as they are: one katori still has the same energy.
+  void _setUnit(PortionUnit u) => setState(() {
+    _unit = u;
+    _hasMeasure = _changed = _typed = true;
+  });
+
+  String get _one => context.l.unit(_unit, 1);
+
+  /// Grams in one [_unit]. Without a number, its usual weight.
+  double get _weight {
+    final g = _parse(_grams);
+    return g == null || g <= 0 ? genericUnitGrams[_unit]! : g;
+  }
+
+  /// The energy in protein, carbs and fat.
+  double get _macroKcal =>
+      (_parse(_protein) ?? 0) * 4 +
+      (_parse(_carbs) ?? 0) * 4 +
+      (_parse(_fat) ?? 0) * 9;
+
+  /// The kcal that will be saved, worked out from the rest when left empty.
+  double? get _energy {
+    if (_kcal.text.trim().isNotEmpty) return _parse(_kcal);
+    return _macroKcal > 0 ? _macroKcal : null;
+  }
+
+  Nutrients? get _per100g {
+    if (!_typed && _start != null) return _start;
+    final kcal = _energy;
+    if (kcal == null) return null;
+    return Nutrients(
+      kcal: kcal,
       protein: _parse(_protein) ?? 0,
       carbs: _parse(_carbs) ?? 0,
       fat: _parse(_fat) ?? 0,
       fiber: _parse(_fiber),
-    ).scale(_perServing ? 100 / grams! : 1);
-    if (!n.isPlausiblePer100g) {
-      setState(() => _problem = l.valuesImplausible);
+    ).scale(_perOne ? 100 / _weight : 1);
+  }
+
+  _Clash? get _clash {
+    final n = _per100g, kcal = _energy;
+    if (n == null || kcal == null) return null;
+    if (n.isPlausiblePer100g) {
+      final all = [_protein, _carbs, _fat].every((c) => _parse(c) != null);
+      final off = _macroKcal - kcal;
+      // Labels round, and fibre counts for less, so small gaps are normal.
+      return (all ? off.abs() : off) > kcal * 0.25 + 15
+          ? _Clash.macrosDiffer
+          : null;
+    }
+    return n.kcal > 905 ? _Clash.kcalTooHigh : _Clash.macrosTooHeavy;
+  }
+
+  Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _tried = true);
+    final n = _per100g, clash = _clash;
+    if (_name.text.trim().isEmpty) {
+      Feel.warn();
+      return _nameFocus.requestFocus();
+    }
+    if (n == null) {
+      Feel.warn();
+      return _kcalFocus.requestFocus();
+    }
+    if (_badNumber) {
+      Feel.warn();
+      return setState(() => _macrosOpen = true);
+    }
+    if (clash != null && clash != _Clash.macrosDiffer) {
+      Feel.warn();
+      final box = _clashKey.currentContext;
+      if (box != null) {
+        await Scrollable.ensureVisible(
+          box,
+          alignment: 0.5,
+          duration: Motion.of(context, Motion.move),
+          curve: Motion.curve,
+        );
+      }
       return;
     }
+    setState(() => _saving = true);
+    final changed = ref.read(ownFoodsChangedProvider.notifier);
     final saved = await ref
         .read(foodsProvider)
         .saveCustom(
@@ -106,134 +247,469 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
           name: _name.text,
           brand: _brand.text,
           per100g: n,
-          servings: [if (grams != null) Serving(_unit, grams)],
+          servings: [
+            if (_perOne || _hasMeasure || _parse(_grams) != null)
+              Serving(_unit, _weight),
+          ],
           source: widget.food?.source ?? widget.seed?.source ?? FoodSource.user,
         );
+    changed.tell();
     Feel.success();
     if (mounted) context.pop(saved);
   }
 
-  Widget _numberField(
+  bool get _badNumber => [
+    _protein,
+    _carbs,
+    _fat,
+    _fiber,
+  ].any((c) => c.text.trim().isNotEmpty && _parse(c) == null);
+
+  Future<void> _delete(Food food) async {
+    final foods = ref.read(foodsProvider);
+    final changed = ref.read(ownFoodsChangedProvider.notifier);
+    await foods.archive(food.id);
+    changed.tell();
+    Feel.warn();
+    if (!mounted) return;
+    showMessage(
+      context,
+      context.l.foodDeleted,
+      action: SnackBarAction(
+        label: context.l.undo,
+        onPressed: () async {
+          await foods.saveCustom(
+            id: food.id,
+            name: food.name,
+            brand: food.brand,
+            per100g: food.per100g,
+            servings: food.servings,
+            source: food.source,
+          );
+          changed.tell();
+        },
+      ),
+    );
+    context.pop();
+  }
+
+  void _edited() => setState(() => _changed = true);
+
+  Widget _field(
     TextEditingController c,
     String label, {
-    bool needed = false,
-    String unit = 'g',
-  }) => TextFormField(
-    controller: c,
-    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-    textInputAction: TextInputAction.next,
-    inputFormatters: [
-      FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-      LengthLimitingTextInputFormatter(7),
-    ],
-    decoration: InputDecoration(labelText: label, suffixText: unit),
-    validator: (t) {
-      final empty = t == null || t.trim().isEmpty;
-      if (empty) return needed ? context.l.required : null;
-      return _parse(c) == null ? context.l.notANumber : null;
-    },
+    Color? fill,
+    FocusNode? focus,
+    FocusNode? next,
+    String? hint,
+    String? helper,
+    String? error,
+    bool number = true,
+    bool autofocus = false,
+    int length = 7,
+    TextCapitalization capitals = TextCapitalization.none,
+  }) {
+    final bad = number && c.text.trim().isNotEmpty && _parse(c) == null;
+    final problem = error ?? (_tried && bad ? context.l.notANumber : null);
+    return TextField(
+      controller: c,
+      focusNode: focus,
+      autofocus: autofocus,
+      textCapitalization: capitals,
+      keyboardType: number
+          ? const TextInputType.numberWithOptions(decimal: true)
+          : null,
+      textInputAction: next == null
+          ? TextInputAction.done
+          : TextInputAction.next,
+      onEditingComplete: next?.requestFocus ?? FocusScope.of(context).unfocus,
+      onChanged: (t) {
+        if (number) _typed = true;
+        _edited();
+      },
+      style: context.text.bodyLarge?.copyWith(height: 1.25),
+      inputFormatters: [
+        if (number) FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+        LengthLimitingTextInputFormatter(length),
+      ],
+      decoration: InputDecoration(
+        labelText: label,
+        fillColor: fill,
+        hintText: hint,
+        // The usual weight can be read without a tap on the field.
+        floatingLabelBehavior: hint == null
+            ? null
+            : FloatingLabelBehavior.always,
+        suffixText: number ? 'g' : null,
+        helperText: helper,
+        error: problem == null ? null : _Problem(problem),
+      ),
+    );
+  }
+
+  /// Side by side, or one under the other when text is large.
+  Widget _pair(Widget a, Widget b) => context.largeText
+      ? Column(spacing: Gap.x9, children: [a, b])
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Gap.x9,
+          children: [
+            Expanded(child: a),
+            Expanded(child: b),
+          ],
+        );
+
+  /// What "one" is: a katori, a piece, a glass.
+  Widget _measures() => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    clipBehavior: Clip.none,
+    child: Row(
+      spacing: Gap.x7,
+      children: [
+        for (final u in {
+          _serving?.unit ?? PortionUnit.serving,
+          ...PortionUnit.values,
+        })
+          if (!u.isWeight)
+            ChoiceChip(
+              label: Text(_capital(context.l.unit(u, 1))!),
+              selected: u == _unit && (_perOne || _hasMeasure),
+              onSelected: (_) {
+                Feel.select();
+                _setUnit(u);
+              },
+            ),
+      ],
+    ),
   );
+
+  Widget _weightField({Color? fill}) => _field(
+    _grams,
+    context.l.oneWeighs(_one),
+    fill: fill,
+    focus: _gramsFocus,
+    next: _macrosOpen && _perOne ? _proteinFocus : null,
+    hint: _perOne || _hasMeasure ? fmt(genericUnitGrams[_unit]!) : null,
+    helper: _grams.text.isEmpty && (_perOne || _hasMeasure)
+        ? context.l.usualWeight
+        : null,
+  );
+
+  /// The one number the page is about, so it is set like a headline.
+  Widget _energyField() {
+    final l = context.l;
+    final missing = _tried && _energy == null;
+    final worked = _kcal.text.trim().isEmpty && _macroKcal > 0;
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: Builder(
+        builder: (context) => Semantics(
+          label: l.energy,
+          child: TextField(
+            controller: _kcal,
+            focusNode: _kcalFocus,
+            autofocus:
+                widget.food == null && !_estimate && _name.text.isNotEmpty,
+            style: context.text.displaySmall,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: _perOne || _macrosOpen
+                ? TextInputAction.next
+                : TextInputAction.done,
+            onEditingComplete: _perOne
+                ? _gramsFocus.requestFocus
+                : _macrosOpen
+                ? _proteinFocus.requestFocus
+                : _kcalFocus.unfocus,
+            onChanged: (_) {
+              _typed = true;
+              _edited();
+            },
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+              LengthLimitingTextInputFormatter(6),
+            ],
+            decoration: InputDecoration(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: Gap.x26,
+                vertical: Gap.x18,
+              ),
+              hintText: worked ? fmt(_macroKcal) : '0',
+              hintStyle: context.text.displaySmall?.copyWith(color: Hue.ash),
+              suffixText: l.kcalUnit,
+              helperText: worked ? l.energyWorkedOut : null,
+              error: missing ? _Problem(l.kcalNeeded) : null,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _clashBox(_Clash clash) {
+    final l = context.l, grams = _perOne ? _weight : 100.0;
+    final (text, action, onTap) = switch (clash) {
+      _Clash.kcalTooHigh => (
+        l.kcalTooHigh(fmtGrams(grams), fmt(grams * 9)),
+        _perOne ? null : l.isForOne(_one),
+        () => _setPerOne(true),
+      ),
+      _Clash.macrosTooHeavy => (l.valuesImplausible, null, null),
+      _Clash.macrosDiffer => (
+        l.macrosAddUp(fmt(_macroKcal), fmt(_energy!)),
+        l.useKcal(fmt(_macroKcal)),
+        () {
+          _typed = true;
+          _kcal.text = '${_macroKcal.round()}';
+          _edited();
+        },
+      ),
+    };
+    return Padding(
+      key: _clashKey,
+      padding: const EdgeInsets.only(top: Gap.x9),
+      child: Semantics(
+        liveRegion: true,
+        container: true,
+        child: AskBox(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: Gap.x11,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Gap.x11,
+                children: [
+                  const Icon(AppIcons.warning, size: 21),
+                  Expanded(child: Text(text)),
+                ],
+              ),
+              if (action != null)
+                OutlinedButton(
+                  style: smallPill,
+                  onPressed: onTap,
+                  child: Text(action),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, editing = widget.food != null;
-    final estimate = widget.seed?.source == FoodSource.aiEstimate;
-    Widget pair(Widget a, Widget b) => Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 10,
-      children: [
-        Expanded(child: a),
-        Expanded(child: b),
-      ],
-    );
-    return AppPage(
-      title: editing ? l.editFood : l.addOwnFood,
-      actions: [
-        if (editing)
-          CircleButton(
-            icon: AppIcons.delete,
-            label: l.delete,
-            onTap: () async {
-              if (!await confirm(
-                context,
-                title: l.deleteFoodTitle,
-                body: l.deleteFoodBody,
-                action: l.delete,
-              )) {
-                return;
-              }
-              await ref.read(foodsProvider).archive(widget.food!.id);
-              Feel.warn();
-              if (context.mounted) context.pop();
-            },
-          ),
-      ],
-      action: FilledButton(onPressed: _save, child: Text(l.save)),
-      body: Form(
-        key: _form,
-        child: PageBody(
+    final l = context.l, food = widget.food, clash = _clash;
+    final macros = [_protein, _carbs, _fat].any((c) => (_parse(c) ?? 0) > 0);
+    return PopScope(
+      canPop: !_changed || _saving,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (!await confirm(
+              context,
+              title: l.discardTitle,
+              body: l.leaveFoodBody,
+              action: l.discard,
+            ) ||
+            !mounted) {
+          return;
+        }
+        setState(() => _changed = false);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) this.context.pop();
+        });
+      },
+      child: AppPage(
+        title: food == null ? l.newFood : l.editFood,
+        actions: [
+          if (food != null)
+            CircleButton(
+              icon: AppIcons.delete,
+              label: l.delete,
+              onTap: () => _delete(food),
+            ),
+        ],
+        // Black: it saves a food, not a meal.
+        action: FilledButton(onPressed: _save, child: Text(l.saveFood)),
+        body: PageBody(
           children: [
-            if (estimate) ...[
-              AskBox(child: Text(l.aiEstimateNote)),
-              const SizedBox(height: 16),
-            ],
-            TextFormField(
-              controller: _name,
-              maxLength: 80,
-              textCapitalization: TextCapitalization.sentences,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(
-                labelText: l.foodName,
-                counterText: '',
-              ),
-              validator: (t) =>
-                  t == null || t.trim().isEmpty ? l.required : null,
-            ),
-            const SizedBox(height: 10),
-            TextFormField(
-              controller: _brand,
-              maxLength: 60,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(
-                labelText: l.brandOptional,
-                counterText: '',
-              ),
-            ),
-            const SizedBox(height: 10),
-            pair(
-              ChoiceField<PortionUnit>(
-                label: l.usualMeasure,
-                value: _unit,
-                options: [
-                  for (final u in PortionUnit.values)
-                    if (!u.isWeight) (u, _capital(l.unit(u, 1))!),
+            // One child, so that no field is taken down while it scrolls away.
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_estimate) ...[
+                  AskBox(child: Text(l.aiEstimateNote)),
+                  const SizedBox(height: Gap.x18),
                 ],
-                onChanged: (u) => setState(() => _unit = u),
-              ),
-              _numberField(_grams, l.weighs),
+                _field(
+                  _name,
+                  l.foodName,
+                  number: false,
+                  length: 80,
+                  capitals: TextCapitalization.sentences,
+                  autofocus: food == null && _name.text.isEmpty,
+                  focus: _nameFocus,
+                  next: _kcalFocus,
+                  error: _tried && _name.text.trim().isEmpty
+                      ? l.nameNeeded
+                      : null,
+                ),
+                const SizedBox(height: Gap.x26),
+                Semantics(
+                  header: true,
+                  child: Eyebrow(l.energyIn, align: TextAlign.start),
+                ),
+                const SizedBox(height: Gap.x11),
+                Segments<bool>(
+                  options: [(false, l.hundredGrams), (true, l.oneOf(_one))],
+                  value: _perOne,
+                  onChanged: _setPerOne,
+                ),
+                _Fold(
+                  open: _perOne,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Gap.x9),
+                    child: _measures(),
+                  ),
+                ),
+                const SizedBox(height: Gap.x9),
+                _energyField(),
+                if (clash == _Clash.kcalTooHigh) _clashBox(clash!),
+                _Fold(
+                  open: _perOne,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Gap.x9),
+                    child: _weightField(),
+                  ),
+                ),
+                const SizedBox(height: Gap.x26),
+                AccordionRow(
+                  title: l.macros,
+                  note: macros
+                      ? l.goalMacros(
+                          fmtGrams(_parse(_protein) ?? 0),
+                          fmtGrams(_parse(_carbs) ?? 0),
+                          fmtGrams(_parse(_fat) ?? 0),
+                        )
+                      : l.optional,
+                  open: _macrosOpen,
+                  onToggle: () => setState(() => _macrosOpen = !_macrosOpen),
+                  child: Column(
+                    spacing: Gap.x9,
+                    children: [
+                      _pair(
+                        _field(
+                          _protein,
+                          l.protein,
+                          fill: Hue.white,
+                          focus: _proteinFocus,
+                          next: _carbsFocus,
+                        ),
+                        _field(
+                          _carbs,
+                          l.carbs,
+                          fill: Hue.white,
+                          focus: _carbsFocus,
+                          next: _fatFocus,
+                        ),
+                      ),
+                      _pair(
+                        _field(
+                          _fat,
+                          l.fatName,
+                          fill: Hue.white,
+                          focus: _fatFocus,
+                          next: _fiberFocus,
+                        ),
+                        _field(
+                          _fiber,
+                          l.fiber,
+                          fill: Hue.white,
+                          focus: _fiberFocus,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (clash != null && clash != _Clash.kcalTooHigh)
+                  _clashBox(clash),
+                const SizedBox(height: Gap.x7),
+                AccordionRow(
+                  title: _perOne ? l.brand : l.brandAndMeasure,
+                  note: _brand.text.trim().isEmpty
+                      ? l.optional
+                      : _brand.text.trim(),
+                  open: _moreOpen,
+                  onToggle: () => setState(() => _moreOpen = !_moreOpen),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.x9,
+                    children: [
+                      _field(
+                        _brand,
+                        l.brand,
+                        number: false,
+                        length: 60,
+                        fill: Hue.white,
+                        capitals: TextCapitalization.words,
+                      ),
+                      if (!_perOne) ...[
+                        Padding(
+                          padding: const EdgeInsets.only(top: Gap.x9),
+                          child: Text(
+                            l.usualMeasure,
+                            style: context.text.titleSmall,
+                          ),
+                        ),
+                        _measures(),
+                        if (_hasMeasure || _grams.text.isNotEmpty)
+                          _weightField(fill: Hue.white),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
-            Segments<bool>(
-              options: [(false, l.per100g), (true, l.perServing)],
-              value: _perServing,
-              onChanged: (v) => setState(() => _perServing = v),
-            ),
-            const SizedBox(height: 16),
-            _numberField(_kcal, l.energy, needed: true, unit: 'kcal'),
-            const SizedBox(height: 10),
-            pair(
-              _numberField(_protein, l.protein),
-              _numberField(_carbs, l.carbs),
-            ),
-            const SizedBox(height: 10),
-            pair(_numberField(_fat, l.fatName), _numberField(_fiber, l.fiber)),
-            if (_problem != null) ...[
-              const SizedBox(height: 16),
-              AskBox(child: Text(_problem!)),
-            ],
           ],
         ),
       ),
     );
   }
+}
+
+/// Opens and closes a part of the form in place.
+class _Fold extends StatelessWidget {
+  const _Fold({required this.open, required this.child});
+
+  final bool open;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+    duration: Motion.of(context, Motion.quick),
+    curve: Motion.curve,
+    alignment: Alignment.topCenter,
+    clipBehavior: Clip.none,
+    child: open ? child : const SizedBox(width: double.infinity),
+  );
+}
+
+/// A problem under a field, with a sign so that it is not only a line of text.
+class _Problem extends StatelessWidget {
+  const _Problem(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: Gap.x7,
+    children: [
+      const Icon(AppIcons.warning, size: 16),
+      Expanded(
+        child: Text(
+          text,
+          style: context.text.bodySmall?.copyWith(color: Hue.obsidian),
+        ),
+      ),
+    ],
+  );
 }

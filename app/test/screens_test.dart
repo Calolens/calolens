@@ -403,6 +403,90 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('chosen foods can be seen, and back empties them with undo', (
+    t,
+  ) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'idli');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'sambar');
+    await settle(t);
+    expect(find.text('Idli'), findsNothing);
+    // A tap on the count shows what was chosen, back closes it again.
+    await t.tap(find.text('1 food'));
+    await settle(t);
+    expect(find.text('Idli'), findsOneWidget);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('Idli'), findsNothing);
+    expect(find.text('1 food'), findsOneWidget);
+
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('1 food'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('1 food'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('make a food from a search, edit it, delete it and undo', (
+    t,
+  ) async {
+    await start(t);
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
+    await t.tap(find.text('Search'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'zzkurma');
+    await settle(t);
+    await t.tap(find.text('Add your own food'));
+    await settle(t);
+    expect(find.text('Zzkurma'), findsOneWidget);
+    // Only the kcal is missing, and the field is ready for it.
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    expect(find.text('Enter the kcal.'), findsOneWidget);
+    t.testTextInput.enterText('1800');
+    await settle(t);
+    expect(find.textContaining('at most 900 kcal'), findsOneWidget);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    expect(await finish(t, db.select(db.customFoods).get()), isEmpty);
+
+    // Without a weight, one katori has its usual 150 g.
+    await t.enterText(find.byType(TextField).at(1), '180');
+    await settle(t);
+    await t.tap(find.text('1 serving'));
+    await settle(t);
+    await t.tap(find.text('Katori'));
+    await settle(t);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    final made = (await finish(t, db.select(db.customFoods).get())).single;
+    expect(made.kcal, closeTo(120, 0.01));
+    expect(made.servingsJson, contains('"grams":150'));
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    expect(find.text('Zzkurma added'), findsOneWidget);
+
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Edit Zzkurma'));
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Delete'));
+    await settle(t);
+    expect(find.text('Zzkurma'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('Zzkurma'), findsOneWidget);
+    await stop(t);
+  });
+
   testWidgets('swipe a meal away and undo', (t) async {
     await start(t);
     await t.tap(find.bySemanticsLabel('Add a meal'));
@@ -593,6 +677,10 @@ void main() {
       '/barcode',
       '/goal',
       '/ai/sarvam',
+      '/ai/sarvam',
+      '/search',
+      '/search?q=dal',
+      '/food/new?name=Kurma',
     ]) {
       GoRouter.of(t.element(find.byType(Scaffold).last)).go(path);
       await settle(t);

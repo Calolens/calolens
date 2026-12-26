@@ -16,21 +16,49 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../log/draft.dart';
-import '../log/log_actions.dart';
+import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
 
 final _resultsProvider = FutureProvider.autoDispose
-    .family<List<FoodMatch>, String>(
-      (ref, q) => ref
+    .family<List<FoodMatch>, String>((ref, q) {
+      ref.watch(ownFoodsChangedProvider);
+      return ref
           .watch(foodsProvider)
-          .search(q, cuisines: ref.watch(settingsProvider).cuisines),
-    );
+          .search(q, cuisines: ref.watch(settingsProvider).cuisines);
+    });
 
-final _favouriteFoodsProvider = FutureProvider.autoDispose<List<Food>>(
-  (ref) async => ref
-      .watch(foodsProvider)
-      .byIds(await ref.watch(favouritesProvider.future)),
-);
+/// Favourites and recent foods, each with the amount used last time.
+final _shortcutsProvider =
+    FutureProvider.autoDispose<
+      ({List<RecentFood> starred, List<RecentFood> recent})
+    >((ref) async {
+      ref.watch(ownFoodsChangedProvider);
+      final foods = ref.watch(foodsProvider);
+      final ids = await ref.watch(favouritesProvider.future);
+      final (starred, recent, own) = await (
+        foods.byIds(ids),
+        foods.recent(),
+        foods.ownFoods(),
+      ).wait;
+      final kept = {for (final f in own) f.id};
+      // A deleted food is still known to the database.
+      bool there(Food f) => !_isOwn(f) || kept.contains(f.id);
+      final last = {for (final r in recent) r.food.id: r};
+      return (
+        starred: [
+          for (final f in starred)
+            if (there(f))
+              last[f.id] ?? (food: f, portion: f.defaultPortion, fat: null),
+        ],
+        recent: [
+          for (final r in recent)
+            if (there(r.food) && !ids.contains(r.food.id)) r,
+        ],
+      );
+    });
+
+/// Whether the user made this food and can change it.
+bool _isOwn(Food f) => f.id.startsWith('user:');
 
 /// Offline food search. Pops with the chosen items, a list of [DraftItem].
 ///
@@ -61,6 +89,22 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _chosen = <String, DraftItem>{};
   Timer? _wait;
 
+  /// The latest answer. It stays until the next one is there, so that the
+  /// list does not flicker while someone types.
+  ({String query, List<FoodMatch> list})? _shown;
+
+  /// The chosen foods while the tray is open. A food that is taken out keeps
+  /// its row until the tray closes, so that it can go back in.
+  List<DraftItem>? _tray;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() {
+      if (_focus.hasFocus && _tray != null) setState(() => _tray = null);
+    });
+  }
+
   @override
   void dispose() {
     _wait?.cancel();
@@ -75,6 +119,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       const Duration(milliseconds: 120),
       () => setState(() => _query = t.trim()),
     );
+  }
+
+  void _search(String t) {
+    _wait?.cancel();
+    _field.value = TextEditingValue(
+      text: t,
+      selection: TextSelection.collapsed(offset: t.length),
+    );
+    setState(() => _query = t);
+    _focus.requestFocus();
   }
 
   /// Adds with the usual amount, or takes the food out again.
@@ -96,18 +150,52 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Future<void> _open(Food f, [Portion? p, FatLevel? fat]) async {
     if (widget.foodOnly) return context.pop(f);
-    final had = _chosen[f.id];
+    final l = context.l, had = _chosen[f.id];
     final r = await showPortionSheet(
       context,
       f,
       initial: had?.portion ?? p,
       fat: had?.fat ?? fat,
+      action: had != null
+          ? l.done
+          : _chosen.isEmpty
+          ? l.addTo(l.slot(widget.slot).toLowerCase())
+          : null,
     );
     if (r == null || !mounted) return;
     final item = DraftItem.pick(f, r.$1, Origin.search, fat: r.$2);
     // One food needs no second confirmation.
-    if (_chosen.isEmpty) return context.pop([item]);
+    if (_chosen.isEmpty) return _leave([item]);
     setState(() => _chosen[f.id] = item);
+  }
+
+  void _leave(List<DraftItem> items) {
+    setState(() {
+      _chosen.clear();
+      _tray = null;
+    });
+    // After the frame that allows leaving again.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.pop(items);
+    });
+  }
+
+  /// Back closes the tray, then empties it, then leaves.
+  void _back() {
+    if (_tray != null) return setState(() => _tray = null);
+    final had = {..._chosen};
+    setState(_chosen.clear);
+    Feel.warn();
+    showMessage(
+      context,
+      context.l.takenOut(had.length),
+      action: SnackBarAction(
+        label: context.l.undo,
+        onPressed: () {
+          if (mounted) setState(() => _chosen.addAll({...had, ..._chosen}));
+        },
+      ),
+    );
   }
 
   Future<void> _addOwn() async {
@@ -117,80 +205,72 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     if (f != null && mounted) await _open(f);
   }
 
-  Widget _tile(Food f, {Portion? portion, FatLevel? fat}) => FoodTile(
-    f,
-    portion: _chosen[f.id]?.portion ?? portion,
-    chosen: widget.foodOnly ? null : _chosen.containsKey(f.id),
-    onTap: () => _open(f, portion, fat),
-    onToggle: () => _toggle(f, portion ?? f.defaultPortion, fat),
-  );
+  Future<void> _editOwn(Food f) async {
+    final saved = await context.push<Food>(
+      '/food/${Uri.encodeComponent(f.id)}',
+    );
+    if (!mounted || !_chosen.containsKey(f.id)) return;
+    if (saved != null) {
+      setState(() => _chosen[f.id] = _chosen[f.id]!.withFood(saved));
+      return;
+    }
+    final own = await ref.read(foodsProvider).ownFoods();
+    if (mounted && !own.any((o) => o.id == f.id)) {
+      setState(() => _chosen.remove(f.id));
+    }
+  }
+
+  Widget _tile(Food f, {Portion? portion, FatLevel? fat}) {
+    final had = _chosen[f.id], p = had?.portion ?? portion ?? f.defaultPortion;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.x4),
+      child: _FoodRow(
+        had?.food ?? f,
+        portion: p,
+        fat: had?.fat ?? fat,
+        chosen: widget.foodOnly ? null : had != null,
+        onTap: () => _open(f, p, fat),
+        onToggle: () => _toggle(f, p, fat),
+        onEdit: _isOwn(f) && !widget.foodOnly ? () => _editOwn(f) : null,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
+    final tray = _tray;
     return PopScope(
-      canPop: _chosen.isEmpty,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) return;
-        if (await confirm(
-              context,
-              title: l.discardTitle,
-              body: l.discardBody,
-              action: l.discard,
-            ) &&
-            context.mounted) {
-          setState(_chosen.clear);
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (context.mounted) context.pop();
-          });
-        }
-      },
+      canPop: _chosen.isEmpty && tray == null,
+      onPopInvokedWithResult: (didPop, _) => didPop ? null : _back(),
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          leadingWidth: 64,
-          leading: const Center(child: BackCircle()),
-          titleSpacing: 0,
-          toolbarHeight: 76,
+          leadingWidth: Gap.page + 48,
+          leading: const Padding(
+            padding: EdgeInsets.only(left: Gap.x13),
+            child: Center(child: BackCircle()),
+          ),
+          titleSpacing: Gap.x7,
+          toolbarHeight: Gap.x80,
           title: Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: TextField(
-              controller: _field,
-              focusNode: _focus,
-              autofocus: true,
-              textInputAction: TextInputAction.search,
-              onChanged: _typed,
-              style: context.text.bodyLarge,
-              decoration: InputDecoration(
-                hintText: l.searchHint,
-                hintMaxLines: 1,
-                contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                prefixIcon: const Icon(AppIcons.search),
-                suffixIcon: ListenableBuilder(
-                  listenable: _field,
-                  builder: (_, _) => _field.text.isEmpty
-                      ? const SizedBox.shrink()
-                      : IconButton(
-                          tooltip: l.clear,
-                          icon: const Icon(AppIcons.close),
-                          onPressed: () {
-                            _wait?.cancel();
-                            _field.clear();
-                            setState(() => _query = '');
-                            _focus.requestFocus();
-                          },
-                        ),
-                ),
-              ),
-            ),
+            padding: const EdgeInsets.only(right: Gap.page - Gap.x7),
+            child: _searchField(),
           ),
         ),
         body: NavShade(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 600),
-              child: _query.isEmpty ? _shortcuts() : _results(),
+          child: AnimatedSwitcher(
+            duration: Motion.of(context, Motion.quick),
+            child: KeyedSubtree(
+              key: ValueKey((tray != null, _query.isEmpty)),
+              child: tray != null
+                  ? _list([
+                      SectionTitle(context.l.chosenFoods, top: Gap.x9),
+                      for (final i in tray)
+                        _tile(i.food!, portion: i.portion, fat: i.fat),
+                    ])
+                  : _query.isEmpty
+                  ? _shortcuts()
+                  : _results(),
             ),
           ),
         ),
@@ -203,234 +283,475 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               : _Tray(
                   _chosen.values.toList(),
                   slot: widget.slot,
-                  onDone: () {
-                    final items = _chosen.values.toList();
-                    setState(_chosen.clear);
-                    // After the frame that allows leaving again.
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted) this.context.pop(items);
-                    });
+                  open: tray != null,
+                  onToggle: () {
+                    _focus.unfocus();
+                    setState(
+                      () =>
+                          _tray = tray == null ? _chosen.values.toList() : null,
+                    );
                   },
+                  onDone: () => _leave(_chosen.values.toList()),
                 ),
         ),
       ),
     );
   }
 
-  Widget _addOwnTile() => _Row(
-    onTap: _addOwn,
-    leading: IconDisc(AppIcons.edit, color: Hue.white),
-    title: context.l.addOwnFood,
-  );
-
-  static const _padding = EdgeInsets.fromLTRB(8, 4, 8, 24);
-
-  Widget _heading(String t) => Padding(
-    padding: const EdgeInsets.fromLTRB(12, 16, 12, 4),
-    child: Semantics(
-      header: true,
-      child: Text(t, style: context.text.titleMedium),
+  Widget _searchField() => TextField(
+    controller: _field,
+    focusNode: _focus,
+    // With a word already in it, the answers matter more than the keyboard.
+    autofocus: widget.query.isEmpty,
+    textInputAction: TextInputAction.search,
+    onChanged: _typed,
+    style: context.text.bodyLarge?.copyWith(height: 1.25),
+    decoration: InputDecoration(
+      // The long hint does not fit when text is large.
+      hintText: context.largeText ? context.l.search : context.l.searchHint,
+      hintMaxLines: 1,
+      contentPadding: const EdgeInsets.symmetric(vertical: Gap.x18),
+      prefixIcon: const Icon(AppIcons.search),
+      suffixIcon: ListenableBuilder(
+        listenable: _field,
+        builder: (_, _) => _field.text.isEmpty
+            ? const SizedBox.shrink()
+            : IconButton(
+                tooltip: context.l.clear,
+                icon: const Icon(AppIcons.close),
+                onPressed: () => _search(''),
+              ),
+      ),
     ),
   );
 
+  Widget _addOwnRow() => Padding(
+    padding: const EdgeInsets.only(top: Gap.x18),
+    child: RowTile(
+      icon: AppIcons.edit,
+      title: context.l.addOwnFood,
+      onTap: _addOwn,
+    ),
+  );
+
+  Widget _list(List<Widget> children, {Key? key}) =>
+      PageBody(key: key, top: Gap.x4, children: children);
+
   Widget _shortcuts() {
-    final l = context.l;
-    final starred = ref.watch(_favouriteFoodsProvider).value;
-    final recent = ref.watch(recentFoodsProvider).value;
-    final ids = {for (final f in starred ?? const <Food>[]) f.id};
-    final others = [
-      for (final r in recent ?? const <RecentFood>[])
-        if (!ids.contains(r.food.id)) r,
-    ];
-    return ListView(
-      padding: _padding,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      children: [
-        if (ids.isNotEmpty) ...[
-          _heading(l.favourites),
-          for (final f in starred!) _tile(f),
-        ],
-        if (others.isNotEmpty) ...[
-          _heading(l.recent),
-          for (final r in others) _tile(r.food, portion: r.portion, fat: r.fat),
-        ],
-        if (recent != null && starred != null && ids.isEmpty && others.isEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
-            child: Text(
-              l.searchIntro,
-              textAlign: TextAlign.center,
-              style: context.text.bodyMedium?.copyWith(color: Hue.ash),
-            ),
-          ),
-        _addOwnTile(),
+    final l = context.l, s = ref.watch(_shortcutsProvider);
+    if (s.isLoading && !s.hasValue) return const SizedBox.expand();
+    final starred = s.value?.starred ?? const [];
+    final recent = s.value?.recent ?? const [];
+    return _list([
+      if (starred.isNotEmpty) ...[
+        SectionTitle(l.favourites, top: Gap.x9),
+        for (final r in starred) _tile(r.food, portion: r.portion, fat: r.fat),
       ],
-    );
+      if (recent.isNotEmpty) ...[
+        SectionTitle(l.recent, top: starred.isEmpty ? Gap.x9 : Gap.x42),
+        for (final r in recent) _tile(r.food, portion: r.portion, fat: r.fat),
+      ],
+      if (starred.isEmpty && recent.isEmpty) _Languages(onPick: _search),
+      _addOwnRow(),
+    ]);
   }
 
   Widget _results() {
     final l = context.l, results = ref.watch(_resultsProvider(_query));
-    return results.when(
-      skipLoadingOnReload: true,
-      loading: () => const Padding(
-        padding: EdgeInsets.all(24),
-        child: TextShimmer(lines: 4),
-      ),
-      error: (e, _) => Center(child: Text(l.searchFailed)),
-      data: (list) => ListView.builder(
-        padding: _padding,
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        itemCount: list.length + 1 + (list.isEmpty ? 1 : 0),
-        itemBuilder: (context, i) {
-          if (list.isEmpty && i == 0) {
+    if (results.hasError && !results.isLoading) {
+      return _list([
+        const SizedBox(height: Gap.x9),
+        AskBox.problem(l.searchFailed),
+        const SizedBox(height: Gap.x18),
+        FilledButton(
+          onPressed: () => ref.invalidate(_resultsProvider(_query)),
+          child: Text(l.tryAgain),
+        ),
+        _addOwnRow(),
+      ]);
+    }
+    if (results.value case final list?) _shown = (query: _query, list: list);
+    final shown = _shown;
+    if (shown == null) return const _Waiting();
+    if (shown.list.isEmpty) return _none(shown.query);
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: ListView.builder(
+          // A new word starts at the top again.
+          key: ValueKey(shown.query),
+          padding: EdgeInsets.fromLTRB(
+            Gap.page,
+            Gap.x4,
+            Gap.page,
+            Gap.x31 + MediaQuery.paddingOf(context).bottom,
+          ),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          itemCount: shown.list.length + 2,
+          itemBuilder: (context, i) {
+            if (i < shown.list.length) return _tile(shown.list[i].food);
+            if (i == shown.list.length) return _addOwnRow();
             return Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(l.noResults(_query), textAlign: TextAlign.center),
+              padding: const EdgeInsets.only(top: Gap.x18),
+              child: Text(l.dishesNote, style: context.text.bodySmall),
             );
-          }
-          if (i >= list.length) return _addOwnTile();
-          return _tile(list[i].food);
-        },
+          },
+        ),
       ),
     );
   }
+
+  Widget _none(String query) {
+    final l = context.l;
+    return _list([
+      const SizedBox(height: Gap.x18),
+      Text(
+        l.noResults(query),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        style: context.text.headlineLarge,
+      ),
+      const SizedBox(height: Gap.x13),
+      Text(l.noResultsBody, style: context.text.bodyMedium),
+      const SizedBox(height: Gap.x26),
+      FilledButton.icon(
+        icon: const Icon(AppIcons.edit),
+        label: Text(l.addOwnFood),
+        onPressed: _addOwn,
+      ),
+    ]);
+  }
 }
 
-/// What was chosen so far, and the button that adds it.
-class _Tray extends StatelessWidget {
-  const _Tray(this.items, {required this.slot, required this.onDone});
+/// For someone with no foods yet: one word in three languages to try.
+class _Languages extends StatelessWidget {
+  const _Languages({required this.onPick});
 
-  final List<DraftItem> items;
-  final MealSlot slot;
-  final VoidCallback onDone;
+  final void Function(String) onPick;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return BottomAction(
-      child: Row(
-        spacing: 16,
-        children: [
-          const SizedBox(width: 4),
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: Gap.x18),
+        Text(l.searchAnyLanguage, style: context.text.headlineLarge),
+        const SizedBox(height: Gap.x13),
+        Text(l.searchAnyLanguageBody, style: context.text.bodyMedium),
+        const SizedBox(height: Gap.x18),
+        // Three share the width, so their text grows only a little.
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.1,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Gap.x9,
               children: [
-                Text(l.chosen(items.length), style: context.text.titleMedium),
-                WithNumbers(
-                  child: CountTo(
-                    items.fold(0, (a, i) => a + i.nutrients.kcal),
-                    format: (v) => l.kcal(fmt(v)),
-                    style: context.text.bodySmall,
+                for (final (word, color) in [
+                  (l.tryEnglish, Hue.yellow),
+                  (l.tryMalayalam, Hue.pink),
+                  (l.tryHindi, Hue.blue),
+                ])
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      child: Sticker(
+                        color: color,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Gap.x9,
+                          vertical: Gap.x26,
+                        ),
+                        onTap: () => onPick(word),
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              word,
+                              style: context.text.headlineSmall,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
               ],
             ),
           ),
-          FilledButton(
-            onPressed: onDone,
-            child: Text(l.addTo(l.slot(slot).toLowerCase())),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row({
-    required this.title,
-    required this.onTap,
-    this.subtitle,
-    this.leading,
-    this.trailing,
-    this.onLongPress,
-  });
-
-  final String title;
-  final String? subtitle;
-  final Widget? leading;
-  final Widget? trailing;
-  final VoidCallback onTap;
-  final VoidCallback? onLongPress;
+/// Empty rows while the first answer is on its way. An answer that comes at
+/// once shows none of this.
+class _Waiting extends StatelessWidget {
+  const _Waiting();
 
   @override
-  Widget build(BuildContext context) => Pressable(
-    borderRadius: Radii.card,
-    scale: 0.985,
-    onTap: onTap,
-    onLongPress: onLongPress,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 64),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-        child: Row(
-          spacing: 12,
-          children: [
-            ?leading,
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: [
-                  Text(title, style: context.text.labelLarge),
-                  if (subtitle != null)
-                    Text(subtitle!, style: context.text.bodySmall),
-                ],
-              ),
+  Widget build(BuildContext context) => PageBody(
+    top: Gap.x4,
+    children: [
+      for (var i = 0; i < 5; i++)
+        Appear(
+          index: 4,
+          child: Container(
+            margin: const EdgeInsets.only(bottom: Gap.x4),
+            padding: const EdgeInsets.all(Gap.x18),
+            decoration: const BoxDecoration(
+              color: Hue.bone,
+              borderRadius: Radii.card,
             ),
-            ?trailing,
-          ],
+            child: const TextShimmer(lines: 2, color: Hue.white),
+          ),
         ),
-      ),
-    ),
+    ],
   );
 }
 
-class FoodTile extends ConsumerWidget {
-  const FoodTile(
+/// What was chosen so far, and the button that logs it. A tap on the count
+/// shows the foods.
+class _Tray extends StatelessWidget {
+  const _Tray(
+    this.items, {
+    required this.slot,
+    required this.open,
+    required this.onToggle,
+    required this.onDone,
+  });
+
+  final List<DraftItem> items;
+  final MealSlot slot;
+  final bool open;
+  final VoidCallback onToggle;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, large = context.largeText;
+    final count = Semantics(
+      button: true,
+      expanded: open,
+      onTapHint: l.showChosen,
+      child: Pressable(
+        borderRadius: Radii.nav,
+        onTap: onToggle,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            heightFactor: 1,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Flex(
+                direction: large ? Axis.horizontal : Axis.vertical,
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: large
+                    ? CrossAxisAlignment.center
+                    : CrossAxisAlignment.start,
+                spacing: large ? Gap.x13 : 0,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: Gap.x4,
+                    children: [
+                      Text(
+                        l.chosen(items.length),
+                        style: context.text.titleMedium,
+                      ),
+                      Icon(
+                        open ? AppIcons.expand : AppIcons.collapse,
+                        size: 18,
+                      ),
+                    ],
+                  ),
+                  WithNumbers(
+                    child: CountTo(
+                      items.fold(0, (a, i) => a + i.nutrients.kcal),
+                      format: (v) => l.kcal(fmt(v)),
+                      style: context.text.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    // Kept on one line, so that the list above keeps its place.
+    final done = MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.25,
+      child: ActionPill(
+        icon: AppIcons.add,
+        label: l.addTo(l.slot(slot).toLowerCase()),
+        onPressed: onDone,
+      ),
+    );
+    return BottomAction(
+      child: large
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Gap.x4,
+              children: [count, done],
+            )
+          : Row(
+              spacing: Gap.x13,
+              children: [
+                Expanded(child: count),
+                done,
+              ],
+            ),
+    );
+  }
+}
+
+/// One food: name and amount on the left, the kcal in a column of their own,
+/// and the plus. A chosen row turns white with a black line.
+class _FoodRow extends ConsumerWidget {
+  const _FoodRow(
     this.food, {
+    required this.portion,
+    required this.fat,
+    required this.chosen,
     required this.onTap,
-    super.key,
-    this.portion,
-    this.chosen,
-    this.onToggle,
+    required this.onToggle,
+    required this.onEdit,
   });
 
   final Food food;
-  final Portion? portion;
+  final Portion portion;
+  final FatLevel? fat;
 
   /// Null when the row has no plus.
   final bool? chosen;
   final VoidCallback onTap;
-  final VoidCallback? onToggle;
+  final VoidCallback onToggle;
+
+  /// Null for foods that cannot be changed.
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, p = portion ?? food.defaultPortion;
+    final l = context.l, on = chosen ?? false, large = context.largeText;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
-    return _Row(
-      title: food.title,
-      subtitle: [
-        l.portion(p.quantity, p.unit, p.grams),
-        if (!hide) l.kcal(fmt(food.per100g.forGrams(p.grams).kcal)),
-        l.source(food.source),
-      ].join(' · '),
-      onTap: onTap,
-      onLongPress: food.source == FoodSource.user
-          ? () => context.push('/food/${Uri.encodeComponent(food.id)}')
-          : null,
-      trailing: chosen == null
-          ? null
-          : AddMark(
-              on: chosen!,
-              label: chosen!
-                  ? l.quickRemove(food.title)
-                  : l.quickAdd(food.title),
-              onTap: onToggle!,
+    final kcal = fmt(calculate(food, portion.grams, fat: fat).kcal);
+    final tag = switch (food.source) {
+      FoodSource.user => l.tagYours,
+      FoodSource.aiEstimate => l.sourceAi,
+      FoodSource.off => l.tagScanned,
+      FoodSource.usda || FoodSource.recipe => null,
+    };
+    return Semantics(
+      button: true,
+      onTapHint: chosen == null ? null : l.chooseAmount,
+      child: Pressable(
+        shape: RoundedRectangleBorder(
+          borderRadius: Radii.card,
+          side: on ? hairline : BorderSide.none,
+        ),
+        color: on ? Hue.white : Hue.bone,
+        scale: 0.985,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 66),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              Gap.x18,
+              0,
+              chosen == null ? Gap.x18 : Gap.x7,
+              0,
             ),
+            child: Row(
+              spacing: Gap.x9,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      top: Gap.x11,
+                      bottom: tag == null || onEdit == null
+                          ? Gap.x11
+                          : large
+                          ? Gap.x7
+                          : 0,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Text(
+                          food.title,
+                          maxLines: large ? 3 : 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.titleMedium,
+                        ),
+                        if (large && !hide)
+                          Text(l.kcal(kcal), style: context.text.bodyMedium),
+                        Text(
+                          l.portion(
+                            portion.quantity,
+                            portion.unit,
+                            portion.grams,
+                          ),
+                          style: context.text.bodySmall,
+                        ),
+                        if (tag != null) _tag(context, tag),
+                      ],
+                    ),
+                  ),
+                ),
+                if (!large && !hide)
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    spacing: 2,
+                    children: [
+                      Text(
+                        kcal,
+                        style: context.text.titleMedium?.copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      Text(l.kcalUnit, style: context.text.bodySmall),
+                    ],
+                  ),
+                if (chosen != null)
+                  AddMark(
+                    on: on,
+                    label: on
+                        ? l.quickRemove(food.title)
+                        : l.quickAdd(food.title),
+                    onTap: onToggle,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
+
+  Widget _tag(BuildContext context, String text) => onEdit == null
+      ? Tag(text)
+      : Semantics(
+          container: true,
+          button: true,
+          label: context.l.editNamed(food.title),
+          excludeSemantics: true,
+          onTap: onEdit,
+          child: InkWell(
+            borderRadius: Radii.tag,
+            onTap: onEdit,
+            child: SizedBox(
+              height: 48,
+              child: Center(
+                widthFactor: 1,
+                child: Tag(text, icon: AppIcons.edit),
+              ),
+            ),
+          ),
+        );
 }
