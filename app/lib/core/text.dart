@@ -8,7 +8,7 @@ import '../l10n/app_localizations.dart';
 import 'diary.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.2.0';
+const appVersion = '0.2.1';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);

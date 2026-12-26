@@ -18,7 +18,7 @@ CaloLens gives estimates. It is not a medical device and does not replace advice
 
 Download the APK from [Releases](../../releases). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
 
-**Updating:** the previews are signed with temporary keys, so Android refuses to install one over another. Save an encrypted backup in Settings, uninstall the old version, install the new one and restore the backup.
+**Updating:** from v0.2.1 on, install the new APK over the old one. Your diary and settings stay. v0.1.0 and v0.2.0 had temporary signing keys, so they need this once: save an encrypted backup in Settings, uninstall, install the new version and restore the backup.
 
 ## AI is optional
 
