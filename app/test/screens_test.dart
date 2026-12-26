@@ -31,6 +31,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 // ignore: depend_on_referenced_packages
@@ -1274,6 +1275,161 @@ void main() {
     }
   });
 
+  testWidgets('the calendar takes one tap, and the week follows it', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t, textScale: 1.6, size: const Size(320, 640));
+    final day = addDays(DateTime.now(), -40);
+    await addLunch(t, 40, 500);
+    await t.tap(find.bySemanticsLabel('Choose a day'));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+    final name = DateFormat('EEEE d MMMM').format(day);
+    final cell = find.bySemanticsLabel('$name, 500 kcal');
+    while (cell.evaluate().isEmpty) {
+      await t.tap(find.bySemanticsLabel('Previous month'));
+      await settle(t);
+    }
+    await t.ensureVisible(cell);
+    await t.tap(cell);
+    await settle(t);
+    expect(find.text('Choose a day'), findsNothing);
+    expect(find.text(DateFormat('EEE d MMM').format(day)), findsOneWidget);
+    expect(t.getSemantics(cell), isSemantics(isSelected: true, isButton: true));
+    // Today is one tap away from any month.
+    await t.tap(find.bySemanticsLabel('Choose a day'));
+    await settle(t);
+    await t.tap(find.widgetWithText(OutlinedButton, 'Today'));
+    await settle(t);
+    expect(find.text('kcal eaten today'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Today, .*logged')), findsOneWidget);
+    semantics.dispose();
+    await stop(t);
+  });
+
+  testWidgets('a swipe of the week changes the day with it', (t) async {
+    await start(t);
+    final now = DateTime.now();
+    String title(DateTime d) => DateFormat('EEE d MMM').format(d);
+    await t.fling(find.byType(PageView), const Offset(300, 0), 1500);
+    await settle(t);
+    expect(find.text(title(addDays(now, -7))), findsOneWidget);
+    await t.fling(find.byType(PageView), const Offset(300, 0), 1500);
+    await settle(t);
+    expect(find.text(title(addDays(now, -14))), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await t.fling(find.byType(PageView), const Offset(-300, 0), 1500);
+      await settle(t);
+    }
+    expect(find.text('Today'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a meal goes to the day that the page shows', (t) async {
+    await start(t);
+    await addLunch(t, 1, 500);
+    await addLunch(t, 3, 500);
+    final now = DateTime.now();
+    ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
+        .read(selectedDayProvider.notifier)
+        .set(addDays(now, -3));
+    await settle(t);
+    final name = DateFormat('EEE d MMM').format(addDays(now, -3));
+
+    Future<List<String>> addAgain() async {
+      final row = find.widgetWithText(RowTile, 'Idli').hitTestable();
+      await t.ensureVisible(row);
+      await t.tap(row);
+      await settle(t);
+      final meals = await finish(t, db.select(db.meals).get());
+      return [
+        for (final m in meals)
+          if (!m.id.startsWith('lunch')) m.day,
+      ];
+    }
+
+    // The first idli makes it one of the recent foods.
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
+    expect(find.text('What did you eat on $name?'), findsOneWidget);
+    await t.tap(find.text('Search'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'idli');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
+    await settle(t);
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    expect(find.text('Idli added to $name'), findsOneWidget);
+
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
+    expect(find.text('What did you eat?'), findsOneWidget);
+    expect(await addAgain(), [dayKey(addDays(now, -3)), dayKey(now)]);
+    expect(find.text('Idli added'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('copy all meals of the day before, with one undo', (t) async {
+    await start(t);
+    final diary = DiaryRepository(db), now = DateTime.now();
+    await addLunch(t, 1, 500);
+    final lunch = await finish(t, diary.day(addDays(now, -1)));
+    await finish(t, diary.copyTo(addDays(now, -1), [...lunch, ...lunch]));
+    await settle(t);
+    await t.tap(find.text('Copy 3 meals from yesterday'));
+    await t.tap(find.text('Copy 3 meals from yesterday'));
+    await settle(t);
+    expect(find.text('3 meals copied'), findsOneWidget);
+    expect(await finish(t, diary.day(now)), hasLength(3));
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await finish(t, diary.day(now)), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('change the amount of a logged food, with undo', (t) async {
+    await start(t);
+    await addLunch(t, 0, 500);
+    await settle(t);
+    await see(t, find.text('Lunch'));
+    await t.tap(find.text('Lunch'));
+    await settle(t);
+    await see(t, find.text('Edit meal'));
+    await t.tap(find.text('Lunch of day 0').last);
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^More ')));
+    await settle(t);
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(find.text('Lunch of day 0 changed'), findsOneWidget);
+    Future<double> kcal() async =>
+        (await finish(t, db.select(db.mealEntries).get())).single.kcal;
+    expect(await kcal(), 750);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await kcal(), 500);
+    await stop(t);
+  });
+
+  testWidgets('a goal also counts for the days before it', (t) async {
+    await start(t);
+    await addLunch(t, 3, 500);
+    await finish(
+      t,
+      DiaryRepository(db).saveGoal(checkedGoal(kcal: 2000), method: 'manual'),
+    );
+    ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
+        .read(selectedDayProvider.notifier)
+        .set(addDays(DateTime.now(), -3));
+    await settle(t);
+    expect(find.text('1,500 kcal left'), findsOneWidget);
+    expect(find.text('Set a daily goal'), findsNothing);
+    await stop(t);
+  });
+
   test('amount steps', () {
     double up(double q, PortionUnit u) => stepAmount(q, u, up: true);
     double down(double q, PortionUnit u) => stepAmount(q, u, up: false);
@@ -1337,6 +1493,25 @@ void main() {
     await settle(t);
     expect(find.text('1 meal'), findsOneWidget);
     expect(find.textContaining('kcal'), findsNothing);
+    await stop(t);
+  });
+
+  testWidgets('hidden numbers stay hidden in a saved summary', (t) async {
+    await start(
+      t,
+      settings: const AppSettings(onboarded: true, hideNumbers: true),
+    );
+    await addLunch(t, 0, 500);
+    final diary = DiaryRepository(db);
+    await finish(t, diary.setSummary('lunch-0', 'It gave you ५०० kcal.'));
+    await settle(t);
+    await t.tap(find.text('Lunch'));
+    await settle(t);
+    expect(find.text('Edit meal'), findsOneWidget);
+    expect(find.textContaining('kcal'), findsNothing);
+    await finish(t, diary.setSummary('lunch-0', 'Mostly carbs.'));
+    await settle(t);
+    expect(find.text('Mostly carbs.'), findsOneWidget);
     await stop(t);
   });
 

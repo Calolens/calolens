@@ -253,6 +253,16 @@ A quick start shows nothing. After 400ms the confetti dots with the name CaloLen
 
 Confetti chips in the three sticker colours fall once, in under a second, and come to rest around the calories of the meal. Never more than once, never on another page, and not at all when the phone asks for less motion.
 
+### Day Glass, Week and Calendar
+
+**Role:** How full a day was, and the way to another day. `DayGlass`, `WeekStrip`, `showCalendar`
+
+- A white glass with a 1px carbon border and 9px corners that fills with carbon from the bottom towards the goal. In the week it is 24 by 35px, in the calendar a 13px dot. Empty means that nothing was logged; an empty dot has a Slate border, so that the logged days stand out. A day still to come has an Ash border in the week, no dot in the calendar, and does not answer a tap
+- The chosen day is a carbon cell with 9px corners and white text. Today has a thin carbon line around its number
+- The week runs from Monday to Sunday above the number of the day. A swipe goes to the same day of another week, never past today, so the week and the title always agree
+- The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
+- A screen reader hears the day and its amount, such as "Friday 25 December, 1,979 of 2,000 kcal"
+
 ### Charts
 
 **Role:** Days and weight at a glance

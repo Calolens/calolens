@@ -125,15 +125,18 @@
     }
   },
   "setGoal": "Set a daily goal",
-  "copyPreviousDay": "{count, plural, =1{Copy 1 meal from the day before} other{Copy {count} meals from the day before}}",
+  "copyPreviousDay": "{count, plural, =1{Copy 1 meal from {day}} other{Copy {count} meals from {day}}}",
   "@copyPreviousDay": {
     "placeholders": {
       "count": {
         "type": "int"
+      },
+      "day": {
+        "type": "String"
       }
     }
   },
-  "copied": "Copied from the day before",
+  "copied": "{count, plural, =1{1 meal copied} other{{count} meals copied}}",
   "logSpeak": "Say or type",
   "logPhoto": "Photo",
   "logSearch": "Search",
@@ -1719,6 +1722,85 @@
   "@photoAsk": {
     "placeholders": {
       "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "@copied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayEmpty": "{day}, nothing logged",
+  "@dayEmpty": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayKcal": "{day}, {kcal} kcal",
+  "@dayKcal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "dayKcalOf": "{day}, {kcal} of {goal} kcal",
+  "@dayKcalOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "whatDidYouEatYesterday": "What did you eat yesterday?",
+  "whatDidYouEatOn": "What did you eat on {day}?",
+  "@whatDidYouEatOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToDay": "{food} added to {day}",
+  "@addedToDay": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "addedManyToDay": "{count, plural, =1{1 food added to {day}} other{{count} foods added to {day}}}",
+  "@addedManyToDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "foodChanged": "{food} changed",
+  "@foodChanged": {
+    "placeholders": {
+      "food": {
         "type": "String"
       }
     }

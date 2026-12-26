@@ -9,6 +9,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -22,17 +23,33 @@ final recentFoodsProvider = FutureProvider.autoDispose<List<RecentFood>>(
   (ref) => ref.watch(foodsProvider).recent(),
 );
 
+extension DayInText on AppLocalizations {
+  /// "yesterday" or "Tue 22 Dec", inside a sentence.
+  String dayInText(DateTime d) =>
+      day(d) == yesterday ? yesterday.toLowerCase() : day(d);
+}
+
 /// Every way to add to a meal: speak, photo, search, scan, or one tap on a
 /// food eaten before.
+///
+/// From the Diary it goes to the day shown there. The other pages do not show
+/// a day, so from there it goes to today.
 Future<void> showLogActions(
   BuildContext context,
   WidgetRef ref, [
   MealSlot? slot,
 ]) async {
-  var to = slot ?? MealSlot.at(DateTime.now());
+  final l = context.l, now = DateTime.now();
+  final fromDiary = GoRouter.of(context).state.uri.path == '/';
+  final day = fromDiary ? ref.read(selectedDayProvider) : now;
+  var to = slot ?? MealSlot.at(now);
   final picked = await showAppSheet<Object>(
     context,
-    title: context.l.whatDidYouEat,
+    title: switch (l.day(day)) {
+      final d when d == l.today => l.whatDidYouEat,
+      final d when d == l.yesterday => l.whatDidYouEatYesterday,
+      final d => l.whatDidYouEatOn(d),
+    },
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -47,6 +64,8 @@ Future<void> showLogActions(
     ),
   );
   if (picked == null || !context.mounted) return;
+  // The screens that follow log to the chosen day.
+  if (!fromDiary) ref.read(selectedDayProvider.notifier).set(now);
   if (picked is LogWay) return startLog(context, ref, to, picked);
   final r = picked as RecentFood;
   await _saveNow(context, ref, to, [
@@ -239,18 +258,19 @@ Future<void> _saveNow(
   List<DraftItem> items,
 ) async {
   final diary = ref.read(diaryProvider), l = context.l;
-  final draft = MealDraft.empty(
-    ref.read(selectedDayProvider),
-    slot,
-  ).copyWith(items: items);
+  final day = ref.read(selectedDayProvider), isToday = l.day(day) == l.today;
+  final draft = MealDraft.empty(day, slot).copyWith(items: items);
   await diary.save(draft.toMeal());
   Feel.success();
   if (!context.mounted) return;
   showMessage(
     context,
-    items.length == 1
-        ? l.added(items.single.food!.title)
-        : l.addedMany(items.length),
+    switch (items) {
+      [final i] when isToday => l.added(i.food!.title),
+      [final i] => l.addedToDay(i.food!.title, l.dayInText(day)),
+      _ when isToday => l.addedMany(items.length),
+      _ => l.addedManyToDay(items.length, l.dayInText(day)),
+    },
     action: SnackBarAction(
       label: l.undo,
       onPressed: () => diary.delete(draft.id),
