@@ -107,7 +107,7 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 **Role:** The three tabs. `NavBar`
 
-Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, and the pill keeps its word and drops its sign.
+Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign.
 
 ### Confetti Accent Card
 
@@ -119,13 +119,13 @@ Solid-fill cards in Sticker Yellow, Cotton Pink or Powder Blue, 17.5px radius, 2
 
 **Role:** Protein, carbs and fat at a glance. `LevelSticker`
 
-A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, so the colour is never the only sign. 18px padding, 13px with large text, and the three amounts always have one size. Without a goal the glasses show how the energy is shared between the three, and a line below says so (`MacroRow`).
+A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, below the icon of the nutrient, so the colour is never the only sign. 18px padding, 13px with large text, and the three amounts always have one size. Without a goal the glasses show how the energy is shared between the three, and a line below says so (`MacroRow`).
 
 ### Accordion Row
 
 **Role:** Anything that expands or opens. `AccordionRow`, `RowTile`
 
-Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text.
+Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text. A row for a food starts with the sign of its kind (see Icons).
 
 The sign says what a tap does:
 
@@ -149,7 +149,7 @@ Space Grotesk 600 at up to 153px, line height 0.77 to 0.80 (0.9 when it has seve
 
 **Role:** Small text above a display headline. `Eyebrow`
 
-Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline below it. It says what the massive number means.
+Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline below it. It says what the massive number means. Above calories eaten, in the Diary, in a meal and in Trends, it starts with the flame.
 
 ### Way Cluster
 
@@ -251,7 +251,19 @@ A photo and a barcode are framed by four thin carbon corners on a white card wit
 
 **Role:** While the app opens the diary, and when that fails
 
-A quick start shows nothing. After 400ms the confetti dots with the name CaloLens stand in the centre, and below them what the app is doing in Ash Gray. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
+Every fresh start plays the opening once, in about 1.2 seconds, while the diary loads behind it. The pink, yellow and blue dots drop from above and bounce into the logo, and the name CaloLens comes out beside them (700ms). Then the name goes back in, the dots gather in the centre and open as the pink, yellow and blue rings of a lens, with carbon lines between them, and the first page shows through the hole (520ms). Coming back to an app that is still open plays nothing.
+
+When the diary takes longer, the dots hop one after the other until it is ready, and after 400ms the page says "Opening your diary" in Ash Gray. The lens opens only once the first page is there, so nothing jumps. The page can be touched as soon as the lens opens. When the phone asks for less motion there is no opening: the page comes at once, or the still logo with the same words after 400ms. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
+
+### Meal Photos
+
+**Role:** Looking back at what was eaten
+
+- **In the diary.** A meal with a photo shows it at the start of its row, 42px with 9px corners, in place of the icon. The other rows of that day keep the same width free, so that the names stay in line. Opened, the photo stands on top of the foods, 149px high. A tap shows it in full
+- **Meal photos page.** Photos by day, the newest first, in lines that are always full: one photo takes the whole width, more stand two or three in a line, with 7px between them, 17.5px corners and a 1px border. A small white tag in the corner carries the calories. With large text at most two stand in a line. The page opens from a Round Button on the diary and on the camera page once there is a photo, from Settings, and from the page after saving
+- **One photo.** The whole photo is never cut. Below it are the time, the calories, the foods and the three nutrient glasses. A swipe shows the next one. Delete takes only the photo, not the meal, and can be undone. Deleting all of them cannot, so it asks
+- **Nothing yet.** Three paper cards in the confetti colours, and the one step that is missing: take a photo, or switch keeping them on
+- **Private.** The page says that the photos are only on this phone and not in the backup. With "Hide numbers" no calories are shown
 
 ### Celebration
 
@@ -266,7 +278,7 @@ Confetti chips in the three sticker colours fall once, in under a second, and co
 - A white glass with a 1px carbon border and 9px corners that fills with carbon from the bottom towards the goal. In the week it is 24 by 35px, in the calendar a 13px dot. Empty means that nothing was logged; an empty dot has a Slate border, so that the logged days stand out. A day still to come has an Ash border in the week, no dot in the calendar, and does not answer a tap
 - The chosen day is a carbon cell with 9px corners and white text. Today has a thin carbon line around its number
 - The week runs from Monday to Sunday above the number of the day. A swipe goes to the same day of another week, never past today, so the week and the title always agree
-- The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
+- The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. It opens from a Round Button whose sign is a calendar page with dots for the days. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
 - A screen reader hears the day and its amount, such as "Friday 25 December, 1,979 of 2,000 kcal"
 
 ### Charts
@@ -323,7 +335,42 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border, and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+
+## Icons
+
+Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. An icon helps to find a word again at a glance. It always stands beside that word, never in its place, except in a Round Button, and a screen reader hears only the word.
+
+- **Nutrients.** Calories are a flame, protein a dumbbell, carbs an ear of grain, fat a drop and fibre a leaf. The same sign everywhere, and never for something else on the same page. Where the three stand in one line, as in the portion sheet, each icon sits on a 26px circle in its confetti colour with a 1px carbon border
+- **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. The sign is only a help to the eye and never changes a number
+- **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In the list of providers each sits on a 42px white circle with a 1px carbon border, and the one in use carries a small check
+- **Weight.** The scales stand before the weight in Trends, as they do where it is typed in. Charts carry no icons: their bars and lines are the picture
+- **Not too many.** One icon in a row, before the words. No icon on running text, on headings of a section or on choices inside Segments and chips. With large text, and in narrow rows on a phone under 350px (`context.wide`), the icon goes before a word breaks
+
+## Touch
+
+The app also answers the hand. `Feel` has one pattern for each kind of action, made of short notes with their own pitch: a deep thud, a low tick, a click, a high tick, and two that slide up or down. The same action feels the same everywhere, so that it can be told apart without looking. Three rules make the patterns a family: **up is higher than down, good news rises, and what goes away falls.**
+
+| Pattern | When | How it feels |
+|---|---|---|
+| `turn`, `press` | Another tab; the Log button | A faint high tick; a soft click |
+| `select` | A chip, a switch, a day, a month, the next photo | One high tick |
+| `step`, `end` | An amount goes up or down; it can go no further | High for more, low for less; one deep thud |
+| `level` | A finger on a chart | Low and soft for a low day, high and strong for a high one |
+| `add`, `takeOut` | A food goes into the meal, or out before it is saved | A click; a low tick |
+| `armed` | A swipe has gone far enough to delete | A firm click |
+| `listen`, `heard` | The microphone starts; it stops | Low then high; high then low |
+| `found` | The foods of a photo or of speech, a barcode | Two quick high ticks |
+| `success` | Something is saved | Low, then a full click |
+| `gone`, `back` | Deleted; undone | A slide down; a slide up |
+| `stop` | Something failed, or a field needs attention | A click and a low knock |
+| `cheer` | The confetti falls | A patter of six light notes, one time |
+| `land`, `open` | The opening: a dot lands; the lens opens | Three soft notes, each higher; a faint slide up |
+
+- Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read
+- One pattern at a time, and never one that repeats while the app waits
+- The feedback only repeats what the page shows or says. Nothing is told by touch alone
+- The phone's setting for touch feedback decides whether there is any. A phone whose motor does not know the notes uses its own feedback for the same kind of action, and leaves out the opening and the confetti
 
 ## Layout
 
@@ -339,7 +386,7 @@ The look is loud, the behaviour is calm.
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
-- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
+- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Only the opening takes longer, and only once. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference
@@ -360,5 +407,5 @@ The look is loud, the behaviour is calm.
 1. **Black pill:** `#0f0f0f` background, `#ffffff` text, 35px radius, 18px vertical and 26px horizontal padding.
 2. **Confetti accent card:** Cotton Pink (`#ffd0e2`) fill, 17.5px radius, 26px padding. Headline "On target 5 of 7 days" at 25px weight 500, line height 1.13, black. Tag "This week" at 11px weight 500 on a white pill with a 14px radius.
 3. **Accordion row:** `#ecefec` fill, 17.5px radius, 26px vertical padding. "Breakfast" at 18px weight 500, black. On the right a circular plus: 1px `#0f0f0f` border, 24px, thin glyph.
-4. **Navigation bar:** `#ecefec` background, 9px radius, 7px by 18px padding. Diary, Trends and Settings at 13px weight 500, separated by 1px vertical dividers in `#0f0f0f`.
-5. **Display number:** eyebrow "kcal eaten today" at 18px weight 500, black, centred. Below it "615" in Space Grotesk 600 at 153px, line height 0.80, black.
+4. **Navigation bar:** `#ecefec` background, 9px radius, 7px by 18px padding. Diary, Trends and Settings at 13px weight 500, each below its 21px icon, separated by 1px vertical dividers in `#0f0f0f`.
+5. **Display number:** a flame and the eyebrow "kcal eaten today" at 18px weight 500, black, centred. Below it "615" in Space Grotesk 600 at 153px, line height 0.80, black.

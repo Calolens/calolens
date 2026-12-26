@@ -10,6 +10,7 @@ import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'controls.dart';
+import 'pill_label.dart';
 import 'signed_line.dart';
 import 'surfaces.dart';
 import 'whole_words.dart';
@@ -54,6 +55,7 @@ class AppPage extends StatefulWidget {
   const AppPage({
     required this.title,
     super.key,
+    this.icon,
     this.children = const [],
     this.body,
     this.actions = const [],
@@ -62,6 +64,9 @@ class AppPage extends StatefulWidget {
   });
 
   final String title;
+
+  /// Before the title, for a page about one provider.
+  final IconData? icon;
   final List<Widget> children;
 
   /// Used in place of [children] when the page scrolls by itself.
@@ -104,7 +109,13 @@ class _AppPageState extends State<AppPage> {
         // Smaller in place of cut, when it does not fit beside the button.
         title: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(widget.title, maxLines: 1),
+          child: Row(
+            spacing: Gap.x9,
+            children: [
+              if (widget.icon != null) Icon(widget.icon),
+              Text(widget.title, maxLines: 1),
+            ],
+          ),
         ),
         actions: [
           ...widget.actions,
@@ -273,14 +284,25 @@ class CountTo extends StatelessWidget {
 /// The small text above a display number or headline. It says what the big
 /// thing means.
 class Eyebrow extends StatelessWidget {
-  const Eyebrow(this.text, {super.key, this.align = TextAlign.center});
+  const Eyebrow(
+    this.text, {
+    super.key,
+    this.icon,
+    this.align = TextAlign.center,
+  });
 
   final String text;
+
+  /// What the number counts. Left out when the words need the room.
+  final IconData? icon;
   final TextAlign align;
 
   @override
-  Widget build(BuildContext context) =>
-      Text(text, textAlign: align, style: context.text.titleMedium);
+  Widget build(BuildContext context) {
+    final style = context.text.titleMedium;
+    if (icon == null) return Text(text, textAlign: align, style: style);
+    return DefaultTextStyle.merge(style: style, child: PillLabel(icon, text));
+  }
 }
 
 /// The one giant thing on a page. It fills the width of the phone, up to
@@ -427,16 +449,19 @@ class MacroRow extends StatelessWidget {
     final edge = context.largeText ? Gap.x13 : Gap.x18;
     final energy = n.protein * 4 + n.carbs * 4 + n.fat * 9;
     final all = [
-      (l.protein, n.protein, goal?.$1, 4, Hue.protein),
-      (l.carbs, n.carbs, goal?.$2, 4, Hue.carbs),
-      (l.fatName, n.fat, goal?.$3, 9, Hue.fat),
+      (Macro.protein, n.protein, goal?.$1, 4),
+      (Macro.carbs, n.carbs, goal?.$2, 4),
+      (Macro.fat, n.fat, goal?.$3, 9),
     ];
     final glasses = LayoutBuilder(
       builder: (context, box) {
         final room = (box.maxWidth - 2 * Gap.x9) / 3 - 2 * edge;
         TextStyle fit(Iterable<String> texts, TextStyle style) =>
             style.apply(fontSizeFactor: sharedFit(context, texts, style, room));
-        final names = fit(all.map((m) => m.$1), context.text.labelMedium!);
+        final names = fit(
+          all.map((m) => l.macro(m.$1)),
+          context.text.labelMedium!,
+        );
         final values = fit(
           all.map((m) => _grams(m.$2)),
           CountTo.figures(context.text.headlineSmall)!,
@@ -451,7 +476,7 @@ class MacroRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Gap.x9,
             children: [
-              for (final (name, value, target, perGram, color) in all)
+              for (final (macro, value, target, perGram) in all)
                 Expanded(
                   child: LevelSticker(
                     level: target != null && target > 0
@@ -459,11 +484,13 @@ class MacroRow extends StatelessWidget {
                         : energy <= 0
                         ? 0
                         : value * perGram / energy,
-                    color: color,
+                    color: macro.color,
                     padding: edge,
                     children: [
-                      Text(name, maxLines: 1, style: names),
-                      const SizedBox(height: Gap.x18),
+                      Icon(macro.icon),
+                      const SizedBox(height: Gap.x4),
+                      Text(l.macro(macro), maxLines: 1, style: names),
+                      const SizedBox(height: Gap.x9),
                       // Room for a longer number on the way to a shorter one.
                       FittedBox(
                         fit: BoxFit.scaleDown,
@@ -619,6 +646,7 @@ class _MessageActionState extends State<SnackBarAction> {
     if (_used) return;
     _used = true;
     widget.onPressed();
+    Feel.back();
     ScaffoldMessenger.of(context)
         .hideCurrentSnackBar(reason: SnackBarClosedReason.action);
   }
@@ -638,25 +666,36 @@ class _MessageActionState extends State<SnackBarAction> {
   );
 }
 
-void showMessage(BuildContext context, String text, {MessageAction? action}) {
+///
+/// [onGone] is called when the message leaves without its action.
+void showMessage(
+  BuildContext context,
+  String text, {
+  MessageAction? action,
+  VoidCallback? onGone,
+}) {
   PageMessages._fresh = true;
   WidgetsBinding.instance.addPostFrameCallback(
     (_) => PageMessages._fresh = false,
   );
-  ScaffoldMessenger.of(context)
-    // Also those that wait: only the last message counts.
-    ..clearSnackBars()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(text),
-        action: action,
-        // The button stays beside the text at every text size.
-        actionOverflowThreshold: 1,
-        persist: action != null && MediaQuery.accessibleNavigationOf(context),
-        // Longer when there is something to decide.
-        duration: Duration(seconds: action == null ? 4 : 7),
-      ),
-    );
+  // Also those that wait: only the last message counts.
+  final messages = ScaffoldMessenger.of(context)..clearSnackBars();
+  final shown = messages.showSnackBar(
+    SnackBar(
+      content: Text(text),
+      action: action,
+      // The button stays beside the text at every text size.
+      actionOverflowThreshold: 1,
+      persist: action != null && MediaQuery.accessibleNavigationOf(context),
+      // Longer when there is something to decide.
+      duration: Duration(seconds: action == null ? 4 : 7),
+    ),
+  );
+  if (onGone != null) {
+    shown.closed.then((why) {
+      if (why != SnackBarClosedReason.action) onGone();
+    }).ignore();
+  }
 }
 
 void hideMessage(BuildContext context) =>

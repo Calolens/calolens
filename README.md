@@ -10,7 +10,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 - **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central.
 - **Works offline.** Search, typed meals, your own foods, scanned products, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
-- **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Backup is a file you encrypt with your own passphrase.
+- **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off. Backup is a file you encrypt with your own passphrase; it does not hold the photos.
 
 CaloLens gives estimates. It is not a medical device and does not replace advice from a professional.
 
@@ -67,7 +67,8 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - USDA FoodData Central: public domain (CC0 1.0)
 - Our recipes: CC0 1.0
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk) typeface: SIL Open Font License 1.1
-- Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence
+- Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence. Four food icons from [Lucide](https://lucide.dev): ISC licence
+- The logos of Sarvam AI, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawings of the last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

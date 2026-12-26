@@ -7,9 +7,10 @@ import '../features/log/analyser.dart';
 import '../l10n/app_localizations.dart';
 import 'diary.dart';
 import 'icons.dart';
+import 'theme.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.4.0';
+const appVersion = '0.5.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
@@ -63,6 +64,12 @@ extension Labels on AppLocalizations {
     FatLevel.lots => fatLots,
   };
 
+  String macro(Macro m) => switch (m) {
+    Macro.protein => protein,
+    Macro.carbs => carbs,
+    Macro.fat => fatName,
+  };
+
   String source(FoodSource s) => switch (s) {
     FoodSource.usda => sourceUsda,
     FoodSource.recipe => sourceRecipe,
@@ -110,6 +117,18 @@ extension Labels on AppLocalizations {
   /// read, so a normal one is used.
   String time(DateTime d) =>
       DateFormat.jm(localeName).format(d).replaceAll('\u202f', '\u00a0');
+}
+
+/// The three nutrients, each with its own colour and sign.
+enum Macro {
+  protein(Hue.protein, AppIcons.protein),
+  carbs(Hue.carbs, AppIcons.carbs),
+  fat(Hue.fat, AppIcons.fat);
+
+  const Macro(this.color, this.icon);
+
+  final Color color;
+  final IconData icon;
 }
 
 IconData slotIcon(MealSlot s) => switch (s) {

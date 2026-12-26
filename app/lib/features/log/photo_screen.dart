@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
@@ -179,6 +180,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   /// Counts the failures of an [action] that can be tried again.
   void _tell(_Trouble trouble, [Object? action]) {
     if (!mounted) return;
+    Feel.stop();
     setState(() {
       _count(action);
       _work = null;
@@ -234,6 +236,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     }
     if (found.isEmpty) return _tell(_Trouble.noMatch);
     if (!mounted) return;
+    Feel.found();
     setState(() {
       _work = null;
       _suggestions = found;
@@ -299,9 +302,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) return _tell(_Trouble.noFood);
       _settled = true;
+      Feel.found();
       context.pushReplacement('/review', extra: draft);
     } on Object catch (e) {
       if (mounted) {
+        Feel.stop();
         setState(() {
           _work = null;
           _error = e;
@@ -337,6 +342,14 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
       child: AppPage(
         title: l.photoTitle,
+        actions: [
+          if (ref.watch(hasPhotosProvider).value ?? false)
+            CircleButton(
+              icon: AppIcons.gallery,
+              label: l.photosTitle,
+              onTap: _busy ? null : () => context.push('/photos'),
+            ),
+        ],
         note: found.isNotEmpty
             ? null
             : ai != null
@@ -402,7 +415,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                   padding: const EdgeInsets.only(bottom: Gap.x7),
                   child: Appear(
                     index: i,
-                    child: RowTile(title: f.title, onTap: () => _choose(f)),
+                    child: RowTile(
+                      icon: context.wide ? foodSign(f.name) : null,
+                      title: f.title,
+                      onTap: () => _choose(f),
+                    ),
                   ),
                 ),
               if (ai != null)
@@ -410,7 +427,10 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                   padding: const EdgeInsets.only(top: Gap.x13),
                   child: OutlinedButton(
                     onPressed: _busy ? null : () => _analyse(ai),
-                    child: PillLabel(AppIcons.sparkle, l.photoAsk(ai.name)),
+                    child: PillLabel(
+                      vendorSign(ai.setup.vendor),
+                      l.photoAsk(ai.name),
+                    ),
                   ),
                 ),
             ] else if (photo != null && ai != null) ...[

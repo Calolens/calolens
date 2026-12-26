@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/signs.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/secrets.dart';
@@ -70,6 +71,7 @@ class AiProvidersScreen extends ConsumerWidget {
         const SizedBox(height: Gap.x26),
         if (setups != null) ...[
           _Choice(
+            icon: AppIcons.phone,
             title: l.offlineChoice,
             note: l.offlineChoiceNote,
             chosen: active == null,
@@ -80,6 +82,7 @@ class AiProvidersScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: Gap.x7),
               child: _Choice(
+                icon: vendorSign(v),
                 title: vendorName(l, v),
                 note: v == chosen && again != null
                     ? l.agreeAgain(again.name)
@@ -114,6 +117,7 @@ Widget _notOpened(BuildContext context, WidgetRef ref, String title) =>
 /// words "In use".
 class _Choice extends StatelessWidget {
   const _Choice({
+    required this.icon,
     required this.title,
     required this.note,
     required this.chosen,
@@ -123,6 +127,7 @@ class _Choice extends StatelessWidget {
     this.settingsLabel = '',
   });
 
+  final IconData icon;
   final String title;
   final String note;
   final bool chosen;
@@ -155,7 +160,7 @@ class _Choice extends StatelessWidget {
               child: Row(
                 spacing: Gap.x13,
                 children: [
-                  _CheckMark(on: chosen),
+                  _Logo(icon, chosen: chosen),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,6 +204,48 @@ class _Choice extends StatelessWidget {
             ),
           ),
         ),
+    ],
+  );
+}
+
+/// Who reads the meals, on a white circle. The one in use gets a small check.
+class _Logo extends StatelessWidget {
+  const _Logo(this.icon, {required this.chosen});
+
+  final IconData icon;
+  final bool chosen;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Container(
+        width: Gap.x42,
+        height: Gap.x42,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          color: Hue.white,
+          border: Border.fromBorderSide(hairline),
+        ),
+        child: Icon(icon),
+      ),
+      Positioned(
+        right: -Gap.x4,
+        bottom: -Gap.x4,
+        child: AnimatedScale(
+          scale: chosen ? 1 : 0,
+          duration: Motion.of(context, Motion.quick),
+          child: Container(
+            width: Gap.x18,
+            height: Gap.x18,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Hue.carbon,
+            ),
+            child: const Icon(AppIcons.check, size: 12, color: Hue.white),
+          ),
+        ),
+      ),
     ],
   );
 }
@@ -597,7 +644,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       _show(_removeCard);
       return;
     }
-    Feel.warn();
+    Feel.gone();
     if (!navigator.mounted) return;
     showMessage(
       navigator.context,
@@ -649,7 +696,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       final title = vendorName(l, _v);
       return saved.hasError
           ? _notOpened(context, ref, title)
-          : AppPage(title: title);
+          : AppPage(title: title, icon: vendorSign(_v));
     }
     _load(setup);
     final agreed = setup.consented || _agreed && _adult;
@@ -660,6 +707,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       onPopInvokedWithResult: (didPop, _) => didPop ? _left() : null,
       child: AppPage(
         title: vendorName(l, _v),
+        icon: vendorSign(_v),
         note: agreed ? null : l.tickBoth,
         action: FilledButton(
           onPressed: agreed && !_busy && !_removing ? () => _use(setup) : null,

@@ -1,7 +1,7 @@
 name: calolens
 description: "Open-source, privacy-first calorie and macro tracker."
 publish_to: 'none'
-version: 0.4.0+5
+version: 0.5.0+6
 resolution: workspace
 
 environment:
@@ -57,6 +57,8 @@ flutter:
     - assets/quick_match/
     - assets/fonts/OFL.txt
     - assets/fonts/icons-licence.txt
+    - assets/fonts/lobe-icons-licence.txt
+    - assets/fonts/lucide-licence.txt
   fonts:
     - family: SpaceGrotesk
       fonts:

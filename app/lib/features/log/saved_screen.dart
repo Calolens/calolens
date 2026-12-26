@@ -14,7 +14,9 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
+import '../photos/meal_photo.dart';
 import 'summary.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/grow.dart';
@@ -63,7 +65,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   }
 
   void _enter(AnimationStatus s) {
-    if (s.isCompleted && !_arrived) setState(() => _arrived = true);
+    if (!s.isCompleted || _arrived) return;
+    setState(() => _arrived = true);
+    // Together with the confetti, which stays away for less motion.
+    if (!MediaQuery.disableAnimationsOf(context)) Feel.cheer();
   }
 
   Future<void> _load() async {
@@ -253,6 +258,16 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                     if (meal != null) _DayLeft(meal.row.loggedAt),
                   ],
                   if (meal != null) ..._words(context),
+                  if (meal?.row.photoPath != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: Gap.x26),
+                      child: RowTile(
+                        leading: MealThumb(meal!.row.photoPath!),
+                        title: l.photoKept,
+                        note: l.photoKeptNote,
+                        onTap: () => context.push('/photos'),
+                      ),
+                    ),
                 ],
               ),
             ],

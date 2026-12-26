@@ -10,7 +10,7 @@ class AppSettings {
     this.onboarded = false,
     this.providerId,
     this.hideNumbers = false,
-    this.keepPhotos = false,
+    this.keepPhotos = true,
     this.aiSummaries = true,
     this.barcodeLookup = true,
     this.language = 'en-IN',
@@ -23,7 +23,7 @@ class AppSettings {
       onboarded: flag('onboarded', false),
       providerId: m['provider']?.isEmpty ?? true ? null : m['provider'],
       hideNumbers: flag('hide_numbers', false),
-      keepPhotos: flag('keep_photos', false),
+      keepPhotos: flag('save_photos', true),
       aiSummaries: flag('ai_summaries', true),
       barcodeLookup: flag('barcode_lookup', true),
       language: m['language'] ?? 'en-IN',
@@ -39,6 +39,9 @@ class AppSettings {
   /// The active AI provider, or null to stay offline.
   final String? providerId;
   final bool hideNumbers;
+
+  /// Stored as save_photos. Before 0.5.0 it was off unless chosen, and what is
+  /// stored under the old name does not tell whether anyone chose it.
   final bool keepPhotos;
   final bool aiSummaries;
   final bool barcodeLookup;
@@ -51,7 +54,7 @@ class AppSettings {
     'onboarded': onboarded ? '1' : '0',
     'provider': providerId ?? '',
     'hide_numbers': hideNumbers ? '1' : '0',
-    'keep_photos': keepPhotos ? '1' : '0',
+    'save_photos': keepPhotos ? '1' : '0',
     'ai_summaries': aiSummaries ? '1' : '0',
     'barcode_lookup': barcodeLookup ? '1' : '0',
     'language': language,

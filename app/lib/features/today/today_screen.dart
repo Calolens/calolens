@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
@@ -22,6 +23,7 @@ import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import '../log/draft.dart';
 import '../log/log_actions.dart';
+import '../photos/meal_photo.dart';
 import '../../widgets/waiting.dart';
 import 'calendar.dart';
 import 'day_parts.dart';
@@ -130,6 +132,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   List<Widget> _day(AppLocalizations l, _Loaded s) {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
+    final photos = s.meals.any((m) => m.row.photoPath != null);
     final goal = s.goal, total = sumNutrients(s.meals.map((m) => m.total));
     return [
       MergeSemantics(
@@ -141,6 +144,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   : l.day(s.day) == l.today
                   ? l.eatenToday
                   : l.eatenThen,
+              icon: hide ? null : AppIcons.fire,
             ),
             const SizedBox(height: Gap.x18),
             Display.number(
@@ -194,10 +198,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       for (final slot in MealSlot.values)
         Padding(
           padding: const EdgeInsets.only(bottom: Gap.x7),
-          child: _SlotRow(slot, [
-            for (final m in s.meals)
-              if (m.slot == slot) m,
-          ], key: ValueKey((s.day, slot))),
+          child: _SlotRow(
+            slot,
+            [
+              for (final m in s.meals)
+                if (m.slot == slot) m,
+            ],
+            photos: photos,
+            key: ValueKey((s.day, slot)),
+          ),
         ),
     ];
   }
@@ -243,6 +252,12 @@ class _Header extends ConsumerWidget {
             ],
           ),
         ),
+        if (ref.watch(hasPhotosProvider).value ?? false)
+          CircleButton(
+            icon: AppIcons.gallery,
+            label: l.photosTitle,
+            onTap: () => context.push('/photos'),
+          ),
         CircleButton(
           icon: AppIcons.calendar,
           label: l.chooseDay,
@@ -296,10 +311,14 @@ class _Progress extends StatelessWidget {
 
 /// One meal of the day. Empty, a tap adds to it. With food, a tap opens it.
 class _SlotRow extends ConsumerStatefulWidget {
-  const _SlotRow(this.slot, this.meals, {super.key});
+  const _SlotRow(this.slot, this.meals, {required this.photos, super.key});
 
   final MealSlot slot;
   final List<Meal> meals;
+
+  /// A meal of this day has a photo. All rows then leave the room for one, so
+  /// that the names stay in line.
+  final bool photos;
 
   @override
   ConsumerState<_SlotRow> createState() => _SlotRowState();
@@ -317,9 +336,14 @@ class _SlotRowState extends ConsumerState<_SlotRow>
   Widget build(BuildContext context) {
     super.build(context);
     final l = context.l, slot = widget.slot, meals = widget.meals;
+    final sign = SizedBox(
+      width: widget.photos ? MealThumb.size : null,
+      child: Icon(slotIcon(slot)),
+    );
+    final photo = meals.map((m) => m.row.photoPath).nonNulls.lastOrNull;
     if (meals.isEmpty) {
       return RowTile(
-        icon: slotIcon(slot),
+        leading: sign,
         title: l.slot(slot),
         label: l.addTo(l.slot(slot).toLowerCase()),
         trailing: const PlusMark(Mark.plus),
@@ -327,7 +351,7 @@ class _SlotRowState extends ConsumerState<_SlotRow>
       );
     }
     return AccordionRow(
-      icon: slotIcon(slot),
+      leading: photo == null ? sign : MealThumb(photo, instead: sign),
       title: l.slot(slot),
       note: [
         for (final m in meals)
@@ -382,7 +406,7 @@ class _MealRow extends ConsumerWidget {
 
   void _delete(BuildContext context, WidgetRef ref) {
     ref.read(diaryProvider).delete(meal.row.id);
-    Feel.warn();
+    Feel.gone();
     _tell(context, ref, context.l.mealDeleted);
   }
 
@@ -423,7 +447,7 @@ class _MealRow extends ConsumerWidget {
       onRemove: () {
         if (meal.entries.length == 1) return _delete(context, ref);
         _change(ref, e, null);
-        Feel.warn();
+        Feel.gone();
         _tell(context, ref, l.removed(e.foodName));
       },
     );
@@ -449,6 +473,23 @@ class _MealRow extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (row.photoPath case final path?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Gap.x7, 0, Gap.x7, Gap.x4),
+                child: Semantics(
+                  container: true,
+                  button: true,
+                  label: l.photoOpen,
+                  child: Pressable(
+                    borderRadius: Radii.tag,
+                    onTap: () => context.push('/photos/${row.id}'),
+                    child: SizedBox(
+                      height: Gap.x149,
+                      child: MealPhoto(path, radius: Radii.tag, width: 300),
+                    ),
+                  ),
+                ),
+              ),
             for (final e in meal.entries)
               _FoodLine(e, onTap: () => _open(context, ref, e)),
             // Numbers in any script, because it was written once.
@@ -512,6 +553,7 @@ class _FoodLine extends StatelessWidget {
       child: Row(
         spacing: Gap.x13,
         children: [
+          if (context.wide) Icon(foodSign(e.foodName)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

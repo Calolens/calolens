@@ -244,7 +244,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final gap = _needed.where((e) => e.own == null).firstOrNull;
     if (gap != null) {
       setState(() => _asked = true);
-      Feel.warn();
+      Feel.stop();
       gap.focus.requestFocus();
       return;
     }
@@ -344,7 +344,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         db.settings,
       )..where((t) => t.key.equals(_detailsKey))).go();
     });
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,
@@ -478,29 +478,35 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     );
   }
 
-  Widget _number(_Entry e, String name, String unit, {_Entry? next}) =>
-      _NumberRow(
-        e,
-        name: name,
-        unit: unit,
-        next: next,
-        problem: e.missing
-            ? _asked
-                  ? context.l.typeYours
-                  : null
-            : e.own == null &&
-                  !(e == _age && _tooYoung) &&
-                  (_asked || !e.focus.hasFocus)
-            ? context.l.typeBetween(fmt(e.min), fmt(e.max))
-            : null,
-        onChanged: () => setState(() {}),
-      );
+  Widget _number(
+    _Entry e,
+    String name,
+    String unit, {
+    IconData? icon,
+    _Entry? next,
+  }) => _NumberRow(
+    e,
+    icon: icon,
+    name: name,
+    unit: unit,
+    next: next,
+    problem: e.missing
+        ? _asked
+              ? context.l.typeYours
+              : null
+        : e.own == null &&
+              !(e == _age && _tooYoung) &&
+              (_asked || !e.focus.hasFocus)
+        ? context.l.typeBetween(fmt(e.min), fmt(e.max))
+        : null,
+    onChanged: () => setState(() {}),
+  );
 
   List<Widget> _ownNumber() {
     final l = context.l;
     return [
       const SizedBox(height: Gap.x31),
-      _number(_kcal, l.dailyEnergy, l.unitKcal),
+      _number(_kcal, l.dailyEnergy, l.unitKcal, icon: AppIcons.fire),
     ];
   }
 
@@ -511,7 +517,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         _height.own == null && (!_height.missing || _height.focus.hasFocus);
     return [
       SectionTitle(l.aboutMe),
-      _number(_age, l.age, l.unitYears, next: _height),
+      _number(_age, l.age, l.unitYears, icon: AppIcons.age, next: _height),
       if (_tooYoung)
         Padding(
           padding: const EdgeInsets.only(top: Gap.x9),
@@ -522,10 +528,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         _height,
         l.height,
         noFeet ? l.unitCm : l.unitHeight('${inches ~/ 12}', '${inches % 12}'),
+        icon: AppIcons.height,
         next: _weight,
       ),
       const SizedBox(height: Gap.x9),
-      _number(_weight, l.weight, l.unitKg),
+      _number(_weight, l.weight, l.unitKg, icon: AppIcons.scales),
       const SizedBox(height: Gap.x26),
       Semantics(
         header: true,
@@ -639,11 +646,13 @@ class _NumberRow extends StatelessWidget {
     required this.name,
     required this.unit,
     required this.onChanged,
+    this.icon,
     this.problem,
     this.next,
   });
 
   final _Entry entry;
+  final IconData? icon;
   final String name;
   final String unit;
   final VoidCallback onChanged;
@@ -656,7 +665,7 @@ class _NumberRow extends StatelessWidget {
     final style = context.text.headlineSmall;
     bool step(bool up) {
       if (!entry.move(up: up)) return false;
-      Feel.select();
+      Feel.step(up: up);
       onChanged();
       return true;
     }
@@ -745,6 +754,7 @@ class _NumberRow extends StatelessWidget {
           Row(
             spacing: Gap.x13,
             children: [
+              if (icon != null && context.wide) Icon(icon),
               Expanded(child: label),
               SizedBox(width: 190, child: stepper),
             ],

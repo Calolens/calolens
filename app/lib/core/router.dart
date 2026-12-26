@@ -15,6 +15,7 @@ import '../features/log/photo_screen.dart';
 import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
 import '../features/log/speak_screen.dart';
+import '../features/photos/photos_screen.dart';
 import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
@@ -22,6 +23,7 @@ import '../features/trends/trends_screen.dart';
 import '../widgets/common.dart';
 import '../widgets/nav_bar.dart';
 import 'diary.dart';
+import 'icons.dart';
 import 'motion.dart';
 import 'state.dart';
 import 'text.dart';
@@ -101,6 +103,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/food/:id',
         builder: (_, s) => _EditFood(s.pathParameters['id']!),
       ),
+      GoRoute(path: '/photos', builder: (_, _) => const PhotosScreen()),
+      GoRoute(
+        path: '/photos/:id',
+        builder: (_, s) => PhotoScreenOf(s.pathParameters['id']!),
+      ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
       GoRoute(path: '/ai', builder: (_, _) => const AiProvidersScreen()),
       GoRoute(
@@ -130,6 +137,7 @@ class _Tabs extends ConsumerWidget {
   void _select(BuildContext context, WidgetRef ref, int i) {
     if (i != shell.currentIndex) {
       hideMessage(context);
+      Feel.turn();
       return shell.goBranch(i);
     }
     if (i == 0) ref.read(selectedDayProvider.notifier).today();
@@ -152,8 +160,15 @@ class _Tabs extends ConsumerWidget {
       bottomNavigationBar: NavBar(
         index: shell.currentIndex,
         onSelect: (i) => _select(context, ref, i),
-        onAdd: () => showLogActions(context, ref),
-        items: [l.diary, l.trends, l.settings],
+        onAdd: () {
+          Feel.press();
+          showLogActions(context, ref);
+        },
+        items: [
+          (AppIcons.diary, l.diary),
+          (AppIcons.trends, l.trends),
+          (AppIcons.settings, l.settings),
+        ],
       ),
     );
   }

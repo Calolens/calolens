@@ -7,6 +7,7 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
@@ -801,7 +802,7 @@ class _MatchState extends ConsumerState<_Match> {
           else if (ai != null)
             _Line(
               l.askForEstimate(ai.name),
-              icon: AppIcons.sparkle,
+              icon: vendorSign(ai.setup.vendor),
               busy: _busy,
               onTap: _busy ? null : () => _estimate(ai),
             ),

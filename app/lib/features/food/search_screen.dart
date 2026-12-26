@@ -6,6 +6,7 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/foods.dart';
 import '../../core/icons.dart';
@@ -177,7 +178,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   /// Adds with the usual amount, or takes the food out again.
   void _toggle(Food f, Portion p, FatLevel? fat) {
-    Feel.add();
+    _chosen.containsKey(f.id) ? Feel.takeOut() : Feel.add();
     final had = _chosen[f.id];
     setState(() {
       if (had == null) {
@@ -251,7 +252,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   /// Back closes the tray. Without a place for the foods it empties it first.
   void _back() {
     if (_tray != null) return setState(() => _tray = null);
-    Feel.warn();
+    Feel.gone();
     _empty({..._chosen});
   }
 
@@ -882,6 +883,12 @@ class _FoodRow extends ConsumerWidget {
             child: Row(
               spacing: Gap.x9,
               children: [
+                if (context.wide)
+                  // The name starts where it does in the other rows.
+                  Padding(
+                    padding: const EdgeInsets.only(right: Gap.x4),
+                    child: Icon(foodSign(food.name)),
+                  ),
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/db/database.dart';
 import '../../core/icons.dart';
@@ -98,7 +99,9 @@ class SettingsScreen extends ConsumerWidget {
                     : l.perDay(fmt(goal.value!.kcal)),
               ),
               link(
-                AppIcons.sparkle,
+                ai.value == null
+                    ? AppIcons.sparkle
+                    : vendorSign(ai.value!.setup.vendor),
                 l.aiTitle,
                 again?.path ?? '/ai',
                 again != null
@@ -118,7 +121,7 @@ class SettingsScreen extends ConsumerWidget {
                 set: (s, v) => s.copyWith(aiSummaries: v),
               ),
               ChoiceRow<String>(
-                icon: sign(AppIcons.globe),
+                icon: sign(AppIcons.translate),
                 title: l.summaryLanguage,
                 value: s.language,
                 options: [
@@ -170,6 +173,7 @@ class SettingsScreen extends ConsumerWidget {
                 value: s.keepPhotos,
                 set: (s, v) => s.copyWith(keepPhotos: v),
               ),
+              link(AppIcons.gallery, l.photosTitle, '/photos', l.photosNote),
               toggle(
                 AppIcons.barcode,
                 l.barcodeLookup,
@@ -264,7 +268,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     final runs = await db.select(db.aiRuns).get();
     final corrections = await db.select(db.corrections).get();
     await ref.read(aiLogProvider).clear();
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,
@@ -343,12 +347,23 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
               child: Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: Gap.x13,
+                spacing: Gap.x9,
                 runSpacing: Gap.x4,
                 children: [
-                  Text(
-                    _provider(context, e.key),
-                    style: context.text.titleLarge,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: Gap.x9,
+                    children: [
+                      Icon(
+                        vendorSign(AiVendor.parse(e.key) ?? AiVendor.custom),
+                      ),
+                      Flexible(
+                        child: Text(
+                          _provider(context, e.key),
+                          style: context.text.titleLarge,
+                        ),
+                      ),
+                    ],
                   ),
                   Tag(context.l.requests(e.value)),
                 ],

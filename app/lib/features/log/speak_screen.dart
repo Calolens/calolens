@@ -223,7 +223,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       recorder.cancel().ignore();
       return _endMic(_MicTrouble.left);
     }
-    Feel.add();
+    Feel.listen();
     _levels = recorder
         .onAmplitudeChanged(const Duration(milliseconds: 90))
         // Speech is roughly between -45 dB and -5 dB.
@@ -254,7 +254,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   /// Throws the recording away and stays here.
   void _discard() {
     _silence();
-    Feel.add();
+    Feel.heard();
     setState(() => _step = _Step.idle);
     _mic?.cancel().ignore();
   }
@@ -262,7 +262,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   Future<void> _stop(ActiveAi ai) async {
     if (_step != _Step.recording) return;
     _silence();
-    Feel.add();
+    Feel.heard();
     setState(() => _step = _Step.transcribing);
     try {
       final path = await _mic!.stop();
@@ -304,6 +304,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
 
   void _fail(Object error, Object action) {
     if (!mounted) return;
+    Feel.stop();
     setState(() {
       _count(action);
       _step = _Step.idle;
@@ -335,6 +336,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           : await analyser.aiText(ai, text, day, widget.slot, spoken: _spoken);
       if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) {
+        Feel.stop();
         setState(() {
           _step = _Step.idle;
           _nothingFound = true;
@@ -347,6 +349,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         return;
       }
       _settled = true;
+      Feel.found();
       context.pushReplacement('/review', extra: draft);
     } on Object catch (e) {
       _fail(e, (text, ai?.name));

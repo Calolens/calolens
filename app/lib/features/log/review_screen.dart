@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:path/path.dart' as p;
 
+import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
@@ -77,7 +78,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final at = _draft.items.indexWhere((i) => i.key == item.key);
     if (at < 0) return;
     _items([..._draft.items]..removeAt(at));
-    Feel.warn();
+    Feel.gone();
     showMessage(
       context,
       context.l.removed(item.food?.title ?? item.heard),
@@ -149,7 +150,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (_settled) return;
     final l = context.l, blocked = _blocked();
     if (blocked != null) {
-      Feel.warn();
+      Feel.stop();
       SemanticsService.sendAnnouncement(
         View.of(context),
         blocked,
@@ -205,7 +206,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       }
       if (!mounted) return;
       setState(() => _settled = false);
-      Feel.warn();
+      Feel.stop();
       return showMessage(context, l.saveFailed);
     }
     Feel.success();
@@ -259,9 +260,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     } on Object {
       if (!mounted) return;
       setState(() => _settled = false);
+      Feel.stop();
       return showMessage(context, l.mealNotDeleted);
     }
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,
@@ -395,11 +397,14 @@ class _Scroll extends StatelessWidget {
 }
 
 /// The meal's photo from this draft, or the one kept with a saved meal.
-ImageProvider? _photo(MealDraft d) => d.photo != null
-    ? MemoryImage(d.photo!)
-    : d.photoPath != null && File(d.photoPath!).existsSync()
-    ? FileImage(File(d.photoPath!))
-    : null;
+ImageProvider? _photo(MealDraft d, Directory app) {
+  if (d.photo case final bytes?) return MemoryImage(bytes);
+  if (d.photoPath case final path?) {
+    final file = photoFile(app, path);
+    if (file.existsSync()) return FileImage(file);
+  }
+  return null;
+}
 
 /// Both ends of [r] in tens, and in ones for a meal too small for that. Null
 /// when they are the same even so.
@@ -423,7 +428,8 @@ class _Total extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, n = draft.total, r = draft.range;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
-    final photo = _photo(draft), side = photo != null;
+    final photo = _photo(draft, ref.watch(appDirProvider)),
+        side = photo != null;
     final day = l.day(draft.loggedAt);
     final likely = _likely(r);
     final number = Column(
@@ -437,6 +443,7 @@ class _Total extends ConsumerWidget {
             // A meal goes to the day that the Diary shows.
             if (day != l.today) l.dayInText(draft.loggedAt),
           ].join(', '),
+          icon: hide ? null : AppIcons.fire,
           align: side ? TextAlign.start : TextAlign.center,
         ),
         SizedBox(height: side ? Gap.x11 : Gap.x18),
@@ -559,6 +566,7 @@ class _FoodRow extends StatelessWidget {
               child: Row(
                 spacing: Gap.x11,
                 children: [
+                  if (context.wide) Icon(foodSign(food.name)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -616,7 +624,7 @@ class _Origin extends StatelessWidget {
             if (d.isNew)
               d.sentTo == null
                   ? (AppIcons.phone, l.workedOutHere)
-                  : (AppIcons.cloud, l.sentTo(d.sentTo!)),
+                  : (receiverSign(d.sentTo!), l.sentTo(d.sentTo!)),
             if (d.photo != null) (AppIcons.info, l.photoLimits),
           ])
             Row(

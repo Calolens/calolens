@@ -20,11 +20,13 @@ import 'package:calolens/features/log/draft.dart';
 import 'package:calolens/features/log/log_actions.dart';
 import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/features/trends/charts.dart';
+import 'package:calolens/l10n/app_localizations.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/choice_row.dart';
 import 'package:calolens/widgets/common.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:calolens/widgets/nav_bar.dart';
+import 'package:calolens/widgets/opening.dart';
 import 'package:calolens/widgets/signed_line.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
@@ -195,6 +197,9 @@ void _pickBackup(String name, Uint8List bytes) {
     dir.deleteSync(recursive: true);
   });
 }
+
+/// The smallest picture.
+const pixel = 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 void main() {
   // The default test font is much wider than real text.
@@ -568,7 +573,6 @@ void main() {
     await settle(t);
 
     // Going back while it is still being saved: writing a photo takes longer.
-    const pixel = 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
     await review(t, draft(photo: base64Decode(pixel)));
     await t.tap(save);
     await t.binding.handlePopRoute();
@@ -582,6 +586,130 @@ void main() {
     await settle(t);
     expect(await finish(t, db.select(db.meals).get()), hasLength(1));
     await stop(t);
+  });
+
+  testWidgets('meal photos can be looked at, deleted and brought back', (
+    t,
+  ) async {
+    final semantics = t.ensureSemantics();
+    final dir = Directory.systemTemp.createTempSync('calolens');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    await start(t, dir: dir);
+    expect(find.bySemanticsLabel('Meal photos'), findsNothing);
+    final diary = DiaryRepository(db), files = <File>[];
+    for (final ago in [0, 1]) {
+      await addLunch(t, ago, 500 + ago * 100);
+      files.add(
+        File(p.join(photosIn(dir).path, 'lunch-$ago.jpg'))
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(base64Decode(pixel)),
+      );
+      await finish(t, diary.setPhoto('lunch-$ago', files.last.path));
+    }
+    Future<void> usable() async {
+      expect(t.takeException(), isNull);
+      await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+    }
+
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Meal photos'));
+    await settle(t);
+    await usable();
+    expect(find.text('Lunch, 500 kcal'), findsOneWidget);
+    await t.tap(find.bySemanticsLabel('Lunch, Lunch of day 0, 500 kcal'));
+    await settle(t);
+    await usable();
+    expect(find.text('Photo 1 of 2'), findsOneWidget);
+    await t.drag(find.byType(PageView), const Offset(-300, 0));
+    await settle(t);
+    expect(find.text('600 kcal'), findsOneWidget);
+
+    // Only the photo goes, and it can come back.
+    final delete = find.bySemanticsLabel('Delete photo');
+    await t.tap(delete);
+    await settle(t);
+    expect(find.text('Lunch, 600 kcal'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(files.last.existsSync(), isTrue);
+    await t.tap(find.text('Lunch, 600 kcal'));
+    await settle(t);
+    await t.tap(delete);
+    await settle(t);
+    await t.pump(const Duration(seconds: 8));
+    await settle(t);
+    expect(files.last.existsSync(), isFalse);
+    expect(await finish(t, diary.meal('lunch-1')), isNotNull);
+
+    await t.tap(find.text('Delete all photos'));
+    await settle(t);
+    await t.tap(find.text('Delete all photos').last);
+    await settle(t);
+    expect(find.text('No photos yet'), findsOneWidget);
+    expect(files.first.existsSync(), isFalse);
+    await usable();
+    semantics.dispose();
+    await stop(t);
+  });
+
+  Future<void> opening(WidgetTester t, Widget child, {bool still = false}) =>
+      t.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          theme: appTheme,
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(800, 600),
+              disableAnimations: still,
+            ),
+            child: child,
+          ),
+        ),
+      );
+
+  testWidgets('the opening ends in the app, and waits for it', (t) async {
+    var ready = false, done = 0;
+    late StateSetter change;
+    await opening(
+      t,
+      StatefulBuilder(
+        builder: (_, set) {
+          change = set;
+          return Opening(ready: ready, onDone: () => done++);
+        },
+      ),
+    );
+    Future<void> pass(Duration time) async {
+      for (var ms = 0; ms <= time.inMilliseconds; ms += 20) {
+        await t.pump(const Duration(milliseconds: 20));
+      }
+    }
+
+    await pass(Motion.enter);
+    expect(find.text('CaloLens'), findsOneWidget);
+    expect(find.text('Opening your diary'), findsNothing);
+    await pass(const Duration(seconds: 3));
+    expect(find.text('Opening your diary'), findsOneWidget);
+    expect(done, 0);
+    change(() => ready = true);
+    // The hop comes down, then the lens opens.
+    await pass(Motion.lens - const Duration(milliseconds: 40));
+    expect(done, 0);
+    await pass(Motion.hop ~/ 3 + const Duration(milliseconds: 80));
+    expect(find.text('Opening your diary'), findsNothing);
+    expect(done, 1);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('no opening when the phone asks for less motion', (t) async {
+    var done = 0;
+    await opening(t, Opening(ready: true, onDone: () => done++), still: true);
+    expect(find.text('CaloLens'), findsNothing);
+    await t.pump();
+    expect(done, 1);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('a meal that cannot be deleted can still be saved', (t) async {

@@ -54,12 +54,35 @@ const leastKg = 25.0, mostKg = 400.0;
 /// Where the kept photos of meals are.
 Directory photosIn(Directory app) => Directory(p.join(app.path, 'photos'));
 
+/// The photo kept under [path]. Only its name counts, because the folder of
+/// the app can move.
+File photoFile(Directory app, String path) =>
+    File(p.join(photosIn(app).path, p.basename(path)));
+
 class DiaryRepository {
   DiaryRepository(this._db);
 
   final AppDatabase _db;
 
-  Stream<List<Meal>> watchDay(DateTime day) {
+  Stream<List<Meal>> watchDay(DateTime day) => _watch(
+    _db.meals.day.equals(dayKey(day)),
+    OrderingTerm.asc(_db.meals.loggedAt),
+  );
+
+  /// The meals that have a photo, the newest first.
+  Stream<List<Meal>> watchPhotos() => _watch(
+    _db.meals.photoPath.isNotNull(),
+    OrderingTerm.desc(_db.meals.loggedAt),
+  );
+
+  Stream<bool> watchHasPhotos() =>
+      (_db.select(_db.meals)
+            ..where((t) => t.photoPath.isNotNull())
+            ..limit(1))
+          .watch()
+          .map((rows) => rows.isNotEmpty);
+
+  Stream<List<Meal>> _watch(Expression<bool> which, OrderingTerm order) {
     final query =
         _db.select(_db.meals).join([
             leftOuterJoin(
@@ -67,11 +90,8 @@ class DiaryRepository {
               _db.mealEntries.mealId.equalsExp(_db.meals.id),
             ),
           ])
-          ..where(_db.meals.day.equals(dayKey(day)))
-          ..orderBy([
-            OrderingTerm.asc(_db.meals.loggedAt),
-            OrderingTerm.asc(_db.mealEntries.position),
-          ]);
+          ..where(which)
+          ..orderBy([order, OrderingTerm.asc(_db.mealEntries.position)]);
     return query.watch().map((rows) {
       final meals = <String, Meal>{};
       for (final r in rows) {
@@ -121,6 +141,21 @@ class DiaryRepository {
   /// Deletes a meal. The caller can pass it back to [save] to undo.
   Future<void> delete(String mealId) =>
       (_db.delete(_db.meals)..where((t) => t.id.equals(mealId))).go();
+
+  /// Gives a meal its photo back, or takes it away with null. The file stays
+  /// until the way back is gone.
+  Future<void> setPhoto(String mealId, String? path) =>
+      (_db.update(_db.meals)..where((t) => t.id.equals(mealId))).write(
+        MealsCompanion(photoPath: Value(path)),
+      );
+
+  /// Deletes every photo at once. The meals stay.
+  Future<void> deletePhotos(Directory dir) async {
+    await _db
+        .update(_db.meals)
+        .write(const MealsCompanion(photoPath: Value(null)));
+    if (dir.existsSync()) await dir.delete(recursive: true);
+  }
 
   /// Deletes the photos in [dir] that no meal names any more. Deleting a meal
   /// leaves its photo for undo. New ones stay, because their meal may not be

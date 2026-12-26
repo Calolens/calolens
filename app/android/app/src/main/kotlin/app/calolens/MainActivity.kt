@@ -25,13 +25,16 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val touch = TouchNotes(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.calolens/phone")
             .setMethodCallHandler { call, result ->
-                if (call.method == "openSettings") {
-                    openSettings()
-                    result.success(null)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "openSettings" -> {
+                        openSettings()
+                        result.success(null)
+                    }
+                    "feel" -> result.success(touch.play(call.arguments()!!))
+                    else -> result.notImplemented()
                 }
             }
     }

@@ -6,6 +6,7 @@ library;
 export 'src/estimate.dart';
 export 'src/food.dart';
 export 'src/goals.dart';
+export 'src/kind.dart';
 export 'src/matching.dart';
 export 'src/nutrients.dart';
 export 'src/portion.dart';

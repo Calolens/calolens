@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/icons.dart';
+import '../core/motion.dart';
 import '../core/theme.dart';
 
 /// A card that a swipe to the left deletes. It slides over one black card, so
@@ -41,6 +42,8 @@ class _SwipeAwayState extends State<SwipeAway> {
         key: widget.key!,
         direction: DismissDirection.endToStart,
         onUpdate: (d) {
+          // On the way back it is silent: nothing will happen.
+          if (d.reached && !d.previousReached) Feel.armed();
           final moving = d.progress > 0;
           if (moving != _moving) setState(() => _moving = moving);
         },
