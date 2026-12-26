@@ -23,11 +23,21 @@ import '../../widgets/pill_label.dart';
 import '../../widgets/grow.dart';
 
 final _resultsProvider = FutureProvider.autoDispose
-    .family<List<FoodMatch>, String>((ref, q) {
+    .family<List<FoodMatch>, String>((ref, q) async {
       ref.watch(ownFoodsChangedProvider);
-      return ref
+      final list = await ref
           .watch(foodsProvider)
           .search(q, cuisines: ref.watch(settingsProvider).cuisines);
+      String name(FoodMatch m) => m.food.title.toLowerCase();
+      final dishes = {
+        for (final m in list)
+          if (m.food.source == FoodSource.recipe) name(m),
+      };
+      // The same dish twice would be a choice between two unknown numbers.
+      return [
+        for (final m in list)
+          if (m.food.source != FoodSource.usda || !dishes.contains(name(m))) m,
+      ];
     });
 
 /// Favourites and recent foods, each with the amount used last time.

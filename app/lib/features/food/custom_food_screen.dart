@@ -195,21 +195,33 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   void _fill() {
     final n = _start?.scale(_perOne ? _weight / 100 : 1);
     if (n == null) return;
+    // A nutrient that was left empty is saved as 0. It stays empty here.
+    double? given(double v) => _food != null && v == 0 ? null : v;
     for (final (c, v) in [
       (_kcal, n.kcal),
-      (_protein, n.protein),
-      (_carbs, n.carbs),
-      (_fat, n.fat),
+      (_protein, given(n.protein)),
+      (_carbs, given(n.carbs)),
+      (_fat, given(n.fat)),
       (_fiber, n.fiber),
     ]) {
       c.text = _plain(v) ?? '';
     }
   }
 
-  void _setPerOne(bool v) => setState(() {
-    _perOne = v;
-    if (!_typed) _fill();
-  });
+  Future<void> _setPerOne(bool v) async {
+    setState(() {
+      _perOne = v;
+      if (!_typed) _fill();
+    });
+    if (!v || !_kcalFocus.hasFocus) return;
+    // The measures push it down until they are open. They start with the next
+    // frame, however late that is.
+    final opening = Motion.of(context, Motion.quick);
+    await WidgetsBinding.instance.endOfFrame;
+    await Future<void>.delayed(opening);
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted) _showEnergy();
+  }
 
   /// The numbers stay as they are: one katori still has the same energy.
   void _setUnit(PortionUnit u) => setState(() {
@@ -269,7 +281,8 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       final all = [_protein, _carbs, _fat].every((c) => _parse(c) != null);
       final off = _macroKcal - kcal;
       // Labels round, and fibre counts for less, so small gaps are normal.
-      return (all ? off.abs() : off) > kcal * 0.25 + 15
+      return _macroKcal.round() > 0 &&
+              (all ? off.abs() : off) > kcal * 0.25 + 15
           ? _Clash.macrosDiffer
           : null;
     }
@@ -487,7 +500,8 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   /// What "one" is: a katori, a piece, a glass.
   Widget _measures() => Wrap(
     spacing: Gap.x7,
-    runSpacing: Gap.x7,
+    // Otherwise the touch areas around the chips keep them apart.
+    runSpacing: context.largeText ? Gap.x7 : 0,
     children: [
       for (final u in {
         _serving?.unit ?? PortionUnit.serving,

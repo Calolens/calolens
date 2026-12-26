@@ -101,6 +101,13 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
     return whole == null ? null : whole + part;
   }
 
+  /// Whether the nutrients are known. A food can be saved with only its kcal,
+  /// and then 0 g of each would not be true.
+  bool get _hasMacros {
+    final n = widget.food.per100g;
+    return n.kcal == 0 || n.protein > 0 || n.carbs > 0 || n.fat > 0;
+  }
+
   List<PortionUnit> get _units => {
     for (final s in widget.food.servings) s.unit,
     widget.initial.unit,
@@ -233,7 +240,8 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                       Wrap(
                         alignment: WrapAlignment.center,
                         spacing: Gap.x7,
-                        runSpacing: Gap.x7,
+                        // Otherwise the touch areas keep the chips apart.
+                        runSpacing: context.largeText ? Gap.x7 : 0,
                         children: [
                           for (final u in _units)
                             ChoiceChip(
@@ -267,7 +275,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                         onChanged: (f) => setState(() => _fat = f),
                       ),
                     ],
-                    if (!hide) ...[
+                    if (!hide && _hasMacros) ...[
                       const SizedBox(height: Gap.x26),
                       Visibility(
                         visible: p != null,

@@ -228,6 +228,7 @@ void main() {
     double textScale = 1,
     Size size = const Size(360, 760),
     DateTime Function() clock = DateTime.now,
+    PackDatabase Function() foods = fixturePack,
   }) async {
     t.view.physicalSize = size;
     t.view.devicePixelRatio = 1;
@@ -235,7 +236,7 @@ void main() {
     addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearAllTestValues);
     db = memoryDb();
-    pack = fixturePack();
+    pack = foods();
     secrets = _Secrets();
     await t.pumpWidget(
       ProviderScope(
@@ -1513,6 +1514,131 @@ void main() {
     await t.tap(find.text('Undo'));
     await settle(t);
     expect(find.text('Zzkurma'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('the kcal stay above the keyboard for one serving', (t) async {
+    await start(t);
+    t.view.viewInsets = const FakeViewPadding(bottom: 320);
+    addTearDown(t.view.resetViewInsets);
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    for (final less in [false, true]) {
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: less);
+      router.push('/food/new?name=kurma').ignore();
+      await settle(t);
+      final energy = find.byType(TextField).at(1);
+      t.testTextInput.enterText('180');
+      await settle(t);
+      await t.tap(find.text('1 serving'));
+      await settle(t);
+      expect(t.widget<TextField>(energy).focusNode!.hasFocus, isTrue);
+      expect(t.widget<TextField>(energy).controller!.text, '180');
+      expect(
+        t.getRect(energy).bottom,
+        lessThanOrEqualTo(t.getRect(find.byType(BottomAction)).top),
+      );
+      router.pop();
+      await settle(t);
+    }
+    await stop(t);
+  });
+
+  testWidgets('a food with only calories stays as it was given', (t) async {
+    await start(t);
+    Future<String> save(String name, Nutrients n) async => (await finish(
+      t,
+      FoodRepository(
+        db,
+        pack,
+      ).saveCustom(name: name, per100g: n, servings: const []),
+    )).id;
+    final plain = await save(
+      'Ammas podi',
+      const Nutrients(kcal: 380, protein: 0, carbs: 0, fat: 0),
+    );
+    final part = await save(
+      'Zzkurma',
+      const Nutrients(kcal: 200, protein: 9, carbs: 0, fat: 0),
+    );
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    for (final id in [plain, part]) {
+      router.push('/food/${Uri.encodeComponent(id)}').ignore();
+      await settle(t);
+      expect(find.text('Edit food'), findsOneWidget);
+      expect(find.textContaining('These add up to'), findsNothing);
+      router.pop();
+      await settle(t);
+    }
+    // Three zeros that were typed are no reason to offer 0 kcal.
+    router.push('/food/${Uri.encodeComponent(plain)}').ignore();
+    await settle(t);
+    await t.tap(find.text('Protein, carbs and fat'));
+    await settle(t);
+    for (final i in [2, 3, 4]) {
+      expect(
+        t.widget<TextField>(find.byType(TextField).at(i)).controller!.text,
+        isEmpty,
+      );
+      await t.enterText(find.byType(TextField).at(i), '0');
+    }
+    await settle(t);
+    expect(find.textContaining('These add up to'), findsNothing);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    final foods = await finish(t, db.select(db.customFoods).get());
+    expect(foods.firstWhere((f) => f.id == plain).kcal, 380);
+
+    // The amount does not claim nutrients that nobody gave.
+    router.push('/search').ignore();
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'ammas podi');
+    await settle(t);
+    await t.tap(find.text('Ammas podi'));
+    await settle(t);
+    expect(find.text('380 kcal'), findsOneWidget);
+    expect(find.text('Protein'), findsNothing);
+    await t.tapAt(const Offset(180, 20));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'zzkurma');
+    await settle(t);
+    await t.tap(find.text('Zzkurma'));
+    await settle(t);
+    expect(find.text('Protein'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a dish stands once in the search', (t) async {
+    // Four dishes have the same name in both sources of the real foods.
+    await start(
+      t,
+      foods: () => PackDatabase.open(File('assets/food/core.sqlite')),
+    );
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search').ignore();
+    await settle(t);
+    for (final (query, id) in [
+      ('idli', 'recipe:idli'),
+      ('palak paneer', 'recipe:palak_paneer'),
+      ('chicken curry', 'recipe:chicken_curry'),
+    ]) {
+      final all = await finish(t, FoodRepository(db, pack).search(query));
+      final same = all.where((m) => m.food.name.toLowerCase() == query);
+      expect(same, hasLength(2));
+      await t.enterText(find.byType(TextField), query);
+      await settle(t);
+      // The other foods stay, and the count agrees with the list.
+      expect(
+        find.bySemanticsLabel(RegExp('^${all.length - 1} foods? for “$query”')),
+        findsOneWidget,
+      );
+      final row = find.text(same.firstWhere((m) => m.food.id == id).food.name);
+      expect(row, findsOneWidget);
+      await t.tap(row);
+      await settle(t);
+      expect(find.text('USDA'), findsNothing);
+      await t.tapAt(const Offset(180, 20));
+      await settle(t);
+    }
     await stop(t);
   });
 
