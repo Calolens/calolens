@@ -109,7 +109,7 @@ class Period {
   }
 
   Highest get _highest {
-    final day = logged.reduce((a, b) => kcal(b)! > kcal(a)! ? b : a);
+    final day = days[ends([for (final d in days) kcal(d)]).$1];
     return Highest(day, kcal(day)!);
   }
 
@@ -220,13 +220,18 @@ class Habits {
   }();
 }
 
-/// The highest and the lowest logged day, by index. The last day is today. It
-/// is not over, so it is only the lowest when it stands alone.
+/// The highest and the lowest logged day, by index. Of equal days it is the
+/// latest highest and the first lowest. The last day is today. It is not over,
+/// so it is only the lowest when it stands alone.
 (int, int) ends(List<double?> values) {
-  final logged = [
-    for (final (i, v) in values.indexed)
-      if (v != null) i,
-  ]..sort((a, b) => values[a]!.compareTo(values[b]!));
+  final logged =
+      [
+        for (final (i, v) in values.indexed)
+          if (v != null) i,
+      ]..sort((a, b) {
+        final by = values[a]!.compareTo(values[b]!);
+        return by == 0 ? a - b : by;
+      });
   return (
     logged.last,
     logged.firstWhere((i) => i < values.length - 1, orElse: () => logged.first),

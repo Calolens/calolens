@@ -258,11 +258,13 @@ class _EntryState extends State<_Entry> {
   late final _field = TextEditingController(
     text: widget.start?.toStringAsFixed(1),
   );
+  final _focus = FocusNode();
   bool _wrong = false;
 
   @override
   void dispose() {
     _field.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -282,6 +284,28 @@ class _EntryState extends State<_Entry> {
     widget.onSave(kg!);
   }
 
+  /// The number has no field of its own, so the whole stepper shows the line
+  /// that every field has while it is typed in.
+  Widget _focusLine(Widget stepper) => ListenableBuilder(
+    listenable: _focus,
+    builder: (context, child) => DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: Radii.input,
+        border: _focus.hasFocus
+            ? Border.fromBorderSide(
+                Theme.of(context)
+                    .inputDecorationTheme
+                    .focusedBorder!
+                    .borderSide,
+              )
+            : null,
+      ),
+      child: child,
+    ),
+    child: stepper,
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l, style = context.text.titleMedium;
@@ -289,6 +313,7 @@ class _EntryState extends State<_Entry> {
       label: l.weightNow,
       child: TextField(
         controller: _field,
+        focusNode: _focus,
         autofocus: widget.focus,
         // Keeps the button under the field above the keyboard.
         scrollPadding: const EdgeInsets.only(bottom: Gap.x105),
@@ -317,25 +342,28 @@ class _EntryState extends State<_Entry> {
     );
     final amount = widget.start == null
         ? typing
-        : AmountStepper(
-            // The stepper moves by 10, which is 0.1 kg in hundredths.
-            quantity: ((_kg ?? widget.start!) * 100).roundToDouble(),
-            unit: PortionUnit.gram,
-            of: l.weight.toLowerCase(),
-            onChanged: (q) {
-              if (!_possible(q / 100)) return false;
-              setState(() {
-                _wrong = false;
-                _field.text = (q / 100).toStringAsFixed(1);
-              });
-              return true;
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Flexible(child: IntrinsicWidth(child: typing)),
-                ExcludeSemantics(child: Text('kg', style: style)),
-              ],
+        : _focusLine(
+            AmountStepper(
+              // The stepper moves by 10, which is 0.1 kg in hundredths.
+              quantity: ((_kg ?? widget.start!) * 100).roundToDouble(),
+              unit: PortionUnit.gram,
+              of: l.weight.toLowerCase(),
+              onChanged: (q) {
+                if (!_possible(q / 100)) return false;
+                setState(() {
+                  _wrong = false;
+                  _field.text = (q / 100).toStringAsFixed(1);
+                });
+                return true;
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: Gap.x4,
+                children: [
+                  Flexible(child: IntrinsicWidth(child: typing)),
+                  ExcludeSemantics(child: Text('kg', style: style)),
+                ],
+              ),
             ),
           );
     final save = FilledButton(

@@ -8,7 +8,7 @@ import '../../widgets/surfaces.dart';
 /// Stands in for [value] until it is there. The data comes from the phone in a
 /// blink, so the wait is only shown when it is longer. A problem comes in anew
 /// after every try, so that a second failure is seen and heard too.
-class Waiting extends StatelessWidget {
+class Waiting extends StatefulWidget {
   const Waiting(
     this.value, {
     required this.problem,
@@ -23,16 +23,27 @@ class Waiting extends StatelessWidget {
   final int lines;
 
   @override
-  Widget build(BuildContext context) => value.hasError && !value.isLoading
+  State<Waiting> createState() => _WaitingState();
+}
+
+class _WaitingState extends State<Waiting> {
+  int _tries = 1;
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.value.hasError && !widget.value.isLoading
       ? Appear(
-          key: const ValueKey('problem'),
+          key: ValueKey(_tries),
           child: Semantics(
             liveRegion: true,
             child: AskBox.problem(
-              problem,
+              context.l.again(_tries, widget.problem),
               actions: [
                 FilledButton(
-                  onPressed: onRetry,
+                  onPressed: () {
+                    setState(() => _tries++);
+                    widget.onRetry();
+                  },
                   child: Text(context.l.tryAgain),
                 ),
               ],
@@ -42,6 +53,6 @@ class Waiting extends StatelessWidget {
       : Appear(
           key: const ValueKey('wait'),
           index: 8,
-          child: TextShimmer(lines: lines),
+          child: TextShimmer(lines: widget.lines),
         );
 }

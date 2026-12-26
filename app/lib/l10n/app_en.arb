@@ -1807,5 +1807,14 @@
   "backupNotSaved": "Backup not saved",
   "backupRestored": "Backup restored",
   "backupNotRestored": "Backup not restored",
-  "openAgain": "Open"
+  "openAgain": "Open",
+  "shortcutsFailed": "Your favourites and recent foods did not load.",
+  "foodsNotAdded": "{count, plural, =1{1 food not added} other{{count} foods not added}}",
+  "@foodsNotAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

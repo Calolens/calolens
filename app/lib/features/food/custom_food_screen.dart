@@ -116,7 +116,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   late final _texts = [
     _name, _brand, _grams, _kcal, _protein, _carbs, _fat, _fiber, //
   ];
-  final _clashKey = GlobalKey();
+  final _clashKey = GlobalKey(), _energyKey = GlobalKey();
 
   late PortionUnit _unit = _serving?.unit ?? PortionUnit.serving;
 
@@ -216,6 +216,18 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     _unit = u;
     _hasMeasure = _changed = _typed = true;
   });
+
+  /// The measures can push the number that is being typed under the keyboard.
+  void _showEnergy() {
+    final field = _energyKey.currentContext;
+    if (!_kcalFocus.hasFocus || field == null) return;
+    Scrollable.ensureVisible(
+      field,
+      duration: Motion.of(context, Motion.move),
+      curve: Motion.curve,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+  }
 
   String get _one => context.l.unit(_unit, 1);
 
@@ -473,27 +485,25 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         );
 
   /// What "one" is: a katori, a piece, a glass.
-  Widget _measures() => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    clipBehavior: Clip.none,
-    child: Row(
-      spacing: Gap.x7,
-      children: [
-        for (final u in {
-          _serving?.unit ?? PortionUnit.serving,
-          ...PortionUnit.values,
-        })
-          if (!u.isWeight)
-            ChoiceChip(
-              label: Text(_capital(context.l.unit(u, 1))!),
-              selected: u == _unit && (_perOne || _hasMeasure),
-              onSelected: (_) {
-                Feel.select();
-                _setUnit(u);
-              },
-            ),
-      ],
-    ),
+  Widget _measures() => Wrap(
+    spacing: Gap.x7,
+    runSpacing: Gap.x7,
+    children: [
+      for (final u in {
+        _serving?.unit ?? PortionUnit.serving,
+        ...PortionUnit.values,
+      })
+        if (!u.isWeight)
+          ChoiceChip(
+            label: Text(_capital(context.l.unit(u, 1))!),
+            selected: u == _unit && (_perOne || _hasMeasure),
+            onSelected: (_) {
+              Feel.select();
+              _setUnit(u);
+              _showEnergy();
+            },
+          ),
+    ],
   );
 
   Widget _weightField({Color? fill}) => _field(
@@ -513,6 +523,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     final l = context.l;
     final missing = _tried && _energy == null;
     final worked = _kcal.text.trim().isEmpty && _macroKcal > 0;
+    // Only the big number grows less than other text.
+    final phone = MediaQuery.of(context);
+    Widget below(Widget text) => MediaQuery(data: phone, child: text);
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.15,
       child: Builder(
@@ -551,9 +564,15 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                 padding: const EdgeInsets.only(left: Gap.x7),
                 child: Text(l.kcalUnit),
               ),
-              helperText: worked ? l.energyWorkedOut : null,
+              helper: worked
+                  ? below(
+                      Text(l.energyWorkedOut, style: context.text.bodySmall),
+                    )
+                  : null,
               error: missing
-                  ? _problem(_isWrong(_kcal) ? l.notANumber : l.kcalNeeded)
+                  ? below(
+                      _problem(_isWrong(_kcal) ? l.notANumber : l.kcalNeeded),
+                    )
                   : null,
             ),
           ),
@@ -668,7 +687,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                   ),
                 ),
                 const SizedBox(height: Gap.x9),
-                _energyField(),
+                KeyedSubtree(key: _energyKey, child: _energyField()),
                 if (clash == _Clash.kcalTooHigh) _clashBox(clash!),
                 _Fold(
                   open: _perOne,

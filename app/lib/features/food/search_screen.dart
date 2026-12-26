@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
@@ -62,12 +63,27 @@ final _shortcutsProvider =
 /// Whether the user made this food and can change it.
 bool _isOwn(Food f) => f.id.startsWith('user:');
 
+/// What a search starts with, for the page that opens it.
+class SearchSeed {
+  const SearchSeed({this.onLate}) : _chosen = const {};
+
+  const SearchSeed._again(this._chosen, this.onLate);
+
+  /// Takes the foods when the search was left, brought back with undo and then
+  /// finished. The page that opened it has stopped waiting by then.
+  final void Function(List<DraftItem>)? onLate;
+
+  final Map<String, DraftItem> _chosen;
+}
+
 /// Offline food search. Pops with the chosen items, a list of [DraftItem].
 ///
 /// The plus on a row takes the usual amount at once, so several foods can be
 /// chosen without leaving. A tap on the row asks for the amount first.
 ///
 /// With [foodOnly] it pops with one [Food], to replace an item in review.
+///
+/// A [SearchSeed] can come as the extra of its route.
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({
     super.key,
@@ -92,8 +108,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   late final _field = TextEditingController(text: widget.query);
   late String _query = widget.query;
   final _focus = FocusNode();
-  final _chosen = <String, DraftItem>{};
+  late final _seed = switch (GoRouterState.of(context).extra) {
+    final SearchSeed s => s,
+    _ => null,
+  };
+  late final _chosen = {...?_seed?._chosen};
   Timer? _wait;
+
+  /// How often the same list was asked for in a row without an answer.
+  int _tries = 1;
 
   /// The latest answer. It stays until the next one is there, so that the
   /// list does not flicker while someone types.
@@ -124,11 +147,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   void _typed(String t) {
     _wait?.cancel();
-    _wait = Timer(
-      const Duration(milliseconds: 120),
-      () => setState(() => _query = t.trim()),
-    );
+    _wait = Timer(const Duration(milliseconds: 120), () => _ask(t.trim()));
   }
+
+  void _ask(String t) => setState(() {
+    if (t != _query) _tries = 1;
+    _query = t;
+  });
 
   void _search(String t) {
     _wait?.cancel();
@@ -136,18 +161,23 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       text: t,
       selection: TextSelection.collapsed(offset: t.length),
     );
-    setState(() => _query = t);
+    _ask(t);
     _focus.requestFocus();
   }
 
   /// Adds with the usual amount, or takes the food out again.
   void _toggle(Food f, Portion p, FatLevel? fat) {
     Feel.add();
+    final had = _chosen[f.id];
     setState(() {
-      if (_chosen.remove(f.id) == null) {
+      if (had == null) {
         _chosen[f.id] = DraftItem.pick(f, p, Origin.search, fat: fat);
+      } else {
+        _chosen.remove(f.id);
       }
     });
+    // Nothing is left to show, and the bar that closes the tray is gone.
+    if (_chosen.isEmpty && _tray != null) return _empty({f.id: had!});
     // The next word replaces this one, so the next food can follow at once.
     if (_focus.hasFocus) {
       _field.selection = TextSelection(
@@ -190,12 +220,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     });
   }
 
-  /// Back closes the tray, then empties it, then leaves.
-  void _back() {
-    if (_tray != null) return setState(() => _tray = null);
-    final had = {..._chosen};
-    setState(_chosen.clear);
-    Feel.warn();
+  /// Takes [had] out, with a way back.
+  void _empty(Map<String, DraftItem> had) {
+    setState(() {
+      _chosen.clear();
+      _tray = null;
+    });
     showMessage(
       context,
       context.l.takenOut(had.length),
@@ -206,6 +236,76 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         },
       ),
     );
+  }
+
+  /// Back closes the tray. Without a place for the foods it empties it first.
+  void _back() {
+    if (_tray != null) return setState(() => _tray = null);
+    Feel.warn();
+    _empty({..._chosen});
+  }
+
+  /// Gets foods that are chosen after this page was left and brought back.
+  late final _late = _seed?.onLate ?? (widget.logs ? _logger() : null);
+
+  /// Makes a meal, without the page that asked for the foods.
+  void Function(List<DraftItem>) _logger() {
+    final app = ProviderScope.containerOf(context, listen: false);
+    final navigator = Navigator.of(context), l = context.l, slot = widget.slot;
+    return (items) async {
+      final diary = app.read(diaryProvider);
+      final day = app.read(selectedDayProvider);
+      final draft = MealDraft.empty(day, slot).copyWith(items: items);
+      await diary.save(draft.toMeal());
+      Feel.success();
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        switch (items) {
+          [final i] => l.added(i.food!.title),
+          _ => l.addedMany(items.length),
+        },
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () => diary.delete(draft.id),
+        ),
+      );
+    };
+  }
+
+  /// Leaving never asks. The way back is in the message.
+  void _left() {
+    final had = {..._chosen}, use = _late;
+    if (had.isEmpty || use == null) return;
+    final router = GoRouter.of(context), l = context.l;
+    final page = Uri(
+      path: '/search',
+      queryParameters: {
+        'slot': widget.slot.name,
+        'q': _query,
+        if (widget.logs) 'logs': '1',
+      },
+    );
+    final text = widget.logs ? l.mealNotSaved : l.foodsNotAdded(had.length);
+    // This page is on its way out, maybe in the middle of a build.
+    final navigator = Navigator.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        text,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () async {
+            final items = await router.push<List<DraftItem>>(
+              '$page',
+              extra: SearchSeed._again(had, use),
+            );
+            if (items != null && items.isNotEmpty) use(items);
+          },
+        ),
+      );
+    });
   }
 
   Future<void> _addOwn() async {
@@ -267,21 +367,23 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final tray = _tray;
     ref.listen(ownFoodsChangedProvider, (_, now) => _ownChanged(now.id));
+    // On a tablet the bar is as wide as the page below it.
+    final edge = math.max(0.0, (MediaQuery.sizeOf(context).width - 600) / 2);
     return PopScope(
-      canPop: _chosen.isEmpty && tray == null,
-      onPopInvokedWithResult: (didPop, _) => didPop ? null : _back(),
+      canPop: tray == null && (_chosen.isEmpty || _late != null),
+      onPopInvokedWithResult: (didPop, _) => didPop ? _left() : _back(),
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          leadingWidth: Gap.page + 48,
-          leading: const Padding(
-            padding: EdgeInsets.only(left: Gap.x13),
-            child: Center(child: BackCircle()),
+          leadingWidth: edge + Gap.page + CircleButton.area,
+          leading: Padding(
+            padding: EdgeInsets.only(left: edge + Gap.x13),
+            child: const Center(child: BackCircle()),
           ),
           titleSpacing: Gap.x7,
           toolbarHeight: Gap.x80,
           title: Padding(
-            padding: const EdgeInsets.only(right: Gap.page - Gap.x7),
+            padding: EdgeInsets.only(right: edge + Gap.page - Gap.x7),
             child: _searchField(),
           ),
         ),
@@ -366,7 +468,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Widget _shortcuts() {
     final l = context.l, s = ref.watch(_shortcutsProvider);
-    if (s.isLoading && !s.hasValue) return const SizedBox.expand();
+    if (s.hasError && !s.isLoading) {
+      return _failed(
+        l.shortcutsFailed,
+        () => ref
+          ..invalidate(favouritesProvider)
+          ..invalidate(_shortcutsProvider),
+      );
+    }
+    if (!s.hasValue) return const _Waiting();
+    if (!s.isLoading) _tries = 1;
     final starred = s.value?.starred ?? const [];
     final recent = s.value?.recent ?? const [];
     return _list([
@@ -386,28 +497,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget _results() {
     final l = context.l, results = ref.watch(_resultsProvider(_query));
     if (results.hasError && !results.isLoading) {
-      return _list([
-        const SizedBox(height: Gap.x9),
-        Semantics(
-          container: true,
-          liveRegion: true,
-          child: AskBox.problem(
-            l.searchFailed,
-            actions: [
-              FilledButton(
-                onPressed: () => ref.invalidate(_resultsProvider(_query)),
-                child: Text(l.tryAgain),
-              ),
-              OutlinedButton(
-                onPressed: _addOwn,
-                child: Text(l.addOwnFood, textAlign: TextAlign.center),
-              ),
-            ],
-          ),
-        ),
-      ]);
+      return _failed(
+        l.searchFailed,
+        () => ref.invalidate(_resultsProvider(_query)),
+      );
     }
-    if (results.value case final list?) _shown = (query: _query, list: list);
+    if (results.value case final list?) {
+      _shown = (query: _query, list: list);
+      if (!results.isLoading) _tries = 1;
+    }
     final shown = _shown;
     if (shown == null) return _Told(l.searching, child: const _Waiting());
     if (shown.list.isEmpty) return _none(shown.query);
@@ -416,6 +514,38 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       child: _found(shown.query, shown.list),
     );
   }
+
+  /// In place of a list that did not load. The next try starts with an empty
+  /// page, so that it can be seen.
+  Widget _failed(String problem, VoidCallback onRetry) => _list([
+    const SizedBox(height: Gap.x9),
+    Appear(
+      key: ValueKey(_tries),
+      child: Semantics(
+        container: true,
+        liveRegion: true,
+        child: AskBox.problem(
+          context.l.again(_tries, problem),
+          actions: [
+            FilledButton(
+              onPressed: () {
+                setState(() {
+                  _tries++;
+                  _shown = null;
+                });
+                onRetry();
+              },
+              child: Text(context.l.tryAgain),
+            ),
+            OutlinedButton(
+              onPressed: _addOwn,
+              child: Text(context.l.addOwnFood, textAlign: TextAlign.center),
+            ),
+          ],
+        ),
+      ),
+    ),
+  ]);
 
   Widget _found(String query, List<FoodMatch> list) {
     return Align(
@@ -757,12 +887,8 @@ class _FoodRow extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: Gap.x4,
                       children: [
-                        Text(
-                          food.title,
-                          maxLines: large ? 3 : 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.text.titleMedium,
-                        ),
+                        // Never cut: raw and cooked differ in the last word.
+                        Text(food.title, style: context.text.titleMedium),
                         if (large && !hide)
                           Text(l.kcal(kcal), style: context.text.bodyMedium),
                         Text(

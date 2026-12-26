@@ -12,6 +12,8 @@ import 'package:calolens/core/state.dart';
 import 'package:calolens/core/text.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/features/backup/backup.dart';
+import 'package:calolens/features/food/custom_food_screen.dart';
+import 'package:calolens/features/food/search_screen.dart';
 import 'package:calolens/features/log/draft.dart';
 import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/features/trends/charts.dart';
@@ -964,9 +966,7 @@ void main() {
     await stop(t);
   });
 
-  testWidgets('chosen foods can be seen, and back empties them with undo', (
-    t,
-  ) async {
+  testWidgets('chosen foods can be seen, and taken out with undo', (t) async {
     await start(t);
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
     await settle(t);
@@ -986,12 +986,166 @@ void main() {
     expect(find.text('Idli'), findsNothing);
     expect(find.text('1 food'), findsOneWidget);
 
-    await t.tap(find.bySemanticsLabel('Back'));
+    // The list closes with its last food.
+    await t.tap(find.text('1 food'));
     await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Take out .*[Ii]dli')));
+    await settle(t);
+    expect(find.text('Chosen foods'), findsNothing);
     expect(find.text('1 food'), findsNothing);
+    expect(find.text('1 food taken out'), findsOneWidget);
     await t.tap(find.text('Undo'));
     await settle(t);
     expect(find.text('1 food'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('leaving a search with chosen foods can be undone', (t) async {
+    await start(t);
+    await t.tap(find.bySemanticsLabel('Log a meal'));
+    await settle(t);
+    await t.tap(find.text('Search'));
+    await settle(t);
+    Future<void> add(String food) async {
+      await t.enterText(find.byType(TextField), food);
+      await settle(t);
+      await t.tap(find.bySemanticsLabel(RegExp('^Add .*$food')).first);
+      await settle(t);
+    }
+
+    await add('dli');
+    await add('ambar');
+    // Twice, as the page that comes back can be left as well.
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.bySemanticsLabel('Back'));
+      await settle(t);
+      expect(find.byType(SearchScreen), findsNothing);
+      expect(find.text('Meal not saved'), findsOneWidget);
+      await t.tap(find.text('Undo'));
+      await settle(t);
+      expect(find.text('2 foods'), findsOneWidget);
+      expect(find.text('ambar'), findsOneWidget);
+    }
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    expect(find.text('2 foods added'), findsOneWidget);
+    expect(await finish(t, db.select(db.mealEntries).get()), hasLength(2));
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await finish(t, db.select(db.meals).get()), isEmpty);
+
+    // Another page that asked for foods still gets them.
+    final late = <DraftItem>[];
+    GoRouter.of(t.element(find.byType(Scaffold).last))
+        .push('/search', extra: SearchSeed(onLate: late.addAll));
+    await settle(t);
+    await add('dli');
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('1 food not added'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    expect(late, hasLength(1));
+    expect(await finish(t, db.select(db.meals).get()), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('foods that do not load can be tried again', (t) async {
+    await start(t);
+    Future<void> rename(String from, String to) =>
+        finish(t, db.customStatement('ALTER TABLE $from RENAME TO $to'));
+    await rename('meal_entries', 'away');
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
+    await settle(t);
+    final again = find.text('Try again');
+    final shortcuts = find.textContaining('recent foods did not load');
+    expect(shortcuts, findsOneWidget);
+    expect(find.text('Any food, any language'), findsNothing);
+    expect(find.textContaining('Tried'), findsNothing);
+    await t.tap(again);
+    await settle(t);
+    expect(find.textContaining('Tried 2 times. Your fav'), findsOneWidget);
+
+    // Another word is a new try, not one more of the same.
+    await t.enterText(find.byType(TextField), 'idli');
+    await settle(t);
+    expect(find.text('Search did not work.'), findsOneWidget);
+    await t.tap(again);
+    await settle(t);
+    await t.tap(again);
+    await settle(t);
+    expect(find.text('Tried 3 times. Search did not work.'), findsOneWidget);
+    await rename('away', 'meal_entries');
+    await t.tap(again);
+    await settle(t);
+    expect(find.text('Idli'), findsOneWidget);
+
+    // After an answer the count starts again.
+    await rename('meal_entries', 'away');
+    final app = ProviderScope.containerOf(t.element(find.byType(SearchScreen)));
+    app.read(ownFoodsChangedProvider.notifier).tell('');
+    await settle(t);
+    expect(find.text('Search did not work.'), findsOneWidget);
+    await rename('away', 'meal_entries');
+    await stop(t);
+  });
+
+  testWidgets('food names, measures and problems are never cut', (t) async {
+    await start(t, size: const Size(320, 640), textScale: 1.6);
+    const name =
+        'Cowpeas (blackeyes), immature seeds, cooked, boiled, '
+        'drained, without salt';
+    await finish(
+      t,
+      FoodRepository(db, pack).saveCustom(
+        name: name,
+        per100g: const Nutrients(kcal: 94, protein: 3, carbs: 20, fat: 0),
+        servings: const [],
+      ),
+    );
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.push('/search');
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'cowpeas');
+    await settle(t);
+    final title = t.renderObject<RenderParagraph>(
+      find.descendant(of: find.text(name), matching: find.byType(RichText)),
+    );
+    expect(title.didExceedMaxLines, isFalse);
+
+    router.push('/food/new?name=kurma');
+    await settle(t);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    double size(String text) => t
+        .renderObject<RenderParagraph>(
+          find.descendant(of: find.text(text), matching: find.byType(RichText)),
+        )
+        .textScaler
+        .scale(10);
+    expect(size('Enter the kcal.'), 16);
+    await t.tap(find.text('1 serving'));
+    await settle(t);
+    // The number stays in view above the keyboard while a measure is chosen.
+    t.view.viewInsets = const FakeViewPadding(bottom: 280);
+    addTearDown(t.view.resetViewInsets);
+    await t.showKeyboard(find.byType(TextField).at(1));
+    await settle(t);
+    await t.ensureVisible(find.text('1 serving'));
+    await settle(t);
+    await t.tap(find.text('Katori'));
+    await settle(t);
+    expect(
+      t.getRect(find.byType(TextField).at(1)).bottom,
+      lessThanOrEqualTo(t.getRect(find.byType(BottomAction)).top),
+    );
+    for (final chip in find.byType(ChoiceChip).evaluate()) {
+      final box = t.getRect(find.byWidget(chip.widget));
+      expect(box.left, greaterThanOrEqualTo(18));
+      expect(box.right, lessThanOrEqualTo(302));
+    }
     await stop(t);
   });
 
@@ -1800,6 +1954,11 @@ void main() {
     expect(again, findsOneWidget);
     await settle(t);
     expect(again, findsNWidgets(2));
+    expect(
+      find.textContaining('Tried 2 times. Your days did not'),
+      findsOneWidget,
+    );
+    expect(find.text('Your weight did not load.'), findsOneWidget);
 
     await rename('away', 'meals');
     await rename('gone', 'body_metrics');
@@ -1857,7 +2016,19 @@ void main() {
 
     await t.tap(change);
     await settle(t);
+    BoxBorder? line() => t
+        .widgetList<DecoratedBox>(
+          find.ancestor(
+            of: find.byType(AmountStepper),
+            matching: find.byType(DecoratedBox),
+          ),
+        )
+        .map((b) => (b.decoration as BoxDecoration).border)
+        .firstOrNull;
+    expect(line(), isNull);
     await t.enterText(find.byType(TextField), '7');
+    await t.pump();
+    expect(line()?.top.width, 1.5);
     await t.tap(find.text('Save'));
     await settle(t);
     expect(

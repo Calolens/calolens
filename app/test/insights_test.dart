@@ -246,6 +246,15 @@ void main() {
     expect(ends([null, null, 400]), (2, 2));
   });
 
+  test('of equal days the card and the chart name the same one', () {
+    final p = period({1: 2350, 2: 1500, 4: 2350, 5: 1500, 20: 2350}, length: 7);
+    final (highest, lowest) = ends([for (final d in p.days) p.kcal(d)]);
+    expect((highest, lowest), (5, 1));
+    expect(fact<Highest>(p)!.day, p.days[highest]);
+    // Many equal days, as sorting a long list can move them around.
+    expect(ends([for (var i = 0; i < 60; i++) 2000]), (59, 0));
+  });
+
   test('a change in weight needs two entries', () {
     (DateTime, double) at(int ago, double kg) => (addDays(today, -ago), kg);
     expect(weightChange([]), isNull);
