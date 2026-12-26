@@ -29,7 +29,7 @@ You use your own key, and the app talks to the provider directly. The provider b
 | Sarvam AI (suggested) | Yes | Yes | Yes | Yes |
 | OpenAI | Yes | Yes | Yes | No |
 | Anthropic | Yes | Yes | No | No |
-| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | No | No |
+| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | With a speech model | No |
 
 Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The key stays in the phone's secure storage. The privacy screen lists each call, and for Sarvam an estimated cost.
 

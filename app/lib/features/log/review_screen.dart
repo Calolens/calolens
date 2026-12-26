@@ -175,6 +175,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       Feel.success();
       return context.pop();
     }
+    final router = GoRouter.of(context), navigator = Navigator.of(context);
     final Meal meal;
     Meal? before;
     try {
@@ -190,6 +191,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       meal = _draft.toMeal(photoPath: photoPath);
       await diary.save(meal);
     } on Object {
+      if (leftPage(this)) {
+        // The page is gone, the meal must not be.
+        if (!navigator.mounted) return;
+        return showMessage(
+          navigator.context,
+          l.saveFailed,
+          action: MessageAction(
+            label: l.openAgain,
+            onPressed: () => router.push('/review', extra: _draft),
+          ),
+        );
+      }
       if (!mounted) return;
       setState(() => _settled = false);
       Feel.warn();
@@ -239,8 +252,15 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (_settled) return;
     setState(() => _settled = true);
     final diary = ref.read(diaryProvider), l = context.l;
-    final meal = await diary.meal(_draft.id);
-    await diary.delete(_draft.id);
+    final Meal? meal;
+    try {
+      meal = await diary.meal(_draft.id);
+      await diary.delete(_draft.id);
+    } on Object {
+      if (!mounted) return;
+      setState(() => _settled = false);
+      return showMessage(context, l.mealNotDeleted);
+    }
     Feel.warn();
     if (!mounted) return;
     showMessage(

@@ -148,7 +148,7 @@ enum AiVendor {
 }
 
 /// Raise this when the consent text changes, so users are asked again.
-const consentVersion = 1;
+const consentVersion = 2;
 
 /// Saved setup for one provider. The key itself stays in the Keystore.
 class ProviderSetup {

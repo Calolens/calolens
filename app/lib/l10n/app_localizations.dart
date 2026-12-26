@@ -745,6 +745,12 @@ abstract class AppLocalizations {
   /// **'Meal deleted'**
   String get mealDeleted;
 
+  /// No description provided for @mealNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The meal was not deleted. Try again.'**
+  String get mealNotDeleted;
+
   /// No description provided for @changeFood.
   ///
   /// In en, this message translates to:
@@ -1222,13 +1228,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendsNumbers.
   ///
   /// In en, this message translates to:
-  /// **'What you type, and the foods and numbers of saved meals for a summary'**
+  /// **'What you type and the food you eat most. For a summary: the saved meal, the day’s total and your goal'**
   String get sendsNumbers;
 
   /// No description provided for @neverSends.
   ///
   /// In en, this message translates to:
-  /// **'Never your weight, your earlier diary days or your other settings'**
+  /// **'Never your weight or the meals of other days'**
   String get neverSends;
 
   /// No description provided for @getKey.
@@ -3502,7 +3508,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiActivityNote.
   ///
   /// In en, this message translates to:
-  /// **'Every request, and what it cost'**
+  /// **'Every request, and for Sarvam an estimated cost'**
   String get aiActivityNote;
 
   /// No description provided for @requestsSoFar.

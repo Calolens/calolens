@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -231,6 +232,7 @@ void main() {
     Size size = const Size(360, 760),
     DateTime Function() clock = DateTime.now,
     PackDatabase Function() foods = fixturePack,
+    Directory? dir,
   }) async {
     t.view.physicalSize = size;
     t.view.devicePixelRatio = 1;
@@ -249,7 +251,7 @@ void main() {
               db: db,
               pack: pack,
               settings: settings,
-              dir: Directory.systemTemp,
+              dir: dir ?? Directory.systemTemp,
             ),
           ),
           secretsProvider.overrideWithValue(secrets),
@@ -519,6 +521,89 @@ void main() {
         .ignore();
     await settle(t);
   }
+
+  testWidgets('a meal is not lost when it cannot be saved', (t) async {
+    final dir = Directory.systemTemp.createTempSync('calolens');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    await start(
+      t,
+      settings: const AppSettings(onboarded: true, keepPhotos: true),
+      dir: dir,
+    );
+    Future<void> rename(String from, String to) =>
+        finish(t, db.customStatement('ALTER TABLE $from RENAME TO $to'));
+    final chips = guessed(), save = find.text('Save meal');
+    MealDraft draft({Uint8List? photo}) => MealDraft(
+      id: 'lunch',
+      loggedAt: DateTime.now(),
+      slot: MealSlot.lunch,
+      photo: photo,
+      items: [
+        DraftItem(
+          key: 'chips',
+          heard: 'chips',
+          food: chips.food,
+          portion: chips.portion,
+          origin: Origin.search,
+          basis: PortionBasis.householdMeasure,
+        ),
+      ],
+    );
+    await review(t, draft());
+    await rename('meals', 'away');
+    await t.tap(save);
+    await settle(t);
+    expect(find.text('The meal was not saved. Try again.'), findsOneWidget);
+    expect(save, findsOneWidget);
+    // Going back right after a second failure: only the last message counts.
+    await t.tap(save);
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(save, findsNothing);
+    expect(find.text('Meal not saved'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(save, findsOneWidget);
+    await t.binding.handlePopRoute();
+    await settle(t);
+
+    // Going back while it is still being saved: writing a photo takes longer.
+    const pixel = 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    await review(t, draft(photo: base64Decode(pixel)));
+    await t.tap(save);
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(save, findsNothing);
+    expect(find.text('The meal was not saved. Try again.'), findsOneWidget);
+    await rename('away', 'meals');
+    await t.tap(find.text('Open'));
+    await settle(t);
+    await t.tap(save);
+    await settle(t);
+    expect(await finish(t, db.select(db.meals).get()), hasLength(1));
+    await stop(t);
+  });
+
+  testWidgets('a meal that cannot be deleted can still be saved', (t) async {
+    await start(t);
+    await addLunch(t, 0, 500);
+    GoRouter.of(t.element(find.byType(Scaffold).last))
+        .push('/meal/lunch-0')
+        .ignore();
+    await settle(t);
+    Future<void> rename(String from, String to) =>
+        finish(t, db.customStatement('ALTER TABLE $from RENAME TO $to'));
+    await rename('meals', 'away');
+    await t.tap(find.bySemanticsLabel('Delete'));
+    await settle(t);
+    expect(find.text('The meal was not deleted. Try again.'), findsOneWidget);
+    await rename('away', 'meals');
+    await t.tap(find.bySemanticsLabel('Delete'));
+    await settle(t);
+    expect(await finish(t, db.select(db.meals).get()), isEmpty);
+    expect(find.text('Meal deleted'), findsOneWidget);
+    await stop(t);
+  });
 
   testWidgets('a food for a meal survives a search that was left', (t) async {
     await start(t);
@@ -1014,6 +1099,47 @@ void main() {
     await settle(t);
     expect(secrets.values[apiKeyName('sarvam')], 'my-key');
     expect(inUse(), 'sarvam');
+    await stop(t);
+  });
+
+  testWidgets('new words to agree to are asked once, the key stays', (t) async {
+    final http = FakeAi({
+      'v2/models': [
+        {'data': <Object>[]},
+      ],
+    });
+    await startWithAi(t, http);
+    final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
+    Future<bool> ready() async => (await finish(
+      t,
+      c.read(providerSetupsProvider.future),
+    ))[AiVendor.sarvam]!.ready;
+    expect(await ready(), isTrue);
+    await finish(
+      t,
+      db.customStatement(
+        'UPDATE provider_configs SET consent_version = consent_version - 1',
+      ),
+    );
+    c.invalidate(providerSetupsProvider);
+    // Nothing goes out before the person has agreed again.
+    expect(await ready(), isFalse);
+    expect(await finish(t, c.read(activeAiProvider.future)), isNull);
+
+    await open(t, '/ai/sarvam');
+    expect(find.textContaining('your goal'), findsOneWidget);
+    for (final text in [
+      'I am 18 or older',
+      'I agree to send this data to Sarvam AI',
+    ]) {
+      await see(t, find.text(text));
+      await t.tap(find.text(text));
+      await settle(t);
+    }
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    expect(await ready(), isTrue);
+    expect(secrets.values[apiKeyName('sarvam')], 'k');
     await stop(t);
   });
 

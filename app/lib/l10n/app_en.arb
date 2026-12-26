@@ -273,6 +273,7 @@
     }
   },
   "mealDeleted": "Meal deleted",
+  "mealNotDeleted": "The meal was not deleted. Try again.",
   "changeFood": "Change food",
   "heardAs": "from “{name}”",
   "@heardAs": {
@@ -467,8 +468,8 @@
   "customData": "Whoever runs this server can read what you send. Only use a server you trust.",
   "sendsPhoto": "Meal photos you choose to analyse, made smaller and without location",
   "sendsVoice": "Voice recordings, which this phone deletes right after sending",
-  "sendsNumbers": "What you type, and the foods and numbers of saved meals for a summary",
-  "neverSends": "Never your weight, your earlier diary days or your other settings",
+  "sendsNumbers": "What you type and the food you eat most. For a summary: the saved meal, the day’s total and your goal",
+  "neverSends": "Never your weight or the meals of other days",
   "getKey": "Get a key",
   "readPrivacyPolicy": "Privacy policy",
   "serverAddress": "Server address",
@@ -1536,7 +1537,7 @@
   },
   "aiSummariesOffline": "Starts when you choose an AI provider",
   "foodISeeMostNote": "These dishes come first when you search.",
-  "aiActivityNote": "Every request, and what it cost",
+  "aiActivityNote": "Every request, and for Sarvam an estimated cost",
   "requestsSoFar": "AI requests in this list",
   "costSoFar": "estimated cost of these requests",
   "rupees": "₹{amount}",

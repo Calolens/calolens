@@ -629,7 +629,9 @@ class _MessageActionState extends State<SnackBarAction> {
       backgroundColor: Hue.white,
       foregroundColor: Hue.obsidian,
       textStyle: context.text.bodyMedium,
-      minimumSize: const Size(48, 48),
+      // Black stays above and below it. The touch area is 48 all the same.
+      minimumSize: const Size(48, 40),
+      tapTargetSize: MaterialTapTargetSize.padded,
     ),
     onPressed: _tap,
     child: Text(widget.label),
@@ -642,7 +644,8 @@ void showMessage(BuildContext context, String text, {MessageAction? action}) {
     (_) => PageMessages._fresh = false,
   );
   ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
+    // Also those that wait: only the last message counts.
+    ..clearSnackBars()
     ..showSnackBar(
       SnackBar(
         content: Text(text),

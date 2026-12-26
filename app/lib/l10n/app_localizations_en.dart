@@ -468,6 +468,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealDeleted => 'Meal deleted';
 
   @override
+  String get mealNotDeleted => 'The meal was not deleted. Try again.';
+
+  @override
   String get changeFood => 'Change food';
 
   @override
@@ -759,11 +762,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendsNumbers =>
-      'What you type, and the foods and numbers of saved meals for a summary';
+      'What you type and the food you eat most. For a summary: the saved meal, the day’s total and your goal';
 
   @override
-  String get neverSends =>
-      'Never your weight, your earlier diary days or your other settings';
+  String get neverSends => 'Never your weight or the meals of other days';
 
   @override
   String get getKey => 'Get a key';
@@ -2202,7 +2204,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodISeeMostNote => 'These dishes come first when you search.';
 
   @override
-  String get aiActivityNote => 'Every request, and what it cost';
+  String get aiActivityNote =>
+      'Every request, and for Sarvam an estimated cost';
 
   @override
   String get requestsSoFar => 'AI requests in this list';
