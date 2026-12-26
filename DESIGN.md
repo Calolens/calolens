@@ -79,7 +79,7 @@ A display number or headline is set at 153px and shrinks only as far as the widt
 
 - **Page max-width:** 600px on a tablet. The phone is the main size
 - **Page margin:** 18px
-- **Section gap:** 80px between the hero and the rest on a page with one message, such as the welcome page. 42 to 53px between the groups of a working page
+- **Section gap:** 80px between the hero and the rest on a page with one message, such as the welcome page. 42 to 53px between the groups of a working page. 26px only between a display number and what belongs to it, such as its progress, its question or the three level cards
 - **Card padding:** 26px. 18px inside a row or where three cards share the width of a phone
 - **Element gap:** 18px
 
@@ -95,7 +95,7 @@ Vivid green (`#05c92f`) pill with black text, 35px radius, 18px vertical padding
 
 **Role:** Main action of a page that does not log a meal, and supporting action elsewhere. `FilledButton`
 
-Solid carbon (`#0f0f0f`) pill, 35px radius, white text at 18px weight 500 (14px where space is short), 14 to 18px vertical and 18 to 26px horizontal padding. Use it as a supporting action when green is already present on the page.
+Solid carbon (`#0f0f0f`) pill, 35px radius, white text at 18px weight 500 (14px where space is short), 14 to 18px vertical and 18 to 26px horizontal padding. Use it as a supporting action when green is already present on the page. A label that needs two lines is centred, in every pill.
 
 ### Ghost Pill
 
@@ -107,25 +107,31 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 **Role:** The three tabs. `NavBar`
 
-Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it.
+Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, and the pill keeps its word and drops its sign.
 
 ### Confetti Accent Card
 
 **Role:** Coloured cards that make a number or a choice stand out. `Sticker`
 
-Solid-fill cards in Sticker Yellow, Cotton Pink or Powder Blue, 17.5px radius, 26px padding (18px in a row of three). They contain a short headline at 18 to 25px weight 500 in black, and a small pill tag at 11 to 13px on white with a 14px radius. They inject colour into the monochrome system: never more than 3 in one visual field, and always with canvas between two colours.
+Solid-fill cards in Sticker Yellow, Cotton Pink or Powder Blue, 17.5px radius, 26px padding (18px in a row of three). They contain a short headline at 18 to 25px weight 500 in black, and a small pill tag at 11 to 13px on white with a 14px radius. They inject colour into the monochrome system: never more than 3 in one visual field, and always with canvas between two colours. A tag over a photo or the camera has a 1px carbon border (`outlined`).
 
 ### Level Card
 
 **Role:** Protein, carbs and fat at a glance. `LevelSticker`
 
-A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, so the colour is never the only sign.
+A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, so the colour is never the only sign. 18px padding, 13px with large text, and the three amounts always have one size. Without a goal the glasses show how the energy is shared between the three, and a line below says so (`MacroRow`).
 
 ### Accordion Row
 
 **Role:** Anything that expands or opens. `AccordionRow`, `RowTile`
 
-Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding (18px in a long list), the title at 18px weight 500 in black on the left, and a circular plus icon (1px border, 24px) on the right. Rows stack with 4 to 8px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`.
+Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text.
+
+The sign says what a tap does:
+
+- a plus in a circle (1px border, 24px) opens the row in place, or adds something
+- an arrow to the right opens a page
+- an arrow down opens a sheet with choices (`ChoiceRow`). The sheet opens at the chosen one, on bone with a check
 
 ### Paper Card
 
@@ -137,7 +143,7 @@ Pure White, 1px carbon border, 17.5px radius, 26px padding.
 
 **Role:** The one number or sentence a page is about. `Display`
 
-Space Grotesk 600 at up to 153px, line height 0.77 to 0.80 (0.9 when it has several words), black. The extreme line-height compression makes it a single visual mass. Centred or left-aligned, never justified. One per page.
+Space Grotesk 600 at up to 153px, line height 0.77 to 0.80 (0.9 when it has several words), black. The extreme line-height compression makes it a single visual mass. Centred or left-aligned, never justified. One per page. A number that counts has the size of its end value from the start, so that nothing below it jumps. When the size itself changes, the page glides.
 
 ### Section Eyebrow
 
@@ -167,25 +173,55 @@ Three small overlapping circles in a row in pink, yellow and blue with 1px carbo
 
 **Role:** Expand, collapse and add. `PlusMark`
 
-Circle, 1px carbon border, 24px, containing a thin plus. It turns into a minus when its row is open, and into a check on carbon when a food is chosen. The area that answers a finger is always at least 48px.
+Circle, 1px carbon border, 24px, containing a thin plus. It turns into a minus when its row is open, and into a check on carbon when a food is chosen. It is 24px in every row. The area that answers a finger is always at least 48px.
 
 ### Input
 
 **Role:** Text, numbers and search
 
-Plaster (`#eeeeee`) fill, 35px radius, 18px text, no border. The one number a form is about may be 53px. Focus shows a 1.5px carbon border. A problem is written under the field in black, with a small sign in front, never by colour alone.
+Plaster (`#eeeeee`) fill, 35px radius, 18px text, no border. The one number a form is about may be 53px. Focus shows a 1.5px carbon border. A problem is written under the field in black, with a small sign in front, never by colour alone. Help and problems may take up to six lines, so that no sentence is cut. With large text the name of a field always stands above its text.
 
 ### Bottom Sheet
 
 **Role:** A short choice that belongs to the page behind it. `showAppSheet`
 
-Paper White, 1px carbon border at the top, 35px top corners, title at 25px, 26px padding. It closes with a swipe, a tap outside or the choice itself. A sheet never opens another sheet.
+Paper White, 1px carbon border along the top and its two corners, not down the sides, 35px top corners, title at 25px, 26px padding. It closes with a swipe, a tap outside or the choice itself. A sheet never opens another sheet.
+
+### Confirm Dialog
+
+**Role:** The question before something that cannot be undone. `confirm`
+
+Paper White, 1px carbon border, 35px radius, 26px padding on every side at every text size, 18px from the edge of the phone. The question at 25px, one short text at 14px, then the action as a black pill and Cancel as a ghost pill, one below the other. The black pill names what happens, never "OK".
+
+### Segments
+
+**Role:** Two to five short choices that are all visible. `Segments`
+
+Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill. After that a name takes a second line rather than get much smaller. No name is ever smaller than 13px.
+
+### Choice Chip
+
+**Role:** One of several answers of different length, such as a measure. `ChoiceChip`
+
+White pill with a 1px carbon border and black text at 14px. The chosen one is carbon with white text and has no check. Chips wrap to the next line with 7 to 9px between them.
+
+### Switch
+
+**Role:** Something that is on or off and takes effect at once. `Switch` at the end of a `RowTile`
+
+1px carbon border. Off: white with a carbon dot. On: carbon with a white dot. The whole row answers a tap, and a screen reader hears one switch.
+
+### Round Button
+
+**Role:** Back, delete, calendar and other single signs. `CircleButton`
+
+White or clear circle, 44px, 1px carbon border, black sign, also over a photo. The touch area is 48px, but the circle itself stands on the page margin. `bare` leaves only the sign, for a quiet action inside a row.
 
 ### Hold Button and Stepper
 
 **Role:** An amount that goes up or down. `HoldButton`, `AmountStepper`
 
-White circle with a 1px carbon border and a thin plus or minus. A tap is one step, holding it keeps counting. 40px in a Plaster row with the number between them, 70px in the portion sheet, where the number is the largest thing.
+White circle with a 1px carbon border and a thin plus or minus. A tap is one step, holding it keeps counting. A step is 10g, 1g up to 10g, or half a measure, and less never makes an amount larger. 40px in a Plaster row with the number between them, 70px in the portion sheet, where the number is the largest thing.
 
 ### Question Pile
 
@@ -197,13 +233,19 @@ One Sticker Yellow card with one question and its likely answers as pills. An an
 
 **Role:** Something went wrong and there is a way on. `AskBox.problem`
 
-Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both.
+Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both. When a whole page is about the problem, the pills stand at the bottom in reach of a thumb. Trying again shows that it is trying, and a second failure says something new.
 
 ### Camera and Voice
 
 **Role:** The two ways that watch or listen
 
-A photo and a barcode are framed by four thin carbon corners on a white card with 17.5px corners. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+A photo and a barcode are framed by four thin carbon corners on a white card with 17.5px corners. Over live video the carbon lines have a white outer edge, so that they show on a dark package too. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+
+### Start
+
+**Role:** While the app opens the diary, and when that fails
+
+A quick start shows nothing. After 400ms the confetti dots with the name CaloLens stand in the centre, and below them what the app is doing in Ash Gray. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
 
 ### Celebration
 
@@ -226,7 +268,7 @@ Confetti chips in the three sticker colours fall once, in under a second, and co
 
 **Role:** What just happened, with undo
 
-Carbon pill-cornered bar with white text, above the navigation bar. It always offers undo after something was added or deleted.
+Carbon pill-cornered bar with white text, above the navigation bar. It always offers undo after something was added or deleted. It is short and has no full stop, unless it has several sentences. It stays for 7 seconds with undo and 4 without, and with a screen reader an undo stays until it is used. It belongs to its page and goes when another page or tab opens, so that an undo is never left behind.
 
 ## Do and Don't
 
@@ -275,13 +317,14 @@ A page has one message. It opens with the eyebrow, the display number or headlin
 
 The look is loud, the behaviour is calm.
 
+- **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
 - **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and barcode are two taps away. Never ask for something the app can work out, such as the meal of the day
 - **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
 - **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Nothing moves when the phone asks for less motion
-- **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader
+- **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference
 

@@ -334,6 +334,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget _addOwnRow() => Padding(
     padding: const EdgeInsets.only(top: Gap.x18),
     child: RowTile(
+      roomy: true,
       icon: AppIcons.edit,
       title: context.l.addOwnFood,
       onTap: _addOwn,

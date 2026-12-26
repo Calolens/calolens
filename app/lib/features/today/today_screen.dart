@@ -38,7 +38,11 @@ class TodayScreen extends ConsumerWidget {
           children: [
             _Header(day),
             const SizedBox(height: Gap.x9),
-            WeekStrip(day, goal: g?.kcal),
+            WeekStrip(
+              day,
+              key: ValueKey(ref.watch(todayProvider)),
+              goal: g?.kcal,
+            ),
             const SizedBox(height: Gap.x31),
             MergeSemantics(
               child: Column(
@@ -64,6 +68,7 @@ class TodayScreen extends ConsumerWidget {
                 _Progress(total.kcal, g.kcal)
               else if (goal.hasValue)
                 RowTile(
+                  roomy: true,
                   icon: AppIcons.goal,
                   title: l.setGoal,
                   note: l.setGoalNote,

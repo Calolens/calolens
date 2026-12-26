@@ -5,7 +5,6 @@ import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/icons.dart';
-
 import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
@@ -37,6 +36,11 @@ class CircleButton extends StatelessWidget {
   /// Only the icon, for a quiet action in a row or a title bar.
   final bool bare;
 
+  /// The touch area, and what it adds on each side of a circle of 44. Take the
+  /// inset off the margin where the circle itself stands on it.
+  static const area = 48.0;
+  static const inset = 2.0;
+
   @override
   Widget build(BuildContext context) {
     final off = onTap == null;
@@ -51,7 +55,7 @@ class CircleButton extends StatelessWidget {
         label: label,
         child: _Tap(
           onTap: onTap,
-          minSize: math.max(48, size),
+          minSize: math.max(area, size),
           child: AnimatedContainer(
             duration: Motion.of(context, Motion.quick),
             width: size,
@@ -59,7 +63,7 @@ class CircleButton extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: filled ? (off ? Hue.plaster : Hue.carbon) : color,
-              border: filled || bare || color != null
+              border: filled || bare
                   ? null
                   : Border.all(color: off ? Hue.slate : Hue.carbon),
             ),
@@ -124,7 +128,9 @@ class _TapState extends State<_Tap> {
   );
 }
 
-/// Two to five choices in one bone pill. The black thumb slides to the chosen one.
+/// Two to five choices in one bone pill. The black thumb slides to the chosen
+/// one. Four stand two by two when their names need the room, and a name takes
+/// a second line before it gets much smaller than other text.
 class Segments<T> extends StatelessWidget {
   const Segments({
     required this.options,
@@ -145,112 +151,140 @@ class Segments<T> extends StatelessWidget {
   /// What a screen reader says for a short label such as "1½".
   final String Function(T)? describe;
 
+  static const _height = 52.0;
+
+  /// How many stand side by side, their text, and the height of a line of them.
+  (int, TextStyle, double) _plan(BuildContext context, double width) {
+    final style = context.text.labelMedium!, n = options.length;
+    final labels = [for (final o in options) o.$2];
+    final full = MediaQuery.textScalerOf(context).scale(style.fontSize!);
+    // A name may shrink a little to stay on its line, never below 13.
+    final least = math.max(13, full * 0.85);
+    double room(int across, [double edge = Gap.x18]) => width / across - edge;
+
+    for (final across in [n, if (n == 4) 2]) {
+      final fit = sharedFit(context, labels, style, room(across));
+      if (full * fit >= least) {
+        return (across, style.apply(fontSizeFactor: fit), _height);
+      }
+    }
+    // More room at the round ends for two lines.
+    final across = n == 4 ? 2 : n, lines = room(across, Gap.x26);
+    final small = style.apply(
+      fontSizeFactor: math.max(
+        math.min(1, 13 / full),
+        sharedFit(context, labels.expand(words), style, lines),
+      ),
+    );
+    final text = [
+      for (final t in labels) textSize(context, t, small, width: lines).height,
+    ].reduce(math.max);
+    return (across, small, math.max(_height, text + 2 * Gap.x13));
+  }
+
   @override
-  Widget build(BuildContext context) {
-    final at = options.indexWhere((o) => o.$1 == value);
-    final n = options.length;
-    final style = context.text.labelMedium!;
-    return LayoutBuilder(
-      builder: (context, box) {
-        final fit = sharedFit(
-          context,
-          [for (final o in options) o.$2],
-          style,
-          box.maxWidth / n - Gap.x26,
-        );
-        return Container(
-          height: 52,
-          decoration: const BoxDecoration(
-            color: Hue.bone,
-            borderRadius: Radii.button,
-          ),
-          child: Stack(
-            children: [
-              if (at >= 0)
-                AnimatedAlign(
-                  duration: Motion.of(context, Motion.quick),
-                  curve: Motion.curve,
-                  alignment: Alignment(n == 1 ? 0 : -1 + 2 * at / (n - 1), 0),
-                  child: FractionallySizedBox(
-                    widthFactor: 1 / n,
-                    heightFactor: 1,
-                    child: const Padding(
-                      padding: EdgeInsets.all(Gap.x4),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Hue.carbon,
-                          borderRadius: Radii.button,
-                        ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final (across, style, height) = _plan(context, box.maxWidth);
+      final down = options.length ~/ across;
+      final at = options.indexWhere((o) => o.$1 == value);
+      double place(int i, int of) => of == 1 ? 0 : -1 + 2 * i / (of - 1);
+      return Container(
+        height: height * down,
+        decoration: const BoxDecoration(
+          color: Hue.bone,
+          borderRadius: Radii.button,
+        ),
+        child: Stack(
+          children: [
+            if (at >= 0)
+              AnimatedAlign(
+                duration: Motion.of(context, Motion.quick),
+                curve: Motion.curve,
+                alignment: Alignment(
+                  place(at % across, across),
+                  place(at ~/ across, down),
+                ),
+                child: FractionallySizedBox(
+                  widthFactor: 1 / across,
+                  heightFactor: 1 / down,
+                  child: const Padding(
+                    padding: EdgeInsets.all(Gap.x4),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Hue.carbon,
+                        borderRadius: Radii.button,
                       ),
                     ),
                   ),
                 ),
-              Row(
-                children: [
-                  for (final (v, label) in options)
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        selected: v == value,
-                        inMutuallyExclusiveGroup: true,
-                        label: describe?.call(v),
-                        child: InkWell(
-                          customBorder: const StadiumBorder(),
-                          highlightColor: Colors.transparent,
-                          onTap: () {
-                            if (v == value && !confirms) return;
-                            Feel.select();
-                            onChanged(v);
-                          },
-                          child: SizedBox(
-                            height: 52,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: Gap.x4,
-                              ),
-                              child: Center(
-                                child: AnimatedDefaultTextStyle(
-                                  duration: Motion.of(context, Motion.quick),
-                                  style: style.copyWith(
-                                    fontSize: style.fontSize! * fit,
-                                    color: v == value
-                                        ? Hue.white
-                                        : Hue.obsidian,
-                                  ),
-                                  child: ExcludeSemantics(
-                                    excluding: describe != null,
-                                    child: Text(
-                                      label,
-                                      maxLines: 1,
-                                      softWrap: false,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
               ),
-            ],
+            Column(
+              children: [
+                for (var i = 0; i < options.length; i += across)
+                  SizedBox(
+                    height: height,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (v, label) in options.skip(i).take(across))
+                          Expanded(child: _choice(context, v, label, style)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
+
+  Widget _choice(BuildContext context, T v, String label, TextStyle style) =>
+      Semantics(
+        button: true,
+        selected: v == value,
+        inMutuallyExclusiveGroup: true,
+        label: describe?.call(v),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          highlightColor: Colors.transparent,
+          onTap: () {
+            if (v == value && !confirms) return;
+            Feel.select();
+            onChanged(v);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.x9),
+            child: Center(
+              child: AnimatedDefaultTextStyle(
+                duration: Motion.of(context, Motion.quick),
+                textAlign: TextAlign.center,
+                style: style.copyWith(
+                  color: v == value ? Hue.white : Hue.obsidian,
+                ),
+                child: ExcludeSemantics(
+                  excluding: describe != null,
+                  child: Text(label),
+                ),
+              ),
+            ),
           ),
-        );
-      },
-    );
-  }
+        ),
+      );
 }
 
-/// The next amount in a stepper: 10 g at a time, or half a katori.
+/// The next amount in a stepper: 10 g at a time, or half a katori. Below 10 g
+/// it is 1 g, for oil and spices. An amount that is already the smallest stays.
 double stepAmount(double q, PortionUnit unit, {required bool up}) {
+  double next(double step) => (q / step + 0.001).floor() * step + step;
+  double last(double step) => (q / step - 0.001).ceil() * step - step;
   if (unit.isWeight) {
-    return up
-        ? (q / 10 + 0.001).floor() * 10 + 10
-        : math.max(10, (q / 10 - 0.001).ceil() * 10 - 10);
+    if (up) return next(q < 9.99 ? 1 : 10);
+    return q <= 10 ? math.min(q, math.max(1, last(1))) : last(10);
   }
-  if (up) return q < 0.5 ? 0.5 : (q * 2 + 0.001).floor() / 2 + 0.5;
-  return q <= 0.5 ? 0.25 : (q * 2 - 0.001).ceil() / 2 - 0.5;
+  if (up) return q < 0.24 ? 0.25 : next(0.5);
+  return q <= 0.5 ? math.min(q, 0.25) : last(0.5);
 }
 
 /// Less, the amount, more. Holding a side keeps counting.
@@ -378,7 +412,7 @@ class _HoldButtonState extends State<HoldButton> {
       label: widget.label,
       child: _Tap(
         onTap: widget.onStep,
-        minSize: math.max(48, widget.size),
+        minSize: math.max(CircleButton.area, widget.size),
         child: Container(
           width: widget.size,
           height: widget.size,
@@ -412,24 +446,33 @@ Future<T?> showAppSheet<T>(
     child: SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Gap.x26, 0, Gap.x26, Gap.x26),
+        padding: const EdgeInsets.only(bottom: Gap.x26),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(title, style: sheet.text.headlineSmall),
+            Padding(
+              padding: EdgeInsets.only(
+                left: Gap.x26,
+                right: Gap.x26 - (action == null ? 0 : CircleButton.inset),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(title, style: sheet.text.headlineSmall),
+                    ),
                   ),
-                ),
-                ?action,
-              ],
+                  ?action,
+                ],
+              ),
             ),
             const SizedBox(height: Gap.x18),
-            Builder(builder: builder),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.x26),
+              child: Builder(builder: builder),
+            ),
           ],
         ),
       ),
@@ -456,8 +499,8 @@ class AddMark extends StatelessWidget {
     label: label,
     child: _Tap(
       onTap: onTap,
-      minSize: 48,
-      child: PlusMark(on ? Mark.check : Mark.plus, size: 31),
+      minSize: CircleButton.area,
+      child: PlusMark(on ? Mark.check : Mark.plus),
     ),
   );
 }
@@ -497,12 +540,14 @@ class ActionPill extends StatelessWidget {
             )
           else if (icon != null)
             Icon(icon),
-          Flexible(child: Text(label, textAlign: TextAlign.center)),
+          Flexible(child: Text(label)),
         ],
       ),
     ),
   );
 }
+
+double _rowPadding({required bool roomy}) => roomy ? Gap.x26 : Gap.x18;
 
 /// A bone row that opens something: an icon, a title, a short note.
 class RowTile extends StatelessWidget {
@@ -516,6 +561,7 @@ class RowTile extends StatelessWidget {
     this.onLongPress,
     this.color = Hue.bone,
     this.isButton = true,
+    this.roomy = false,
   });
 
   final String title;
@@ -531,6 +577,9 @@ class RowTile extends StatelessWidget {
   /// False for a row around a switch, which screen readers call a switch.
   final bool isButton;
 
+  /// For a row that stands alone, not in a list.
+  final bool roomy;
+
   @override
   Widget build(BuildContext context) => onTap != null && isButton
       ? Semantics(button: true, child: _row(context))
@@ -545,9 +594,9 @@ class RowTile extends StatelessWidget {
     child: ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 66),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
+        padding: EdgeInsets.symmetric(
           horizontal: Gap.x18,
-          vertical: Gap.x13,
+          vertical: _rowPadding(roomy: roomy),
         ),
         child: Row(
           spacing: Gap.x13,
@@ -557,7 +606,7 @@ class RowTile extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
+                spacing: Gap.x4,
                 children: [
                   Text(title, style: context.text.titleMedium),
                   if (note != null)
@@ -596,6 +645,7 @@ class AccordionRow extends StatelessWidget {
     this.note,
     this.value,
     this.trailing,
+    this.roomy = false,
   });
 
   final String title;
@@ -615,6 +665,9 @@ class AccordionRow extends StatelessWidget {
   /// In place of the plus that opens the row.
   final Widget? trailing;
 
+  /// For a row that stands alone, not in a list.
+  final bool roomy;
+
   @override
   Widget build(BuildContext context) => Material(
     color: Hue.bone,
@@ -632,11 +685,11 @@ class AccordionRow extends StatelessWidget {
               onToggle();
             },
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 70),
+              constraints: const BoxConstraints(minHeight: 66),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
+                padding: EdgeInsets.symmetric(
                   horizontal: Gap.x18,
-                  vertical: Gap.x11,
+                  vertical: _rowPadding(roomy: roomy),
                 ),
                 child: Row(
                   spacing: Gap.x13,
@@ -646,13 +699,13 @@ class AccordionRow extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 2,
+                        spacing: Gap.x4,
                         children: [
                           Text(title, style: context.text.titleMedium),
                           if (note != null && !open)
                             Text(
                               note!,
-                              maxLines: 1,
+                              maxLines: context.largeText ? 3 : 1,
                               overflow: TextOverflow.ellipsis,
                               style: context.text.bodySmall,
                             ),

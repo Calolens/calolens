@@ -16,20 +16,9 @@ class WholeWords extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = DefaultTextStyle.of(context).style.merge(this.style);
-    final scaler = MediaQuery.textScalerOf(context);
     return LayoutBuilder(
       builder: (context, box) {
-        // One word per line, so the width is that of the longest word.
-        final words = TextPainter(
-          text: TextSpan(
-            text: text.replaceAll(RegExp(r'\s+'), '\n'),
-            style: style,
-          ),
-          textDirection: Directionality.of(context),
-          textScaler: scaler,
-        )..layout();
-        final fit = math.min(1, box.maxWidth / (words.width + 1));
-        words.dispose();
+        final fit = sharedFit(context, words(text), style, box.maxWidth);
         return Text(
           text,
           style: style.copyWith(fontSize: style.fontSize! * fit),
@@ -37,6 +26,25 @@ class WholeWords extends StatelessWidget {
       },
     );
   }
+}
+
+Iterable<String> words(String text) => text.split(RegExp(r'\s+'));
+
+/// The space [text] takes on one line, or over more lines within [width].
+Size textSize(
+  BuildContext context,
+  String text,
+  TextStyle style, {
+  double width = double.infinity,
+}) {
+  final p = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout(maxWidth: width);
+  final size = p.size;
+  p.dispose();
+  return size;
 }
 
 /// How much smaller text must be so that every label fits into [width] on one
@@ -47,14 +55,8 @@ double sharedFit(
   TextStyle style,
   double width,
 ) {
-  final lines = TextPainter(
-    text: TextSpan(text: labels.join('\n'), style: style),
-    textDirection: Directionality.of(context),
-    textScaler: MediaQuery.textScalerOf(context),
-  )..layout();
-  final fit = math.min(1.0, width / (lines.width + 1));
-  lines.dispose();
-  return fit;
+  final longest = textSize(context, labels.join('\n'), style).width;
+  return math.min(1, width / (longest + 1));
 }
 
 /// "1 katori, 150 g", where the number never loses its "g" to the next line.

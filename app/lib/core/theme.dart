@@ -133,6 +133,26 @@ class _FieldBorder extends OutlineInputBorder {
   }) => super.paint(canvas, rect, textDirection: textDirection);
 }
 
+/// The top of a sheet: round corners and a line that ends where the sides of
+/// the phone begin.
+class _SheetBorder extends RoundedRectangleBorder {
+  const _SheetBorder() : super(borderRadius: Radii.sheet, side: hairline);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    final r = Radii.sheet.topLeft.x, box = rect.deflate(side.width / 2);
+    final corner = Radius.circular(r);
+    canvas.drawPath(
+      Path()
+        ..moveTo(box.left, box.top + r)
+        ..arcToPoint(Offset(box.left + r, box.top), radius: corner)
+        ..lineTo(box.right - r, box.top)
+        ..arcToPoint(Offset(box.right, box.top + r), radius: corner),
+      side.toPaint(),
+    );
+  }
+}
+
 /// Space Grotesk for Latin text. Other scripts use the phone's own fonts.
 /// Medium for everything that is read, semibold for everything that is seen.
 final _text = () {
@@ -207,7 +227,11 @@ ButtonStyle _pill(Color fill, Color ink, {BorderSide side = BorderSide.none}) {
           foregroundDecoration: states.contains(WidgetState.focused)
               ? const ShapeDecoration(shape: _focusRing)
               : null,
-          child: child,
+          // A label in two lines stays in the middle.
+          child: DefaultTextStyle.merge(
+            textAlign: TextAlign.center,
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       );
     },
@@ -323,7 +347,7 @@ final appTheme = ThemeData(
     fillColor: Hue.plaster,
     contentPadding: const EdgeInsets.symmetric(
       horizontal: Gap.x26,
-      vertical: 10,
+      vertical: Gap.x9,
     ),
     border: const _FieldBorder(),
     enabledBorder: const _FieldBorder(),
@@ -341,9 +365,9 @@ final appTheme = ThemeData(
     // makes it as large as other small text.
     floatingLabelStyle: _text.bodySmall?.copyWith(fontSize: 13 / 0.75),
     helperStyle: _text.bodySmall,
-    helperMaxLines: 3,
+    helperMaxLines: 6,
     errorStyle: _text.bodySmall?.copyWith(color: Hue.obsidian),
-    errorMaxLines: 3,
+    errorMaxLines: 6,
     suffixStyle: _text.bodyLarge?.copyWith(color: Hue.ash, height: 1.25),
     prefixIconColor: Hue.obsidian,
     suffixIconColor: Hue.obsidian,
@@ -399,7 +423,7 @@ final appTheme = ThemeData(
     elevation: 0,
     dragHandleColor: Hue.carbon,
     dragHandleSize: Size(44, 4),
-    shape: RoundedRectangleBorder(borderRadius: Radii.sheet, side: hairline),
+    shape: _SheetBorder(),
     constraints: BoxConstraints(maxWidth: 600),
   ),
   dialogTheme: DialogThemeData(
@@ -413,12 +437,6 @@ final appTheme = ThemeData(
     titleTextStyle: _text.headlineSmall,
     contentTextStyle: _text.bodyMedium,
     insetPadding: const EdgeInsets.all(Gap.x18),
-    actionsPadding: const EdgeInsets.fromLTRB(
-      Gap.x26,
-      Gap.x9,
-      Gap.x26,
-      Gap.x26,
-    ),
   ),
   popupMenuTheme: PopupMenuThemeData(
     color: Hue.white,

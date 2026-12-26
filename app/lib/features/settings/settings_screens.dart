@@ -26,7 +26,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, s = ref.watch(settingsProvider);
     final ai = ref.watch(activeAiProvider);
-    final goal = ref.watch(goalProvider(DateUtils.dateOnly(DateTime.now())));
+    final goal = ref.watch(goalProvider(ref.watch(todayProvider)));
     void change(AppSettings Function(AppSettings) f) =>
         ref.read(settingsProvider.notifier).change(f);
     // Large words need the room of the icon.

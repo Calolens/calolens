@@ -487,7 +487,7 @@ class _Frame extends StatelessWidget {
                 padding: const EdgeInsets.all(Gap.x13),
                 child: Semantics(
                   liveRegion: true,
-                  child: Tag(doing!, icon: AppIcons.search),
+                  child: Tag(doing!, icon: AppIcons.search, outlined: true),
                 ),
               ),
             ),

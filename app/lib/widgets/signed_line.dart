@@ -10,6 +10,7 @@ class SignedLine extends StatelessWidget {
     super.key,
     this.small = false,
     this.fill = true,
+    this.size = 18,
   });
 
   final IconData icon;
@@ -18,6 +19,9 @@ class SignedLine extends StatelessWidget {
 
   /// False to take only the width of the text.
   final bool fill;
+
+  /// Of the sign.
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +35,10 @@ class SignedLine extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: small ? Gap.x7 : Gap.x9,
       children: [
-        SizedBox(height: line, child: Icon(icon, size: 18)),
+        SizedBox(
+          height: line,
+          child: Icon(icon, size: size),
+        ),
         Flexible(
           fit: fill ? FlexFit.tight : FlexFit.loose,
           child: Text(text, style: style),

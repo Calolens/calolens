@@ -68,16 +68,29 @@ class Sticker extends StatelessWidget {
 
 /// The small white pill on a sticker.
 class Tag extends StatelessWidget {
-  const Tag(this.text, {super.key, this.color = Hue.white, this.icon});
+  const Tag(
+    this.text, {
+    super.key,
+    this.color = Hue.white,
+    this.icon,
+    this.outlined = false,
+  });
 
   final String text;
   final Color color;
   final IconData? icon;
 
+  /// Over a photo or the camera, which can be as white as the tag.
+  final bool outlined;
+
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: Gap.x11, vertical: Gap.x4),
-    decoration: BoxDecoration(color: color, borderRadius: Radii.tag),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: Radii.tag,
+      border: outlined ? const Border.fromBorderSide(hairline) : null,
+    ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       spacing: Gap.x4,
@@ -260,7 +273,7 @@ class _ClockShadeState extends State<ClockShade> {
   Widget build(BuildContext context) =>
       NotificationListener<ScrollUpdateNotification>(
         onNotification: (n) {
-          final on = n.metrics.pixels > 8;
+          final on = n.metrics.pixels > Gap.x7;
           if (n.metrics.axis == Axis.vertical && on != _on) {
             setState(() => _on = on);
           }
@@ -388,7 +401,7 @@ class _AppearState extends State<Appear> with SingleTickerProviderStateMixin {
     child: AnimatedBuilder(
       animation: _in,
       builder: (_, child) => Transform.translate(
-        offset: Offset(0, 14 * (1 - _in.value)),
+        offset: Offset(0, Gap.x13 * (1 - _in.value)),
         child: child,
       ),
       child: widget.child,

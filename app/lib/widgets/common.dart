@@ -3,7 +3,6 @@ import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/icons.dart';
-
 import '../core/motion.dart';
 import '../core/state.dart';
 import '../core/text.dart';
@@ -11,6 +10,7 @@ import '../core/theme.dart';
 import 'controls.dart';
 import 'signed_line.dart';
 import 'surfaces.dart';
+import 'whole_words.dart';
 
 /// Page padding that also keeps lines readable on tablets.
 class PageBody extends StatelessWidget {
@@ -18,7 +18,7 @@ class PageBody extends StatelessWidget {
     required this.children,
     super.key,
     this.controller,
-    this.top = 8,
+    this.top = Gap.x7,
   });
 
   final List<Widget> children;
@@ -75,17 +75,22 @@ class AppPage extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       automaticallyImplyLeading: false,
-      leadingWidth: Gap.page + 48,
+      leadingWidth: Gap.page + CircleButton.area,
       leading: Navigator.canPop(context)
-          ? const Padding(
-              padding: EdgeInsets.only(left: Gap.x13),
-              child: Center(child: BackCircle()),
+          ? const Align(
+              alignment: Alignment.centerRight,
+              widthFactor: 1,
+              child: Padding(
+                padding: EdgeInsets.only(right: CircleButton.inset),
+                child: BackCircle(),
+              ),
             )
           : null,
-      title: Text(title),
+      // Smaller in place of cut, when it does not fit beside the button.
+      title: FittedBox(fit: BoxFit.scaleDown, child: Text(title, maxLines: 1)),
       actions: [
         ...actions,
-        const SizedBox(width: Gap.x13),
+        const SizedBox(width: Gap.page - CircleButton.inset),
       ],
     ),
     body: action == null
@@ -165,7 +170,7 @@ class BottomAction extends StatelessWidget {
                   child,
                   if (note != null)
                     Padding(
-                      padding: const EdgeInsets.only(top: 8),
+                      padding: const EdgeInsets.only(top: Gap.x7),
                       child: Text(
                         note!,
                         textAlign: TextAlign.center,
@@ -193,14 +198,14 @@ class BusyLabel extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     mainAxisAlignment: MainAxisAlignment.center,
-    spacing: 10,
+    spacing: Gap.x9,
     children: [
       if (busy)
         SizedBox.square(
           dimension: 20,
           child: CircularProgressIndicator(strokeWidth: 2, color: Hue.ash),
         ),
-      Flexible(child: Text(label, textAlign: TextAlign.center)),
+      Flexible(child: Text(label)),
     ],
   );
 }
@@ -227,6 +232,10 @@ class CountTo extends StatelessWidget {
   final String Function(double) format;
   final TextStyle? style;
 
+  /// The width of a number does not change while it counts.
+  static TextStyle? figures(TextStyle? style) =>
+      style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
   @override
   Widget build(BuildContext context) => Semantics(
     label: format(value),
@@ -238,9 +247,7 @@ class CountTo extends StatelessWidget {
       builder: (_, v, _) => Text(
         format(v),
         maxLines: 1,
-        style: (style ?? context.text.titleMedium)?.copyWith(
-          fontFeatures: const [FontFeature.tabularFigures()],
-        ),
+        style: figures(style ?? context.text.titleMedium),
       ),
     ),
   );
@@ -260,7 +267,8 @@ class Eyebrow extends StatelessWidget {
 }
 
 /// The one giant thing on a page. It fills the width of the phone, up to
-/// 153 px, and never breaks a line. For a counting number pass [value].
+/// 153 px, and never breaks a line. A number has the size of its end value from
+/// the start, so that the page below stays still while it counts.
 class Display extends StatelessWidget {
   const Display(this.text, {super.key, this.alignment = Alignment.center})
     : value = null,
@@ -280,20 +288,34 @@ class Display extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
-    child: SizedBox(
-      width: double.infinity,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: alignment,
-        child: value == null
-            ? Text(text, maxLines: 1, style: context.text.displayLarge)
-            : CountTo(
-                value!,
-                format: format!,
-                style: context.text.displayLarge,
-              ),
+    child: value == null
+        ? _fit(Text(text, maxLines: 1, style: context.text.displayLarge))
+        : AnimatedSize(
+            duration: Motion.of(context, Motion.move),
+            curve: Motion.curve,
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
+            child: Builder(builder: _number),
+          ),
+  );
+
+  Widget _number(BuildContext context) {
+    final style = context.text.displayLarge;
+    return _fit(
+      SizedBox.fromSize(
+        size: textSize(context, format!(value!), CountTo.figures(style)!),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: alignment,
+          child: CountTo(value!, format: format!, style: style),
+        ),
       ),
-    ),
+    );
+  }
+
+  Widget _fit(Widget child) => SizedBox(
+    width: double.infinity,
+    child: FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: child),
   );
 }
 
@@ -354,7 +376,6 @@ class AskBox extends StatelessWidget {
     width: double.infinity,
     child: Sticker(
       color: color,
-      padding: const EdgeInsets.all(Gap.x18),
       child: DefaultTextStyle.merge(
         style: context.text.bodyMedium,
         child: child,
@@ -364,74 +385,112 @@ class AskBox extends StatelessWidget {
 }
 
 /// Protein, carbs and fat as three glasses that fill towards the goal. Without
-/// a goal they show how the energy is shared between the three.
+/// a goal they show how the energy is shared between the three, and say so.
 class MacroRow extends StatelessWidget {
-  const MacroRow(this.n, {super.key, this.goal});
+  const MacroRow(this.n, {super.key, this.goal, this.explains = true});
 
   final Nutrients n;
 
   /// Protein, carbs and fat targets in grams.
   final (double, double, double)? goal;
 
+  /// False where the page itself says how the energy is shared.
+  final bool explains;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    // Three share the width, so large words take some of the padding.
+    final edge = context.largeText ? Gap.x13 : Gap.x18;
     final energy = n.protein * 4 + n.carbs * 4 + n.fat * 9;
-    // The three stay equally tall, whatever their numbers.
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Gap.x9,
-        children: [
-          for (final (name, value, target, perGram, color) in [
-            (l.protein, n.protein, goal?.$1, 4, Hue.protein),
-            (l.carbs, n.carbs, goal?.$2, 4, Hue.carbs),
-            (l.fatName, n.fat, goal?.$3, 9, Hue.fat),
-          ])
-            Expanded(
-              child: LevelSticker(
-                name: name,
-                value: value,
-                goal: target,
-                level: target != null && target > 0
-                    ? value / target
-                    : energy <= 0
-                    ? 0
-                    : value * perGram / energy,
-                color: color,
-              ),
-            ),
-        ],
-      ),
+    final all = [
+      (l.protein, n.protein, goal?.$1, 4, Hue.protein),
+      (l.carbs, n.carbs, goal?.$2, 4, Hue.carbs),
+      (l.fatName, n.fat, goal?.$3, 9, Hue.fat),
+    ];
+    final glasses = LayoutBuilder(
+      builder: (context, box) {
+        final room = (box.maxWidth - 2 * Gap.x9) / 3 - 2 * edge;
+        TextStyle fit(Iterable<String> texts, TextStyle style) =>
+            style.apply(fontSizeFactor: sharedFit(context, texts, style, room));
+        final names = fit(all.map((m) => m.$1), context.text.labelMedium!);
+        final values = fit(
+          all.map((m) => _grams(m.$2)),
+          CountTo.figures(context.text.headlineSmall)!,
+        );
+        final goals = fit([
+          for (final m in all)
+            if (m.$3 case final g?) l.ofGrams(fmt(g)),
+        ], context.text.bodySmall!.copyWith(color: Hue.obsidian));
+        // The three stay equally tall, whatever their numbers.
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Gap.x9,
+            children: [
+              for (final (name, value, target, perGram, color) in all)
+                Expanded(
+                  child: LevelSticker(
+                    level: target != null && target > 0
+                        ? value / target
+                        : energy <= 0
+                        ? 0
+                        : value * perGram / energy,
+                    color: color,
+                    padding: edge,
+                    children: [
+                      Text(name, maxLines: 1, style: names),
+                      const SizedBox(height: Gap.x18),
+                      // Room for a longer number on the way to a shorter one.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: CountTo(value, format: _grams, style: values),
+                      ),
+                      if (target != null)
+                        Text(l.ofGrams(fmt(target)), maxLines: 1, style: goals),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Gap.x9,
+      children: [
+        // For the same reason their text grows only a little.
+        MediaQuery.withClampedTextScaling(maxScaleFactor: 1.1, child: glasses),
+        if (explains && goal == null && energy > 0)
+          Text(l.macroShare, style: context.text.bodySmall),
+      ],
     );
   }
+
+  static String _grams(double v) => '${fmtGrams(v)} g';
 }
 
 /// A card that fills from the bottom, like a glass.
 class LevelSticker extends StatelessWidget {
   const LevelSticker({
-    required this.name,
-    required this.value,
     required this.level,
     required this.color,
+    required this.children,
     super.key,
-    this.goal,
+    this.padding = Gap.x18,
   });
-
-  final String name;
-
-  /// Grams.
-  final double value;
-  final double? goal;
 
   /// How full, from 0 to 1. More than 1 is full.
   final double level;
   final Color color;
+  final List<Widget> children;
+  final double padding;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
     child: Container(
-      constraints: const BoxConstraints(minHeight: 105),
+      constraints: const BoxConstraints(minHeight: Gap.x105),
       foregroundDecoration: const BoxDecoration(
         borderRadius: Radii.card,
         border: Border.fromBorderSide(hairline),
@@ -456,42 +515,11 @@ class LevelSticker extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(Gap.x13),
-            child: SizedBox(
-              width: double.infinity,
-              // Three share the width, so their text grows only a little.
-              child: MediaQuery.withClampedTextScaling(
-                maxScaleFactor: 1.1,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(name, style: context.text.labelMedium),
-                    ),
-                    const SizedBox(height: Gap.x18),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: CountTo(
-                        value,
-                        format: (v) => '${fmtGrams(v)} g',
-                        style: context.text.headlineSmall,
-                      ),
-                    ),
-                    if (goal != null)
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          context.l.ofGrams(fmt(goal!)),
-                          style: context.text.bodySmall?.copyWith(
-                            color: Hue.obsidian,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+            padding: EdgeInsets.all(padding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: children,
             ),
           ),
         ],
@@ -542,7 +570,13 @@ class Bar extends StatelessWidget {
   );
 }
 
+/// Says what just happened. The message belongs to the page it is shown on and
+/// goes when that page does. With a screen reader an undo waits to be reached.
 void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
+  PageMessages._fresh = true;
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => PageMessages._fresh = false,
+  );
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -551,13 +585,43 @@ void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
         action: action,
         // The button stays beside the text at every text size.
         actionOverflowThreshold: 1,
-        persist: false,
+        persist: action != null && MediaQuery.accessibleNavigationOf(context),
         // Longer when there is something to decide.
         duration: Duration(seconds: action == null ? 4 : 7),
       ),
     );
 }
 
+void hideMessage(BuildContext context) =>
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+/// Takes a message away when another page opens or its own page closes. One
+/// that is shown together with the change belongs to the page that follows.
+class PageMessages extends NavigatorObserver {
+  static bool _fresh = false;
+
+  void _changed(Route<Object?>? route) {
+    if (_fresh || route is! PageRoute) return;
+    // Pages can change in the middle of a build.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_fresh || navigator == null) return;
+      ScaffoldMessenger.maybeOf(navigator!.context)?.hideCurrentSnackBar();
+    });
+  }
+
+  @override
+  void didPush(Route<Object?> route, _) => _changed(route);
+  @override
+  void didPop(Route<Object?> route, _) => _changed(route);
+  @override
+  void didRemove(Route<Object?> route, _) => _changed(route);
+  @override
+  void didReplace({Route<Object?>? newRoute, Route<Object?>? oldRoute}) =>
+      _changed(newRoute);
+}
+
+/// A question before something that cannot be undone. The two buttons stand one
+/// below the other, so that long words fit on every phone.
 Future<bool> confirm(
   BuildContext context, {
   required String title,
@@ -566,26 +630,33 @@ Future<bool> confirm(
 }) async =>
     await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        // One below the other, so that long words fit on every phone.
-        actions: [
-          Column(
+      builder: (c) => Dialog(
+        child: SingleChildScrollView(
+          padding: Gap.card,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Gap.x9,
             children: [
+              Semantics(
+                header: true,
+                namesRoute: true,
+                child: Text(title, style: c.text.headlineSmall),
+              ),
+              const SizedBox(height: Gap.x13),
+              Text(body, style: c.text.bodyMedium),
+              const SizedBox(height: Gap.x26),
               FilledButton(
                 onPressed: () => Navigator.pop(c, true),
                 child: Text(action),
               ),
+              const SizedBox(height: Gap.x9),
               OutlinedButton(
                 onPressed: () => Navigator.pop(c, false),
                 child: Text(c.l.cancel),
               ),
             ],
           ),
-        ],
+        ),
       ),
     ) ??
     false;

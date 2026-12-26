@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/icons.dart';
@@ -25,7 +27,9 @@ class NavBar extends StatelessWidget {
   static const height = 58.0;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
+  Widget build(BuildContext context) => _bar(context, large: context.largeText);
+
+  Widget _bar(BuildContext context, {required bool large}) => ColoredBox(
     color: Hue.paper,
     child: SafeArea(
       top: false,
@@ -54,7 +58,8 @@ class NavBar extends StatelessWidget {
                         ),
                       ),
                       onPressed: onAdd,
-                      icon: const Icon(AppIcons.add),
+                      // Large words need the room of the sign.
+                      icon: large ? null : const Icon(AppIcons.add),
                       label: Text(context.l.log),
                     ),
                   ),
@@ -70,12 +75,12 @@ class NavBar extends StatelessWidget {
   Widget _tabs(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final style = context.text.labelMedium!;
-      final fit = sharedFit(
-        context,
-        items,
-        style,
-        box.maxWidth / items.length - Gap.x9,
-      );
+      // Each tab is as wide as its name needs, with the same room around it.
+      final names = [for (final n in items) textSize(context, n, style).width];
+      final all = names.reduce((a, b) => a + b), n = items.length;
+      final free = box.maxWidth - n;
+      final fit = math.min(1.0, (free - n * 2 * Gap.x7) / all);
+      final room = (free - all * fit) / n;
       return Container(
         height: height,
         decoration: const BoxDecoration(
@@ -97,6 +102,7 @@ class NavBar extends StatelessWidget {
                   ),
                 ),
               Expanded(
+                flex: ((names[i] * fit + room) * 100).round(),
                 child: Semantics(
                   button: true,
                   selected: i == index,
@@ -106,11 +112,10 @@ class NavBar extends StatelessWidget {
                     child: AnimatedContainer(
                       duration: Motion.of(context, Motion.quick),
                       height: height,
-                      padding: const EdgeInsets.symmetric(horizontal: Gap.x4),
                       decoration: BoxDecoration(
                         color: i == index
                             ? Hue.carbon
-                            : const Color(0x00ECEFEC),
+                            : Hue.bone.withValues(alpha: 0),
                         borderRadius: Radii.nav,
                       ),
                       alignment: Alignment.center,

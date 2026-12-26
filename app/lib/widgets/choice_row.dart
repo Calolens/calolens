@@ -24,6 +24,13 @@ class ChoiceRow<T> extends StatelessWidget {
   final void Function(T) onChanged;
 
   Future<void> _open(BuildContext context) async {
+    final chosen = GlobalKey();
+    // The sheet is there in the next frame. A long one may start above it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (chosen.currentContext case final row?) {
+        Scrollable.ensureVisible(row, alignment: 0.5);
+      }
+    });
     final picked = await showAppSheet<(T,)>(
       context,
       title: title,
@@ -32,6 +39,7 @@ class ChoiceRow<T> extends StatelessWidget {
         children: [
           for (final (v, name) in options)
             Semantics(
+              key: v == value ? chosen : null,
               button: true,
               selected: v == value,
               inMutuallyExclusiveGroup: true,

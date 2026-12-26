@@ -36,6 +36,7 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
     };
     final open = _open ?? needsYou;
     return AccordionRow(
+      roomy: true,
       icon: AppIcons.phone,
       title: l.quickMatch,
       note: note,

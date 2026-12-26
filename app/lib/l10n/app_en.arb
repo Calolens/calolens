@@ -646,7 +646,7 @@
   "kindEstimate": "Name of a food",
   "deleteHistory": "Delete this history",
   "deleteHistoryBody": "Deleting it does not delete what a provider may have kept.",
-  "sourcesTitle": "Food data and licences",
+  "sourcesTitle": "Data and licences",
   "usdaBody": "Basic foods come from the U.S. Department of Agriculture. This data is in the public domain (CC0). USDA does not endorse this app.",
   "recipesTitle": "CaloLens recipes",
   "recipesBody": "Indian dishes are calculated from our own recipes and USDA ingredients. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.",
@@ -667,7 +667,7 @@
   "welcomeBody": "Calories of Indian and other meals, encrypted on this phone. No account, no CaloLens server.",
   "quickMatch": "Quick match",
   "quickMatchBody": "Suggests dishes from a photo on this phone, without an AI provider and without internet. You choose the right one and the amount.",
-  "quickMatchAskBody": "The file comes from Hugging Face and takes the same space on your phone. Use Wi-Fi if your data is limited.",
+  "quickMatchAskBody": "The file comes from Hugging Face and takes the same space on your phone. Use Wi-⁠Fi if your data is limited.",
   "quickMatchFailed": "The download stopped. It continues where it left off.",
   "quickMatchRemove": "Remove ({mb} MB)",
   "@quickMatchRemove": {
@@ -1480,7 +1480,7 @@
     }
   },
   "removeGoal": "Remove goal",
-  "goalRemoved": "Goal removed.",
+  "goalRemoved": "Goal removed",
   "backupNote": "Save your diary to a file, or bring it back",
   "backupSave": "Save",
   "backupRestore": "Restore",
@@ -1557,7 +1557,7 @@
   },
   "costNote": "Sarvam only, before tax, from its December 2026 prices. Your Sarvam account shows the real cost.",
   "showOlder": "Show older requests",
-  "historyDeleted": "History deleted.",
+  "historyDeleted": "History deleted",
   "historyFailed": "The list could not be read. Close the app and open it again.",
   "sourcesIntro": "Where the numbers come from, and how sure they are.",
   "barcodeFoundNote": "Found. Tap to choose the amount.",
@@ -1583,5 +1583,9 @@
       }
     }
   },
-  "download": "Download"
+  "download": "Download",
+  "openingDiary": "Opening your diary",
+  "startFailedAgain": "It still did not open. Restart the phone, then try again. Your diary file has not been changed.",
+  "foodGone": "This food is not on your phone any more.",
+  "goBack": "Go back"
 }

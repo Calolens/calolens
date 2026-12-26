@@ -576,5 +576,6 @@ class _Says extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Tag(text, icon: AppIcons.barcode);
+  Widget build(BuildContext context) =>
+      Tag(text, icon: AppIcons.barcode, outlined: true);
 }

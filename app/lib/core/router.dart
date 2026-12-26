@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:food_core/food_core.dart' show Food;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,30 +19,39 @@ import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
+import '../widgets/common.dart';
 import '../widgets/nav_bar.dart';
 import 'diary.dart';
+import 'motion.dart';
 import 'state.dart';
 import 'text.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   MealSlot slot(GoRouterState s) =>
       MealSlot.parse(s.uri.queryParameters['slot'] ?? '');
+  final tabs = <(String, Widget, GlobalKey)>[
+    ('/', const TodayScreen(), GlobalKey()),
+    ('/trends', const TrendsScreen(), GlobalKey()),
+    ('/settings', const SettingsScreen(), GlobalKey()),
+  ];
   final router = GoRouter(
+    observers: [PageMessages()],
     initialLocation: ref.read(settingsProvider).onboarded ? '/' : '/welcome',
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
       StatefulShellRoute(
-        builder: (_, _, shell) => _Tabs(shell),
+        builder: (_, _, shell) => _Tabs(shell, [for (final t in tabs) t.$3]),
         navigatorContainerBuilder: (_, shell, children) =>
             FadeTabs(index: shell.currentIndex, children: children),
         branches: [
-          for (final (path, screen) in [
-            ('/', const TodayScreen()),
-            ('/trends', const TrendsScreen()),
-            ('/settings', const SettingsScreen()),
-          ])
+          for (final (path, screen, key) in tabs)
             StatefulShellBranch(
-              routes: [GoRoute(path: path, builder: (_, _) => screen)],
+              routes: [
+                GoRoute(
+                  path: path,
+                  builder: (_, _) => KeyedSubtree(key: key, child: screen),
+                ),
+              ],
             ),
         ],
       ),
@@ -107,9 +117,29 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 class _Tabs extends ConsumerWidget {
-  const _Tabs(this.shell);
+  const _Tabs(this.shell, this.pages);
 
   final StatefulNavigationShell shell;
+  final List<GlobalKey> pages;
+
+  /// A tap on the open tab goes back to its start: the top of the page, and
+  /// today in the Diary.
+  void _select(BuildContext context, WidgetRef ref, int i) {
+    if (i != shell.currentIndex) {
+      hideMessage(context);
+      return shell.goBranch(i);
+    }
+    if (i == 0) ref.read(selectedDayProvider.notifier).today();
+    final page = pages[i].currentContext;
+    final scroll = page == null ? null : PrimaryScrollController.maybeOf(page);
+    for (final p in scroll?.positions ?? const <ScrollPosition>[]) {
+      p.moveTo(
+        0,
+        duration: Motion.of(context, Motion.move),
+        curve: Motion.curve,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -118,8 +148,7 @@ class _Tabs extends ConsumerWidget {
       body: shell,
       bottomNavigationBar: NavBar(
         index: shell.currentIndex,
-        onSelect: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        onSelect: (i) => _select(context, ref, i),
         onAdd: () => showLogActions(context, ref),
         items: [l.diary, l.trends, l.settings],
       ),
@@ -127,16 +156,39 @@ class _Tabs extends ConsumerWidget {
   }
 }
 
+final _ownFoodProvider = FutureProvider.autoDispose.family<Food?, String>(
+  (ref, id) => ref.watch(foodsProvider).byId(id),
+);
+
 class _EditFood extends ConsumerWidget {
   const _EditFood(this.id);
 
   final String id;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => FutureBuilder(
-    future: ref.read(foodsProvider).byId(id),
-    builder: (_, f) => f.data == null
-        ? const Scaffold(body: Center(child: CircularProgressIndicator()))
-        : CustomFoodScreen(food: f.data),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l, found = ref.watch(_ownFoodProvider(id));
+    if (found.value case final food?) return CustomFoodScreen(food: food);
+    if (found.isLoading) {
+      return AppPage(
+        title: l.editFood,
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    return AppPage(
+      title: l.editFood,
+      children: [
+        AskBox.problem(
+          l.foodGone,
+          actions: [
+            FilledButton(
+              onPressed: () =>
+                  context.canPop() ? context.pop() : context.go('/'),
+              child: Text(l.goBack),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }

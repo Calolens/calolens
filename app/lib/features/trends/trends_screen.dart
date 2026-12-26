@@ -62,7 +62,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final today = DateUtils.dateOnly(DateTime.now());
+    final today = ref.watch(todayProvider);
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     return Scaffold(
       body: SafeArea(
@@ -156,6 +156,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
         Padding(
           padding: EdgeInsets.only(top: p.onlyToday ? 0 : Gap.x18),
           child: RowTile(
+            roomy: true,
             icon: AppIcons.goal,
             title: l.setGoal,
             note: l.setGoalNote,
@@ -181,11 +182,6 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             : l.averageDay,
       ),
       MacroRow(p.average, goal: g == null ? null : (g.protein, g.carbs, g.fat)),
-      if (g == null)
-        Padding(
-          padding: const EdgeInsets.only(top: Gap.x9),
-          child: Text(l.macroShare, style: context.text.bodySmall),
-        ),
     ];
   }
 

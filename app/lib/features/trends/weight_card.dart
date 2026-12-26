@@ -101,6 +101,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     final last = all.lastOrNull;
     if (last == null && !_open) {
       return RowTile(
+        roomy: true,
         icon: AppIcons.scales,
         title: l.weightFirst,
         note: l.weightFirstNote,

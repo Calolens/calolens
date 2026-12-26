@@ -583,6 +583,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                 ),
                 const SizedBox(height: Gap.x26),
                 AccordionRow(
+                  roomy: true,
                   title: l.macros,
                   note: macros
                       ? l.goalMacros(
@@ -634,6 +635,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                   _clashBox(clash),
                 const SizedBox(height: Gap.x7),
                 AccordionRow(
+                  roomy: true,
                   title: _perOne ? l.brand : l.brandAndMeasure,
                   note: _brand.text.trim().isEmpty
                       ? l.optional

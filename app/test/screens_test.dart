@@ -4,16 +4,22 @@ import 'dart:math' as math;
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
+import 'package:calolens/core/motion.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
+import 'package:calolens/core/text.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/features/trends/charts.dart';
 import 'package:calolens/main.dart';
+import 'package:calolens/widgets/choice_row.dart';
+import 'package:calolens/widgets/common.dart';
 import 'package:calolens/widgets/controls.dart';
+import 'package:calolens/widgets/nav_bar.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -564,6 +570,236 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('a message goes with its page, and waits for a screen reader', (
+    t,
+  ) async {
+    await start(t);
+    Future<void> say() async {
+      showMessage(
+        t.element(find.byType(NavBar)),
+        'Meal deleted',
+        action: SnackBarAction(label: 'Undo', onPressed: () {}),
+      );
+      await settle(t);
+      expect(find.text('Meal deleted'), findsOneWidget);
+    }
+
+    final said = find.text('Meal deleted');
+    await say();
+    await t.pump(const Duration(seconds: 8));
+    await settle(t);
+    expect(said, findsNothing);
+
+    // Another page or tab takes it away.
+    final router = GoRouter.of(t.element(find.byType(NavBar)));
+    await say();
+    router.push('/goal');
+    await settle(t);
+    expect(said, findsNothing);
+    router.pop();
+    await settle(t);
+    await say();
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    expect(said, findsNothing);
+
+    // One that comes with the way back is about the page that follows.
+    router.push('/goal');
+    await settle(t);
+    showMessage(t.element(find.byType(AppPage)), 'Meal deleted');
+    router.pop();
+    await settle(t);
+    expect(said, findsOneWidget);
+
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(accessibleNavigation: true);
+    await settle(t);
+    await say();
+    await t.pump(const Duration(minutes: 1));
+    await settle(t);
+    expect(said, findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('the app moves to the new day by itself', (t) async {
+    var now = DateTime(2026, 12, 25, 23, 59);
+    final app = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(() => now)],
+    );
+    DateTime day() => app.read(selectedDayProvider);
+    expect(day(), DateTime(2026, 12, 25));
+
+    // At midnight, with the app open.
+    now = DateTime(2026, 12, 26);
+    await t.pump(const Duration(minutes: 1));
+    expect(app.read(todayProvider), DateTime(2026, 12, 26));
+    expect(day(), DateTime(2026, 12, 26));
+
+    // An older day that was opened stays open.
+    app.read(selectedDayProvider.notifier).set(DateTime(2026, 12, 20));
+    now = DateTime(2026, 12, 27, 8);
+    t.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    expect(app.read(todayProvider), DateTime(2026, 12, 27));
+    expect(day(), DateTime(2026, 12, 20));
+    app.read(selectedDayProvider.notifier).today();
+    expect(day(), DateTime(2026, 12, 27));
+
+    // Back in the morning.
+    now = DateTime(2026, 12, 28, 8);
+    t.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    expect(day(), DateTime(2026, 12, 28));
+    app.dispose();
+  });
+
+  testWidgets('a tap on the open Diary tab goes to the top of today', (
+    t,
+  ) async {
+    await start(t, size: const Size(360, 560));
+    final page = t.element(find.byType(NavBar));
+    final app = ProviderScope.containerOf(page);
+    final today = app.read(todayProvider);
+    app.read(selectedDayProvider.notifier).set(addDays(today, -20));
+    await settle(t);
+    await t.drag(find.byType(PageBody), const Offset(0, -300));
+    await settle(t);
+    double top() => t
+        .state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byType(PageBody),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        )
+        .position
+        .pixels;
+    expect(top(), greaterThan(0));
+    await t.tap(find.text('Diary'));
+    await settle(t);
+    expect(top(), 0);
+    expect(app.read(selectedDayProvider), today);
+    await stop(t);
+  });
+
+  testWidgets('a counting number keeps the rows below in place', (t) async {
+    Future<double> below(double value) async {
+      await t.pumpWidget(
+        MaterialApp(
+          theme: appTheme,
+          home: Center(
+            child: SizedBox(
+              width: 320,
+              child: Column(
+                children: [
+                  Display.number(value, format: fmt),
+                  const Text('below'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      return t.getTopLeft(find.text('below')).dy;
+    }
+
+    final before = await below(923);
+    await below(1979);
+    await t.pump(Motion.move);
+    final after = t.getTopLeft(find.text('below')).dy;
+    expect(after, lessThan(before));
+    expect(find.text('1,979'), findsNothing);
+    await t.pump(Motion.count);
+    expect(find.text('1,979'), findsOneWidget);
+    expect(t.getTopLeft(find.text('below')).dy, after);
+  });
+
+  testWidgets('a diary that does not open says so each time', (t) async {
+    const channel = MethodChannel('plugins.flutter.io/path_provider');
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (_) async => throw PlatformException(code: 'full'),
+    );
+    addTearDown(
+      () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+    await t.pumpWidget(Bootstrap(secrets: MemorySecrets()));
+    await settle(t);
+    expect(find.text('Your diary did not open'), findsOneWidget);
+    expect(find.textContaining('It still did not open'), findsNothing);
+    await t.tap(find.text('Try again'));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    expect(find.textContaining('It still did not open'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a long list of choices opens at the chosen one', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        theme: appTheme,
+        home: Scaffold(
+          body: ChoiceRow<int>(
+            title: 'Language',
+            options: [for (var i = 0; i < 40; i++) (i, 'Language $i')],
+            value: 30,
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.byType(ChoiceRow<int>));
+    await t.pumpAndSettle();
+    expect(find.text('Language 30').hitTestable(), findsOneWidget);
+    expect(find.text('Language 0').hitTestable(), findsNothing);
+  });
+
+  testWidgets('a food that is gone has a way back', (t) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(NavBar))).push('/food/user:gone');
+    await settle(t);
+    expect(find.text('Edit food'), findsOneWidget);
+    await t.tap(find.text('Go back'));
+    await settle(t);
+    expect(find.byType(NavBar), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('names in a control never get smaller than 13', (t) async {
+    double size(String name) => t
+        .renderObject<RenderParagraph>(find.text(name).last)
+        .textScaler
+        .scale(
+          t
+              .renderObject<RenderParagraph>(find.text(name).last)
+              .text
+              .style!
+              .fontSize!,
+        );
+    for (final (width, scale, least) in [
+      (360.0, 1.0, 13.0),
+      (320.0, 1.0, 13.0),
+      (320.0, 1.6, 14.0),
+    ]) {
+      await start(t, size: Size(width, 640), textScale: scale);
+      for (final tab in ['Diary', 'Trends', 'Settings']) {
+        expect(size(tab), greaterThanOrEqualTo(least), reason: '$tab $width');
+      }
+      await t.tap(find.bySemanticsLabel('Add a meal'));
+      await settle(t);
+      for (final meal in ['Breakfast', 'Lunch', 'Snack', 'Dinner']) {
+        expect(size(meal), greaterThanOrEqualTo(least), reason: '$meal $width');
+      }
+      await stop(t);
+    }
+  });
+
   test('amount steps', () {
     double up(double q, PortionUnit u) => stepAmount(q, u, up: true);
     double down(double q, PortionUnit u) => stepAmount(q, u, up: false);
@@ -577,7 +813,18 @@ void main() {
     expect(up(104, PortionUnit.gram), 110);
     expect(down(104, PortionUnit.gram), 100);
     expect(down(100, PortionUnit.gram), 90);
-    expect(down(10, PortionUnit.gram), 10);
+    // Oil and spices: a gram at a time, and never more on the way down.
+    expect(down(10, PortionUnit.gram), 9);
+    expect(down(12, PortionUnit.gram), 10);
+    expect(down(8, PortionUnit.gram), 7);
+    expect(down(5, PortionUnit.ml), 4);
+    expect(down(1, PortionUnit.gram), 1);
+    expect(down(0.5, PortionUnit.gram), 0.5);
+    expect(up(5, PortionUnit.gram), 6);
+    expect(up(9, PortionUnit.gram), 10);
+    expect(up(10, PortionUnit.gram), 20);
+    expect(down(0.1, PortionUnit.katori), 0.1);
+    expect(up(0.1, PortionUnit.katori), 0.25);
   });
 
   test('answers to an amount question', () {

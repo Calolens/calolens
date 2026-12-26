@@ -495,6 +495,7 @@ class _Result extends StatelessWidget {
             carbs: goal.carbs,
             fat: goal.fat,
           ),
+          explains: false,
         ),
         const SizedBox(height: Gap.x9),
         Text(l.goalSplit, textAlign: TextAlign.center, style: small),
