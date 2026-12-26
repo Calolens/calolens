@@ -16,17 +16,25 @@ The code is the source of truth. Colours, type and shapes are in `app/lib/core/t
 
 | Name | Light | Dark | Used for |
 | - | - | - | - |
-| Canvas | `#FFFFFF` | `#121317` | The page |
-| Cloud card | `#EBF0F8` | `#1F2127` | Cards, quiet buttons and fields on the page |
-| Control on a card | `#FFFFFF` | `#2D3038` | Quiet buttons and fields inside a card |
-| Track | `#DCE3EE` | `#363A44` | The empty part of a ring or bar, disabled buttons |
+| Canvas | `#FFFFFF` | `#0F1217` | The page |
+| Cloud card | `#EBF0F8` | `#1B2029` | Cards, quiet buttons and fields on the page |
+| Control on a card | `#FFFFFF` | `#2B323F` | Quiet buttons and fields inside a card |
+| Plate | `#FFFFFF` | `#1D232D` | The plate, round buttons on the sky |
+| Track | `#DCE3EE` | `#38414F` | The empty part of a ring or bar, disabled buttons |
 | Main fill | `#1F2025` | `#EBF0F8` | Main buttons, the selected option |
 | Text on main fill | `#EBF0F8` | `#1F2025` | |
 | Ink | `#222326` | `#F2F5FA` | Headlines and text |
-| Quiet text | `#5B5E63` | `#A9AEB8` | Labels, help text, units |
-| Sky, top to bottom | `#D2E5FF` to `#FFF9EE` | `#20304F` to `#191A20` | Behind the top of the diary and the welcome screen only |
-| Question | `#FFF1C2`, text `#3D3100` | `#3A3115`, text `#FFEBAE` | Anything the user should check |
+| Quiet text | `#5B5E63` | `#A7AFBD` | Labels, help text, units |
+| Sky, top to bottom | `#D2E5FF` to `#FFF9EE` | `#1F3560` to `#141821` | Behind the top of the diary and the welcome screen only |
+| Question | `#FFF1C2`, text `#3D3100` | `#2F2B20`, text `#FFE08A` | Anything the user should check |
 | Error | `#B3261E` | `#FFB0A1` | Errors in forms |
+| Dimmed page | Charcoal, 45% | Black, 60% | The page behind a sheet or a question |
+
+The greys of the dark theme have a little blue in them, like the cards of the light theme. Plain grey looks dull beside the data colours.
+
+### Choosing the theme
+
+Settings, Appearance: Automatic, Light or Dark. Automatic follows the phone and is the default. The change is instant and stays after a restart. Before Android 12, the phone's own start screen always follows the phone.
 
 ### Data colours
 
@@ -48,7 +56,7 @@ Text contrast is at least 4.5:1 in both themes. A test in `app/test/screens_test
 
 ## Type
 
-Inter, in weights 400, 500 and 600, ships with the app. Nothing is heavier than 600. Indian scripts use the phone's own fonts, so running text keeps its normal letter spacing. Tight spacing would break joined letters.
+Figtree, in weights 400, 500 and 600, ships with the app. It is round and friendly like the plate and the pill buttons, and its numbers are clear. Nothing is heavier than 600. Indian scripts use the phone's own fonts, so running text keeps its normal letter spacing. Tight spacing would break joined letters.
 
 | Style | Size / line | Weight | Spacing | Used for |
 | - | - | - | - | - |

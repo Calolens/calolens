@@ -1825,6 +1825,36 @@ abstract class AppLocalizations {
   /// **'AI summaries'**
   String get aiSummaries;
 
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @themeAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get themeAutomatic;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic follows your phone.'**
+  String get themeNote;
+
   /// No description provided for @aiSummariesNote.
   ///
   /// In en, this message translates to:

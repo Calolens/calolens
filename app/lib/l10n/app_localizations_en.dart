@@ -1125,6 +1125,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiSummaries => 'AI summaries';
 
   @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeAutomatic => 'Automatic';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeNote => 'Automatic follows your phone.';
+
+  @override
   String get aiSummariesNote =>
       'Written by your AI provider from confirmed numbers';
 

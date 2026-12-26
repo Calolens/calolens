@@ -153,7 +153,8 @@ class _Header extends ConsumerWidget {
         CircleButton(
           icon: Icons.calendar_month_outlined,
           label: l.chooseDay,
-          color: context.colors.surface,
+          // The plate below has the same colour.
+          color: context.palette.plate,
           onTap: () async {
             final picked = await showDatePicker(
               context: context,

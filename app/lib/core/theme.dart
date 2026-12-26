@@ -52,6 +52,9 @@ class Palette extends ThemeExtension<Palette> {
   final Color ask;
   final Color onAsk;
 
+  /// The darkest colour, for signs on a bright colour in both themes.
+  static const charcoal = Color(0xFF1F2025);
+
   static const light = Palette(
     card: Color(0xFFEBF0F8),
     control: Color(0xFFEBF0F8),
@@ -71,27 +74,27 @@ class Palette extends ThemeExtension<Palette> {
   );
 
   static const dark = Palette(
-    card: Color(0xFF1F2127),
-    control: Color(0xFF1F2127),
-    track: Color(0xFF363A44),
-    skyTop: Color(0xFF20304F),
-    skyBottom: Color(0xFF191A20),
-    plate: Color(0xFF1F2127),
-    bar: Color(0xE62A2D35),
+    card: Color(0xFF1B2029),
+    control: Color(0xFF1B2029),
+    track: Color(0xFF38414F),
+    skyTop: Color(0xFF1F3560),
+    skyBottom: Color(0xFF141821),
+    plate: Color(0xFF1D232D),
+    bar: Color(0xE6262D39),
     shadow: Color(0x66000000),
     energy: Color(0xFF7D92FF),
     protein: Color(0xFFB9A6FF),
     carbs: Color(0xFFFFCA00),
     fat: Color(0xFFFFAB94),
     good: Color(0xFF31CE01),
-    ask: Color(0xFF3A3115),
-    onAsk: Color(0xFFFFEBAE),
+    ask: Color(0xFF2F2B20),
+    onAsk: Color(0xFFFFE08A),
   );
 
   /// The same colours for the inside of a card.
   Palette get onCard => Palette(
     card: card,
-    control: this == light ? const Color(0xFFFFFFFF) : const Color(0xFF2D3038),
+    control: this == light ? const Color(0xFFFFFFFF) : const Color(0xFF2B323F),
     track: track,
     skyTop: skyTop,
     skyBottom: skyBottom,
@@ -167,7 +170,7 @@ final _themes = <(Brightness, bool), ThemeData>{};
 ThemeData buildTheme(Brightness brightness, {bool onCard = false}) =>
     _themes[(brightness, onCard)] ??= _build(brightness, onCard);
 
-/// Inter for Latin text. Other scripts use the phone's own fonts, and running
+/// Figtree for Latin text. Other scripts use the phone's own fonts, and running
 /// text keeps its normal spacing so that joined letters stay joined.
 TextTheme _type(Color ink, Color quiet) {
   TextStyle s(
@@ -177,7 +180,7 @@ TextTheme _type(Color ink, Color quiet) {
     double tight = 0,
     Color? color,
   }) => TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'Figtree',
     fontSize: size,
     height: height,
     fontWeight: w,
@@ -208,10 +211,10 @@ ThemeData _build(Brightness brightness, bool onCard) {
   final dark = brightness == Brightness.dark;
   final base = dark ? Palette.dark : Palette.light;
   final p = onCard ? base.onCard : base;
-  const charcoal = Color(0xFF1F2025), cloud = Color(0xFFEBF0F8);
-  final canvas = dark ? const Color(0xFF121317) : Colors.white;
+  const charcoal = Palette.charcoal, cloud = Color(0xFFEBF0F8);
+  final canvas = dark ? const Color(0xFF0F1217) : Colors.white;
   final ink = dark ? const Color(0xFFF2F5FA) : const Color(0xFF222326);
-  final quiet = dark ? const Color(0xFFA9AEB8) : const Color(0xFF5B5E63);
+  final quiet = dark ? const Color(0xFFA7AFBD) : const Color(0xFF5B5E63);
   final fill = dark ? cloud : charcoal, onFill = dark ? charcoal : cloud;
   final scheme = ColorScheme(
     brightness: brightness,
@@ -244,6 +247,8 @@ ThemeData _build(Brightness brightness, bool onCard) {
     shadow: Colors.black,
   );
   final text = _type(ink, quiet);
+  // Dims the page behind a sheet. Charcoal would brighten a dark page.
+  final scrim = dark ? const Color(0x99000000) : const Color(0x731F2025);
 
   ButtonStyle pill(Color bg, Color fg) => ButtonStyle(
     minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
@@ -292,7 +297,7 @@ ThemeData _build(Brightness brightness, bool onCard) {
   return ThemeData(
     colorScheme: scheme,
     brightness: brightness,
-    fontFamily: 'Inter',
+    fontFamily: 'Figtree',
     textTheme: text,
     extensions: [p],
     scaffoldBackgroundColor: canvas,
@@ -388,7 +393,7 @@ ThemeData _build(Brightness brightness, bool onCard) {
         (s) => s.contains(WidgetState.selected)
             ? fill
             : dark
-            ? const Color(0xFF555A66)
+            ? const Color(0xFF566072)
             : const Color(0xFFA9B1BF),
       ),
       overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -413,7 +418,7 @@ ThemeData _build(Brightness brightness, bool onCard) {
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: canvas,
       modalBackgroundColor: canvas,
-      modalBarrierColor: const Color(0x731F2025),
+      modalBarrierColor: scrim,
       elevation: 0,
       dragHandleColor: p.track,
       dragHandleSize: const Size(40, 5),
@@ -427,7 +432,7 @@ ThemeData _build(Brightness brightness, bool onCard) {
     dialogTheme: DialogThemeData(
       backgroundColor: canvas,
       elevation: 0,
-      barrierColor: const Color(0x731F2025),
+      barrierColor: scrim,
       shape: const RoundedRectangleBorder(borderRadius: Radii.card),
       titleTextStyle: text.titleLarge,
       contentTextStyle: text.bodyMedium?.copyWith(color: quiet),
