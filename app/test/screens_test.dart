@@ -1934,12 +1934,15 @@ void main() {
       final same = all.where((m) => m.food.name.toLowerCase() == query);
       expect(same, hasLength(2));
       await t.enterText(find.byType(TextField), query);
-      await settle(t);
       // The other foods stay, and the count agrees with the list.
-      expect(
-        find.bySemanticsLabel(RegExp('^${all.length - 1} foods? for “$query”')),
-        findsOneWidget,
+      final count = find.bySemanticsLabel(
+        RegExp('^${all.length - 1} foods? for “$query”'),
       );
+      // The real foods take longer than the few of the other tests.
+      for (var i = 0; i < 100 && count.evaluate().isEmpty; i++) {
+        await settle(t);
+      }
+      expect(count, findsOneWidget);
       final row = find.text(same.firstWhere((m) => m.food.id == id).food.name);
       expect(row, findsOneWidget);
       await t.tap(row);
