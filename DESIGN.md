@@ -265,6 +265,16 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Nothing yet.** Three paper cards in the confetti colours, and the one step that is missing: take a photo, or switch keeping them on
 - **Private.** The page says that the photos are only on this phone and not in the backup. With "Hide numbers" no calories are shown
 
+### Dish Pictures
+
+**Role:** To know a dish at a glance
+
+- **Where.** At the start of a row that names one of our own recipes: search, recent foods, photo suggestions, the meal being checked and the foods of a saved meal. 42px square, 9px corners, 1px carbon border. In the sheet for the amount it is 70px with 17.5px corners
+- **Other foods** keep the sign of their kind, in the middle of the same 42px, so that all names start in line
+- **What it is.** One dish, seen close, filling the square, without people, hands, text or logos. It shows what the dish can look like. It never changes a number, and a user's own photo is never replaced by it
+- **Rights.** Only pictures under CC0, public domain, CC BY or CC BY-SA. Each one names its author, licence and source under Settings, "Data and licences". `tools/dish_pictures/build.py` adds one
+- **Large text and narrow phones.** The picture goes, as an icon does
+
 ### Celebration
 
 **Role:** The moment after a meal is saved
@@ -335,7 +345,7 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Our own Indian dishes carry a small picture of the dish (see Dish Pictures). No other stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 

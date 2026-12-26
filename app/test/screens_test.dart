@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:calolens/core/dishes.dart';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
@@ -588,6 +589,21 @@ void main() {
     await stop(t);
   });
 
+  test('every dish picture belongs to a recipe and names its author', () async {
+    final free = RegExp(r'^(CC0|Public domain|CC BY(-SA)? \d\.\d.*)$');
+    for (final MapEntry(key: slug, value: d) in dishPictures.entries) {
+      final food = await FoodRepository(db, pack).byId('recipe:$slug');
+      expect(food?.name, d.dish, reason: slug);
+      expect(d.author, isNotEmpty, reason: slug);
+      expect(d.licence, matches(free), reason: slug);
+      if (d.licence.startsWith('CC BY')) {
+        expect(d.licenceUrl, startsWith('http'), reason: slug);
+      }
+      expect(d.page, startsWith('https://commons.wikimedia.org/wiki/File:'));
+      expect(File('assets/dishes/${d.file}.webp').existsSync(), isTrue);
+    }
+  });
+
   testWidgets('meal photos can be looked at, deleted and brought back', (
     t,
   ) async {
@@ -680,23 +696,23 @@ void main() {
         },
       ),
     );
-    await t.pump(Motion.enter);
+    Future<void> pass(Duration time) async {
+      for (var ms = 0; ms <= time.inMilliseconds; ms += 20) {
+        await t.pump(const Duration(milliseconds: 20));
+      }
+    }
+
+    await pass(Motion.enter);
     expect(find.text('CaloLens'), findsOneWidget);
     expect(find.text('Opening your diary'), findsNothing);
-    for (var i = 0; i < 30; i++) {
-      await t.pump(const Duration(milliseconds: 100));
-    }
+    await pass(const Duration(seconds: 3));
     expect(find.text('Opening your diary'), findsOneWidget);
     expect(done, 0);
     change(() => ready = true);
     // The hop comes down, then the lens opens.
-    for (var i = 0; i < 5; i++) {
-      await t.pump(const Duration(milliseconds: 100));
-    }
+    await pass(Motion.lens - const Duration(milliseconds: 40));
     expect(done, 0);
-    for (var i = 0; i < 6; i++) {
-      await t.pump(const Duration(milliseconds: 100));
-    }
+    await pass(Motion.hop ~/ 3 + const Duration(milliseconds: 80));
     expect(find.text('Opening your diary'), findsNothing);
     expect(done, 1);
     expect(t.takeException(), isNull);

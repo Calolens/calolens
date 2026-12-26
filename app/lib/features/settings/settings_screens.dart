@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/dishes.dart';
 import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/db/database.dart';
@@ -14,6 +15,7 @@ import '../../core/settings.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/food_picture.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/not_opened.dart';
@@ -551,6 +553,18 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
               ),
             ),
           ),
+        if (dishPictures.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.x7),
+            child: RowTile(
+              icon: large ? null : AppIcons.photo,
+              title: l.picturesTitle,
+              note: l.picturesNote,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const PicturesScreen()),
+              ),
+            ),
+          ),
         RowTile(
           icon: large ? null : AppIcons.receipt,
           title: l.softwareLicences,
@@ -563,6 +577,48 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
           const SizedBox(height: Gap.x26),
           Text(l.databaseVersion(version), style: context.text.bodySmall),
         ],
+      ],
+    );
+  }
+}
+
+/// Who took each picture of a dish, and its licence.
+class PicturesScreen extends StatefulWidget {
+  const PicturesScreen({super.key});
+
+  @override
+  State<PicturesScreen> createState() => _PicturesScreenState();
+}
+
+class _PicturesScreenState extends State<PicturesScreen> {
+  String? _open;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return AppPage(
+      title: l.picturesTitle,
+      children: [
+        Text(l.picturesIntro, style: context.text.bodyMedium),
+        const SizedBox(height: Gap.x18),
+        for (final MapEntry(key: slug, value: p) in dishPictures.entries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.x7),
+            child: AccordionRow(
+              leading: context.largeText
+                  ? null
+                  : FoodPicture(p.dish, id: 'recipe:$slug'),
+              title: p.dish,
+              note: '${p.author}, ${p.licence}',
+              open: _open == slug,
+              onToggle: () =>
+                  setState(() => _open = _open == slug ? null : slug),
+              child: SelectableText(
+                [p.page, ?p.licenceUrl].join('\n\n'),
+                style: context.text.bodyMedium?.copyWith(color: Hue.ash),
+              ),
+            ),
+          ),
       ],
     );
   }

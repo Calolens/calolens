@@ -4051,6 +4051,24 @@ abstract class AppLocalizations {
   /// **'Setup not saved'**
   String get setupLeft;
 
+  /// No description provided for @picturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures of dishes'**
+  String get picturesTitle;
+
+  /// No description provided for @picturesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Who took them, and their licences'**
+  String get picturesNote;
+
+  /// No description provided for @picturesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These photos come from Wikimedia Commons. We cut them to a square and made them smaller. They show what a dish can look like, not the exact recipe behind the numbers.'**
+  String get picturesIntro;
+
   /// No description provided for @photosTitle.
   ///
   /// In en, this message translates to:

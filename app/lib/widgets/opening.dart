@@ -24,13 +24,22 @@ class Opening extends StatefulWidget {
   State<Opening> createState() => _OpeningState();
 }
 
-class _OpeningState extends State<Opening> with TickerProviderStateMixin {
-  late final _enter = AnimationController(vsync: this, duration: Motion.enter)
-    ..addStatusListener((s) => s.isCompleted ? _next() : null);
-  late final _hop = AnimationController(vsync: this, duration: Motion.hop)
-    ..addStatusListener((s) => s.isCompleted ? _next() : null);
-  late final _lens = AnimationController(vsync: this, duration: Motion.lens)
-    ..addStatusListener((s) => s.isCompleted ? widget.onDone() : null);
+enum _Step {
+  enter(Motion.enter),
+  hop(Motion.hop),
+  lens(Motion.lens);
+
+  const _Step(this.length);
+  final Duration length;
+}
+
+class _OpeningState extends State<Opening> with SingleTickerProviderStateMixin {
+  late final _ticker = createTicker(_tick);
+  var _step = _Step.enter;
+
+  /// How far the step is, from 0 to 1.
+  final _at = ValueNotifier(0.0);
+  Duration _last = Duration.zero, _began = Duration.zero;
 
   /// The phone asks for less motion. Null until that is known.
   bool? _still;
@@ -44,7 +53,7 @@ class _OpeningState extends State<Opening> with TickerProviderStateMixin {
     super.didChangeDependencies();
     if (_still != null) return;
     final still = _still = MediaQuery.disableAnimationsOf(context);
-    if (!still) _enter.forward();
+    if (!still) _ticker.start();
     _wait = Timer(
       still ? Motion.patience : Motion.enter + Motion.patience,
       () => setState(() => _slow = true),
@@ -55,58 +64,63 @@ class _OpeningState extends State<Opening> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(Opening old) {
     super.didUpdateWidget(old);
-    if (!widget.ready || old.ready) return;
-    if (_still!) return _finish();
-    if (!_enter.isCompleted) return;
-    // A hop does not hold up the app: it comes down at once.
-    if (_hop.isAnimating) {
-      _hop.animateTo(1, duration: Motion.quick);
-    } else {
-      _next();
-    }
+    if (widget.ready && !old.ready && _still!) _finish();
   }
-
-  /// The first part of the lens: the dots come together.
-  static const _gathered = 0.32;
-  double get _gather => (_lens.value / _gathered).clamp(0.0, 1.0);
-
-  /// The rest: it opens.
-  double get _open =>
-      ((_lens.value - _gathered) / (1 - _gathered)).clamp(0.0, 1.0);
 
   void _finish() =>
       WidgetsBinding.instance.addPostFrameCallback((_) => widget.onDone());
 
-  /// The dots have landed. Opens the lens, or hops once more.
-  void _next() {
-    if (!widget.ready) {
-      _hop.forward(from: 0);
+  void _tick(Duration now) {
+    var passed = now - _last;
+    _last = now;
+    // Frames are slow while the app starts. The move then waits in place of
+    // jumping ahead, but not for long.
+    const most = Duration(milliseconds: 40);
+    if (passed > most && now - _began < _step.length * 3) passed = most;
+    // A hop does not hold up the app: it comes down at once.
+    if (_step == _Step.hop && widget.ready) passed *= 3;
+    final at = _at.value + passed.inMicroseconds / _step.length.inMicroseconds;
+    if (at < 1) {
+      _at.value = at;
       return;
     }
-    // The first frames of the app are heavy. The lens waits for them, so that
-    // it opens in one smooth move.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _lens.isAnimating) return;
-      _wait?.cancel();
-      setState(() => _slow = false);
-      _lens.forward();
+    if (_step == _Step.lens) {
+      _at.value = 1;
+      _ticker.stop();
+      return widget.onDone();
+    }
+    // The dots have landed. The page is built and drawn by now, because this
+    // comes at least one frame after it was ready.
+    _began = now;
+    if (widget.ready) _wait?.cancel();
+    setState(() {
+      _step = widget.ready ? _Step.lens : _Step.hop;
+      if (widget.ready) _slow = false;
+      _at.value = 0;
     });
   }
 
   @override
   void dispose() {
     _wait?.cancel();
-    _enter.dispose();
-    _hop.dispose();
-    _lens.dispose();
+    _ticker.dispose();
+    _at.dispose();
     super.dispose();
   }
+
+  /// The first part of the lens: the dots come together.
+  static const _gathered = 0.32;
+  double get _lens => _step == _Step.lens ? _at.value : 0;
+  double get _gather => (_lens / _gathered).clamp(0.0, 1.0);
+
+  /// The rest: it opens.
+  double get _open => ((_lens - _gathered) / (1 - _gathered)).clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {
     final still = _still!;
     return AnimatedBuilder(
-      animation: _lens,
+      animation: _at,
       builder: (_, child) => CustomPaint(
         foregroundPainter: _open == 0 ? null : _LensPainter(_open),
         child: ClipPath(
@@ -123,10 +137,10 @@ class _OpeningState extends State<Opening> with TickerProviderStateMixin {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: AnimatedBuilder(
-                  animation: Listenable.merge([_enter, _hop, _lens]),
+                  animation: _at,
                   builder: (context, _) => _Mark(
-                    enter: still ? 1 : _enter.value,
-                    hop: _hop.isAnimating ? _hop.value : 0,
+                    enter: still || _step != _Step.enter ? 1 : _at.value,
+                    hop: _step == _Step.hop ? _at.value : 0,
                     gather: Curves.easeInOutCubic.transform(_gather),
                   ),
                 ),

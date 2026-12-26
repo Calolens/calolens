@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/signs.dart';
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
@@ -15,6 +14,7 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/food_picture.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -553,7 +553,7 @@ class _FoodLine extends StatelessWidget {
       child: Row(
         spacing: Gap.x13,
         children: [
-          if (context.wide) Icon(foodSign(e.foodName)),
+          if (context.wide) FoodPicture(e.foodName, id: e.foodId),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

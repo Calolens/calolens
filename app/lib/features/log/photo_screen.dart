@@ -18,6 +18,7 @@ import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/food_picture.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/finder.dart';
@@ -412,7 +413,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                   child: Appear(
                     index: i,
                     child: RowTile(
-                      icon: context.wide ? foodSign(f.name) : null,
+                      leading: context.wide
+                          ? FoodPicture(f.name, id: f.id)
+                          : null,
                       title: f.title,
                       onTap: () => _choose(f),
                     ),

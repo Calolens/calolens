@@ -2556,6 +2556,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLeft => 'Setup not saved';
 
   @override
+  String get picturesTitle => 'Pictures of dishes';
+
+  @override
+  String get picturesNote => 'Who took them, and their licences';
+
+  @override
+  String get picturesIntro =>
+      'These photos come from Wikimedia Commons. We cut them to a square and made them smaller. They show what a dish can look like, not the exact recipe behind the numbers.';
+
+  @override
   String get photosTitle => 'Meal photos';
 
   @override

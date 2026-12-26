@@ -32,3 +32,4 @@ tools/quick_match/downloads/
 *.tflite
 .DS_Store
 .kotlin/
+tools/dish_pictures/downloads/
