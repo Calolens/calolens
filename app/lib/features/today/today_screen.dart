@@ -22,7 +22,9 @@ import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import '../log/draft.dart';
 import '../log/log_actions.dart';
+import '../trends/waiting.dart';
 import 'calendar.dart';
+import 'day_parts.dart';
 import 'week_strip.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/grow.dart';
@@ -48,23 +50,31 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   _Loaded? _shown;
   bool _copying = false;
 
-  void _load(DateTime day) {
+  /// Returns what could not be read, if anything.
+  AsyncValue<Object?>? _load(DateTime day) {
     final before = addDays(day, -1);
     final meals = ref.watch(dayMealsProvider(day));
     final mealsBefore = ref.watch(dayMealsProvider(before));
-    final goal = ref.watch(goalProvider(day));
-    // A day older than the first goal is compared with the goal of today, as
-    // in Trends.
-    final goalNow = ref.watch(goalProvider(ref.watch(todayProvider)));
-    final all = [meals, mealsBefore, goal, goalNow];
-    if (all.any((v) => !v.hasValue && !v.hasError)) return;
-    _shown = (
-      day: day,
-      meals: meals.value ?? const [],
-      goal: goal.value ?? goalNow.value,
-      before: mealsBefore.value ?? const [],
-    );
+    final goals = ref.watch(goalsProvider);
+    final all = [meals, mealsBefore, goals];
+    if (all.every((v) => v.hasValue)) {
+      _shown = (
+        day: day,
+        meals: meals.requireValue,
+        goal: goalOn(goals.requireValue, day),
+        before: mealsBefore.requireValue,
+      );
+      return null;
+    }
+    final failed = all.where((v) => v.hasError && !v.hasValue).firstOrNull;
+    if (failed != null) _shown = null;
+    return failed;
   }
+
+  void _retry() => ref
+    ..invalidate(dayMealsProvider)
+    ..invalidate(goalsProvider)
+    ..invalidate(dayTotalsProvider);
 
   /// All meals of the day before, in one step.
   Future<void> _copy(_Loaded s) async {
@@ -92,21 +102,24 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final day = ref.watch(selectedDayProvider);
-    _load(day);
-    final shown = _shown;
+    final failed = _load(day), shown = _shown;
     return Scaffold(
       body: SafeArea(
         bottom: false,
         child: PageBody(
           children: [
-            _Header(day, goal: shown?.goal?.kcal),
+            _Header(day),
             const SizedBox(height: Gap.x9),
-            WeekStrip(
-              day,
-              key: ValueKey(ref.watch(todayProvider)),
-              goal: shown?.goal?.kcal,
-            ),
+            WeekStrip(day, key: ValueKey(ref.watch(todayProvider))),
             const SizedBox(height: Gap.x42),
+            if (failed != null)
+              Waiting(
+                failed,
+                key: ValueKey(day),
+                lines: 5,
+                problem: l.trendsFailed,
+                onRetry: _retry,
+              ),
             if (shown != null) ..._day(l, shown),
           ],
         ),
@@ -175,7 +188,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           goal: goal == null ? null : (goal.protein, goal.carbs, goal.fat),
         ),
         const SizedBox(height: Gap.x42),
-      ],
+      ] else
+        const SizedBox(height: Gap.x18),
       for (final slot in MealSlot.values)
         Padding(
           padding: const EdgeInsets.only(bottom: Gap.x7),
@@ -190,10 +204,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
 /// The chosen day, and the way to the calendar.
 class _Header extends ConsumerWidget {
-  const _Header(this.day, {required this.goal});
+  const _Header(this.day);
 
   final DateTime day;
-  final double? goal;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -233,7 +246,7 @@ class _Header extends ConsumerWidget {
           icon: AppIcons.calendar,
           label: l.chooseDay,
           onTap: () async {
-            final picked = await showCalendar(context, day, goal: goal);
+            final picked = await showCalendar(context, day);
             if (picked != null) {
               ref.read(selectedDayProvider.notifier).set(picked);
             }

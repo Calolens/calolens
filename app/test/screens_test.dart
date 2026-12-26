@@ -16,6 +16,7 @@ import 'package:calolens/features/backup/backup.dart';
 import 'package:calolens/features/food/custom_food_screen.dart';
 import 'package:calolens/features/food/search_screen.dart';
 import 'package:calolens/features/log/draft.dart';
+import 'package:calolens/features/log/log_actions.dart';
 import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/features/trends/charts.dart';
 import 'package:calolens/main.dart';
@@ -226,6 +227,7 @@ void main() {
     HttpClientAdapter? http,
     double textScale = 1,
     Size size = const Size(360, 760),
+    DateTime Function() clock = DateTime.now,
   }) async {
     t.view.physicalSize = size;
     t.view.devicePixelRatio = 1;
@@ -249,6 +251,7 @@ void main() {
           ),
           secretsProvider.overrideWithValue(secrets),
           aiHttpAdapterProvider.overrideWithValue(http),
+          clockProvider.overrideWithValue(clock),
         ],
         child: const CaloLensApp(),
       ),
@@ -270,6 +273,35 @@ void main() {
       150,
       scrollable: find.byType(Scrollable).first,
     );
+    await settle(t);
+  }
+
+  /// Meals of today with a food each, for "Add again".
+  Future<void> addFoods(WidgetTester t, List<String> recipes) async {
+    final now = DateTime.now();
+    for (final id in recipes) {
+      final food = await finish(t, FoodRepository(db, pack).byId('recipe:$id'));
+      await finish(
+        t,
+        DiaryRepository(db).save(
+          MealDraft.empty(now, MealSlot.lunch)
+              .copyWith(
+                items: [
+                  DraftItem.pick(food!, food.defaultPortion, Origin.search),
+                ],
+              )
+              .toMeal(),
+        ),
+      );
+    }
+  }
+
+  /// The sheet of "Log a meal", with the foods to add again.
+  Future<void> openLog(WidgetTester t) async {
+    await t.tap(find.bySemanticsLabel('Log a meal').first);
+    await settle(t);
+    final app = ProviderScope.containerOf(t.element(find.byType(BottomSheet)));
+    await finish(t, app.read(recentFoodsProvider.future));
     await settle(t);
   }
 
@@ -1996,6 +2028,53 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('a food added from Trends goes to the today of the app', (
+    t,
+  ) async {
+    // A sheet that stood open over midnight has an older time than the app.
+    final day = addDays(DateTime.now(), -1);
+    await start(t, clock: () => day);
+    await addFoods(t, ['avial']);
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    await openLog(t);
+    await t.tap(find.widgetWithText(RowTile, 'Avial').hitTestable());
+    await settle(t);
+    expect(await finish(t, DiaryRepository(db).day(day)), hasLength(1));
+    await stop(t);
+  });
+
+  testWidgets('the add sheet shows its foods without scrolling', (t) async {
+    t.view.viewPadding = t.view.padding = const FakeViewPadding(
+      top: 28,
+      bottom: 24,
+    );
+    for (final (size, foods) in [
+      (const Size(320, 640), 2),
+      (const Size(360, 760), 3),
+      (const Size(360, 800), 4),
+      (const Size(412, 915), 4),
+    ]) {
+      await start(t, size: size);
+      await addFoods(t, ['aloo_sabzi', 'appam', 'avial', 'baingan_bharta']);
+      // The longest title.
+      ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
+          .read(selectedDayProvider.notifier)
+          .set(addDays(DateTime.now(), -3));
+      await settle(t);
+      await openLog(t);
+      final sheet = find.byType(BottomSheet);
+      final rows = find.descendant(of: sheet, matching: find.byType(RowTile));
+      expect(rows, findsNWidgets(foods), reason: '$size');
+      expect(
+        t.getRect(rows.last).bottom,
+        lessThanOrEqualTo(size.height - 24),
+        reason: '$size',
+      );
+      await stop(t);
+    }
+  });
+
   testWidgets('copy all meals of the day before, with one undo', (t) async {
     await start(t);
     final diary = DiaryRepository(db), now = DateTime.now();
@@ -2057,6 +2136,78 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('each day of the week is compared with its own goal', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t);
+    final now = DateTime.now(), before = addDays(now, -1);
+    await addLunch(t, 0, 1000);
+    await addLunch(t, 1, 1000);
+    final diary = DiaryRepository(db);
+    await finish(t, diary.saveGoal(checkedGoal(kcal: 4000), method: 'manual'));
+    await finish(
+      t,
+      db
+          .update(db.goals)
+          .write(GoalsCompanion(startDay: Value(dayKey(before)))),
+    );
+    await finish(t, diary.saveGoal(checkedGoal(kcal: 1500), method: 'manual'));
+    await settle(t);
+    final date = DateFormat('EEEE d MMMM');
+    final old = find.bySemanticsLabel(
+      '${date.format(before)}, 1,000 of 4,000 kcal',
+    );
+    final today = find.bySemanticsLabel(
+      'Today, ${date.format(now)}, 1,000 of 1,500 kcal',
+    );
+    if (now.weekday > 1) expect(old, findsOneWidget);
+    expect(today, findsOneWidget);
+    expect(find.text('Goal 1,500'), findsOneWidget);
+
+    ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
+        .read(selectedDayProvider.notifier)
+        .set(before);
+    await settle(t);
+    expect(old, findsOneWidget);
+    if (now.weekday > 1) expect(today, findsOneWidget);
+    expect(find.text('Goal 4,000'), findsOneWidget);
+    semantics.dispose();
+    await stop(t);
+  });
+
+  testWidgets('a day that does not load is never shown as empty', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t);
+    await addLunch(t, 0, 500);
+    Future<void> rename(String from, String to) =>
+        finish(t, db.customStatement('ALTER TABLE $from RENAME TO $to'));
+    await rename('meals', 'away');
+    final app = ProviderScope.containerOf(
+      t.element(find.byType(Scaffold).last),
+    );
+    app.read(selectedDayProvider.notifier).set(addDays(DateTime.now(), -14));
+    await settle(t);
+    final again = find.widgetWithText(FilledButton, 'Try again');
+    expect(find.textContaining('did not load'), findsOneWidget);
+    expect(find.text('kcal eaten'), findsNothing);
+    expect(find.text('Set a daily goal'), findsNothing);
+    expect(find.text('Breakfast'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('nothing logged')), findsNothing);
+    await t.tap(again);
+    await settle(t);
+    expect(again, findsOneWidget);
+
+    await rename('away', 'meals');
+    await t.tap(again);
+    await settle(t);
+    expect(again, findsNothing);
+    expect(find.text('kcal eaten'), findsOneWidget);
+    app.read(selectedDayProvider.notifier).today();
+    await settle(t);
+    expect(find.text('500'), findsOneWidget);
+    semantics.dispose();
+    await stop(t);
+  });
+
   test('a comma is a decimal point, or groups thousands where they fit', () {
     expect(readNumber('71,4'), 71.4);
     expect(readNumber('1,200'), 1.2);
@@ -2108,6 +2259,12 @@ void main() {
       settings: const AppSettings(onboarded: true, hideNumbers: true),
     );
     expect(find.textContaining('kcal'), findsNothing);
+    // The meals are a group of their own below the number.
+    expect(
+      t.getTopLeft(find.byType(RowTile).first).dy -
+          t.getBottomLeft(find.byType(Display)).dy,
+      greaterThanOrEqualTo(Gap.x42),
+    );
     await t.tap(find.text('Trends'));
     await settle(t);
     expect(find.textContaining('kcal'), findsNothing);

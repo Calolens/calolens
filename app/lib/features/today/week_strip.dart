@@ -15,12 +15,9 @@ DateTime _monday(DateTime d) => addDays(d, 1 - d.weekday);
 /// towards the goal. A tap chooses a day. A swipe chooses the same day of
 /// another week, so that the strip and the title always agree.
 class WeekStrip extends ConsumerStatefulWidget {
-  const WeekStrip(this.day, {super.key, this.goal});
+  const WeekStrip(this.day, {super.key});
 
   final DateTime day;
-
-  /// The daily goal in kcal.
-  final double? goal;
 
   static const height = 110.0;
 
@@ -105,7 +102,6 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
   Widget _week(DateTime monday) => DaysBuilder(
     from: monday,
     to: addDays(monday, 6),
-    goal: widget.goal,
     builder: (info) => Row(
       children: [
         for (var i = 0; i < 7; i++)

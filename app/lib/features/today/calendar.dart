@@ -11,28 +11,24 @@ import '../../widgets/controls.dart';
 import 'day_parts.dart';
 
 /// A month to choose a day from. One tap chooses it and closes the sheet.
-Future<DateTime?> showCalendar(
-  BuildContext context,
-  DateTime day, {
-  double? goal,
-}) => showAppSheet<DateTime>(
-  context,
-  title: context.l.chooseDay,
-  action: Builder(
-    builder: (sheet) => OutlinedButton(
-      style: smallPill,
-      onPressed: () => Navigator.pop(sheet, today),
-      child: Text(sheet.l.today),
-    ),
-  ),
-  builder: (_) => _Calendar(day, goal: goal),
-);
+Future<DateTime?> showCalendar(BuildContext context, DateTime day) =>
+    showAppSheet<DateTime>(
+      context,
+      title: context.l.chooseDay,
+      action: Builder(
+        builder: (sheet) => OutlinedButton(
+          style: smallPill,
+          onPressed: () => Navigator.pop(sheet, today),
+          child: Text(sheet.l.today),
+        ),
+      ),
+      builder: (_) => _Calendar(day),
+    );
 
 class _Calendar extends StatefulWidget {
-  const _Calendar(this.day, {required this.goal});
+  const _Calendar(this.day);
 
   final DateTime day;
-  final double? goal;
 
   @override
   State<_Calendar> createState() => _CalendarState();
@@ -129,7 +125,6 @@ class _CalendarState extends State<_Calendar> {
     return DaysBuilder(
       from: first,
       to: DateTime(first.year, first.month + 1, 0),
-      goal: widget.goal,
       builder: (info) => Column(
         children: [
           SizedBox(

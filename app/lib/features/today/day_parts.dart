@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
@@ -15,18 +17,31 @@ import '../../widgets/surfaces.dart';
 /// Today without the time.
 DateTime get today => addDays(DateTime.now(), 0);
 
-final _totalsProvider = StreamProvider.autoDispose
+final dayTotalsProvider = StreamProvider.autoDispose
     .family<Map<String, Nutrients>, (DateTime, DateTime)>(
       (ref, span) => ref.watch(diaryProvider).watchTotals(span.$1, span.$2),
     );
 
-/// The days from [from] to [to], each built with its part of the goal. The
+/// Every goal so far, the oldest first.
+final goalsProvider = StreamProvider.autoDispose<List<GoalRow>>((ref) {
+  final db = ref.watch(databaseProvider);
+  return (db.select(
+    db.goals,
+  )..orderBy([(t) => OrderingTerm.asc(t.startDay)])).watch();
+});
+
+/// The goal in force on [day]. A day older than the first goal is compared
+/// with the goal of today, as in Trends.
+GoalRow? goalOn(List<GoalRow> goals, DateTime day) =>
+    goals.where((g) => g.startDay.compareTo(dayKey(day)) <= 0).lastOrNull ??
+    goals.lastOrNull;
+
+/// The days from [from] to [to], each built with its part of its own goal. The
 /// part is null for a day without a meal.
 class DaysBuilder extends ConsumerWidget {
   const DaysBuilder({
     required this.from,
     required this.to,
-    required this.goal,
     required this.builder,
     super.key,
   });
@@ -34,27 +49,27 @@ class DaysBuilder extends ConsumerWidget {
   final DateTime from;
   final DateTime to;
 
-  /// The daily goal in kcal.
-  final double? goal;
-
   final Widget Function(DayInfo Function(DateTime)) builder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
-    final logged = ref.watch(_totalsProvider((from, to))).value ?? const {};
+    final goals = ref.watch(goalsProvider).value;
+    final totals = ref.watch(dayTotalsProvider((from, to))).value;
+    // Together, so that a glass fills only once.
+    final logged = goals == null ? null : totals;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     // Without a goal the fullest day is a full glass.
-    final full =
-        goal ??
-        [for (final n in logged.values) n.kcal].fold<double>(1, math.max);
+    final most = [for (final n in logged?.values ?? const <Nutrients>[]) n.kcal]
+        .fold<double>(1, math.max);
     return builder((d) {
-      final kcal = logged[dayKey(d)]?.kcal;
+      final kcal = logged?[dayKey(d)]?.kcal;
+      final goal = goalOn(goals ?? const [], d)?.kcal;
       final date = DateFormat('EEEE d MMMM', l.localeName).format(d);
       final name = l.day(d) == l.today ? '${l.today}, $date' : date;
       return (
-        level: kcal == null ? null : (hide ? 1 : kcal / full),
-        words: d.isAfter(today)
+        level: kcal == null ? null : (hide ? 1 : kcal / (goal ?? most)),
+        words: logged == null || d.isAfter(today)
             ? name
             : kcal == null
             ? l.dayEmpty(name)
@@ -62,7 +77,7 @@ class DaysBuilder extends ConsumerWidget {
             ? l.dayLogged(name)
             : goal == null
             ? l.dayKcal(name, fmt(kcal))
-            : l.dayKcalOf(name, fmt(kcal), fmt(goal!)),
+            : l.dayKcalOf(name, fmt(kcal), fmt(goal)),
       );
     });
   }

@@ -59,7 +59,7 @@ Future<void> showLogActions(
   );
   if (picked == null || !context.mounted) return;
   // The screens that follow log to the chosen day.
-  if (!fromDiary) ref.read(selectedDayProvider.notifier).set(now);
+  if (!fromDiary) ref.read(selectedDayProvider.notifier).today();
   if (picked is LogWay) return startLog(context, ref, to, picked);
   final r = picked as RecentFood;
   await _saveNow(context, ref, to, [
@@ -67,7 +67,16 @@ Future<void> showLogActions(
   ]);
 }
 
-/// The four ways, two by two. With large text they are four wide rows.
+/// The height of the phone between its system bars. A sheet cannot tell,
+/// because it stands between them already.
+double _roomOf(BuildContext context) {
+  final view = View.of(context), bars = view.viewPadding;
+  return MediaQuery.sizeOf(context).height -
+      (bars.top + bars.bottom) / view.devicePixelRatio;
+}
+
+/// The four ways: cards on a tall phone, and circles where cards would push
+/// the foods below the edge.
 class _Ways extends StatelessWidget {
   const _Ways({required this.onChoose});
 
@@ -75,41 +84,42 @@ class _Ways extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
-    Widget way(LogWay w, IconData icon, String label, Color color) => WayButton(
-      icon: icon,
-      label: label,
-      color: color,
-      onTap: () => onChoose(w),
-    );
-    final speak = way(LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow);
-    final photo = way(LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink);
-    final search = way(LogWay.search, AppIcons.search, l.logSearch, Hue.blue);
-    final code = way(LogWay.barcode, AppIcons.barcode, l.logBarcode, Hue.bone);
-    if (context.largeText) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Gap.x7,
-        children: [speak, photo, search, code],
-      );
-    }
+    final l = context.l, large = context.largeText;
+    final round = large || _roomOf(context) < 850;
+    final across = round && !large ? 4 : 2;
+    final ways = [
+      for (final (w, icon, label, color) in [
+        (LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow),
+        (LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink),
+        (LogWay.search, AppIcons.search, l.logSearch, Hue.blue),
+        (LogWay.barcode, AppIcons.barcode, l.logBarcode, Hue.bone),
+      ])
+        Expanded(
+          child: WayButton(
+            icon: icon,
+            label: label,
+            color: color,
+            round: round,
+            onTap: () => onChoose(w),
+          ),
+        ),
+    ];
     return Column(
-      spacing: Gap.x9,
+      spacing: round ? Gap.x13 : Gap.x9,
       children: [
-        for (final (a, b) in [(speak, photo), (search, code)])
+        for (var i = 0; i < ways.length; i += across)
           Row(
-            spacing: Gap.x9,
-            children: [
-              Expanded(child: a),
-              Expanded(child: b),
-            ],
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: round ? 0 : Gap.x9,
+            children: ways.sublist(i, i + across),
           ),
       ],
     );
   }
 }
 
-/// One way to log a meal: a coloured card with a thin icon and a short name.
+/// One way to log a meal: a coloured card with a thin icon and a short name,
+/// or a coloured circle with its name below.
 class WayButton extends StatelessWidget {
   const WayButton({
     required this.icon,
@@ -117,46 +127,60 @@ class WayButton extends StatelessWidget {
     required this.color,
     required this.onTap,
     super.key,
+    this.round = false,
   });
 
   final IconData icon;
   final String label;
   final Color color;
   final VoidCallback onTap;
+  final bool round;
 
   @override
-  Widget build(BuildContext context) {
-    final sign = Icon(icon, size: 31);
-    final name = Text(label, style: context.text.titleMedium);
-    return Semantics(
-      button: true,
-      child: Sticker(
-        color: color,
-        padding: const EdgeInsets.all(Gap.x18),
-        onTap: onTap,
-        child: context.largeText
-            ? Row(
-                spacing: Gap.x13,
-                children: [
-                  sign,
-                  Expanded(child: name),
-                ],
-              )
-            : SizedBox(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Gap.x18,
-                  children: [
-                    sign,
-                    // One line, also in the half of a narrow phone.
-                    FittedBox(fit: BoxFit.scaleDown, child: name),
-                  ],
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: round
+        ? Pressable(
+            // Rounder corners would cut into the name.
+            borderRadius: Radii.nav,
+            onTap: onTap,
+            child: Column(
+              spacing: Gap.x7,
+              children: [
+                Container(
+                  width: Gap.x55,
+                  height: Gap.x55,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 26),
                 ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: context.text.bodySmall?.copyWith(color: Hue.obsidian),
+                ),
+              ],
+            ),
+          )
+        : Sticker(
+            color: color,
+            padding: const EdgeInsets.all(Gap.x18),
+            onTap: onTap,
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Gap.x18,
+                children: [
+                  Icon(icon, size: 31),
+                  Text(label, style: context.text.titleMedium),
+                ],
               ),
-      ),
-    );
-  }
+            ),
+          ),
+  );
 }
 
 /// Breakfast, lunch, snack or dinner.
@@ -187,7 +211,11 @@ class _AddAgain extends ConsumerWidget {
     final l = context.l;
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
     // As many as fit without scrolling.
-    final rows = MediaQuery.sizeOf(context).height > 820 ? 4 : 3;
+    final rows = switch (_roomOf(context)) {
+      > 740 => 4,
+      > 660 => 3,
+      _ => 2,
+    };
     // The sheet grows when the foods arrive, in place of a jump.
     return Grow(
       duration: Motion.quick,
