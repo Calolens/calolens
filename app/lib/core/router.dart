@@ -137,6 +137,7 @@ class _Tabs extends ConsumerWidget {
   void _select(BuildContext context, WidgetRef ref, int i) {
     if (i != shell.currentIndex) {
       hideMessage(context);
+      Feel.turn();
       return shell.goBranch(i);
     }
     if (i == 0) ref.read(selectedDayProvider.notifier).today();
@@ -159,7 +160,10 @@ class _Tabs extends ConsumerWidget {
       bottomNavigationBar: NavBar(
         index: shell.currentIndex,
         onSelect: (i) => _select(context, ref, i),
-        onAdd: () => showLogActions(context, ref),
+        onAdd: () {
+          Feel.press();
+          showLogActions(context, ref);
+        },
         items: [
           (AppIcons.diary, l.diary),
           (AppIcons.trends, l.trends),

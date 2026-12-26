@@ -40,7 +40,7 @@ abstract final class AppIcons {
   static const diary = IconData(0xe34e, fontFamily: _font);
   static const trends = IconData(0xe150, fontFamily: _font);
   static const settings = IconData(0xe272, fontFamily: _font);
-  static const calendar = IconData(0xe10a, fontFamily: _font);
+  static const calendar = IconData(0xe7b4, fontFamily: _font);
   static const sunrise = IconData(0xe5b6, fontFamily: _font);
   static const sun = IconData(0xe472, fontFamily: _font);
   static const snack = IconData(0xe1c2, fontFamily: _font);

@@ -644,7 +644,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       _show(_removeCard);
       return;
     }
-    Feel.warn();
+    Feel.gone();
     if (!navigator.mounted) return;
     showMessage(
       navigator.context,

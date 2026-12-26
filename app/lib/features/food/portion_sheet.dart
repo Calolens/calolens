@@ -166,7 +166,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
   bool _step({required bool up}) {
     final next = _next(up: up);
     if (next == null) return false;
-    Feel.select();
+    Feel.step(up: up);
     _set(next);
     return true;
   }

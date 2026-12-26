@@ -92,6 +92,7 @@ class DayBars extends StatelessWidget {
           picked: picked,
           valueWords: valueWords,
           at: (dx) => (dx / cell).floor().clamp(0, n - 1),
+          level: (i) => (values[i] ?? 0) / top,
           onPick: onPick,
           child: SizedBox(
             height: _height + 31,
@@ -456,6 +457,7 @@ class WeightLine extends StatelessWidget {
             }
             return best;
           },
+          level: (i) => (all[i] - floor) / span,
           onPick: onPick,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -551,6 +553,7 @@ class _Touch extends StatelessWidget {
     required this.picked,
     required this.valueWords,
     required this.at,
+    required this.level,
     required this.onPick,
     required this.child,
   });
@@ -562,12 +565,15 @@ class _Touch extends StatelessWidget {
 
   /// The entry under a distance from the left.
   final int Function(double) at;
+
+  /// How high an entry stands, from 0 to 1. A finger feels it.
+  final double Function(int) level;
   final ValueChanged<int?> onPick;
   final Widget child;
 
   void _to(int? i) {
     if (i == picked) return;
-    Feel.select();
+    i == null ? Feel.select() : Feel.level(level(i));
     onPick(i);
   }
 

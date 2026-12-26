@@ -323,7 +323,7 @@ class AmountStepper extends StatelessWidget {
     bool step(bool up) {
       final next = stepAmount(quantity, unit, up: up);
       if (next == quantity || !onChanged(next)) return false;
-      Feel.select();
+      Feel.step(up: up);
       return true;
     }
 
@@ -404,6 +404,12 @@ class _HoldButtonState extends State<HoldButton> {
     _timer = null;
   }
 
+  void _step() {
+    if (widget.onStep()) return;
+    _stop();
+    Feel.end();
+  }
+
   @override
   void dispose() {
     _stop();
@@ -416,7 +422,7 @@ class _HoldButtonState extends State<HoldButton> {
         ? null
         : (_) => _timer = Timer.periodic(
             const Duration(milliseconds: 110),
-            (_) => widget.onStep() ? null : _stop(),
+            (_) => _step(),
           ),
     onLongPressEnd: (_) => _stop(),
     onLongPressCancel: _stop,
@@ -426,7 +432,7 @@ class _HoldButtonState extends State<HoldButton> {
       enabled: widget.enabled,
       label: widget.label,
       child: _Tap(
-        onTap: widget.enabled ? widget.onStep : null,
+        onTap: widget.enabled ? _step : null,
         minSize: math.max(CircleButton.area, widget.size),
         child: Container(
           width: widget.size,

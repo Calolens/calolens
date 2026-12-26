@@ -180,6 +180,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   /// Counts the failures of an [action] that can be tried again.
   void _tell(_Trouble trouble, [Object? action]) {
     if (!mounted) return;
+    Feel.stop();
     setState(() {
       _count(action);
       _work = null;
@@ -235,6 +236,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     }
     if (found.isEmpty) return _tell(_Trouble.noMatch);
     if (!mounted) return;
+    Feel.found();
     setState(() {
       _work = null;
       _suggestions = found;
@@ -300,9 +302,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) return _tell(_Trouble.noFood);
       _settled = true;
+      Feel.found();
       context.pushReplacement('/review', extra: draft);
     } on Object catch (e) {
       if (mounted) {
+        Feel.stop();
         setState(() {
           _work = null;
           _error = e;

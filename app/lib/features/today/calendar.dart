@@ -108,7 +108,10 @@ class _CalendarState extends State<_Calendar> {
                 child: PageView.builder(
                   controller: _pages,
                   reverse: true,
-                  onPageChanged: (p) => setState(() => _page = p),
+                  onPageChanged: (p) {
+                    Feel.select();
+                    setState(() => _page = p);
+                  },
                   itemBuilder: (_, page) =>
                       _month(DateTime(today.year, today.month - page)),
                 ),

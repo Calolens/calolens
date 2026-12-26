@@ -61,7 +61,7 @@ ICONS = {
     "diary": "notebook",
     "trends": "chart-bar",
     "settings": "gear-six",
-    "calendar": "calendar-blank",
+    "calendar": "calendar-dots",
     "sunrise": "sun-horizon",
     "sun": "sun",
     "snack": "coffee",

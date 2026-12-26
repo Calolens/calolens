@@ -73,7 +73,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
       _picked = null;
     });
     diary.deleteWeight(row.day);
-    Feel.warn();
+    Feel.gone();
     showMessage(
       context,
       l.weightDeleted,
@@ -284,7 +284,7 @@ class _EntryState extends State<_Entry> {
   void _save() {
     final kg = _kg;
     if (!_possible(kg)) {
-      Feel.warn();
+      Feel.stop();
       setState(() => _wrong = true);
       return;
     }

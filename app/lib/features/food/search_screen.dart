@@ -178,7 +178,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   /// Adds with the usual amount, or takes the food out again.
   void _toggle(Food f, Portion p, FatLevel? fat) {
-    Feel.add();
+    _chosen.containsKey(f.id) ? Feel.takeOut() : Feel.add();
     final had = _chosen[f.id];
     setState(() {
       if (had == null) {
@@ -252,7 +252,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   /// Back closes the tray. Without a place for the foods it empties it first.
   void _back() {
     if (_tray != null) return setState(() => _tray = null);
-    Feel.warn();
+    Feel.gone();
     _empty({..._chosen});
   }
 

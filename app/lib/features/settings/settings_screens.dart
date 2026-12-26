@@ -268,7 +268,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     final runs = await db.select(db.aiRuns).get();
     final corrections = await db.select(db.corrections).get();
     await ref.read(aiLogProvider).clear();
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,

@@ -224,7 +224,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
         code == _seen &&
         (_code.text == code || _field.hasFocus && _code.text.isNotEmpty);
     if (_busy || known || !(ModalRoute.isCurrentOf(context) ?? true)) return;
-    Feel.add();
+    Feel.found();
     _code.text = code;
     _find();
   }
@@ -259,6 +259,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
       problem = const LookupException(LookupProblem.unavailable);
     }
     if (!mounted || leftPage(this)) return;
+    if (problem != null) Feel.stop();
     setState(() {
       _busy = false;
       _found = food;

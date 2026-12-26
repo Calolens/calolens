@@ -278,7 +278,7 @@ Confetti chips in the three sticker colours fall once, in under a second, and co
 - A white glass with a 1px carbon border and 9px corners that fills with carbon from the bottom towards the goal. In the week it is 24 by 35px, in the calendar a 13px dot. Empty means that nothing was logged; an empty dot has a Slate border, so that the logged days stand out. A day still to come has an Ash border in the week, no dot in the calendar, and does not answer a tap
 - The chosen day is a carbon cell with 9px corners and white text. Today has a thin carbon line around its number
 - The week runs from Monday to Sunday above the number of the day. A swipe goes to the same day of another week, never past today, so the week and the title always agree
-- The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
+- The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. It opens from a Round Button whose sign is a calendar page with dots for the days. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
 - A screen reader hears the day and its amount, such as "Friday 25 December, 1,979 of 2,000 kcal"
 
 ### Charts
@@ -346,6 +346,31 @@ Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the conf
 - **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In the list of providers each sits on a 42px white circle with a 1px carbon border, and the one in use carries a small check
 - **Weight.** The scales stand before the weight in Trends, as they do where it is typed in. Charts carry no icons: their bars and lines are the picture
 - **Not too many.** One icon in a row, before the words. No icon on running text, on headings of a section or on choices inside Segments and chips. With large text, and in narrow rows on a phone under 350px (`context.wide`), the icon goes before a word breaks
+
+## Touch
+
+The app also answers the hand. `Feel` has one pattern for each kind of action, made of short notes with their own pitch: a deep thud, a low tick, a click, a high tick, and two that slide up or down. The same action feels the same everywhere, so that it can be told apart without looking. Three rules make the patterns a family: **up is higher than down, good news rises, and what goes away falls.**
+
+| Pattern | When | How it feels |
+|---|---|---|
+| `turn`, `press` | Another tab; the Log button | A faint high tick; a soft click |
+| `select` | A chip, a switch, a day, a month, the next photo | One high tick |
+| `step`, `end` | An amount goes up or down; it can go no further | High for more, low for less; one deep thud |
+| `level` | A finger on a chart | Low and soft for a low day, high and strong for a high one |
+| `add`, `takeOut` | A food goes into the meal, or out before it is saved | A click; a low tick |
+| `armed` | A swipe has gone far enough to delete | A firm click |
+| `listen`, `heard` | The microphone starts; it stops | Low then high; high then low |
+| `found` | The foods of a photo or of speech, a barcode | Two quick high ticks |
+| `success` | Something is saved | Low, then a full click |
+| `gone`, `back` | Deleted; undone | A slide down; a slide up |
+| `stop` | Something failed, or a field needs attention | A click and a low knock |
+| `cheer` | The confetti falls | A patter of six light notes, one time |
+| `land`, `open` | The opening: a dot lands; the lens opens | Three soft notes, each higher; a faint slide up |
+
+- Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read
+- One pattern at a time, and never one that repeats while the app waits
+- The feedback only repeats what the page shows or says. Nothing is told by touch alone
+- The phone's setting for touch feedback decides whether there is any. A phone whose motor does not know the notes uses its own feedback for the same kind of action, and leaves out the opening and the confetti
 
 ## Layout
 

@@ -68,15 +68,16 @@ class _Days extends ConsumerWidget {
     )) {
       return;
     }
-    var text = l.photosDeleted;
+    var text = l.photosDeleted, feel = Feel.gone;
     try {
       await ref
           .read(diaryProvider)
           .deletePhotos(photosIn(ref.read(appDirProvider)));
     } on Object {
       text = l.photosNotDeleted;
+      feel = Feel.stop;
     }
-    Feel.warn();
+    feel();
     if (context.mounted) showMessage(context, text);
   }
 
@@ -322,9 +323,10 @@ class _PhotoScreenOfState extends ConsumerState<PhotoScreenOf> {
     } on Object {
       if (!mounted) return;
       setState(() => _deleted = false);
+      Feel.stop();
       return showMessage(context, l.photoNotDeleted);
     }
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,
@@ -379,7 +381,10 @@ class _PhotoScreenOfState extends ConsumerState<PhotoScreenOf> {
       body: PageView.builder(
         controller: _pages,
         itemCount: all.length,
-        onPageChanged: (i) => setState(() => _at = i),
+        onPageChanged: (i) {
+          Feel.select();
+          setState(() => _at = i);
+        },
         itemBuilder: (_, i) => _Photo(all[i]),
       ),
     );

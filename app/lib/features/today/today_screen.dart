@@ -406,7 +406,7 @@ class _MealRow extends ConsumerWidget {
 
   void _delete(BuildContext context, WidgetRef ref) {
     ref.read(diaryProvider).delete(meal.row.id);
-    Feel.warn();
+    Feel.gone();
     _tell(context, ref, context.l.mealDeleted);
   }
 
@@ -447,7 +447,7 @@ class _MealRow extends ConsumerWidget {
       onRemove: () {
         if (meal.entries.length == 1) return _delete(context, ref);
         _change(ref, e, null);
-        Feel.warn();
+        Feel.gone();
         _tell(context, ref, l.removed(e.foodName));
       },
     );

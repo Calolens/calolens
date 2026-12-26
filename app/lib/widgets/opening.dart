@@ -80,6 +80,15 @@ class _OpeningState extends State<Opening> with SingleTickerProviderStateMixin {
     // A hop does not hold up the app: it comes down at once.
     if (_step == _Step.hop && widget.ready) passed *= 3;
     final at = _at.value + passed.inMicroseconds / _step.length.inMicroseconds;
+    if (_step == _Step.enter) {
+      for (var i = 0; i < 3; i++) {
+        final landed = _Mark.lands(i);
+        if (_at.value < landed && at >= landed) Feel.land(i);
+      }
+    }
+    if (_step == _Step.lens && _at.value < _gathered && at >= _gathered) {
+      Feel.open();
+    }
     if (at < 1) {
       _at.value = at;
       return;
@@ -183,6 +192,9 @@ class _Mark extends StatelessWidget {
   final double enter;
   final double hop;
   final double gather;
+
+  /// When a dot first touches the ground, as a part of [enter].
+  static double lands(int i) => i * 0.12 + 0.5 / 2.75;
 
   static double _part(double t, double from, double to) =>
       ((t - from) / (to - from)).clamp(0.0, 1.0);

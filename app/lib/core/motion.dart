@@ -1,5 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
+export 'feel.dart';
 
 /// How long things move. Every animation in the app uses one of these.
 abstract final class Motion {
@@ -32,20 +33,4 @@ abstract final class Motion {
   /// No time at all when the phone asks for less motion.
   static Duration of(BuildContext context, Duration d) =>
       MediaQuery.disableAnimationsOf(context) ? Duration.zero : d;
-}
-
-/// The same touch feedback for the same kind of action, and none for plain
-/// navigation. Android decides how each one feels.
-abstract final class Feel {
-  /// A value changed: a chip, a switch, one step of an amount.
-  static void select() => HapticFeedback.selectionClick().ignore();
-
-  /// Something was added, or a recording started or stopped.
-  static void add() => HapticFeedback.lightImpact().ignore();
-
-  /// Something was saved.
-  static void success() => HapticFeedback.successNotification().ignore();
-
-  /// Something was deleted, or needs attention.
-  static void warn() => HapticFeedback.warningNotification().ignore();
 }

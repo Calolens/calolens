@@ -156,7 +156,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       );
     }
     if (done != null) Feel.success();
-    if (problem != null) Feel.warn();
+    if (problem != null) Feel.stop();
     setState(() {
       _busy = false;
       _done = done;

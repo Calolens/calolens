@@ -244,7 +244,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final gap = _needed.where((e) => e.own == null).firstOrNull;
     if (gap != null) {
       setState(() => _asked = true);
-      Feel.warn();
+      Feel.stop();
       gap.focus.requestFocus();
       return;
     }
@@ -344,7 +344,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         db.settings,
       )..where((t) => t.key.equals(_detailsKey))).go();
     });
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,
@@ -665,7 +665,7 @@ class _NumberRow extends StatelessWidget {
     final style = context.text.headlineSmall;
     bool step(bool up) {
       if (!entry.move(up: up)) return false;
-      Feel.select();
+      Feel.step(up: up);
       onChanged();
       return true;
     }

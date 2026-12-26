@@ -65,7 +65,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   }
 
   void _enter(AnimationStatus s) {
-    if (s.isCompleted && !_arrived) setState(() => _arrived = true);
+    if (!s.isCompleted || _arrived) return;
+    setState(() => _arrived = true);
+    // Together with the confetti, which stays away for less motion.
+    if (!MediaQuery.disableAnimationsOf(context)) Feel.cheer();
   }
 
   Future<void> _load() async {

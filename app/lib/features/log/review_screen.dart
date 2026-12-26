@@ -78,7 +78,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final at = _draft.items.indexWhere((i) => i.key == item.key);
     if (at < 0) return;
     _items([..._draft.items]..removeAt(at));
-    Feel.warn();
+    Feel.gone();
     showMessage(
       context,
       context.l.removed(item.food?.title ?? item.heard),
@@ -150,7 +150,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (_settled) return;
     final l = context.l, blocked = _blocked();
     if (blocked != null) {
-      Feel.warn();
+      Feel.stop();
       SemanticsService.sendAnnouncement(
         View.of(context),
         blocked,
@@ -206,7 +206,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       }
       if (!mounted) return;
       setState(() => _settled = false);
-      Feel.warn();
+      Feel.stop();
       return showMessage(context, l.saveFailed);
     }
     Feel.success();
@@ -260,9 +260,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     } on Object {
       if (!mounted) return;
       setState(() => _settled = false);
+      Feel.stop();
       return showMessage(context, l.mealNotDeleted);
     }
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     showMessage(
       context,

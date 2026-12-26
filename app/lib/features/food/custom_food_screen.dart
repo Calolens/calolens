@@ -294,11 +294,11 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     setState(() => _tried = true);
     final n = _per100g, clash = _clash;
     if (_name.text.trim().isEmpty) {
-      Feel.warn();
+      Feel.stop();
       return _nameFocus.requestFocus();
     }
     if (n == null) {
-      Feel.warn();
+      Feel.stop();
       return _kcalFocus.requestFocus();
     }
     for (final (c, focus) in [
@@ -309,7 +309,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       (_fiber, _fiberFocus),
     ]) {
       if (!_isWrong(c)) continue;
-      Feel.warn();
+      Feel.stop();
       setState(() {
         if (c != _grams) {
           _macrosOpen = true;
@@ -324,7 +324,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       return;
     }
     if (clash != null && clash != _Clash.macrosDiffer) {
-      Feel.warn();
+      Feel.stop();
       final box = _clashKey.currentContext;
       if (box != null) {
         await Scrollable.ensureVisible(
@@ -361,7 +361,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     final changed = ref.read(ownFoodsChangedProvider.notifier);
     await foods.archive(food.id);
     changed.tell(food.id);
-    Feel.warn();
+    Feel.gone();
     if (!mounted) return;
     _changed = false;
     showMessage(

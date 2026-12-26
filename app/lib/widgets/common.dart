@@ -646,6 +646,7 @@ class _MessageActionState extends State<SnackBarAction> {
     if (_used) return;
     _used = true;
     widget.onPressed();
+    Feel.back();
     ScaffoldMessenger.of(context)
         .hideCurrentSnackBar(reason: SnackBarClosedReason.action);
   }
