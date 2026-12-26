@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # To fill the caches again after someone deleted them.
+  workflow_dispatch:
   # The release workflow runs the tests too.
   workflow_call:
 
@@ -19,11 +21,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install Flutter
+      # The short checks come first, so that a mistake shows early.
+      - name: Food database builder
+        working-directory: tools/food_db_builder
         run: |
-          git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+          python3 -m pip install -r requirements.txt pytest
+          python3 -m pytest -q
+      - uses: ./.github/actions/setup
+        id: setup
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed app/lib app/test packages
       - run: flutter analyze
@@ -34,11 +39,11 @@ jobs:
       - run: flutter precache --universal
       - run: flutter test
         working-directory: app
-      - name: Food database builder
-        working-directory: tools/food_db_builder
-        run: |
-          python3 -m pip install -r requirements.txt pytest
-          python3 -m pytest -q
+      - if: steps.setup.outputs.found != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .dart_tool/hooks_runner
+          key: ${{ steps.setup.outputs.key }}
 
   android:
     # The release workflow builds its own APKs.
@@ -47,14 +52,59 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: 21
-      - name: Install Flutter
+          fetch-depth: 2
+      # The job itself always runs, so that a required check always reports.
+      - name: Does this change need a build here?
+        id: need
         run: |
-          git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # The first parent is the branch this will be merged into.
+            # Without --no-renames, a file moved out of the app shows only its new place.
+            files=$(git diff --no-renames --name-only HEAD^1 HEAD)
+            # Not every .md file: the ones in prompts/ are part of the app.
+            if ! grep -qvE '^(docs/|[^/]+\.md$)' <<< "$files"; then
+              echo "::notice::Only documents changed"
+              build=false
+            fi
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup
+        id: setup
+        if: steps.need.outputs.build == 'true'
+        with:
+          android: true
       # Debug signed, to prove that the app builds. See release.yml for releases.
-      - run: flutter build apk --release --target-platform android-arm64
+      - name: Build
+        if: steps.need.outputs.build == 'true'
         working-directory: app
+        env:
+          FOUND: ${{ steps.setup.outputs.found }}
+        run: |
+          if [ "$FOUND" = true ]; then
+            flutter build apk --release --target-platform android-arm64
+          else
+            # This run saves its work, so it builds all that release.yml builds.
+            # With less, later builds would find a part and never save the rest.
+            flutter build apk --release
+            flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
+          fi
+          android/gradlew -p android --stop
+      # Packing needs a few GB, and the disk of the machine is nearly full by now.
+      - name: Make room for saving
+        if: steps.need.outputs.build == 'true' && steps.setup.outputs.found != 'true'
+        run: |
+          df -h /
+          rm -rf app/build
+          df -h /
+          du -sh ~/.gradle/caches .dart_tool/hooks_runner
+      # Only this job saves, and it never sees the signing key.
+      - if: steps.need.outputs.build == 'true' && steps.setup.outputs.found != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            .dart_tool/hooks_runner
+          key: ${{ steps.setup.outputs.key }}

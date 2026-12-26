@@ -1,0 +1,81 @@
+# What every job needs: Flutter, and what earlier runs have already built.
+#
+# Downloads, compiled plugin code and Gradle's build cache are kept. The Dart
+# code is always compiled from the checked out source, and build folders are
+# never kept, because they can hold signed files. See docs/releasing.md.
+name: Setup
+description: Installs Flutter and brings back what earlier runs have built
+inputs:
+  android:
+    description: Also prepare Java and Gradle
+    default: "false"
+  older:
+    description: Without an exact match, start from the newest older Android build. Not for a job that saves, or what is kept would grow with every change.
+    default: "false"
+outputs:
+  key:
+    description: The name to save under
+    value: ${{ steps.key.outputs.key }}
+  found:
+    description: True when everything was already there, so nothing needs saving
+    value: ${{ steps.android.outputs.cache-hit || steps.tests.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - name: Install Flutter
+      shell: bash
+      run: |
+        git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+        echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+    # A new key, and so a new save, only when packages, Android files or this
+    # file, with the Flutter version, change.
+    - id: key
+      shell: bash
+      env:
+        KIND: ${{ inputs.android == 'true' && 'android' || 'tests' }}
+        FILES: ${{ hashFiles('pubspec.lock', 'pubspec.yaml', 'app/android/**', '.github/actions/setup/action.yml') }}
+      run: |
+        echo "kind=$KIND-${ImageOS:-linux}-" >> "$GITHUB_OUTPUT"
+        echo "key=$KIND-${ImageOS:-linux}-$FILES" >> "$GITHUB_OUTPUT"
+    - id: tests
+      if: inputs.android != 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: .dart_tool/hooks_runner
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ steps.key.outputs.kind }}
+    - id: android
+      if: inputs.android == 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+          .dart_tool/hooks_runner
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ inputs.older == 'true' && steps.key.outputs.kind || '' }}
+    - if: inputs.android == 'true'
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 21
+    # A build machine was once shut down in the middle of a build. The likely
+    # reason is memory: app/android/gradle.properties lets Gradle take 8 GB, and
+    # machines for private repositories have no more than that. These settings
+    # in the home folder win over the ones of the project.
+    - name: Fit Gradle to this machine
+      if: inputs.android == 'true'
+      shell: bash
+      run: |
+        nproc
+        free -m
+        heap=3G
+        if [ "$(awk '/^MemTotal/ {print int($2 / 1024)}' /proc/meminfo)" -gt 12000 ]; then heap=6G; fi
+        mkdir -p ~/.gradle
+        {
+          echo "org.gradle.jvmargs=-Xmx$heap -XX:MaxMetaspaceSize=1G"
+          echo "org.gradle.workers.max=$(nproc)"
+          echo 'org.gradle.caching=true'
+          echo 'kotlin.compiler.execution.strategy=in-process'
+        } >> ~/.gradle/gradle.properties
