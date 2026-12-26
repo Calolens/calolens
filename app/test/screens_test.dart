@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -22,6 +23,7 @@ import 'package:calolens/widgets/choice_row.dart';
 import 'package:calolens/widgets/common.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:calolens/widgets/nav_bar.dart';
+import 'package:calolens/widgets/signed_line.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -65,6 +67,34 @@ Future<T> finish<T>(WidgetTester t, Future<T> work) async {
   expect(done, isTrue, reason: 'The database did not answer.');
   return work;
 }
+
+/// Keeps every reply back until [gate] opens.
+class _SlowAi extends FakeAi {
+  _SlowAi(super.replies);
+
+  final gate = Completer<void>();
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? stream,
+    Future<void>? cancel,
+  ) async {
+    await gate.future;
+    return super.fetch(options, stream, cancel);
+  }
+}
+
+Object _chat(String content) => {
+  'model': 'sarvam-105b',
+  'choices': [
+    {
+      'message': {'role': 'assistant', 'content': content},
+      'finish_reason': 'stop',
+    },
+  ],
+  'usage': {'prompt_tokens': 1, 'completion_tokens': 1},
+};
 
 /// A file as if the user had picked it.
 final class _File extends PlatformFile {
@@ -432,6 +462,15 @@ void main() {
     doubts: {Doubt.amount},
   );
 
+  /// Nothing in the foods table fits.
+  DraftItem unknown() => DraftItem(
+    key: 'n',
+    heard: 'flurb',
+    portion: Portion.resolve(1, PortionUnit.katori, const []),
+    origin: Origin.text,
+    basis: PortionBasis.typedOrSpoken,
+  );
+
   Future<void> review(WidgetTester t, MealDraft draft) async {
     GoRouter.of(t.element(find.byType(Scaffold).last))
         .push('/review', extra: draft)
@@ -508,26 +547,42 @@ void main() {
     expect(await meals(), 1);
     await empty();
     await t.tap(find.text('Delete meal'));
+    // The button stays the same while the page leaves.
+    await t.pump();
+    expect(find.text('Delete meal'), findsOneWidget);
+    expect(find.text('Save meal'), findsNothing);
     await settle(t);
     expect(await meals(), 0);
     await stop(t);
   });
 
-  testWidgets('a failed summary can be tried again, and an estimate is told', (
-    t,
-  ) async {
+  Future<void> startWithAi(WidgetTester t, FakeAi http) async {
     await start(
       t,
       settings: const AppSettings(onboarded: true, providerId: 'sarvam'),
-      http: FakeAi({
-        'v2/chat/completions': [429],
-      }),
+      http: http,
     );
     await finish(
       t,
       ProviderScope.containerOf(t.element(find.byType(CaloLensApp)))
           .read(providerSetupsProvider.notifier)
           .save(AiVendor.sarvam, apiKey: 'k', consent: true),
+    );
+  }
+
+  Future<void> open(WidgetTester t, String path) async {
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push(path).ignore();
+    await settle(t);
+  }
+
+  testWidgets('a failed summary can be tried again, and an estimate is told', (
+    t,
+  ) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/chat/completions': [429],
+      }),
     );
     await addLunch(t, 0, 500);
     final router = GoRouter.of(t.element(find.byType(Scaffold).last));
@@ -543,23 +598,229 @@ void main() {
       hasLength(greaterThan(before)),
     );
     expect(again, findsOneWidget);
+    final twice = find.textContaining('Tried 2 times.');
+    expect(twice, findsOneWidget);
 
-    await review(
-      t,
-      lunch([
-        DraftItem(
-          key: 'n',
-          heard: 'flurb',
-          portion: Portion.resolve(1, PortionUnit.katori, const []),
-          origin: Origin.text,
-          basis: PortionBasis.typedOrSpoken,
-        ),
-      ]),
-    );
+    await review(t, lunch([unknown()]));
+    expect(twice, findsNothing);
     await t.tap(find.textContaining('for an estimate'));
     await settle(t);
     expect(find.text('Sent to Sarvam AI with your key'), findsOneWidget);
     expect(find.text('Worked out on this phone'), findsNothing);
+    expect(twice, findsNothing);
+    await t.tap(find.textContaining('for an estimate'));
+    await settle(t);
+    expect(twice, findsOneWidget);
+    expect(find.text('Open AI settings'), findsNothing);
+    await stop(t);
+  });
+
+  testWidgets('a summary with a wrong number is not lost without a word', (
+    t,
+  ) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/chat/completions': [_chat('It gave you 999 kcal.')],
+      }),
+    );
+    await addLunch(t, 0, 500);
+    await open(t, '/saved/lunch-0');
+    await see(t, find.text('Try again'));
+    expect(find.textContaining('No summary this time.'), findsOneWidget);
+    expect(find.textContaining('999'), findsNothing);
+    await stop(t);
+  });
+
+  testWidgets('a late estimate waits until the page is open again', (t) async {
+    final ai = _SlowAi({
+      'v2/chat/completions': [
+        _chat(
+          '{"description":"x","known":true,"typical_serving_g":100,'
+          '"protein_g":5,"carbs_g":20,"fat_g":5,"fiber_g":null,"kcal":145}',
+        ),
+      ],
+    });
+    await startWithAi(t, ai);
+    await review(t, lunch([unknown()]));
+    await t.tap(find.textContaining('for an estimate'));
+    await t.pump();
+    await t.tap(find.text('Search for it'));
+    await settle(t);
+    ai.gate.complete();
+    await settle(t);
+    expect(find.text('New food'), findsNothing);
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(find.textContaining('for an estimate'), findsNothing);
+
+    // Leaving the form keeps the estimate, so it is asked only once.
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.text('Check the estimate'));
+      await settle(t);
+      expect(find.text('New food'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await settle(t);
+    }
+    expect(ai.calls, 1);
+    await stop(t);
+  });
+
+  testWidgets('a refused key leads from the estimate to the AI settings', (
+    t,
+  ) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/chat/completions': [402],
+      }),
+    );
+    await review(t, lunch([unknown()]));
+    await t.tap(find.textContaining('for an estimate'));
+    await settle(t);
+    expect(find.textContaining('out of credit'), findsOneWidget);
+    await t.tap(find.text('Open AI settings'));
+    await settle(t);
+    expect(find.text('Check your meal'), findsNothing);
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(find.textContaining('out of credit'), findsNothing);
+    expect(find.textContaining('for an estimate'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a growing question does not cover what is below it', (t) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/chat/completions': [429],
+      }),
+    );
+    await review(t, lunch([unknown()]));
+    await t.tap(find.textContaining('for an estimate'));
+    final problem = find.byType(ProblemLine);
+    for (var i = 0; i < 100 && problem.evaluate().isEmpty; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await t.pump(const Duration(milliseconds: 5));
+    }
+    final deck = find.byType(QuestionDeck);
+    final clip = find.descendant(of: deck, matching: find.byType(ClipRect));
+    final size = t.getSize(deck);
+    final seen = t.widget<ClipRect>(clip.first).clipper!.getClip(size);
+    expect(
+      t.getBottomLeft(find.text('Remove')).dy,
+      greaterThan(t.getBottomLeft(deck).dy),
+    );
+    expect(seen.bottom, size.height);
+    // The note before leaves over the edge of the phone.
+    expect(seen.left, lessThan(-360));
+    await stop(t);
+  });
+
+  testWidgets('a small meal has a range that says something', (t) async {
+    await start(t);
+    for (final (grams, text) in [
+      (40.0, 'Likely 130 to 190, with'),
+      (5.0, 'Likely 16 to 24, with'),
+      (4.0, 'Likely 10 to 20, with'),
+      (1.0, 'Likely 3 to 5, with'),
+      (0.25, 'With 0'),
+    ]) {
+      await review(
+        t,
+        lunch([
+          guessed().withPortion(
+            Portion(quantity: 1, unit: PortionUnit.bowl, grams: grams),
+          ),
+        ]),
+      );
+      expect(find.textContaining(text), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await settle(t);
+    }
+    await stop(t);
+  });
+
+  testWidgets('the nutrients of a portion have one size of text', (t) async {
+    await start(t, textScale: 1.6, size: const Size(320, 640));
+    await review(t, lunch([guessed()]));
+    await see(t, find.text('Other'));
+    await t.tap(find.text('Other'));
+    await settle(t);
+    double size(String s) => t.widget<Text>(find.text(s).last).style!.fontSize!;
+    expect({size('Protein'), size('Carbs'), size('Fat')}, hasLength(1));
+    expect({size('2.4 g'), size('20 g'), size('8 g')}, hasLength(1));
+    expect(
+      t.getTopLeft(find.text('Protein')).dy,
+      t.getTopLeft(find.text('Fat')).dy,
+    );
+    expect(t.takeException(), isNull);
+    await stop(t);
+  });
+
+  testWidgets('the confetti does not fall again after a scroll', (t) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/chat/completions': [429],
+      }),
+    );
+    t.view.physicalSize = const Size(320, 480);
+    t.platformDispatcher.textScaleFactorTestValue = 1.6;
+    await addLunch(t, 0, 500);
+    await open(t, '/saved/lunch-0');
+    final title = t.element(find.text('Meal saved'));
+    for (var i = 0; i < 2; i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+      await settle(t);
+    }
+    expect(title.mounted, isTrue);
+    await stop(t);
+  });
+
+  testWidgets('changes to a saved meal are told, and can be undone', (t) async {
+    await start(t);
+    await addLunch(t, 0, 500);
+    final diary = DiaryRepository(db);
+    await finish(t, diary.setSummary('lunch-0', 'A good lunch.'));
+    Future<(double, String?)> stored() async {
+      final m = (await finish(t, diary.meal('lunch-0')))!;
+      return (m.total.kcal, m.row.summary);
+    }
+
+    // A food that was removed and brought back is no change.
+    for (final leave in [
+      () => t.binding.handlePopRoute(),
+      () => t.tap(find.text('Save meal')),
+    ]) {
+      await open(t, '/meal/lunch-0');
+      await t.drag(find.text('Lunch of day 0'), const Offset(-300, 0));
+      await settle(t);
+      await t.tap(find.text('Undo'));
+      await settle(t);
+      await leave();
+      await settle(t);
+      expect(find.text('Edit meal'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(await stored(), (500, 'A good lunch.'));
+    }
+
+    await open(t, '/meal/lunch-0');
+    await t.tap(find.text('Lunch of day 0'));
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^More ')));
+    await settle(t);
+    await t.tap(find.text('Done'));
+    await settle(t);
+    await t.tap(find.text('Save meal'));
+    await settle(t);
+    expect(find.text('Meal changed'), findsOneWidget);
+    expect(await stored(), (750, null));
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await stored(), (500, 'A good lunch.'));
     await stop(t);
   });
 
@@ -1790,6 +2051,9 @@ void main() {
     await settle(t);
     expect(find.text('1,500 kcal left'), findsOneWidget);
     expect(find.text('Set a daily goal'), findsNothing);
+    await open(t, '/saved/lunch-3');
+    expect(find.text('1,500 kcal left'), findsOneWidget);
+    expect(find.text('Goal 2,000'), findsOneWidget);
     await stop(t);
   });
 

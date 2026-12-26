@@ -164,11 +164,16 @@ class DiaryRepository {
         },
       );
 
-  /// The goal in force on [day], if any.
+  /// The goal in force on [day]. A day before the first goal is compared with
+  /// the newest one.
   Stream<GoalRow?> watchGoal(DateTime day) =>
       (_db.select(_db.goals)
-            ..where((t) => t.startDay.isSmallerOrEqualValue(dayKey(day)))
-            ..orderBy([(t) => OrderingTerm.desc(t.startDay)])
+            ..orderBy([
+              (t) => OrderingTerm.desc(
+                t.startDay.isSmallerOrEqualValue(dayKey(day)),
+              ),
+              (t) => OrderingTerm.desc(t.startDay),
+            ])
             ..limit(1))
           .watchSingleOrNull();
 

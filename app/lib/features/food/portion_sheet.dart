@@ -507,47 +507,60 @@ class _Macros extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return Row(
-      spacing: Gap.x9,
-      children: [
-        for (final (name, value, color) in [
-          (l.protein, n.protein, Hue.protein),
-          (l.carbs, n.carbs, Hue.carbs),
-          (l.fatName, n.fat, Hue.fat),
-        ])
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: MergeSemantics(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      spacing: Gap.x7,
-                      children: [
-                        Container(
-                          width: 11,
-                          height: 11,
-                          decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
-                            border: const Border.fromBorderSide(hairline),
+    final all = [
+      (l.protein, '${fmtGrams(n.protein)} g', Hue.protein),
+      (l.carbs, '${fmtGrams(n.carbs)} g', Hue.carbs),
+      (l.fatName, '${fmtGrams(n.fat)} g', Hue.fat),
+    ];
+    const dot = Gap.x11;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final room = (box.maxWidth - 2 * Gap.x9) / 3;
+        // The three keep one size.
+        TextStyle fit(Iterable<String> texts, TextStyle style, double room) =>
+            style.apply(fontSizeFactor: sharedFit(context, texts, style, room));
+        final names = fit(
+          all.map((m) => m.$1),
+          context.text.bodySmall!,
+          room - dot - Gap.x7,
+        );
+        final values = fit(
+          all.map((m) => m.$2),
+          context.text.titleMedium!,
+          room,
+        );
+        return Row(
+          spacing: Gap.x9,
+          children: [
+            for (final (name, value, color) in all)
+              Expanded(
+                child: MergeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        spacing: Gap.x7,
+                        children: [
+                          Container(
+                            width: dot,
+                            height: dot,
+                            decoration: BoxDecoration(
+                              color: color,
+                              shape: BoxShape.circle,
+                              border: const Border.fromBorderSide(hairline),
+                            ),
                           ),
-                        ),
-                        Text(name, style: context.text.bodySmall),
-                      ],
-                    ),
-                    Text(
-                      '${fmtGrams(value)} g',
-                      style: context.text.titleMedium,
-                    ),
-                  ],
+                          Text(name, style: names),
+                        ],
+                      ),
+                      Text(value, maxLines: 1, style: values),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 }

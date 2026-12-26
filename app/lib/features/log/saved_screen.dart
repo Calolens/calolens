@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:ai_core/ai_core.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
@@ -41,6 +40,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   var _voice = _Voice.off;
   Object? _voiceError;
 
+  /// How often each failed in a row.
+  int _noSummary = 0, _noVoice = 0;
+
   /// The page has arrived. Flutter shows a still picture of it until then, so
   /// the confetti and the numbers wait.
   bool _arrived = false;
@@ -75,7 +77,11 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   Future<void> _write() async {
     setState(() => _summary = null);
     final s = await ref.read(summariesProvider).write(context.l, _meal!);
-    if (mounted) setState(() => _summary = s);
+    if (!mounted) return;
+    setState(() {
+      _summary = s;
+      _noSummary = s.error == null ? 0 : _noSummary + 1;
+    });
   }
 
   /// The page has no way to take the meal back, so the message does.
@@ -127,8 +133,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         });
         await player.play(BytesSource(wav, mimeType: 'audio/wav'));
         next = _Voice.playing;
+        _noVoice = 0;
       }
     } on Exception catch (e) {
+      _noVoice++;
       if (mounted) setState(() => _voiceError = e);
     }
     if (!mounted) return;
@@ -150,13 +158,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   /// Says why it failed. The next step is the settings when only they can help,
   /// and then it is tried again by itself.
   Widget _problem(Object error, String text, VoidCallback again) {
-    final l = context.l;
-    final setup = switch (AiException.from(error).kind) {
-      AiErrorKind.auth ||
-      AiErrorKind.payment ||
-      AiErrorKind.modelNotFound => true,
-      _ => false,
-    };
+    final l = context.l, setup = needsAiSettings(error);
     return Semantics(
       liveRegion: true,
       child: AskBox.problem(
@@ -194,59 +196,65 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           child: PageBody(
             top: Gap.x18,
             children: [
-              const ExcludeSemantics(
-                child: Center(child: PlusMark(Mark.check, size: Gap.x70)),
-              ),
-              const SizedBox(height: Gap.x18),
-              MergeSemantics(
-                child: Column(
-                  children: [
-                    if (hide)
-                      _Confetti(
-                        on: _arrived,
-                        child: Semantics(
-                          header: true,
-                          child: Display(l.savedTitle),
-                        ),
-                      )
-                    else ...[
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          l.savedTitle,
+              // One piece, so that nothing starts again when it is scrolled back.
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const ExcludeSemantics(
+                    child: Center(child: PlusMark(Mark.check, size: Gap.x70)),
+                  ),
+                  const SizedBox(height: Gap.x18),
+                  MergeSemantics(
+                    child: Column(
+                      children: [
+                        if (hide)
+                          _Confetti(
+                            on: _arrived,
+                            child: Semantics(
+                              header: true,
+                              child: Display(l.savedTitle),
+                            ),
+                          )
+                        else ...[
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              l.savedTitle,
+                              textAlign: TextAlign.center,
+                              style: context.text.headlineSmall,
+                            ),
+                          ),
+                          const SizedBox(height: Gap.x9),
+                          _Confetti(
+                            on: _arrived,
+                            // From 0, so that the number counts up once it is loaded.
+                            child: Display.number(total.kcal, format: fmt),
+                          ),
+                        ],
+                        const SizedBox(height: Gap.x11),
+                        Text(
+                          hide || foods.isEmpty ? foods : l.kcalFrom(foods),
                           textAlign: TextAlign.center,
-                          style: context.text.headlineSmall,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.titleMedium,
                         ),
-                      ),
-                      const SizedBox(height: Gap.x9),
-                      _Confetti(
-                        on: _arrived,
-                        // From 0, so that the number counts up once it is loaded.
-                        child: Display.number(total.kcal, format: fmt),
-                      ),
-                    ],
-                    const SizedBox(height: Gap.x11),
-                    Text(
-                      hide || foods.isEmpty ? foods : l.kcalFrom(foods),
-                      textAlign: TextAlign.center,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.text.titleMedium,
+                      ],
                     ),
+                  ),
+                  if (!hide) ...[
+                    const SizedBox(height: Gap.x26),
+                    MacroRow(
+                      total,
+                      goal: goal == null
+                          ? null
+                          : (goal.protein, goal.carbs, goal.fat),
+                    ),
+                    if (meal != null) _DayLeft(meal.row.loggedAt),
                   ],
-                ),
+                  if (meal != null) ..._words(context),
+                ],
               ),
-              if (!hide) ...[
-                const SizedBox(height: Gap.x26),
-                MacroRow(
-                  total,
-                  goal: goal == null
-                      ? null
-                      : (goal.protein, goal.carbs, goal.fat),
-                ),
-                if (meal != null) _DayLeft(meal.row.loggedAt),
-              ],
-              if (meal != null) ..._words(context),
             ],
           ),
         ),
@@ -272,13 +280,16 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     final writes = ref.watch(settingsProvider.select((s) => s.aiSummaries));
     final canSpeak = ai.provider.speaker != null;
     return [
-      if (writes && (s == null || s.byAi || s.error != null)) ...[
+      if (writes) ...[
         const SizedBox(height: Gap.x42),
         Grow(
           child: s?.error != null
               ? _problem(
                   s!.error!,
-                  l.noSummary(l.aiError(s.error!, ai.name)),
+                  l.again(
+                    _noSummary,
+                    l.noSummary(l.aiError(s.error!, ai.name)),
+                  ),
                   _write,
                 )
               : PaperCard(
@@ -309,7 +320,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             padding: const EdgeInsets.only(bottom: Gap.x18),
             child: _problem(
               _voiceError!,
-              l.aiError(_voiceError!, ai.name),
+              l.again(_noVoice, l.aiError(_voiceError!, ai.name)),
               _speak,
             ),
           )

@@ -228,6 +228,7 @@ void main() {
     });
 
     test('uses the goal that was in force on that day', () async {
+      expect(await diary.watchGoal(day).first, isNull);
       GoalRow goal(String start, double kcal) => GoalRow(
         startDay: start,
         kcal: kcal,
@@ -241,7 +242,8 @@ void main() {
       await db.into(db.goals).insert(goal('2026-12-20', 2000));
       expect((await diary.watchGoal(DateTime(2026, 12, 19)).first)!.kcal, 1800);
       expect((await diary.watchGoal(day).first)!.kcal, 2000);
-      expect(await diary.watchGoal(DateTime(2026, 11)).first, isNull);
+      // Before the first goal it is the one of today.
+      expect((await diary.watchGoal(DateTime(2026, 11)).first)!.kcal, 2000);
     });
   });
 

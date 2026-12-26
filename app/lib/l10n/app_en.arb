@@ -1816,5 +1816,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "checkEstimate": "Check the estimate",
+  "withProtein": "With {protein} g protein",
+  "@withProtein": {
+    "placeholders": {
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "mealChanged": "Meal changed"
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
@@ -45,7 +46,6 @@ class ReviewScreen extends ConsumerStatefulWidget {
 
 class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   late MealDraft _draft = widget.draft;
-  late bool _changed = !widget.stored;
 
   /// Saving, saved or deleted: leaving now loses nothing.
   bool _settled = false;
@@ -53,12 +53,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   /// A new meal as it was before its last food was removed.
   late MealDraft _full = widget.draft;
 
+  /// The meal is not what the diary holds. A food that was removed and brought
+  /// back is the same one.
+  bool get _changed =>
+      !widget.stored ||
+      _draft.slot != widget.draft.slot ||
+      !listEquals(_draft.items, widget.draft.items);
+
   final _deck = GlobalKey<NudgeState>(), _reason = GlobalKey<NudgeState>();
 
   void _update(MealDraft d) => setState(() {
     _draft = d;
     if (d.items.isNotEmpty) _full = d;
-    _changed = true;
   });
 
   void _items(List<DraftItem> items) => _update(_draft.copyWith(items: items));
@@ -160,8 +166,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     setState(() => _settled = true);
     final diary = ref.read(diaryProvider), log = ref.read(aiLogProvider);
     final messages = ScaffoldMessenger.of(context);
+    if (!_changed) {
+      Feel.success();
+      return context.pop();
+    }
     final Meal meal;
+    Meal? before;
     try {
+      if (!_draft.isNew) before = await diary.meal(_draft.id);
       String? photoPath;
       if (_draft.photo != null && ref.read(settingsProvider).keepPhotos) {
         final dir = Directory(p.join(ref.read(appDirProvider).path, 'photos'));
@@ -202,11 +214,21 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (_draft.isNew) {
       context.pushReplacement('/saved/${meal.row.id}');
     } else {
+      showMessage(
+        context,
+        l.mealChanged,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () =>
+              before == null ? diary.delete(meal.row.id) : diary.save(before),
+        ),
+      );
       context.pop();
     }
   }
 
   Future<void> _delete() async {
+    if (_settled) return;
     setState(() => _settled = true);
     final diary = ref.read(diaryProvider), l = context.l;
     final meal = await diary.meal(_draft.id);
@@ -264,7 +286,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               CircleButton(
                 icon: AppIcons.delete,
                 label: l.delete,
-                onTap: _settled ? null : _delete,
+                onTap: _delete,
               ),
           ],
           action: _SaveBar(
@@ -273,9 +295,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             open: open,
             onSave: _save,
             // A saved meal without foods can only go.
-            onDelete: d.isNew || d.items.isNotEmpty || _settled
-                ? null
-                : _delete,
+            onDelete: d.isNew || d.items.isNotEmpty ? null : _delete,
           ),
           body: _Scroll([
             _Total(d),
@@ -353,6 +373,17 @@ ImageProvider? _photo(MealDraft d) => d.photo != null
     ? FileImage(File(d.photoPath!))
     : null;
 
+/// Both ends of [r] in tens, and in ones for a meal too small for that. Null
+/// when they are the same even so.
+(String, String)? _likely(KcalRange r) {
+  for (final step in [10.0, 1.0]) {
+    final low = (r.low / step).round() * step;
+    final high = (r.high / step).round() * step;
+    if (low > 0 && low < high) return (fmt(low), fmt(high));
+  }
+  return null;
+}
+
 /// The number this page is about. Without numbers, how many foods there are.
 /// A photo stands beside it.
 class _Total extends ConsumerWidget {
@@ -366,7 +397,7 @@ class _Total extends ConsumerWidget {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final photo = _photo(draft), side = photo != null;
     final day = l.day(draft.loggedAt);
-    String tens(double v) => fmt((v / 10).round() * 10);
+    final likely = _likely(r);
     final number = Column(
       crossAxisAlignment: side
           ? CrossAxisAlignment.start
@@ -416,7 +447,9 @@ class _Total extends ConsumerWidget {
         if (!hide && r.high > 0) ...[
           const SizedBox(height: Gap.x13),
           Text(
-            l.rangeAndMacros(tens(r.low), tens(r.high), fmtGrams(n.protein)),
+            likely == null
+                ? l.withProtein(fmtGrams(n.protein))
+                : l.rangeAndMacros(likely.$1, likely.$2, fmtGrams(n.protein)),
             textAlign: side ? TextAlign.start : TextAlign.center,
             style: context.text.bodyMedium?.copyWith(color: Hue.ash),
           ),

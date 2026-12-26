@@ -19,6 +19,7 @@ import '../../widgets/whole_words.dart';
 import '../food/custom_food_screen.dart';
 import 'analyser.dart';
 import 'draft.dart';
+import 'summary.dart';
 import '../../widgets/grow.dart';
 
 /// The search page for another food in place of [item].
@@ -166,41 +167,43 @@ class _QuestionDeckState extends State<QuestionDeck> {
   @override
   Widget build(BuildContext context) {
     final open = _questions(widget.items);
-    return Grow(
-      // Notes leave over the edge of the phone.
-      clip: Clip.none,
-      child: open.isEmpty
-          ? const SizedBox(width: double.infinity)
-          : Padding(
-              padding: const EdgeInsets.only(top: Gap.x26),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AnimatedSwitcher(
-                    duration: Motion.of(context, Motion.move),
-                    switchOutCurve: Curves.easeInCubic,
-                    layoutBuilder: (top, below) => Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        // The next note lies ready while the answered one
-                        // leaves. The same wrapper keeps the state of both.
-                        for (final c in [?top, ...below])
-                          Align(
-                            key: ValueKey(c.key),
-                            alignment: Alignment.topCenter,
-                            heightFactor: c == top ? 1 : 0,
-                            child: c,
-                          ),
-                      ],
+    return ClipRect(
+      clipper: const _OpenSides(),
+      child: Grow(
+        clip: Clip.none,
+        child: open.isEmpty
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: Gap.x26),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AnimatedSwitcher(
+                      duration: Motion.of(context, Motion.move),
+                      switchOutCurve: Curves.easeInCubic,
+                      layoutBuilder: (top, below) => Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          // The next note lies ready while the answered one
+                          // leaves. The same wrapper keeps the state of both.
+                          for (final c in [?top, ...below])
+                            Align(
+                              key: ValueKey(c.key),
+                              alignment: Alignment.topCenter,
+                              heightFactor: c == top ? 1 : 0,
+                              child: c,
+                            ),
+                        ],
+                      ),
+                      transitionBuilder: _peel,
+                      child: _card(open),
                     ),
-                    transitionBuilder: _peel,
-                    child: _card(open),
-                  ),
-                  for (var i = 1; i < math.min(open.length, 3); i++)
-                    _Edge(inset: Gap.x18 * i),
-                ],
+                    for (var i = 1; i < math.min(open.length, 3); i++)
+                      _Edge(inset: Gap.x18 * i),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 
@@ -241,6 +244,19 @@ class _QuestionDeckState extends State<QuestionDeck> {
       },
     );
   }
+}
+
+/// Notes leave over the edge of the phone, but a taller one never covers what
+/// stands below while the space for it grows.
+class _OpenSides extends CustomClipper<Rect> {
+  const _OpenSides();
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-2 * size.width, -Gap.x149, 3 * size.width, size.height);
+
+  @override
+  bool shouldReclip(_OpenSides old) => false;
 }
 
 /// A question, and what the app would answer.
@@ -694,6 +710,12 @@ class _MatchState extends ConsumerState<_Match> {
   bool _busy = false;
   Object? _error;
 
+  /// How often the estimate failed in a row.
+  int _failed = 0;
+
+  /// The estimate, kept so that it is never asked and paid for twice.
+  FoodSeed? _ready;
+
   void _use(Food? f) {
     if (f != null && mounted) widget.onAnswer(widget.item.withFood(f));
   }
@@ -720,27 +742,32 @@ class _MatchState extends ConsumerState<_Match> {
             () => ai.provider.estimate(widget.item.heard),
           );
       if (!mounted) return;
-      setState(() => _busy = false);
       final e = r.value;
-      await _own(
-        FoodSeed(
-          name: widget.item.heard,
-          onLate: _use,
-          source: FoodSource.aiEstimate,
-          servingGrams: e.servingGrams.roundToDouble(),
-          per100g: Nutrients(
-            kcal: e.kcal,
-            protein: e.protein,
-            carbs: e.carbs,
-            fat: e.fat,
-            fiber: e.fiber,
-          ),
+      final seed = FoodSeed(
+        name: widget.item.heard,
+        onLate: _use,
+        source: FoodSource.aiEstimate,
+        servingGrams: e.servingGrams.roundToDouble(),
+        per100g: Nutrients(
+          kcal: e.kcal,
+          protein: e.protein,
+          carbs: e.carbs,
+          fat: e.fat,
+          fiber: e.fiber,
         ),
       );
+      setState(() {
+        _busy = false;
+        _failed = 0;
+        _ready = seed;
+      });
+      // Not over another page or sheet that was opened while it was on its way.
+      if (ModalRoute.of(context)?.isCurrent ?? true) await _own(seed);
     } on AiException catch (e) {
       if (mounted) {
         setState(() {
           _busy = false;
+          _failed++;
           _error = e;
         });
       }
@@ -765,14 +792,31 @@ class _MatchState extends ConsumerState<_Match> {
             onTap: () async =>
                 _use(await context.push<Food>(searchFor(widget.item))),
           ),
-          if (ai != null)
+          if (_ready case final seed?)
+            _Line(
+              l.checkEstimate,
+              icon: AppIcons.sparkle,
+              onTap: () => _own(seed),
+            )
+          else if (ai != null)
             _Line(
               l.askForEstimate(ai.name),
               icon: AppIcons.sparkle,
               busy: _busy,
               onTap: _busy ? null : () => _estimate(ai),
             ),
-          if (_error != null) ProblemLine(l.aiError(_error!, ai?.name ?? '')),
+          if (_error case final e?) ...[
+            ProblemLine(l.again(_failed, l.aiError(e, ai?.name ?? ''))),
+            if (needsAiSettings(e))
+              _Line(
+                l.openAiSettings,
+                icon: AppIcons.settings,
+                onTap: () async {
+                  await context.push('/ai');
+                  if (mounted) setState(() => _error = null);
+                },
+              ),
+          ],
           _Line(l.addOwnFood, icon: AppIcons.add, onTap: _own),
           _Line(l.remove, icon: AppIcons.close, onTap: widget.onRemove),
         ],
