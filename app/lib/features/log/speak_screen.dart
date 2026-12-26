@@ -19,7 +19,9 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/two_pills.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
 
@@ -36,7 +38,10 @@ class SpeakScreen extends ConsumerStatefulWidget {
   ConsumerState<SpeakScreen> createState() => _SpeakScreenState();
 }
 
-enum _Step { idle, recording, transcribing, analysing }
+enum _Step { idle, starting, recording, transcribing, analysing }
+
+/// Why there is no recording.
+enum _MicTrouble { denied, failed, lost }
 
 class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   final _text = TextEditingController();
@@ -46,12 +51,23 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   StreamSubscription<Amplitude>? _levels;
   Timer? _tick;
   _Step _step = _Step.idle;
+
+  /// The words typed by hand. A new recording is added to them, and takes the
+  /// place of an older one.
+  String _typed = '';
   bool _spoken = false;
+
+  /// Matched on this phone, although there is an AI provider.
+  bool _local = false;
   Object? _error;
 
-  /// Why the microphone did not start.
-  String? _micProblem;
+  /// Whether [_error] came before there were words.
+  bool _unheard = false;
+  _MicTrouble? _micTrouble;
   bool _nothingFound = false;
+
+  /// Keeps the field and its keyboard when the main button comes or goes.
+  final _page = GlobalKey();
   final _note = GlobalKey();
 
   /// How loud each part of the recording was, for the ring.
@@ -73,7 +89,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
 
   void _clearProblems() {
     _error = null;
-    _micProblem = null;
+    _unheard = false;
+    _micTrouble = null;
     _nothingFound = false;
   }
 
@@ -81,18 +98,31 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   double get _passed =>
       _clock.elapsedMicroseconds / maxRecording.inMicroseconds;
 
-  Future<void> _toggleMic(ActiveAi ai) async {
-    if (_step == _Step.recording) return _stop(ai);
-    final l = context.l;
+  void _endMic(_MicTrouble trouble) {
+    if (!mounted) return;
+    setState(() {
+      _step = _Step.idle;
+      _micTrouble = trouble;
+    });
+    showTop(context);
+  }
+
+  Future<void> _start(ActiveAi ai) async {
+    if (_step != _Step.idle) return;
     FocusScope.of(context).unfocus();
-    setState(_clearProblems);
+    _clock.reset();
+    _heard.fillRange(0, _Ring.parts, 0);
+    setState(() {
+      _clearProblems();
+      _local = false;
+      _step = _Step.starting;
+    });
+    showTop(context);
     final recorder = _mic ??= AudioRecorder();
     try {
-      if (!await recorder.hasPermission()) {
-        if (mounted) setState(() => _micProblem = l.micDenied);
-        return;
-      }
+      if (!await recorder.hasPermission()) return _endMic(_MicTrouble.denied);
       final dir = await getTemporaryDirectory();
+      if (!mounted) return;
       await recorder.start(
         const RecordConfig(
           encoder: AudioEncoder.wav,
@@ -101,9 +131,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         ),
         path: p.join(dir.path, 'meal.wav'),
       );
-    } on Exception {
-      if (mounted) setState(() => _micProblem = l.micFailed);
-      return;
+    } on Object {
+      return _endMic(_MicTrouble.failed);
     }
     if (!mounted) return;
     Feel.add();
@@ -116,10 +145,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           _heard[at] = math.max(_heard[at], v);
           _level.value = v;
         });
-    _heard.fillRange(0, _Ring.parts, 0);
-    _clock
-      ..reset()
-      ..start();
+    _clock.start();
     _tick = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (_clock.elapsed >= maxRecording) {
         _stop(ai);
@@ -139,27 +165,23 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   }
 
   /// Throws the recording away and stays here.
-  Future<void> _discard() async {
+  void _discard() {
     _silence();
     setState(() => _step = _Step.idle);
-    await _mic?.cancel();
+    _mic?.cancel().ignore();
   }
 
   Future<void> _stop(ActiveAi ai) async {
     if (_step != _Step.recording) return;
     _silence();
     setState(() => _step = _Step.transcribing);
-    final path = await _mic!.stop();
-    if (path == null) {
-      if (mounted) setState(() => _step = _Step.idle);
-      return;
-    }
-    final file = File(path);
-    final wav = await file.readAsBytes();
-    // The recording is never kept, whatever happens next.
-    await file.delete();
-    if (!mounted) return;
     try {
+      final path = await _mic!.stop();
+      if (path == null) return _endMic(_MicTrouble.lost);
+      final file = File(path);
+      // The recording is never kept, whatever happens next.
+      final wav = await file.readAsBytes().whenComplete(file.delete);
+      if (!mounted) return;
       final dishes = await ref.read(foodsProvider).dishes();
       final (r, _) = await ref
           .read(aiLogProvider)
@@ -178,20 +200,26 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           );
       if (!mounted) return;
       _text.text = [
-        if (_text.text.trim().isNotEmpty) _text.text.trim(),
+        if (_typed.trim().isNotEmpty) _typed.trim(),
         r.value,
       ].join(', ');
       _spoken = true;
       await _analyse(ai);
     } on AiException catch (e) {
-      if (mounted) {
-        setState(() {
-          _step = _Step.idle;
-          _error = e;
-        });
-        showTop(context);
-      }
+      _fail(e, unheard: true);
+    } on Object {
+      _endMic(_MicTrouble.lost);
     }
+  }
+
+  void _fail(Object error, {bool unheard = false}) {
+    if (!mounted) return;
+    setState(() {
+      _step = _Step.idle;
+      _error = error;
+      _unheard = unheard;
+    });
+    showTop(context);
   }
 
   Future<void> _analyse(ActiveAi? ai) async {
@@ -200,6 +228,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     FocusScope.of(context).unfocus();
     setState(() {
       _step = _Step.analysing;
+      _local = ai == null;
       _clearProblems();
     });
     final analyser = ref.read(analyserProvider);
@@ -221,14 +250,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         return;
       }
       context.pushReplacement('/review', extra: draft);
-    } on AiException catch (e) {
-      if (mounted) {
-        setState(() {
-          _step = _Step.idle;
-          _error = e;
-        });
-        showTop(context);
-      }
+    } on Object catch (e) {
+      _fail(e);
     }
   }
 
@@ -253,150 +276,201 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     final canSpeak = hasAi && (ai == null || ai.provider.transcriber != null);
     final busy = _step == _Step.transcribing || _step == _Step.analysing;
     final recording = _step == _Step.recording;
+    final live = recording || _step == _Step.starting;
     final empty = _text.text.trim().isEmpty;
-    final speakAgain = _error != null && empty;
+    void talk() {
+      if (ai != null) recording ? _stop(ai) : _start(ai);
+    }
+
+    final problem = _problem(ai, talk, empty: empty);
     // The hero makes room for the keyboard and for a problem.
     final small =
-        !recording &&
+        !live &&
         !(busy && hasAi) &&
         (!canSpeak ||
-            _error != null ||
-            _micProblem != null ||
+            problem != null ||
             MediaQuery.viewInsetsOf(context).bottom > 0);
     if (!canSpeak) _openKeyboard();
-    void talk() {
-      if (ai != null) _toggleMic(ai);
-    }
+    final add = _typed.trim().isNotEmpty;
 
     return AppPage(
       title: l.speakTitle,
-      note: ai == null ? l.staysOnPhone : l.textGoesTo(ai.name),
-      action: FilledButton(
-        onPressed: recording
-            ? () => _stop(ai!)
-            : busy || empty
-            ? null
-            : () => _analyse(ai),
-        child: BusyLabel(recording ? l.done : l.findFoods, busy: busy),
-      ),
-      children: [
-        if (_error != null && ai != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: AiFailure(
-              error: _error!,
-              provider: ai.name,
-              offlineLabel: empty ? null : l.workOffline,
-              onOffline: () => _analyse(null),
-              retryLabel: speakAgain ? l.speakAgain : null,
-              onRetry: speakAgain ? talk : () => _analyse(ai),
-            ),
-          ),
-        if (_micProblem != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: ProblemCard(
-              title: l.noMicrophone,
-              text: _micProblem!,
-              steps: [(icon: AppIcons.mic, label: l.tryAgain, onTap: talk)],
-            ),
-          ),
-        AnimatedSize(
-          duration: Motion.of(context, Motion.move),
-          curve: Motion.curve,
-          alignment: Alignment.topCenter,
-          child: !small
-              ? _Talk(
-                  step: _step,
-                  level: _level,
-                  heard: _heard,
-                  passed: _passed,
-                  provider: ai?.name ?? '',
-                  onTap: busy || ai == null ? null : talk,
-                )
-              : speakAgain || _micProblem != null
-              ? const SizedBox(width: double.infinity)
-              : _TalkRow(
-                  title: canSpeak ? l.speakInstead : l.speakSetUp,
-                  note: canSpeak
-                      ? null
-                      : ai == null
-                      ? l.speakNeedsProvider
-                      : l.speakUnsupported(ai.name),
-                  onTap: canSpeak ? talk : () => context.push('/ai'),
-                ),
-        ),
-        const SizedBox(height: Gap.x13),
-        TextField(
-          controller: _text,
-          focusNode: _field,
-          minLines: 2,
-          maxLines: 5,
-          maxLength: 500,
-          enabled: !busy && !recording,
-          textCapitalization: TextCapitalization.sentences,
-          style: context.text.titleMedium,
-          decoration: InputDecoration(
-            hintText: canSpeak ? l.typeHint : l.speakHint,
-            hintMaxLines: 3,
-            counterText: '',
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: Gap.x26,
-              vertical: Gap.x18,
-            ),
-          ),
-          onChanged: (_) => setState(() {
-            _spoken = false;
-            _nothingFound = false;
-          }),
-        ),
-        if (_nothingFound)
-          Padding(
-            key: _note,
-            padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x9, Gap.x18, 0),
-            child: Semantics(
-              liveRegion: true,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Gap.x9,
-                children: [
-                  const Icon(AppIcons.warning, size: 21),
-                  Expanded(
-                    child: Text(l.noFoodInText, style: context.text.bodyMedium),
-                  ),
-                ],
+      note: ai == null || _local && busy
+          ? l.staysOnPhone
+          : l.textGoesTo(ai.name),
+      action: live
+          ? TwoPills(
+              FilledButton(
+                onPressed: recording ? talk : null,
+                child: Text(l.done),
               ),
+              OutlinedButton(
+                onPressed: recording ? _discard : null,
+                child: Text(l.cancel),
+              ),
+            )
+          // The card holds the ways on.
+          : problem != null
+          ? null
+          : FilledButton(
+              onPressed: busy || empty ? null : () => _analyse(ai),
+              child: BusyLabel(l.findFoods, busy: busy),
             ),
-          ),
-        if (recording)
-          Padding(
-            padding: const EdgeInsets.only(top: Gap.x13),
-            child: Center(
-              child: TextButton(onPressed: _discard, child: Text(l.cancel)),
-            ),
-          )
-        else if (_text.text.isEmpty && !busy) ...[
-          const SizedBox(height: Gap.x18),
-          Text(l.tryExample, style: context.text.bodySmall),
-          const SizedBox(height: Gap.x4),
-          Wrap(
-            spacing: Gap.x7,
+      body: PageBody(
+        key: _page,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final e in [l.example1, l.example2, l.example3])
-                ActionChip(
-                  label: Text(e),
-                  onPressed: () {
-                    Feel.select();
-                    setState(() {
-                      _clearProblems();
-                      _spoken = false;
-                      _text.text = e;
-                    });
-                  },
-                ),
+              Padding(
+                padding: EdgeInsets.only(bottom: problem == null ? 0 : Gap.x13),
+                child: problem,
+              ),
+              AnimatedSize(
+                duration: Motion.of(context, Motion.move),
+                curve: Motion.curve,
+                alignment: Alignment.topCenter,
+                child: !small
+                    ? _Talk(
+                        step: _step,
+                        level: _level,
+                        heard: _heard,
+                        passed: _passed,
+                        title: add ? l.speakMore : l.speakReady,
+                        finding: _local
+                            ? l.quickMatchLooking
+                            : l.analysing(ai?.name ?? ''),
+                        provider: ai?.name ?? '',
+                        onTap: busy || ai == null ? null : talk,
+                      )
+                    : _unheard || _micTrouble != null
+                    ? const SizedBox(width: double.infinity)
+                    : _TalkRow(
+                        title: !canSpeak
+                            ? l.speakSetUp
+                            : add
+                            ? l.speakMore
+                            : l.speakInstead,
+                        note: canSpeak
+                            ? null
+                            : ai == null
+                            ? l.speakNeedsProvider
+                            : l.speakUnsupported(ai.name),
+                        onTap: canSpeak ? talk : () => context.push('/ai'),
+                      ),
+              ),
             ],
           ),
+          // While the app listens, only words that will stay are shown.
+          if (add || !live && _step != _Step.transcribing) ...[
+            const SizedBox(height: Gap.x13),
+            TextField(
+              controller: _text,
+              focusNode: _field,
+              minLines: 2,
+              maxLines: 5,
+              maxLength: 500,
+              enabled: !busy && !live,
+              textCapitalization: TextCapitalization.sentences,
+              style: context.text.titleMedium,
+              decoration: InputDecoration(
+                hintText: canSpeak ? l.typeHint : l.speakHint,
+                hintMaxLines: 3,
+                counterText: '',
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: Gap.x26,
+                  vertical: Gap.x18,
+                ),
+              ),
+              onChanged: (v) => setState(() {
+                _typed = v;
+                _spoken = false;
+                // They are all about the words before.
+                _clearProblems();
+              }),
+            ),
+          ],
+          if (_nothingFound)
+            Padding(
+              key: _note,
+              padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x9, Gap.x18, 0),
+              child: Semantics(
+                liveRegion: true,
+                child: SignedLine(AppIcons.warning, l.noFoodInText),
+              ),
+            ),
+          if (_text.text.isEmpty && !busy && !live) ...[
+            const SizedBox(height: Gap.x18),
+            Text(l.tryExample, style: context.text.bodySmall),
+            const SizedBox(height: Gap.x4),
+            Wrap(
+              spacing: Gap.x7,
+              // Otherwise the touch areas around the chips keep them apart.
+              runSpacing: context.largeText ? Gap.x7 : 0,
+              children: [
+                for (final e in [l.example1, l.example2, l.example3])
+                  ActionChip(
+                    label: Text(e),
+                    onPressed: () {
+                      Feel.select();
+                      setState(() {
+                        _clearProblems();
+                        _spoken = false;
+                        _typed = '';
+                        _text.text = e;
+                      });
+                    },
+                  ),
+              ],
+            ),
+          ],
         ],
+      ),
+    );
+  }
+
+  Widget? _problem(ActiveAi? ai, VoidCallback talk, {required bool empty}) {
+    final l = context.l;
+    final find = (
+      icon: AppIcons.search,
+      label: l.findFoods,
+      onTap: () => unawaited(_analyse(ai)),
+    );
+    if (_error case final error?) {
+      return AiFailure(
+        error: error,
+        provider: ai?.name ?? '',
+        instead: empty || ai == null || _local
+            ? null
+            : error is AiException && error.kind == AiErrorKind.noSpeech
+            ? find
+            : (
+                icon: AppIcons.phone,
+                label: l.workOffline,
+                onTap: () => unawaited(_analyse(null)),
+              ),
+        retryLabel: _unheard ? l.speakAgain : null,
+        onRetry: _unheard ? talk : () => _analyse(_local ? null : ai),
+      );
+    }
+    final trouble = _micTrouble;
+    if (trouble == null) return null;
+    return ProblemCard(
+      title: switch (trouble) {
+        _MicTrouble.denied => l.noMicrophone,
+        _MicTrouble.failed => l.micFailedTitle,
+        _MicTrouble.lost => l.failedOther,
+      },
+      text: switch (trouble) {
+        _MicTrouble.denied => l.micDenied,
+        _MicTrouble.failed => l.micFailed,
+        _MicTrouble.lost => l.recordingLost,
+      },
+      steps: [
+        if (!empty) find,
+        if (trouble == _MicTrouble.denied)
+          phoneSettingsStep(context, () => setState(_clearProblems)),
+        (icon: AppIcons.mic, label: l.tryAgain, onTap: talk),
       ],
     );
   }
@@ -410,6 +484,8 @@ class _Talk extends StatelessWidget {
     required this.level,
     required this.heard,
     required this.passed,
+    required this.title,
+    required this.finding,
     required this.provider,
     required this.onTap,
   });
@@ -418,6 +494,12 @@ class _Talk extends StatelessWidget {
   final ValueNotifier<double> level;
   final List<double> heard;
   final double passed;
+
+  /// Before it listens.
+  final String title;
+
+  /// Who is looking for the foods.
+  final String finding;
   final String provider;
   final VoidCallback? onTap;
 
@@ -427,10 +509,11 @@ class _Talk extends StatelessWidget {
     final recording = step == _Step.recording;
     final left = (maxRecording.inSeconds * (1 - passed)).ceil();
     final (title, note) = switch (step) {
-      _Step.idle => (l.speakReady, l.speakReadyNote),
+      _Step.idle => (this.title, l.speakReadyNote),
+      _Step.starting => (l.micStarting, l.micStartingNote),
       _Step.recording => (l.secondsLeft(left), l.listening),
       _Step.transcribing => (l.writingDown, l.transcribing(provider)),
-      _Step.analysing => (l.matching, l.analysing(provider)),
+      _Step.analysing => (l.matching, finding),
     };
     return Semantics(
       button: true,
@@ -536,6 +619,7 @@ class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final recording = widget.step == _Step.recording;
+    final live = recording || widget.step == _Step.starting;
     final still = MediaQuery.disableAnimationsOf(context);
     final short = MediaQuery.sizeOf(context).height < 740;
     return SizedBox.square(
@@ -572,8 +656,8 @@ class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
               child: AnimatedSwitcher(
                 duration: Motion.of(context, Motion.quick),
                 child: Icon(
-                  recording ? AppIcons.stop : AppIcons.mic,
-                  key: ValueKey(recording),
+                  live ? AppIcons.stop : AppIcons.mic,
+                  key: ValueKey(live),
                   size: 35,
                   color: Hue.white,
                 ),

@@ -1,11 +1,17 @@
 package app.calolens
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var started = false
@@ -15,6 +21,32 @@ class MainActivity : FlutterActivity() {
         // The page colour, seen before the first frame and behind the keyboard.
         window.setBackgroundDrawable(ColorDrawable(getColor(R.color.canvas)))
         drawBehindBars()
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.calolens/phone")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "openSettings") {
+                    openSettings()
+                    result.success(null)
+                } else {
+                    result.notImplemented()
+                }
+            }
+    }
+
+    /** Opens this app's page in the phone's settings, or the settings themselves. */
+    private fun openSettings() {
+        val page = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", packageName, null),
+        )
+        try {
+            startActivity(page)
+        } catch (e: ActivityNotFoundException) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
     }
 
     @Suppress("DEPRECATION")

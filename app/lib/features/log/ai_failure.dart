@@ -4,12 +4,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/icons.dart';
 import '../../core/motion.dart';
+import '../../core/phone_settings.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/surfaces.dart';
 
 /// One way out of a problem.
 typedef WayOut = ({IconData icon, String label, VoidCallback onTap});
+
+/// Where the camera or the microphone can be allowed.
+WayOut phoneSettingsStep(BuildContext context, [VoidCallback? then]) => (
+  icon: AppIcons.settings,
+  label: context.l.openPhoneSettings,
+  onTap: () {
+    openPhoneSettings().ignore();
+    then?.call();
+  },
+);
 
 /// Says what went wrong, why, and what to do next. The first step is the best
 /// one and black, the others are quiet.
@@ -32,71 +43,74 @@ class ProblemCard extends StatelessWidget {
   final List<WayOut> steps;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
-    child: Sticker(
-      color: Hue.problem,
-      padding: const EdgeInsets.all(Gap.x18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            liveRegion: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: Gap.x7,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Gap.x9,
-                  children: [
-                    Icon(icon, size: 22),
-                    Expanded(
-                      child: Text(title, style: context.text.titleMedium),
-                    ),
-                  ],
-                ),
-                Text(text, style: context.text.bodyMedium),
-                if (detail != null)
-                  Text(
-                    detail!,
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.bodySmall?.copyWith(
-                      color: Hue.obsidian,
-                    ),
+  Widget build(BuildContext context) {
+    final style = context.text.titleMedium!;
+    final line =
+        MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
+    return SizedBox(
+      width: double.infinity,
+      child: Sticker(
+        color: Hue.problem,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              liveRegion: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Gap.x7,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: Gap.x9,
+                    children: [
+                      // Level with the first line at any text size.
+                      SizedBox(height: line, child: Icon(icon, size: 22)),
+                      Expanded(child: Text(title, style: style)),
+                    ],
                   ),
-              ],
-            ),
-          ),
-          if (steps.isNotEmpty) ...[
-            const SizedBox(height: Gap.x13),
-            Wrap(
-              spacing: Gap.x7,
-              runSpacing: Gap.x7,
-              children: [
-                for (final (i, s) in steps.indexed)
-                  if (i == 0)
-                    FilledButton.icon(
-                      style: _pill,
-                      onPressed: s.onTap,
-                      icon: Icon(s.icon),
-                      label: Text(s.label),
-                    )
-                  else
-                    OutlinedButton.icon(
-                      style: _pill,
-                      onPressed: s.onTap,
-                      icon: Icon(s.icon),
-                      label: Text(s.label),
+                  Text(text, style: context.text.bodyMedium),
+                  if (detail != null)
+                    Text(
+                      detail!,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.bodySmall?.copyWith(
+                        color: Hue.obsidian,
+                      ),
                     ),
-              ],
+                ],
+              ),
             ),
+            if (steps.isNotEmpty) ...[
+              const SizedBox(height: Gap.x13),
+              Wrap(
+                spacing: Gap.x7,
+                runSpacing: Gap.x7,
+                children: [
+                  for (final (i, s) in steps.indexed)
+                    if (i == 0)
+                      FilledButton.icon(
+                        style: _pill,
+                        onPressed: s.onTap,
+                        icon: Icon(s.icon),
+                        label: Text(s.label),
+                      )
+                    else
+                      OutlinedButton.icon(
+                        style: _pill,
+                        onPressed: s.onTap,
+                        icon: Icon(s.icon),
+                        label: Text(s.label),
+                      ),
+                ],
+              ),
+            ],
           ],
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Room above and below a label that takes two lines.
@@ -123,9 +137,7 @@ class AiFailure extends StatelessWidget {
     required this.error,
     required this.provider,
     super.key,
-    this.offlineIcon = AppIcons.phone,
-    this.offlineLabel,
-    this.onOffline,
+    this.instead,
     this.onRetry,
     this.retryLabel,
   });
@@ -133,10 +145,8 @@ class AiFailure extends StatelessWidget {
   final Object error;
   final String provider;
 
-  /// What this phone can do without the provider.
-  final IconData offlineIcon;
-  final String? offlineLabel;
-  final VoidCallback? onOffline;
+  /// What works without trying the same again.
+  final WayOut? instead;
 
   /// Offered only for problems that can go away by themselves.
   final VoidCallback? onRetry;
@@ -145,6 +155,8 @@ class AiFailure extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l, e = AiException.from(error);
+    // Everything a provider does wrong comes as an AiException.
+    final own = error is! AiException;
     final setup =
         e.kind == AiErrorKind.auth ||
         e.kind == AiErrorKind.payment ||
@@ -154,9 +166,15 @@ class AiFailure extends StatelessWidget {
         e.kind != AiErrorKind.refused &&
         e.kind != AiErrorKind.tooLarge &&
         e.kind != AiErrorKind.notFood;
-    // The provider's own page shows this card too, and is already the place
-    // to fix the key.
-    final atSetup = GoRouterState.of(context).uri.path.startsWith('/ai');
+    final again = passing && onRetry != null
+        ? (
+            icon: AppIcons.repeat,
+            label: retryLabel ?? l.tryAgain,
+            onTap: onRetry!,
+          )
+        : null;
+    // After silence, speaking again is the best way on.
+    final silent = e.kind == AiErrorKind.noSpeech;
     return ProblemCard(
       icon: e.kind == AiErrorKind.network ? AppIcons.offline : AppIcons.warning,
       title: switch (e.kind) {
@@ -169,23 +187,18 @@ class AiFailure extends StatelessWidget {
         AiErrorKind.noSpeech => l.failedSpeech,
         _ => l.failedOther,
       },
-      text: l.aiError(e, provider),
-      detail: e.kind == AiErrorKind.network ? null : e.detail,
+      text: own ? l.appFailed : l.aiError(e, provider),
+      detail: own || e.kind == AiErrorKind.network ? null : e.detail,
       steps: [
-        if (setup && !atSetup)
+        if (setup)
           (
             icon: AppIcons.settings,
             label: l.openAiSettings,
             onTap: () => context.push('/ai'),
           ),
-        if (onOffline != null && offlineLabel != null)
-          (icon: offlineIcon, label: offlineLabel!, onTap: onOffline!),
-        if (passing && onRetry != null)
-          (
-            icon: AppIcons.repeat,
-            label: retryLabel ?? l.tryAgain,
-            onTap: onRetry!,
-          ),
+        if (silent) ?again,
+        ?instead,
+        if (!silent) ?again,
       ],
     );
   }

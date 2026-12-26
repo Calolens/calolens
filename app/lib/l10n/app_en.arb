@@ -189,8 +189,8 @@
     }
   },
   "matching": "Finding the foods",
-  "speakNeedsProvider": "Speaking needs an AI provider. Typing works offline.",
-  "speakUnsupported": "{provider} does not turn speech into text here. Type your meal.",
+  "speakNeedsProvider": "Needs an AI provider. Tap to choose one.",
+  "speakUnsupported": "{provider} cannot listen. Choose a provider that can.",
   "@speakUnsupported": {
     "placeholders": {
       "provider": {
@@ -198,8 +198,8 @@
       }
     }
   },
-  "micDenied": "CaloLens may not use the microphone. Allow it in your phone's settings, or type your meal.",
-  "micFailed": "The microphone did not start. Try again, or type your meal.",
+  "micDenied": "CaloLens may not use the microphone. Allow it in your phone’s settings, or type your meal.",
+  "micFailed": "Try again, or type your meal.",
   "noFoodInText": "No food found in that. Try naming the dishes, for example “2 idli and sambar”.",
   "workOffline": "Match on this phone",
   "findFoods": "Find foods",
@@ -219,7 +219,7 @@
   "gallery": "Gallery",
   "noteOptional": "Note (optional)",
   "noteHint": "Cooked in ghee, half eaten",
-  "cameraFailed": "The camera or gallery did not open. Check what the app may use in your phone's settings.",
+  "cameraFailed": "Try again, or choose a photo from the gallery.",
   "photoUnreadable": "This file is not a photo the app can read.",
   "noFoodInPhoto": "Try another photo, or search for the food.",
   "photoGoesTo": "The photo goes to {provider} with your key, without its location.",
@@ -565,7 +565,7 @@
       }
     }
   },
-  "errorNoSpeech": "No words were heard. Hold the phone closer and try again, or type your meal.",
+  "errorNoSpeech": "Hold the phone closer and try again, or type your meal.",
   "errorBadResponse": "{provider} gave an answer the app could not use. Try again.",
   "@errorBadResponse": {
     "placeholders": {
@@ -904,13 +904,13 @@
   "searchTheFood": "Search foods",
   "noneOfThese": "None of these? Search",
   "noFoodTitle": "No food found",
-  "cameraClosed": "Nothing opened",
+  "cameraClosed": "The camera did not open",
   "pointAtBarcode": "Point at the barcode",
   "lookingUp": "Looking it up",
   "chooseAmount": "Choose the amount",
   "cameraStarting": "Starting the camera",
-  "scannerDenied": "CaloLens may not use the camera. Allow it in your phone's settings, or type the number.",
-  "scannerFailed": "The camera did not start. Try again, or type the number.",
+  "scannerDenied": "CaloLens may not use the camera. Allow it in your phone’s settings, or type the number.",
+  "scannerFailed": "Try again, or type the number.",
   "lightOn": "Turn the light on",
   "lightOff": "Turn the light off",
   "barcodeDigits": "8 to 14 digits",
@@ -1702,5 +1702,25 @@
   },
   "deleteMeal": "Delete meal",
   "savedMealEmpty": "This meal is empty. Add a food or delete it.",
-  "whichMeal": "Which meal is this?"
+  "whichMeal": "Which meal is this?",
+  "micFailedTitle": "The microphone did not start",
+  "micStarting": "One moment",
+  "micStartingNote": "Starting the microphone",
+  "recordingLost": "The recording could not be used. Try again, or type your meal.",
+  "speakMore": "Add by speaking",
+  "openPhoneSettings": "Open phone settings",
+  "noCamera": "The camera is off",
+  "cameraDenied": "CaloLens may not use the camera. Allow it in your phone’s settings, or choose a photo from the gallery.",
+  "galleryClosed": "The gallery did not open",
+  "galleryFailed": "Try again, or take a photo.",
+  "photoStays": "Read on this phone. Nothing is sent.",
+  "appFailed": "Something went wrong in the app. Try again.",
+  "photoAsk": "Ask {provider} instead",
+  "@photoAsk": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  }
 }

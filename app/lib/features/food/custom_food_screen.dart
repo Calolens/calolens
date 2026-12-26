@@ -42,6 +42,7 @@ typedef _Left = ({
 /// Values to start the form with, for example from an AI estimate.
 class FoodSeed {
   const FoodSeed({
+    this.id,
     this.name,
     this.per100g,
     this.servingGrams,
@@ -50,12 +51,16 @@ class FoodSeed {
   }) : _left = null;
 
   FoodSeed._again(FoodSeed? first, _Left this._left)
-    : name = first?.name,
+    : id = first?.id,
+      name = first?.name,
       per100g = first?.per100g,
       servingGrams = first?.servingGrams,
       source = first?.source ?? FoodSource.user,
       onLate = first?.onLate;
 
+  /// Where to keep the food, for one that has to be found again by its
+  /// barcode.
+  final String? id;
   final String? name;
   final Nutrients? per100g;
   final double? servingGrams;
@@ -317,7 +322,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     final saved = await ref
         .read(foodsProvider)
         .saveCustom(
-          id: _food?.id,
+          id: _food?.id ?? widget.seed?.id,
           name: _name.text,
           brand: _brand.text,
           per100g: n,

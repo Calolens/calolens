@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_zxing/scanner.dart' as zxing;
 import 'package:food_core/food_core.dart';
@@ -15,6 +16,8 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/finder.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../log/ai_failure.dart';
 import '../log/draft.dart';
@@ -31,6 +34,12 @@ class LookupException implements Exception {
   /// The product name, when only its nutrition is missing.
   final String? name;
 }
+
+bool isBarcode(String code) => RegExp(r'^\d{8,14}$').hasMatch(code);
+
+/// Where a food copied from the label of a packet is kept, so that the next
+/// scan finds it.
+String labelFoodId(String barcode) => 'user:code-$barcode';
 
 /// Looks up packaged food in the phone's cache, then in Open Food Facts.
 /// Only the barcode number is sent.
@@ -57,10 +66,15 @@ class ProductLookup {
 
   Future<Food> find(String code) async {
     final barcode = code.trim();
-    if (!RegExp(r'^\d{8,14}$').hasMatch(barcode)) {
+    if (!isBarcode(barcode)) {
       throw const LookupException(LookupProblem.invalid);
     }
     final foods = _ref.read(foodsProvider);
+    // The user's own values come first. A deleted food is not among them.
+    final id = labelFoodId(barcode);
+    for (final f in await foods.ownFoods()) {
+      if (f.id == id) return f;
+    }
     final cached = await foods.product(barcode);
     if (cached != null) return cached.toFood();
     if (!_ref.read(settingsProvider).barcodeLookup) {
@@ -162,6 +176,7 @@ class BarcodeScreen extends ConsumerStatefulWidget {
 
 class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   final _code = TextEditingController();
+  final _field = FocusNode();
   final _scanner = zxing.ScannerController(
     formats: {
       zxing.BarcodeFormat.ean13,
@@ -182,55 +197,71 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   /// The product of the last barcode, kept when its amount was not chosen.
   Food? _found;
 
-  /// The barcode that was looked up last. The camera still sees it, and it is
-  /// not looked up again by itself.
+  /// The barcode that was looked up last.
   String? _seen;
 
   @override
   void dispose() {
     _code.dispose();
+    _field.dispose();
     _scanner.dispose();
     super.dispose();
   }
 
+  /// The scanner tells of a code again once it was out of the picture for a
+  /// second.
   void _detected(zxing.BarcodeCapture capture) {
     final code = capture.barcode.text;
-    if (_busy || code == _seen || !(ModalRoute.isCurrentOf(context) ?? true)) {
-      return;
-    }
+    // Nothing new while its answer is on the page, or while another number is
+    // being typed.
+    final known =
+        code == _seen &&
+        (_code.text == code || _field.hasFocus && _code.text.isNotEmpty);
+    if (_busy || known || !(ModalRoute.isCurrentOf(context) ?? true)) return;
     Feel.add();
     _code.text = code;
     _find();
   }
 
   Future<void> _find() async {
+    final code = _code.text;
+    if (!isBarcode(code)) {
+      // The keyboard stays, to correct it.
+      _field.requestFocus();
+      return setState(() {
+        _problem = const LookupException(LookupProblem.invalid);
+        _found = null;
+      });
+    }
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _problem = null;
       _found = null;
-      _seen = _code.text.trim();
+      _seen = code;
     });
     unawaited(_scanner.pause());
+    Food? food;
+    LookupException? problem;
     try {
-      final food = await ref.read(productLookupProvider).find(_code.text);
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _found = food;
-      });
-      await _portion(food);
+      food = await ref.read(productLookupProvider).find(code);
     } on LookupException catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _problem = e;
-        });
-        showTop(context);
-      }
+      problem = e;
+    } on Object {
+      problem = const LookupException(LookupProblem.unavailable);
     }
-    // Ready for the next product without a tap.
-    if (mounted) unawaited(_scanner.resume());
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _found = food;
+      _problem = problem;
+    });
+    try {
+      food == null ? showTop(context) : await _portion(food);
+    } finally {
+      // Ready for the next product without a tap.
+      if (mounted) unawaited(_scanner.resume());
+    }
   }
 
   Future<void> _portion(Food food) async {
@@ -243,9 +274,14 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   Future<void> _addOwn() async {
     final f = await context.push<Food>(
       '/food/new',
-      extra: FoodSeed(name: _problem?.name),
+      extra: FoodSeed(id: labelFoodId(_seen!), name: _problem?.name),
     );
-    if (f != null && mounted) await _portion(f);
+    if (f == null || !mounted) return;
+    setState(() {
+      _found = f;
+      _problem = null;
+    });
+    await _portion(f);
   }
 
   Future<void> _turnOn() async {
@@ -267,56 +303,79 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
     return AppPage(
       title: l.barcodeTitle,
       children: [
-        AnimatedContainer(
-          duration: Motion.of(context, Motion.move),
-          curve: Motion.curve,
-          // Lower when there is something to read below it.
-          height: told
-              ? 190
-              : context.largeText
-              ? 250
-              : low
-              ? 190
-              : 320,
-          clipBehavior: Clip.antiAlias,
-          decoration: const BoxDecoration(
-            color: Hue.bone,
-            borderRadius: Radii.card,
-          ),
-          foregroundDecoration: const BoxDecoration(
-            borderRadius: Radii.card,
-            border: Border.fromBorderSide(hairline),
-          ),
-          child: _Camera(
-            controller: _scanner,
-            onDetect: _detected,
-            doing: _busy ? l.lookingUp : l.pointAtBarcode,
-          ),
+        ValueListenableBuilder(
+          valueListenable: _scanner,
+          builder: (context, state, _) {
+            final closed = state.status == zxing.ScannerStatus.error;
+            // One card at a time: what was just looked up comes first.
+            final card = found != null
+                ? RowTile(
+                    icon: AppIcons.check,
+                    title: found.title,
+                    note: l.barcodeFoundNote,
+                    onTap: () => _portion(found),
+                  )
+                : problem != null && problem != LookupProblem.invalid
+                ? _problemCard(problem)
+                : closed
+                ? _cameraCard(state.error)
+                : null;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Kept while it is closed, so that it opens by itself when
+                // the camera was allowed in the phone's settings.
+                Offstage(
+                  offstage: closed,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: Gap.x13),
+                    child: AnimatedContainer(
+                      duration: Motion.of(context, Motion.move),
+                      curve: Motion.curve,
+                      // Lower when there is something to read below it.
+                      height: told
+                          ? 190
+                          : context.largeText
+                          ? 250
+                          : low
+                          ? 190
+                          : 320,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: const BoxDecoration(
+                        color: Hue.white,
+                        borderRadius: Radii.card,
+                      ),
+                      foregroundDecoration: const BoxDecoration(
+                        borderRadius: Radii.card,
+                        border: Border.fromBorderSide(hairline),
+                      ),
+                      child: _Camera(
+                        controller: _scanner,
+                        onDetect: _detected,
+                        doing: _busy ? l.lookingUp : l.pointAtBarcode,
+                      ),
+                    ),
+                  ),
+                ),
+                if (card != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: Gap.x13),
+                    child: card,
+                  ),
+              ],
+            );
+          },
         ),
-        const SizedBox(height: Gap.x13),
-        if (found != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: RowTile(
-              icon: AppIcons.check,
-              title: found.title,
-              note: l.barcodeFoundNote,
-              onTap: () => _portion(found),
-            ),
-          )
-        else if (problem != null && problem != LookupProblem.invalid)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: _problemCard(problem),
-          ),
         // A whole barcode has to fit beside the button.
         MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.35,
           child: TextField(
             controller: _code,
-            enabled: !_busy,
+            focusNode: _field,
+            readOnly: _busy,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.search,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             maxLength: 14,
             decoration: InputDecoration(
               labelText: l.barcodeNumber,
@@ -345,7 +404,8 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
               _problem = null;
               _found = null;
             }),
-            onSubmitted: (v) => v.isEmpty ? null : _find(),
+            onEditingComplete: () =>
+                _code.text.isEmpty ? _field.unfocus() : _find(),
           ),
         ),
         if (problem == LookupProblem.invalid)
@@ -353,19 +413,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
             padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x9, Gap.x18, 0),
             child: Semantics(
               liveRegion: true,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Gap.x9,
-                children: [
-                  const Icon(AppIcons.warning, size: 21),
-                  Expanded(
-                    child: Text(
-                      l.barcodeInvalid,
-                      style: context.text.bodyMedium,
-                    ),
-                  ),
-                ],
-              ),
+              child: SignedLine(AppIcons.warning, l.barcodeInvalid),
             ),
           ),
         const SizedBox(height: Gap.x18),
@@ -373,6 +421,23 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
           l.barcodePrivacy,
           textAlign: TextAlign.center,
           style: context.text.bodySmall,
+        ),
+      ],
+    );
+  }
+
+  Widget _cameraCard(zxing.ScannerException? error) {
+    final l = context.l;
+    final denied = error is zxing.CameraPermissionException;
+    return ProblemCard(
+      title: denied ? l.noCamera : l.cameraClosed,
+      text: denied ? l.scannerDenied : l.scannerFailed,
+      steps: [
+        if (denied) phoneSettingsStep(context),
+        (
+          icon: AppIcons.camera,
+          label: l.tryAgain,
+          onTap: () => unawaited(_scanner.start()),
         ),
       ],
     );
@@ -459,32 +524,8 @@ class _Camera extends StatelessWidget {
         ),
       ),
       placeholderBuilder: (_) => Center(child: _Says(l.cameraStarting)),
-      errorBuilder: (_, e) => Padding(
-        padding: const EdgeInsets.all(Gap.x18),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(
-              child: SingleChildScrollView(
-                child: Text(
-                  e is zxing.CameraPermissionException
-                      ? l.scannerDenied
-                      : l.scannerFailed,
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMedium,
-                ),
-              ),
-            ),
-            const SizedBox(height: Gap.x13),
-            OutlinedButton.icon(
-              style: smallPill,
-              onPressed: () => unawaited(controller.start()),
-              icon: const Icon(AppIcons.camera),
-              label: Text(l.tryAgain),
-            ),
-          ],
-        ),
-      ),
+      // The page shows a card in its place.
+      errorBuilder: (_, _) => const SizedBox.shrink(),
       foregroundBuilder: (_, layout) => layout.previewRect == null
           ? const SizedBox.shrink()
           : Stack(
@@ -532,38 +573,16 @@ class _WindowPainter extends CustomPainter {
       final shape = Path()..addPolygon(code!, true);
       canvas
         ..drawPath(shape, Paint()..color = Hue.yellow.withValues(alpha: 0.6))
-        ..drawPath(shape, _line(Hue.carbon, 1));
+        ..drawPath(
+          shape,
+          Paint()
+            ..color = Hue.carbon
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1,
+        );
     }
-    const arm = Gap.x31;
-    final bend = Radii.card.topLeft;
-    final path = Path();
-    for (final (p, x, y) in [
-      (window.topLeft, 1.0, 1.0),
-      (window.topRight, -1.0, 1.0),
-      (window.bottomRight, -1.0, -1.0),
-      (window.bottomLeft, 1.0, -1.0),
-    ]) {
-      path
-        ..moveTo(p.dx, p.dy + arm * y)
-        ..lineTo(p.dx, p.dy + bend.y * y)
-        ..arcToPoint(
-          Offset(p.dx + bend.x * x, p.dy),
-          radius: bend,
-          clockwise: x == y,
-        )
-        ..lineTo(p.dx + arm * x, p.dy);
-    }
-    // White with a dark edge, to be seen on any package.
-    canvas
-      ..drawPath(path, _line(Hue.carbon, 6))
-      ..drawPath(path, _line(Hue.white, 4));
+    paintFinder(canvas, window, arm: Gap.x31, onVideo: true);
   }
-
-  Paint _line(Color color, double width) => Paint()
-    ..color = color
-    ..style = PaintingStyle.stroke
-    ..strokeCap = StrokeCap.round
-    ..strokeWidth = width;
 
   @override
   bool shouldRepaint(_WindowPainter old) =>
