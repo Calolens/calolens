@@ -546,7 +546,7 @@ class _LinePainter extends CustomPainter {
 }
 
 /// Turns a finger, or a screen reader's up and down, into a picked entry.
-class _Touch extends StatelessWidget {
+class _Touch extends StatefulWidget {
   const _Touch({
     required this.words,
     required this.count,
@@ -571,22 +571,37 @@ class _Touch extends StatelessWidget {
   final ValueChanged<int?> onPick;
   final Widget child;
 
+  @override
+  State<_Touch> createState() => _TouchState();
+}
+
+class _TouchState extends State<_Touch> {
+  /// A finger can move several times before the page is drawn again.
+  late int? _last = widget.picked;
+
+  @override
+  void didUpdateWidget(_Touch old) {
+    super.didUpdateWidget(old);
+    _last = widget.picked;
+  }
+
   void _to(int? i) {
-    if (i == picked) return;
-    i == null ? Feel.select() : Feel.level(level(i));
-    onPick(i);
+    if (i == _last) return;
+    _last = i;
+    i == null ? Feel.select() : Feel.level(widget.level(i));
+    widget.onPick(i);
   }
 
   @override
   Widget build(BuildContext context) {
-    final p = picked;
+    final p = widget.picked, count = widget.count, at = widget.at;
     final up = p == null ? count - 1 : p + 1, down = (p ?? count) - 1;
     return Semantics(
       container: true,
-      label: words,
-      value: p == null ? null : valueWords(p),
-      increasedValue: p == null || up >= count ? null : valueWords(up),
-      decreasedValue: p == null || down < 0 ? null : valueWords(down),
+      label: widget.words,
+      value: p == null ? null : widget.valueWords(p),
+      increasedValue: p == null || up >= count ? null : widget.valueWords(up),
+      decreasedValue: p == null || down < 0 ? null : widget.valueWords(down),
       onIncrease: up < count ? () => _to(up) : null,
       onDecrease: down >= 0 ? () => _to(down) : null,
       excludeSemantics: true,
@@ -599,7 +614,7 @@ class _Touch extends StatelessWidget {
         },
         onHorizontalDragStart: (d) => _to(at(d.localPosition.dx)),
         onHorizontalDragUpdate: (d) => _to(at(d.localPosition.dx)),
-        child: child,
+        child: widget.child,
       ),
     );
   }

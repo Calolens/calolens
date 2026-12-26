@@ -1,4 +1,6 @@
 import 'package:calolens/core/feel.dart';
+import 'package:calolens/features/trends/charts.dart';
+import 'package:calolens/l10n/app_localizations.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -130,5 +132,40 @@ void main() {
       [for (final p in played) (p.first! as List).first],
       ['tick', 'tick', 'tick', 'thud'],
     );
+  });
+
+  testWidgets('a finger on a chart feels each day once', (t) async {
+    listen(t);
+    int? picked;
+    await t.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (_, set) => DayBars(
+              days: [for (var i = 1; i < 8; i++) DateTime(2026, 1, i)],
+              values: const [500, null, null, null, null, null, 2000],
+              words: 'Week',
+              valueWords: (i) => '$i',
+              picked: picked,
+              onPick: (i) => set(() => picked = i),
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final box = t.getRect(find.byType(DayBars));
+    final finger = await t.startGesture(box.centerLeft + const Offset(20, 0));
+    // Many moves before the next frame.
+    for (var x = 24.0; x < box.width - 10; x += 4) {
+      await finger.moveTo(box.centerLeft + Offset(x, 0));
+    }
+    await finger.up();
+    await t.pumpAndSettle();
+    expect(picked, 6);
+    final notes = [for (final p in played) (p.first! as List).first];
+    expect(notes, ['low', 'low', 'low', 'low', 'low', 'low', 'tick']);
   });
 }
