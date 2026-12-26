@@ -4,9 +4,11 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/database.dart';
+import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
@@ -20,6 +22,17 @@ import '../../widgets/signed_line.dart';
 /// type them again to change one of them. The weight is in the diary.
 const _detailsKey = 'goal_details';
 
+/// What the page asks for: the four numbers as typed, and the choices.
+typedef _Answers = (
+  String age,
+  String height,
+  String weight,
+  String kcal,
+  BodySex,
+  ActivityLevel,
+  GoalPace,
+);
+
 /// A number the user can step or type. Until then an example stands in.
 class _Entry {
   _Entry({
@@ -27,9 +40,7 @@ class _Entry {
     required this.min,
     required this.max,
     this.step = 1,
-    double? stepMin,
-  }) : stepMin = stepMin ?? min,
-       _last = example {
+  }) : _last = example {
     focus.addListener(() {
       if (focus.hasFocus) {
         text.selection = TextSelection(
@@ -42,8 +53,6 @@ class _Entry {
 
   final double example, min, max, step;
 
-  /// Where the minus button stops.
-  final double stepMin;
   final text = TextEditingController();
   final focus = FocusNode();
   double _last;
@@ -67,9 +76,9 @@ class _Entry {
   void set(double v) => text.text = show(v);
 
   bool move({required bool up}) {
-    final v = value;
+    final v = typed ?? value;
     final next = ((up ? (v / step).floor() + 1 : (v / step).ceil() - 1) * step)
-        .clamp(up ? min : (v < stepMin ? min : stepMin), max);
+        .clamp(min, max);
     if (next == v && !missing) return false;
     set(next.toDouble());
     return true;
@@ -96,17 +105,21 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   final _weight = _Entry(example: 65, min: 25, max: 400, step: 0.5);
   final _kcal = _Entry(
     example: 2000,
-    min: 500,
+    min: absoluteFloorKcal,
     max: 8000,
     step: 50,
-    stepMin: absoluteFloorKcal,
   );
   final _hero = GlobalKey(), _page = GlobalKey();
   BodySex _sex = BodySex.unspecified;
   ActivityLevel _activity = ActivityLevel.light;
   GoalPace _pace = GoalPace.maintain;
-  double? _loggedWeight;
   bool _manual = false, _ready = false, _hasGoal = false;
+
+  /// The answers as they were stored, to know what the user changed.
+  late _Answers _stored;
+
+  /// True once the goal is saved or removed.
+  bool _settled = false;
 
   /// True once the user tried to save, so that gaps are pointed out.
   bool _asked = false;
@@ -135,15 +148,43 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       _ready = true;
       _hasGoal = goal != null;
       if (weights.isNotEmpty) {
-        _loggedWeight = weights.last.weightKg;
-        _weight.set((_loggedWeight! * 10).round() / 10);
+        _weight.set((weights.last.weightKg * 10).round() / 10);
       }
       if (row != null) _read(row.value);
       if (goal != null && (goal.method == 'manual' || row == null)) {
         _manual = true;
         _kcal.set(goal.kcal);
       }
+      _stored = _answers;
+      // Undo after leaving opens the page again with what was typed.
+      if (GoRouterState.of(context).extra case (
+        final _Answers typed,
+        final bool manual,
+      )) {
+        _answers = typed;
+        _manual = manual;
+      }
     });
+  }
+
+  _Answers get _answers => (
+    _age.text.text,
+    _height.text.text,
+    _weight.text.text,
+    _kcal.text.text,
+    _sex,
+    _activity,
+    _pace,
+  );
+
+  set _answers(_Answers a) {
+    _age.text.text = a.$1;
+    _height.text.text = a.$2;
+    _weight.text.text = a.$3;
+    _kcal.text.text = a.$4;
+    _sex = a.$5;
+    _activity = a.$6;
+    _pace = a.$7;
   }
 
   /// A restored backup can hold anything, so what cannot be read is left out.
@@ -175,18 +216,24 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     return !_manual && age != null && age >= 10 && age < 18;
   }
 
-  Goal get _goal => _manual
-      ? checkedGoal(kcal: _kcal.value)
-      : suggestGoal(
-          sex: _sex,
-          weightKg: _weight.value,
-          heightCm: _height.value,
-          age: _age.value.round(),
-          activity: _activity,
-          pace: _pace,
-        );
+  Goal get _goal {
+    if (_manual) {
+      final kcal = _kcal.value, g = checkedGoal(kcal: kcal);
+      // Exactly the number that was typed, not rounded.
+      return Goal(kcal: kcal, protein: g.protein, carbs: g.carbs, fat: g.fat);
+    }
+    return suggestGoal(
+      sex: _sex,
+      weightKg: _weight.value,
+      heightCm: _height.value,
+      age: _age.value.round(),
+      activity: _activity,
+      pace: _pace,
+    );
+  }
 
   Future<void> _save() async {
+    if (_settled) return;
     final gap = _needed.where((e) => e.own == null).firstOrNull;
     if (gap != null) {
       setState(() => _asked = true);
@@ -194,36 +241,91 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       gap.focus.requestFocus();
       return;
     }
-    final l = context.l, g = _goal, weight = _weight.own;
+    _settled = true;
+    final l = context.l, g = _goal, manual = _manual;
     final diary = ref.read(diaryProvider), db = ref.read(databaseProvider);
-    await diary.saveGoal(g, method: _manual ? 'manual' : 'mifflin');
-    if (!_manual) {
-      if (weight != null && weight != _loggedWeight) {
-        await diary.saveWeight(DateTime.now(), weight);
+    final now = DateTime.now(), today = dayKey(now);
+    final weight = manual || _weight.text.text == _stored.$3
+        ? null
+        : _weight.own;
+    final details = jsonEncode({
+      'age': _age.own,
+      'height': _height.own,
+      'sex': _sex.name,
+      'activity': _activity.name,
+      'pace': _pace.name,
+    });
+    // What was there before, for undo.
+    final goals = await (db.select(
+      db.goals,
+    )..where((t) => t.startDay.equals(today))).get();
+    final settings = await (db.select(
+      db.settings,
+    )..where((t) => t.key.equals(_detailsKey))).get();
+    final weights = await (db.select(
+      db.bodyMetrics,
+    )..where((t) => t.day.equals(today))).get();
+    await db.transaction(() async {
+      await diary.saveGoal(g, method: manual ? 'manual' : 'mifflin');
+      if (weight != null) await diary.saveWeight(now, weight);
+      if (!manual) {
+        await db
+            .into(db.settings)
+            .insertOnConflictUpdate(
+              SettingRow(key: _detailsKey, value: details),
+            );
       }
-      await db
-          .into(db.settings)
-          .insertOnConflictUpdate(
-            SettingRow(
-              key: _detailsKey,
-              value: jsonEncode({
-                'age': _age.own,
-                'height': _height.own,
-                'sex': _sex.name,
-                'activity': _activity.name,
-                'pace': _pace.name,
-              }),
-            ),
-          );
-    }
+    });
     Feel.success();
     if (!mounted) return;
-    showMessage(context, l.goalSaved(fmt(g.kcal)));
+    showMessage(
+      context,
+      weight == null
+          ? l.goalSaved(fmt(g.kcal))
+          : l.goalSavedWeight(fmt(g.kcal), _Entry.show(weight)),
+      action: SnackBarAction(
+        label: l.undo,
+        onPressed: () => db.batch((b) {
+          b
+            ..deleteWhere(db.goals, (t) => t.startDay.equals(today))
+            ..insertAll(db.goals, goals)
+            ..deleteWhere(db.settings, (t) => t.key.equals(_detailsKey))
+            ..insertAll(db.settings, settings);
+          if (weight != null) {
+            b
+              ..deleteWhere(db.bodyMetrics, (t) => t.day.equals(today))
+              ..insertAll(db.bodyMetrics, weights);
+          }
+        }),
+      ),
+    );
     await Navigator.maybePop(context);
+  }
+
+  /// Leaving never asks. The way back is in the message.
+  void _left() {
+    if (!_ready || _settled || _answers == _stored) return;
+    final l = context.l, router = GoRouter.of(context);
+    final typed = (_answers, _manual);
+    // This page is on its way out, maybe in the middle of a build.
+    final navigator = Navigator.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        l.goalNotSaved,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () => router.push('/goal', extra: typed),
+        ),
+      );
+    });
   }
 
   /// Older goals go too, or the one before would come back.
   Future<void> _remove() async {
+    if (_settled) return;
+    _settled = true;
     final l = context.l, db = ref.read(databaseProvider);
     final goals = await db.select(db.goals).get();
     final details = db.select(db.settings)
@@ -275,82 +377,98 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     if (!_ready) return AppPage(title: l.goalTitle);
-    final g = _goal, example = _needed.any((e) => e.missing);
-    return AppPage(
-      title: _heroGone && !_tooYoung && !example
-          ? l.kcal(fmt(g.kcal))
-          : l.goalTitle,
-      action: FilledButton(
-        onPressed: _tooYoung ? null : _save,
-        child: Text(l.saveGoal),
-      ),
-      body: NotificationListener<Notification>(
-        onNotification: _onScroll,
-        child: PageBody(
-          children: [
-            // One child, so that every field exists and can take the focus.
-            Column(
-              key: _page,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Segments<bool>(
-                  options: [(false, l.goalCalculate), (true, l.goalOwn)],
-                  value: _manual,
-                  onChanged: (v) {
-                    FocusScope.of(context).unfocus();
-                    setState(() {
-                      _manual = v;
-                      _asked = false;
-                    });
-                  },
-                ),
-                const SizedBox(height: Gap.x31),
-                _Result(
-                  g,
-                  numberKey: _hero,
-                  example: example,
-                  manual: _manual,
-                  tooYoung: _tooYoung,
-                ),
-                if (_manual) ..._ownNumber() else ..._questions(),
-                AnimatedSize(
-                  duration: Motion.of(context, Motion.move),
-                  curve: Motion.curve,
-                  alignment: Alignment.topCenter,
-                  child: _tooYoung || g.warnings.isEmpty
-                      ? const SizedBox(width: double.infinity)
-                      : Padding(
-                          padding: const EdgeInsets.only(top: Gap.x18),
-                          child: Semantics(
-                            liveRegion: true,
-                            child: AskBox(
-                              child: Column(
-                                spacing: Gap.x13,
-                                children: [
-                                  for (final w in g.warnings)
-                                    SignedLine(AppIcons.warning, switch (w) {
-                                      GoalWarning.raisedToFloor => l.warnFloor(
-                                        fmt(g.kcal),
-                                      ),
-                                      GoalWarning.largeDeficit => l.warnDeficit,
-                                      GoalWarning.underweightLoss =>
-                                        l.warnUnderweight,
-                                    }),
-                                ],
+    final g = _goal, example = _needed.any((e) => e.own == null);
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _left();
+      },
+      child: AppPage(
+        title: _heroGone && !_tooYoung && !example
+            ? l.kcal(fmt(g.kcal))
+            : l.goalTitle,
+        action: FilledButton(
+          onPressed: _tooYoung ? null : _save,
+          child: Text(l.saveGoal),
+        ),
+        body: NotificationListener<Notification>(
+          onNotification: _onScroll,
+          child: PageBody(
+            children: [
+              // One child, so that every field exists and can take the focus.
+              Semantics(
+                container: true,
+                // Screen readers stop at each text, not at all of them at once.
+                explicitChildNodes: true,
+                child: Column(
+                  key: _page,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Segments<bool>(
+                      options: [(false, l.goalCalculate), (true, l.goalOwn)],
+                      value: _manual,
+                      onChanged: (v) {
+                        FocusScope.of(context).unfocus();
+                        setState(() {
+                          _manual = v;
+                          _asked = false;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: Gap.x31),
+                    _Result(
+                      g,
+                      numberKey: _hero,
+                      example: example,
+                      manual: _manual,
+                      tooYoung: _tooYoung,
+                    ),
+                    if (_manual) ..._ownNumber() else ..._questions(),
+                    AnimatedSize(
+                      duration: Motion.of(context, Motion.move),
+                      curve: Motion.curve,
+                      alignment: Alignment.topCenter,
+                      child: _tooYoung || example || g.warnings.isEmpty
+                          ? const SizedBox(width: double.infinity)
+                          : Padding(
+                              padding: const EdgeInsets.only(top: Gap.x18),
+                              child: Semantics(
+                                liveRegion: true,
+                                child: AskBox(
+                                  child: Column(
+                                    spacing: Gap.x13,
+                                    children: [
+                                      for (final w in g.warnings)
+                                        SignedLine(
+                                          AppIcons.warning,
+                                          switch (w) {
+                                            GoalWarning.raisedToFloor =>
+                                              l.warnFloor(fmt(g.kcal)),
+                                            GoalWarning.largeDeficit =>
+                                              l.warnDeficit,
+                                            GoalWarning.underweightLoss =>
+                                              l.warnUnderweight,
+                                          },
+                                        ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
+                    ),
+                    const SizedBox(height: Gap.x42),
+                    Text(l.notMedical, style: context.text.bodySmall),
+                    if (_hasGoal) ...[
+                      const SizedBox(height: Gap.x26),
+                      OutlinedButton(
+                        onPressed: _remove,
+                        child: Text(l.removeGoal),
+                      ),
+                    ],
+                  ],
                 ),
-                const SizedBox(height: Gap.x42),
-                Text(l.notMedical, style: context.text.bodySmall),
-                if (_hasGoal) ...[
-                  const SizedBox(height: Gap.x26),
-                  OutlinedButton(onPressed: _remove, child: Text(l.removeGoal)),
-                ],
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -385,6 +503,8 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   List<Widget> _questions() {
     final l = context.l;
     final inches = (_height.value / 2.54).round();
+    final noFeet =
+        _height.own == null && (!_height.missing || _height.focus.hasFocus);
     return [
       SectionTitle(l.aboutMe),
       _number(_age, l.age, l.unitYears, next: _height),
@@ -397,13 +517,16 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       _number(
         _height,
         l.height,
-        l.unitHeight('${inches ~/ 12}', '${inches % 12}'),
+        noFeet ? l.unitCm : l.unitHeight('${inches ~/ 12}', '${inches % 12}'),
         next: _weight,
       ),
       const SizedBox(height: Gap.x9),
       _number(_weight, l.weight, l.unitKg),
       const SizedBox(height: Gap.x26),
-      Text(l.sex, style: context.text.titleMedium),
+      Semantics(
+        header: true,
+        child: Text(l.sex, style: context.text.titleMedium),
+      ),
       const SizedBox(height: Gap.x4),
       Text(l.sexHelp, style: context.text.bodySmall),
       const SizedBox(height: Gap.x11),
@@ -585,7 +708,10 @@ class _NumberRow extends StatelessWidget {
                 scrollPadding: const EdgeInsets.all(Gap.x80),
                 decoration: InputDecoration(
                   filled: false,
-                  hintText: _Entry.show(entry.example),
+                  // The cursor would stand in the middle of it.
+                  hintText: entry.focus.hasFocus
+                      ? null
+                      : _Entry.show(entry.example),
                   hintStyle: style?.copyWith(color: Hue.ash),
                   contentPadding: const EdgeInsets.symmetric(vertical: Gap.x13),
                   focusedBorder: InputBorder.none,

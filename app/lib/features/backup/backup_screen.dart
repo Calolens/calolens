@@ -40,6 +40,18 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   /// Shown in place of the form when the work is done.
   _Success? _done;
 
+  /// True when this phone has no diary yet and takes the settings too.
+  bool _fresh = false;
+  final _top = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    BackupService(ref.read(databaseProvider)).isNew().then((v) {
+      if (mounted) setState(() => _fresh = v);
+    });
+  }
+
   @override
   void dispose() {
     _pass.dispose();
@@ -89,6 +101,17 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       }
     });
     if (wrong) _passFocus.requestFocus();
+    if (_problem != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final top = _top.currentContext;
+        if (top == null) return;
+        Scrollable.ensureVisible(
+          top,
+          duration: Motion.of(top, Motion.move),
+          curve: Motion.curve,
+        );
+      });
+    }
   }
 
   void _create() {
@@ -111,6 +134,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     _run(() async {
       final bytes = await BackupService(ref.read(databaseProvider))
           .create(_pass.text);
+      if (!mounted) return null;
       final name = 'calolens-${dayKey(DateTime.now())}.calolens';
       final saved = await FilePicker.saveFile(fileName: name, bytes: bytes);
       return saved == null
@@ -145,10 +169,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       _passFocus.requestFocus();
       return;
     }
+    // Settings are read again even when this page is left in the meantime.
+    final settings = ref.read(settingsProvider.notifier);
     _run(() async {
       final r = await BackupService(ref.read(databaseProvider))
           .restore(_file!.$2, _pass.text);
-      await ref.read(settingsProvider.notifier).reload();
+      await settings.reload();
       return _Success(
         eyebrow: l.mealsRestored(r.meals),
         count: r.meals,
@@ -199,40 +225,58 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       children: [
         AbsorbPointer(
           absorbing: _busy,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Segments<bool>(
-                options: [(false, l.backupSave), (true, l.backupRestore)],
-                value: _restoring,
-                onChanged: (v) => setState(() {
-                  _restoring = v;
-                  _clearProblems();
-                }),
-              ),
-              const SizedBox(height: Gap.x26),
-              Text(
-                _restoring ? l.restoreIntro : l.backupIntro,
-                style: context.text.titleMedium,
-              ),
-              const SizedBox(height: Gap.x18),
-              _restoring
-                  ? _TwoLists(
-                      (l.restoreAdds, l.restoreAddsList),
-                      (l.restoreKeeps, l.restoreKeepsList),
-                      bothGood: true,
-                    )
-                  : _TwoLists(
-                      (l.backupHolds, l.backupHoldsList),
-                      (l.backupLeavesOut, l.backupLeavesOutList),
-                    ),
-              if (_problem != null) ...[
-                const SizedBox(height: Gap.x18),
-                Semantics(liveRegion: true, child: AskBox.problem(_problem!)),
+          child: Semantics(
+            container: true,
+            // Screen readers stop at each part, not at all of them at once.
+            explicitChildNodes: true,
+            child: Column(
+              key: _top,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Segments<bool>(
+                  options: [(false, l.backupSave), (true, l.backupRestore)],
+                  value: _restoring,
+                  onChanged: (v) => setState(() {
+                    _restoring = v;
+                    _clearProblems();
+                  }),
+                ),
+                const SizedBox(height: Gap.x26),
+                if (_problem != null)
+                  Semantics(liveRegion: true, child: AskBox.problem(_problem!))
+                else ...[
+                  Text(
+                    _restoring ? l.restoreIntro : l.backupIntro,
+                    style: context.text.titleMedium,
+                  ),
+                  const SizedBox(height: Gap.x18),
+                  _restoring
+                      ? _TwoLists(
+                          (
+                            l.restoreAdds,
+                            [
+                              l.restoreAddsList,
+                              if (_fresh) l.settings,
+                            ].join('\n'),
+                          ),
+                          (
+                            l.restoreKeeps,
+                            [
+                              if (!_fresh) l.restoreKeepsSettings,
+                              l.restoreKeepsList,
+                            ].join('\n'),
+                          ),
+                          bothGood: true,
+                        )
+                      : _TwoLists(
+                          (l.backupHolds, l.backupHoldsList),
+                          (l.backupLeavesOut, l.backupLeavesOutList),
+                        ),
+                ],
+                const SizedBox(height: Gap.x26),
+                if (_restoring) ..._restoreForm() else ..._saveForm(),
               ],
-              const SizedBox(height: Gap.x26),
-              if (_restoring) ..._restoreForm() else ..._saveForm(),
-            ],
+            ),
           ),
         ),
       ],
@@ -312,6 +356,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     autocorrect: false,
     enableSuggestions: false,
     textInputAction: TextInputAction.done,
+    // Room for the line about a problem below the field.
+    scrollPadding: const EdgeInsets.only(top: Gap.x31, bottom: Gap.x149),
     // Keeps the keyboard open when the next field takes over.
     onEditingComplete: onDone,
     onChanged: (_) => setState(_clearProblems),
@@ -370,13 +416,16 @@ class _TwoLists extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget list((String, String) data, IconData icon) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Gap.x9,
-      children: [
-        Text(data.$1, style: context.text.titleMedium),
-        for (final item in data.$2.split('\n')) SignedLine(icon, item),
-      ],
+    Widget list((String, String) data, IconData icon) => Semantics(
+      container: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: Gap.x9,
+        children: [
+          Text(data.$1, style: context.text.titleMedium),
+          for (final item in data.$2.split('\n')) SignedLine(icon, item),
+        ],
+      ),
     );
     const padding = EdgeInsets.all(Gap.x18);
     final cards = [

@@ -20,7 +20,7 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Someone reads the app's files from a lost phone or a disk image | The database is encrypted. The app checks at start that the cipher is active and refuses to run without it. The phone's own lock and encryption matter most |
 | A cloud backup or phone transfer copies the diary | Android backup and device transfer are off |
 | Someone gets the backup file | AES-256-GCM with a key from Argon2id (19 MiB, 2 passes). A weak passphrase can still be guessed, so the app asks for at least 10 characters |
-| A changed or hostile backup file | The file is authenticated, its settings are limited before use, and the restore is one database transaction |
+| A changed or hostile backup file | The file is authenticated, its settings are limited before use, and the restore is one database transaction. A diary in use keeps its own settings |
 | Someone listens on the network | HTTPS only. Cleartext traffic is off, and custom provider addresses must use HTTPS |
 | Photo metadata gives away a place | Every photo is decoded and written again from its pixels before it is sent, so no metadata is left |
 | An AI provider gets more than the user expects | Consent per provider with a list of what is sent. No automatic switch to another provider. Privacy screen with every call |

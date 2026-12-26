@@ -1,5 +1,6 @@
 import 'package:ai_core/ai_core.dart';
 import 'package:drift/drift.dart' show OrderingTerm;
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -285,15 +286,23 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     return AppPage(
       title: l.aiActivity,
       children: [
-        if (loaded.hasError)
-          AskBox.problem(l.historyFailed)
+        if (loaded.hasError && !loaded.isLoading)
+          AskBox.problem(
+            l.historyFailed,
+            actions: [
+              FilledButton(
+                onPressed: () => ref.invalidate(_runsProvider),
+                child: Text(l.tryAgain),
+              ),
+            ],
+          )
         else if (runs == null)
           const TextShimmer()
         else ...[
           _Total(runs),
           if (runs.isNotEmpty) ...[
             const SizedBox(height: Gap.x31),
-            ..._receivers(runs),
+            _receivers(runs),
             SectionTitle(l.latestRequests),
             ..._list(runs),
             const SizedBox(height: Gap.x31),
@@ -317,24 +326,28 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     );
   }
 
-  List<Widget> _receivers(List<AiRunRow> runs) {
+  /// Who got something, the one that got the most first.
+  Widget _receivers(List<AiRunRow> runs) {
     final counts = <String, int>{};
     for (final r in runs) {
       counts.update(r.providerId, (n) => n + 1, ifAbsent: () => 1);
     }
-    return [
-      for (final e in counts.entries)
-        Padding(
-          padding: const EdgeInsets.only(bottom: Gap.x7),
-          child: MergeSemantics(
-            child: Sticker(
-              color: Hue.info,
-              padding: const EdgeInsets.all(Gap.x18),
+    final most = counts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return Sticker(
+      color: Hue.info,
+      padding: const EdgeInsets.all(Gap.x18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x11,
+        children: [
+          for (final e in most)
+            MergeSemantics(
               child: Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: Gap.x13,
-                runSpacing: Gap.x7,
+                runSpacing: Gap.x4,
                 children: [
                   Text(
                     _provider(context, e.key),
@@ -344,9 +357,9 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                 ],
               ),
             ),
-          ),
-        ),
-    ];
+        ],
+      ),
+    );
   }
 
   List<Widget> _list(List<AiRunRow> runs) {
@@ -378,15 +391,26 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     }
     if (runs.length > _shown) {
       rows.add(
-        TextButton(
-          onPressed: () => setState(() => _shown += 30),
-          child: Text(context.l.showOlder),
+        Padding(
+          padding: const EdgeInsets.only(top: Gap.x9),
+          child: Center(
+            child: OutlinedButton(
+              style: smallPill,
+              onPressed: () => setState(() => _shown += 30),
+              child: Text(context.l.showOlder),
+            ),
+          ),
         ),
       );
     }
     return rows;
   }
 }
+
+/// The estimated cost in rupees, or null when it is unknown or next to nothing.
+String? _cost(BuildContext context, double? inr) => inr == null || inr < 0.005
+    ? null
+    : context.l.rupees(inr.toStringAsFixed(2));
 
 /// The estimated cost as the one big number. Without a known price it is the
 /// number of requests.
@@ -399,7 +423,7 @@ class _Total extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final cost = runs.fold(0.0, (a, r) => a + (r.costInr ?? 0));
-    final priced = cost >= 0.005;
+    final priced = _cost(context, cost) != null;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Gap.x18),
       child: Column(
@@ -458,6 +482,7 @@ class _RunRow extends StatelessWidget {
           l.time(run.createdAt),
           _provider(context, run.providerId),
           if (run.model.isNotEmpty) run.model,
+          ?_cost(context, run.costInr),
         ].join(' · '),
         trailing: run.success
             ? null
@@ -497,7 +522,7 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
           (AppIcons.bowl, l.recipesTitle, l.recipesBody),
           (AppIcons.book, 'USDA FoodData Central', l.usdaBody),
           (AppIcons.barcode, 'Open Food Facts', l.offBody),
-          (AppIcons.camera, l.quickMatch, l.quickMatchSource),
+          (AppIcons.phone, l.quickMatch, l.quickMatchSource),
         ].indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x7),
@@ -518,11 +543,8 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
           icon: large ? null : AppIcons.receipt,
           title: l.softwareLicences,
           note: l.legalese,
-          onTap: () => showLicensePage(
-            context: context,
-            applicationName: 'CaloLens',
-            applicationVersion: appVersion,
-            applicationLegalese: l.legalese,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const LicencesScreen()),
           ),
         ),
         if (version != null) ...[
@@ -532,4 +554,93 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
       ],
     );
   }
+}
+
+/// The licences of each package, in the order of the alphabet.
+final _licencesProvider =
+    FutureProvider.autoDispose<List<(String, List<LicenseEntry>)>>((_) async {
+      final packages = <String, List<LicenseEntry>>{};
+      await for (final e in LicenseRegistry.licenses) {
+        for (final p in e.packages) {
+          (packages[p] ??= []).add(e);
+        }
+      }
+      return [for (final e in packages.entries) (e.key, e.value)]
+        ..sort((a, b) => a.$1.toLowerCase().compareTo(b.$1.toLowerCase()));
+    });
+
+/// The licences of all software in the app.
+class LicencesScreen extends ConsumerStatefulWidget {
+  const LicencesScreen({super.key});
+
+  @override
+  ConsumerState<LicencesScreen> createState() => _LicencesScreenState();
+}
+
+class _LicencesScreenState extends ConsumerState<LicencesScreen> {
+  final _open = <String>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, loaded = ref.watch(_licencesProvider);
+    final packages = loaded.value;
+    return AppPage(
+      title: l.softwareLicences,
+      children: [
+        if (loaded.hasError && !loaded.isLoading)
+          AskBox.problem(
+            l.historyFailed,
+            actions: [
+              FilledButton(
+                onPressed: () => ref.invalidate(_licencesProvider),
+                child: Text(l.tryAgain),
+              ),
+            ],
+          )
+        else if (packages == null)
+          const TextShimmer()
+        else
+          for (final (name, licences) in packages)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.x7),
+              child: AccordionRow(
+                // Long names wrap after an underscore, not inside a word.
+                title: name.replaceAll('_', '_\u200b'),
+                open: _open.contains(name),
+                onToggle: () => setState(
+                  () => _open.contains(name)
+                      ? _open.remove(name)
+                      : _open.add(name),
+                ),
+                child: _open.contains(name)
+                    ? _LicenceText(licences)
+                    : const SizedBox.shrink(),
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+class _LicenceText extends StatelessWidget {
+  const _LicenceText(this.licences);
+
+  final List<LicenseEntry> licences;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: Gap.x9,
+    children: [
+      for (final e in licences)
+        for (final p in e.paragraphs)
+          Text(
+            p.text,
+            textAlign: p.indent == LicenseParagraph.centeredIndent
+                ? TextAlign.center
+                : null,
+            style: context.text.bodySmall,
+          ),
+    ],
+  );
 }

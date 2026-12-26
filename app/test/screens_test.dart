@@ -10,6 +10,7 @@ import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/text.dart';
 import 'package:calolens/core/theme.dart';
+import 'package:calolens/features/backup/backup.dart';
 import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/features/trends/charts.dart';
 import 'package:calolens/main.dart';
@@ -20,6 +21,8 @@ import 'package:calolens/widgets/nav_bar.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +31,10 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+// ignore: depend_on_referenced_packages
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+// ignore: depend_on_referenced_packages
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'support.dart';
 
@@ -52,6 +59,57 @@ Future<T> finish<T>(WidgetTester t, Future<T> work) async {
   }
   expect(done, isTrue, reason: 'The database did not answer.');
   return work;
+}
+
+/// A file as if the user had picked it.
+final class _File extends PlatformFile {
+  _File(this.name, this.bytes);
+
+  @override
+  final String name;
+  final Uint8List bytes;
+
+  @override
+  Future<Uint8List> readAsBytes() async => bytes;
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _Picker extends Fake
+    with MockPlatformInterfaceMixin
+    implements FilePickerPlatform {
+  _Picker(this.file);
+
+  final PlatformFile file;
+
+  @override
+  dynamic noSuchMethod(Invocation i) => i.memberName == #pickFile
+      ? Future<PlatformFile?>.value(file)
+      : super.noSuchMethod(i);
+}
+
+/// The app empties its temporary folder, so a test gives it one of its own.
+class _Paths extends Fake
+    with MockPlatformInterfaceMixin
+    implements PathProviderPlatform {
+  _Paths(this.dir);
+
+  final Directory dir;
+
+  @override
+  Future<String?> getTemporaryPath() async => dir.path;
+}
+
+void _pickBackup(String name, Uint8List bytes) {
+  final paths = PathProviderPlatform.instance;
+  final dir = Directory.systemTemp.createTempSync('calolens');
+  PathProviderPlatform.instance = _Paths(dir);
+  FilePickerPlatform.instance = _Picker(_File(name, bytes));
+  addTearDown(() {
+    PathProviderPlatform.instance = paths;
+    dir.deleteSync(recursive: true);
+  });
 }
 
 void main() {
@@ -1132,6 +1190,150 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('my own goal is the number I typed, or none', (t) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
+    await settle(t);
+    await t.tap(find.text('My number'));
+    await settle(t);
+    Future<List<GoalRow>> goals() => finish(t, db.select(db.goals).get());
+
+    for (final low in ['900', '90']) {
+      await t.enterText(find.byType(TextField), low);
+      await settle(t);
+      expect(find.text('You chose this number yourself.'), findsNothing);
+      await t.tap(find.text('Save goal'));
+      await settle(t);
+      expect(await goals(), isEmpty);
+      expect(find.text('Use a number from 1,200 to 8,000.'), findsOneWidget);
+      expect(find.textContaining('does not set goals below'), findsNothing);
+    }
+
+    await t.enterText(find.byType(TextField), '2005');
+    await settle(t);
+    expect(find.text('You chose this number yourself.'), findsOneWidget);
+    await t.tap(find.text('Save goal'));
+    await settle(t);
+    expect((await goals()).single.kcal, 2005);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await goals(), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('leaving the goal page or saving a goal can be undone', (
+    t,
+  ) async {
+    await start(t);
+    final diary = DiaryRepository(db), now = DateTime.now();
+    Future<List<BodyMetricRow>> weights() =>
+        finish(t, db.select(db.bodyMetrics).get());
+    Future<List<GoalRow>> goals() => finish(t, db.select(db.goals).get());
+    Future<void> open() async {
+      GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
+      await settle(t);
+    }
+
+    Future<void> back() async {
+      await t.tap(find.bySemanticsLabel('Back'));
+      await settle(t);
+    }
+
+    await finish(t, diary.saveWeight(addDays(now, -3), 70.13));
+    // Only looking says nothing.
+    await open();
+    await back();
+    expect(find.text('Goal not saved'), findsNothing);
+
+    await open();
+    final fields = find.byType(TextField);
+    await t.enterText(fields.at(0), '31');
+    await t.enterText(fields.at(1), '17');
+    await settle(t);
+    expect(find.text('cm'), findsOneWidget);
+    await back();
+    expect(find.text('Goal not saved'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('31'), findsOneWidget);
+    expect(find.text('17'), findsOneWidget);
+    await t.enterText(fields.at(1), '170');
+    await settle(t);
+    expect(find.text('cm (5 ft 7 in)'), findsOneWidget);
+
+    // A weight that nobody touched is not a new one.
+    await t.tap(find.text('Save goal'));
+    await settle(t);
+    expect((await weights()).single.weightKg, 70.13);
+    final first = (await goals()).single.kcal;
+    await t.pump(const Duration(seconds: 9));
+    await settle(t);
+
+    await open();
+    await t.enterText(fields.at(2), '60');
+    await settle(t);
+    await t.tap(find.text('Save goal'));
+    await settle(t);
+    expect(find.textContaining('Weight saved: 60 kg.'), findsOneWidget);
+    expect((await goals()).single.kcal, lessThan(first));
+    expect(await weights(), hasLength(2));
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect((await goals()).single.kcal, first);
+    expect((await weights()).single.weightKg, 70.13);
+    await stop(t);
+  });
+
+  testWidgets('a wrong file is told where the user looks', (t) async {
+    await start(t, size: const Size(320, 640), textScale: 1.6);
+    _pickBackup('holiday photo.jpg', Uint8List(20));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.drag(find.byType(ListView).last, const Offset(0, -2000));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await settle(t);
+    final problem = find.textContaining('This is not a CaloLens backup.');
+    expect(problem.hitTestable(), findsOneWidget);
+    // It stands in the place of the lists.
+    expect(find.text('Adds'), findsNothing);
+    await stop(t);
+  });
+
+  testWidgets('leaving while a backup opens keeps its settings', (t) async {
+    await start(t);
+    final old = memoryDb();
+    final file = await t.runAsync(() async {
+      await SettingsStore(old).save(const AppSettings(hideNumbers: true));
+      final file = await BackupService(old).create('six ripe mangoes');
+      await old.close();
+      return file;
+    });
+    _pickBackup('calolens-2026-12-20.calolens', file!);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'six ripe mangoes');
+    await t.tap(find.text('Restore it'));
+    await t.pump();
+    final app = ProviderScope.containerOf(t.element(find.byType(CaloLensApp)));
+    await t.tap(find.bySemanticsLabel('Back'));
+    for (var i = 0; i < 100 && !app.read(settingsProvider).hideNumbers; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Restore it'), findsNothing);
+    expect(app.read(settingsProvider).hideNumbers, isTrue);
+    await stop(t);
+  });
+
   testWidgets('deleted AI history can come back', (t) async {
     await start(t);
     await finish(
@@ -1161,6 +1363,70 @@ void main() {
     await t.tap(find.text('Undo'));
     await settle(t);
     expect(find.text('₹1.50'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('the AI activity can be read again and shows each cost', (
+    t,
+  ) async {
+    await start(t);
+    Future<void> add(int i, String who, double? cost) => finish(
+      t,
+      db
+          .into(db.aiRuns)
+          .insert(
+            AiRunsCompanion.insert(
+              id: '$i',
+              kind: 'text',
+              providerId: who,
+              model: 'm',
+              latencyMs: 1,
+              costInr: Value(cost),
+              success: true,
+              createdAt: DateTime.now(),
+            ),
+          ),
+    );
+    await add(1, 'openai', null);
+    await add(2, 'sarvam', 0.21);
+    await add(3, 'sarvam', 0.03);
+    await finish(t, db.customStatement('ALTER TABLE ai_runs RENAME TO away'));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/privacy');
+    await settle(t);
+    expect(find.text('The list could not be read.'), findsOneWidget);
+    await finish(t, db.customStatement('ALTER TABLE away RENAME TO ai_runs'));
+    await t.tap(find.text('Try again'));
+    await settle(t);
+    expect(find.text('₹0.24'), findsOneWidget);
+    expect(find.textContaining('₹0.21'), findsOneWidget);
+    // The one that got the most comes first.
+    expect(
+      t.getTopLeft(find.text('Sarvam AI')).dy,
+      lessThan(t.getTopLeft(find.text('OpenAI')).dy),
+    );
+    await stop(t);
+  });
+
+  testWidgets('the software licences open one by one', (t) async {
+    LicenseRegistry.addLicense(
+      () => Stream.value(
+        const LicenseEntryWithLineBreaks(['some_package'], 'Do what you like.'),
+      ),
+    );
+    addTearDown(LicenseRegistry.reset);
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/sources');
+    await settle(t);
+    await see(t, find.text('Software licences'));
+    await t.tap(find.text('Software licences'));
+    await settle(t);
+    expect(find.text('Do what you like.'), findsNothing);
+    await t.tap(find.text('some_\u200bpackage'));
+    await settle(t);
+    expect(find.text('Do what you like.'), findsOneWidget);
+    await t.tap(find.bySemanticsLabel('Back').last);
+    await settle(t);
+    expect(find.text('Food data and licences'), findsOneWidget);
     await stop(t);
   });
 

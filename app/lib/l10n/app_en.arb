@@ -604,7 +604,7 @@
   "hidePassphrase": "Hide passphrase",
   "createBackup": "Save the file",
   "restoreBackup": "Restore it",
-  "backupNotABackup": "This is not a CaloLens backup.",
+  "backupNotABackup": "This is not a CaloLens backup. Choose another file.",
   "backupTooNew": "This backup comes from a newer version. Update CaloLens first.",
   "backupWrongPassphrase": "The passphrase is wrong, or the file was changed.",
   "backupDamaged": "The backup is damaged. Nothing was changed.",
@@ -652,7 +652,7 @@
   "recipesBody": "Indian dishes are calculated from our own recipes and USDA ingredients. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.",
   "offBody": "Scanned products come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.",
   "rangesTitle": "About the calorie ranges",
-  "rangesBody": "The range on the review screen is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.",
+  "rangesBody": "The range you see when you check a meal is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.",
   "databaseVersion": "Food database {version}",
   "@databaseVersion": {
     "placeholders": {
@@ -1490,7 +1490,7 @@
   "backupLeavesOutList": "Photos\nAPI keys\nAI history",
   "restoreIntro": "Adds a backup to your diary. Nothing is deleted.",
   "restoreAdds": "Adds",
-  "restoreAddsList": "Meals and foods\nGoals and weight\nSettings",
+  "restoreAddsList": "Meals and foods\nGoals and weight",
   "restoreKeeps": "Keeps",
   "restoreKeepsList": "Your newer meals\nYour API keys\nYour photos",
   "chooseBackup": "Choose the file",
@@ -1558,7 +1558,7 @@
   "costNote": "Sarvam only, before tax, from its December 2026 prices. Your Sarvam account shows the real cost.",
   "showOlder": "Show older requests",
   "historyDeleted": "History deleted",
-  "historyFailed": "The list could not be read. Close the app and open it again.",
+  "historyFailed": "The list could not be read.",
   "sourcesIntro": "Where the numbers come from, and how sure they are.",
   "barcodeFoundNote": "Found. Tap to choose the amount.",
   "goalMacros": "{protein} g protein, {carbs} g carbs, {fat} g fat",
@@ -1611,5 +1611,19 @@
       }
     }
   },
-  "cancelDownload": "Cancel download"
+  "cancelDownload": "Cancel download",
+  "restoreKeepsSettings": "Your settings",
+  "unitCm": "cm",
+  "goalNotSaved": "Goal not saved",
+  "goalSavedWeight": "Your goal is {kcal} kcal a day. Weight saved: {kg} kg.",
+  "@goalSavedWeight": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "String"
+      }
+    }
+  }
 }

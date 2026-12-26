@@ -77,8 +77,19 @@ class BackupService {
     return _sealInBackground(json, passphrase);
   }
 
+  /// True for a diary without meals, foods, goals and weights.
+  Future<bool> isNew() => _db
+      .customSelect(
+        'SELECT EXISTS (SELECT 1 FROM meals UNION ALL SELECT 1 FROM '
+        'custom_foods UNION ALL SELECT 1 FROM goals UNION ALL SELECT 1 FROM '
+        'body_metrics) AS used',
+      )
+      .map((r) => !r.read<bool>('used'))
+      .getSingle();
+
   /// Merges a backup into the diary. For meals and foods in both places, the
-  /// one changed last wins. Nothing is deleted.
+  /// one changed last wins. Nothing is deleted. Settings are replaced only in a
+  /// new diary, so that one in use keeps its own.
   Future<RestoreResult> restore(Uint8List file, String passphrase) async {
     final json = await _openInBackground(file, passphrase);
     final Map<String, Object?> data;
@@ -113,23 +124,30 @@ class BackupService {
 
     // All or nothing, so a bad file cannot leave half a diary.
     return _db.transaction(() async {
-      final mine = {
-        for (final m in await _db.select(_db.meals).get()) m.id: m.updatedAt,
-      };
+      final fresh = await isNew();
+      final mine = {for (final m in await _db.select(_db.meals).get()) m.id: m};
       final myFoods = {
         for (final f in await _db.select(_db.customFoods).get())
           f.id: f.updatedAt,
       };
       final takeMeals = {
         for (final m in meals)
-          if (mine[m.id]?.isBefore(m.updatedAt) ?? true) m.id: m,
+          if (mine[m.id]?.updatedAt.isBefore(m.updatedAt) ?? true) m.id: m,
       };
       final takeFoods = [
         for (final f in foods)
           if (myFoods[f.id]?.isBefore(f.updatedAt) ?? true) f,
       ];
       for (final m in takeMeals.values) {
-        await _db.into(_db.meals).insertOnConflictUpdate(m);
+        // A backup has no photos and no AI history, so this phone's stay. All
+        // else is replaced, also by nothing: a note may have been deleted.
+        final row = m
+            .copyWith(
+              photoPath: Value(mine[m.id]?.photoPath),
+              aiRunId: Value(mine[m.id]?.aiRunId),
+            )
+            .toCompanion(false);
+        await _db.into(_db.meals).insertOnConflictUpdate(row);
         await (_db.delete(
           _db.mealEntries,
         )..where((t) => t.mealId.equals(m.id))).go();
@@ -152,10 +170,16 @@ class BackupService {
             favourites,
             mode: InsertMode.insertOrIgnore,
           )
-          ..insertAll(_db.settings, [
-            for (final s in settings)
-              if (!_localSettings.contains(s.key)) s,
-          ], mode: InsertMode.insertOrReplace);
+          ..insertAll(
+            _db.settings,
+            [
+              for (final s in settings)
+                if (!_localSettings.contains(s.key)) s,
+            ],
+            mode: fresh
+                ? InsertMode.insertOrReplace
+                : InsertMode.insertOrIgnore,
+          );
       });
       return RestoreResult(meals: takeMeals.length, foods: takeFoods.length);
     });
