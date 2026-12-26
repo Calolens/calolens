@@ -7,6 +7,7 @@ import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/theme.dart';
+import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:dio/dio.dart';
@@ -173,6 +174,71 @@ void main() {
     await t.tap(find.text('Save meal'));
     await settle(t);
     expect(find.text('Meal saved'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('one question at a time, and leaving can be undone', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t, textScale: 1.6, size: const Size(320, 640));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/speak');
+    await settle(t);
+    await t.enterText(find.byType(TextField).first, '2 idli and sambar');
+    await settle(t);
+    await see(t, find.text('Find foods'));
+    await t.tap(find.text('Find foods'));
+    await settle(t);
+
+    Future<void> usable() async {
+      expect(t.takeException(), isNull);
+      await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+    }
+
+    // One tap answers and brings the next question.
+    await see(t, find.text('How much was it?'));
+    expect(find.text('How much oil, ghee or butter?'), findsNothing);
+    await usable();
+    await see(t, find.text('1½'));
+    await t.tap(find.text('1½'));
+    await settle(t);
+    await see(t, find.text('A lot'));
+    await usable();
+    await t.tap(find.text('A lot'));
+    await settle(t);
+    expect(find.text('Please check'), findsNothing);
+
+    // Leaving asks nothing. Undo brings the meal back as it was.
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(find.text('Check your meal'), findsNothing);
+    expect(find.text('Meal not saved'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('Check your meal'), findsOneWidget);
+    expect(find.textContaining('oil or ghee: a lot'), findsOneWidget);
+
+    // The row opens the sheet, and a removed food can come back.
+    await see(t, find.text('Sambar'));
+    await t.tap(find.text('Sambar'));
+    await settle(t);
+    await usable();
+    await t.ensureVisible(find.text('Remove'));
+    await settle(t);
+    await t.tap(find.text('Remove'));
+    await settle(t);
+    expect(find.text('Sambar'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('Sambar'), findsOneWidget);
+
+    await t.tap(find.text('Save meal'));
+    await settle(t);
+    expect(find.text('Meal saved'), findsOneWidget);
+    await usable();
+    final entries = await finish(t, db.select(db.mealEntries).get());
+    expect(entries.map((e) => e.quantity), [2, 1.5]);
+    expect(entries.last.fatLevel, FatLevel.lots.name);
+    semantics.dispose();
     await stop(t);
   });
 
@@ -387,6 +453,14 @@ void main() {
     expect(down(104, PortionUnit.gram), 100);
     expect(down(100, PortionUnit.gram), 90);
     expect(down(10, PortionUnit.gram), 10);
+  });
+
+  test('answers to an amount question', () {
+    expect(amountsAround(1, PortionUnit.katori), [0.5, 1, 1.5, 2, 3]);
+    expect(amountsAround(0.25, PortionUnit.katori), [0.25, 0.5, 1, 1.5, 2]);
+    expect(amountsAround(5, PortionUnit.piece), [3, 4, 5, 6, 7]);
+    expect(amountsAround(125, PortionUnit.gram), [60, 125, 190, 250, 380]);
+    expect(amountsAround(1, PortionUnit.gram), [1, 2, 3]);
   });
 
   testWidgets('hide-numbers mode shows no calories', (t) async {
