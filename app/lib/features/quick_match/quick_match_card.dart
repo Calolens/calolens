@@ -62,11 +62,7 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
               Semantics(
                 liveRegion: true,
                 child: AskBox.problem(
-                  switch (problem) {
-                    DownloadProblem.stopped => l.quickMatchFailed,
-                    DownloadProblem.full => l.quickMatchFull(mb),
-                    DownloadProblem.damaged => l.quickMatchDamaged,
-                  },
+                  quickMatchProblem(l, s),
                   actions: [
                     FilledButton(
                       style: pill,

@@ -11,9 +11,12 @@ import 'package:flutter_litert/flutter_litert.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:image/image.dart' as img;
+import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 
 import '../../core/state.dart';
+import '../../core/text.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The photo half of SigLIP 2 (Apache-2.0), pinned to one revision. The dish
 /// vectors in assets/quick_match come from the text half of the same model.
@@ -43,13 +46,31 @@ enum DownloadProblem {
 }
 
 class QuickMatchAbsent extends QuickMatchState {
-  const QuickMatchAbsent({bool failed = false, DownloadProblem? problem})
-    : problem = problem ?? (failed ? DownloadProblem.stopped : null);
+  const QuickMatchAbsent({
+    bool failed = false,
+    DownloadProblem? problem,
+    this.missing = quickMatchBytes,
+    this.tries = 1,
+  }) : problem = problem ?? (failed ? DownloadProblem.stopped : null);
 
   final DownloadProblem? problem;
 
+  /// The bytes that had not arrived when it failed.
+  final int missing;
+
+  /// How often the download failed in a row.
+  final int tries;
+
   bool get failed => problem != null;
 }
+
+/// What went wrong with the download and what to do.
+String quickMatchProblem(AppLocalizations l, QuickMatchAbsent s) =>
+    l.again(s.tries, switch (s.problem!) {
+      DownloadProblem.stopped => l.quickMatchFailed,
+      DownloadProblem.full => l.quickMatchFull((s.missing / 1e6).ceil()),
+      DownloadProblem.damaged => l.quickMatchDamaged,
+    });
 
 class QuickMatchLoading extends QuickMatchState {
   const QuickMatchLoading(this.progress);
@@ -66,6 +87,7 @@ class QuickMatchReady extends QuickMatchState {
 /// Downloads, checks and removes the model. Nothing starts by itself.
 class QuickMatchModel extends Notifier<QuickMatchState> {
   CancelToken? _cancel;
+  int _tries = 0;
 
   /// Ends when the last download has let go of its file.
   Future<void> _last = Future.value();
@@ -93,7 +115,7 @@ class QuickMatchModel extends Notifier<QuickMatchState> {
   Future<void> _download(File file, File part, CancelToken cancel) async {
     DownloadProblem? problem;
     try {
-      await _fetch(part, cancel);
+      await fetch(part, cancel);
       if (await part.length() < quickMatchBytes) {
         throw const HttpException('The file ended early');
       }
@@ -118,12 +140,20 @@ class QuickMatchModel extends Notifier<QuickMatchState> {
     }
     // After a cancel the state belongs to what came next.
     if (cancel.isCancelled || !ref.mounted) return;
-    state = problem == null
-        ? QuickMatchReady(file)
-        : QuickMatchAbsent(problem: problem);
+    if (problem == null) {
+      state = QuickMatchReady(file);
+      return;
+    }
+    final have = part.existsSync() ? part.lengthSync() : 0;
+    state = QuickMatchAbsent(
+      problem: problem,
+      missing: quickMatchBytes - have,
+      tries: ++_tries,
+    );
   }
 
-  Future<void> _fetch(File part, CancelToken cancel) async {
+  @visibleForTesting
+  Future<void> fetch(File part, CancelToken cancel) async {
     var have = part.existsSync() ? await part.length() : 0;
     if (have >= quickMatchBytes) return;
     final dio = Dio(BaseOptions(connectTimeout: const Duration(seconds: 20)));
@@ -172,6 +202,7 @@ class QuickMatchModel extends Notifier<QuickMatchState> {
   void cancel() {
     if (state is! QuickMatchLoading) return;
     _cancel?.cancel();
+    _tries = 0;
     state = const QuickMatchAbsent();
   }
 
@@ -180,6 +211,7 @@ class QuickMatchModel extends Notifier<QuickMatchState> {
     for (final f in [_file, _part]) {
       if (f.existsSync()) await f.delete();
     }
+    _tries = 0;
     state = const QuickMatchAbsent();
   }
 }

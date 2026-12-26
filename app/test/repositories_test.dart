@@ -10,6 +10,7 @@ import 'package:calolens/core/text.dart';
 import 'package:calolens/features/log/draft.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
+import 'package:sqlite3/sqlite3.dart' show sqlite3;
 
 import 'support.dart';
 
@@ -297,8 +298,34 @@ void main() {
         throwsA(isA<DatabaseKeyException>()),
       );
       secrets.values[databaseKeyName] = '0' * 64;
-      await expectLater(openDiary(file, secrets), throwsA(anything));
+      await expectLater(
+        openDiary(file, secrets),
+        throwsA(isA<DatabaseKeyException>()),
+      );
       expect(file.readAsBytesSync(), before);
+    });
+
+    test('does not blame the key for a file it cannot open', () async {
+      final file = Directory('${dir.path}/d.db')..createSync();
+      final secrets = MemorySecrets()..values[databaseKeyName] = '0' * 64;
+      await expectLater(
+        openDiary(File(file.path), secrets),
+        throwsA(isNot(isA<DatabaseKeyException>())),
+      );
+    });
+
+    test('does not blame the key while the file is in use', () async {
+      final secrets = MemorySecrets(), file = File('${dir.path}/d.db');
+      await (await openDiary(file, secrets)).close();
+      final other = sqlite3.open(file.path)
+        ..execute("PRAGMA key = '${secrets.values[databaseKeyName]}'")
+        ..execute('PRAGMA locking_mode = EXCLUSIVE')
+        ..execute('PRAGMA user_version = 1');
+      addTearDown(other.close);
+      await expectLater(
+        openDiary(file, secrets),
+        throwsA(isNot(isA<DatabaseKeyException>())),
+      );
     });
   });
 }

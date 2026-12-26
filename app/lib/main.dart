@@ -63,7 +63,8 @@ class _BootstrapState extends State<Bootstrap> {
       if (!mounted) return;
       setState(() {
         _problem = e;
-        _failures++;
+        // Starting over is a new try, not the same one again.
+        _failures = startOver ? 1 : _failures + 1;
         _busy = false;
       });
     }
@@ -87,7 +88,7 @@ class _BootstrapState extends State<Bootstrap> {
           ? const _Opening()
           : _StartFailed(
               keyLost: _problem is DatabaseKeyException,
-              again: _failures > 1,
+              tries: _failures,
               busy: _busy,
               onRetry: _open,
               onStartOver: () => _open(startOver: true),
@@ -219,7 +220,7 @@ class _OpeningState extends State<_Opening> {
 class _StartFailed extends StatelessWidget {
   const _StartFailed({
     required this.keyLost,
-    required this.again,
+    required this.tries,
     required this.busy,
     required this.onRetry,
     required this.onStartOver,
@@ -227,8 +228,7 @@ class _StartFailed extends StatelessWidget {
 
   final bool keyLost;
 
-  /// It failed more than once.
-  final bool again;
+  final int tries;
   final bool busy;
   final VoidCallback onRetry;
   final VoidCallback onStartOver;
@@ -264,11 +264,14 @@ class _StartFailed extends StatelessWidget {
             Semantics(
               liveRegion: true,
               child: ui.AskBox.problem(
-                again
-                    ? l.startFailedAgain
-                    : keyLost
-                    ? l.startKeyLost
-                    : l.startFailed,
+                l.again(
+                  tries,
+                  keyLost
+                      ? l.startKeyLost
+                      : tries > 1
+                      ? l.startFailedAgain
+                      : l.startFailed,
+                ),
               ),
             ),
           ],

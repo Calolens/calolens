@@ -92,6 +92,35 @@ class _Picker extends Fake
       : super.noSuchMethod(i);
 }
 
+/// The secure storage of a phone that is slow, or that refuses.
+class _Secrets extends MemorySecrets {
+  bool broken = false;
+  Duration wait = Duration.zero;
+
+  Future<void> _answer() async {
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
+    if (broken) throw PlatformException(code: 'keystore');
+  }
+
+  @override
+  Future<String?> read(String name) async {
+    await _answer();
+    return super.read(name);
+  }
+
+  @override
+  Future<void> write(String name, String value) async {
+    await _answer();
+    await super.write(name, value);
+  }
+
+  @override
+  Future<void> delete(String name) async {
+    await _answer();
+    await super.delete(name);
+  }
+}
+
 /// The app empties its temporary folder, so a test gives it one of its own.
 class _Paths extends Fake
     with MockPlatformInterfaceMixin
@@ -141,7 +170,7 @@ void main() {
 
   late AppDatabase db;
   late PackDatabase pack;
-  late MemorySecrets secrets;
+  late _Secrets secrets;
 
   Future<void> start(
     WidgetTester t, {
@@ -157,7 +186,7 @@ void main() {
     addTearDown(t.platformDispatcher.clearAllTestValues);
     db = memoryDb();
     pack = fixturePack();
-    secrets = MemorySecrets();
+    secrets = _Secrets();
     await t.pumpWidget(
       ProviderScope(
         retry: (_, _) => null,
@@ -713,6 +742,168 @@ void main() {
     await stop(t);
   });
 
+  /// Opens a provider page and agrees to everything on it.
+  Future<GoRouter> agree(WidgetTester t, String vendor, String to) async {
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.push('/ai').ignore();
+    router.push('/ai/$vendor').ignore();
+    await settle(t);
+    for (final text in [
+      'I am 18 or older',
+      'I agree to send this data to $to',
+    ]) {
+      await see(t, find.text(text));
+      await t.tap(find.text(text));
+      await settle(t);
+    }
+    return router;
+  }
+
+  testWidgets('a server of my own says which field is wrong', (t) async {
+    final http = FakeAi({
+      'models': [404, 404, <Object>[], 401, 401],
+    });
+    await start(t, http: http);
+    await agree(t, 'custom', 'your server');
+    final url = find.widgetWithText(TextField, 'Server address');
+    final key = find.widgetWithText(TextField, 'API key, if any');
+    bool focused(Finder f) => t.widget<TextField>(f).focusNode!.hasFocus;
+    Future<void> check() async {
+      await t.tap(find.text('Check server and use'));
+      await settle(t);
+    }
+
+    await t.enterText(url, 'https://ai.example.org');
+    await t.enterText(find.widgetWithText(TextField, 'Model name'), 'gemma4');
+    await settle(t);
+    await check();
+    expect(
+      find
+          .textContaining('There is no AI service at this address')
+          .hitTestable(),
+      findsOneWidget,
+    );
+    expect(find.textContaining('model names'), findsNothing);
+    expect(focused(url), isTrue);
+    await check();
+    expect(find.textContaining('Tried 2 times. There is no'), findsOneWidget);
+
+    // A web page in place of an answer means the same. A new address starts
+    // the count again.
+    await t.enterText(url, 'https://ai.example.org/web');
+    await settle(t);
+    await check();
+    expect(find.textContaining('There is no AI service'), findsOneWidget);
+    expect(find.textContaining('Tried'), findsNothing);
+
+    await t.enterText(url, 'https://ai.example.org/v1');
+    await settle(t);
+    await check();
+    expect(
+      find.text('Your server asks for a key. Enter it here.').hitTestable(),
+      findsOneWidget,
+    );
+    expect(focused(key), isTrue);
+    await t.enterText(key, 'old-key');
+    await settle(t);
+    await check();
+    expect(find.textContaining('did not accept the key'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a phone that cannot store or remove a key says so', (t) async {
+    final http = FakeAi({
+      'v2/models': [
+        {'data': <Object>[]},
+      ],
+    });
+    await start(t, http: http);
+    final router = await agree(t, 'sarvam', 'Sarvam AI');
+    await t.enterText(find.widgetWithText(TextField, 'API key'), 'my-key');
+    await settle(t);
+    secrets.broken = true;
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    expect(
+      find.textContaining('this phone could not save your setup'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Exception'), findsNothing);
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    expect(find.textContaining('Tried 2 times.'), findsOneWidget);
+    secrets.broken = false;
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    expect(secrets.values, hasLength(1));
+
+    router.push('/ai').ignore();
+    router.push('/ai/sarvam').ignore();
+    await settle(t);
+    await t.pump(const Duration(seconds: 5));
+    await settle(t);
+    final remove = find.text('Remove key and consent');
+    await see(t, remove);
+    secrets.broken = true;
+    await t.tap(remove);
+    await settle(t);
+    expect(find.text('The key was not removed.').hitTestable(), findsOneWidget);
+    expect(secrets.values, hasLength(1));
+    final again = find.text('Try again');
+    await t.tap(again);
+    await settle(t);
+    expect(
+      find.text('Tried 2 times. The key was not removed.'),
+      findsOneWidget,
+    );
+
+    // Two quick taps remove once and close one page.
+    secrets
+      ..broken = false
+      ..wait = const Duration(milliseconds: 200);
+    await t.tap(again);
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(again, warnIfMissed: false);
+    await settle(t);
+    await t.pump(const Duration(seconds: 1));
+    await settle(t);
+    expect(secrets.values, isEmpty);
+    expect(find.text('This phone only'), findsOneWidget);
+
+    // An undo that fails is not silent either.
+    secrets.broken = true;
+    await t.tap(find.text('Undo'));
+    await t.pump(const Duration(milliseconds: 300));
+    await settle(t);
+    expect(find.text('Not restored. Set it up again.'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('AI settings that do not open can be tried again', (t) async {
+    await start(t);
+    secrets.broken = true;
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    for (final page in ['/ai', '/ai/sarvam']) {
+      router.push(page).ignore();
+      await settle(t);
+      expect(find.text('Your AI settings did not open.'), findsOneWidget);
+    }
+    await t.tap(find.text('Try again'));
+    await settle(t);
+    expect(
+      find.text('Tried 2 times. Your AI settings did not open.'),
+      findsOneWidget,
+    );
+    secrets.broken = false;
+    await t.tap(find.text('Try again'));
+    await settle(t);
+    expect(find.text('Check key and use'), findsOneWidget);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('This phone only'), findsOneWidget);
+    await stop(t);
+  });
+
   testWidgets('the first page is clear on a phone held sideways', (t) async {
     await start(t, settings: const AppSettings(), size: const Size(740, 360));
     final title = t.getRect(find.text('Say it.\nSnap it.'));
@@ -1207,11 +1398,11 @@ void main() {
     await t.pumpWidget(Bootstrap(secrets: MemorySecrets()));
     await settle(t);
     expect(find.text('Your diary did not open'), findsOneWidget);
-    expect(find.textContaining('It still did not open'), findsNothing);
+    expect(find.textContaining('Tried'), findsNothing);
     await t.tap(find.text('Try again'));
     await settle(t);
     expect(t.takeException(), isNull);
-    expect(find.textContaining('It still did not open'), findsOneWidget);
+    expect(find.textContaining('Tried 2 times.'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 

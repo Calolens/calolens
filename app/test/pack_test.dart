@@ -4,10 +4,23 @@ import 'dart:io';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/quick_match/quick_match.dart';
+import 'package:calolens/l10n/app_localizations_en.dart';
 import 'package:crypto/crypto.dart';
+import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+
+/// All but 19.5 MB arrive, then the phone is full.
+class _FullPhone extends QuickMatchModel {
+  @override
+  Future<void> fetch(File part, CancelToken cancel) async {
+    (await part.open(mode: FileMode.write))
+      ..truncateSync(quickMatchBytes - 19500000)
+      ..closeSync();
+    throw const FileSystemException('', '', OSError('', 28));
+  }
+}
 
 /// Guards the food database that ships in the app.
 void main() {
@@ -91,6 +104,31 @@ void main() {
       await app.read(quickMatchProvider.notifier).download();
       expect((state() as QuickMatchAbsent).problem, DownloadProblem.damaged);
       expect(dir.listSync(), isEmpty);
+    });
+
+    test('asks for the space that is still needed, and counts', () async {
+      app.dispose();
+      app = ProviderContainer(
+        overrides: [
+          appDirProvider.overrideWithValue(dir),
+          quickMatchProvider.overrideWith(_FullPhone.new),
+        ],
+      );
+      final model = app.read(quickMatchProvider.notifier);
+      final l = AppLocalizationsEn();
+      await model.download();
+      expect(
+        quickMatchProblem(l, state() as QuickMatchAbsent),
+        'This phone has too little space. Free 20 MB, then continue.',
+      );
+      await model.download();
+      expect(
+        quickMatchProblem(l, state() as QuickMatchAbsent),
+        startsWith('Tried 2 times.'),
+      );
+      await model.remove();
+      await model.download();
+      expect((state() as QuickMatchAbsent).tries, 1);
     });
 
     test('stops at once and deletes its file', () async {

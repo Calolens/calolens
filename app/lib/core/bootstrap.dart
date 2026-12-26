@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:drift/isolate.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -61,8 +62,12 @@ Future<AppDatabase> openDiary(File file, SecretStore secrets) async {
   final db = AppDatabase.encrypted(file, key);
   try {
     await db.customSelect('SELECT 1').get();
-  } on Object {
+  } on Object catch (e) {
     await db.close();
+    // The database runs in an isolate of its own, which wraps its errors.
+    if (e is DriftRemoteException && e.remoteCause is DatabaseKeyException) {
+      throw const DatabaseKeyException();
+    }
     rethrow;
   }
   return db;

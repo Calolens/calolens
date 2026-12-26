@@ -26,7 +26,8 @@ class AiProvidersScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
-    final setups = ref.watch(providerSetupsProvider).value;
+    final saved = ref.watch(providerSetupsProvider), setups = saved.value;
+    if (setups == null && saved.hasError) return _NotOpened(l.aiTitle);
     final chosen = AiVendor.parse(
       ref.watch(settingsProvider.select((s) => s.providerId)),
     );
@@ -89,6 +90,53 @@ class AiProvidersScreen extends ConsumerWidget {
               ),
             ),
         ],
+      ],
+    );
+  }
+}
+
+/// Stands in for a page whose saved setups could not be read.
+class _NotOpened extends ConsumerStatefulWidget {
+  const _NotOpened(this.title);
+
+  final String title;
+
+  @override
+  ConsumerState<_NotOpened> createState() => _NotOpenedState();
+}
+
+class _NotOpenedState extends ConsumerState<_NotOpened> {
+  int _tries = 1;
+  bool _busy = false;
+
+  Future<void> _retry() async {
+    setState(() => _busy = true);
+    ref.invalidate(providerSetupsProvider);
+    try {
+      await ref.read(providerSetupsProvider.future);
+    } on Object {
+      if (!mounted) return;
+      setState(() {
+        _tries++;
+        _busy = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return AppPage(
+      title: widget.title,
+      action: FilledButton(
+        onPressed: _busy ? null : _retry,
+        child: BusyLabel(l.tryAgain, busy: _busy),
+      ),
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: AskBox.problem(l.again(_tries, l.aiNotOpened)),
+        ),
       ],
     );
   }
@@ -255,12 +303,18 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   final _url = TextEditingController(), _urlFocus = FocusNode();
   final _modelFocus = FocusNode();
   final _models = {for (final j in AiJob.values) j: TextEditingController()};
-  bool _agreed = false, _adult = false, _busy = false, _loaded = false;
+  bool _agreed = false, _adult = false, _loaded = false;
+  bool _busy = false, _removing = false;
   bool _showKey = false, _showModels = false;
 
   /// Why the last try failed, when no field can put it right.
-  Object? _error;
-  final _errorCard = GlobalKey();
+  String? _problem;
+  final _problemCard = GlobalKey(), _removeCard = GlobalKey();
+
+  /// How often the same input failed for the same reason, and how often
+  /// removing failed.
+  int _tries = 0, _removeTries = 0;
+  String? _reason;
 
   /// The field that needs something, and what.
   (FocusNode, String)? _missing;
@@ -304,6 +358,11 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     }
   }
 
+  /// The last answer was about what stood here before.
+  void _changed() => setState(() {
+    _missing = _problem = _reason = null;
+  });
+
   (FocusNode, String)? _check(AppLocalizations l, ProviderSetup old) {
     if (!_custom) {
       return _key.text.trim().isEmpty && !old.hasKey
@@ -324,7 +383,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final missing = _check(l, old);
     setState(() {
       _missing = missing;
-      _error = null;
+      _problem = null;
     });
     if (missing != null) {
       missing.$1.requestFocus();
@@ -352,9 +411,14 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         used,
         adapter: ref.read(aiHttpAdapterProvider),
       ).checkKey();
-      // Leaving the page while it checks means "not now".
-      if (!mounted) return;
-      _closing = old;
+    } on Exception catch (e) {
+      if (mounted) _refuse(e, l, name, old);
+      return;
+    }
+    // Leaving the page while it checks means "not now".
+    if (!mounted) return;
+    _closing = old;
+    try {
       final settings = ref.read(settingsProvider.notifier);
       await ref
           .read(providerSetupsProvider.notifier)
@@ -366,46 +430,84 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             consent: true,
           );
       await settings.change((s) => s.copyWith(providerId: () => _v.name));
-      Feel.success();
-      if (!mounted) return;
-      showMessage(context, l.providerReady(name));
-      _leave(router);
-    } on Exception catch (e) {
-      if (mounted) _refuse(e, l, name);
+    } on Exception {
+      if (mounted) _fail(l, l.setupNotSaved(name));
+      return;
     }
+    Feel.success();
+    if (!mounted) return;
+    showMessage(context, l.providerReady(name));
+    _leave(router);
   }
 
-  void _refuse(Exception e, AppLocalizations l, String name) {
-    final wrongKey = AiException.from(e).kind == AiErrorKind.auth;
-    setState(() {
-      _busy = false;
-      _closing = null;
-      if (wrongKey) {
-        _missing = (_keyFocus, l.aiError(e, name));
-      } else {
-        _error = e;
-      }
-    });
-    if (wrongKey) {
+  void _refuse(
+    Exception error,
+    AppLocalizations l,
+    String name,
+    ProviderSetup old,
+  ) {
+    // Everything a provider does wrong comes as an AiException.
+    if (error is! AiException) return _fail(l, l.appFailed);
+    final kind = error.kind;
+    if (kind == AiErrorKind.auth) {
       // The next key typed or pasted takes its place.
       _key.selection = TextSelection(
         baseOffset: 0,
         extentOffset: _key.text.length,
       );
-      _keyFocus.requestFocus();
-      return;
+      final none = _custom && _key.text.trim().isEmpty && !old.hasKey;
+      return _fail(
+        l,
+        none ? l.serverNeedsKey : l.aiError(error, name),
+        _keyFocus,
+      );
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final card = _errorCard.currentContext;
-      if (card == null) return;
-      Scrollable.ensureVisible(
-        card,
-        alignment: 0.1,
-        duration: Motion.of(card, Motion.move),
-        curve: Motion.curve,
-      ).ignore();
-    });
+    // The check sends no model name, so it is the address that is wrong.
+    if (_custom &&
+        (kind == AiErrorKind.modelNotFound ||
+            kind == AiErrorKind.badResponse)) {
+      return _fail(l, l.noServerHere, _urlFocus);
+    }
+    _fail(
+      l,
+      [
+        l.aiError(error, name),
+        // Nothing to add to a missing connection.
+        if (kind != AiErrorKind.network) ?error.detail,
+      ].join('\n'),
+    );
   }
+
+  /// Says why at [field], or above all fields when none can put it right.
+  void _fail(AppLocalizations l, String problem, [FocusNode? field]) {
+    _tries = problem == _reason ? _tries + 1 : 1;
+    _reason = problem;
+    final text = l.again(_tries, problem);
+    setState(() {
+      _busy = false;
+      _closing = null;
+      if (field == null) {
+        _problem = text;
+      } else {
+        _missing = (field, text);
+      }
+    });
+    if (field != null) return field.requestFocus();
+    _show(_problemCard);
+  }
+
+  /// Brings a card that has just come into view.
+  void _show(GlobalKey key) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final card = key.currentContext;
+        if (card == null) return;
+        Scrollable.ensureVisible(
+          card,
+          alignment: 0.1,
+          duration: Motion.of(card, Motion.move),
+          curve: Motion.curve,
+        ).ignore();
+      });
 
   /// Nothing is left to choose, so the list of providers closes as well.
   void _leave(GoRouter router) {
@@ -425,21 +527,35 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       return;
     }
     Feel.select();
-    setState(() {
-      _key.text = text;
-      _missing = _error = null;
-    });
+    _key.text = text;
+    _changed();
   }
 
   Future<void> _remove(ProviderSetup old) async {
+    if (_removing) return;
     // The page is gone when "Undo" is tapped.
-    final l = context.l, v = _v;
+    final l = context.l, v = _v, router = GoRouter.of(context);
     final setups = ref.read(providerSetupsProvider.notifier);
     final settings = ref.read(settingsProvider.notifier);
     final wasActive = ref.read(settingsProvider).providerId == v.name;
-    final key = await ref.read(secretsProvider).read(apiKeyName(v.name));
-    _closing = old;
-    await setups.forget(v);
+    setState(() {
+      _removing = true;
+      _closing = old;
+    });
+    final String? key;
+    try {
+      key = await ref.read(secretsProvider).read(apiKeyName(v.name));
+      await setups.forget(v);
+    } on Exception {
+      if (!mounted) return;
+      setState(() {
+        _removing = false;
+        _closing = null;
+        _removeTries++;
+      });
+      _show(_removeCard);
+      return;
+    }
     if (!mounted) return;
     Feel.warn();
     showMessage(
@@ -448,15 +564,24 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       action: SnackBarAction(
         label: l.undo,
         onPressed: () async {
-          await setups.save(
-            v,
-            apiKey: key,
-            baseUrl: old.baseUrl,
-            models: old.models,
-            consent: old.consented,
-          );
-          if (wasActive) {
-            await settings.change((s) => s.copyWith(providerId: () => v.name));
+          try {
+            await setups.save(
+              v,
+              apiKey: key,
+              baseUrl: old.baseUrl,
+              models: old.models,
+              consent: old.consented,
+            );
+            if (wasActive) {
+              await settings.change(
+                (s) => s.copyWith(providerId: () => v.name),
+              );
+            }
+          } on Exception {
+            final page = router.routerDelegate.navigatorKey.currentContext;
+            if (page != null && page.mounted) {
+              showMessage(page, l.setupNotRestored);
+            }
           }
         },
       ),
@@ -477,8 +602,12 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final setup = _closing ?? ref.watch(providerSetupsProvider).value?[_v];
-    if (setup == null) return AppPage(title: vendorName(l, _v));
+    final saved = ref.watch(providerSetupsProvider);
+    final setup = _closing ?? saved.value?[_v];
+    if (setup == null) {
+      final title = vendorName(l, _v);
+      return saved.hasError ? _NotOpened(title) : AppPage(title: title);
+    }
     _load(setup);
     final agreed = setup.consented || _agreed && _adult;
     final active =
@@ -488,7 +617,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       title: vendorName(l, _v),
       note: agreed ? null : l.tickBoth,
       action: FilledButton(
-        onPressed: agreed && !_busy ? () => _use(setup) : null,
+        onPressed: agreed && !_busy && !_removing ? () => _use(setup) : null,
         child: BusyLabel(
           _busy
               ? (_custom ? l.checkingServer : l.checkingKey)
@@ -517,13 +646,33 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             ],
             if (setup.hasKey || setup.consented) ...[
               const SizedBox(height: Gap.x18),
-              OutlinedButton(
-                onPressed: _busy ? null : () => _remove(setup),
-                child: PillLabel(
-                  AppIcons.delete,
-                  _custom ? l.removeServer : l.removeKey,
+              if (_removeTries == 0)
+                OutlinedButton(
+                  onPressed: _busy || _removing ? null : () => _remove(setup),
+                  child: PillLabel(
+                    AppIcons.delete,
+                    _custom ? l.removeServer : l.removeKey,
+                  ),
+                )
+              else
+                Semantics(
+                  key: _removeCard,
+                  liveRegion: true,
+                  child: AskBox.problem(
+                    l.again(
+                      _removeTries,
+                      _custom ? l.serverNotRemoved : l.keyNotRemoved,
+                    ),
+                    actions: [
+                      FilledButton(
+                        onPressed: _busy || _removing
+                            ? null
+                            : () => _remove(setup),
+                        child: BusyLabel(l.tryAgain, busy: _removing),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ],
         ),
@@ -620,18 +769,18 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             padding: const EdgeInsets.only(bottom: Gap.x13),
             child: Align(alignment: Alignment.centerLeft, child: getKey),
           ),
-        if (_error != null)
+        if (_problem case final problem?)
           Padding(
-            key: _errorCard,
+            key: _problemCard,
             padding: const EdgeInsets.only(bottom: Gap.x18),
-            child: _Refused(_error!, _name(l)),
+            child: Semantics(liveRegion: true, child: AskBox.problem(problem)),
           ),
         if (_custom) ...[
           _field(
             _url,
             l.serverAddress,
             focus: _urlFocus,
-            hint: 'https://ai.example.org/v1',
+            hint: 'https://…/v1',
             keyboard: TextInputType.url,
           ),
           const SizedBox(height: Gap.x18),
@@ -726,9 +875,8 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         Gap.x18,
         problem == null ? Gap.x18 : Gap.x149 + Gap.x26,
       ),
-      // The answer was about what stood here before. Also swaps "Paste" for
-      // the eye.
-      onChanged: (_) => setState(() => _missing = _error = null),
+      // Also swaps "Paste" for the eye.
+      onChanged: (_) => _changed(),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -761,29 +909,6 @@ String _job(AppLocalizations l, AiJob j) => switch (j) {
   AiJob.speech => l.jobSpeech,
   AiJob.voice => l.jobVoice,
 };
-
-/// Why the check failed and what to do.
-class _Refused extends StatelessWidget {
-  const _Refused(this.error, this.provider);
-
-  final Object error;
-  final String provider;
-
-  @override
-  Widget build(BuildContext context) {
-    final e = AiException.from(error);
-    return Semantics(
-      liveRegion: true,
-      child: AskBox.problem(
-        [
-          context.l.aiError(e, provider),
-          // Nothing to add to a missing connection.
-          if (e.detail != null && e.kind != AiErrorKind.network) e.detail!,
-        ].join('\n'),
-      ),
-    );
-  }
-}
 
 /// Something the user agrees to. The whole row answers a tap.
 class _Tick extends StatelessWidget {

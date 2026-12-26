@@ -1578,7 +1578,7 @@
   },
   "download": "Download",
   "openingDiary": "Opening your diary",
-  "startFailedAgain": "It still did not open. Restart the phone, then try again. Your diary file has not been changed.",
+  "startFailedAgain": "Restart the phone, then try again. Your diary file has not been changed.",
   "foodGone": "This food is not on your phone any more.",
   "goBack": "Go back",
   "checkServerAndUse": "Check server and use",
@@ -1786,5 +1786,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "serverNeedsKey": "Your server asks for a key. Enter it here.",
+  "noServerHere": "There is no AI service at this address. It often ends in /v1.",
+  "setupNotSaved": "{provider} works, but this phone could not save your setup. Try again.",
+  "@setupNotSaved": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aiNotOpened": "Your AI settings did not open.",
+  "keyNotRemoved": "The key was not removed.",
+  "serverNotRemoved": "The server was not removed.",
+  "setupNotRestored": "Not restored. Set it up again."
 }
