@@ -58,7 +58,7 @@ jobs:
     needs: version
     if: needs.version.outputs.publish == 'true' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     env:
       TAG: ${{ needs.version.outputs.tag }}
       PUBLISH: ${{ needs.version.outputs.publish }}
@@ -70,6 +70,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - name: Install Flutter
         run: |
           git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -104,11 +105,28 @@ jobs:
           fi
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$jks" "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > app/android/key.properties
+      # A build machine was once shut down in the middle of a build. The likely
+      # reason is memory: app/android/gradle.properties lets Gradle take 8 GB.
+      # These settings in the home folder win over the ones of the project.
+      - name: Keep Gradle within the memory of this machine
+        run: |
+          mkdir -p ~/.gradle
+          {
+            echo 'org.gradle.jvmargs=-Xmx3G -XX:MaxMetaspaceSize=1G'
+            echo 'org.gradle.workers.max=2'
+            echo 'kotlin.compiler.execution.strategy=in-process'
+          } >> ~/.gradle/gradle.properties
+          nproc
+          free -m
       # Not --target-platform: see docs/releasing.md.
       - name: Build
         working-directory: app
         run: |
           set -euo pipefail
+          # Memory in the log, to see at once when it runs short.
+          (while sleep 30 > /dev/null 2>&1; do free -m | awk '/^Mem/ {print "memory left: " $7 " MB"}'; done) &
+          watcher=$!
+          trap 'kill "$watcher"' EXIT
           mkdir -p "$RUNNER_TEMP/out"
           apk=build/app/outputs/flutter-apk
           flutter build apk --release
