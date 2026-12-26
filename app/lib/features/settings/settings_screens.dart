@@ -1,8 +1,7 @@
-import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:ai_core/ai_core.dart';
+import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ai_log.dart';
@@ -17,43 +16,44 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../quick_match/quick_match_card.dart';
+import 'choice_row.dart';
 
+/// Every choice of the app, the ones people change most at the top.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, s = ref.watch(settingsProvider);
-    final ai = ref.watch(activeAiProvider).value;
-    final goal = ref
-        .watch(goalProvider(DateUtils.dateOnly(DateTime.now())))
-        .value;
+    final ai = ref.watch(activeAiProvider);
+    final goal = ref.watch(goalProvider(DateUtils.dateOnly(DateTime.now())));
     void change(AppSettings Function(AppSettings) f) =>
         ref.read(settingsProvider.notifier).change(f);
+    // Large words need the room of the icon.
+    IconData? sign(IconData icon) => context.largeText ? null : icon;
 
     Widget link(IconData icon, String title, String path, [String? note]) =>
-        _Tile(
-          icon: icon,
+        RowTile(
+          icon: sign(icon),
           title: title,
           note: note,
           onTap: () => context.push(path),
-          trailing: Icon(AppIcons.chevronRight, color: Hue.ash),
         );
     Widget toggle(
       IconData icon,
       String title,
       String note, {
       required bool value,
-      required void Function(bool) onChanged,
+      required AppSettings Function(AppSettings, bool) set,
     }) {
       void flip() {
         Feel.select();
-        onChanged(!value);
+        change((s) => set(s, !value));
       }
 
       return MergeSemantics(
-        child: _Tile(
-          icon: icon,
+        child: RowTile(
+          icon: sign(icon),
           title: title,
           note: note,
           onTap: flip,
@@ -67,105 +67,125 @@ class SettingsScreen extends ConsumerWidget {
         bottom: false,
         child: PageBody(
           children: [
-            LargeTitle(l.settings),
-            _Group([
-              link(
-                AppIcons.sparkle,
-                l.aiTitle,
-                '/ai',
-                ai?.name ?? l.offlineNow,
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Gap.x18),
+              child: Semantics(
+                header: true,
+                // One long word, which must not break on a small phone.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(l.settings, style: context.text.displaySmall),
+                ),
               ),
+            ),
+            _Rows([
               link(
                 AppIcons.goal,
                 l.goalTitle,
                 '/goal',
-                goal == null || s.hideNumbers ? null : l.kcal(fmt(goal.kcal)),
+                goal.value == null
+                    ? goal.hasValue
+                          ? l.goalNotSet
+                          : null
+                    : s.hideNumbers
+                    ? null
+                    : l.perDay(fmt(goal.value!.kcal)),
+              ),
+              link(
+                AppIcons.sparkle,
+                l.aiTitle,
+                '/ai',
+                ai.value?.name ?? (ai.hasValue ? l.offlineNow : null),
               ),
             ]),
             SectionTitle(l.summaries),
-            _Group([
+            _Rows([
               toggle(
                 AppIcons.notes,
                 l.aiSummaries,
-                l.aiSummariesNote,
+                ai.hasValue && ai.value == null
+                    ? l.aiSummariesOffline
+                    : l.aiSummariesNote,
                 value: s.aiSummaries,
-                onChanged: (v) => change((s) => s.copyWith(aiSummaries: v)),
+                set: (s, v) => s.copyWith(aiSummaries: v),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-                child: ChoiceField<String>(
-                  label: l.summaryLanguage,
-                  value: s.language,
-                  options: [
-                    for (final e in SarvamProvider.summaryLanguages.entries)
-                      (e.key, e.value),
-                  ],
-                  onChanged: (v) => change((s) => s.copyWith(language: v)),
-                ),
+              ChoiceRow<String>(
+                icon: sign(AppIcons.globe),
+                title: l.summaryLanguage,
+                value: s.language,
+                options: [
+                  for (final e in SarvamProvider.summaryLanguages.entries)
+                    (e.key, e.value),
+                ],
+                onChanged: (v) => change((s) => s.copyWith(language: v)),
               ),
             ]),
-            const SizedBox(height: 12),
-            const QuickMatchCard(),
             SectionTitle(l.foodISeeMost),
             Wrap(
-              spacing: 8,
+              spacing: Gap.x9,
+              runSpacing: Gap.x7,
               children: [
                 for (final c in cuisineIds)
-                  FilterChip(
-                    label: Text(switch (c) {
+                  _CuisineChip(
+                    switch (c) {
                       'south_indian' => l.southIndian,
                       _ => l.northIndian,
-                    }),
-                    selected: s.cuisines.contains(c),
-                    onSelected: (on) {
-                      Feel.select();
-                      change(
-                        (s) => s.copyWith(
-                          cuisines: on
-                              ? {...s.cuisines, c}
-                              : ({...s.cuisines}..remove(c)),
-                        ),
-                      );
                     },
+                    on: s.cuisines.contains(c),
+                    onChanged: (on) => change(
+                      (s) => s.copyWith(
+                        cuisines: on
+                            ? {...s.cuisines, c}
+                            : ({...s.cuisines}..remove(c)),
+                      ),
+                    ),
                   ),
               ],
             ),
+            const SizedBox(height: Gap.x7),
+            Text(l.foodISeeMostNote, style: context.text.bodySmall),
+            const SizedBox(height: Gap.x42),
+            const QuickMatchCard(),
             SectionTitle(l.privacyAndNumbers),
-            _Group([
+            _Rows([
               toggle(
                 AppIcons.eyeOff,
                 l.hideNumbers,
                 l.hideNumbersNote,
                 value: s.hideNumbers,
-                onChanged: (v) => change((s) => s.copyWith(hideNumbers: v)),
+                set: (s, v) => s.copyWith(hideNumbers: v),
               ),
               toggle(
                 AppIcons.photo,
                 l.keepPhotos,
                 l.keepPhotosNote,
                 value: s.keepPhotos,
-                onChanged: (v) => change((s) => s.copyWith(keepPhotos: v)),
+                set: (s, v) => s.copyWith(keepPhotos: v),
               ),
               toggle(
                 AppIcons.barcode,
                 l.barcodeLookup,
                 l.barcodeLookupNote,
                 value: s.barcodeLookup,
-                onChanged: (v) => change((s) => s.copyWith(barcodeLookup: v)),
+                set: (s, v) => s.copyWith(barcodeLookup: v),
               ),
-              link(AppIcons.receipt, l.aiActivity, '/privacy'),
+              link(
+                AppIcons.receipt,
+                l.aiActivity,
+                '/privacy',
+                l.aiActivityNote,
+              ),
             ]),
             SectionTitle(l.dataTitle),
-            _Group([
-              link(AppIcons.lock, l.backupTitle, '/backup'),
+            _Rows([
+              link(AppIcons.lock, l.backupTitle, '/backup', l.backupNote),
               link(AppIcons.book, l.sourcesTitle, '/sources'),
             ]),
-            const SizedBox(height: 24),
-            Text(
-              '${l.notMedical}\n\nCaloLens $appVersion',
-              textAlign: TextAlign.center,
-              style: context.text.bodySmall,
-            ),
+            const SizedBox(height: Gap.x42),
+            Text(l.notMedical, style: context.text.bodySmall),
+            const SizedBox(height: Gap.x9),
+            Text('CaloLens $appVersion', style: context.text.bodySmall),
           ],
         ),
       ),
@@ -173,68 +193,42 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-class _Group extends StatelessWidget {
-  const _Group(this.children);
+/// Rows that belong together.
+class _Rows extends StatelessWidget {
+  const _Rows(this.children);
 
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => PaperCard(
-    padding: const EdgeInsets.all(8),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Each row is its own area for screen readers. Otherwise the areas of
-        // the rows in a card overlap.
-        for (final c in children) Semantics(container: true, child: c),
-      ],
-    ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: Gap.x7,
+    children: [
+      // Each row is its own area for screen readers.
+      for (final c in children) Semantics(container: true, child: c),
+    ],
   );
 }
 
-class _Tile extends StatelessWidget {
-  const _Tile({
-    required this.icon,
-    required this.title,
-    required this.onTap,
-    this.note,
-    this.trailing,
-  });
+class _CuisineChip extends StatelessWidget {
+  const _CuisineChip(this.name, {required this.on, required this.onChanged});
 
-  final IconData icon;
-  final String title;
-  final String? note;
-  final Widget? trailing;
-  final VoidCallback onTap;
+  final String name;
+  final bool on;
+  final void Function(bool) onChanged;
 
   @override
-  Widget build(BuildContext context) => Pressable(
-    borderRadius: Radii.card,
-    scale: 0.985,
-    onTap: onTap,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 64),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        child: Row(
-          spacing: 14,
-          children: [
-            IconDisc(icon),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: [
-                  Text(title, style: context.text.labelLarge),
-                  if (note != null) Text(note!, style: context.text.bodySmall),
-                ],
-              ),
-            ),
-            ?trailing,
-          ],
-        ),
-      ),
+  Widget build(BuildContext context) => FilterChip(
+    avatar: Icon(
+      on ? AppIcons.check : AppIcons.add,
+      color: on ? Hue.white : Hue.obsidian,
     ),
+    label: Text(name),
+    selected: on,
+    onSelected: (v) {
+      Feel.select();
+      onChanged(v);
+    },
   );
 }
 
@@ -245,123 +239,229 @@ final _runsProvider = StreamProvider.autoDispose<List<AiRunRow>>((ref) {
   )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).watch();
 });
 
+String _provider(BuildContext context, String id) {
+  final v = AiVendor.parse(id);
+  return v == null || v == AiVendor.custom ? context.l.customServer : v.label;
+}
+
 /// What was sent to which provider, and what it probably cost.
-class PrivacyScreen extends ConsumerWidget {
+class PrivacyScreen extends ConsumerStatefulWidget {
   const PrivacyScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    final runs = ref.watch(_runsProvider).value ?? const <AiRunRow>[];
-    final byProvider = <String, List<AiRunRow>>{};
-    for (final r in runs) {
-      (byProvider[r.providerId] ??= []).add(r);
-    }
-    String name(String id) {
-      final v = AiVendor.parse(id);
-      return v == null || v == AiVendor.custom ? l.customServer : v.label;
-    }
+  ConsumerState<PrivacyScreen> createState() => _PrivacyScreenState();
+}
 
-    String kind(String k) => switch (k) {
-      'photo' => l.kindPhoto,
-      'text' => l.kindText,
-      'decide' => l.kindDecide,
-      'summary' => l.kindSummary,
-      'speech' => l.kindSpeech,
-      'voice' => l.kindVoice,
-      'estimate' => l.kindEstimate,
-      _ => k,
-    };
+class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
+  /// How many requests the list shows.
+  int _shown = 30;
 
+  Future<void> _clear() async {
+    final l = context.l, db = ref.read(databaseProvider);
+    final runs = await db.select(db.aiRuns).get();
+    final corrections = await db.select(db.corrections).get();
+    await ref.read(aiLogProvider).clear();
+    Feel.warn();
+    if (!mounted) return;
+    showMessage(
+      context,
+      l.historyDeleted,
+      action: SnackBarAction(
+        label: l.undo,
+        onPressed: () => db.batch(
+          (b) => b
+            ..insertAll(db.aiRuns, runs)
+            ..insertAll(db.corrections, corrections),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, loaded = ref.watch(_runsProvider);
+    final runs = loaded.value;
     return AppPage(
       title: l.aiActivity,
       children: [
-        Text(l.privacyIntro, style: context.text.bodyMedium),
-        const SizedBox(height: 16),
-        if (runs.isEmpty)
-          PaperCard(
-            child: Row(
-              spacing: 14,
-              children: [
-                const IconDisc(AppIcons.check),
-                Expanded(
-                  child: Text(l.nothingSent, style: context.text.titleMedium),
-                ),
-              ],
+        if (loaded.hasError)
+          AskBox.problem(l.historyFailed)
+        else if (runs == null)
+          const TextShimmer()
+        else ...[
+          _Total(runs),
+          if (runs.isNotEmpty) ...[
+            const SizedBox(height: Gap.x31),
+            ..._receivers(runs),
+            SectionTitle(l.latestRequests),
+            ..._list(runs),
+            const SizedBox(height: Gap.x31),
+            OutlinedButton.icon(
+              onPressed: _clear,
+              icon: const Icon(AppIcons.delete),
+              label: Text(l.deleteHistory),
             ),
+            const SizedBox(height: Gap.x11),
+          ],
+          Text(
+            [
+              l.privacyIntro,
+              if (runs.isNotEmpty) l.deleteHistoryBody,
+            ].join(' '),
+            textAlign: TextAlign.center,
+            style: context.text.bodySmall,
           ),
-        for (final e in byProvider.entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: PaperCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 4,
+        ],
+      ],
+    );
+  }
+
+  List<Widget> _receivers(List<AiRunRow> runs) {
+    final counts = <String, int>{};
+    for (final r in runs) {
+      counts.update(r.providerId, (n) => n + 1, ifAbsent: () => 1);
+    }
+    return [
+      for (final e in counts.entries)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.x7),
+          child: MergeSemantics(
+            child: Sticker(
+              color: Hue.info,
+              padding: const EdgeInsets.all(Gap.x18),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: Gap.x13,
+                runSpacing: Gap.x7,
                 children: [
-                  Text(name(e.key), style: context.text.titleMedium),
                   Text(
-                    l.requests(e.value.length),
-                    style: context.text.bodyMedium,
+                    _provider(context, e.key),
+                    style: context.text.titleLarge,
                   ),
-                  if (e.key == AiVendor.sarvam.name)
-                    Text(
-                      l.estimatedCost(
-                        e.value
-                            .fold(0.0, (a, r) => a + (r.costInr ?? 0))
-                            .toStringAsFixed(2),
-                      ),
-                      style: context.text.bodySmall,
-                    ),
+                  Tag(context.l.requests(e.value)),
                 ],
               ),
             ),
           ),
-        if (runs.isNotEmpty) ...[
-          SectionTitle(l.latestRequests),
-          PaperCard(
+        ),
+    ];
+  }
+
+  List<Widget> _list(List<AiRunRow> runs) {
+    final rows = <Widget>[];
+    String? day;
+    for (final r in runs.take(_shown)) {
+      final d = context.l.day(r.createdAt);
+      if (d != day) {
+        rows.add(
+          Padding(
+            padding: EdgeInsets.only(
+              top: day == null ? 0 : Gap.x13,
+              bottom: Gap.x7,
+            ),
+            child: Semantics(
+              header: true,
+              child: Text(d, style: context.text.titleSmall),
+            ),
+          ),
+        );
+        day = d;
+      }
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.x4),
+          child: _RunRow(r),
+        ),
+      );
+    }
+    if (runs.length > _shown) {
+      rows.add(
+        TextButton(
+          onPressed: () => setState(() => _shown += 30),
+          child: Text(context.l.showOlder),
+        ),
+      );
+    }
+    return rows;
+  }
+}
+
+/// The estimated cost as the one big number. Without a known price it is the
+/// number of requests.
+class _Total extends StatelessWidget {
+  const _Total(this.runs);
+
+  final List<AiRunRow> runs;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final cost = runs.fold(0.0, (a, r) => a + (r.costInr ?? 0));
+    final priced = cost >= 0.005;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Gap.x18),
+      child: Column(
+        children: [
+          MergeSemantics(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 16,
               children: [
-                for (final r in runs.take(30))
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 2,
-                    children: [
-                      Text(
-                        r.success ? kind(r.kind) : l.failed(kind(r.kind)),
-                        style: context.text.labelLarge,
-                      ),
-                      Text(
-                        [
-                          name(r.providerId),
-                          if (r.model.isNotEmpty) r.model,
-                          '${DateFormat('d MMM', l.localeName).format(r.createdAt)}, ${l.time(r.createdAt)}',
-                        ].join(' · '),
-                        style: context.text.bodySmall,
-                      ),
-                    ],
-                  ),
+                Eyebrow(priced ? l.costSoFar : l.requestsSoFar),
+                const SizedBox(height: Gap.x18),
+                Display.number(
+                  priced ? cost : runs.length.toDouble(),
+                  format: (v) =>
+                      priced ? l.rupees(v.toStringAsFixed(2)) : fmt(v),
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          OutlinedButton(
-            onPressed: () async {
-              if (await confirm(
-                context,
-                title: l.deleteHistoryTitle,
-                body: l.deleteHistoryBody,
-                action: l.delete,
-              )) {
-                await ref.read(aiLogProvider).clear();
-                Feel.warn();
-              }
-            },
-            child: Text(l.deleteHistory),
-          ),
+          if (priced || runs.isEmpty) ...[
+            const SizedBox(height: Gap.x18),
+            Text(
+              priced ? l.costNote : l.nothingSent,
+              textAlign: TextAlign.center,
+              style: priced ? context.text.bodySmall : context.text.titleMedium,
+            ),
+          ],
         ],
-      ],
+      ),
+    );
+  }
+}
+
+/// One request: what was sent, to whom and when.
+class _RunRow extends StatelessWidget {
+  const _RunRow(this.run);
+
+  final AiRunRow run;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, large = context.largeText;
+    final (icon, kind) = switch (run.kind) {
+      'photo' => (AppIcons.photo, l.kindPhoto),
+      'text' => (AppIcons.keyboard, l.kindText),
+      'decide' => (AppIcons.tune, l.kindDecide),
+      'summary' => (AppIcons.notes, l.kindSummary),
+      'speech' => (AppIcons.mic, l.kindSpeech),
+      'voice' => (AppIcons.speaker, l.kindVoice),
+      'estimate' => (AppIcons.idea, l.kindEstimate),
+      _ => (AppIcons.cloud, run.kind),
+    };
+    return MergeSemantics(
+      child: RowTile(
+        icon: large ? null : icon,
+        title: kind,
+        note: [
+          l.time(run.createdAt),
+          _provider(context, run.providerId),
+          if (run.model.isNotEmpty) run.model,
+        ].join(' · '),
+        trailing: run.success
+            ? null
+            : Tag(l.failed, color: Hue.problem, icon: AppIcons.warning),
+      ),
     );
   }
 }
@@ -370,55 +470,64 @@ final _packInfoProvider = FutureProvider.autoDispose<Map<String, String>>(
   (ref) => ref.watch(foodsProvider).packInfo(),
 );
 
-class SourcesScreen extends ConsumerWidget {
+/// Where the numbers come from, and the licences.
+class SourcesScreen extends ConsumerStatefulWidget {
   const SourcesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SourcesScreen> createState() => _SourcesScreenState();
+}
+
+class _SourcesScreenState extends ConsumerState<SourcesScreen> {
+  final _open = <int>{};
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l;
-    final info = ref.watch(_packInfoProvider).value ?? const {};
+    final version = ref.watch(_packInfoProvider).value?['version'];
+    final large = context.largeText;
     return AppPage(
       title: l.sourcesTitle,
       children: [
-        for (final (title, body) in [
-          ('USDA FoodData Central', l.usdaBody),
-          (l.recipesTitle, l.recipesBody),
-          ('Open Food Facts', l.offBody),
-          (l.quickMatch, l.quickMatchSource),
-          (l.rangesTitle, l.rangesBody),
-        ])
+        Text(l.sourcesIntro, style: context.text.bodyMedium),
+        const SizedBox(height: Gap.x18),
+        for (final (i, (icon, title, body)) in [
+          (AppIcons.tune, l.rangesTitle, l.rangesBody),
+          (AppIcons.bowl, l.recipesTitle, l.recipesBody),
+          (AppIcons.book, 'USDA FoodData Central', l.usdaBody),
+          (AppIcons.barcode, 'Open Food Facts', l.offBody),
+          (AppIcons.camera, l.quickMatch, l.quickMatchSource),
+        ].indexed)
           Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: PaperCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 6,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(title, style: context.text.titleMedium),
-                  ),
-                  Text(body, style: context.text.bodyMedium),
-                ],
+            padding: const EdgeInsets.only(bottom: Gap.x7),
+            child: AccordionRow(
+              icon: large ? null : icon,
+              title: title,
+              open: _open.contains(i),
+              onToggle: () => setState(
+                () => _open.contains(i) ? _open.remove(i) : _open.add(i),
+              ),
+              child: Text(
+                body,
+                style: context.text.bodyMedium?.copyWith(color: Hue.ash),
               ),
             ),
           ),
-        const SizedBox(height: 4),
-        OutlinedButton(
-          onPressed: () => showLicensePage(
+        RowTile(
+          icon: large ? null : AppIcons.receipt,
+          title: l.softwareLicences,
+          note: l.legalese,
+          onTap: () => showLicensePage(
             context: context,
             applicationName: 'CaloLens',
             applicationVersion: appVersion,
             applicationLegalese: l.legalese,
           ),
-          child: Text(l.softwareLicences),
         ),
-        const SizedBox(height: 16),
-        Text(
-          l.databaseVersion(info['version'] ?? ''),
-          textAlign: TextAlign.center,
-          style: context.text.bodySmall,
-        ),
+        if (version != null) ...[
+          const SizedBox(height: Gap.x26),
+          Text(l.databaseVersion(version), style: context.text.bodySmall),
+        ],
       ],
     );
   }

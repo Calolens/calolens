@@ -29,6 +29,11 @@ class BackupException implements Exception {
 
 enum BackupProblem { notABackup, tooNew, wrongPassphrase, damaged }
 
+/// True when the file starts like a backup, before its passphrase is known.
+bool looksLikeBackup(Uint8List file) => ascii
+    .decode(file.take(64).toList(), allowInvalid: true)
+    .startsWith('CALOLENS-BACKUP-');
+
 class RestoreResult {
   const RestoreResult({required this.meals, required this.foods});
 

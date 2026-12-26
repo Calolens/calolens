@@ -13,6 +13,7 @@ import 'package:calolens/features/trends/charts.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -759,6 +760,77 @@ void main() {
     await settle(t);
     expect(find.text('A food barcode has 8 to 14 digits.'), findsOneWidget);
     semantics.dispose();
+  testWidgets('the goal uses my numbers and never an example', (t) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
+    await settle(t);
+    Future<List<GoalRow>> goals() => finish(t, db.select(db.goals).get());
+
+    // The numbers on the page are only an example, so saving asks for them.
+    await t.tap(find.text('Save goal'));
+    await settle(t);
+    expect(await goals(), isEmpty);
+    expect(find.text('Set yours here.'), findsNWidgets(3));
+
+    final fields = find.byType(TextField);
+    await t.enterText(fields.at(0), '30');
+    await t.enterText(fields.at(1), '170');
+    await t.enterText(fields.at(2), '65');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('More weight'));
+    await settle(t);
+    await t.tap(find.text('Save goal'));
+    await settle(t);
+    // 1489.5 kcal at rest, and some light exercise.
+    expect((await goals()).single.kcal, 2050);
+    final weights = await finish(t, db.select(db.bodyMetrics).get());
+    expect(weights.single.weightKg, 65.5);
+
+    // The page remembers them, and a removed goal can come back.
+    await t.pump(const Duration(seconds: 5));
+    await settle(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
+    await settle(t);
+    expect(find.text('170'), findsOneWidget);
+    await see(t, find.text('Remove goal'));
+    await t.tap(find.text('Remove goal'));
+    await settle(t);
+    expect(await goals(), isEmpty);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect((await goals()).single.kcal, 2050);
+    await stop(t);
+  });
+
+  testWidgets('deleted AI history can come back', (t) async {
+    await start(t);
+    await finish(
+      t,
+      db
+          .into(db.aiRuns)
+          .insert(
+            AiRunsCompanion.insert(
+              id: 'a',
+              kind: 'photo',
+              providerId: 'sarvam',
+              model: 'gemma4',
+              latencyMs: 1,
+              costInr: const Value(1.5),
+              success: true,
+              createdAt: DateTime.now(),
+            ),
+          ),
+    );
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/privacy');
+    await settle(t);
+    expect(find.text('₹1.50'), findsOneWidget);
+    await see(t, find.text('Delete this history'));
+    await t.tap(find.text('Delete this history'));
+    await settle(t);
+    expect(await finish(t, db.select(db.aiRuns).get()), isEmpty);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('₹1.50'), findsOneWidget);
     await stop(t);
   });
 
