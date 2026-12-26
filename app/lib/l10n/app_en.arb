@@ -1679,5 +1679,19 @@
         "type": "int"
       }
     }
+  },
+  "weightAboveZero": "Enter a weight above 0 g.",
+  "foodNotSaved": "Food not saved",
+  "searching": "Searching",
+  "foodsFound": "{count, plural, =1{1 food} other{{count} foods}} for “{query}”",
+  "@foodsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
   }
 }

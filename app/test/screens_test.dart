@@ -5,6 +5,7 @@ import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/motion.dart';
+import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
@@ -669,6 +670,174 @@ void main() {
     await t.tap(find.text('Undo'));
     await settle(t);
     expect(find.text('Zzkurma'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a comma can mean thousands, and a weight is never guessed', (
+    t,
+  ) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last))
+        .push('/food/new?name=thali');
+    await settle(t);
+    await t.tap(find.text('1 serving'));
+    await settle(t);
+    await t.enterText(find.byType(TextField).at(1), '1,200');
+    await t.enterText(find.byType(TextField).at(2), '0');
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    expect(find.text('Enter a weight above 0 g.'), findsOneWidget);
+    await t.enterText(find.byType(TextField).at(2), '1.2.3');
+    await settle(t);
+    expect(find.text('Enter a number.'), findsOneWidget);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    expect(await finish(t, db.select(db.customFoods).get()), isEmpty);
+
+    // The wrong field opens when its part of the form is closed.
+    await t.enterText(find.byType(TextField).at(2), '480');
+    await t.tap(find.text('Protein, carbs and fat'));
+    await settle(t);
+    await t.enterText(find.byType(TextField).at(3), '71,4');
+    await t.enterText(find.byType(TextField).at(4), '1.2.3');
+    await t.ensureVisible(find.text('Protein, carbs and fat'));
+    await t.tap(find.text('Protein, carbs and fat'));
+    await settle(t);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    final wrong = t.widget<TextField>(find.byType(TextField).at(4));
+    expect(wrong.controller!.text, '1.2.3');
+    expect(wrong.focusNode!.hasFocus, isTrue);
+    await t.enterText(find.byType(TextField).at(4), '');
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    final made = (await finish(t, db.select(db.customFoods).get())).single;
+    expect(made.kcal, closeTo(250, 0.01));
+    expect(made.protein, closeTo(71.4 / 4.8, 0.01));
+    await stop(t);
+  });
+
+  testWidgets('leaving a food form can be undone, for a new and an old food', (
+    t,
+  ) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'zzkurma');
+    await settle(t);
+    await t.tap(find.text('Add your own food'));
+    await settle(t);
+    await t.enterText(find.byType(TextField).at(1), '180');
+    await t.tap(find.text('1 serving'));
+    await settle(t);
+    await t.tap(find.text('Katori'));
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('Food not saved'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('Zzkurma'), findsOneWidget);
+    expect(find.text('1 katori weighs'), findsOneWidget);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    final made = (await finish(t, db.select(db.customFoods).get())).single;
+    expect(made.kcal, closeTo(120, 0.01));
+    // The search goes on as if the form was never left.
+    expect(find.textContaining('Add to '), findsOneWidget);
+    await t.tapAt(const Offset(180, 20));
+    await settle(t);
+
+    await t.tap(find.bySemanticsLabel('Add Zzkurma'));
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Edit Zzkurma'));
+    await settle(t);
+    await t.enterText(find.byType(TextField).at(1), '360');
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('Changes not saved'), findsOneWidget);
+    expect(find.text('180 kcal'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('Edit food'), findsOneWidget);
+    await t.tap(find.text('Save food'));
+    await settle(t);
+    final edited = (await finish(t, db.select(db.customFoods).get())).single;
+    expect(edited.id, made.id);
+    expect(edited.kcal, closeTo(240, 0.01));
+    // The chosen food changed with it.
+    expect(find.text('360 kcal'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a deleted food leaves the chosen foods until undo', (t) async {
+    await start(t);
+    await finish(
+      t,
+      FoodRepository(db, pack).saveCustom(
+        name: 'Zzkurma',
+        per100g: const Nutrients(kcal: 120, protein: 6, carbs: 14, fat: 4),
+        servings: const [Serving(PortionUnit.katori, 150)],
+      ),
+    );
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
+    await settle(t);
+    Future<void> add(String q, String label) async {
+      await t.enterText(find.byType(TextField), q);
+      await settle(t);
+      await t.tap(find.bySemanticsLabel(RegExp(label)).first);
+      await settle(t);
+    }
+
+    await add('zzkurma', '^Add Zzkurma');
+    await t.tap(find.text('1 food'));
+    await settle(t);
+    Future<void> delete() async {
+      await t.tap(find.bySemanticsLabel('Edit Zzkurma'));
+      await settle(t);
+      await t.tap(find.bySemanticsLabel('Delete'));
+      await settle(t);
+    }
+
+    await delete();
+    expect(find.text('Chosen foods'), findsNothing);
+    expect(find.text('1 food'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('1 food'), findsOneWidget);
+    expect(find.text('180 kcal'), findsOneWidget);
+
+    await add('idli', '^Add .*[Ii]dli');
+    await t.tap(find.text('2 foods'));
+    await settle(t);
+    await delete();
+    expect(find.text('Chosen foods'), findsOneWidget);
+    expect(find.text('Zzkurma'), findsNothing);
+    expect(find.text('1 food'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(find.text('Zzkurma'), findsOneWidget);
+    expect(find.text('2 foods'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a screen reader hears what a search found', (t) async {
+    final semantics = t.ensureSemantics();
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search');
+    await settle(t);
+    Future<void> hears(String query, Pattern label) async {
+      await t.enterText(find.byType(TextField), query);
+      await settle(t);
+      expect(
+        t.getSemantics(find.bySemanticsLabel(label)),
+        isSemantics(isLiveRegion: true),
+      );
+    }
+
+    await hears('idli', RegExp('^[0-9]+ foods? for “idli”'));
+    await hears('zzz', 'No match for “zzz”');
+    semantics.dispose();
     await stop(t);
   });
 

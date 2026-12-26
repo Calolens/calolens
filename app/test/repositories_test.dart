@@ -102,6 +102,48 @@ void main() {
     });
   });
 
+  test('an emptied value does not keep the old one', () async {
+    const plain = Nutrients(kcal: 60, protein: 2, carbs: 8, fat: 2);
+    final own = await foods.saveCustom(
+      name: 'Chips',
+      brand: 'Brand',
+      per100g: const Nutrients(
+        kcal: 60,
+        protein: 2,
+        carbs: 8,
+        fat: 2,
+        fiber: 9,
+      ),
+      servings: const [],
+    );
+    await foods.saveCustom(
+      id: own.id,
+      name: 'Chips',
+      brand: ' ',
+      per100g: plain,
+      servings: const [],
+    );
+    final saved = (await foods.byId(own.id))!;
+    expect(saved.brand, isNull);
+    expect(saved.per100g.fiber, isNull);
+
+    OffProductRow product({String? brand, double? more}) => OffProductRow(
+      barcode: '1',
+      name: 'Chips',
+      brand: brand,
+      servingGrams: more,
+      fetchedAt: DateTime(2026),
+      kcal: 60,
+      protein: 2,
+      carbs: 8,
+      fat: 2,
+      fiber: more,
+    );
+    await foods.saveProduct(product(brand: 'Brand', more: 9));
+    await foods.saveProduct(product());
+    expect(await foods.product('1'), product());
+  });
+
   group('diary', () {
     final day = DateTime(2026, 12, 25, 13);
 

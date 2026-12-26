@@ -11,19 +11,33 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/signed_line.dart';
 
-/// Goes up when one of the user's own foods was saved, deleted or brought
+/// Names the last of the user's own foods that was saved, deleted or brought
 /// back, so that an open list of foods loads again.
-final ownFoodsChangedProvider = NotifierProvider<OwnFoodsChanged, int>(
-  OwnFoodsChanged.new,
-);
+final ownFoodsChangedProvider =
+    NotifierProvider<OwnFoodsChanged, ({int times, String id})>(
+      OwnFoodsChanged.new,
+    );
 
-class OwnFoodsChanged extends Notifier<int> {
+class OwnFoodsChanged extends Notifier<({int times, String id})> {
   @override
-  int build() => 0;
+  ({int times, String id}) build() => (times: 0, id: '');
 
-  void tell() => state++;
+  void tell(String id) => state = (times: state.times + 1, id: id);
 }
+
+/// A form as it was left, for undo.
+typedef _Left = ({
+  Food? food,
+  List<String> texts,
+  PortionUnit unit,
+  bool hasMeasure,
+  bool perOne,
+  bool macrosOpen,
+  bool moreOpen,
+  bool typed,
+});
 
 /// Values to start the form with, for example from an AI estimate.
 class FoodSeed {
@@ -32,12 +46,26 @@ class FoodSeed {
     this.per100g,
     this.servingGrams,
     this.source = FoodSource.user,
-  });
+    this.onLate,
+  }) : _left = null;
+
+  FoodSeed._again(FoodSeed? first, _Left this._left)
+    : name = first?.name,
+      per100g = first?.per100g,
+      servingGrams = first?.servingGrams,
+      source = first?.source ?? FoodSource.user,
+      onLate = first?.onLate;
 
   final String? name;
   final Nutrients? per100g;
   final double? servingGrams;
   final FoodSource source;
+
+  /// Takes the food when the form was left, brought back with undo and then
+  /// saved. The page that opened it has stopped waiting by then.
+  final void Function(Food)? onLate;
+
+  final _Left? _left;
 }
 
 /// Adds or edits one of the user's own foods. Pops with the saved [Food].
@@ -57,12 +85,13 @@ class CustomFoodScreen extends ConsumerStatefulWidget {
 enum _Clash { kcalTooHigh, macrosTooHeavy, macrosDiffer }
 
 class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
-  late final Nutrients? _start = widget.food?.per100g ?? widget.seed?.per100g;
-  late final _serving = widget.food?.servings.firstOrNull;
+  late final _food = widget.food ?? widget.seed?._left?.food;
+  late final Nutrients? _start = _food?.per100g ?? widget.seed?.per100g;
+  late final _serving = _food?.servings.firstOrNull;
   late final _name = TextEditingController(
-    text: widget.food?.name ?? _capital(widget.seed?.name),
+    text: _food?.name ?? _capital(widget.seed?.name),
   );
-  late final _brand = TextEditingController(text: widget.food?.brand);
+  late final _brand = TextEditingController(text: _food?.brand);
   late final _grams = TextEditingController(
     text: _plain(_serving?.grams ?? widget.seed?.servingGrams),
   );
@@ -78,6 +107,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       _carbsFocus = FocusNode(),
       _fatFocus = FocusNode(),
       _fiberFocus = FocusNode();
+  late final _texts = [
+    _name, _brand, _grams, _kcal, _protein, _carbs, _fat, _fiber, //
+  ];
   final _clashKey = GlobalKey();
 
   late PortionUnit _unit = _serving?.unit ?? PortionUnit.serving;
@@ -110,21 +142,45 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       ? '${v.round()}'
       : v.toStringAsFixed(1);
 
-  static double? _parse(TextEditingController c) => double.tryParse(
-    c.text.trim().replaceAll(',', '.').replaceFirst(RegExp(r'\.$'), ''),
-  );
+  static final _thousands = RegExp(r'^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$');
+
+  /// A comma can be a decimal point, as in 71,4. In kcal and in a weight it
+  /// can also stand for thousands, as in 1,200.
+  double? _parse(TextEditingController c) {
+    final t = c.text.trim();
+    final big = (c == _kcal || c == _grams) && _thousands.hasMatch(t);
+    return double.tryParse(
+      t.replaceAll(',', big ? '' : '.').replaceFirst(RegExp(r'\.$'), ''),
+    );
+  }
+
+  /// Whether something was typed that is not a number, or a weight of 0.
+  bool _isWrong(TextEditingController c) {
+    if (c.text.trim().isEmpty) return false;
+    final v = _parse(c);
+    return v == null || c == _grams && v <= 0;
+  }
 
   @override
   void initState() {
     super.initState();
-    _fill();
+    final left = widget.seed?._left;
+    if (left == null) return _fill();
+    for (final (i, c) in _texts.indexed) {
+      c.text = left.texts[i];
+    }
+    _unit = left.unit;
+    _hasMeasure = left.hasMeasure;
+    _perOne = left.perOne;
+    _macrosOpen = left.macrosOpen;
+    _moreOpen = left.moreOpen;
+    _typed = left.typed;
+    _changed = true;
   }
 
   @override
   void dispose() {
-    for (final c in [
-      _name, _brand, _grams, _kcal, _protein, _carbs, _fat, _fiber, //
-    ]) {
+    for (final c in _texts) {
       c.dispose();
     }
     for (final f in [
@@ -221,9 +277,27 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       Feel.warn();
       return _kcalFocus.requestFocus();
     }
-    if (_badNumber) {
+    for (final (c, focus) in [
+      (_grams, _gramsFocus),
+      (_protein, _proteinFocus),
+      (_carbs, _carbsFocus),
+      (_fat, _fatFocus),
+      (_fiber, _fiberFocus),
+    ]) {
+      if (!_isWrong(c)) continue;
       Feel.warn();
-      return setState(() => _macrosOpen = true);
+      setState(() {
+        if (c != _grams) {
+          _macrosOpen = true;
+        } else if (!_perOne) {
+          _moreOpen = true;
+        }
+      });
+      // The part around it may only open now.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) focus.requestFocus();
+      });
+      return;
     }
     if (clash != null && clash != _Clash.macrosDiffer) {
       Feel.warn();
@@ -243,7 +317,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     final saved = await ref
         .read(foodsProvider)
         .saveCustom(
-          id: widget.food?.id,
+          id: _food?.id,
           name: _name.text,
           brand: _brand.text,
           per100g: n,
@@ -251,27 +325,21 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
             if (_perOne || _hasMeasure || _parse(_grams) != null)
               Serving(_unit, _weight),
           ],
-          source: widget.food?.source ?? widget.seed?.source ?? FoodSource.user,
+          source: _food?.source ?? widget.seed?.source ?? FoodSource.user,
         );
-    changed.tell();
+    changed.tell(saved.id);
     Feel.success();
     if (mounted) context.pop(saved);
   }
-
-  bool get _badNumber => [
-    _protein,
-    _carbs,
-    _fat,
-    _fiber,
-  ].any((c) => c.text.trim().isNotEmpty && _parse(c) == null);
 
   Future<void> _delete(Food food) async {
     final foods = ref.read(foodsProvider);
     final changed = ref.read(ownFoodsChangedProvider.notifier);
     await foods.archive(food.id);
-    changed.tell();
+    changed.tell(food.id);
     Feel.warn();
     if (!mounted) return;
+    _changed = false;
     showMessage(
       context,
       context.l.foodDeleted,
@@ -286,11 +354,44 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
             servings: food.servings,
             source: food.source,
           );
-          changed.tell();
+          changed.tell(food.id);
         },
       ),
     );
     context.pop();
+  }
+
+  /// Leaving never asks. The way back is in the message.
+  void _leave() {
+    if (!_changed || _saving) return;
+    if (_texts.every((c) => c.text.trim().isEmpty)) return;
+    final router = GoRouter.of(context), l = context.l, isNew = _food == null;
+    final seed = FoodSeed._again(widget.seed, (
+      food: _food,
+      texts: [for (final c in _texts) c.text],
+      unit: _unit,
+      hasMeasure: _hasMeasure,
+      perOne: _perOne,
+      macrosOpen: _macrosOpen,
+      moreOpen: _moreOpen,
+      typed: _typed,
+    ));
+    // This page is on its way out, maybe in the middle of a build.
+    final navigator = Navigator.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        isNew ? l.foodNotSaved : l.changesNotSaved,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () async {
+            final food = await router.push<Food>('/food/new', extra: seed);
+            if (food != null) seed.onLate?.call(food);
+          },
+        ),
+      );
+    });
   }
 
   void _edited() => setState(() => _changed = true);
@@ -309,8 +410,12 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     int length = 7,
     TextCapitalization capitals = TextCapitalization.none,
   }) {
-    final bad = number && c.text.trim().isNotEmpty && _parse(c) == null;
-    final problem = error ?? (_tried && bad ? context.l.notANumber : null);
+    final wrong = !(_tried && number && _isWrong(c))
+        ? null
+        : c == _grams && _parse(c) != null
+        ? context.l.weightAboveZero
+        : context.l.notANumber;
+    final problem = error ?? wrong;
     return TextField(
       controller: c,
       focusNode: focus,
@@ -318,7 +423,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       textCapitalization: capitals,
       keyboardType: number
           ? const TextInputType.numberWithOptions(decimal: true)
-          : null,
+          : TextInputType.text,
+      // A long name can be read in full.
+      minLines: 1,
+      maxLines: number ? 1 : null,
       textInputAction: next == null
           ? TextInputAction.done
           : TextInputAction.next,
@@ -329,7 +437,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       },
       style: context.text.bodyLarge?.copyWith(height: 1.25),
       inputFormatters: [
-        if (number) FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+        if (number)
+          FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))
+        else
+          FilteringTextInputFormatter.singleLineFormatter,
         LengthLimitingTextInputFormatter(length),
       ],
       decoration: InputDecoration(
@@ -342,10 +453,16 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
             : FloatingLabelBehavior.always,
         suffixText: number ? 'g' : null,
         helperText: helper,
-        error: problem == null ? null : _Problem(problem),
+        error: problem == null ? null : _problem(problem),
       ),
     );
   }
+
+  /// A problem under a field, with a sign so that it is not only text.
+  Widget _problem(String text) => Semantics(
+    liveRegion: true,
+    child: SignedLine(AppIcons.warning, text, small: true),
+  );
 
   /// Side by side, or one under the other when text is large.
   Widget _pair(Widget a, Widget b) => context.largeText
@@ -401,15 +518,14 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     final missing = _tried && _energy == null;
     final worked = _kcal.text.trim().isEmpty && _macroKcal > 0;
     return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.3,
+      maxScaleFactor: 1.15,
       child: Builder(
         builder: (context) => Semantics(
           label: l.energy,
           child: TextField(
             controller: _kcal,
             focusNode: _kcalFocus,
-            autofocus:
-                widget.food == null && !_estimate && _name.text.isNotEmpty,
+            autofocus: _food == null && !_estimate && _name.text.isNotEmpty,
             style: context.text.displaySmall,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: _perOne || _macrosOpen
@@ -435,9 +551,14 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
               ),
               hintText: worked ? fmt(_macroKcal) : '0',
               hintStyle: context.text.displaySmall?.copyWith(color: Hue.ash),
-              suffixText: l.kcalUnit,
+              suffix: Padding(
+                padding: const EdgeInsets.only(left: Gap.x7),
+                child: Text(l.kcalUnit),
+              ),
               helperText: worked ? l.energyWorkedOut : null,
-              error: missing ? _Problem(l.kcalNeeded) : null,
+              error: missing
+                  ? _problem(_isWrong(_kcal) ? l.notANumber : l.kcalNeeded)
+                  : null,
             ),
           ),
         ),
@@ -475,14 +596,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: Gap.x11,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Gap.x11,
-                children: [
-                  const Icon(AppIcons.warning, size: 21),
-                  Expanded(child: Text(text)),
-                ],
-              ),
+              SignedLine(AppIcons.warning, text),
               if (action != null)
                 OutlinedButton(
                   style: smallPill,
@@ -498,25 +612,11 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, food = widget.food, clash = _clash;
+    final l = context.l, food = _food, clash = _clash;
     final macros = [_protein, _carbs, _fat].any((c) => (_parse(c) ?? 0) > 0);
     return PopScope(
-      canPop: !_changed || _saving,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) return;
-        if (!await confirm(
-              context,
-              title: l.discardTitle,
-              body: l.leaveFoodBody,
-              action: l.discard,
-            ) ||
-            !mounted) {
-          return;
-        }
-        setState(() => _changed = false);
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) this.context.pop();
-        });
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _leave();
       },
       child: AppPage(
         title: food == null ? l.newFood : l.editFood,
@@ -692,26 +792,5 @@ class _Fold extends StatelessWidget {
     alignment: Alignment.topCenter,
     clipBehavior: Clip.none,
     child: open ? child : const SizedBox(width: double.infinity),
-  );
-}
-
-/// A problem under a field, with a sign so that it is not only a line of text.
-class _Problem extends StatelessWidget {
-  const _Problem(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    spacing: Gap.x7,
-    children: [
-      const Icon(AppIcons.warning, size: 16),
-      Expanded(
-        child: Text(
-          text,
-          style: context.text.bodySmall?.copyWith(color: Hue.obsidian),
-        ),
-      ),
-    ],
   );
 }

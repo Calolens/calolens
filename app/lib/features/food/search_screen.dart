@@ -101,6 +101,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   /// its row until the tray closes, so that it can go back in.
   List<DraftItem>? _tray;
 
+  /// Chosen foods that were deleted, until undo brings them back.
+  final _deleted = <String, DraftItem>{};
+
   @override
   void initState() {
     super.initState();
@@ -204,25 +207,42 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   Future<void> _addOwn() async {
+    void use(Food f) {
+      if (mounted) unawaited(_open(f));
+    }
+
     final f = await context.push<Food>(
-      Uri(path: '/food/new', queryParameters: {'name': _query}).toString(),
+      '/food/new',
+      extra: FoodSeed(name: _query, onLate: use),
     );
-    if (f != null && mounted) await _open(f);
+    if (f != null) use(f);
   }
 
-  Future<void> _editOwn(Food f) async {
-    final saved = await context.push<Food>(
-      '/food/${Uri.encodeComponent(f.id)}',
-    );
-    if (!mounted || !_chosen.containsKey(f.id)) return;
-    if (saved != null) {
-      setState(() => _chosen[f.id] = _chosen[f.id]!.withFood(saved));
-      return;
-    }
+  void _editOwn(Food f) =>
+      context.push('/food/${Uri.encodeComponent(f.id)}').ignore();
+
+  /// Keeps what was chosen in step with a food that was changed, deleted or
+  /// brought back.
+  Future<void> _ownChanged(String id) async {
     final own = await ref.read(foodsProvider).ownFoods();
-    if (mounted && !own.any((o) => o.id == f.id)) {
-      setState(() => _chosen.remove(f.id));
-    }
+    if (!mounted) return;
+    final food = own.where((f) => f.id == id).firstOrNull;
+    setState(() {
+      final tray = _tray, had = _chosen[id];
+      if (food == null) {
+        if (_chosen.remove(id) != null) _deleted[id] = had!;
+        tray?.removeWhere((i) => i.food!.id == id);
+        if (tray != null && tray.isEmpty) _tray = null;
+        return;
+      }
+      final back = _deleted.remove(id);
+      if (had != null) {
+        _chosen[id] = had.withFood(food);
+      } else if (back != null) {
+        _chosen[id] = back;
+        tray?.add(back);
+      }
+    });
   }
 
   Widget _tile(Food f, {Portion? portion, FatLevel? fat}) {
@@ -244,6 +264,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final tray = _tray;
+    ref.listen(ownFoodsChangedProvider, (_, now) => _ownChanged(now.id));
     return PopScope(
       canPop: _chosen.isEmpty && tray == null,
       onPopInvokedWithResult: (didPop, _) => didPop ? null : _back(),
@@ -368,26 +389,43 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     if (results.hasError && !results.isLoading) {
       return _list([
         const SizedBox(height: Gap.x9),
-        AskBox.problem(l.searchFailed),
-        const SizedBox(height: Gap.x18),
-        FilledButton(
-          onPressed: () => ref.invalidate(_resultsProvider(_query)),
-          child: Text(l.tryAgain),
+        Semantics(
+          container: true,
+          liveRegion: true,
+          child: AskBox.problem(
+            l.searchFailed,
+            actions: [
+              FilledButton(
+                onPressed: () => ref.invalidate(_resultsProvider(_query)),
+                child: Text(l.tryAgain),
+              ),
+              OutlinedButton(
+                onPressed: _addOwn,
+                child: Text(l.addOwnFood, textAlign: TextAlign.center),
+              ),
+            ],
+          ),
         ),
-        _addOwnRow(),
       ]);
     }
     if (results.value case final list?) _shown = (query: _query, list: list);
     final shown = _shown;
-    if (shown == null) return const _Waiting();
+    if (shown == null) return _Told(l.searching, child: const _Waiting());
     if (shown.list.isEmpty) return _none(shown.query);
+    return _Told(
+      l.foodsFound(shown.list.length, shown.query),
+      child: _found(shown.query, shown.list),
+    );
+  }
+
+  Widget _found(String query, List<FoodMatch> list) {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 600),
         child: ListView.builder(
           // A new word starts at the top again.
-          key: ValueKey(shown.query),
+          key: ValueKey(query),
           padding: EdgeInsets.fromLTRB(
             Gap.page,
             Gap.x4,
@@ -395,13 +433,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             Gap.x31 + MediaQuery.paddingOf(context).bottom,
           ),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          itemCount: shown.list.length + 2,
+          itemCount: list.length + 2,
           itemBuilder: (context, i) {
-            if (i < shown.list.length) return _tile(shown.list[i].food);
-            if (i == shown.list.length) return _addOwnRow();
+            if (i < list.length) return _tile(list[i].food);
+            if (i == list.length) return _addOwnRow();
             return Padding(
               padding: const EdgeInsets.only(top: Gap.x18),
-              child: Text(l.dishesNote, style: context.text.bodySmall),
+              child: Text(context.l.dishesNote, style: context.text.bodySmall),
             );
           },
         ),
@@ -413,22 +451,48 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final l = context.l;
     return _list([
       const SizedBox(height: Gap.x18),
-      Text(
-        l.noResults(query),
-        maxLines: 3,
-        overflow: TextOverflow.ellipsis,
-        style: context.text.headlineLarge,
+      Semantics(
+        header: true,
+        liveRegion: true,
+        child: Text(
+          l.noResults(query),
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: context.text.headlineLarge,
+        ),
       ),
       const SizedBox(height: Gap.x13),
       Text(l.noResultsBody, style: context.text.bodyMedium),
       const SizedBox(height: Gap.x26),
       FilledButton.icon(
         icon: const Icon(AppIcons.edit),
-        label: Text(l.addOwnFood),
+        label: Text(l.addOwnFood, textAlign: TextAlign.center),
         onPressed: _addOwn,
       ),
     ]);
   }
+}
+
+/// A screen reader hears [text] each time it changes. It takes no room.
+class _Told extends StatelessWidget {
+  const _Told(this.text, {required this.child});
+
+  final String text;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned(
+        top: 0,
+        left: 0,
+        right: 0,
+        height: Gap.x4,
+        child: Semantics(container: true, liveRegion: true, label: text),
+      ),
+      child,
+    ],
+  );
 }
 
 /// For someone with no foods yet: one word in three languages to try.
