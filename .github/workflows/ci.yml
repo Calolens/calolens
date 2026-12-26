@@ -60,12 +60,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # The first parent is the branch this will be merged into.
             files=$(git diff --name-only HEAD^1 HEAD)
-            # The paths of release.yml, which then builds the same commit.
-            if grep -qE '^(app/pubspec\.yaml$|docs/releases/|\.github/workflows/release\.yml$|\.github/actions/)' <<< "$files"; then
-              echo "::notice::The Release workflow builds this change"
-              build=false
             # Not every .md file: the ones in prompts/ are part of the app.
-            elif ! grep -qvE '^(docs/|[^/]+\.md$)' <<< "$files"; then
+            if ! grep -qvE '^(docs/|[^/]+\.md$)' <<< "$files"; then
               echo "::notice::Only documents changed"
               build=false
             fi
@@ -80,11 +76,14 @@ jobs:
       - name: Build
         if: steps.need.outputs.build == 'true'
         working-directory: app
+        env:
+          FOUND: ${{ steps.setup.outputs.found }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          if [ "$FOUND" = true ]; then
             flutter build apk --release --target-platform android-arm64
           else
-            # The same as in release.yml, so that a release finds everything.
+            # This run saves its work, so it builds all that release.yml builds.
+            # With less, later builds would find a part and never save the rest.
             flutter build apk --release
             flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
           fi

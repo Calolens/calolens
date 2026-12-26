@@ -1,8 +1,8 @@
 # What every job needs: Flutter, and what earlier runs have already built.
 #
 # Only downloads and compiled plugin code are kept. The app itself is always
-# compiled from the checked out source, and build folders are never kept: they
-# hold signed files. See docs/releasing.md.
+# compiled from the checked out source, and build folders are never kept,
+# because they can hold signed files. See docs/releasing.md.
 name: Setup
 description: Installs Flutter and brings back what earlier runs have built
 inputs:
