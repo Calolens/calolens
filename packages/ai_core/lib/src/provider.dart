@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 import 'decisions.dart';
 import 'errors.dart';
 import 'items.dart';
+import 'models.dart';
 
 /// A photo that is already resized, re-encoded and free of metadata.
 @immutable
@@ -123,6 +124,10 @@ abstract class AiProvider
 
   /// Checks the key with a request that uses no tokens.
   Future<void> checkKey();
+
+  /// What the provider offers today, with the jobs each model can do. Uses no
+  /// tokens.
+  Future<List<ModelInfo>> listModels();
 }
 
 /// Shared HTTP behaviour.

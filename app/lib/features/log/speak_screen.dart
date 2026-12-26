@@ -45,7 +45,7 @@ enum _Step { idle, starting, recording, transcribing, analysing }
 enum _MicTrouble { denied, failed, lost, left }
 
 /// The words as they were left, for undo.
-typedef _Left = ({String text, String typed, bool spoken, String? sentTo});
+typedef _Left = ({String text, String typed, bool spoken, Set<String> sentTo});
 
 class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   final _text = TextEditingController();
@@ -70,8 +70,11 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   _MicTrouble? _micTrouble;
   bool _nothingFound = false;
 
-  /// The provider that got the recording or the words.
-  String? _sentTo;
+  /// Who got the recording or the words.
+  Set<String> _sentTo = const {};
+
+  /// Who the last problem came from.
+  String _failedBy = '';
 
   /// What failed last, and how many times in a row.
   Object? _failing;
@@ -272,7 +275,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       final wav = await file.readAsBytes().whenComplete(file.delete);
       if (!mounted) return;
       final dishes = await ref.read(foodsProvider).dishes();
-      _sentTo = ai.name;
+      _sentTo = {..._sentTo, ai.name};
       final (r, _) = await ref
           .read(aiLogProvider)
           .run(
@@ -284,9 +287,11 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 keyterms: [for (final d in dishes.take(50)) d.name],
               ),
             ),
-            cost: ai.setup.vendor == AiVendor.sarvam
-                ? speechCost(_clock.elapsed)
-                : null,
+            cost: speechCost(
+              ai.setup.vendor,
+              ai.setup.models[AiJob.speech]!,
+              _clock.elapsed,
+            ),
           );
       if (!mounted || leftPage(this)) return;
       _text.text = [
@@ -294,8 +299,9 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         r.value,
       ].join(', ');
       _spoken = true;
-      await _analyse(ai);
+      await _analyse(await ref.read(jobAiProvider(AiJob.text).future));
     } on AiException catch (e) {
+      _failedBy = ai.name;
       _fail(e, _Step.recording);
     } on Object {
       _endMic(_MicTrouble.lost);
@@ -321,19 +327,22 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     setState(() {
       _step = _Step.analysing;
       _local = ai == null;
-      if (ai != null) _sentTo = ai.name;
+      if (ai != null) _sentTo = {..._sentTo, ai.name};
       _clearProblems();
     });
     final analyser = ref.read(analyserProvider);
     final day = ref.read(selectedDayProvider);
     try {
       final draft = ai == null
-          ? (await analyser.offlineText(
+          ? await analyser.offlineText(text, day, widget.slot)
+          : await analyser.aiText(
+              ai,
+              await ref.read(jobAiProvider(AiJob.textDecision).future),
               text,
               day,
               widget.slot,
-            )).copyWith(sentTo: _sentTo)
-          : await analyser.aiText(ai, text, day, widget.slot, spoken: _spoken);
+              spoken: _spoken,
+            );
       if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) {
         Feel.stop();
@@ -350,8 +359,12 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       }
       _settled = true;
       Feel.found();
-      context.pushReplacement('/review', extra: draft);
+      context.pushReplacement(
+        '/review',
+        extra: draft.copyWith(sentTo: {..._sentTo, ...draft.sentTo}),
+      );
     } on Object catch (e) {
+      _failedBy = ai?.name ?? '';
       _fail(e, (text, ai?.name));
     }
   }
@@ -368,27 +381,33 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final found = ref.watch(activeAiProvider);
-    final again = ref.watch(agreeAgainProvider);
-    final ai = found.value;
+    final hearing = ref.watch(jobAiProvider(AiJob.speech));
+    final again =
+        ref.watch(agreeAgainProvider(AiJob.speech)) ??
+        ref.watch(agreeAgainProvider(AiJob.text));
+    // One provider writes down what is said, maybe another finds the foods.
+    final ear = hearing.value;
+    final ai = ref.watch(jobAiProvider(AiJob.text)).value;
+    final judge = ref.watch(jobAiProvider(AiJob.textDecision)).value;
     // Known before the provider is ready, so that the page never jumps.
-    final hasAi =
-        ref.watch(settingsProvider.select((s) => s.providerId)) != null &&
-        (found.isLoading || ai != null);
-    final canSpeak = hasAi && (ai == null || ai.provider.transcriber != null);
+    final canSpeak =
+        ref.watch(
+          settingsProvider.select((s) => s.engine[AiJob.speech] != null),
+        ) &&
+        (hearing.isLoading || ear != null);
     final busy = _step == _Step.transcribing || _step == _Step.analysing;
     final recording = _step == _Step.recording;
     final live = recording || _step == _Step.starting;
     final empty = _text.text.trim().isEmpty;
     void talk() {
-      if (ai != null) recording ? _stop(ai) : _start(ai);
+      if (ear != null) recording ? _stop(ear) : _start(ear);
     }
 
     final problem = _problem(ai, talk, empty: empty);
     // The hero makes room for the keyboard and for a problem.
     final small =
         !live &&
-        !(busy && hasAi) &&
+        !(busy && canSpeak) &&
         (!canSpeak ||
             problem != null ||
             MediaQuery.viewInsetsOf(context).bottom > 0);
@@ -399,9 +418,15 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
       child: AppPage(
         title: l.speakTitle,
-        note: ai == null || _local && busy
+        note: ai == null && (ear == null || !empty) || _local && busy
             ? l.staysOnPhone
-            : l.textGoesTo(ai.name),
+            : l.textGoesTo(
+                l.names({
+                  if (empty || live) ?ear?.name,
+                  ?ai?.name,
+                  if (ai != null) ?judge?.name,
+                }),
+              ),
         action: live
             ? TwoPills(
                 FilledButton(
@@ -443,8 +468,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                           finding: _local
                               ? l.quickMatchLooking
                               : l.analysing(ai?.name ?? ''),
-                          provider: ai?.name ?? '',
-                          onTap: busy || ai == null ? null : talk,
+                          provider: ear?.name ?? '',
+                          onTap: busy || ear == null ? null : talk,
                         )
                       : _unheard || _micTrouble != null
                       ? const SizedBox(width: double.infinity)
@@ -460,10 +485,10 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                               ? l.agreeAgain(again.name)
                               : ai == null
                               ? l.speakNeedsProvider
-                              : l.speakUnsupported(ai.name),
+                              : l.speakNotSet,
                           onTap: canSpeak
                               ? talk
-                              : () => context.push(again?.path ?? '/ai'),
+                              : () => context.push(again?.path ?? '/engine'),
                         ),
                 ),
               ],
@@ -493,7 +518,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                   _typed = v;
                   _spoken = false;
                   // Changed words still hold what was sent.
-                  if (v.trim().isEmpty) _sentTo = null;
+                  if (v.trim().isEmpty) _sentTo = {};
                   // They are all about the words before.
                   _clearProblems();
                   _failing = null;
@@ -551,7 +576,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     if (_error case final error?) {
       return AiFailure(
         error: error,
-        provider: ai?.name ?? '',
+        provider: _failedBy,
         tries: _tries,
         onSettled: () => mounted ? setState(_clearProblems) : null,
         instead: empty || ai == null || _local

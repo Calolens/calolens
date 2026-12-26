@@ -1,9 +1,13 @@
+import 'package:ai_core/ai_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart' show Food;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/ai/ai_screens.dart';
+import '../features/engine/engine_screen.dart';
+import '../features/engine/how_screen.dart';
+import '../features/engine/model_screen.dart';
 import '../features/backup/backup_screen.dart';
 import '../features/food/barcode.dart';
 import '../features/food/custom_food_screen.dart';
@@ -109,11 +113,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => PhotoScreenOf(s.pathParameters['id']!),
       ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
-      GoRoute(path: '/ai', builder: (_, _) => const AiProvidersScreen()),
+      GoRoute(path: '/engine', builder: (_, _) => const EngineScreen()),
+      GoRoute(
+        path: '/engine/:job',
+        redirect: (_, s) => _job(s) == null ? '/engine' : null,
+        builder: (_, s) => ModelScreen(_job(s)!),
+      ),
+      GoRoute(path: '/how', builder: (_, _) => const HowScreen()),
       GoRoute(
         path: '/ai/:vendor',
-        redirect: (_, s) =>
-            AiVendor.parse(s.pathParameters['vendor']) == null ? '/ai' : null,
+        redirect: (_, s) => AiVendor.parse(s.pathParameters['vendor']) == null
+            ? '/engine'
+            : null,
         builder: (_, s) =>
             AiProviderScreen(AiVendor.parse(s.pathParameters['vendor'])!),
       ),
@@ -210,3 +221,6 @@ class _EditFood extends ConsumerWidget {
     );
   }
 }
+
+AiJob? _job(GoRouterState s) =>
+    AiJob.values.where((j) => j.name == s.pathParameters['job']).firstOrNull;

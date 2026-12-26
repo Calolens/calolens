@@ -341,7 +341,8 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 onAnswer: _replace,
                 onRemove: _remove,
                 onOpen: _open,
-                onSent: (ai) => _update(_draft.copyWith(sentTo: ai)),
+                onSent: (ai) =>
+                    _update(_draft.copyWith(sentTo: {..._draft.sentTo, ai})),
               ),
             ),
             SectionTitle(
@@ -622,9 +623,14 @@ class _Origin extends StatelessWidget {
           for (final (icon, text) in [
             if (d.heardText != null) (AppIcons.chat, l.youSaid(d.heardText!)),
             if (d.isNew)
-              d.sentTo == null
+              d.sentTo.isEmpty
                   ? (AppIcons.phone, l.workedOutHere)
-                  : (receiverSign(d.sentTo!), l.sentTo(d.sentTo!)),
+                  : (
+                      d.sentTo.length == 1
+                          ? receiverSign(d.sentTo.single)
+                          : AppIcons.sparkle,
+                      l.sentTo(l.names(d.sentTo)),
+                    ),
             if (d.photo != null) (AppIcons.info, l.photoLimits),
           ])
             Row(

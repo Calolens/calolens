@@ -56,7 +56,7 @@ enum _Trouble {
 }
 
 /// The photo and its note as they were left, for undo.
-typedef _Left = ({Uint8List photo, String note, String? sentTo});
+typedef _Left = ({Uint8List photo, String note, Set<String> sentTo});
 
 class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   final _note = TextEditingController();
@@ -71,7 +71,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   List<Food>? _suggestions;
 
   /// The provider that was asked about this photo.
-  String? _sentTo;
+  Set<String> _sentTo = const {};
 
   /// What failed last, and how many times in a row.
   Object? _failing;
@@ -98,7 +98,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       _photo = left.photo;
       _note.text = left.note;
       _sentTo = left.sentTo;
-      if (ref.read(activeAiProvider).value == null) _suggestNow();
+      if (ref.read(jobAiProvider(AiJob.photo)).value == null) _suggestNow();
     }
   }
 
@@ -209,11 +209,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       _work = null;
       _photo = ready;
       _suggestions = null;
-      _sentTo = null;
+      _sentTo = const {};
       _failing = null;
     });
     // Free and private on this phone, so it needs no question.
-    if (ref.read(activeAiProvider).value == null) _suggestNow();
+    if (ref.read(jobAiProvider(AiJob.photo)).value == null) _suggestNow();
   }
 
   void _suggestNow() {
@@ -284,7 +284,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _work = _Work.asking;
-      _sentTo = ai.name;
+      _sentTo = {..._sentTo, ai.name};
       _suggestions = null;
       _clearProblems();
     });
@@ -294,6 +294,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
           .read(analyserProvider)
           .aiPhoto(
             ai,
+            await ref.read(jobAiProvider(AiJob.photoDecision).future),
             ImageInput(_photo!),
             ref.read(selectedDayProvider),
             widget.slot,
@@ -319,8 +320,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, ai = ref.watch(activeAiProvider).value;
-    final again = ref.watch(agreeAgainProvider);
+    final l = context.l, ai = ref.watch(jobAiProvider(AiJob.photo)).value;
+    final judge = ref.watch(jobAiProvider(AiJob.photoDecision)).value;
+    final again = ref.watch(agreeAgainProvider(AiJob.photo));
     final photo = _photo, quick = ref.watch(quickMatchProvider);
     final found = _suggestions ?? const <Food>[];
     ref.listen(quickMatchProvider, (_, now) {
@@ -355,7 +357,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             : ai != null
             ? _work == _Work.matching
                   ? l.photoStays
-                  : l.photoGoesTo(ai.name)
+                  : l.photoGoesTo(l.names({ai.name, ?judge?.name}))
             : quick is QuickMatchReady && (photo == null || _busy)
             ? l.photoStays
             : null,
@@ -478,7 +480,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                 icon: AppIcons.sparkle,
                 title: l.photoAi,
                 note: again == null ? l.photoAiNote : l.agreeAgain(again.name),
-                onTap: () => context.push(again?.path ?? '/ai'),
+                onTap: () => context.push(again?.path ?? '/engine'),
               ),
             ],
             // An offer only for people without AI, or when it just failed.

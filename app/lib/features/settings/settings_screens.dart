@@ -29,8 +29,9 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, s = ref.watch(settingsProvider);
-    final ai = ref.watch(activeAiProvider);
-    final again = ref.watch(agreeAgainProvider);
+    final receivers = ref.watch(receiversProvider);
+    final writer = ref.watch(jobAiProvider(AiJob.summary));
+    final again = ref.watch(agreeAgainProvider(null));
     final goal = ref.watch(goalProvider(ref.watch(todayProvider)));
     void change(AppSettings Function(AppSettings) f) =>
         ref.read(settingsProvider.notifier).change(f);
@@ -99,14 +100,16 @@ class SettingsScreen extends ConsumerWidget {
                     : l.perDay(fmt(goal.value!.kcal)),
               ),
               link(
-                ai.value == null
-                    ? AppIcons.sparkle
-                    : vendorSign(ai.value!.setup.vendor),
-                l.aiTitle,
-                again?.path ?? '/ai',
+                AppIcons.engine,
+                l.engineTitle,
+                again?.path ?? '/engine',
                 again != null
                     ? l.agreeAgain(again.name)
-                    : ai.value?.name ?? (ai.hasValue ? l.offlineNow : null),
+                    : switch (receivers.value) {
+                        null => null,
+                        [] => l.offlineNow,
+                        final all => l.names([for (final s in all) s.name]),
+                      },
               ),
             ]),
             SectionTitle(l.summaries),
@@ -114,7 +117,7 @@ class SettingsScreen extends ConsumerWidget {
               toggle(
                 AppIcons.notes,
                 l.aiSummaries,
-                ai.hasValue && ai.value == null
+                writer.hasValue && writer.value == null
                     ? l.aiSummariesOffline
                     : l.aiSummariesNote,
                 value: s.aiSummaries,

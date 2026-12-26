@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
+import 'package:calolens/core/engine.dart';
 import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/features/backup/backup.dart';
@@ -69,6 +70,23 @@ void main() {
     expect(again.meals, 0);
     expect(await DiaryRepository(other).day(day), hasLength(2));
     expect((await other.select(other.bodyMetrics).get()).single.weightKg, 70);
+  });
+
+  test('who does what stays on the phone that has the keys', () async {
+    await SettingsStore(db).save(
+      AppSettings(
+        onboarded: true,
+        language: 'ml-IN',
+        engine: engineOf(AiVendor.sarvam),
+      ),
+    );
+    final file = await BackupService(db).create(_pass);
+    final other = memoryDb();
+    addTearDown(other.close);
+    await BackupService(other).restore(file, _pass);
+    final s = await SettingsStore(other).load();
+    expect(s.language, 'ml-IN');
+    expect(s.engine, isEmpty);
   });
 
   test('a restored meal loses its old words and keeps its photo', () async {

@@ -559,12 +559,6 @@ abstract class AppLocalizations {
   /// **'Needs an AI provider. Tap to choose one.'**
   String get speakNeedsProvider;
 
-  /// No description provided for @speakUnsupported.
-  ///
-  /// In en, this message translates to:
-  /// **'{provider} cannot listen. Choose a provider that can.'**
-  String speakUnsupported(String provider);
-
   /// No description provided for @micDenied.
   ///
   /// In en, this message translates to:
@@ -1135,18 +1129,6 @@ abstract class AppLocalizations {
   /// **'Save goal'**
   String get saveGoal;
 
-  /// No description provided for @aiTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'AI provider'**
-  String get aiTitle;
-
-  /// No description provided for @aiIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'AI finds foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.'**
-  String get aiIntro;
-
   /// No description provided for @inUse.
   ///
   /// In en, this message translates to:
@@ -1174,19 +1156,19 @@ abstract class AppLocalizations {
   /// No description provided for @sarvamNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos, speech and Indian languages'**
+  /// **'Everything, made for Indian languages'**
   String get sarvamNote;
 
   /// No description provided for @openaiNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos and speech'**
+  /// **'Photos and speech, no reading aloud'**
   String get openaiNote;
 
   /// No description provided for @anthropicNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos, no speech'**
+  /// **'Photos and text, no speech'**
   String get anthropicNote;
 
   /// No description provided for @customNote.
@@ -1285,18 +1267,6 @@ abstract class AppLocalizations {
   /// **'Kept only in this phone’s secure storage. Your provider bills you for use.'**
   String get keyStored;
 
-  /// No description provided for @models.
-  ///
-  /// In en, this message translates to:
-  /// **'Models'**
-  String get models;
-
-  /// No description provided for @modelsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Change these only if a model name stops working'**
-  String get modelsHelp;
-
   /// No description provided for @jobPhoto.
   ///
   /// In en, this message translates to:
@@ -1306,19 +1276,19 @@ abstract class AppLocalizations {
   /// No description provided for @jobText.
   ///
   /// In en, this message translates to:
-  /// **'Text'**
+  /// **'Words'**
   String get jobText;
 
   /// No description provided for @jobPhotoDecision.
   ///
   /// In en, this message translates to:
-  /// **'Photo decisions'**
+  /// **'Choices from a photo'**
   String get jobPhotoDecision;
 
   /// No description provided for @jobTextDecision.
   ///
   /// In en, this message translates to:
-  /// **'Text decisions'**
+  /// **'Choices from words'**
   String get jobTextDecision;
 
   /// No description provided for @jobSummary.
@@ -1360,7 +1330,7 @@ abstract class AppLocalizations {
   /// No description provided for @modelNeeded.
   ///
   /// In en, this message translates to:
-  /// **'Enter a model name.'**
+  /// **'This server gave no list. Enter a model name.'**
   String get modelNeeded;
 
   /// No description provided for @keyNeeded.
@@ -1420,7 +1390,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorModel.
   ///
   /// In en, this message translates to:
-  /// **'{provider} does not know the model set in the app. Check the model names.'**
+  /// **'{provider} does not know the model set in the app. Choose another one.'**
   String errorModel(String provider);
 
   /// No description provided for @errorRefused.
@@ -2053,12 +2023,6 @@ abstract class AppLocalizations {
   /// **'Goal {kcal}'**
   String goalOf(String kcal);
 
-  /// No description provided for @aiQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Who finds your foods?'**
-  String get aiQuestion;
-
   /// No description provided for @offlineChoice.
   ///
   /// In en, this message translates to:
@@ -2082,12 +2046,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{provider} is in use'**
   String nowInUse(String provider);
-
-  /// No description provided for @providerSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'{provider} settings'**
-  String providerSettings(String provider);
 
   /// No description provided for @whatItGets.
   ///
@@ -2137,12 +2095,6 @@ abstract class AppLocalizations {
   /// **'Hide the key'**
   String get hideKey;
 
-  /// No description provided for @modelsNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Already chosen for you'**
-  String get modelsNote;
-
   /// No description provided for @modelName.
   ///
   /// In en, this message translates to:
@@ -2152,26 +2104,8 @@ abstract class AppLocalizations {
   /// No description provided for @modelNameHelp.
   ///
   /// In en, this message translates to:
-  /// **'Used for everything except speech'**
+  /// **'Leave it empty to pick from the list of your server'**
   String get modelNameHelp;
-
-  /// No description provided for @otherModels.
-  ///
-  /// In en, this message translates to:
-  /// **'Other models'**
-  String get otherModels;
-
-  /// No description provided for @otherModelsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Only if one job needs its own model'**
-  String get otherModelsHelp;
-
-  /// No description provided for @sameModel.
-  ///
-  /// In en, this message translates to:
-  /// **'Same as above'**
-  String get sameModel;
 
   /// No description provided for @checkAndSave.
   ///
@@ -3502,7 +3436,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiSummariesOffline.
   ///
   /// In en, this message translates to:
-  /// **'Starts when you choose an AI provider'**
+  /// **'Starts when you choose who writes them'**
   String get aiSummariesOffline;
 
   /// No description provided for @foodISeeMostNote.
@@ -3514,7 +3448,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiActivityNote.
   ///
   /// In en, this message translates to:
-  /// **'Every request, and for Sarvam an estimated cost'**
+  /// **'Every request, and for Sarvam AI an estimated cost'**
   String get aiActivityNote;
 
   /// No description provided for @requestsSoFar.
@@ -4170,6 +4104,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo {n} of {count}'**
   String photoOf(int n, int count);
+
+  /// No description provided for @engineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine'**
+  String get engineTitle;
+
+  /// No description provided for @engineQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who does what?'**
+  String get engineQuestion;
+
+  /// No description provided for @engineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'CaloLens has no server and no AI of its own. It works on your account with the providers you pick, and every job can go to a different one.'**
+  String get engineIntro;
+
+  /// No description provided for @readAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and agree'**
+  String get readAgain;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for your keys'**
+  String get setupTitle;
+
+  /// No description provided for @setupBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best results'**
+  String get setupBest;
+
+  /// No description provided for @setupLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get setupLow;
+
+  /// No description provided for @setupOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One company only'**
+  String get setupOne;
+
+  /// No description provided for @setupOneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything goes to the one you choose'**
+  String get setupOneNote;
+
+  /// No description provided for @setupOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {provider}'**
+  String setupOnly(String provider);
+
+  /// No description provided for @setupOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own mix'**
+  String get setupOwn;
+
+  /// No description provided for @setupAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: everything.'**
+  String setupAll(String provider);
+
+  /// No description provided for @setupAllBut.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: everything except {jobs}.'**
+  String setupAllBut(String provider, String jobs);
+
+  /// No description provided for @setupPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {jobs}.'**
+  String setupPart(String provider, String jobs);
+
+  /// No description provided for @setupRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: the rest.'**
+  String setupRest(String provider);
+
+  /// No description provided for @andJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String andJoin(String first, String last);
+
+  /// No description provided for @jobsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every job'**
+  String get jobsTitle;
+
+  /// No description provided for @jobsUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand the meal'**
+  String get jobsUnderstand;
+
+  /// No description provided for @jobsDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the right food and amount'**
+  String get jobsDecide;
+
+  /// No description provided for @jobsTell.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell you about it'**
+  String get jobsTell;
+
+  /// No description provided for @modelBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{model}, {provider}'**
+  String modelBy(String model, String provider);
+
+  /// No description provided for @keysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your keys'**
+  String get keysTitle;
+
+  /// No description provided for @keyReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved'**
+  String get keyReady;
+
+  /// No description provided for @googleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, speech and reading aloud'**
+  String get googleNote;
+
+  /// No description provided for @googleData.
+  ///
+  /// In en, this message translates to:
+  /// **'Google’s terms say this service is for professional or business use, not for consumers, and for adults only. With a free key, Google may use your photos and words to improve its products, and people may read them. With billing switched on it does not. In the EEA, Switzerland and the UK you need billing. Read the terms before you agree.'**
+  String get googleData;
+
+  /// No description provided for @readTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the terms'**
+  String get readTerms;
+
+  /// No description provided for @whichKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Which key should I get?'**
+  String get whichKey;
+
+  /// No description provided for @whichKeySarvam.
+  ///
+  /// In en, this message translates to:
+  /// **'One key: Sarvam AI does every job and is made for Indian languages. It is the only provider we have tried with real meals.'**
+  String get whichKeySarvam;
+
+  /// No description provided for @whichKeyGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'One key: Google does every job too and has a free tier. With a free key, Google may use what you send and people may read it.'**
+  String get whichKeyGoogle;
+
+  /// No description provided for @whichKeyTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two keys: Sarvam AI and Google. Google looks at the photos, Sarvam AI does the rest.'**
+  String get whichKeyTwo;
+
+  /// No description provided for @whichKeyOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI has no reading aloud here, and Anthropic has no speech at all. Both work best beside Sarvam AI or Google.'**
+  String get whichKeyOthers;
+
+  /// No description provided for @whichKeyHonest.
+  ///
+  /// In en, this message translates to:
+  /// **'This advice comes from what the providers say about their models and from our own checks of Sarvam AI. We have not compared photos between providers.'**
+  String get whichKeyHonest;
+
+  /// No description provided for @howTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How CaloLens works'**
+  String get howTitle;
+
+  /// No description provided for @howNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From a photo to a number, step by step'**
+  String get howNote;
+
+  /// No description provided for @jobPhotoAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at your photo and names every food and its amount.'**
+  String get jobPhotoAbout;
+
+  /// No description provided for @jobTextAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads what you typed or said and names the foods. It also estimates a food that is not in the food table.'**
+  String get jobTextAbout;
+
+  /// No description provided for @jobPhotoDecisionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at the photo again and answers short questions. Which food of the table is it? How much? How much oil? When it is not sure, the app asks you.'**
+  String get jobPhotoDecisionAbout;
+
+  /// No description provided for @jobTextDecisionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads your words again and answers short questions. Which food of the table is it? How much oil? When it is not sure, the app asks you.'**
+  String get jobTextDecisionAbout;
+
+  /// No description provided for @jobSummaryAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes a few sentences about a saved meal, only from numbers you confirmed.'**
+  String get jobSummaryAbout;
+
+  /// No description provided for @jobSpeechAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes down what you say.'**
+  String get jobSpeechAbout;
+
+  /// No description provided for @jobVoiceAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads the summary to you.'**
+  String get jobVoiceAbout;
+
+  /// No description provided for @jobPhotoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'You pick the foods, or Quick match suggests them'**
+  String get jobPhotoOff;
+
+  /// No description provided for @jobTextOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple rules on this phone find the foods'**
+  String get jobTextOff;
+
+  /// No description provided for @jobDecisionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple rules choose, and the app asks you more'**
+  String get jobDecisionOff;
+
+  /// No description provided for @jobSummaryOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The app writes one plain line'**
+  String get jobSummaryOff;
+
+  /// No description provided for @jobSpeechOff.
+  ///
+  /// In en, this message translates to:
+  /// **'You type instead'**
+  String get jobSpeechOff;
+
+  /// No description provided for @jobVoiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading aloud'**
+  String get jobVoiceOff;
+
+  /// No description provided for @jobIsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{job}: off'**
+  String jobIsOff(String job);
+
+  /// No description provided for @jobNowBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{job}: {model}'**
+  String jobNowBy(String job, String model);
+
+  /// No description provided for @withoutAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Without AI'**
+  String get withoutAi;
+
+  /// No description provided for @moreProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'More providers'**
+  String get moreProviders;
+
+  /// No description provided for @addKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your key'**
+  String get addKey;
+
+  /// No description provided for @addServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add its address'**
+  String get addServer;
+
+  /// No description provided for @suggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get suggested;
+
+  /// No description provided for @freeTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Free tier'**
+  String get freeTier;
+
+  /// No description provided for @traitStrongest.
+  ///
+  /// In en, this message translates to:
+  /// **'The most able, slower and dearer'**
+  String get traitStrongest;
+
+  /// No description provided for @traitBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'A good balance'**
+  String get traitBalanced;
+
+  /// No description provided for @traitFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast, at a low price'**
+  String get traitFast;
+
+  /// No description provided for @traitDecides.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for choices, says how sure it is'**
+  String get traitDecides;
+
+  /// No description provided for @traitIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for Indian languages'**
+  String get traitIndian;
+
+  /// No description provided for @priceTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{input} in, {output} out'**
+  String priceTokens(String input, String output);
+
+  /// No description provided for @priceTokensIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{input} in, answers free'**
+  String priceTokensIn(String input);
+
+  /// No description provided for @priceMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a minute'**
+  String priceMinute(String price);
+
+  /// No description provided for @priceCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} for 1,000 letters'**
+  String priceCharacters(String price);
+
+  /// No description provided for @priceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'List prices from December 2026, before tax. Your provider’s own page has the price of today.'**
+  String get priceNote;
+
+  /// No description provided for @openaiNoVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI closes its models for reading aloud on 6 January 2027, so CaloLens does not offer them.'**
+  String get openaiNoVoice;
+
+  /// No description provided for @cannotDo.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} has no model for this.'**
+  String cannotDo(String provider);
+
+  /// No description provided for @otherModelsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'More from {provider}'**
+  String otherModelsOf(String provider);
+
+  /// No description provided for @modelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 model} other{{n} models}}'**
+  String modelCount(int n);
+
+  /// No description provided for @otherModelsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On your provider’s list today. Nobody has tried these with CaloLens.'**
+  String get otherModelsNote;
+
+  /// No description provided for @loadingModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up the models of today'**
+  String get loadingModels;
+
+  /// No description provided for @listNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s list did not load. These are the models this version knows.'**
+  String get listNotLoaded;
+
+  /// No description provided for @serverNoList.
+  ///
+  /// In en, this message translates to:
+  /// **'This server gave no list of its models.'**
+  String get serverNoList;
+
+  /// No description provided for @modelGone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer on the provider’s list. Choose another one.'**
+  String get modelGone;
+
+  /// No description provided for @modelNameServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly as your server calls it'**
+  String get modelNameServer;
+
+  /// No description provided for @useIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get useIt;
+
+  /// No description provided for @pickMainModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Which model?'**
+  String get pickMainModel;
+
+  /// No description provided for @speakNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody turns speech into text yet. Choose who does it.'**
+  String get speakNotSet;
+
+  /// No description provided for @placePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On this phone'**
+  String get placePhone;
+
+  /// No description provided for @placeProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to a provider'**
+  String get placeProvider;
+
+  /// No description provided for @placeYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get placeYou;
+
+  /// No description provided for @mapTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Food table'**
+  String get mapTable;
+
+  /// No description provided for @mapMaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Maths'**
+  String get mapMaths;
+
+  /// No description provided for @mapDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get mapDiary;
+
+  /// No description provided for @mapPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get mapPhoto;
+
+  /// No description provided for @mapVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get mapVoice;
+
+  /// No description provided for @mapWordsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get mapWordsIn;
+
+  /// No description provided for @mapWords.
+  ///
+  /// In en, this message translates to:
+  /// **'A drawing. You give a photo, your voice or words to the phone. The food table, the maths and the diary are on the phone. It asks {providers} for help and gets words back.'**
+  String mapWords(String providers);
+
+  /// No description provided for @mapWordsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'A drawing. You give a photo, your voice or words to the phone. The food table, the maths and the diary are on the phone. Nothing leaves it.'**
+  String get mapWordsOffline;
+
+  /// No description provided for @mapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Out go a photo, your voice or words. Back come names, choices and sentences, but no calories. Those are worked out on the phone.'**
+  String get mapNote;
+
+  /// No description provided for @mapNoteOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing leaves the phone now. With a key, a provider would stand below it.'**
+  String get mapNoteOffline;
+
+  /// No description provided for @howHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'AI names the food. The phone counts.'**
+  String get howHeadline;
+
+  /// No description provided for @howIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it only for names and choices, and looks the numbers up in a food table.'**
+  String get howIntro;
+
+  /// No description provided for @howSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'One meal, step by step'**
+  String get howSteps;
+
+  /// No description provided for @jobIs.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {who}'**
+  String jobIs(String what, String who);
+
+  /// No description provided for @how1.
+  ///
+  /// In en, this message translates to:
+  /// **'You show the meal'**
+  String get how1;
+
+  /// No description provided for @how1Note.
+  ///
+  /// In en, this message translates to:
+  /// **'With a photo, your voice or a few words.'**
+  String get how1Note;
+
+  /// No description provided for @how1Photo.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone makes the photo smaller and takes out the place where it was taken.'**
+  String get how1Photo;
+
+  /// No description provided for @how1Voice.
+  ///
+  /// In en, this message translates to:
+  /// **'A recording is at most 30 seconds long and is deleted from the phone right after it was sent.'**
+  String get how1Voice;
+
+  /// No description provided for @how1Other.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, a barcode and your recent foods need no AI at all.'**
+  String get how1Other;
+
+  /// No description provided for @how2.
+  ///
+  /// In en, this message translates to:
+  /// **'The foods get names'**
+  String get how2;
+
+  /// No description provided for @how2Note.
+  ///
+  /// In en, this message translates to:
+  /// **'AI looks at the meal and says, for example, “dal tadka, 1 katori”.'**
+  String get how2Note;
+
+  /// No description provided for @how2More.
+  ///
+  /// In en, this message translates to:
+  /// **'It gets the photo or the words, the meal of the day and the cuisines you chose. It answers with names, amounts and how the food was cooked.'**
+  String get how2More;
+
+  /// No description provided for @how3.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone looks them up'**
+  String get how3;
+
+  /// No description provided for @how3Note.
+  ///
+  /// In en, this message translates to:
+  /// **'In a table of more than 13,000 foods that is part of the app.'**
+  String get how3Note;
+
+  /// No description provided for @how3More.
+  ///
+  /// In en, this message translates to:
+  /// **'Most come from the food data of the US Department of Agriculture. The Indian dishes are our own recipes, worked out from the same data and not yet checked by weighing.'**
+  String get how3More;
+
+  /// No description provided for @how3Names.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes are found by their names in several Indian languages too, and without an internet connection.'**
+  String get how3Names;
+
+  /// No description provided for @how4.
+  ///
+  /// In en, this message translates to:
+  /// **'The best match is picked'**
+  String get how4;
+
+  /// No description provided for @how4Note.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it dal tadka or dal makhani? One katori or two? AI chooses.'**
+  String get how4Note;
+
+  /// No description provided for @how4More.
+  ///
+  /// In en, this message translates to:
+  /// **'It can only choose between foods of the table, amounts and four levels of oil. Together with each choice it says how sure it is.'**
+  String get how4More;
+
+  /// No description provided for @how4Judge.
+  ///
+  /// In en, this message translates to:
+  /// **'Models made for choices give a real chance. Any other model only guesses how sure it is, so the app then asks you more often.'**
+  String get how4Judge;
+
+  /// No description provided for @how5.
+  ///
+  /// In en, this message translates to:
+  /// **'You answer the rest'**
+  String get how5;
+
+  /// No description provided for @how5Note.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatever is not sure becomes a short question.'**
+  String get how5Note;
+
+  /// No description provided for @how5More.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change every food and every amount before you save. Nothing is saved until you do.'**
+  String get how5More;
+
+  /// No description provided for @how6.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone does the maths'**
+  String get how6;
+
+  /// No description provided for @how6Note.
+  ///
+  /// In en, this message translates to:
+  /// **'The weight times what 100 g of the food has.'**
+  String get how6Note;
+
+  /// No description provided for @how6Hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You have hidden numbers, so no example is shown here.'**
+  String get how6Hidden;
+
+  /// No description provided for @how6Sum.
+  ///
+  /// In en, this message translates to:
+  /// **'{portion} of {food}, with {per100} kcal in 100 g, makes {kcal} kcal.'**
+  String how6Sum(String portion, String food, String per100, String kcal);
+
+  /// No description provided for @how6Oil.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil and ghee change the most and are the hardest to see. The same dal with:'**
+  String get how6Oil;
+
+  /// No description provided for @how7.
+  ///
+  /// In en, this message translates to:
+  /// **'The diary keeps it'**
+  String get how7;
+
+  /// No description provided for @how7Note.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted, and only on this phone.'**
+  String get how7Note;
+
+  /// No description provided for @how7More.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.'**
+  String get how7More;
+
+  /// No description provided for @how8.
+  ///
+  /// In en, this message translates to:
+  /// **'You get a summary'**
+  String get how8;
+
+  /// No description provided for @how8Note.
+  ///
+  /// In en, this message translates to:
+  /// **'A few sentences in your language, and a voice to read them.'**
+  String get how8Note;
+
+  /// No description provided for @how8More.
+  ///
+  /// In en, this message translates to:
+  /// **'It gets only the numbers you confirmed. When its text has another number or another language, the app throws it away and writes a plain line itself.'**
+  String get how8More;
+
+  /// No description provided for @howLeaves.
+  ///
+  /// In en, this message translates to:
+  /// **'What leaves the phone'**
+  String get howLeaves;
+
+  /// No description provided for @leavesPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'A meal photo'**
+  String get leavesPhoto;
+
+  /// No description provided for @leavesVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice'**
+  String get leavesVoice;
+
+  /// No description provided for @leavesWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Your words'**
+  String get leavesWords;
+
+  /// No description provided for @leavesNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'A meal’s numbers and your goal, for the summary'**
+  String get leavesNumbers;
+
+  /// No description provided for @leavesNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'stays here'**
+  String get leavesNobody;
+
+  /// No description provided for @howLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'What it cannot do'**
+  String get howLimits;
+
+  /// No description provided for @howLimit1.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo does not show oil, sugar or what lies underneath. That is why the app asks.'**
+  String get howLimit1;
+
+  /// No description provided for @howLimit2.
+  ///
+  /// In en, this message translates to:
+  /// **'A home dish is never exactly the one in the table. Weigh a food once and save it as your own to be closer.'**
+  String get howLimit2;
+
+  /// No description provided for @howLimit3.
+  ///
+  /// In en, this message translates to:
+  /// **'AI can name a food wrong and sound sure. Look at the names before you save.'**
+  String get howLimit3;
+
+  /// No description provided for @sureWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {share} percent sure, the app asks you. Above that it chooses by itself, and you can still change it.'**
+  String sureWords(int share);
+
+  /// No description provided for @sureBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than {share}% sure: you are asked'**
+  String sureBelow(int share);
+
+  /// No description provided for @sureAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'{share}% or more: chosen for you'**
+  String sureAbove(int share);
+
+  /// No description provided for @priceNoteTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'“In” and “out” are for a million tokens, which are pieces of words or of a photo.'**
+  String get priceNoteTokens;
 }
 
 class _AppLocalizationsDelegate

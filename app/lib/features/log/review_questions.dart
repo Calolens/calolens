@@ -777,7 +777,7 @@ class _MatchState extends ConsumerState<_Match> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, ai = ref.watch(activeAiProvider).value;
+    final l = context.l, ai = ref.watch(jobAiProvider(AiJob.text)).value;
     return _Note(
       widget.item,
       _Ask.match,
@@ -813,7 +813,7 @@ class _MatchState extends ConsumerState<_Match> {
                 l.openAiSettings,
                 icon: AppIcons.settings,
                 onTap: () async {
-                  await context.push('/ai');
+                  await context.push('/engine');
                   if (mounted) setState(() => _error = null);
                 },
               ),

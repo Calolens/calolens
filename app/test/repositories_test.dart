@@ -1,5 +1,8 @@
+import 'package:ai_core/ai_core.dart';
+
 import 'dart:io';
 
+import 'package:calolens/core/engine.dart';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
@@ -396,23 +399,43 @@ void main() {
   });
 
   test('settings survive a round trip', () async {
+    const google = EnginePart(AiVendor.google, 'gemini-helium');
     final store = SettingsStore(db);
     expect((await store.load()).onboarded, isFalse);
     await store.save(
-      const AppSettings(
+      AppSettings(
         onboarded: true,
-        providerId: 'sarvam',
+        engine: engineOf(AiVendor.sarvam)
+            .withPart(AiJob.voice, null)
+            .withPart(AiJob.photo, google),
         hideNumbers: true,
         language: 'ml-IN',
-        cuisines: {'kerala', 'south_indian'},
+        cuisines: const {'kerala', 'south_indian'},
       ),
     );
     final s = await store.load();
-    expect(s.providerId, 'sarvam');
+    expect(s.engine[AiJob.photo], google);
+    expect(s.engine[AiJob.text], const EnginePart(AiVendor.sarvam, 'gemma4'));
+    // Switched off is not the same as never given to anyone.
+    expect(s.engine.containsKey(AiJob.voice), isTrue);
+    expect(s.engine[AiJob.voice], isNull);
     expect(s.hideNumbers, isTrue);
     expect(s.cuisines, {'kerala', 'south_indian'});
-    await store.save(s.copyWith(providerId: () => null));
-    expect((await store.load()).providerId, isNull);
+    await store.save(s.copyWith(engine: const {}));
+    expect((await store.load()).engine, isEmpty);
+  });
+
+  test('the one provider of an older version gets every job it did', () async {
+    final store = SettingsStore(db);
+    await store.save(const AppSettings(onboarded: true));
+    await db.customStatement("DELETE FROM settings WHERE key = 'engine'");
+    await db.customStatement(
+      "INSERT INTO settings (key, value) VALUES ('provider', 'sarvam')",
+    );
+    expect((await store.load()).engine, engineOf(AiVendor.sarvam));
+    // Once it is saved, the old value no longer counts.
+    await store.save((await store.load()).copyWith(engine: const {}));
+    expect((await store.load()).engine, isEmpty);
   });
 
   group('opening the diary', () {

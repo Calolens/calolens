@@ -94,7 +94,7 @@ class Summaries {
     final settings = _ref.read(settingsProvider);
     final hide = settings.hideNumbers;
     final plain = templateSummary(l, meal, hideNumbers: hide);
-    final ai = await _ref.read(activeAiProvider.future);
+    final ai = await _ref.read(jobAiProvider(AiJob.summary).future);
     if (ai == null || !settings.aiSummaries) {
       return MealSummary(plain, byAi: false);
     }
@@ -134,7 +134,7 @@ class Summaries {
 
   /// Audio for [text], or null when the provider cannot speak.
   Future<Uint8List?> speak(String text, {required bool byAi}) async {
-    final ai = await _ref.read(activeAiProvider.future);
+    final ai = await _ref.read(jobAiProvider(AiJob.voice).future);
     final speaker = ai?.provider.speaker;
     if (ai == null || speaker == null) return null;
     final (r, _) = await _ref
@@ -147,9 +147,11 @@ class Summaries {
             text,
             byAi ? _ref.read(settingsProvider).language : 'en-IN',
           ),
-          cost: ai.setup.vendor == AiVendor.sarvam
-              ? voiceCost(text.length)
-              : null,
+          cost: voiceCost(
+            ai.setup.vendor,
+            ai.setup.models[AiJob.voice]!,
+            text.length,
+          ),
         );
     return r.value;
   }

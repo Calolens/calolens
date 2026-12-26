@@ -24,9 +24,12 @@ Download the APK from [Releases](../../releases). `arm64` suits almost all phone
 
 You use your own key, and the app talks to the provider directly. The provider bills you.
 
+The **Engine** page in Settings gives each job to a provider and a model: reading a photo, understanding words, choosing the right food and amount, writing the summary, turning speech into text and reading aloud. Several providers can work together. The page suggests a setup for the keys you have, and *How CaloLens works* explains each step with drawings.
+
 | Provider | Photo | Text | Voice | Read aloud |
 | - | - | - | - | - |
 | Sarvam AI (suggested) | Yes | Yes | Yes | Yes |
+| Google (Gemini API) | Yes | Yes | Yes | Yes |
 | OpenAI | Yes | Yes | Yes | No |
 | Anthropic | Yes | Yes | No | No |
 | Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | With a speech model | No |
@@ -34,6 +37,8 @@ You use your own key, and the app talks to the provider directly. The provider b
 Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The key stays in the phone's secure storage. The privacy screen lists each call, and for Sarvam an estimated cost.
 
 Only the Sarvam connection was tested with a real key. The others are tested against their documented formats.
+
+**About Google:** its [terms](https://ai.google.dev/gemini-api/terms) say that the Gemini API is for professional or business purposes, not for consumer use. With a free key, Google may use what you send to improve its products, and people may read it. The app says so before you agree.
 
 ## Limits of this version
 
@@ -68,7 +73,7 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - Our recipes: CC0 1.0
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk) typeface: SIL Open Font License 1.1
 - Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence. Four food icons from [Lucide](https://lucide.dev): ISC licence
-- The logos of Sarvam AI, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawings of the last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
+- The logos of Sarvam AI, Google, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawing for Google is from Phosphor Icons. The last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

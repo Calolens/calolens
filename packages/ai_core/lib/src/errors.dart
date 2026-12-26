@@ -49,7 +49,11 @@ class AiException implements Exception {
     }
     final status = error.response?.statusCode;
     if (status != null) {
-      return AiException(kindForStatus(status), _message(error.response?.data));
+      final data = error.response?.data;
+      return AiException(
+        _declined(data) ? AiErrorKind.refused : kindForStatus(status),
+        _message(data),
+      );
     }
     return AiException(switch (error.type) {
       DioExceptionType.connectionTimeout ||
@@ -60,6 +64,27 @@ class AiException implements Exception {
       _ when error.error is FormatException => AiErrorKind.badResponse,
       _ => AiErrorKind.network,
     });
+  }
+
+  /// A reply that says itself that it failed.
+  factory AiException.fromReply(Object? data) => AiException(
+    _declined(data) ? AiErrorKind.refused : AiErrorKind.badResponse,
+    _message(data),
+  );
+
+  /// Google's codes for an answer that its safety rules stopped.
+  static bool _declined(Object? data) {
+    final error = data is Map ? data['error'] : null;
+    return error is Map &&
+        const {
+          'safety',
+          'recitation',
+          'language',
+          'prohibited_content',
+          'spii',
+          'blocklist',
+          'content_blocked',
+        }.contains(error['code']);
   }
 
   static AiErrorKind kindForStatus(int status) => switch (status) {

@@ -46,8 +46,11 @@ class MealAnalyser {
     ], heardText: text);
   }
 
+  /// [ai] names the foods and [judge] answers the questions about them. Without
+  /// a judge, fixed rules pick and the user is asked.
   Future<MealDraft> aiText(
     ActiveAi ai,
+    ActiveAi? judge,
     String text,
     DateTime day,
     MealSlot slot, {
@@ -60,6 +63,7 @@ class MealAnalyser {
     );
     return _finish(
       ai,
+      judge,
       r.value,
       runId,
       day,
@@ -71,6 +75,7 @@ class MealAnalyser {
 
   Future<MealDraft> aiPhoto(
     ActiveAi ai,
+    ActiveAi? judge,
     ImageInput photo,
     DateTime day,
     MealSlot slot, {
@@ -83,6 +88,7 @@ class MealAnalyser {
     );
     return _finish(
       ai,
+      judge,
       r.value,
       runId,
       day,
@@ -101,6 +107,7 @@ class MealAnalyser {
 
   Future<MealDraft> _finish(
     ActiveAi ai,
+    ActiveAi? judge,
     MealItems found,
     String runId,
     DateTime day,
@@ -121,12 +128,12 @@ class MealAnalyser {
         ),
     ];
     var answers = const <String, Decision>{}, failed = false;
-    if (questions.isNotEmpty) {
+    if (questions.isNotEmpty && judge != null) {
       try {
         final (r, _) = await _log.run(
-          ai.provider.id,
+          judge.provider.id,
           'decide',
-          () => ai.provider.decide(
+          () => judge.provider.decide(
             _state(items, heardText, note),
             questions,
             image: photo,
@@ -154,7 +161,7 @@ class MealAnalyser {
       note: note,
       photo: photo,
       aiRunId: runId,
-      sentTo: ai.name,
+      sentTo: {ai.name, if (questions.isNotEmpty) ?judge?.name},
       decisionsFailed: failed,
     );
   }
@@ -208,7 +215,7 @@ class MealAnalyser {
     String? note,
     ImageInput? photo,
     String? aiRunId,
-    String? sentTo,
+    Set<String> sentTo = const {},
     bool decisionsFailed = false,
   }) {
     final e = MealDraft.empty(day, slot);

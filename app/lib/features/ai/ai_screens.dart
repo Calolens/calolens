@@ -14,96 +14,13 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
-import '../../widgets/controls.dart';
 import '../../widgets/not_opened.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/pill_label.dart';
-
-/// Pick who finds foods, or keep everything on this phone. A provider that is
-/// already set up is chosen with one tap, any other opens its setup.
-class AiProvidersScreen extends ConsumerWidget {
-  const AiProvidersScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    final saved = ref.watch(providerSetupsProvider), setups = saved.value;
-    if (setups == null && saved.hasError) {
-      return _notOpened(context, ref, l.aiTitle);
-    }
-    final chosen = AiVendor.parse(
-      ref.watch(settingsProvider.select((s) => s.providerId)),
-    );
-    final active = (setups?[chosen]?.ready ?? false) ? chosen : null;
-    final again = ref.watch(agreeAgainProvider);
-
-    void use(AiVendor? v) {
-      if (v == active && v == chosen) return;
-      final settings = ref.read(settingsProvider.notifier);
-      Feel.select();
-      settings.change((s) => s.copyWith(providerId: () => v?.name));
-      showMessage(
-        context,
-        v == null ? l.aiOff : l.nowInUse(vendorName(l, v)),
-        action: MessageAction(
-          label: l.undo,
-          onPressed: () => settings.change(
-            (s) => s.copyWith(providerId: () => chosen?.name),
-          ),
-        ),
-      );
-    }
-
-    return AppPage(
-      title: l.aiTitle,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(l.aiQuestion, style: context.text.headlineLarge),
-        ),
-        const SizedBox(height: Gap.x13),
-        Text(
-          l.aiIntro,
-          style: context.text.bodyMedium?.copyWith(color: Hue.ash),
-        ),
-        const SizedBox(height: Gap.x26),
-        if (setups != null) ...[
-          _Choice(
-            icon: AppIcons.phone,
-            title: l.offlineChoice,
-            note: l.offlineChoiceNote,
-            chosen: active == null,
-            onTap: () => use(null),
-          ),
-          const SizedBox(height: Gap.x26),
-          for (final v in AiVendor.values)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Gap.x7),
-              child: _Choice(
-                icon: vendorSign(v),
-                title: vendorName(l, v),
-                note: v == chosen && again != null
-                    ? l.agreeAgain(again.name)
-                    : vendorNote(l, v),
-                chosen: v == active,
-                opens: !setups[v]!.ready,
-                // The one in use has nothing left to choose, so it opens.
-                onTap: setups[v]!.ready && v != active
-                    ? () => use(v)
-                    : () => context.push('/ai/${v.name}'),
-                onSettings: setups[v]!.ready
-                    ? () => context.push('/ai/${v.name}')
-                    : null,
-                settingsLabel: l.providerSettings(vendorName(l, v)),
-              ),
-            ),
-        ],
-      ],
-    );
-  }
-}
+import '../engine/engine_text.dart';
 
 /// Stands in for a page whose saved setups could not be read.
 Widget _notOpened(BuildContext context, WidgetRef ref, String title) =>
@@ -112,143 +29,6 @@ Widget _notOpened(BuildContext context, WidgetRef ref, String title) =>
       problem: context.l.aiNotOpened,
       retry: () => ref.refresh(providerSetupsProvider.future),
     );
-
-/// One of the answers. The chosen one is white with a border, a check and the
-/// words "In use".
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.icon,
-    required this.title,
-    required this.note,
-    required this.chosen,
-    required this.onTap,
-    this.opens = false,
-    this.onSettings,
-    this.settingsLabel = '',
-  });
-
-  final IconData icon;
-  final String title;
-  final String note;
-  final bool chosen;
-  final VoidCallback onTap;
-
-  /// A tap opens a page in place of choosing at once.
-  final bool opens;
-
-  /// Null while there is nothing to change.
-  final VoidCallback? onSettings;
-  final String settingsLabel;
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    children: [
-      MergeSemantics(
-        child: Semantics(
-          button: true,
-          selected: chosen,
-          child: Pressable(
-            color: chosen ? Hue.white : Hue.bone,
-            shape: RoundedRectangleBorder(
-              borderRadius: Radii.card,
-              side: BorderSide(color: chosen ? Hue.carbon : Hue.bone),
-            ),
-            scale: 0.985,
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(Gap.x18),
-              child: Row(
-                spacing: Gap.x13,
-                children: [
-                  _Logo(icon, chosen: chosen),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: Gap.x4,
-                      children: [
-                        Wrap(
-                          spacing: Gap.x9,
-                          runSpacing: Gap.x4,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Text(title, style: context.text.titleMedium),
-                            if (chosen) Tag(context.l.inUse, color: Hue.bone),
-                          ],
-                        ),
-                        Text(note, style: context.text.bodySmall),
-                      ],
-                    ),
-                  ),
-                  if (onSettings != null)
-                    // Under the button.
-                    const SizedBox(width: Gap.x35)
-                  else if (opens)
-                    const Icon(AppIcons.chevronRight, size: 18),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-      if (onSettings != null)
-        Positioned(
-          top: 0,
-          bottom: 0,
-          right: Gap.x7,
-          child: Center(
-            child: CircleButton(
-              icon: AppIcons.tune,
-              label: settingsLabel,
-              bare: true,
-              onTap: onSettings,
-            ),
-          ),
-        ),
-    ],
-  );
-}
-
-/// Who reads the meals, on a white circle. The one in use gets a small check.
-class _Logo extends StatelessWidget {
-  const _Logo(this.icon, {required this.chosen});
-
-  final IconData icon;
-  final bool chosen;
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    clipBehavior: Clip.none,
-    children: [
-      Container(
-        width: Gap.x42,
-        height: Gap.x42,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Hue.white,
-          border: Border.fromBorderSide(hairline),
-        ),
-        child: Icon(icon),
-      ),
-      Positioned(
-        right: -Gap.x4,
-        bottom: -Gap.x4,
-        child: AnimatedScale(
-          scale: chosen ? 1 : 0,
-          duration: Motion.of(context, Motion.quick),
-          child: Container(
-            width: Gap.x18,
-            height: Gap.x18,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Hue.carbon,
-            ),
-            child: const Icon(AppIcons.check, size: 12, color: Hue.white),
-          ),
-        ),
-      ),
-    ],
-  );
-}
 
 /// An empty circle, or a check on black.
 class _CheckMark extends StatelessWidget {
@@ -270,28 +50,24 @@ class _CheckMark extends StatelessWidget {
   );
 }
 
-String vendorName(AppLocalizations l, AiVendor v) =>
-    v == AiVendor.custom ? l.customServer : v.label;
-
-String vendorNote(AppLocalizations l, AiVendor v) => switch (v) {
-  AiVendor.sarvam => l.sarvamNote,
-  AiVendor.openai => l.openaiNote,
-  AiVendor.anthropic => l.anthropicNote,
-  AiVendor.custom => l.customNote,
-};
-
 String _dataNote(AppLocalizations l, AiVendor v) => switch (v) {
   AiVendor.sarvam => l.sarvamData,
+  AiVendor.google => l.googleData,
   AiVendor.openai => l.openaiData,
   AiVendor.anthropic => l.anthropicData,
   AiVendor.custom => l.customData,
 };
 
-/// The provider's own pages about keys and data use.
+/// The provider's own pages about keys and data use. Google keeps the part
+/// about data in the terms of its API.
 const _links = {
   AiVendor.sarvam: (
     'https://dashboard.sarvam.ai',
     'https://www.sarvam.ai/privacy-policy',
+  ),
+  AiVendor.google: (
+    'https://aistudio.google.com/apikey',
+    'https://ai.google.dev/gemini-api/terms',
   ),
   AiVendor.openai: (
     'https://platform.openai.com/api-keys',
@@ -305,14 +81,9 @@ const _links = {
 
 /// A setup as it was left, for undo. It stays in memory, because it can hold
 /// a key.
-typedef _Left = ({
-  List<String> words,
-  bool adult,
-  bool agreed,
-  bool showModels,
-});
+typedef _Left = ({List<String> words, bool adult, bool agreed});
 
-/// Consent, key and models for one provider.
+/// Consent and key for one provider. The engine says which model does what.
 class AiProviderScreen extends ConsumerStatefulWidget {
   const AiProviderScreen(this.vendor, {super.key});
 
@@ -326,10 +97,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   final _key = TextEditingController(), _keyFocus = FocusNode();
   final _url = TextEditingController(), _urlFocus = FocusNode();
   final _modelFocus = FocusNode();
-  final _models = {for (final j in AiJob.values) j: TextEditingController()};
+  final _model = TextEditingController();
   bool _agreed = false, _adult = false, _loaded = false;
   bool _busy = false, _removing = false;
-  bool _showKey = false, _showModels = false;
+  bool _showKey = false;
 
   /// Why the last try failed, when no field can put it right.
   String? _problem;
@@ -358,15 +129,9 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   /// The name in a sentence: "Your server" for a server of the user.
   String _name(AppLocalizations l) => _custom ? l.yourServer : _v.label;
 
-  /// The jobs in the "Models" row. A server of the user has one main model,
-  /// which stands above it.
-  Iterable<AiJob> get _jobs => _custom
-      ? AiJob.values.where((j) => j != AiJob.voice && j != AiJob.photo)
-      : _v.defaultModels.keys;
-
   @override
   void dispose() {
-    for (final c in [_key, _url, ..._models.values]) {
+    for (final c in [_key, _url, _model]) {
       c.dispose();
     }
     for (final f in [_keyFocus, _urlFocus, _modelFocus]) {
@@ -380,12 +145,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     _loaded = true;
     _url.text = s.baseUrl ?? '';
     _agreed = _adult = s.consented;
-    for (final e in s.models.entries) {
-      // A copy of the main model stays empty, so that it follows a change.
-      final copy =
-          _custom && e.key != AiJob.photo && e.value == s.models[AiJob.photo];
-      _models[e.key]!.text = copy ? '' : e.value;
-    }
+    if (_custom) _model.text = s.mainModel ?? '';
     _stored = _words;
     // Undo after leaving opens the page again with what was typed.
     if (GoRouterState.of(context).extra case final _Left left) {
@@ -394,11 +154,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       }
       _adult = left.adult;
       _agreed = left.agreed;
-      _showModels = left.showModels;
     }
   }
 
-  List<TextEditingController> get _fields => [_url, _key, ..._models.values];
+  List<TextEditingController> get _fields => [_url, _key, _model];
   List<String> get _words => [for (final c in _fields) c.text.trim()];
 
   /// Leaving never asks. The way back is in the message.
@@ -414,12 +173,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   VoidCallback _wayBack(String text, String label) {
     final router = GoRouter.of(context), navigator = Navigator.of(context);
     final page = '/ai/${_v.name}';
-    final _Left left = (
-      words: _words,
-      adult: _adult,
-      agreed: _agreed,
-      showModels: _showModels,
-    );
+    final _Left left = (words: _words, adult: _adult, agreed: _agreed);
     return () {
       if (!navigator.mounted) return;
       showMessage(
@@ -448,9 +202,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     if (u == null || u.scheme != 'https' || u.host.isEmpty) {
       return (_urlFocus, l.httpsNeeded);
     }
-    return _models[AiJob.photo]!.text.trim().isEmpty
-        ? (_modelFocus, l.modelNeeded)
-        : null;
+    return null;
   }
 
   Future<void> _use(ProviderSetup old) async {
@@ -466,15 +218,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     }
     FocusManager.instance.primaryFocus?.unfocus();
     final key = _key.text.trim(), url = _custom ? _url.text.trim() : null;
-    final main = _models[AiJob.photo]!.text.trim();
-    final models = {
-      for (final j in {if (_custom) AiJob.photo, ..._jobs})
-        if (_models[j]!.text.trim().isNotEmpty)
-          j: _models[j]!.text.trim()
-        // One model name is enough for every job except speech.
-        else if (_custom && j != AiJob.speech)
-          j: main,
-    };
+    var main = _custom ? _model.text.trim() : null;
     final router = GoRouter.of(context), navigator = Navigator.of(context);
     final offer = _wayBack(l.setupNotSaved(name), l.openAgain);
     // The saved key can come after the page is gone.
@@ -484,11 +228,25 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       final used = key.isNotEmpty
           ? key
           : await ref.read(secretsProvider).read(apiKeyName(_v.name));
-      await buildProvider(
-        ProviderSetup(vendor: _v, hasKey: true, models: models, baseUrl: url),
+      final provider = buildProvider(
+        ProviderSetup(
+          vendor: _v,
+          hasKey: true,
+          models: _v.defaultModels,
+          baseUrl: url,
+        ),
         used,
         adapter: adapter,
-      ).checkKey();
+      );
+      await provider.checkKey();
+      if (main != null && main.isEmpty) {
+        final all = await provider.listModels();
+        if (leftPage(this)) return;
+        if (all.isEmpty) return _fail(l, l.modelNeeded, _modelFocus);
+        main = all.length == 1 ? all.single.id : await _pickMain(all);
+        if (main == null) return mounted ? setState(() => _busy = false) : null;
+        _model.text = main;
+      }
     } on Exception catch (e) {
       if (!leftPage(this)) _refuse(e, l, name, old);
       return;
@@ -505,10 +263,12 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             _v,
             apiKey: key.isEmpty ? null : key,
             baseUrl: url,
-            models: models,
+            models: {AiJob.photo: ?main},
             consent: true,
           );
-      await settings.change((s) => s.copyWith(providerId: () => _v.name));
+      await settings.change(
+        (s) => s.copyWith(engine: _withIt(s.engine, main, old.mainModel)),
+      );
     } on Exception {
       _settled = false;
       leftPage(this) ? offer() : _fail(l, l.setupNotSaved(name));
@@ -519,6 +279,27 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       showMessage(navigator.context, l.providerReady(name));
     }
     if (!leftPage(this)) _leave(router);
+  }
+
+  Future<String?> _pickMain(List<ModelInfo> all) async => (await chooseOne(
+    context,
+    title: context.l.pickMainModel,
+    options: [for (final m in all) (m.id, m.name, null)],
+    value: '',
+  ))?.$1;
+
+  /// The first key does everything it can. A later one only gets the jobs that
+  /// nobody has, and the engine page suggests a better mix.
+  Engine _withIt(Engine now, String? main, String? oldMain) {
+    final own = engineOf(_v, main: main);
+    if (now.vendors.isEmpty) return own;
+    return {
+      for (final e in now.entries)
+        e.key:
+            _custom && main != null && e.value == EnginePart(_v, oldMain ?? '')
+            ? EnginePart(_v, main)
+            : e.value,
+    }.filledWith(own);
   }
 
   void _refuse(
@@ -590,11 +371,15 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         ).ignore();
       });
 
-  /// Nothing is left to choose, so the list of providers closes as well.
+  /// With one provider nothing is left to choose, so the engine closes as well.
   void _leave(GoRouter router) {
     if (!router.canPop()) return router.go('/settings');
     router.pop();
-    if (router.state.matchedLocation == '/ai' && router.canPop()) router.pop();
+    final ready = ref.read(providerSetupsProvider).value?.values;
+    if ((ready?.where((s) => s.ready).length ?? 0) > 1) return;
+    if (router.state.matchedLocation == '/engine' && router.canPop()) {
+      router.pop();
+    }
   }
 
   Future<void> _paste() async {
@@ -619,7 +404,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final navigator = Navigator.of(context);
     final setups = ref.read(providerSetupsProvider.notifier);
     final settings = ref.read(settingsProvider.notifier);
-    final wasActive = ref.read(settingsProvider).providerId == v.name;
+    final jobs = {
+      for (final e in ref.read(settingsProvider).engine.entries)
+        if (e.value?.vendor == v) e.key: e.value,
+    };
     setState(() {
       _removing = _settled = true;
       _closing = old;
@@ -660,11 +448,9 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
               models: old.models,
               consent: old.consented,
             );
-            if (wasActive) {
-              await settings.change(
-                (s) => s.copyWith(providerId: () => v.name),
-              );
-            }
+            await settings.change(
+              (s) => s.copyWith(engine: {...s.engine, ...jobs}),
+            );
           } on Exception {
             final page = router.routerDelegate.navigatorKey.currentContext;
             if (page != null && page.mounted) {
@@ -693,7 +479,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final saved = ref.watch(providerSetupsProvider);
     final setup = _closing ?? saved.value?[_v];
     if (setup == null) {
-      final title = vendorName(l, _v);
+      final title = l.vendor(_v);
       return saved.hasError
           ? _notOpened(context, ref, title)
           : AppPage(title: title, icon: vendorSign(_v));
@@ -702,11 +488,13 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final agreed = setup.consented || _agreed && _adult;
     final active =
         setup.ready &&
-        ref.watch(settingsProvider.select((s) => s.providerId)) == _v.name;
+        ref.watch(
+          settingsProvider.select((s) => s.engine.vendors.contains(_v)),
+        );
     return PopScope(
       onPopInvokedWithResult: (didPop, _) => didPop ? _left() : null,
       child: AppPage(
-        title: vendorName(l, _v),
+        title: l.vendor(_v),
         icon: vendorSign(_v),
         note: agreed ? null : l.tickBoth,
         action: FilledButton(
@@ -810,7 +598,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
                 OutlinedButton(
                   style: smallPill,
                   onPressed: () => _open(links.$2),
-                  child: PillLabel(AppIcons.external, l.readPrivacyPolicy),
+                  child: PillLabel(
+                    AppIcons.external,
+                    _v == AiVendor.google ? l.readTerms : l.readPrivacyPolicy,
+                  ),
                 ),
             ],
           ),
@@ -879,7 +670,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           ),
           const SizedBox(height: Gap.x18),
           _field(
-            _models[AiJob.photo]!,
+            _model,
             l.modelName,
             focus: _modelFocus,
             helper: l.modelNameHelp,
@@ -913,30 +704,6 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
                   onPressed: () => setState(() => _showKey = !_showKey),
                 ),
         ),
-        const SizedBox(height: Gap.x18),
-        AccordionRow(
-          title: _custom ? l.otherModels : l.models,
-          note: _custom ? null : l.modelsNote,
-          open: _showModels,
-          onToggle: () => setState(() => _showModels = !_showModels),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Gap.x9,
-            children: [
-              Text(
-                _custom ? l.otherModelsHelp : l.modelsHelp,
-                style: context.text.bodySmall,
-              ),
-              for (final j in _jobs)
-                _field(
-                  _models[j]!,
-                  _job(l, j),
-                  fill: Hue.white,
-                  hint: _custom && j != AiJob.speech ? l.sameModel : null,
-                ),
-            ],
-          ),
-        ),
       ],
     );
   }
@@ -949,7 +716,6 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     String? hint,
     String? helper,
     Widget? suffix,
-    Color? fill,
     bool hidden = false,
   }) {
     final problem = focus != null && _missing?.$1 == focus
@@ -976,7 +742,6 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         hintText: hint,
         helperText: helper,
         helperMaxLines: 6,
-        fillColor: fill,
         suffixIcon: suffix == null
             ? null
             : Padding(
@@ -993,16 +758,6 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     );
   }
 }
-
-String _job(AppLocalizations l, AiJob j) => switch (j) {
-  AiJob.photo => l.jobPhoto,
-  AiJob.text => l.jobText,
-  AiJob.photoDecision => l.jobPhotoDecision,
-  AiJob.textDecision => l.jobTextDecision,
-  AiJob.summary => l.jobSummary,
-  AiJob.speech => l.jobSpeech,
-  AiJob.voice => l.jobVoice,
-};
 
 /// Something the user agrees to. The whole row answers a tap.
 class _Tick extends StatelessWidget {

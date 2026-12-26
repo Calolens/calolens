@@ -52,7 +52,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         title: l.connectSarvam,
         note: l.connectSarvamNote,
         // The list of providers is one step back.
-        onTap: () => _start(['/ai', '/ai/${AiVendor.sarvam.name}']),
+        onTap: () => _start(['/engine', '/ai/${AiVendor.sarvam.name}']),
       ),
       const SizedBox(height: Gap.x13),
       Text(

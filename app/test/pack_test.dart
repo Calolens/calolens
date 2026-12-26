@@ -55,6 +55,7 @@ void main() {
 
   test('who received a meal keeps the logo by name', () {
     expect(receiverSign('Sarvam AI'), AppIcons.sarvam);
+    expect(receiverSign('Google'), AppIcons.google);
     expect(receiverSign('OpenAI'), AppIcons.openai);
     expect(receiverSign('Anthropic'), AppIcons.anthropic);
     expect(receiverSign('ai.example.com'), AppIcons.server);

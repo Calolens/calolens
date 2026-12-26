@@ -193,14 +193,6 @@
   },
   "matching": "Finding the foods",
   "speakNeedsProvider": "Needs an AI provider. Tap to choose one.",
-  "speakUnsupported": "{provider} cannot listen. Choose a provider that can.",
-  "@speakUnsupported": {
-    "placeholders": {
-      "provider": {
-        "type": "String"
-      }
-    }
-  },
   "micDenied": "CaloLens may not use the microphone. Allow it in your phone’s settings, or type your meal.",
   "micFailed": "Try again, or type your meal.",
   "noFoodInText": "No food found in that. Try naming the dishes, for example “2 idli and sambar”.",
@@ -453,8 +445,6 @@
   "warnUnderweight": "Your weight is already low for your height. Please talk to a doctor before losing more.",
   "notMedical": "CaloLens gives estimates, not medical advice. If you are pregnant, ill or have had an eating disorder, please ask a professional first.",
   "saveGoal": "Save goal",
-  "aiTitle": "AI provider",
-  "aiIntro": "AI finds foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.",
   "inUse": "In use",
   "offlineNow": "This phone only",
   "agreeAgain": "{provider} waits until you agree once more",
@@ -466,9 +456,9 @@
     }
   },
   "customServer": "Your own server",
-  "sarvamNote": "Photos, speech and Indian languages",
-  "openaiNote": "Photos and speech",
-  "anthropicNote": "Photos, no speech",
+  "sarvamNote": "Everything, made for Indian languages",
+  "openaiNote": "Photos and speech, no reading aloud",
+  "anthropicNote": "Photos and text, no speech",
   "customNote": "Any OpenAI-compatible address",
   "sarvamData": "Photos use open models hosted by Sarvam. Sarvam’s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.",
   "openaiData": "OpenAI’s own rules decide how long your data is kept and how it is used. Read its privacy policy before you agree.",
@@ -485,12 +475,10 @@
   "apiKeyOptional": "API key, if any",
   "keySaved": "A key is saved. Leave empty to keep it.",
   "keyStored": "Kept only in this phone’s secure storage. Your provider bills you for use.",
-  "models": "Models",
-  "modelsHelp": "Change these only if a model name stops working",
   "jobPhoto": "Photos",
-  "jobText": "Text",
-  "jobPhotoDecision": "Photo decisions",
-  "jobTextDecision": "Text decisions",
+  "jobText": "Words",
+  "jobPhotoDecision": "Choices from a photo",
+  "jobTextDecision": "Choices from words",
   "jobSummary": "Summaries",
   "jobSpeech": "Speech to text",
   "jobVoice": "Reading aloud",
@@ -504,7 +492,7 @@
     }
   },
   "httpsNeeded": "Enter an address that starts with https://",
-  "modelNeeded": "Enter a model name.",
+  "modelNeeded": "This server gave no list. Enter a model name.",
   "keyNeeded": "Enter your API key.",
   "checkingKey": "Checking the key",
   "checkAndUse": "Check key and use",
@@ -542,7 +530,7 @@
       }
     }
   },
-  "errorModel": "{provider} does not know the model set in the app. Check the model names.",
+  "errorModel": "{provider} does not know the model set in the app. Choose another one.",
   "@errorModel": {
     "placeholders": {
       "provider": {
@@ -812,20 +800,11 @@
       }
     }
   },
-  "aiQuestion": "Who finds your foods?",
   "offlineChoice": "This phone only",
   "offlineChoiceNote": "Nothing is sent. Type, search or scan",
   "aiOff": "AI is off",
   "nowInUse": "{provider} is in use",
   "@nowInUse": {
-    "placeholders": {
-      "provider": {
-        "type": "String"
-      }
-    }
-  },
-  "providerSettings": "{provider} settings",
-  "@providerSettings": {
     "placeholders": {
       "provider": {
         "type": "String"
@@ -847,12 +826,8 @@
   "nothingToPaste": "There is nothing to paste. Copy your key first.",
   "showKey": "Show the key",
   "hideKey": "Hide the key",
-  "modelsNote": "Already chosen for you",
   "modelName": "Model name",
-  "modelNameHelp": "Used for everything except speech",
-  "otherModels": "Other models",
-  "otherModelsHelp": "Only if one job needs its own model",
-  "sameModel": "Same as above",
+  "modelNameHelp": "Leave it empty to pick from the list of your server",
   "checkAndSave": "Check and save",
   "tickBoth": "Tick both boxes to go on",
   "startDiary": "Start my diary",
@@ -1543,9 +1518,9 @@
       }
     }
   },
-  "aiSummariesOffline": "Starts when you choose an AI provider",
+  "aiSummariesOffline": "Starts when you choose who writes them",
   "foodISeeMostNote": "These dishes come first when you search.",
-  "aiActivityNote": "Every request, and for Sarvam an estimated cost",
+  "aiActivityNote": "Every request, and for Sarvam AI an estimated cost",
   "requestsSoFar": "AI requests in this list",
   "costSoFar": "estimated cost of these requests",
   "rupees": "₹{amount}",
@@ -1869,5 +1844,328 @@
         "type": "int"
       }
     }
-  }
+  },
+  "engineTitle": "Engine",
+  "engineQuestion": "Who does what?",
+  "engineIntro": "CaloLens has no server and no AI of its own. It works on your account with the providers you pick, and every job can go to a different one.",
+  "readAgain": "Read and agree",
+  "setupTitle": "Suggested for your keys",
+  "setupBest": "Best results",
+  "setupLow": "Lowest price",
+  "setupOne": "One company only",
+  "setupOneNote": "Everything goes to the one you choose",
+  "setupOnly": "Only {provider}",
+  "@setupOnly": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "setupOwn": "Your own mix",
+  "setupAll": "{provider}: everything.",
+  "@setupAll": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "setupAllBut": "{provider}: everything except {jobs}.",
+  "@setupAllBut": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "jobs": {
+        "type": "String"
+      }
+    }
+  },
+  "setupPart": "{provider}: {jobs}.",
+  "@setupPart": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "jobs": {
+        "type": "String"
+      }
+    }
+  },
+  "setupRest": "{provider}: the rest.",
+  "@setupRest": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "andJoin": "{first} and {last}",
+  "@andJoin": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsTitle": "Every job",
+  "jobsUnderstand": "Understand the meal",
+  "jobsDecide": "Choose the right food and amount",
+  "jobsTell": "Tell you about it",
+  "modelBy": "{model}, {provider}",
+  "@modelBy": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "keysTitle": "Your keys",
+  "keyReady": "Key saved",
+  "googleNote": "Photos, speech and reading aloud",
+  "googleData": "Google’s terms say this service is for professional or business use, not for consumers, and for adults only. With a free key, Google may use your photos and words to improve its products, and people may read them. With billing switched on it does not. In the EEA, Switzerland and the UK you need billing. Read the terms before you agree.",
+  "readTerms": "Read the terms",
+  "whichKey": "Which key should I get?",
+  "whichKeySarvam": "One key: Sarvam AI does every job and is made for Indian languages. It is the only provider we have tried with real meals.",
+  "whichKeyGoogle": "One key: Google does every job too and has a free tier. With a free key, Google may use what you send and people may read it.",
+  "whichKeyTwo": "Two keys: Sarvam AI and Google. Google looks at the photos, Sarvam AI does the rest.",
+  "whichKeyOthers": "OpenAI has no reading aloud here, and Anthropic has no speech at all. Both work best beside Sarvam AI or Google.",
+  "whichKeyHonest": "This advice comes from what the providers say about their models and from our own checks of Sarvam AI. We have not compared photos between providers.",
+  "howTitle": "How CaloLens works",
+  "howNote": "From a photo to a number, step by step",
+  "jobPhotoAbout": "Looks at your photo and names every food and its amount.",
+  "jobTextAbout": "Reads what you typed or said and names the foods. It also estimates a food that is not in the food table.",
+  "jobPhotoDecisionAbout": "Looks at the photo again and answers short questions. Which food of the table is it? How much? How much oil? When it is not sure, the app asks you.",
+  "jobTextDecisionAbout": "Reads your words again and answers short questions. Which food of the table is it? How much oil? When it is not sure, the app asks you.",
+  "jobSummaryAbout": "Writes a few sentences about a saved meal, only from numbers you confirmed.",
+  "jobSpeechAbout": "Writes down what you say.",
+  "jobVoiceAbout": "Reads the summary to you.",
+  "jobPhotoOff": "You pick the foods, or Quick match suggests them",
+  "jobTextOff": "Simple rules on this phone find the foods",
+  "jobDecisionOff": "Simple rules choose, and the app asks you more",
+  "jobSummaryOff": "The app writes one plain line",
+  "jobSpeechOff": "You type instead",
+  "jobVoiceOff": "No reading aloud",
+  "jobIsOff": "{job}: off",
+  "@jobIsOff": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "jobNowBy": "{job}: {model}",
+  "@jobNowBy": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "withoutAi": "Without AI",
+  "moreProviders": "More providers",
+  "addKey": "Add your key",
+  "addServer": "Add its address",
+  "suggested": "Suggested",
+  "freeTier": "Free tier",
+  "traitStrongest": "The most able, slower and dearer",
+  "traitBalanced": "A good balance",
+  "traitFast": "Fast, at a low price",
+  "traitDecides": "Made for choices, says how sure it is",
+  "traitIndian": "Made for Indian languages",
+  "priceTokens": "{input} in, {output} out",
+  "@priceTokens": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "priceTokensIn": "{input} in, answers free",
+  "@priceTokensIn": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      }
+    }
+  },
+  "priceMinute": "{price} a minute",
+  "@priceMinute": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceCharacters": "{price} for 1,000 letters",
+  "@priceCharacters": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceNote": "List prices from December 2026, before tax. Your provider’s own page has the price of today.",
+  "openaiNoVoice": "OpenAI closes its models for reading aloud on 6 January 2027, so CaloLens does not offer them.",
+  "cannotDo": "{provider} has no model for this.",
+  "@cannotDo": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "otherModelsOf": "More from {provider}",
+  "@otherModelsOf": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "modelCount": "{n, plural, =1{1 model} other{{n} models}}",
+  "@modelCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "otherModelsNote": "On your provider’s list today. Nobody has tried these with CaloLens.",
+  "loadingModels": "Looking up the models of today",
+  "listNotLoaded": "Today’s list did not load. These are the models this version knows.",
+  "serverNoList": "This server gave no list of its models.",
+  "modelGone": "No longer on the provider’s list. Choose another one.",
+  "modelNameServer": "Exactly as your server calls it",
+  "useIt": "Use",
+  "pickMainModel": "Which model?",
+  "speakNotSet": "Nobody turns speech into text yet. Choose who does it.",
+  "placePhone": "On this phone",
+  "placeProvider": "Sent to a provider",
+  "placeYou": "You",
+  "mapTable": "Food table",
+  "mapMaths": "Maths",
+  "mapDiary": "Diary",
+  "mapPhoto": "Photo",
+  "mapVoice": "Voice",
+  "mapWordsIn": "Words",
+  "mapWords": "A drawing. You give a photo, your voice or words to the phone. The food table, the maths and the diary are on the phone. It asks {providers} for help and gets words back.",
+  "@mapWords": {
+    "placeholders": {
+      "providers": {
+        "type": "String"
+      }
+    }
+  },
+  "mapWordsOffline": "A drawing. You give a photo, your voice or words to the phone. The food table, the maths and the diary are on the phone. Nothing leaves it.",
+  "mapNote": "Out go a photo, your voice or words. Back come names, choices and sentences, but no calories. Those are worked out on the phone.",
+  "mapNoteOffline": "Nothing leaves the phone now. With a key, a provider would stand below it.",
+  "howHeadline": "AI names the food. The phone counts.",
+  "howIntro": "AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it only for names and choices, and looks the numbers up in a food table.",
+  "howSteps": "One meal, step by step",
+  "jobIs": "{what}: {who}",
+  "@jobIs": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "how1": "You show the meal",
+  "how1Note": "With a photo, your voice or a few words.",
+  "how1Photo": "The phone makes the photo smaller and takes out the place where it was taken.",
+  "how1Voice": "A recording is at most 30 seconds long and is deleted from the phone right after it was sent.",
+  "how1Other": "Search, a barcode and your recent foods need no AI at all.",
+  "how2": "The foods get names",
+  "how2Note": "AI looks at the meal and says, for example, “dal tadka, 1 katori”.",
+  "how2More": "It gets the photo or the words, the meal of the day and the cuisines you chose. It answers with names, amounts and how the food was cooked.",
+  "how3": "The phone looks them up",
+  "how3Note": "In a table of more than 13,000 foods that is part of the app.",
+  "how3More": "Most come from the food data of the US Department of Agriculture. The Indian dishes are our own recipes, worked out from the same data and not yet checked by weighing.",
+  "how3Names": "Dishes are found by their names in several Indian languages too, and without an internet connection.",
+  "how4": "The best match is picked",
+  "how4Note": "Is it dal tadka or dal makhani? One katori or two? AI chooses.",
+  "how4More": "It can only choose between foods of the table, amounts and four levels of oil. Together with each choice it says how sure it is.",
+  "how4Judge": "Models made for choices give a real chance. Any other model only guesses how sure it is, so the app then asks you more often.",
+  "how5": "You answer the rest",
+  "how5Note": "Whatever is not sure becomes a short question.",
+  "how5More": "You can change every food and every amount before you save. Nothing is saved until you do.",
+  "how6": "The phone does the maths",
+  "how6Note": "The weight times what 100 g of the food has.",
+  "how6Hidden": "You have hidden numbers, so no example is shown here.",
+  "how6Sum": "{portion} of {food}, with {per100} kcal in 100 g, makes {kcal} kcal.",
+  "@how6Sum": {
+    "placeholders": {
+      "portion": {
+        "type": "String"
+      },
+      "food": {
+        "type": "String"
+      },
+      "per100": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "how6Oil": "Oil and ghee change the most and are the hardest to see. The same dal with:",
+  "how7": "The diary keeps it",
+  "how7Note": "Encrypted, and only on this phone.",
+  "how7More": "There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.",
+  "how8": "You get a summary",
+  "how8Note": "A few sentences in your language, and a voice to read them.",
+  "how8More": "It gets only the numbers you confirmed. When its text has another number or another language, the app throws it away and writes a plain line itself.",
+  "howLeaves": "What leaves the phone",
+  "leavesPhoto": "A meal photo",
+  "leavesVoice": "Your voice",
+  "leavesWords": "Your words",
+  "leavesNumbers": "A meal’s numbers and your goal, for the summary",
+  "leavesNobody": "stays here",
+  "howLimits": "What it cannot do",
+  "howLimit1": "A photo does not show oil, sugar or what lies underneath. That is why the app asks.",
+  "howLimit2": "A home dish is never exactly the one in the table. Weigh a food once and save it as your own to be closer.",
+  "howLimit3": "AI can name a food wrong and sound sure. Look at the names before you save.",
+  "sureWords": "Up to {share} percent sure, the app asks you. Above that it chooses by itself, and you can still change it.",
+  "@sureWords": {
+    "placeholders": {
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "sureBelow": "Less than {share}% sure: you are asked",
+  "@sureBelow": {
+    "placeholders": {
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "sureAbove": "{share}% or more: chosen for you",
+  "@sureAbove": {
+    "placeholders": {
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "priceNoteTokens": "“In” and “out” are for a million tokens, which are pieces of words or of a photo."
 }
