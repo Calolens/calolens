@@ -42,16 +42,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
-    // With large text it scrolls, so that the buttons leave room for the rest.
-    final small = Padding(
-      padding: const EdgeInsets.only(top: Gap.x13),
-      child: Text(
+    final l = context.l, height = MediaQuery.sizeOf(context).height;
+    // On a short page only the green pill stays in reach. The rest scrolls,
+    // so that the page can say what it is about.
+    final short = context.largeText || height < 600;
+    final more = [
+      RowTile(
+        icon: AppIcons.sparkle,
+        title: l.connectSarvam,
+        note: l.connectSarvamNote,
+        // The list of providers is one step back.
+        onTap: () => _start(['/ai', '/ai/${AiVendor.sarvam.name}']),
+      ),
+      const SizedBox(height: Gap.x13),
+      Text(
         l.notMedical,
-        textAlign: context.largeText ? TextAlign.start : TextAlign.center,
+        textAlign: short ? TextAlign.start : TextAlign.center,
         style: context.text.bodySmall,
       ),
-    );
+    ];
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -60,64 +69,74 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             constraints: const BoxConstraints(maxWidth: 600),
             child: CustomScrollView(
               slivers: [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          Gap.page,
-                          Gap.x18,
-                          Gap.page,
-                          Gap.x18,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    Gap.page,
+                    Gap.x18,
+                    Gap.page,
+                    height >= 850
+                        ? Gap.x80
+                        : height >= 700
+                        ? Gap.x42
+                        : Gap.x26,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          spacing: Gap.x7,
                           children: [
-                            Row(
-                              spacing: Gap.x7,
-                              children: [
-                                const ConfettiDots(),
-                                Flexible(
-                                  child: Text(
-                                    'CaloLens',
-                                    style: context.text.titleMedium,
-                                  ),
-                                ),
-                              ],
+                            const ConfettiDots(),
+                            Flexible(
+                              child: Text(
+                                'CaloLens',
+                                style: context.text.titleMedium,
+                              ),
                             ),
-                            const SizedBox(height: Gap.x18),
-                            Semantics(
-                              header: true,
-                              child: MediaQuery.withNoTextScaling(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    l.welcomeTitle,
-                                    style: context.text.displayMedium,
+                          ],
+                        ),
+                        const SizedBox(height: Gap.x18),
+                        Semantics(
+                          header: true,
+                          child: MediaQuery.withNoTextScaling(
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: height / 3,
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  l.welcomeTitle,
+                                  // As tight as two lines of words allow.
+                                  style: context.text.displayLarge?.copyWith(
+                                    height: 0.9,
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: Gap.x18),
-                            Text(l.welcomeBody, style: context.text.bodyMedium),
-                            if (context.largeText) small,
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(minHeight: 180),
-                          // The page asks for the height it needs, which
-                          // only a positioned poster can stay out of.
-                          child: const Stack(
-                            clipBehavior: Clip.none,
-                            children: [Positioned.fill(child: _Poster())],
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: Gap.x18),
+                        Text(l.welcomeBody, style: context.text.bodyMedium),
+                        if (short) ...[
+                          const SizedBox(height: Gap.x18),
+                          ...more,
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 180),
+                    // The page asks for the height it needs, which only a
+                    // positioned poster can stay out of.
+                    child: const Stack(
+                      clipBehavior: Clip.none,
+                      children: [Positioned.fill(child: _Poster())],
+                    ),
                   ),
                 ),
               ],
@@ -138,15 +157,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 label: l.startDiary,
                 onPressed: _start,
               ),
-              const SizedBox(height: Gap.x9),
-              RowTile(
-                icon: AppIcons.sparkle,
-                title: l.connectSarvam,
-                note: l.connectSarvamNote,
-                // The list of providers is one step back.
-                onTap: () => _start(['/ai', '/ai/${AiVendor.sarvam.name}']),
-              ),
-              if (!context.largeText) small,
+              if (!short) ...[const SizedBox(height: Gap.x9), ...more],
             ],
           ),
         ),

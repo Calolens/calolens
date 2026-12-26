@@ -297,7 +297,7 @@ void main() {
       ],
     });
     await start(t, settings: const AppSettings(), http: http);
-    await t.tap(find.text('Connect Sarvam AI'));
+    await t.tap(find.text('AI for photos and speech'));
     await settle(t);
 
     final use = find.widgetWithText(FilledButton, 'Check key and use');
@@ -348,7 +348,7 @@ void main() {
 
   testWidgets('the other providers are one step back from Sarvam', (t) async {
     await start(t, settings: const AppSettings());
-    await t.tap(find.text('Connect Sarvam AI'));
+    await t.tap(find.text('AI for photos and speech'));
     await settle(t);
     await t.tap(find.bySemanticsLabel('Back'));
     await settle(t);
@@ -402,6 +402,10 @@ void main() {
 
     await t.tap(find.bySemanticsLabel('Sarvam AI settings'));
     await settle(t);
+    // The message leaves by itself.
+    await t.pump(const Duration(seconds: 5));
+    await settle(t);
+    await see(t, find.text('Remove key and consent'));
     await t.tap(find.text('Remove key and consent'));
     await settle(t);
     expect(secrets.values, isEmpty);
@@ -412,6 +416,82 @@ void main() {
     await settle(t);
     expect(secrets.values[apiKeyName('sarvam')], 'my-key');
     expect(inUse(), 'sarvam');
+    await stop(t);
+  });
+
+  testWidgets('a refused key is told at its field, consent only once', (
+    t,
+  ) async {
+    final http = FakeAi({
+      'v2/models': [
+        401,
+        500,
+        {'data': <Object>[]},
+      ],
+    });
+    await start(t, http: http);
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.push('/ai').ignore();
+    await settle(t);
+    // The arrow at the end of a row opens it too.
+    final row = t.getRect(find.text('Sarvam AI'));
+    await t.tapAt(Offset(360 - 18 - 26, row.bottom));
+    await settle(t);
+    for (final text in [
+      'I am 18 or older',
+      'I agree to send this data to Sarvam AI',
+    ]) {
+      await see(t, find.text(text));
+      await t.tap(find.text(text));
+      await settle(t);
+    }
+    final key = find.widgetWithText(TextField, 'API key');
+    await see(t, key);
+    await t.enterText(key, 'old-key');
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    final refused = find.textContaining('did not accept the key');
+    expect(refused.hitTestable(), findsOneWidget);
+    expect(t.widget<TextField>(key).focusNode!.hasFocus, isTrue);
+    // It was about the old key.
+    await t.enterText(key, 'new-key');
+    await settle(t);
+    expect(refused, findsNothing);
+
+    // Any other problem stands above the field, and goes with the next try.
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    final card = find.textContaining('has a problem right now').hitTestable();
+    expect(card, findsOneWidget);
+    expect(t.getRect(card).bottom, lessThan(t.getRect(key).top));
+    await t.tap(find.text('Check key and use'));
+    await settle(t);
+    expect(secrets.values[apiKeyName('sarvam')], 'new-key');
+
+    // Consent that is given is a fact, not a box to untick.
+    router.push('/ai/sarvam').ignore();
+    await settle(t);
+    await see(t, find.text('You agreed to send this data to Sarvam AI'));
+    expect(find.text('I am 18 or older'), findsNothing);
+    await see(t, find.text('Remove key and consent'));
+    await stop(t);
+  });
+
+  testWidgets('a server of my own is not asked for a key', (t) async {
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/ai/custom');
+    await settle(t);
+    expect(find.text('Check server and use'), findsOneWidget);
+    expect(find.textContaining('bills you'), findsNothing);
+    await stop(t);
+  });
+
+  testWidgets('the first page is clear on a phone held sideways', (t) async {
+    await start(t, settings: const AppSettings(), size: const Size(740, 360));
+    final title = t.getRect(find.text('Say it.\nSnap it.'));
+    final button = t.getRect(find.text('Start my diary'));
+    expect(title.bottom, lessThan(button.top));
+    await see(t, find.text('AI for photos and speech'));
     await stop(t);
   });
 

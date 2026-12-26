@@ -35,6 +35,14 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
       QuickMatchReady() => (l.quickMatchOn, false),
     };
     final open = _open ?? needsYou;
+    // A card inside a card has little room for large words.
+    final pill = context.largeText
+        ? smallPill.copyWith(
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: Gap.x18, vertical: Gap.x9),
+            ),
+          )
+        : null;
     return AccordionRow(
       roomy: true,
       icon: AppIcons.phone,
@@ -46,29 +54,48 @@ class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Gap.x13,
         children: [
-          Text(l.quickMatchBody, style: context.text.bodyMedium),
+          if (s is! QuickMatchAbsent || !s.failed)
+            Text(l.quickMatchBody, style: context.text.bodyMedium),
           ...switch (s) {
-            QuickMatchAbsent(:final failed) => [
-              if (failed)
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Gap.x9,
-                  children: [
-                    const Icon(AppIcons.warning, size: 21),
-                    Expanded(
-                      child: Text(
-                        l.quickMatchFailed,
-                        style: context.text.bodyMedium,
+            QuickMatchAbsent(:final problem?) => [
+              Semantics(
+                liveRegion: true,
+                child: AskBox.problem(
+                  switch (problem) {
+                    DownloadProblem.stopped => l.quickMatchFailed,
+                    DownloadProblem.full => l.quickMatchFull(mb),
+                    DownloadProblem.damaged => l.quickMatchDamaged,
+                  },
+                  actions: [
+                    FilledButton.icon(
+                      style: pill,
+                      onPressed: model.download,
+                      icon: const Icon(AppIcons.download),
+                      label: Text(
+                        problem == DownloadProblem.damaged
+                            ? l.downloadSize(mb)
+                            : l.continueDownload,
                       ),
                     ),
+                    if (problem != DownloadProblem.damaged)
+                      OutlinedButton(
+                        style: pill,
+                        onPressed: model.remove,
+                        child: Text(
+                          l.cancelDownload,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                   ],
-                )
-              else
-                Text(l.quickMatchAskBody, style: context.text.bodySmall),
+                ),
+              ),
+            ],
+            QuickMatchAbsent() => [
+              Text(l.quickMatchAskBody, style: context.text.bodySmall),
               OutlinedButton.icon(
                 onPressed: model.download,
                 icon: const Icon(AppIcons.download),
-                label: Text(failed ? l.continueDownload : l.downloadSize(mb)),
+                label: Text(l.downloadSize(mb)),
               ),
             ],
             QuickMatchLoading(:final progress) => [

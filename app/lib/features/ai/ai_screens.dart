@@ -14,6 +14,7 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 
 /// Pick who finds foods, or keep everything on this phone. A provider that is
@@ -118,76 +119,70 @@ class _Choice extends StatelessWidget {
   final String settingsLabel;
 
   @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: Motion.of(context, Motion.quick),
-    clipBehavior: Clip.antiAlias,
-    decoration: BoxDecoration(
-      color: chosen ? Hue.white : Hue.bone,
-      borderRadius: Radii.card,
-      border: Border.all(color: chosen ? Hue.carbon : Hue.bone),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: MergeSemantics(
-            child: Semantics(
-              button: true,
-              selected: chosen,
-              child: Pressable(
-                borderRadius: Radii.card,
-                scale: 0.985,
-                onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.all(Gap.x18),
-                  child: Row(
-                    spacing: Gap.x13,
-                    children: [
-                      _CheckMark(on: chosen),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 2,
+  Widget build(BuildContext context) => Stack(
+    children: [
+      MergeSemantics(
+        child: Semantics(
+          button: true,
+          selected: chosen,
+          child: Pressable(
+            color: chosen ? Hue.white : Hue.bone,
+            shape: RoundedRectangleBorder(
+              borderRadius: Radii.card,
+              side: BorderSide(color: chosen ? Hue.carbon : Hue.bone),
+            ),
+            scale: 0.985,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(Gap.x18),
+              child: Row(
+                spacing: Gap.x13,
+                children: [
+                  _CheckMark(on: chosen),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Wrap(
+                          spacing: Gap.x9,
+                          runSpacing: Gap.x4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Wrap(
-                              spacing: Gap.x9,
-                              runSpacing: Gap.x4,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                Text(title, style: context.text.titleMedium),
-                                if (chosen)
-                                  Tag(context.l.inUse, color: Hue.bone),
-                              ],
-                            ),
-                            Text(note, style: context.text.bodySmall),
+                            Text(title, style: context.text.titleMedium),
+                            if (chosen) Tag(context.l.inUse, color: Hue.bone),
                           ],
                         ),
-                      ),
-                    ],
+                        Text(note, style: context.text.bodySmall),
+                      ],
+                    ),
                   ),
-                ),
+                  if (onSettings != null)
+                    // Under the button.
+                    const SizedBox(width: Gap.x35)
+                  else if (opens)
+                    const Icon(AppIcons.chevronRight, size: 18),
+                ],
               ),
             ),
           ),
         ),
-        if (onSettings != null)
-          Padding(
-            padding: const EdgeInsets.only(right: Gap.x7),
+      ),
+      if (onSettings != null)
+        Positioned(
+          top: 0,
+          bottom: 0,
+          right: Gap.x7,
+          child: Center(
             child: CircleButton(
               icon: AppIcons.tune,
               label: settingsLabel,
               bare: true,
               onTap: onSettings,
             ),
-          )
-        else if (opens)
-          const ExcludeSemantics(
-            child: Padding(
-              padding: EdgeInsets.only(right: Gap.x18),
-              child: Icon(AppIcons.chevronRight, size: 18),
-            ),
           ),
-      ],
-    ),
+        ),
+    ],
   );
 }
 
@@ -262,11 +257,15 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   bool _agreed = false, _adult = false, _busy = false, _loaded = false;
   bool _showKey = false, _showModels = false;
 
-  /// What the provider answered to the last try.
+  /// Why the last try failed, when no field can put it right.
   Object? _error;
+  final _errorCard = GlobalKey();
 
-  /// The field that still needs something, and what.
+  /// The field that needs something, and what.
   (FocusNode, String)? _missing;
+
+  /// What the page shows while it closes.
+  ProviderSetup? _closing;
 
   AiVendor get _v => widget.vendor;
   bool get _custom => _v == AiVendor.custom;
@@ -354,6 +353,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       ).checkKey();
       // Leaving the page while it checks means "not now".
       if (!mounted) return;
+      _closing = old;
       final settings = ref.read(settingsProvider.notifier);
       await ref
           .read(providerSetupsProvider.notifier)
@@ -370,13 +370,40 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       showMessage(context, l.providerReady(name));
       _leave(router);
     } on Exception catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _error = e;
-        });
-      }
+      if (mounted) _refuse(e, l, name);
     }
+  }
+
+  void _refuse(Exception e, AppLocalizations l, String name) {
+    final wrongKey = AiException.from(e).kind == AiErrorKind.auth;
+    setState(() {
+      _busy = false;
+      _closing = null;
+      if (wrongKey) {
+        _missing = (_keyFocus, l.aiError(e, name));
+      } else {
+        _error = e;
+      }
+    });
+    if (wrongKey) {
+      // The next key typed or pasted takes its place.
+      _key.selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: _key.text.length,
+      );
+      _keyFocus.requestFocus();
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card = _errorCard.currentContext;
+      if (card == null) return;
+      Scrollable.ensureVisible(
+        card,
+        alignment: 0.1,
+        duration: Motion.of(card, Motion.move),
+        curve: Motion.curve,
+      ).ignore();
+    });
   }
 
   /// Nothing is left to choose, so the list of providers closes as well.
@@ -410,12 +437,13 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final settings = ref.read(settingsProvider.notifier);
     final wasActive = ref.read(settingsProvider).providerId == v.name;
     final key = await ref.read(secretsProvider).read(apiKeyName(v.name));
+    _closing = old;
     await setups.forget(v);
     if (!mounted) return;
     Feel.warn();
     showMessage(
       context,
-      l.keyRemoved,
+      _custom ? l.serverRemoved : l.keyRemoved,
       action: SnackBarAction(
         label: l.undo,
         onPressed: () async {
@@ -448,33 +476,28 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final setup = ref.watch(providerSetupsProvider).value?[_v];
+    final setup = _closing ?? ref.watch(providerSetupsProvider).value?[_v];
     if (setup == null) return AppPage(title: vendorName(l, _v));
     _load(setup);
-    final agreed = _agreed && _adult;
+    final agreed = setup.consented || _agreed && _adult;
     final active =
         setup.ready &&
         ref.watch(settingsProvider.select((s) => s.providerId)) == _v.name;
     return AppPage(
       title: vendorName(l, _v),
       note: agreed ? null : l.tickBoth,
-      action: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Gap.x9,
-        children: [
-          if (_error != null) _Refused(_error!, _name(l)),
-          FilledButton(
-            onPressed: agreed && !_busy ? () => _use(setup) : null,
-            child: BusyLabel(
-              _busy
-                  ? l.checkingKey
-                  : active
-                  ? l.checkAndSave
-                  : l.checkAndUse,
-              busy: _busy,
-            ),
-          ),
-        ],
+      action: FilledButton(
+        onPressed: agreed && !_busy ? () => _use(setup) : null,
+        child: BusyLabel(
+          _busy
+              ? (_custom ? l.checkingServer : l.checkingKey)
+              : active
+              ? l.checkAndSave
+              : _custom
+              ? l.checkServerAndUse
+              : l.checkAndUse,
+          busy: _busy,
+        ),
       ),
       // One column, so that a field with a problem is always built and the
       // page can scroll to it.
@@ -486,10 +509,18 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             if (setup.ready) ...[
               _access(setup, top: 0),
               const SizedBox(height: Gap.x42),
-              _whatItGets(context.text.headlineSmall),
+              _whatItGets(setup, context.text.headlineSmall),
             ] else ...[
-              _whatItGets(context.text.headlineLarge),
+              _whatItGets(setup, context.text.headlineLarge),
               _access(setup, top: Gap.x42),
+            ],
+            if (setup.hasKey || setup.consented) ...[
+              const SizedBox(height: Gap.x18),
+              OutlinedButton.icon(
+                onPressed: _busy ? null : () => _remove(setup),
+                icon: const Icon(AppIcons.delete),
+                label: Text(_custom ? l.removeServer : l.removeKey),
+              ),
             ],
           ],
         ),
@@ -498,8 +529,9 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
   }
 
   /// What leaves the phone, and the two answers it needs.
-  Widget _whatItGets(TextStyle? title) {
+  Widget _whatItGets(ProviderSetup setup, TextStyle? title) {
     final l = context.l, links = _links[_v];
+    final to = _custom ? l.yourServer.toLowerCase() : _v.label;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -519,14 +551,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: Gap.x13,
-              children: [
-                Icon(icon),
-                Expanded(child: Text(t, style: context.text.bodyMedium)),
-              ],
-            ),
+            child: SignedLine(icon, t),
           ),
         const SizedBox(height: Gap.x4),
         AskBox(
@@ -546,17 +571,26 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           ),
         ),
         const SizedBox(height: Gap.x18),
-        _Tick(
-          l.adultConfirm,
-          on: _adult,
-          onTap: () => setState(() => _adult = !_adult),
-        ),
-        const SizedBox(height: Gap.x7),
-        _Tick(
-          l.consent(_custom ? l.yourServer.toLowerCase() : _v.label),
-          on: _agreed,
-          onTap: () => setState(() => _agreed = !_agreed),
-        ),
+        // Once given, only removing takes the answers back.
+        if (setup.consented)
+          for (final t in [l.adultConfirmed, l.consented(to)])
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.x13),
+              child: SignedLine(AppIcons.check, t),
+            )
+        else ...[
+          _Tick(
+            l.adultConfirm,
+            on: _adult,
+            onTap: () => setState(() => _adult = !_adult),
+          ),
+          const SizedBox(height: Gap.x7),
+          _Tick(
+            l.consent(to),
+            on: _agreed,
+            onTap: () => setState(() => _agreed = !_agreed),
+          ),
+        ],
       ],
     );
   }
@@ -585,6 +619,12 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             padding: const EdgeInsets.only(bottom: Gap.x13),
             child: Align(alignment: Alignment.centerLeft, child: getKey),
           ),
+        if (_error != null)
+          Padding(
+            key: _errorCard,
+            padding: const EdgeInsets.only(bottom: Gap.x18),
+            child: _Refused(_error!, _name(l)),
+          ),
         if (_custom) ...[
           _field(
             _url,
@@ -608,9 +648,17 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           focus: _keyFocus,
           keyboard: TextInputType.visiblePassword,
           hidden: !_showKey,
-          helper: setup.hasKey ? l.keySaved : l.keyStored,
+          helper: setup.hasKey
+              ? l.keySaved
+              : _custom
+              ? l.serverKeyStored
+              : l.keyStored,
           suffix: _key.text.isEmpty
-              ? TextButton(onPressed: _paste, child: Text(l.paste))
+              ? OutlinedButton(
+                  style: smallPill,
+                  onPressed: _paste,
+                  child: Text(l.paste),
+                )
               // Without a tooltip, which upsets the semantics tree when the
               // page closes over a field.
               : IconButton(
@@ -645,14 +693,6 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
             ],
           ),
         ),
-        if (setup.hasKey || setup.consented) ...[
-          const SizedBox(height: Gap.x9),
-          OutlinedButton.icon(
-            onPressed: _busy ? null : () => _remove(setup),
-            icon: const Icon(AppIcons.delete),
-            label: Text(l.removeKey),
-          ),
-        ],
       ],
     );
   }
@@ -678,35 +718,33 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       obscureText: hidden,
       autocorrect: false,
       enableSuggestions: false,
-      // Clears the problem, and swaps "Paste" for the eye.
-      onChanged: (_) => setState(() => _missing = null),
+      // Leaves room for a problem and its last line below the field.
+      scrollPadding: EdgeInsets.fromLTRB(
+        Gap.x18,
+        Gap.x18,
+        Gap.x18,
+        problem == null ? Gap.x18 : Gap.x149 + Gap.x26,
+      ),
+      // The answer was about what stood here before. Also swaps "Paste" for
+      // the eye.
+      onChanged: (_) => setState(() => _missing = _error = null),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
         helperText: helper,
+        helperMaxLines: 6,
         fillColor: fill,
         suffixIcon: suffix == null
             ? null
             : Padding(
-                padding: const EdgeInsets.only(right: Gap.x4),
+                padding: const EdgeInsets.only(right: Gap.x9),
                 child: suffix,
               ),
         error: problem == null
             ? null
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Gap.x7,
-                children: [
-                  const Icon(AppIcons.warning, size: 18),
-                  Expanded(
-                    child: Text(
-                      problem,
-                      style: context.text.bodySmall?.copyWith(
-                        color: Hue.obsidian,
-                      ),
-                    ),
-                  ),
-                ],
+            : Semantics(
+                liveRegion: true,
+                child: SignedLine(AppIcons.warning, problem, small: true),
               ),
       ),
     );
@@ -723,7 +761,7 @@ String _job(AppLocalizations l, AiJob j) => switch (j) {
   AiJob.voice => l.jobVoice,
 };
 
-/// Why the check failed and what to do, right above the button.
+/// Why the check failed and what to do.
 class _Refused extends StatelessWidget {
   const _Refused(this.error, this.provider);
 
@@ -738,11 +776,8 @@ class _Refused extends StatelessWidget {
       child: AskBox.problem(
         [
           context.l.aiError(e, provider),
-          // Nothing to add to a wrong key or a missing connection.
-          if (e.detail != null &&
-              e.kind != AiErrorKind.network &&
-              e.kind != AiErrorKind.auth)
-            e.detail!,
+          // Nothing to add to a missing connection.
+          if (e.detail != null && e.kind != AiErrorKind.network) e.detail!,
         ].join('\n'),
       ),
     );

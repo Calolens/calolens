@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -29,10 +30,25 @@ sealed class QuickMatchState {
   const QuickMatchState();
 }
 
-class QuickMatchAbsent extends QuickMatchState {
-  const QuickMatchAbsent({this.failed = false});
+/// Why the download ended early.
+enum DownloadProblem {
+  /// The part that arrived is kept, so it can go on from there.
+  stopped,
 
-  final bool failed;
+  /// As [stopped], because the phone is full.
+  full,
+
+  /// The file was wrong and is gone, so it starts again.
+  damaged,
+}
+
+class QuickMatchAbsent extends QuickMatchState {
+  const QuickMatchAbsent({bool failed = false, DownloadProblem? problem})
+    : problem = problem ?? (failed ? DownloadProblem.stopped : null);
+
+  final DownloadProblem? problem;
+
+  bool get failed => problem != null;
 }
 
 class QuickMatchLoading extends QuickMatchState {
@@ -51,36 +67,60 @@ class QuickMatchReady extends QuickMatchState {
 class QuickMatchModel extends Notifier<QuickMatchState> {
   CancelToken? _cancel;
 
+  /// Ends when the last download has let go of its file.
+  Future<void> _last = Future.value();
+
   File get _file =>
       File(p.join(ref.read(appDirProvider).path, 'quick-match.tflite'));
+  File get _part => File('${_file.path}.part');
 
   @override
   QuickMatchState build() {
     ref.onDispose(() => _cancel?.cancel());
-    return _file.existsSync()
-        ? QuickMatchReady(_file)
-        : const QuickMatchAbsent();
+    if (_file.existsSync()) return QuickMatchReady(_file);
+    // The app was closed during a download.
+    return QuickMatchAbsent(failed: _part.existsSync());
   }
 
-  Future<void> download() async {
-    if (state is! QuickMatchAbsent) return;
-    state = const QuickMatchLoading(0);
+  Future<void> download() {
+    if (state is! QuickMatchAbsent) return _last;
     final cancel = _cancel = CancelToken();
-    final part = File('${_file.path}.part');
+    final have = _part.existsSync() ? _part.lengthSync() : 0;
+    state = QuickMatchLoading(min(1, have / quickMatchBytes));
+    return _last = _last.then((_) => _download(_file, _part, cancel));
+  }
+
+  Future<void> _download(File file, File part, CancelToken cancel) async {
+    DownloadProblem? problem;
     try {
       await _fetch(part, cancel);
-      final ok = await _matches(part.path);
-      if (!ok) {
-        await part.delete();
-        throw const FormatException('Checksum mismatch');
+      if (await part.length() < quickMatchBytes) {
+        throw const HttpException('The file ended early');
       }
-      await part.rename(_file.path);
-      if (ref.mounted) state = QuickMatchReady(_file);
+      final ok = await _matches(part.path);
+      if (!ok) throw const FormatException('Checksum mismatch');
+      if (!cancel.isCancelled) await part.rename(file.path);
+    } on FormatException {
+      problem = DownloadProblem.damaged;
+    } on FileSystemException catch (e) {
+      const noSpace = 28;
+      problem = e.osError?.errorCode == noSpace
+          ? DownloadProblem.full
+          : DownloadProblem.stopped;
     } on Object {
-      if (ref.mounted) {
-        state = QuickMatchAbsent(failed: !cancel.isCancelled);
+      problem = DownloadProblem.stopped;
+    }
+    if (!ref.mounted) return;
+    if (cancel.isCancelled || problem == DownloadProblem.damaged) {
+      for (final f in [part, file]) {
+        if (f.existsSync()) await f.delete();
       }
     }
+    // After a cancel the state belongs to what came next.
+    if (cancel.isCancelled || !ref.mounted) return;
+    state = problem == null
+        ? QuickMatchReady(file)
+        : QuickMatchAbsent(problem: problem);
   }
 
   Future<void> _fetch(File part, CancelToken cancel) async {
@@ -115,7 +155,9 @@ class QuickMatchModel extends Notifier<QuickMatchState> {
             shown = have;
             // Waits for the disk, so memory stays low.
             await sink.flush();
-            if (ref.mounted) state = QuickMatchLoading(have / quickMatchBytes);
+            if (ref.mounted && !cancel.isCancelled) {
+              state = QuickMatchLoading(have / quickMatchBytes);
+            }
           }
         }
       } finally {
@@ -126,10 +168,16 @@ class QuickMatchModel extends Notifier<QuickMatchState> {
     }
   }
 
-  void cancel() => _cancel?.cancel();
+  /// Stops at once and leaves nothing behind.
+  void cancel() {
+    if (state is! QuickMatchLoading) return;
+    _cancel?.cancel();
+    state = const QuickMatchAbsent();
+  }
 
+  /// Deletes the model, or the part of it that has arrived.
   Future<void> remove() async {
-    for (final f in [_file, File('${_file.path}.part')]) {
+    for (final f in [_file, _part]) {
       if (f.existsSync()) await f.delete();
     }
     state = const QuickMatchAbsent();

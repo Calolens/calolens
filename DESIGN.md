@@ -79,7 +79,7 @@ A display number or headline is set at 153px and shrinks only as far as the widt
 
 - **Page max-width:** 600px on a tablet. The phone is the main size
 - **Page margin:** 18px
-- **Section gap:** 80px between the hero and the rest on a page with one message, such as the welcome page. 42 to 53px between the groups of a working page. 26px only between a display number and what belongs to it, such as its progress, its question or the three level cards
+- **Section gap:** 80px between the hero and the rest on a page with one message, such as the welcome page (42px on a phone lower than 850px, 26px below 700px). 42 to 53px between the groups of a working page. 26px only between a display number and what belongs to it, such as its progress, its question or the three level cards
 - **Card padding:** 26px. 18px inside a row or where three cards share the width of a phone
 - **Element gap:** 18px
 

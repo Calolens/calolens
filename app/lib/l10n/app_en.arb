@@ -461,9 +461,9 @@
   "openaiNote": "Photos and speech",
   "anthropicNote": "Photos, no speech",
   "customNote": "Any OpenAI-compatible address",
-  "sarvamData": "Photos use open models hosted by Sarvam. Sarvam's documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.",
-  "openaiData": "OpenAI's own terms decide how long your data is kept and how it is used. Read them before you agree.",
-  "anthropicData": "Anthropic's own terms decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read the terms before you agree.",
+  "sarvamData": "Photos use open models hosted by Sarvam. Sarvam’s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.",
+  "openaiData": "OpenAI’s own rules decide how long your data is kept and how it is used. Read its privacy policy before you agree.",
+  "anthropicData": "Anthropic’s own rules decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read its privacy policy before you agree.",
   "customData": "Whoever runs this server can read what you send. Only use a server you trust.",
   "sendsPhoto": "Meal photos you choose to analyse, made smaller and without location",
   "sendsVoice": "Voice recordings, which this phone deletes right after sending",
@@ -475,7 +475,7 @@
   "apiKey": "API key",
   "apiKeyOptional": "API key, if any",
   "keySaved": "A key is saved. Leave empty to keep it.",
-  "keyStored": "Kept only in this phone's secure storage. Your provider bills you for use.",
+  "keyStored": "Kept only in this phone’s secure storage. Your provider bills you for use.",
   "models": "Models",
   "modelsHelp": "Change these only if a model name stops working",
   "jobPhoto": "Photos",
@@ -668,7 +668,7 @@
   "quickMatch": "Quick match",
   "quickMatchBody": "Suggests dishes from a photo on this phone, without an AI provider and without internet. You choose the right one and the amount.",
   "quickMatchAskBody": "The file comes from Hugging Face and takes the same space on your phone. Use Wi-⁠Fi if your data is limited.",
-  "quickMatchFailed": "The download stopped. It continues where it left off.",
+  "quickMatchFailed": "The download stopped. Check your connection, then continue where it left off.",
   "quickMatchRemove": "Remove ({mb} MB)",
   "@quickMatchRemove": {
     "placeholders": {
@@ -849,8 +849,8 @@
   "checkAndSave": "Check and save",
   "tickBoth": "Tick both boxes to go on",
   "startDiary": "Start my diary",
-  "connectSarvam": "Connect Sarvam AI",
-  "connectSarvamNote": "Understands photos and speech",
+  "connectSarvam": "AI for photos and speech",
+  "connectSarvamNote": "Optional, with a Sarvam AI key",
   "previewLabel": "A preview of the diary: 615 kcal eaten today, with breakfast and lunch. Stickers around it say 2 idli, dal and rice, and plus 118 kcal.",
   "previewBreakfast": "Idli, Sambar",
   "previewLunch": "Dal tadka, Rice",
@@ -859,7 +859,7 @@
   "previewAdd": "+118 kcal",
   "quickMatchOffer": "Dishes from a photo, offline",
   "quickMatchOn": "Ready, works offline",
-  "quickMatchStopped": "The download stopped",
+  "quickMatchStopped": "Not finished",
   "downloadSize": "Download {mb} MB",
   "@downloadSize": {
     "placeholders": {
@@ -1587,5 +1587,29 @@
   "openingDiary": "Opening your diary",
   "startFailedAgain": "It still did not open. Restart the phone, then try again. Your diary file has not been changed.",
   "foodGone": "This food is not on your phone any more.",
-  "goBack": "Go back"
+  "goBack": "Go back",
+  "checkServerAndUse": "Check server and use",
+  "checkingServer": "Checking the server",
+  "serverKeyStored": "Only if your server asks for one. Kept in this phone’s secure storage.",
+  "removeServer": "Remove this server",
+  "serverRemoved": "Server removed from this phone",
+  "adultConfirmed": "You are 18 or older",
+  "consented": "You agreed to send this data to {provider}",
+  "@consented": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "quickMatchDamaged": "The file arrived damaged. Download it again.",
+  "quickMatchFull": "This phone has too little space. Free {mb} MB, then continue.",
+  "@quickMatchFull": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelDownload": "Cancel download"
 }
