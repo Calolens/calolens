@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:ai_core/ai_core.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
@@ -43,6 +44,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   bool _arrived = false;
   Animation<double>? _entry;
 
+  final _voiceProblem = GlobalKey();
+  bool _gone = false;
+
   @override
   void initState() {
     super.initState();
@@ -63,8 +67,32 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     if (!mounted) return;
     if (meal == null) return context.go('/');
     setState(() => _meal = meal);
-    final s = await ref.read(summariesProvider).write(context.l, meal);
+    await _write();
+  }
+
+  Future<void> _write() async {
+    setState(() => _summary = null);
+    final s = await ref.read(summariesProvider).write(context.l, _meal!);
     if (mounted) setState(() => _summary = s);
+  }
+
+  /// The page has no way to take the meal back, so the message does.
+  void _left() {
+    if (_gone || _meal == null) return;
+    _gone = true;
+    final navigator = Navigator.of(context), l = context.l;
+    final diary = ref.read(diaryProvider);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        l.savedTitle,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () => diary.delete(widget.mealId),
+        ),
+      );
+    });
   }
 
   @override
@@ -101,66 +129,133 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     } on Exception catch (e) {
       if (mounted) setState(() => _voiceError = e);
     }
-    if (mounted) setState(() => _voice = next);
+    if (!mounted) return;
+    setState(() => _voice = next);
+    if (_voiceError != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final card = _voiceProblem.currentContext;
+        if (card == null) return;
+        Scrollable.ensureVisible(
+          card,
+          duration: Motion.of(card, Motion.move),
+          curve: Motion.curve,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        ).ignore();
+      });
+    }
+  }
+
+  /// Says why it failed. The next step is the settings when only they can help,
+  /// and then it is tried again by itself.
+  Widget _problem(Object error, String text, VoidCallback again) {
+    final l = context.l;
+    final setup = switch (AiException.from(error).kind) {
+      AiErrorKind.auth ||
+      AiErrorKind.payment ||
+      AiErrorKind.modelNotFound => true,
+      _ => false,
+    };
+    return Semantics(
+      liveRegion: true,
+      child: AskBox.problem(
+        text,
+        actions: [
+          FilledButton(
+            onPressed: () async {
+              if (setup) await context.push('/ai');
+              if (mounted) again();
+            },
+            child: Text(setup ? l.openAiSettings : l.tryAgain),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l, meal = _meal;
+    final goal = meal == null
+        ? null
+        : ref.watch(goalProvider(DateUtils.dateOnly(meal.row.loggedAt))).value;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final total = _arrived && meal != null ? meal.total : Nutrients.zero;
     final names = [for (final e in meal?.entries ?? const []) e.foodName];
     // Some names hold commas themselves: "Rice, white, cooked".
     final foods = names.join(names.any((n) => n.contains(',')) ? '; ' : ', ');
-    return Scaffold(
-      body: SafeArea(
-        child: PageBody(
-          top: Gap.x18,
-          children: [
-            _Celebration(on: _arrived),
-            const SizedBox(height: Gap.x13),
-            MergeSemantics(
-              child: Column(
-                children: [
-                  Semantics(
-                    header: true,
-                    child: hide
-                        ? Display(l.savedTitle)
-                        : Text(
-                            l.savedTitle,
-                            textAlign: TextAlign.center,
-                            style: context.text.headlineSmall,
-                          ),
-                  ),
-                  if (!hide) ...[
-                    const SizedBox(height: Gap.x18),
-                    // From 0, so that the number counts up once it is loaded.
-                    Display.number(total.kcal, format: fmt),
-                  ],
-                  const SizedBox(height: Gap.x13),
-                  Text(
-                    hide || foods.isEmpty ? foods : l.kcalFrom(foods),
-                    textAlign: TextAlign.center,
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.titleMedium,
-                  ),
-                ],
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _left();
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: PageBody(
+            top: Gap.x18,
+            children: [
+              const ExcludeSemantics(
+                child: Center(child: PlusMark(Mark.check, size: Gap.x70)),
               ),
-            ),
-            if (!hide) ...[
-              const SizedBox(height: Gap.x26),
-              MacroRow(total),
-              if (meal != null) _DayLeft(meal.row.loggedAt),
+              const SizedBox(height: Gap.x18),
+              MergeSemantics(
+                child: Column(
+                  children: [
+                    if (hide)
+                      _Confetti(
+                        on: _arrived,
+                        child: Semantics(
+                          header: true,
+                          child: Display(l.savedTitle),
+                        ),
+                      )
+                    else ...[
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l.savedTitle,
+                          textAlign: TextAlign.center,
+                          style: context.text.headlineSmall,
+                        ),
+                      ),
+                      const SizedBox(height: Gap.x9),
+                      _Confetti(
+                        on: _arrived,
+                        // From 0, so that the number counts up once it is loaded.
+                        child: Display.number(total.kcal, format: fmt),
+                      ),
+                    ],
+                    const SizedBox(height: Gap.x11),
+                    Text(
+                      hide || foods.isEmpty ? foods : l.kcalFrom(foods),
+                      textAlign: TextAlign.center,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.titleMedium,
+                    ),
+                  ],
+                ),
+              ),
+              if (!hide) ...[
+                const SizedBox(height: Gap.x26),
+                MacroRow(
+                  total,
+                  goal: goal == null
+                      ? null
+                      : (goal.protein, goal.carbs, goal.fat),
+                ),
+                if (meal != null) _DayLeft(meal.row.loggedAt),
+              ],
+              if (meal != null) ..._words(context),
             ],
-            if (meal != null) ..._words(context),
-          ],
+          ),
         ),
-      ),
-      bottomNavigationBar: BottomAction(
-        child: FilledButton(
-          onPressed: () => context.go('/'),
-          child: Text(l.done),
+        bottomNavigationBar: BottomAction(
+          child: FilledButton(
+            onPressed: () {
+              _left();
+              context.go('/');
+            },
+            child: Text(l.done),
+          ),
         ),
       ),
     );
@@ -176,13 +271,17 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     final canSpeak = ai.provider.speaker != null;
     return [
       if (writes && (s == null || s.byAi || s.error != null)) ...[
-        const SizedBox(height: Gap.x26),
+        const SizedBox(height: Gap.x42),
         AnimatedSize(
           duration: Motion.of(context, Motion.move),
           curve: Motion.curve,
           alignment: Alignment.topCenter,
           child: s?.error != null
-              ? AskBox.problem(l.noSummary(l.aiError(s!.error!, ai.name)))
+              ? _problem(
+                  s!.error!,
+                  l.noSummary(l.aiError(s.error!, ai.name)),
+                  _write,
+                )
               : PaperCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -205,21 +304,28 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
       ],
       if (canSpeak && s != null) ...[
         const SizedBox(height: Gap.x18),
-        OutlinedButton.icon(
-          onPressed: _voice == _Voice.preparing ? null : _speak,
-          icon: Icon(
-            _voice == _Voice.playing ? AppIcons.stop : AppIcons.speaker,
+        if (_voiceError != null)
+          Padding(
+            key: _voiceProblem,
+            padding: const EdgeInsets.only(bottom: Gap.x18),
+            child: _problem(
+              _voiceError!,
+              l.aiError(_voiceError!, ai.name),
+              _speak,
+            ),
+          )
+        else
+          OutlinedButton.icon(
+            onPressed: _voice == _Voice.preparing ? null : _speak,
+            icon: Icon(
+              _voice == _Voice.playing ? AppIcons.stop : AppIcons.speaker,
+            ),
+            label: Text(switch (_voice) {
+              _Voice.off => l.readAloud,
+              _Voice.preparing => l.preparingVoice,
+              _Voice.playing => l.stopReading,
+            }),
           ),
-          label: Text(switch (_voice) {
-            _Voice.off => l.readAloud,
-            _Voice.preparing => l.preparingVoice,
-            _Voice.playing => l.stopReading,
-          }),
-        ),
-      ],
-      if (_voiceError != null) ...[
-        const SizedBox(height: Gap.x13),
-        AskBox.problem(l.aiError(_voiceError!, ai.name)),
       ],
     ];
   }
@@ -240,7 +346,7 @@ class _DayLeft extends ConsumerWidget {
     final eaten = sumNutrients(meals.map((m) => m.total)).kcal;
     final left = goal.kcal - eaten, today = l.day(day) == l.today;
     return Padding(
-      padding: const EdgeInsets.only(top: Gap.x26),
+      padding: const EdgeInsets.only(top: Gap.x42),
       child: MergeSemantics(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -271,63 +377,80 @@ class _DayLeft extends ConsumerWidget {
   }
 }
 
-/// A check with paper pieces that fly out from behind it, once, and stay.
-class _Celebration extends StatelessWidget {
-  const _Celebration({required this.on});
+/// Paper pieces that fall once and come to rest above and below the number.
+/// None when the phone asks for less motion.
+class _Confetti extends StatelessWidget {
+  const _Confetti({required this.on, required this.child});
 
   final bool on;
+  final Widget child;
 
   /// Where a piece lands (-1 to 1), its width and height, colour and turn.
   static const _pieces = [
-    (-0.92, -0.1, 31.0, 31.0, Hue.pink, 0.0),
-    (-0.62, -0.85, 35.0, 13.0, Hue.yellow, -24.0),
-    (-0.55, 0.75, 18.0, 18.0, Hue.blue, 0.0),
-    (-0.36, -0.3, 13.0, 13.0, Hue.pink, 0.0),
-    (-0.17, -1.0, 18.0, 18.0, Hue.blue, 0.0),
-    (0.32, 0.5, 13.0, 13.0, Hue.yellow, 0.0),
-    (0.4, -0.75, 26.0, 26.0, Hue.yellow, 0.0),
-    (0.66, 0.85, 35.0, 13.0, Hue.pink, 18.0),
-    (0.72, -0.15, 13.0, 13.0, Hue.blue, 0.0),
-    (0.98, -0.7, 35.0, 13.0, Hue.blue, 38.0),
+    (-0.94, -0.9, 31.0, 13.0, Hue.pink, -24.0),
+    (0.72, -1.0, 26.0, 26.0, Hue.yellow, 0.0),
+    (-0.5, 0.96, 18.0, 18.0, Hue.blue, 0.0),
+    (0.42, -0.92, 13.0, 13.0, Hue.pink, 0.0),
+    (-0.66, -1.0, 18.0, 18.0, Hue.blue, 0.0),
+    (0.9, 0.98, 31.0, 13.0, Hue.pink, 18.0),
+    (-0.92, 1.0, 26.0, 26.0, Hue.yellow, 0.0),
+    (0.98, -0.84, 13.0, 13.0, Hue.blue, 0.0),
+    (0.52, 0.9, 13.0, 13.0, Hue.yellow, 0.0),
+    (0.04, 1.0, 31.0, 13.0, Hue.blue, -12.0),
   ];
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: SizedBox(
-      height: Gap.x105,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: on ? 1 : 0),
-        duration: Motion.of(context, Motion.count),
-        builder: (_, t, _) {
-          double at(double from, Curve c) =>
-              c.transform(((t - from) / (1 - from)).clamp(0, 1));
-          return Stack(
-            children: [
-              for (final (i, (x, y, w, h, color, turn)) in _pieces.indexed)
-                Align(
-                  alignment:
-                      Alignment(x, y) * at(0.03 * i, Curves.easeOutCubic),
-                  child: Transform.rotate(
-                    angle: turn * math.pi / 180,
-                    child: Transform.scale(
-                      scale: at(0.03 * i, Curves.easeOutBack),
-                      child: Container(
-                        width: w,
-                        height: h,
-                        decoration: BoxDecoration(
-                          color: color,
-                          borderRadius: Radii.button,
-                          border: const Border.fromBorderSide(hairline),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              const Center(child: PlusMark(Mark.check, size: 70)),
-            ],
-          );
-        },
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: Gap.x31),
+        child: child,
       ),
-    ),
+      if (on && !MediaQuery.disableAnimationsOf(context))
+        Positioned.fill(
+          child: IgnorePointer(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: Motion.count,
+              builder: (_, t, _) => Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  for (final (i, piece) in _pieces.indexed)
+                    _piece(context, piece, ((t - 0.04 * i) / (1 - 0.04 * i))),
+                ],
+              ),
+            ),
+          ),
+        ),
+    ],
   );
+
+  /// [t] is how far it has fallen. All start above the page.
+  Widget _piece(
+    BuildContext context,
+    (double, double, double, double, Color, double) piece,
+    double t,
+  ) {
+    final (x, y, width, height, color, turn) = piece;
+    final left = 1 - Motion.curve.transform(t.clamp(0, 1));
+    return Align(
+      alignment: Alignment(x, y),
+      child: Transform.translate(
+        offset: Offset(0, -left * MediaQuery.sizeOf(context).height / 2),
+        child: Transform.rotate(
+          angle: (turn + 180 * left) * math.pi / 180,
+          child: Container(
+            width: width,
+            height: height,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: Radii.button,
+              border: const Border.fromBorderSide(hairline),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

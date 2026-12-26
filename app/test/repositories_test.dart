@@ -7,6 +7,7 @@ import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/text.dart';
+import 'package:calolens/features/log/draft.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
 
@@ -158,6 +159,32 @@ void main() {
       expect(await db.select(db.mealEntries).get(), isEmpty);
       await diary.save(m);
       expect((await diary.day(day)).single.entries, hasLength(2));
+    });
+
+    test('an edited meal loses the summary of its old numbers', () async {
+      final m = meal('a', DateTime(2026, 7, 30, 13), [('Idli', 116)]);
+      await diary.save(m);
+      await diary.setSummary('a', 'Idli gave you 116 kcal.');
+      final row = (await diary.meal('a'))!.row;
+      final draft = MealDraft(
+        id: row.id,
+        loggedAt: row.loggedAt,
+        slot: MealSlot.lunch,
+        summary: row.summary,
+        photoPath: 'photo.jpg',
+        isNew: false,
+        items: [for (final e in m.entries) DraftItem.saved(e, null)],
+      );
+
+      await diary.save(draft.toMeal());
+      expect((await diary.meal('a'))!.row.summary, isNotNull);
+      final less = draft.items.first.withPortion(
+        const Portion(quantity: 1, unit: PortionUnit.piece, grams: 40),
+      );
+      await diary.save(draft.copyWith(items: [less]).toMeal());
+      final after = (await diary.meal('a'))!.row;
+      expect(after.summary, isNull);
+      expect(after.photoPath, 'photo.jpg');
     });
 
     test('copies yesterday without touching it', () async {

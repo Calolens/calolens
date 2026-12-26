@@ -89,9 +89,11 @@ class DiaryRepository {
     return Meal(row, entries);
   }
 
-  /// Creates or replaces a meal and all of its entries.
+  /// Creates or replaces a meal and all of its entries. What the new meal does
+  /// not have, such as a summary, is emptied too.
   Future<void> save(Meal meal) => _db.transaction(() async {
-    await _db.into(_db.meals).insertOnConflictUpdate(meal.row);
+    final row = meal.row.toCompanion(false);
+    await _db.into(_db.meals).insert(row, onConflict: DoUpdate((_) => row));
     await (_db.delete(
       _db.mealEntries,
     )..where((t) => t.mealId.equals(meal.row.id))).go();

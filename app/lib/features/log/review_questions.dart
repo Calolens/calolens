@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:ai_core/ai_core.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
@@ -12,9 +13,10 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
-import '../food/custom_food_screen.dart';
 import '../../widgets/whole_words.dart';
+import '../food/custom_food_screen.dart';
 import 'analyser.dart';
 import 'draft.dart';
 
@@ -40,6 +42,9 @@ List<(DraftItem, _Ask)> _questions(List<DraftItem> items) => [
     ],
 ];
 
+/// How many questions are still open.
+int openQuestions(List<DraftItem> items) => _questions(items).length;
+
 /// The five amounts nearest to [q], which is always one of them.
 List<double> amountsAround(double q, PortionUnit unit) {
   final Set<double> all;
@@ -62,6 +67,43 @@ List<double> amountsAround(double q, PortionUnit unit) {
   return near.take(5).toList()..sort();
 }
 
+/// Shakes its child, to point at what has to be done first.
+class Nudge extends StatefulWidget {
+  const Nudge({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  State<Nudge> createState() => NudgeState();
+}
+
+class NudgeState extends State<Nudge> with SingleTickerProviderStateMixin {
+  late final _shake = AnimationController(vsync: this, duration: Motion.move);
+
+  void shake() {
+    if (!MediaQuery.disableAnimationsOf(context)) _shake.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _shake.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _shake,
+    builder: (_, child) => Transform.translate(
+      offset: Offset(
+        Gap.x7 * math.sin(_shake.value * math.pi * 4) * (1 - _shake.value),
+        0,
+      ),
+      child: child,
+    ),
+    child: widget.child,
+  );
+}
+
 /// The open questions as a pile of yellow notes. Only the top one can be
 /// answered, and the next one comes to the same place, so the thumb stays.
 class QuestionDeck extends StatefulWidget {
@@ -70,6 +112,7 @@ class QuestionDeck extends StatefulWidget {
     required this.onAnswer,
     required this.onRemove,
     required this.onOpen,
+    required this.onSent,
     super.key,
   });
 
@@ -80,23 +123,43 @@ class QuestionDeck extends StatefulWidget {
   /// Opens the sheet with every amount and measure.
   final void Function(DraftItem) onOpen;
 
+  /// A food was sent to this provider for an estimate.
+  final void Function(String provider) onSent;
+
   @override
-  State<QuestionDeck> createState() => QuestionDeckState();
+  State<QuestionDeck> createState() => _QuestionDeckState();
 }
 
-class QuestionDeckState extends State<QuestionDeck>
-    with SingleTickerProviderStateMixin {
-  late final _shake = AnimationController(vsync: this, duration: Motion.move);
-
-  /// Points at the question that has to be answered.
-  void nudge() {
-    if (!MediaQuery.disableAnimationsOf(context)) _shake.forward(from: 0);
-  }
-
+class _QuestionDeckState extends State<QuestionDeck> {
   @override
-  void dispose() {
-    _shake.dispose();
-    super.dispose();
+  void didUpdateWidget(QuestionDeck old) {
+    super.didUpdateWidget(old);
+    final now = _questions(widget.items).firstOrNull;
+    final before = _questions(old.items).firstOrNull;
+    if (now == null || (now.$1.key, now.$2) == (before?.$1.key, before?.$2)) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // The new question starts where the old one did, maybe above the page.
+      Scrollable.ensureVisible(
+        context,
+        duration: Motion.of(context, Motion.move),
+        curve: Motion.curve,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+      ).ignore();
+      final (item, ask) = now;
+      final (question, hint) = _words(context, item, ask);
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        [
+          if (ask == _Ask.amount || ask == _Ask.fat) item.food!.title,
+          question,
+          ?hint,
+        ].join('. '),
+        Directionality.of(context),
+      ).ignore();
+    });
   }
 
   @override
@@ -112,44 +175,32 @@ class QuestionDeckState extends State<QuestionDeck>
           ? const SizedBox(width: double.infinity)
           : Padding(
               padding: const EdgeInsets.only(top: Gap.x26),
-              child: AnimatedBuilder(
-                animation: _shake,
-                builder: (_, child) => Transform.translate(
-                  offset: Offset(
-                    Gap.x7 *
-                        math.sin(_shake.value * math.pi * 4) *
-                        (1 - _shake.value),
-                    0,
-                  ),
-                  child: child,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AnimatedSwitcher(
-                      duration: Motion.of(context, Motion.move),
-                      switchOutCurve: Curves.easeInCubic,
-                      layoutBuilder: (top, below) => Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          // The next note lies ready while the answered one
-                          // leaves. The same wrapper keeps the state of both.
-                          for (final c in [?top, ...below])
-                            Align(
-                              key: ValueKey(c.key),
-                              alignment: Alignment.topCenter,
-                              heightFactor: c == top ? 1 : 0,
-                              child: c,
-                            ),
-                        ],
-                      ),
-                      transitionBuilder: _peel,
-                      child: _card(open),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AnimatedSwitcher(
+                    duration: Motion.of(context, Motion.move),
+                    switchOutCurve: Curves.easeInCubic,
+                    layoutBuilder: (top, below) => Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        // The next note lies ready while the answered one
+                        // leaves. The same wrapper keeps the state of both.
+                        for (final c in [?top, ...below])
+                          Align(
+                            key: ValueKey(c.key),
+                            alignment: Alignment.topCenter,
+                            heightFactor: c == top ? 1 : 0,
+                            child: c,
+                          ),
+                      ],
                     ),
-                    for (var i = 1; i < math.min(open.length, 3); i++)
-                      _Edge(inset: Gap.x18 * i),
-                  ],
-                ),
+                    transitionBuilder: _peel,
+                    child: _card(open),
+                  ),
+                  for (var i = 1; i < math.min(open.length, 3); i++)
+                    _Edge(inset: Gap.x18 * i),
+                ],
               ),
             ),
     );
@@ -173,13 +224,13 @@ class QuestionDeckState extends State<QuestionDeck>
     return Sticker(
       key: ValueKey((item.key, ask)),
       color: Hue.ask,
-      padding: const EdgeInsets.all(Gap.x18),
       child: switch (ask) {
         _Ask.match => _Match(
           item,
           open.length,
           onAnswer: widget.onAnswer,
           onRemove: () => widget.onRemove(item),
+          onSent: widget.onSent,
         ),
         _Ask.food => _WhichFood(item, open.length, onAnswer: widget.onAnswer),
         _Ask.amount => _HowMuch(
@@ -192,6 +243,20 @@ class QuestionDeckState extends State<QuestionDeck>
       },
     );
   }
+}
+
+/// A question, and what the app would answer.
+(String, String?) _words(BuildContext context, DraftItem item, _Ask ask) {
+  final l = context.l;
+  return switch (ask) {
+    _Ask.match => (l.noMatch(item.heard), null),
+    _Ask.food => (l.askFood(item.heard), l.ourGuess(item.food!.name)),
+    _Ask.amount => (
+      item.doubts.contains(Doubt.hidden) ? l.askHidden : l.askAmount,
+      l.ourGuess(portionText(context, item.portion)),
+    ),
+    _Ask.fat => (l.fatQuestion, l.ourGuess(l.fat(item.fat!).toLowerCase())),
+  };
 }
 
 /// The edge of another note below the top one.
@@ -214,26 +279,20 @@ class _Edge extends StatelessWidget {
 /// The food, how many questions are open, the question and what the app
 /// thinks, above the answers.
 class _Note extends StatelessWidget {
-  const _Note({
-    required this.question,
-    required this.open,
-    required this.answers,
-    this.about,
-    this.hint,
-  });
+  const _Note(this.item, this.ask, this.open, {required this.answers});
 
-  final String? about;
-  final String question;
-  final String? hint;
+  final DraftItem item;
+  final _Ask ask;
   final int open;
   final Widget answers;
 
   @override
   Widget build(BuildContext context) {
     final tag = Tag(context.l.pleaseCheck(open));
-    final name = about == null
-        ? null
-        : WholeWords(about!, style: context.text.titleMedium);
+    final (question, hint) = _words(context, item, ask);
+    final name = ask == _Ask.amount || ask == _Ask.fat
+        ? WholeWords(item.food!.title, style: context.text.titleMedium)
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -256,7 +315,7 @@ class _Note extends StatelessWidget {
         ),
         if (hint != null) ...[
           const SizedBox(height: Gap.x4),
-          Text(hint!, style: context.text.bodyMedium),
+          Text(hint, style: context.text.bodyMedium),
         ],
         const SizedBox(height: Gap.x18),
         answers,
@@ -298,124 +357,186 @@ class _AnswersState<T> extends State<_Answers<T>> {
       widget.builder(_picked ?? widget.guess, _choose);
 }
 
-/// One answer: a white pill on the yellow note, black once chosen.
-class _Choice extends StatelessWidget {
-  const _Choice(
+/// The pill behind an answer: white on the yellow note, black once chosen.
+class _Pill extends StatelessWidget {
+  const _Pill({
+    required this.black,
+    required this.onTap,
+    required this.child,
+    this.chosen,
+    this.describe,
+  });
+
+  final bool black;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  /// For screen readers. Null for a pill that is an action, not an answer.
+  final bool? chosen;
+  final String? describe;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    button: true,
+    selected: chosen,
+    label: describe,
+    child: Pressable(
+      borderRadius: Radii.button,
+      color: black ? Hue.carbon : Hue.white,
+      onTap: onTap,
+      child: ExcludeSemantics(excluding: describe != null, child: child),
+    ),
+  );
+}
+
+/// A line of a list: an answer, or an action such as a search.
+class _Line extends StatelessWidget {
+  const _Line(
     this.label, {
     required this.onTap,
-    this.on = false,
+    this.chosen,
+    this.main = false,
     this.icon,
-    this.sub,
-    this.cell = false,
-    this.describe,
     this.busy = false,
   });
 
   final String label;
   final VoidCallback? onTap;
 
-  /// The answer the app would give, or the one just chosen.
-  final bool on;
-  final IconData? icon;
-  final String? sub;
+  /// The answer the app would give, or the one just chosen. Null for an action.
+  final bool? chosen;
 
-  /// A cell of a grid: large and centred. Otherwise a line of a list.
-  final bool cell;
-  final String? describe;
+  /// The best way on.
+  final bool main;
+  final IconData? icon;
   final bool busy;
 
   @override
   Widget build(BuildContext context) {
-    final ink = on ? Hue.white : Hue.obsidian;
-    final mark = busy
-        ? const SizedBox.square(
-            dimension: 21,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
-        : icon == null
-        ? null
-        : Icon(icon, size: 21, color: ink);
-    return Semantics(
-      container: true,
-      button: true,
-      selected: on,
-      label: describe,
-      child: Pressable(
-        borderRadius: Radii.button,
-        color: on ? Hue.carbon : Hue.white,
-        onTap: onTap,
-        child: ExcludeSemantics(
-          excluding: describe != null,
-          child: Container(
-            constraints: BoxConstraints(minHeight: cell ? 66 : 53),
-            padding: EdgeInsets.symmetric(
-              horizontal: cell ? Gap.x9 : Gap.x18,
-              vertical: Gap.x9,
+    final black = main || (chosen ?? false);
+    final ink = black ? Hue.white : Hue.obsidian;
+    return _Pill(
+      black: black,
+      chosen: chosen,
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: Gap.x53),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Gap.x18,
+          vertical: Gap.x9,
+        ),
+        alignment: Alignment.centerLeft,
+        child: Row(
+          spacing: Gap.x11,
+          children: [
+            Expanded(
+              child: WholeWords(
+                label,
+                style: context.text.titleMedium?.copyWith(color: ink),
+              ),
             ),
-            alignment: cell ? Alignment.center : Alignment.centerLeft,
-            child: cell
-                ? FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ?mark,
-                        Text(
-                          label,
-                          style:
-                              (sub == null
-                                      ? context.text.titleMedium
-                                      : context.text.titleLarge)
-                                  ?.copyWith(color: ink),
-                        ),
-                        if (sub != null)
-                          Text(
-                            sub!,
-                            style: context.text.bodySmall?.copyWith(color: ink),
-                          ),
-                      ],
-                    ),
-                  )
-                : Row(
-                    spacing: Gap.x11,
-                    children: [
-                      Expanded(
-                        child: WholeWords(
-                          label,
-                          style: context.text.titleMedium?.copyWith(color: ink),
-                        ),
-                      ),
-                      ?mark,
-                    ],
-                  ),
-          ),
+            if (busy)
+              const SizedBox.square(
+                dimension: 21,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            else if (icon != null)
+              Icon(icon, size: 21, color: ink),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Rows of [across] equal cells.
+/// An answer in a grid: a large word or number, and what it weighs.
+typedef _Cell = ({
+  String label,
+  String? weight,
+  String? describe,
+  bool? chosen,
+  VoidCallback onTap,
+});
+
+/// Rows of [across] equal cells, with one size of text for all of them.
 class _Grid extends StatelessWidget {
   const _Grid(this.cells, {required this.across});
 
-  final List<Widget> cells;
+  final List<_Cell> cells;
   final int across;
 
   @override
-  Widget build(BuildContext context) => Column(
-    spacing: Gap.x7,
-    children: [
-      for (var i = 0; i < cells.length; i += across)
-        Row(
+  Widget build(BuildContext context) {
+    final large = context.text.titleLarge!, small = context.text.bodySmall!;
+    final word = context.text.titleMedium!;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final width =
+            (box.maxWidth - Gap.x7 * (across - 1)) / across - Gap.x9 * 2;
+        double room(Iterable<String> texts, TextStyle style) =>
+            sharedFit(context, texts, style, width);
+        final fit = [
+          room([
+            for (final c in cells)
+              if (c.weight != null) c.label,
+          ], large),
+          room([
+            for (final c in cells)
+              if (c.weight == null) c.label,
+          ], word),
+          room([for (final c in cells) ?c.weight], small),
+        ].reduce(math.min);
+        Widget text(String text, TextStyle style, _Cell c) => Text(
+          text,
+          maxLines: 1,
+          softWrap: false,
+          style: style.copyWith(
+            fontSize: style.fontSize! * fit,
+            color: c.chosen ?? false ? Hue.white : Hue.obsidian,
+          ),
+        );
+        Widget cell(_Cell c) => _Pill(
+          black: c.chosen ?? false,
+          chosen: c.chosen,
+          describe: c.describe,
+          onTap: c.onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: Gap.x70),
+            padding: const EdgeInsets.symmetric(vertical: Gap.x9),
+            alignment: Alignment.center,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                text(c.label, c.weight == null ? word : large, c),
+                if (c.weight != null) text(c.weight!, small, c),
+              ],
+            ),
+          ),
+        );
+        return Column(
           spacing: Gap.x7,
           children: [
-            for (var j = i; j < i + across; j++)
-              Expanded(child: j < cells.length ? cells[j] : const SizedBox()),
+            for (var i = 0; i < cells.length; i += across)
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Gap.x7,
+                  children: [
+                    for (var j = i; j < i + across; j++)
+                      Expanded(
+                        child: j < cells.length
+                            ? cell(cells[j])
+                            : const SizedBox(),
+                      ),
+                  ],
+                ),
+              ),
           ],
-        ),
-    ],
-  );
+        );
+      },
+    );
+  }
 }
 
 class _WhichFood extends StatelessWidget {
@@ -430,8 +551,9 @@ class _WhichFood extends StatelessWidget {
     final l = context.l, food = item.food!;
     final others = item.options.where((o) => o.id != food.id).take(3);
     return _Note(
-      open: open,
-      question: l.askFood(item.heard),
+      item,
+      _Ask.food,
+      open,
       answers: _Answers<Food>(
         guess: food,
         onAnswer: (f) => onAnswer(item.withFood(f)),
@@ -439,13 +561,13 @@ class _WhichFood extends StatelessWidget {
           spacing: Gap.x7,
           children: [
             for (final f in [food, ...others])
-              _Choice(
+              _Line(
                 f.name,
-                on: f.id == chosen?.id,
+                chosen: f.id == chosen?.id,
                 icon: f.id == chosen?.id ? AppIcons.check : null,
                 onTap: () => choose(f),
               ),
-            _Choice(
+            _Line(
               l.somethingElse,
               icon: AppIcons.search,
               onTap: () async {
@@ -487,27 +609,31 @@ class _HowMuch extends StatelessWidget {
                 : now.grams / now.quantity,
           );
     return _Note(
-      open: open,
-      about: item.food!.title,
-      question: item.doubts.contains(Doubt.hidden) ? l.askHidden : l.askAmount,
-      hint: l.ourGuess(portionText(context, now)),
+      item,
+      _Ask.amount,
+      open,
       answers: _Answers<double>(
         guess: now.quantity,
         onAnswer: (q) => onAnswer(item.withPortion(of(q))),
-        builder: (chosen, choose) => _Grid(across: 3, [
+        builder: (chosen, choose) => _Grid(across: context.largeText ? 2 : 3, [
           for (final q in amountsAround(now.quantity, unit))
             if (of(q).isPlausible || q == now.quantity)
-              _Choice(
-                unit.isWeight
+              (
+                label: unit.isWeight
                     ? '${fmtGrams(q)} ${l.unit(unit, q)}'
                     : formatQuantity(q),
-                cell: true,
-                sub: unit.isWeight ? null : '${fmt(of(q).grams)} g',
+                weight: unit.isWeight ? null : '${fmt(of(q).grams)} g',
                 describe: l.portion(q, unit, of(q).grams),
-                on: q == chosen,
+                chosen: q == chosen,
                 onTap: () => choose(q),
               ),
-          _Choice(l.otherAmount, cell: true, onTap: onOther),
+          (
+            label: l.otherAmount,
+            weight: null,
+            describe: null,
+            chosen: null,
+            onTap: onOther,
+          ),
         ]),
       ),
     );
@@ -525,18 +651,19 @@ class _HowMuchFat extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     return _Note(
-      open: open,
-      about: item.food!.title,
-      question: l.fatQuestion,
+      item,
+      _Ask.fat,
+      open,
       answers: _Answers<FatLevel>(
         guess: item.fat,
         onAnswer: (f) => onAnswer(item.withFat(f)),
         builder: (chosen, choose) => _Grid(across: 2, [
           for (final f in FatLevel.values)
-            _Choice(
-              l.fat(f),
-              cell: true,
-              on: f == chosen,
+            (
+              label: l.fat(f),
+              weight: null,
+              describe: null,
+              chosen: f == chosen,
               onTap: () => choose(f),
             ),
         ]),
@@ -552,12 +679,14 @@ class _Match extends ConsumerStatefulWidget {
     this.open, {
     required this.onAnswer,
     required this.onRemove,
+    required this.onSent,
   });
 
   final DraftItem item;
   final int open;
   final void Function(DraftItem) onAnswer;
   final VoidCallback onRemove;
+  final void Function(String provider) onSent;
 
   @override
   ConsumerState<_Match> createState() => _MatchState();
@@ -583,6 +712,7 @@ class _MatchState extends ConsumerState<_Match> {
       _busy = true;
       _error = null;
     });
+    widget.onSent(ai.name);
     try {
       final (r, _) = await ref
           .read(aiLogProvider)
@@ -622,21 +752,22 @@ class _MatchState extends ConsumerState<_Match> {
   Widget build(BuildContext context) {
     final l = context.l, ai = ref.watch(activeAiProvider).value;
     return _Note(
-      open: widget.open,
-      question: l.noMatch(widget.item.heard),
+      widget.item,
+      _Ask.match,
+      widget.open,
       answers: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Gap.x7,
         children: [
-          _Choice(
+          _Line(
             l.searchFood,
-            on: true,
+            main: true,
             icon: AppIcons.search,
             onTap: () async =>
                 _use(await context.push<Food>(searchFor(widget.item))),
           ),
           if (ai != null)
-            _Choice(
+            _Line(
               l.askForEstimate(ai.name),
               icon: AppIcons.sparkle,
               busy: _busy,
@@ -645,26 +776,13 @@ class _MatchState extends ConsumerState<_Match> {
           if (_error != null)
             Semantics(
               liveRegion: true,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: Gap.x9,
-                children: [
-                  const Icon(
-                    AppIcons.warning,
-                    size: 21,
-                    applyTextScaling: true,
-                  ),
-                  Expanded(
-                    child: Text(
-                      l.aiError(_error!, ai?.name ?? ''),
-                      style: context.text.bodyMedium,
-                    ),
-                  ),
-                ],
+              child: SignedLine(
+                AppIcons.warning,
+                l.aiError(_error!, ai?.name ?? ''),
               ),
             ),
-          _Choice(l.addOwnFood, icon: AppIcons.add, onTap: _own),
-          _Choice(l.remove, icon: AppIcons.close, onTap: widget.onRemove),
+          _Line(l.addOwnFood, icon: AppIcons.add, onTap: _own),
+          _Line(l.remove, icon: AppIcons.close, onTap: widget.onRemove),
         ],
       ),
     );

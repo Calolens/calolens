@@ -18,9 +18,11 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
-import '../food/portion_sheet.dart';
+import '../../widgets/swipe_away.dart';
 import '../../widgets/whole_words.dart';
+import '../food/portion_sheet.dart';
 import 'draft.dart';
 import 'review_questions.dart';
 
@@ -45,10 +47,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   /// Saving, saved or deleted: leaving now loses nothing.
   bool _settled = false;
 
-  final _deck = GlobalKey<QuestionDeckState>();
+  /// A new meal as it was before its last food was removed.
+  late MealDraft _full = widget.draft;
+
+  final _deck = GlobalKey<NudgeState>(), _reason = GlobalKey<NudgeState>();
 
   void _update(MealDraft d) => setState(() {
     _draft = d;
+    if (d.items.isNotEmpty) _full = d;
     _changed = true;
   });
 
@@ -91,26 +97,36 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
   /// Everything about one food. Done means that all of it is right.
   Future<void> _open(DraftItem item) async {
+    var change = false;
     final r = await showPortionSheet(
       context,
       item.food!,
       initial: item.portion,
       fat: item.fat,
       action: context.l.done,
-      onChangeFood: () => _changeFood(item),
+      onChangeFood: () => change = true,
       onRemove: () => _remove(item),
     );
-    if (r == null || !mounted) return;
+    if (!mounted) return;
     var next = item;
-    if (r.$1 != item.portion) next = next.withPortion(r.$1);
-    if (r.$2 != null && r.$2 != item.fat) next = next.withFat(r.$2!);
+    if (r != null) {
+      if (r.$1 != item.portion) next = next.withPortion(r.$1);
+      if (r.$2 != null && r.$2 != item.fat) next = next.withFat(r.$2!);
+    }
+    if (change) {
+      if (next != item) _replace(next);
+      return _changeFood(next);
+    }
+    if (r == null) return;
     if (next != item || item.doubts.isNotEmpty) _replace(next.confirmed());
   }
 
   /// Why the meal cannot be saved yet, or null.
   String? _blocked() {
     final l = context.l;
-    if (_draft.items.isEmpty) return l.noFoodsLeft;
+    if (_draft.items.isEmpty) {
+      return _draft.isNew ? l.noFoodsLeft : l.savedMealEmpty;
+    }
     final open = _draft.items.where((i) => i.food == null).firstOrNull;
     return open == null ? null : l.chooseFirst(open.heard);
   }
@@ -125,6 +141,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         blocked,
         Directionality.of(context),
       ).ignore();
+      if (_draft.items.isEmpty) return _reason.currentState?.shake();
       final deck = _deck.currentContext;
       if (deck != null) {
         await Scrollable.ensureVisible(
@@ -133,7 +150,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           duration: Motion.of(context, Motion.move),
           curve: Motion.curve,
         );
-        _deck.currentState?.nudge();
+        _deck.currentState?.shake();
       }
       return;
     }
@@ -208,8 +225,9 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
   /// Leaving never asks. The way back is in the message.
   void _left() {
-    if (!_changed || _settled || _draft.items.isEmpty) return;
-    final router = GoRouter.of(context), draft = _draft, l = context.l;
+    final draft = _draft.isNew ? _full : _draft;
+    if (!_changed || _settled || draft.isNew && draft.items.isEmpty) return;
+    final router = GoRouter.of(context), l = context.l;
     // This page is on its way out, maybe in the middle of a build.
     final navigator = Navigator.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -227,7 +245,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, d = _draft;
+    final l = context.l, d = _draft, open = openQuestions(d.items);
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _left();
@@ -246,25 +264,36 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 onTap: _settled ? null : _delete,
               ),
           ],
-          action: _SaveBar(blocked: _blocked(), onSave: _save),
+          action: _SaveBar(
+            blocked: _blocked(),
+            reason: _reason,
+            open: open,
+            onSave: _save,
+            // A saved meal without foods can only go.
+            onDelete: d.isNew || d.items.isNotEmpty || _settled
+                ? null
+                : _delete,
+          ),
           body: _Scroll([
             _Total(d),
-            QuestionDeck(
-              d.items,
-              key: _deck,
-              onAnswer: _replace,
-              onRemove: _remove,
-              onOpen: _open,
-            ),
-            if (d.decisionsFailed)
+            if (d.decisionsFailed && open > 0)
               Padding(
                 padding: const EdgeInsets.only(top: Gap.x26),
                 child: AskBox.problem(l.decisionsFailed),
               ),
+            Nudge(
+              key: _deck,
+              child: QuestionDeck(
+                d.items,
+                onAnswer: _replace,
+                onRemove: _remove,
+                onOpen: _open,
+                onSent: (ai) => _update(_draft.copyWith(sentTo: ai)),
+              ),
+            ),
             SectionTitle(
               l.foods,
-              top: Gap.x26,
-              action: _SlotMenu(
+              action: _SlotPill(
                 d.slot,
                 onChanged: (s) => _update(d.copyWith(slot: s)),
               ),
@@ -390,52 +419,58 @@ class _Total extends ConsumerWidget {
 }
 
 /// The app picks the meal of the day. This changes it.
-class _SlotMenu extends StatelessWidget {
-  const _SlotMenu(this.slot, {required this.onChanged});
+class _SlotPill extends StatelessWidget {
+  const _SlotPill(this.slot, {required this.onChanged});
 
   final MealSlot slot;
   final void Function(MealSlot) onChanged;
 
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<MealSlot>(
-    tooltip: context.l.changeSlot,
-    initialValue: slot,
-    position: PopupMenuPosition.under,
-    offset: const Offset(0, Gap.x4),
-    borderRadius: Radii.button,
-    onSelected: (s) {
-      if (s == slot) return;
-      Feel.select();
-      onChanged(s);
-    },
-    itemBuilder: (_) => [
-      for (final s in MealSlot.values)
-        PopupMenuItem(
-          value: s,
-          child: Row(
-            spacing: Gap.x13,
-            children: [
-              Icon(slotIcon(s)),
-              Expanded(child: Text(context.l.slot(s))),
-              if (s == slot) const Icon(AppIcons.check, size: 21),
-            ],
-          ),
-        ),
-    ],
-    child: Container(
-      constraints: const BoxConstraints(minHeight: 48),
-      padding: const EdgeInsets.symmetric(horizontal: Gap.x13),
-      decoration: const BoxDecoration(
-        borderRadius: Radii.button,
-        border: Border.fromBorderSide(hairline),
+  Future<void> _open(BuildContext context) async {
+    final picked = await showAppSheet<MealSlot>(
+      context,
+      title: context.l.whichMeal,
+      builder: (sheet) => Column(
+        spacing: Gap.x7,
+        children: [
+          for (final s in MealSlot.values)
+            MergeSemantics(
+              child: Semantics(
+                selected: s == slot,
+                inMutuallyExclusiveGroup: true,
+                child: RowTile(
+                  icon: slotIcon(s),
+                  title: sheet.l.slot(s),
+                  color: s == slot ? Hue.bone : Hue.paper,
+                  trailing: s == slot
+                      ? const Icon(AppIcons.check)
+                      : const SizedBox.shrink(),
+                  onTap: () {
+                    Feel.select();
+                    Navigator.pop(sheet, s);
+                  },
+                ),
+              ),
+            ),
+        ],
       ),
+    );
+    if (picked != null && picked != slot) onChanged(picked);
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    hint: context.l.whichMeal,
+    child: OutlinedButton(
+      style: smallPill,
+      onPressed: () => _open(context),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: Gap.x7,
         children: [
-          Icon(slotIcon(slot), size: 18),
-          Text(context.l.slot(slot), style: context.text.labelMedium),
-          const Icon(AppIcons.expand, size: 13),
+          Icon(slotIcon(slot)),
+          Text(context.l.slot(slot)),
+          const Icon(AppIcons.expand),
         ],
       ),
     ),
@@ -456,19 +491,9 @@ class _FoodRow extends StatelessWidget {
     final kcal = WithNumbers(
       child: CountTo(item.nutrients.kcal, format: (v) => l.kcal(fmt(v))),
     );
-    return Dismissible(
+    return SwipeAway(
       key: ValueKey('swipe-${item.key}'),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: Gap.x26),
-        decoration: const BoxDecoration(
-          color: Hue.carbon,
-          borderRadius: Radii.card,
-        ),
-        child: const Icon(AppIcons.delete, color: Hue.white),
-      ),
-      onDismissed: (_) => onRemove(),
+      onGone: onRemove,
       child: MergeSemantics(
         child: Semantics(
           button: true,
@@ -533,7 +558,7 @@ class _Origin extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l, d = draft;
     return Padding(
-      padding: const EdgeInsets.only(top: Gap.x26),
+      padding: const EdgeInsets.only(top: Gap.x42),
       child: Column(
         spacing: Gap.x9,
         children: [
@@ -561,46 +586,61 @@ class _Origin extends StatelessWidget {
 
 /// The green pill, and above it what still stands in its way.
 class _SaveBar extends StatelessWidget {
-  const _SaveBar({required this.blocked, required this.onSave});
+  const _SaveBar({
+    required this.blocked,
+    required this.reason,
+    required this.open,
+    required this.onSave,
+    required this.onDelete,
+  });
 
   final String? blocked;
+
+  /// Shakes the reason.
+  final Key reason;
+
+  /// How many questions are left.
+  final int open;
   final VoidCallback onSave;
 
+  /// Set when deleting the meal is all that is left to do.
+  final VoidCallback? onDelete;
+
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      AnimatedSize(
-        duration: Motion.of(context, Motion.quick),
-        curve: Motion.curve,
-        child: blocked == null
-            ? const SizedBox(width: double.infinity)
-            : Padding(
-                padding: const EdgeInsets.only(bottom: Gap.x11),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Gap.x9,
-                  children: [
-                    const Icon(
-                      AppIcons.warning,
-                      size: 21,
-                      applyTextScaling: true,
-                    ),
-                    Expanded(
-                      child: Text(blocked!, style: context.text.bodyMedium),
-                    ),
-                  ],
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AnimatedSize(
+          duration: Motion.of(context, Motion.quick),
+          curve: Motion.curve,
+          child: blocked == null
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(bottom: Gap.x11),
+                  child: Nudge(
+                    key: reason,
+                    child: SignedLine(AppIcons.warning, blocked!),
+                  ),
                 ),
-              ),
-      ),
-      ActionPill(
-        icon: AppIcons.check,
-        label: context.l.saveMeal,
-        onPressed: onSave,
-      ),
-    ],
-  );
+        ),
+        if (onDelete != null)
+          FilledButton.icon(
+            onPressed: onDelete,
+            icon: const Icon(AppIcons.delete),
+            label: Text(l.deleteMeal),
+          )
+        else
+          ActionPill(
+            icon: AppIcons.check,
+            label: open == 0 ? l.saveMeal : l.saveMealOpen(open),
+            onPressed: onSave,
+          ),
+      ],
+    );
+  }
 }
 
 /// Loads a saved meal for editing.

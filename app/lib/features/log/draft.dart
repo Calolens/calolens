@@ -68,7 +68,14 @@ class DraftItem {
                 Serving(unit, e.grams / e.quantity),
             ],
           ),
-      portion: Portion(quantity: e.quantity, unit: unit, grams: e.grams),
+      portion: Portion(
+        quantity: e.quantity,
+        unit: unit,
+        grams: e.grams,
+        measured:
+            food == null ||
+            Portion.resolve(e.quantity, unit, food.servings).measured,
+      ),
       fat: FatLevel.values.where((f) => f.name == e.fatLevel).firstOrNull,
       origin: Origin.values.firstWhere(
         (o) => o.name == e.origin,
@@ -251,12 +258,12 @@ class MealDraft {
   Nutrients get total => sumNutrients(items.map((i) => i.nutrients));
   KcalRange get range =>
       items.map((i) => i.range).fold(const KcalRange(0, 0), (a, b) => a + b);
-  bool get canSave => items.isNotEmpty && items.every((i) => i.food != null);
 
   MealDraft copyWith({
     MealSlot? slot,
     List<DraftItem>? items,
     DateTime? loggedAt,
+    String? sentTo,
   }) => MealDraft(
     id: id,
     loggedAt: loggedAt ?? this.loggedAt,
@@ -268,8 +275,9 @@ class MealDraft {
     photo: photo,
     photoPath: photoPath,
     aiRunId: aiRunId,
-    sentTo: sentTo,
-    summary: summary,
+    sentTo: sentTo ?? this.sentTo,
+    // It tells the old foods and the old meal of the day.
+    summary: items == null && slot == null ? summary : null,
     decisionsFailed: decisionsFailed,
     isNew: isNew,
   );
@@ -283,6 +291,7 @@ class MealDraft {
       note: note,
       photoPath: photoPath ?? this.photoPath,
       aiRunId: aiRunId,
+      summary: summary,
       updatedAt: DateTime.now(),
     ),
     [for (final (i, item) in _saidOrder.indexed) item.toEntry(id, i)],

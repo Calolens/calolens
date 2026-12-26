@@ -12,6 +12,7 @@ import 'package:calolens/core/state.dart';
 import 'package:calolens/core/text.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/features/backup/backup.dart';
+import 'package:calolens/features/log/draft.dart';
 import 'package:calolens/features/log/review_questions.dart';
 import 'package:calolens/features/trends/charts.dart';
 import 'package:calolens/main.dart';
@@ -248,8 +249,8 @@ void main() {
     await t.tap(find.text('Find foods'));
     await settle(t);
     expect(find.text('Check your meal'), findsOneWidget);
-    await see(t, find.text('Save meal'));
-    await t.tap(find.text('Save meal'));
+    // The button says how many answers are still a guess.
+    await t.tap(find.text('Save meal, 2\u00a0to\u00a0check'));
     await settle(t);
     expect(find.text('Meal saved'), findsOneWidget);
     final entries = await finish(t, db.select(db.mealEntries).get());
@@ -270,7 +271,7 @@ void main() {
     await see(t, find.text('Find foods'));
     await t.tap(find.text('Find foods'));
     await settle(t);
-    await t.tap(find.text('Save meal'));
+    await t.tap(find.text('Save meal, 1\u00a0to\u00a0check'));
     await settle(t);
     expect(find.textContaining('Choose a food for “zzqqxx”'), findsOneWidget);
     expect(find.text('No match for “zzqqxx”'), findsOneWidget);
@@ -345,6 +346,172 @@ void main() {
     expect(entries.map((e) => e.quantity), [2, 1.5]);
     expect(entries.last.fatLevel, FatLevel.lots.name);
     semantics.dispose();
+
+    // The meal can be taken back from the message on the Diary.
+    await t.tap(find.text('Done'));
+    await settle(t);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(await finish(t, db.select(db.meals).get()), isEmpty);
+    await stop(t);
+  });
+
+  MealDraft lunch(List<DraftItem> items) => MealDraft(
+    id: 'lunch',
+    loggedAt: DateTime.now(),
+    slot: MealSlot.lunch,
+    items: items,
+  );
+
+  /// The foods table has no bowl for this one, so its weight is a guess.
+  DraftItem guessed() => const DraftItem(
+    key: 'chips',
+    heard: 'chips',
+    food: Food(
+      id: 'usda:1',
+      source: FoodSource.usda,
+      name: 'Chips',
+      per100g: Nutrients(kcal: 400, protein: 6, carbs: 50, fat: 20),
+    ),
+    portion: Portion(
+      quantity: 1,
+      unit: PortionUnit.bowl,
+      grams: 40,
+      measured: false,
+    ),
+    origin: Origin.photo,
+    basis: PortionBasis.photo,
+    doubts: {Doubt.amount},
+  );
+
+  Future<void> review(WidgetTester t, MealDraft draft) async {
+    GoRouter.of(t.element(find.byType(Scaffold).last))
+        .push('/review', extra: draft)
+        .ignore();
+    await settle(t);
+  }
+
+  testWidgets('the portion sheet keeps a guessed weight and never sticks', (
+    t,
+  ) async {
+    await start(t);
+    await review(t, lunch([guessed()]));
+    await t.tap(find.text('Other'));
+    await settle(t);
+    final less = find.bySemanticsLabel('Less Chips');
+    final more = find.bySemanticsLabel('More Chips');
+    await t.tap(more);
+    await settle(t);
+    expect(find.text('240 kcal'), findsOneWidget);
+
+    // From too much, one tap leads to the most that can be used.
+    await t.enterText(find.byType(TextField).last, '80');
+    await settle(t);
+    expect(find.text('Enter an amount between 1 g and 2 kg.'), findsOneWidget);
+    await t.tap(more, warnIfMissed: false);
+    await settle(t);
+    expect(find.widgetWithText(TextField, '80'), findsOneWidget);
+    await t.tap(less);
+    await settle(t);
+    expect(find.widgetWithText(TextField, '50'), findsOneWidget);
+    expect(find.text('8,000 kcal'), findsOneWidget);
+    await t.enterText(find.byType(TextField).last, '¼');
+    await settle(t);
+    await t.tap(less, warnIfMissed: false);
+    await settle(t);
+    expect(find.widgetWithText(TextField, '¼'), findsOneWidget);
+
+    // Another food keeps the amount that was just set.
+    await t.enterText(find.byType(TextField).last, '3');
+    await settle(t);
+    await t.ensureVisible(find.text('Change food'));
+    await settle(t);
+    await t.tap(find.text('Change food'));
+    await settle(t);
+    await t.enterText(find.byType(TextField).last, 'idli');
+    await settle(t);
+    await t.tap(find.text('Idli').last);
+    await settle(t);
+    expect(find.text('Chips'), findsNothing);
+    expect(find.textContaining('3 bowls, 120\u00a0g'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('a saved meal without foods can be deleted or left', (t) async {
+    await start(t);
+    await addLunch(t, 0, 500);
+    Future<void> empty() async {
+      GoRouter.of(t.element(find.byType(Scaffold).last))
+          .push('/meal/lunch-0')
+          .ignore();
+      await settle(t);
+      await t.drag(find.text('Lunch of day 0'), const Offset(-300, 0));
+      await settle(t);
+      expect(find.text('Save meal'), findsNothing);
+    }
+
+    Future<int> meals() async =>
+        (await finish(t, db.select(db.meals).get())).length;
+
+    await empty();
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(find.text('Changes not saved'), findsOneWidget);
+    expect(await meals(), 1);
+    await empty();
+    await t.tap(find.text('Delete meal'));
+    await settle(t);
+    expect(await meals(), 0);
+    await stop(t);
+  });
+
+  testWidgets('a failed summary can be tried again, and an estimate is told', (
+    t,
+  ) async {
+    await start(
+      t,
+      settings: const AppSettings(onboarded: true, providerId: 'sarvam'),
+      http: FakeAi({
+        'v2/chat/completions': [429],
+      }),
+    );
+    await finish(
+      t,
+      ProviderScope.containerOf(t.element(find.byType(CaloLensApp)))
+          .read(providerSetupsProvider.notifier)
+          .save(AiVendor.sarvam, apiKey: 'k', consent: true),
+    );
+    await addLunch(t, 0, 500);
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.push('/saved/lunch-0').ignore();
+    await settle(t);
+    final again = find.widgetWithText(FilledButton, 'Try again');
+    await see(t, again);
+    final before = (await finish(t, db.select(db.aiRuns).get())).length;
+    await t.tap(again);
+    await settle(t);
+    expect(
+      await finish(t, db.select(db.aiRuns).get()),
+      hasLength(greaterThan(before)),
+    );
+    expect(again, findsOneWidget);
+
+    await review(
+      t,
+      lunch([
+        DraftItem(
+          key: 'n',
+          heard: 'flurb',
+          portion: Portion.resolve(1, PortionUnit.katori, const []),
+          origin: Origin.text,
+          basis: PortionBasis.typedOrSpoken,
+        ),
+      ]),
+    );
+    await t.tap(find.textContaining('for an estimate'));
+    await settle(t);
+    expect(find.text('Sent to Sarvam AI with your key'), findsOneWidget);
+    expect(find.text('Worked out on this phone'), findsNothing);
     await stop(t);
   });
 

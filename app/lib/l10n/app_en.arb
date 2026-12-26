@@ -102,7 +102,7 @@
   "fatLots": "A lot",
   "fatQuestion": "How much oil, ghee or butter?",
   "sourceUsda": "USDA",
-  "sourceRecipe": "Our recipe, draft",
+  "sourceRecipe": "Our recipe, an estimate",
   "sourceOff": "Open Food Facts",
   "sourceUser": "Your food",
   "sourceAi": "AI estimate",
@@ -241,7 +241,7 @@
       }
     }
   },
-  "decisionsFailed": "The second AI step did not answer, so simple rules picked these. Please check each food.",
+  "decisionsFailed": "The AI stopped halfway, so check every food.",
   "youSaid": "“{text}”",
   "@youSaid": {
     "placeholders": {
@@ -271,7 +271,6 @@
   },
   "mealDeleted": "Meal deleted",
   "discardTitle": "Leave without saving?",
-  "discardBody": "Your changes to this meal will be lost.",
   "discard": "Leave",
   "changeFood": "Change food",
   "heardAs": "from “{name}”",
@@ -946,7 +945,6 @@
     }
   },
   "foods": "Foods",
-  "changeSlot": "Change the meal of the day",
   "mealNotSaved": "Meal not saved",
   "changesNotSaved": "Changes not saved",
   "saveFailed": "The meal was not saved. Try again.",
@@ -1693,5 +1691,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "saveMealOpen": "Save meal, {count} to check",
+  "@saveMealOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteMeal": "Delete meal",
+  "savedMealEmpty": "This meal is empty. Add a food or delete it.",
+  "whichMeal": "Which meal is this?"
 }
