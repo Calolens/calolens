@@ -7,6 +7,7 @@ import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/theme.dart';
+import 'package:calolens/core/theme_mode.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:dio/dio.dart';
@@ -392,6 +393,61 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('the theme can be chosen, and is kept', (t) async {
+    final dir = Directory.systemTemp.createTempSync('theme');
+    final messenger = t.binding.defaultBinaryMessenger;
+    const paths = MethodChannel('plugins.flutter.io/path_provider');
+    const native = MethodChannel('app.calolens/theme');
+    final told = <String>[];
+    messenger
+      ..setMockMethodCallHandler(paths, (_) async => dir.path)
+      ..setMockMethodCallHandler(native, (c) async {
+        told.add(File('${dir.path}/theme').readAsStringSync());
+        return null;
+      });
+    addTearDown(() {
+      messenger
+        ..setMockMethodCallHandler(paths, null)
+        ..setMockMethodCallHandler(native, null);
+      themeMode.value = ThemeMode.system;
+      dir.deleteSync(recursive: true);
+    });
+    Brightness shown() =>
+        Theme.of(t.element(find.byType(Scaffold).last)).brightness;
+
+    await start(t);
+    await t.tap(find.text('Settings'));
+    await settle(t);
+    expect(shown(), Brightness.light);
+
+    await see(t, find.text('Dark'));
+    await t.tap(find.text('Dark'));
+    await settle(t);
+    expect(shown(), Brightness.dark);
+    expect(told, ['dark']);
+
+    // A new start reads the choice again.
+    themeMode.value = ThemeMode.system;
+    await t.runAsync(loadThemeMode);
+    expect(themeMode.value, ThemeMode.dark);
+
+    // The choice wins over the phone, until it is automatic again.
+    t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await t.tap(find.text('Light'));
+    await settle(t);
+    expect(shown(), Brightness.light);
+    await t.tap(find.text('Automatic'));
+    await settle(t);
+    expect(shown(), Brightness.dark);
+    expect(told, ['dark', 'light', 'system']);
+
+    // A damaged file must not stop the app.
+    File('${dir.path}/theme').writeAsStringSync('?');
+    await t.runAsync(loadThemeMode);
+    expect(themeMode.value, ThemeMode.system);
+    await stop(t);
+  });
+
   test('text colours have enough contrast in both themes', () {
     double contrast(Color a, Color b) {
       final x = a.computeLuminance(), y = b.computeLuminance();
@@ -410,6 +466,9 @@ void main() {
         ('quiet text on the sky', c.onSurfaceVariant, p.skyTop),
         ('buttons', c.onPrimary, c.primary),
         ('questions', p.onAsk, p.ask),
+        ('titles in questions', c.onSurface, p.ask),
+        ('disabled buttons', c.onSurfaceVariant, p.track),
+        ('navigation', c.onSurfaceVariant, p.bar.withValues(alpha: 1)),
         ('controls in questions', c.onSurface, p.onCard.control),
         ('plate', c.onSurface, p.plate),
         ('errors', c.error, c.surface),
@@ -420,6 +479,9 @@ void main() {
           greaterThanOrEqualTo(4.5),
           reason: '$name, ${brightness.name}',
         );
+      }
+      for (final bg in [c.surface, p.card, p.plate]) {
+        expect(contrast(p.energy, bg), greaterThanOrEqualTo(3));
       }
     }
   });

@@ -10,16 +10,18 @@ import 'core/secrets.dart';
 import 'core/state.dart';
 import 'core/text.dart';
 import 'core/theme.dart';
+import 'core/theme_mode.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/common.dart' as ui;
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
       'Inter',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
+  await loadThemeMode();
   runApp(const Bootstrap());
 }
 
@@ -72,16 +74,25 @@ class CaloLensApp extends ConsumerWidget {
   const CaloLensApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
-    title: 'CaloLens',
-    debugShowCheckedModeBanner: false,
-    theme: buildTheme(Brightness.light),
-    darkTheme: buildTheme(Brightness.dark),
-    localizationsDelegates: localizationDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    routerConfig: ref.watch(routerProvider),
-    builder: _withBars,
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+    return ValueListenableBuilder(
+      valueListenable: themeMode,
+      builder: (context, mode, _) => MaterialApp.router(
+        title: 'CaloLens',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: mode,
+        // Cards have a theme of their own, which cannot fade with the page.
+        themeAnimationStyle: AnimationStyle.noAnimation,
+        localizationsDelegates: localizationDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+        builder: _withBars,
+      ),
+    );
+  }
 }
 
 /// Clear bars on every page. MaterialApp alone would make the bottom bar black.
@@ -109,6 +120,7 @@ class _Shell extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     theme: buildTheme(Brightness.light),
     darkTheme: buildTheme(Brightness.dark),
+    themeMode: themeMode.value,
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: _withBars,

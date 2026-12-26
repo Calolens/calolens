@@ -202,7 +202,7 @@ class _Tick extends StatelessWidget {
         Icons.check_rounded,
         size: 72,
         color: context.palette.good,
-        ink: const Color(0xFF1F2025),
+        ink: Palette.charcoal,
       ),
     ),
   );

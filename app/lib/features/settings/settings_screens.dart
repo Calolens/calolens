@@ -12,6 +12,7 @@ import '../../core/settings.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/theme_mode.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -84,6 +85,23 @@ class SettingsScreen extends ConsumerWidget {
                 goal == null || s.hideNumbers ? null : l.kcal(fmt(goal.kcal)),
               ),
             ]),
+            SectionTitle(l.appearance),
+            ValueListenableBuilder(
+              valueListenable: themeMode,
+              builder: (context, mode, _) => Segments(
+                options: [
+                  (ThemeMode.system, l.themeAutomatic),
+                  (ThemeMode.light, l.themeLight),
+                  (ThemeMode.dark, l.themeDark),
+                ],
+                value: mode,
+                onChanged: setThemeMode,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+              child: Text(l.themeNote, style: context.text.bodySmall),
+            ),
             SectionTitle(l.summaries),
             _Group([
               toggle(
