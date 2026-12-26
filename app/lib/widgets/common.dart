@@ -327,10 +327,20 @@ class SectionTitle extends StatelessWidget {
 class AskBox extends StatelessWidget {
   const AskBox({required this.child, super.key, this.color = Hue.ask});
 
-  /// A problem, with a sign in front so that colour is not the only hint.
-  AskBox.problem(String text, {super.key})
+  /// A problem, with a sign in front so that colour is not the only hint. The
+  /// first of [actions] is the best next step, a black pill. Others are ghost
+  /// pills.
+  AskBox.problem(String text, {super.key, List<Widget> actions = const []})
     : color = Hue.problem,
-      child = SignedLine(AppIcons.warning, text);
+      child = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x9,
+        children: [
+          SignedLine(AppIcons.warning, text),
+          if (actions.isNotEmpty) const SizedBox(height: Gap.x4),
+          ...actions,
+        ],
+      );
 
   AskBox.info(String text, {super.key})
     : color = Hue.info,
