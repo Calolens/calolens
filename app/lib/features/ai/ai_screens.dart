@@ -36,9 +36,10 @@ class AiProvidersScreen extends ConsumerWidget {
       ref.watch(settingsProvider.select((s) => s.providerId)),
     );
     final active = (setups?[chosen]?.ready ?? false) ? chosen : null;
+    final again = ref.watch(agreeAgainProvider);
 
     void use(AiVendor? v) {
-      if (v == active) return;
+      if (v == active && v == chosen) return;
       final settings = ref.read(settingsProvider.notifier);
       Feel.select();
       settings.change((s) => s.copyWith(providerId: () => v?.name));
@@ -48,7 +49,7 @@ class AiProvidersScreen extends ConsumerWidget {
         action: MessageAction(
           label: l.undo,
           onPressed: () => settings.change(
-            (s) => s.copyWith(providerId: () => active?.name),
+            (s) => s.copyWith(providerId: () => chosen?.name),
           ),
         ),
       );
@@ -80,7 +81,9 @@ class AiProvidersScreen extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: Gap.x7),
               child: _Choice(
                 title: vendorName(l, v),
-                note: vendorNote(l, v),
+                note: v == chosen && again != null
+                    ? l.agreeAgain(again.name)
+                    : vendorNote(l, v),
                 chosen: v == active,
                 opens: !setups[v]!.ready,
                 // The one in use has nothing left to choose, so it opens.

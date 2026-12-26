@@ -457,6 +457,14 @@
   "aiIntro": "AI finds foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.",
   "inUse": "In use",
   "offlineNow": "This phone only",
+  "agreeAgain": "{provider} waits until you agree once more",
+  "@agreeAgain": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
   "customServer": "Your own server",
   "sarvamNote": "Photos, speech and Indian languages",
   "openaiNote": "Photos and speech",

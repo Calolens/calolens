@@ -315,6 +315,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l, ai = ref.watch(activeAiProvider).value;
+    final again = ref.watch(agreeAgainProvider);
     final photo = _photo, quick = ref.watch(quickMatchProvider);
     final found = _suggestions ?? const <Food>[];
     ref.listen(quickMatchProvider, (_, now) {
@@ -456,8 +457,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
               RowTile(
                 icon: AppIcons.sparkle,
                 title: l.photoAi,
-                note: l.photoAiNote,
-                onTap: () => context.push('/ai'),
+                note: again == null ? l.photoAiNote : l.agreeAgain(again.name),
+                onTap: () => context.push(again?.path ?? '/ai'),
               ),
             ],
             // An offer only for people without AI, or when it just failed.

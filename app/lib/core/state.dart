@@ -336,5 +336,20 @@ final activeAiProvider = FutureProvider<ActiveAi?>((ref) async {
   );
 });
 
+/// The chosen provider while it waits for a new agreement, because the words to
+/// agree to have changed since.
+final agreeAgainProvider = Provider<({String path, String name})?>((ref) {
+  final vendor = AiVendor.parse(
+    ref.watch(settingsProvider.select((s) => s.providerId)),
+  );
+  final setup = ref.watch(providerSetupsProvider).value?[vendor];
+  if (setup == null || setup.consented) return null;
+  if (!setup.hasKey && setup.baseUrl == null) return null;
+  return (
+    path: '/ai/${setup.vendor.name}',
+    name: setup.vendor == AiVendor.custom ? setup.host : setup.vendor.label,
+  );
+});
+
 /// Cuisine IDs used in the food database.
 const cuisineIds = ['south_indian', 'north_indian'];

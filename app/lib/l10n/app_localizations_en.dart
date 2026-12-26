@@ -722,6 +722,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineNow => 'This phone only';
 
   @override
+  String agreeAgain(String provider) {
+    return '$provider waits until you agree once more';
+  }
+
+  @override
   String get customServer => 'Your own server';
 
   @override

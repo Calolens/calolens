@@ -1159,6 +1159,12 @@ abstract class AppLocalizations {
   /// **'This phone only'**
   String get offlineNow;
 
+  /// No description provided for @agreeAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} waits until you agree once more'**
+  String agreeAgain(String provider);
+
   /// No description provided for @customServer.
   ///
   /// In en, this message translates to:

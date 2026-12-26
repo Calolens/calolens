@@ -1126,7 +1126,30 @@ void main() {
     expect(await ready(), isFalse);
     expect(await finish(t, c.read(activeAiProvider.future)), isNull);
 
-    await open(t, '/ai/sarvam');
+    // Every page that needs it says why, and leads straight there.
+    const waits = 'Sarvam AI waits until you agree once more';
+    for (final page in ['/photo', '/speak', '/ai']) {
+      await open(t, page);
+      await see(t, find.text(waits));
+      expect(find.text(waits), findsOneWidget);
+      if (page != '/ai') await t.binding.handlePopRoute();
+      await settle(t);
+    }
+    // Going on without AI ends the question, and can be undone.
+    await t.ensureVisible(find.text('This phone only'));
+    await settle(t);
+    await t.tap(find.text('This phone only'));
+    await settle(t);
+    expect(find.text(waits), findsNothing);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    await see(t, find.text(waits));
+    await t.binding.handlePopRoute();
+    await settle(t);
+    await t.tap(find.text('Settings'));
+    await settle(t);
+    await t.tap(find.text(waits));
+    await settle(t);
     expect(find.textContaining('your goal'), findsOneWidget);
     for (final text in [
       'I am 18 or older',

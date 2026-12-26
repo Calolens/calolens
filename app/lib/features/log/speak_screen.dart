@@ -366,6 +366,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final found = ref.watch(activeAiProvider);
+    final again = ref.watch(agreeAgainProvider);
     final ai = found.value;
     // Known before the provider is ready, so that the page never jumps.
     final hasAi =
@@ -452,10 +453,14 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                               : l.speakInstead,
                           note: canSpeak
                               ? null
+                              : again != null
+                              ? l.agreeAgain(again.name)
                               : ai == null
                               ? l.speakNeedsProvider
                               : l.speakUnsupported(ai.name),
-                          onTap: canSpeak ? talk : () => context.push('/ai'),
+                          onTap: canSpeak
+                              ? talk
+                              : () => context.push(again?.path ?? '/ai'),
                         ),
                 ),
               ],

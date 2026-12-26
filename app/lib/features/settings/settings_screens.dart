@@ -29,6 +29,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, s = ref.watch(settingsProvider);
     final ai = ref.watch(activeAiProvider);
+    final again = ref.watch(agreeAgainProvider);
     final goal = ref.watch(goalProvider(ref.watch(todayProvider)));
     void change(AppSettings Function(AppSettings) f) =>
         ref.read(settingsProvider.notifier).change(f);
@@ -99,8 +100,10 @@ class SettingsScreen extends ConsumerWidget {
               link(
                 AppIcons.sparkle,
                 l.aiTitle,
-                '/ai',
-                ai.value?.name ?? (ai.hasValue ? l.offlineNow : null),
+                again?.path ?? '/ai',
+                again != null
+                    ? l.agreeAgain(again.name)
+                    : ai.value?.name ?? (ai.hasValue ? l.offlineNow : null),
               ),
             ]),
             SectionTitle(l.summaries),
