@@ -387,7 +387,7 @@
   },
   "trendsEmpty": "Log a few meals to fill this page.",
   "weight": "Weight",
-  "weightInvalid": "Enter a weight between 20 and 400 kg.",
+  "weightInvalid": "Enter a weight between {least} and {most} kg.",
   "goalTitle": "Daily goal",
   "goalCalculate": "Work it out",
   "goalOwn": "My number",
@@ -1097,7 +1097,7 @@
   },
   "brandAndMeasure": "Brand and measure",
   "brand": "Brand",
-  "trendsAverage": "kcal a day, on average",
+  "trendsAverage": "kcal a day, on average",
   "trendsTodayOnly": "kcal today so far",
   "trendsOneDay": "kcal on {day}",
   "@trendsOneDay": {
@@ -1107,7 +1107,7 @@
       }
     }
   },
-  "nearGoal": "Close to your goal of {goal}.",
+  "nearGoal": "Close to your goal of {goal}.",
   "@nearGoal": {
     "placeholders": {
       "goal": {
@@ -1115,7 +1115,7 @@
       }
     }
   },
-  "underGoal": "{kcal} kcal under your goal of {goal}.",
+  "underGoal": "{kcal} kcal under your goal of {goal}.",
   "@underGoal": {
     "placeholders": {
       "kcal": {
@@ -1126,7 +1126,7 @@
       }
     }
   },
-  "overGoal": "{kcal} kcal over your goal of {goal}.",
+  "overGoal": "{kcal} kcal over your goal of {goal}.",
   "@overGoal": {
     "placeholders": {
       "kcal": {
@@ -1185,7 +1185,7 @@
       }
     }
   },
-  "factMore": "{kcal} kcal a day more",
+  "factMore": "{kcal} kcal more a day",
   "@factMore": {
     "placeholders": {
       "kcal": {
@@ -1193,7 +1193,7 @@
       }
     }
   },
-  "factLess": "{kcal} kcal a day less",
+  "factLess": "{kcal} kcal less a day",
   "@factLess": {
     "placeholders": {
       "kcal": {
@@ -1262,8 +1262,7 @@
   },
   "factProteinNear": "Close to your goal",
   "factProteinReached": "Goal reached",
-  "dayByDay": "Day by day",
-  "touchBar": "Touch a bar to see its day",
+  "touchBar": "Touch a bar to see its day",
   "notLogged": "Not logged",
   "todaySoFar": "Today so far",
   "goalWord": "Goal",
@@ -1276,16 +1275,13 @@
       }
     }
   },
-  "barsWords": "Bar chart of {days} days. Highest {high}, lowest {low}. {empty, plural, =0{Every day has entries.} =1{1 day has no entries.} other{{empty} days have no entries.}}",
+  "barsWords": "Bar chart of {days} days. {said}. {empty, plural, =0{Every day has entries.} =1{1 day has no entries.} other{{empty} days have no entries.}}",
   "@barsWords": {
     "placeholders": {
       "days": {
         "type": "int"
       },
-      "high": {
-        "type": "String"
-      },
-      "low": {
+      "said": {
         "type": "String"
       },
       "empty": {
@@ -1303,7 +1299,7 @@
       }
     }
   },
-  "ofLastDays": "Out of the last {count} days.",
+  "ofLastDays": "Out of the last {count} days.",
   "@ofLastDays": {
     "placeholders": {
       "count": {
@@ -1408,7 +1404,7 @@
     }
   },
   "weightNow": "Weight today",
-  "weightChangeToday": "Change today",
+  "weightChangeToday": "Change today’s weight",
   "weightSaved": "Weight saved",
   "weightDeleted": "Weight deleted",
   "weightDelete": "Delete the weight of {day}",
@@ -1623,6 +1619,64 @@
       },
       "kg": {
         "type": "String"
+      }
+    }
+  },
+  "@weightInvalid": {
+    "placeholders": {
+      "least": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWord": "today",
+  "barsOnly": "Only {day} is logged",
+  "@barsOnly": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "barsOneFull": "{day} is the only full day",
+  "@barsOneFull": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "barsEnds": "Highest {high}, lowest {low}",
+  "@barsEnds": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "barsSame": "The same on each full day",
+  "barsMeals": "{low} to {high} meals a day",
+  "@barsMeals": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "barsMealsSame": "{count, plural, =1{1 meal} other{{count} meals}} a day",
+  "@barsMealsSame": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   }

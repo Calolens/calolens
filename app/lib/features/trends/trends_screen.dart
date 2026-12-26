@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:drift/drift.dart' show ComparableExpr;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
@@ -17,6 +19,7 @@ import '../../widgets/surfaces.dart';
 import '../log/log_actions.dart';
 import 'charts.dart';
 import 'insights.dart';
+import 'waiting.dart';
 import 'weight_card.dart';
 
 /// Twice the longest period, so that another period needs no loading and each
@@ -96,8 +99,17 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
     final l = context.l;
     final data = totals.value, g = goal.value;
     // Together with the goal, so that nothing on the page changes its mind.
-    if (data == null || goal.isLoading && !goal.hasValue) {
-      return _waiting(totals, () => ref.invalidate(_totalsProvider(today)));
+    if (data == null || !goal.hasValue) {
+      return [
+        Waiting(
+          data == null ? totals : goal,
+          lines: 5,
+          problem: l.trendsFailed,
+          onRetry: () => ref
+            ..invalidate(_totalsProvider(today))
+            ..invalidate(goalProvider(today)),
+        ),
+      ];
     }
     final p = Period(
       data,
@@ -143,7 +155,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
           ],
         ),
       ),
-      const SizedBox(height: Gap.x26),
+      const SizedBox(height: Gap.x42),
       if (p.facts.isNotEmpty)
         _Facts([for (final f in p.facts) _words(f, p)])
       else if (!p.onlyToday)
@@ -152,22 +164,20 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
           textAlign: TextAlign.center,
           style: context.text.bodyMedium,
         ),
-      if (g == null && goal.hasValue)
-        Padding(
-          padding: EdgeInsets.only(top: p.onlyToday ? 0 : Gap.x18),
-          child: RowTile(
-            roomy: true,
-            icon: AppIcons.goal,
-            title: l.setGoal,
-            note: l.setGoalNote,
-            onTap: () => context.push('/goal'),
-          ),
+      if (g == null) ...[
+        if (!p.onlyToday) const SizedBox(height: Gap.x18),
+        RowTile(
+          roomy: true,
+          icon: AppIcons.goal,
+          title: l.setGoal,
+          note: l.setGoalNote,
+          onTap: () => context.push('/goal'),
         ),
-      const SizedBox(height: Gap.x26),
+      ],
+      if (!p.onlyToday || g == null) const SizedBox(height: Gap.x42),
       _DaysCard(
         days: p.days,
         values: [for (final d in p.days) p.kcal(d)],
-        format: (v) => l.kcal(fmt(v)),
         line: g != null
             ? (l.goalWord, g.kcal)
             : p.counted.length >= enoughDays
@@ -253,10 +263,27 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
   ) {
     final l = context.l, data = meals.value;
     if (data == null) {
-      return _waiting(meals, () => ref.invalidate(_mealsProvider(today)));
+      return [
+        Waiting(
+          meals,
+          lines: 5,
+          problem: l.trendsFailed,
+          onRetry: () => ref.invalidate(_mealsProvider(today)),
+        ),
+      ];
     }
     final h = Habits(data, today: today, length: _length);
     if (h.logged == 0) return _nothing(data.keys, today, hide: true);
+    final facts = [
+      if (h.inARow > 0)
+        _Said(
+          AppIcons.calendar,
+          l.factInARow(h.inARow),
+          h.todayLogged ? l.upToToday : l.upToYesterday,
+        ),
+      if (h.most case (final slot, final days))
+        _Said(slotIcon(slot), l.factMost(l.slot(slot)), l.onDays(days)),
+    ];
     return [
       MergeSemantics(
         child: Column(
@@ -273,39 +300,27 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
           ],
         ),
       ),
-      const SizedBox(height: Gap.x26),
-      _Facts([
-        if (h.inARow > 0)
-          _Said(
-            AppIcons.calendar,
-            l.factInARow(h.inARow),
-            h.todayLogged ? l.upToToday : l.upToYesterday,
-          ),
-        if (h.most case (final slot, final days))
-          _Said(slotIcon(slot), l.factMost(l.slot(slot)), l.onDays(days)),
-      ]),
-      const SizedBox(height: Gap.x26),
+      const SizedBox(height: Gap.x42),
+      if (facts.isNotEmpty)
+        _Facts(facts)
+      else if (h.logged < enoughDays)
+        Text(
+          l.factsSoon(enoughDays - h.logged),
+          textAlign: TextAlign.center,
+          style: context.text.bodyMedium,
+        ),
+      if (facts.isNotEmpty || h.logged < enoughDays)
+        const SizedBox(height: Gap.x42),
       _DaysCard(
         days: h.days,
         values: [
           for (final d in h.days)
             if (h.count(d) case final n) n == 0 ? null : n.toDouble(),
         ],
-        format: (v) => l.mealCount(v.round()),
+        meals: true,
       ),
     ];
   }
-
-  /// The data comes from the phone in a blink, so the wait is only shown when
-  /// it is not a blink.
-  List<Widget> _waiting(AsyncValue<Object?> v, VoidCallback retry) => [
-    if (v.hasError) ...[
-      AskBox.problem(context.l.trendsFailed),
-      const SizedBox(height: Gap.x18),
-      FilledButton(onPressed: retry, child: Text(context.l.tryAgain)),
-    ] else
-      const Appear(index: 8, child: TextShimmer(lines: 5)),
-  ];
 
   List<Widget> _nothing(
     Iterable<String> logged,
@@ -453,7 +468,7 @@ class _FactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Icon(fact.icon, size: wide ? Gap.x42 : 24);
+    final icon = Icon(fact.icon, size: 24);
     final text = Text(
       fact.text,
       style: wide ? context.text.headlineSmall : context.text.titleLarge,
@@ -497,7 +512,7 @@ class _DaysCard extends ConsumerStatefulWidget {
   const _DaysCard({
     required this.days,
     required this.values,
-    required this.format,
+    this.meals = false,
     this.line,
   });
 
@@ -505,7 +520,9 @@ class _DaysCard extends ConsumerStatefulWidget {
 
   /// Null for a day without entries.
   final List<double?> values;
-  final String Function(double) format;
+
+  /// The values are meals, not calories.
+  final bool meals;
   final (String, double)? line;
 
   @override
@@ -515,30 +532,32 @@ class _DaysCard extends ConsumerStatefulWidget {
 class _DaysCardState extends ConsumerState<_DaysCard> {
   DateTime? _day;
 
-  String _value(int i) => switch (widget.values[i]) {
-    null => context.l.notLogged,
-    final v => widget.format(v),
-  };
+  String _value(int i) {
+    final l = context.l, v = widget.values[i];
+    return v == null
+        ? l.notLogged
+        : widget.meals
+        ? l.mealCount(v.round())
+        : l.kcal(fmt(v));
+  }
 
-  /// The chart for a screen reader. Today is not over, so it is only called
-  /// the lowest day when it stands alone.
-  String _words() {
-    final v = widget.values, l = context.l;
-    final logged = [
-      for (final (i, x) in v.indexed)
-        if (x != null) i,
-    ]..sort((a, b) => v[a]!.compareTo(v[b]!));
-    final low = logged.firstWhere(
-      (i) => i < v.length - 1,
-      orElse: () => logged.first,
-    );
-    String at(int i) => '${l.day(widget.days[i])}, ${_value(i)}';
-    return l.barsWords(
-      v.length,
-      at(logged.last),
-      at(low),
-      v.length - logged.length,
-    );
+  /// What the bars mean. The [exact] amounts are for a screen reader.
+  String _said({bool exact = false}) {
+    final l = context.l, v = widget.values;
+    final today = v.length - 1,
+        name = DateFormat(v.length > 7 ? 'd MMM' : 'EEE', l.localeName);
+    String day(int i) => i == today ? l.todayWord : name.format(widget.days[i]);
+    final (high, low) = ends(v);
+    final logged = v.nonNulls;
+    if (logged.length == 1) return l.barsOnly(day(high));
+    if (widget.meals) {
+      final least = logged.reduce(math.min).round(), most = v[high]!.round();
+      return least == most ? l.barsMealsSame(most) : l.barsMeals(least, most);
+    }
+    if (high == low) return l.barsOneFull(day(high));
+    if (_value(high) == _value(low)) return l.barsSame;
+    String at(int i) => exact ? '${day(i)}, ${_value(i)}' : day(i);
+    return l.barsEnds(at(high), at(low));
   }
 
   @override
@@ -554,7 +573,7 @@ class _DaysCardState extends ConsumerState<_DaysCard> {
             index: at < 0 ? 0 : 1,
             alignment: Alignment.centerLeft,
             children: [
-              _TwoLines(l.dayByDay, l.touchBar),
+              ExcludeSemantics(child: _TwoLines(_said(), l.touchBar)),
               Row(
                 spacing: Gap.x9,
                 children: [
@@ -581,7 +600,11 @@ class _DaysCardState extends ConsumerState<_DaysCard> {
             days: days,
             values: values,
             line: widget.line,
-            words: _words(),
+            words: l.barsWords(
+              days.length,
+              _said(exact: true),
+              values.where((v) => v == null).length,
+            ),
             valueWords: (i) => '${l.day(days[i])}, ${_value(i)}',
             picked: at < 0 ? null : at,
             onPick: (i) => setState(() => _day = i == null ? null : days[i]),
@@ -616,10 +639,7 @@ class _TwoLines extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(title, maxLines: 1, style: context.text.titleMedium),
-        ),
+        Text(title, style: context.text.titleMedium),
         Text(note, style: context.text.bodySmall),
       ],
     ),

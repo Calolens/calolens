@@ -13,9 +13,11 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import 'charts.dart';
 import 'insights.dart';
+import 'waiting.dart';
 
 /// Every weight, so that the last one is known however old it is.
 final _weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(
@@ -23,7 +25,7 @@ final _weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(
 );
 
 /// The last weight, how it changed, and a field for today that starts at the
-/// last weight. Touching a dot shows that day, and it can be deleted.
+/// last weight. Touching the line shows that day, and it can be deleted.
 class WeightCard extends ConsumerStatefulWidget {
   const WeightCard({required this.today, required this.length, super.key});
 
@@ -65,7 +67,10 @@ class _WeightCardState extends ConsumerState<WeightCard> {
 
   void _delete(BodyMetricRow row) {
     final diary = ref.read(diaryProvider), l = context.l;
-    setState(() => _picked = null);
+    setState(() {
+      _open = false;
+      _picked = null;
+    });
     diary.deleteWeight(row.day);
     Feel.warn();
     showMessage(
@@ -84,19 +89,11 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     final l = context.l;
     final loaded = ref.watch(_weightsProvider), all = loaded.value;
     if (all == null) {
-      return !loaded.hasError
-          ? const SizedBox.shrink()
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Gap.x9,
-              children: [
-                AskBox.problem(l.weightFailed),
-                OutlinedButton(
-                  onPressed: () => ref.invalidate(_weightsProvider),
-                  child: Text(l.tryAgain),
-                ),
-              ],
-            );
+      return Waiting(
+        loaded,
+        problem: l.weightFailed,
+        onRetry: () => ref.invalidate(_weightsProvider),
+      );
     }
     final last = all.lastOrNull;
     if (last == null && !_open) {
@@ -120,7 +117,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     final shown = at < 0 ? last : rows[at];
     final now = all.where((r) => r.day == dayKey(widget.today)).firstOrNull;
 
-    return PaperCard(
+    final card = PaperCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Gap.x18,
@@ -191,17 +188,31 @@ class _WeightCardState extends ConsumerState<WeightCard> {
               start: last?.weightKg,
               focus: last == null,
               onSave: (kg) => _save(kg, now),
+              onClose: _open ? _close : null,
             )
           else
             OutlinedButton(
               style: smallPill,
               onPressed: () => setState(() => _open = true),
-              child: Text(l.weightChangeToday, textAlign: TextAlign.center),
+              // Room above and below when large text needs two lines.
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Gap.x7),
+                child: Text(l.weightChangeToday, textAlign: TextAlign.center),
+              ),
             ),
         ],
       ),
     );
+    return PopScope(
+      canPop: !_open,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) _close();
+      },
+      child: card,
+    );
   }
+
+  void _close() => setState(() => _open = false);
 
   static double _least(List<(DateTime, double)> p) =>
       p.map((e) => e.$2).reduce((a, b) => a < b ? a : b);
@@ -233,11 +244,15 @@ class _Entry extends StatefulWidget {
     required this.focus,
     required this.onSave,
     super.key,
+    this.onClose,
   });
 
   final double? start;
   final bool focus;
   final ValueChanged<double> onSave;
+
+  /// Null when the field is always there.
+  final VoidCallback? onClose;
 
   @override
   State<_Entry> createState() => _EntryState();
@@ -257,11 +272,13 @@ class _EntryState extends State<_Entry> {
 
   double? get _kg => double.tryParse(_field.text.replaceAll(',', '.'));
 
-  static bool _possible(double? kg) => kg != null && kg >= 20 && kg <= 400;
+  static bool _possible(double? kg) =>
+      kg != null && kg >= leastKg && kg <= mostKg;
 
   void _save() {
     final kg = _kg;
     if (!_possible(kg)) {
+      Feel.warn();
       setState(() => _wrong = true);
       return;
     }
@@ -330,15 +347,39 @@ class _EntryState extends State<_Entry> {
       onPressed: _save,
       child: Text(l.save),
     );
+    final problem = _wrong
+        ? Semantics(
+            liveRegion: true,
+            child: SignedLine(
+              AppIcons.warning,
+              l.weightInvalid(fmt(leastKg), fmt(mostKg)),
+            ),
+          )
+        : null;
+    final title = Text(l.weightNow, style: context.text.titleMedium);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Gap.x9,
       children: [
-        Text(l.weightNow, style: context.text.titleMedium),
+        if (widget.onClose == null)
+          title
+        else
+          Row(
+            children: [
+              Expanded(child: title),
+              CircleButton(
+                icon: AppIcons.close,
+                label: l.cancel,
+                bare: true,
+                onTap: widget.onClose,
+              ),
+            ],
+          ),
         if (context.largeText) ...[
           amount,
+          ?problem,
           save,
-        ] else
+        ] else ...[
           Row(
             spacing: Gap.x9,
             children: [
@@ -346,17 +387,8 @@ class _EntryState extends State<_Entry> {
               save,
             ],
           ),
-        if (_wrong)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: Gap.x7,
-            children: [
-              const Icon(AppIcons.warning, size: 18),
-              Expanded(
-                child: Text(l.weightInvalid, style: context.text.bodyMedium),
-              ),
-            ],
-          ),
+          ?problem,
+        ],
       ],
     );
   }

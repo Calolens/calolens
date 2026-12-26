@@ -220,15 +220,27 @@ class Habits {
   }();
 }
 
+/// The highest and the lowest logged day, by index. The last day is today. It
+/// is not over, so it is only the lowest when it stands alone.
+(int, int) ends(List<double?> values) {
+  final logged = [
+    for (final (i, v) in values.indexed)
+      if (v != null) i,
+  ]..sort((a, b) => values[a]!.compareTo(values[b]!));
+  return (
+    logged.last,
+    logged.firstWhere((i) => i < values.length - 1, orElse: () => logged.first),
+  );
+}
+
+/// A weight outside of these is a slip of the finger.
+const leastKg = 25.0, mostKg = 400.0;
+
 /// How the weight moved between the first and the last entry, in kg. Null
-/// when the entries are too few or too close together to mean anything, as
-/// weight goes up and down by itself from day to day.
+/// with a single entry. 0 for a small change, as weight goes up and down by
+/// itself from day to day.
 double? weightChange(List<(DateTime, double)> entries) {
-  if (entries.length < enoughDays) return null;
-  final (a, first) = entries.first;
-  final (b, last) = entries.last;
-  // Hours, because a day can have 23 or 25 of them.
-  if ((b.difference(a).inHours / 24).round() < 5) return null;
-  final diff = last - first;
+  if (entries.length < 2) return null;
+  final diff = entries.last.$2 - entries.first.$2;
   return diff.abs() < 0.3 ? 0 : diff;
 }

@@ -47,6 +47,7 @@ class DayBars extends StatelessWidget {
       builder: (context, box) {
         final l = context.l, small = context.text.bodySmall!, n = days.length;
         final week = n <= 7;
+        final now = _widthOf(context, l.today, small);
         final side = line == null
             ? 0.0
             : Gap.x7 +
@@ -54,7 +55,10 @@ class DayBars extends StatelessWidget {
                     _widthOf(context, line!.$1, small),
                     _widthOf(context, fmt(line!.$2), small),
                   );
-        final plot = box.maxWidth - side;
+        // Today is a long word and never runs into the day before.
+        final plot = week
+            ? math.min(box.maxWidth - side, (box.maxWidth - now) / (n - 1) * n)
+            : box.maxWidth - side;
         final cell = plot / n;
         final top = [
           for (final v in values) v ?? 0,
@@ -65,14 +69,9 @@ class DayBars extends StatelessWidget {
 
         // Short names, or single letters where three do not fit.
         final names = DateFormat.E(l.localeName);
-        final now = _widthOf(context, l.today, small);
-        final roomy =
-            now - cell <= side &&
-            days
-                .take(7)
-                .every(
-                  (d) => _widthOf(context, names.format(d), small) <= cell,
-                );
+        final roomy = days
+            .take(7)
+            .every((d) => _widthOf(context, names.format(d), small) <= cell);
         final weekday = roomy ? names : DateFormat.EEEEE(l.localeName);
         final date = DateFormat('d MMM', l.localeName);
         String name(int i) => !week
@@ -380,7 +379,7 @@ class _KeyPainter extends CustomPainter {
   bool shouldRepaint(_KeyPainter old) => old.striped != striped;
 }
 
-/// A line through the weights, with a dot for each entry.
+/// A line through the weights, with a dot on the last one.
 class WeightLine extends StatelessWidget {
   const WeightLine({
     required this.points,
@@ -525,14 +524,12 @@ class _LinePainter extends CustomPainter {
       Paint()
         ..color = Hue.carbon
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
+        ..strokeWidth = 2
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round,
     );
     final black = Paint()..color = Hue.carbon;
-    for (final p in at) {
-      canvas.drawCircle(p, at.length > 10 ? 3 : 4.5, black);
-    }
+    canvas.drawCircle(at.last, 4.5, black);
     if (picked case final int i) {
       canvas
         ..drawCircle(at[i], 8, black)

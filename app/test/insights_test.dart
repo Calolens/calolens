@@ -239,11 +239,18 @@ void main() {
     });
   });
 
-  test('a change in weight needs three entries over five days', () {
+  test('today is only the lowest day when it stands alone', () {
+    expect(ends([null, 2000, 1500, null, 400]), (1, 2));
+    expect(ends([1500, null, 2600]), (2, 0));
+    expect(ends([null, 1500, 400]), (1, 1));
+    expect(ends([null, null, 400]), (2, 2));
+  });
+
+  test('a change in weight needs two entries', () {
     (DateTime, double) at(int ago, double kg) => (addDays(today, -ago), kg);
     expect(weightChange([]), isNull);
-    expect(weightChange([at(6, 72), at(0, 70)]), isNull);
-    expect(weightChange([at(3, 72), at(2, 71), at(0, 70)]), isNull);
+    expect(weightChange([at(0, 70)]), isNull);
+    expect(weightChange([at(1, 72), at(0, 70)]), -2);
     expect(weightChange([at(6, 72), at(2, 71), at(0, 70)]), -2);
     expect(weightChange([at(6, 70), at(2, 71), at(0, 70.2)]), 0);
   });

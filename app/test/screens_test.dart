@@ -984,14 +984,17 @@ void main() {
     expect(find.textContaining('kcal'), findsNothing);
 
     // With meals it counts days and meals instead.
-    for (final ago in [1, 2, 3]) {
+    await addLunch(t, 1, 1800);
+    await settle(t);
+    expect(find.textContaining('Log on 2 more days'), findsOneWidget);
+    for (final ago in [2, 3]) {
       await addLunch(t, ago, 1800);
     }
     await settle(t);
     expect(find.textContaining('kcal'), findsNothing);
     expect(find.text('days with a meal logged'), findsOneWidget);
     expect(find.text('Logged 3 days in a row'), findsOneWidget);
-    await see(t, find.text('Day by day'));
+    await see(t, find.text('1 meal a\u00a0day'));
     await t.drag(find.byType(ListView).hitTestable(), const Offset(0, -300));
     await settle(t);
     await t.tapAt(t.getCenter(find.byType(DayBars)));
@@ -1026,7 +1029,11 @@ void main() {
     );
     expect(find.text('On target 2\u00a0of\u00a03\u00a0days'), findsOneWidget);
     expect(
-      find.bySemanticsLabel(RegExp('^Bar chart of 7 days. .*3 days have no')),
+      find.bySemanticsLabel(
+        RegExp(
+          '^Bar chart of 7 days. Highest .*, 2,600 kcal, lowest .*, 1,900 kcal. 3 days have no',
+        ),
+      ),
       findsOneWidget,
     );
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
@@ -1041,6 +1048,37 @@ void main() {
     await settle(t);
     expect(find.text('Lunch of day 3'), findsOneWidget);
     semantics.dispose();
+    await stop(t);
+  });
+
+  testWidgets('days and weight that do not load can be tried again', (t) async {
+    await start(t, size: const Size(360, 1800));
+    Future<void> rename(String from, String to) =>
+        finish(t, db.customStatement('ALTER TABLE $from RENAME TO $to'));
+    await rename('meals', 'away');
+    await rename('body_metrics', 'gone');
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    final again = find.widgetWithText(FilledButton, 'Try again');
+    expect(find.textContaining('Your days did not load'), findsOneWidget);
+    expect(find.text('Your weight did not load.'), findsOneWidget);
+    expect(again, findsNWidgets(2));
+
+    // While it tries again the problem is gone. It comes back when it fails.
+    await t.tap(again.first);
+    await t.pump();
+    expect(again, findsOneWidget);
+    await settle(t);
+    expect(again, findsNWidgets(2));
+
+    await rename('away', 'meals');
+    await rename('gone', 'body_metrics');
+    await t.tap(again.last);
+    await settle(t);
+    await t.tap(again);
+    await settle(t);
+    expect(find.text('Meet your week'), findsOneWidget);
+    expect(find.text('Add your weight'), findsOneWidget);
     await stop(t);
   });
 
@@ -1064,7 +1102,8 @@ void main() {
     await settle(t);
     expect(find.text('Weight saved'), findsOneWidget);
     expect(await saved(), [71.2, 71.3]);
-    expect(find.text('Change today'), findsOneWidget);
+    final change = find.text('Change today’s weight');
+    expect(change, findsOneWidget);
 
     await t.tap(find.bySemanticsLabel(RegExp('^Delete the weight of Today')));
     await settle(t);
@@ -1073,12 +1112,28 @@ void main() {
     await settle(t);
     expect(await saved(), [71.2, 71.3]);
 
-    await t.tap(find.text('Change today'));
+    // The field can be left again, by its button and by going back.
+    await t.tap(change);
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Cancel'));
+    await settle(t);
+    expect(find.byType(TextField), findsNothing);
+    await t.tap(change);
+    await settle(t);
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(find.byType(TextField), findsNothing);
+    expect(change, findsOneWidget);
+
+    await t.tap(change);
     await settle(t);
     await t.enterText(find.byType(TextField), '7');
     await t.tap(find.text('Save'));
     await settle(t);
-    expect(find.text('Enter a weight between 20 and 400 kg.'), findsOneWidget);
+    expect(
+      find.text('Enter a weight between 25 and 400\u00a0kg.'),
+      findsOneWidget,
+    );
     expect(await saved(), [71.2, 71.3]);
     await t.enterText(find.byType(TextField), '70,5');
     await t.tap(find.text('Save'));
