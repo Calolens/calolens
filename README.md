@@ -71,5 +71,4 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - The logos of Sarvam AI, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawings of the last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
-- Pictures of dishes: [Wikimedia Commons](https://commons.wikimedia.org), under CC0, public domain, CC BY or CC BY-SA, cut and made smaller. [tools/dish_pictures/pictures.yaml](tools/dish_pictures/pictures.yaml) and the app name the author, licence and source of each one
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

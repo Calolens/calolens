@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/foods.dart';
 import '../../core/icons.dart';
@@ -9,7 +10,6 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../widgets/food_picture.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -233,9 +233,7 @@ class _AddAgain extends ConsumerWidget {
                   Padding(
                     padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
                     child: RowTile(
-                      leading: context.wide
-                          ? FoodPicture(r.food.name, id: r.food.id)
-                          : null,
+                      icon: context.wide ? foodSign(r.food.name) : null,
                       title: r.food.title,
                       note: l.portion(
                         r.portion.quantity,

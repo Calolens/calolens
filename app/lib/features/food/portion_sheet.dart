@@ -11,7 +11,6 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../widgets/food_picture.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
@@ -353,11 +352,6 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: Gap.x9,
       children: [
-        if (context.wide && FoodPicture.of(food.id) != null)
-          Padding(
-            padding: const EdgeInsets.only(right: Gap.x4),
-            child: FoodPicture(food.name, id: food.id, size: Gap.x70),
-          ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

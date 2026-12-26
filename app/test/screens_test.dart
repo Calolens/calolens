@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:calolens/core/dishes.dart';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
@@ -587,21 +586,6 @@ void main() {
     await settle(t);
     expect(await finish(t, db.select(db.meals).get()), hasLength(1));
     await stop(t);
-  });
-
-  test('every dish picture belongs to a recipe and names its author', () async {
-    final free = RegExp(r'^(CC0|Public domain|CC BY(-SA)? \d\.\d.*)$');
-    for (final MapEntry(key: slug, value: d) in dishPictures.entries) {
-      final food = await FoodRepository(db, pack).byId('recipe:$slug');
-      expect(food?.name, d.dish, reason: slug);
-      expect(d.author, isNotEmpty, reason: slug);
-      expect(d.licence, matches(free), reason: slug);
-      if (d.licence.startsWith('CC BY')) {
-        expect(d.licenceUrl, startsWith('http'), reason: slug);
-      }
-      expect(d.page, startsWith('https://commons.wikimedia.org/wiki/File:'));
-      expect(File('assets/dishes/${d.file}.webp').existsSync(), isTrue);
-    }
   });
 
   testWidgets('meal photos can be looked at, deleted and brought back', (
