@@ -6,7 +6,7 @@
 
 The [release workflow](../.github/workflows/release.yml) does the rest. It runs the tests, builds and signs the arm64 and universal APKs, uploads them to a draft, downloads them again, compares checksums and signer, and publishes. A version that already has a tag is not released again. In the pull request, the same workflow builds the APKs without publishing them.
 
-If a run fails, fix the cause and choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` and versions with a temporary key are marked as pre-releases.
+If a run fails, fix the cause and choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` are marked as pre-releases.
 
 ## Build a signed APK by hand
 
@@ -30,16 +30,24 @@ The extra property keeps one version code, so the universal APK can replace the 
 
 ## Signing key
 
-Android installs an update only when it is signed with the same key. **v0.1.0 and v0.2.0 are signed with temporary keys that were not kept.** Each update from them needs an uninstall. Before that, users should save an encrypted backup in Settings and restore it afterwards. API keys are not part of the backup and must be entered again.
+Android installs an update only when it is signed with the same key. Every version from v0.2.1 on uses one permanent key. The workflow knows the SHA-256 of its certificate and publishes nothing when the key is missing or different.
 
-Create the permanent key once, keep it outside the repository, and store two copies safely:
+The key is not in this repository. Its owner keeps two files, best in two safe places:
+
+- `calolens-release.jks`: the key itself, with the alias `calolens`
+- `calolens-signing.env`: the same key and its password, as the four secrets the workflow needs
+
+**Nobody can recreate a lost key.** Users would have to uninstall the app before the next update. Anyone who has these files can sign an app that phones accept as an update to CaloLens, so do not share them.
+
+To add the secrets, or to add them again, run this in the folder with the file:
 
 ```sh
-keytool -genkeypair -v -keystore release.jks -alias calolens \
-  -keyalg RSA -keysize 4096 -validity 10000
+gh secret set --env-file calolens-signing.env --repo Calolens/calolens
 ```
 
-Then add four repository secrets under Settings, Secrets and variables, Actions: `ANDROID_KEYSTORE_BASE64` (the output of `base64 -w0 release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them, the workflow signs each version with a new temporary key and says so in the release notes.
+You can also add them by hand under Settings, Secrets and variables, Actions: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Pull requests build without them, using a temporary key.
+
+v0.1.0 and v0.2.0 were signed with temporary keys that were not kept. Moving from them needs a backup, an uninstall and a restore, once. API keys are not part of the backup and must be entered again.
 
 ## Manual checks
 
