@@ -1,0 +1,364 @@
+# CaloLens: Style Reference
+
+> sticker-bombed white lab: confetti cards on surgical chrome
+
+**Theme:** light. The app has this one theme and no switch.
+
+Read this file before you change anything a person can see or touch. The values here are the source of truth. The code holds them in `app/lib/core/theme.dart`, and screens use those tokens, never a colour, size or radius of their own.
+
+CaloLens uses a stark-white-canvas minimalism interrupted by playful chromatic confetti: a near-monochrome chrome where black type and thin borders do the structural work, and saturated yellow, pink, blue and green pieces scatter across the layout like sticky notes. The single functional colour is vivid green (`#05c92f`), reserved for the pill that logs or saves a meal. Typography is a single geometric grotesque at extreme display sizes with aggressively tight leading (0.77 to 0.90), so that numbers and headlines feel architectural rather than typographic. Components are flat, border-driven and generously rounded: pill buttons, soft-cornered cards at 17.5px, and larger 35 to 53px radii on interactive elements. The system avoids elevation entirely. Hierarchy comes from size, weight and chromatic contrast, not from shadow depth.
+
+## Tokens: Colours
+
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Acid Lime | `#05c92f` | `Hue.lime` | The one green pill on a screen: log a meal, save a meal, start the app. Nothing else on the same screen is green |
+| Sticker Yellow | `#fcea59` | `Hue.yellow` | Accent card backgrounds, icon fills, confetti highlights. Carbs, and anything the app asks the user to check |
+| Cotton Pink | `#ffd0e2` | `Hue.pink` | Accent card backgrounds, soft chromatic punctuation. Protein, and anything that failed |
+| Powder Blue | `#a7cbf6` | `Hue.blue` | Accent card backgrounds, informational callouts. Fat, and plain information |
+| Obsidian | `#000000` | `Hue.obsidian` | Primary text, primary icon strokes, navigation text |
+| Carbon | `#0f0f0f` | `Hue.carbon` | Dark surfaces, black pills, button borders, card borders, strong interactive strokes |
+| Ash Gray | `#5a585a` | `Hue.ash` | Muted body text, sublabels, secondary icon strokes |
+| Slate Gray | `#6e726e` | `Hue.slate` | Low-emphasis borders and tertiary marks. As text only on Paper White or Pure White, where it is still easy to read |
+| Paper White | `#f9faf9` | `Hue.paper` | Page canvas, primary background |
+| Pure White | `#ffffff` | `Hue.white` | Card surfaces, elevated content panels, tags on a sticker |
+| Bone | `#ecefec` | `Hue.bone` | Navigation bar, accordion rows, soft surfaces, muted chips |
+| Plaster | `#eeeeee` | `Hue.plaster` | Input field backgrounds, disabled surfaces, empty tracks |
+
+Every text and icon on lime, yellow, pink and blue is black. White on the green would have a contrast of about 2.2 to 1, too little to read outdoors.
+
+## Tokens: Typography
+
+### Space Grotesk
+
+The single typeface of the whole app, a geometric grotesque deployed at extreme display sizes with aggressively tight leading (0.77 to 0.80), so that headlines feel like architectural cutouts rather than composed type. Weight 600 at display, 500 at body and UI. The tight line height at large scale is the signature: it stacks "Say it." and "Snap it." into a single visual block.
+
+- **Weights:** 500, 600
+- **Sizes:** 11, 13, 14, 18, 21, 25, 26, 28, 32, 35, 53, 70, 84, 105, 153, 158, 176
+- **Line height:** 0.77 to 0.90 for display (70 to 176px), 1.0 to 1.13 for subheadings (25 to 53px), 1.25 to 1.50 for body
+- **Letter spacing:** normal at all sizes. The visual tightness comes from line-height compression, not from negative tracking
+- **Other scripts:** Malayalam, Hindi and other Indian scripts use the phone's own font, with a normal line height so that marks above and below are never cut
+
+### Type Scale
+
+| Role | Weight | Size | Line height | Token |
+|------|--------|------|-------------|-------|
+| caption | 500 | 11px | 1.5 | `labelSmall` |
+| body-sm | 500 | 13px | 1.4 | `bodySmall` |
+| body | 500 | 14px | 1.5 | `bodyMedium`, `labelMedium` |
+| body-lg | 500 | 18px | 1.5 (1.25 for one-line labels) | `bodyLarge`, `titleMedium`, `labelLarge` |
+| subheading-sm | 500 | 21px | 1.2 | `titleLarge` |
+| subheading | 500 | 25px | 1.13 | `headlineSmall` |
+| heading-sm | 600 | 35px | 1.06 | `headlineLarge` |
+| heading | 600 | 53px | 1.02 | `displaySmall` |
+| heading-lg | 600 | 84px | 0.9 | `displayMedium` |
+| display | 600 | 153px | 0.8 | `displayLarge` |
+
+A display number or headline is set at 153px and shrinks only as far as the width of the phone demands. It is always on its own line, with room around it.
+
+## Tokens: Spacing and Shapes
+
+**Density:** spacious
+
+### Spacing Scale
+
+4, 7, 9, 11, 13, 18, 26, 31, 35, 42, 44, 53, 55, 70, 80, 105, 149. In code: `Gap.x4` to `Gap.x149`. Use no other distance.
+
+### Border Radius
+
+| Element | Value | Token |
+|---------|-------|-------|
+| nav | 9px | `Radii.nav` |
+| tags | 14px | `Radii.tag` |
+| cards | 17.5px | `Radii.card` |
+| inputs | 35px | `Radii.input` |
+| buttons | 35px | `Radii.button` |
+| large elements | 53px | `Radii.large` |
+
+### Layout
+
+- **Page max-width:** 600px on a tablet. The phone is the main size
+- **Page margin:** 18px
+- **Section gap:** 80px between the hero and the rest on a page with one message, such as the welcome page (42px on a phone lower than 850px, 26px below 700px). 42 to 53px between the groups of a working page. 26px only between a display number and what belongs to it, such as its progress, its question or the three level cards
+- **Card padding:** 26px. 18px inside a row or where three cards share the width of a phone
+- **Element gap:** 18px
+
+## Components
+
+### Green Log Pill
+
+**Role:** Primary action. `ActionPill`
+
+Vivid green (`#05c92f`) pill with black text, 35px radius, 18px vertical padding, 26px horizontal padding. It contains one thin icon followed by the label at 18px weight 500. This is the only filled chromatic button in the system: every other button is black or ghost. One per screen at most.
+
+### Black Pill
+
+**Role:** Main action of a page that does not log a meal, and supporting action elsewhere. `FilledButton`
+
+Solid carbon (`#0f0f0f`) pill, 35px radius, white text at 18px weight 500 (14px where space is short), 14 to 18px vertical and 18 to 26px horizontal padding. Use it as a supporting action when green is already present on the page. A label that needs two lines is centred and drops its sign, in every pill. `PillLabel` does this.
+
+### Ghost Pill
+
+**Role:** Quiet action. `OutlinedButton`
+
+No fill, 1px carbon border, 35px radius, black text. The same size as the black pill.
+
+### Navigation Bar
+
+**Role:** The three tabs. `NavBar`
+
+Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, and the pill keeps its word and drops its sign.
+
+### Confetti Accent Card
+
+**Role:** Coloured cards that make a number or a choice stand out. `Sticker`
+
+Solid-fill cards in Sticker Yellow, Cotton Pink or Powder Blue, 17.5px radius, 26px padding (18px in a row of three). They contain a short headline at 18 to 25px weight 500 in black, and a small pill tag at 11 to 13px on white with a 14px radius. They inject colour into the monochrome system: never more than 3 in one visual field, and always with canvas between two colours. A tag over a photo or the camera has a 1px carbon border (`outlined`).
+
+### Level Card
+
+**Role:** Protein, carbs and fat at a glance. `LevelSticker`
+
+A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, so the colour is never the only sign. 18px padding, 13px with large text, and the three amounts always have one size. Without a goal the glasses show how the energy is shared between the three, and a line below says so (`MacroRow`).
+
+### Accordion Row
+
+**Role:** Anything that expands or opens. `AccordionRow`, `RowTile`
+
+Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text.
+
+The sign says what a tap does:
+
+- a plus in a circle (1px border, 24px) opens the row in place, or adds something
+- an arrow to the right opens a page
+- an arrow down opens a sheet with choices (`ChoiceRow`). The sheet opens at the chosen one, on bone with a check
+
+### Paper Card
+
+**Role:** A panel of content, such as a chart. `PaperCard`
+
+Pure White, 1px carbon border, 17.5px radius, 26px padding.
+
+### Display Headline
+
+**Role:** The one number or sentence a page is about. `Display`
+
+Space Grotesk 600 at up to 153px, line height 0.77 to 0.80 (0.9 when it has several words), black. The extreme line-height compression makes it a single visual mass. Centred or left-aligned, never justified. One per page. A number that counts has the size of its end value from the start, so that nothing below it jumps. When the size itself changes, the page glides.
+
+### Section Eyebrow
+
+**Role:** Small text above a display headline. `Eyebrow`
+
+Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline below it. It says what the massive number means.
+
+### Way Cluster
+
+**Role:** The ways to log a meal. `WayButton`
+
+Sticker cards or soft pastel circles (yellow, pink, blue), each with one thin line icon in black and a short label. Cards stand two by two. On a phone with less than 670px between its system bars they become one row of 55px circles with the name below at 13px, so that the foods to add again stay in view. With large text the circles stand two by two.
+
+### Phone Frame
+
+**Role:** Product preview on the welcome page. `PhoneFrame`
+
+A tall device frame with a white interior that shows the app, surrounded by scattered confetti chips (yellow, pink, blue) with short playful text. The frame has a 1px carbon border and a 17.5px radius. The chips are turned a few degrees and overlap the frame, like stickers.
+
+### Confetti Dots
+
+**Role:** The mark of the app. `ConfettiDots`
+
+Three small overlapping circles in a row in pink, yellow and blue with 1px carbon borders, 12 to 16px each, used beside the name CaloLens.
+
+### Plus Toggle
+
+**Role:** Expand, collapse and add. `PlusMark`
+
+Circle, 1px carbon border, 24px, containing a thin plus. It turns into a minus when its row is open, and into a check on carbon when a food is chosen. It is 24px in every row. The area that answers a finger is always at least 48px.
+
+### Input
+
+**Role:** Text, numbers and search
+
+Plaster (`#eeeeee`) fill, 35px radius, 18px text, no border. The one number a form is about may be 53px. Focus shows a 1.5px carbon border. A problem is written under the field in black, with a small sign in front, never by colour alone. Help and problems may take up to six lines, so that no sentence is cut. With large text the name of a field always stands above its text.
+
+### Bottom Sheet
+
+**Role:** A short choice that belongs to the page behind it. `showAppSheet`
+
+Paper White, 1px carbon border along the top and its two corners, not down the sides, 35px top corners, title at 25px, 26px padding. It closes with a swipe, a tap outside or the choice itself. A sheet never opens another sheet.
+
+### Confirm Dialog
+
+**Role:** The question before something that cannot be undone. `confirm`
+
+Paper White, 1px carbon border, 35px radius, 26px padding on every side at every text size, 18px from the edge of the phone. The question at 25px, one short text at 14px, then the action as a black pill and Cancel as a ghost pill, one below the other. The black pill names what happens, never "OK".
+
+### Segments
+
+**Role:** Two to five short choices that are all visible. `Segments`
+
+Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill, whose corners then follow the thumb with 4px around it. After that a name takes a second line rather than get much smaller. No name is ever smaller than 13px.
+
+### Choice Chip
+
+**Role:** One of several answers of different length, such as a measure. `ChoiceChip`
+
+White pill with a 1px carbon border and black text at 14px. The chosen one is carbon with white text and has no check. Chips wrap to the next line with 7 to 9px between them.
+
+### Switch
+
+**Role:** Something that is on or off and takes effect at once. `Switch` at the end of a `RowTile`
+
+1px carbon border. Off: white with a carbon dot. On: carbon with a white dot. The whole row answers a tap, and a screen reader hears one switch.
+
+### Round Button
+
+**Role:** Back, delete, calendar and other single signs. `CircleButton`
+
+White or clear circle, 44px, 1px carbon border, black sign, also over a photo. The touch area is 48px, but the circle itself stands on the page margin. `bare` leaves only the sign, for a quiet action inside a row.
+
+### Hold Button and Stepper
+
+**Role:** An amount that goes up or down. `HoldButton`, `AmountStepper`
+
+White circle with a 1px carbon border and a thin plus or minus. A tap is one step, holding it keeps counting. A step is 10g, 1g up to 10g, or half a measure, and less never makes an amount larger. At the last step the line and the sign are Slate and the button is off for screen readers. 40px in a Plaster row with the number between them, 70px in the portion sheet, where the number is the largest thing and the kcal stay in view above the button.
+
+### Question Pile
+
+**Role:** What the app is not sure about, before a meal is saved. `AskBox`
+
+One Sticker Yellow card with one question and its likely answers as pills. An answer brings the next card. The button says how many are left. A second question is never visible at the same time.
+
+### Swiped Card
+
+**Role:** A saved meal, or a food of a meal, that a swipe to the left deletes. `SwipeAway`
+
+The card slides over one Obsidian card of the same size with a white bin on the right, so all four corners stay round. The message that follows always offers undo, and a screen reader gets the same as an action.
+
+### Problem Card
+
+**Role:** Something went wrong and there is a way on. `AskBox.problem`
+
+Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both. When a whole page is about the problem, the pills stand at the bottom in reach of a thumb (`NotOpened`). Trying again shows that it is trying, and a second failure says something new: how many times it was tried.
+
+### Camera and Voice
+
+**Role:** The two ways that watch or listen
+
+A photo and a barcode are framed by four thin carbon corners on a white card with 17.5px corners. Over live video the carbon lines have a white outer edge, so that they show on a dark package too. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+
+### Start
+
+**Role:** While the app opens the diary, and when that fails
+
+A quick start shows nothing. After 400ms the confetti dots with the name CaloLens stand in the centre, and below them what the app is doing in Ash Gray. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
+
+### Celebration
+
+**Role:** The moment after a meal is saved
+
+Confetti chips in the three sticker colours fall once, in under a second, and come to rest around the calories of the meal. Never more than once, never on another page, and not at all when the phone asks for less motion.
+
+### Day Glass, Week and Calendar
+
+**Role:** How full a day was, and the way to another day. `DayGlass`, `WeekStrip`, `showCalendar`
+
+- A white glass with a 1px carbon border and 9px corners that fills with carbon from the bottom towards the goal. In the week it is 24 by 35px, in the calendar a 13px dot. Empty means that nothing was logged; an empty dot has a Slate border, so that the logged days stand out. A day still to come has an Ash border in the week, no dot in the calendar, and does not answer a tap
+- The chosen day is a carbon cell with 9px corners and white text. Today has a thin carbon line around its number
+- The week runs from Monday to Sunday above the number of the day. A swipe goes to the same day of another week, never past today, so the week and the title always agree
+- The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
+- A screen reader hears the day and its amount, such as "Friday 25 December, 1,979 of 2,000 kcal"
+
+### Charts
+
+**Role:** Days and weight at a glance
+
+- Black bars with 9px corners on a 1px carbon baseline. No grid, no value axis
+- A touched bar stays black, the others turn Slate, and its value is written above the chart in the place of the average
+- Today is striped, because it is not over. A day without a meal is an empty circle on the baseline, never a bar of zero
+- The goal is a dashed line with its number at the end of the line
+- Weight is one 2px black line with a dot on the last value
+- A sentence above every chart says what it means, and a screen reader hears the same
+
+### Message
+
+**Role:** What just happened, with undo
+
+Carbon pill-cornered bar with white text, above the navigation bar. It always offers undo after something was added or deleted. It is short and has no full stop, unless it has several sentences. It stays for 7 seconds with undo and 4 without, and with a screen reader an undo stays until it is used. It belongs to its page and goes when another page or tab opens, so that an undo is never left behind.
+
+## Do and Don't
+
+### Do
+
+- Use `#05c92f` exclusively for the one pill that logs or saves a meal, or starts the app. It is the only chromatic action colour in the system
+- Set the display number or headline as large as the page allows, up to 153px, with a line height of 0.77 to 0.80, to achieve the architectural cutout effect
+- Use a 17.5px radius for cards and a 35px radius for buttons and inputs. This two-tier rounding is the system's structural signature
+- Communicate elevation through surface colour shifts (`#f9faf9`, `#ffffff`, `#ecefec`) and 1px borders, never through drop shadows
+- Scatter confetti cards (yellow, pink, blue) to inject energy into the monochrome canvas, 2 to 3 per visual field at most
+- Keep all body and UI text at weight 500 and all display text at weight 600. Do not introduce weight 400 or 700
+- Use Space Grotesk as the sole typeface. Never pair it with a second Latin font
+
+### Don't
+
+- Do not use drop shadows, glows, gradients or blur effects. The system is intentionally flat and border-driven
+- Do not use more than one accent colour in a single card or group. The confetti effect needs canvas between the colours
+- Do not set display text with a line height above 0.90. The tight compression is what makes headlines feel monumental
+- Do not introduce a second action colour. Use black or ghost buttons instead of more chromatic pills
+- Do not use sharp corners on any interactive element: at least 9px on navigation, 17.5px on cards, 35px on buttons
+- Do not pair the green pill with another green element on the same screen. It must remain the single chromatic focal point
+- Do not use `#000000` and `#0f0f0f` interchangeably. `#0f0f0f` is for borders and dark surfaces, `#000000` for text and icons
+
+## Surfaces
+
+| Level | Name | Value | Purpose |
+|-------|------|-------|---------|
+| 0 | Canvas | `#f9faf9` | Page background: a warm off-white that softens the stark contrast of pure white |
+| 1 | Card | `#ffffff` | Content cards and panels |
+| 2 | Bone Surface | `#ecefec` | Navigation bar, accordion rows, muted interactive surfaces |
+| 3 | Input | `#eeeeee` | Form fields, disabled states, empty tracks |
+
+## Elevation
+
+This system deliberately avoids shadows. Elevation is communicated through surface colour shifts (canvas `#f9faf9`, card `#ffffff`, bone `#ecefec`) and thin 1 to 2px borders in `#0f0f0f` or `#5a585a`. The flat, border-driven approach keeps the interface graphic and print-like, like stickers laid on paper.
+
+## Imagery
+
+The user's own meal photos in cards with a 1px border, and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+
+## Layout
+
+A page has one message. It opens with the eyebrow, the display number or headline and what it means, stacked with generous breathing room. Groups below alternate between coloured cards and quiet rows. The main action stays at the bottom in reach of a thumb. The overall feel is spacious but compact in type: wide whitespace around dense, tightly set text.
+
+## How it behaves
+
+The look is loud, the behaviour is calm.
+
+- **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
+- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and barcode are two taps away. Never ask for something the app can work out, such as the meal of the day
+- **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
+- **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
+- **One thing at a time.** One main action per screen, one display headline, one sheet
+- **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
+- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
+- **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
+
+## Quick Colour Reference
+
+- Text (primary): `#000000`
+- Text (muted): `#5a585a`
+- Background (canvas): `#f9faf9`
+- Background (card): `#ffffff`
+- Background (row, navigation): `#ecefec`
+- Background (input): `#eeeeee`
+- Border: `#0f0f0f`
+- Accent (confetti cards): `#fcea59`, `#ffd0e2`, `#a7cbf6`
+- Log or save a meal: `#05c92f` with `#000000` text
+- Every other main action: `#0f0f0f` with `#ffffff` text
+
+## Example Components
+
+1. **Black pill:** `#0f0f0f` background, `#ffffff` text, 35px radius, 18px vertical and 26px horizontal padding.
+2. **Confetti accent card:** Cotton Pink (`#ffd0e2`) fill, 17.5px radius, 26px padding. Headline "On target 5 of 7 days" at 25px weight 500, line height 1.13, black. Tag "This week" at 11px weight 500 on a white pill with a 14px radius.
+3. **Accordion row:** `#ecefec` fill, 17.5px radius, 26px vertical padding. "Breakfast" at 18px weight 500, black. On the right a circular plus: 1px `#0f0f0f` border, 24px, thin glyph.
+4. **Navigation bar:** `#ecefec` background, 9px radius, 7px by 18px padding. Diary, Trends and Settings at 13px weight 500, separated by 1px vertical dividers in `#0f0f0f`.
+5. **Display number:** eyebrow "kcal eaten today" at 18px weight 500, black, centred. Below it "615" in Space Grotesk 600 at 153px, line height 0.80, black.

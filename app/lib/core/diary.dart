@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:food_core/food_core.dart';
 import 'package:intl/intl.dart';
+import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 
 import 'db/database.dart';
+import 'temp_files.dart';
 
 enum MealSlot {
   breakfast,
@@ -43,6 +47,12 @@ class Meal {
 
 Nutrients sumNutrients(Iterable<Nutrients> all) =>
     all.isEmpty ? Nutrients.zero : all.reduce((a, b) => a + b);
+
+/// A weight in kg outside of these is a slip of the finger.
+const leastKg = 25.0, mostKg = 400.0;
+
+/// Where the kept photos of meals are.
+Directory photosIn(Directory app) => Directory(p.join(app.path, 'photos'));
 
 class DiaryRepository {
   DiaryRepository(this._db);
@@ -89,23 +99,48 @@ class DiaryRepository {
     return Meal(row, entries);
   }
 
-  /// Creates or replaces a meal and all of its entries.
+  /// Creates or replaces a meal and all of its entries. What the new meal does
+  /// not have, such as a summary, is emptied too.
   Future<void> save(Meal meal) => _db.transaction(() async {
-    await _db.into(_db.meals).insertOnConflictUpdate(meal.row);
+    final row = meal.row.toCompanion(false);
+    await _db.into(_db.meals).insert(row, onConflict: DoUpdate((_) => row));
     await (_db.delete(
       _db.mealEntries,
     )..where((t) => t.mealId.equals(meal.row.id))).go();
     await _db.batch((b) => b.insertAll(_db.mealEntries, meal.entries));
   });
 
-  Future<void> setSummary(String mealId, String summary) =>
-      (_db.update(_db.meals)..where((t) => t.id.equals(mealId))).write(
-        MealsCompanion(summary: Value(summary)),
-      );
+  /// Keeps the [summary] of [meal], unless the meal changed while it was
+  /// written.
+  Future<void> setSummary(MealRow meal, String summary) =>
+      (_db.update(_db.meals)..where(
+            (t) => t.id.equals(meal.id) & t.updatedAt.equals(meal.updatedAt),
+          ))
+          .write(MealsCompanion(summary: Value(summary)));
 
   /// Deletes a meal. The caller can pass it back to [save] to undo.
   Future<void> delete(String mealId) =>
       (_db.delete(_db.meals)..where((t) => t.id.equals(mealId))).go();
+
+  /// Deletes the photos in [dir] that no meal names any more. Deleting a meal
+  /// leaves its photo for undo. New ones stay, because their meal may not be
+  /// saved yet.
+  ///
+  /// Meant for the start: the names are read before a meal can be deleted.
+  Future<void> clearPhotos(Directory dir) async {
+    try {
+      final path = _db.meals.photoPath;
+      final query = _db.selectOnly(_db.meals)
+        ..addColumns([path])
+        ..where(path.isNotNull());
+      final named = {
+        for (final r in await query.get()) p.basename(r.read(path)!),
+      };
+      await clearFolder(dir, olderThan: const Duration(days: 1), keep: named);
+    } on Object {
+      // No photos, or a diary that cannot be read. The next start tries again.
+    }
+  }
 
   /// Copies meals to another day and returns the new IDs.
   Future<List<String>> copyTo(DateTime day, Iterable<Meal> meals) async {
@@ -159,11 +194,16 @@ class DiaryRepository {
         },
       );
 
-  /// The goal in force on [day], if any.
+  /// The goal in force on [day]. A day before the first goal is compared with
+  /// the newest one.
   Stream<GoalRow?> watchGoal(DateTime day) =>
       (_db.select(_db.goals)
-            ..where((t) => t.startDay.isSmallerOrEqualValue(dayKey(day)))
-            ..orderBy([(t) => OrderingTerm.desc(t.startDay)])
+            ..orderBy([
+              (t) => OrderingTerm.desc(
+                t.startDay.isSmallerOrEqualValue(dayKey(day)),
+              ),
+              (t) => OrderingTerm.desc(t.startDay),
+            ])
             ..limit(1))
           .watchSingleOrNull();
 

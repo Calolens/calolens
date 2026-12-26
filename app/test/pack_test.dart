@@ -2,10 +2,25 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/state.dart';
 import 'package:calolens/features/quick_match/quick_match.dart';
+import 'package:calolens/l10n/app_localizations_en.dart';
 import 'package:crypto/crypto.dart';
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+
+/// All but 19.5 MB arrive, then the phone is full.
+class _FullPhone extends QuickMatchModel {
+  @override
+  Future<void> fetch(File part, CancelToken cancel) async {
+    (await part.open(mode: FileMode.write))
+      ..truncateSync(quickMatchBytes - 19500000)
+      ..closeSync();
+    throw const FileSystemException('', '', OSError('', 28));
+  }
+}
 
 /// Guards the food database that ships in the app.
 void main() {
@@ -52,5 +67,80 @@ void main() {
     expect(x[5], closeTo(1, 0.01));
     expect(x[224 * 224 + 5], closeTo(-1, 0.01));
     expect(x[2 * 224 * 224 + 5], closeTo(0, 0.01));
+  });
+
+  group('the Quick match download', () {
+    late Directory dir;
+    late ProviderContainer app;
+    File part() => File('${dir.path}/quick-match.tflite.part');
+    QuickMatchState state() => app.read(quickMatchProvider);
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('calolens-quick');
+      app = ProviderContainer(
+        overrides: [appDirProvider.overrideWithValue(dir)],
+      );
+      addTearDown(() {
+        app.dispose();
+        dir.deleteSync(recursive: true);
+      });
+    });
+
+    /// A file of the right size with nothing in it.
+    void wrongFile() => (part().openSync(
+      mode: FileMode.write,
+    )..truncateSync(quickMatchBytes)).closeSync();
+
+    test('goes on after the app was closed, or leaves nothing', () async {
+      part().writeAsBytesSync([1, 2, 3]);
+      expect((state() as QuickMatchAbsent).problem, DownloadProblem.stopped);
+      await app.read(quickMatchProvider.notifier).remove();
+      expect((state() as QuickMatchAbsent).problem, isNull);
+      expect(part().existsSync(), isFalse);
+    });
+
+    test('says that a wrong file has to come again', () async {
+      wrongFile();
+      await app.read(quickMatchProvider.notifier).download();
+      expect((state() as QuickMatchAbsent).problem, DownloadProblem.damaged);
+      expect(dir.listSync(), isEmpty);
+    });
+
+    test('asks for the space that is still needed, and counts', () async {
+      app.dispose();
+      app = ProviderContainer(
+        overrides: [
+          appDirProvider.overrideWithValue(dir),
+          quickMatchProvider.overrideWith(_FullPhone.new),
+        ],
+      );
+      final model = app.read(quickMatchProvider.notifier);
+      final l = AppLocalizationsEn();
+      await model.download();
+      expect(
+        quickMatchProblem(l, state() as QuickMatchAbsent),
+        'This phone has too little space. Free 20 MB, then continue.',
+      );
+      await model.download();
+      expect(
+        quickMatchProblem(l, state() as QuickMatchAbsent),
+        startsWith('Tried 2 times.'),
+      );
+      await model.remove();
+      await model.download();
+      expect((state() as QuickMatchAbsent).tries, 1);
+    });
+
+    test('stops at once and deletes its file', () async {
+      wrongFile();
+      final model = app.read(quickMatchProvider.notifier);
+      final work = model.download();
+      expect(state(), isA<QuickMatchLoading>());
+      model.cancel();
+      expect((state() as QuickMatchAbsent).problem, isNull);
+      await work;
+      expect((state() as QuickMatchAbsent).problem, isNull);
+      expect(dir.listSync(), isEmpty);
+    });
   });
 }

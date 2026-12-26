@@ -215,7 +215,12 @@ class AppDatabase extends _$AppDatabase {
           raw.execute("PRAGMA key = '$hexKey'");
           try {
             raw.select('SELECT count(*) FROM sqlite_master');
-          } on Object {
+          } on SqliteException catch (e) {
+            // A full or busy phone gives other codes, and the key still fits.
+            const corrupt = 11, notADatabase = 26;
+            if (e.resultCode != corrupt && e.resultCode != notADatabase) {
+              rethrow;
+            }
             throw const DatabaseKeyException();
           }
           raw

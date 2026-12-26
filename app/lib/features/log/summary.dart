@@ -69,6 +69,12 @@ String templateSummary(
         );
 }
 
+/// Trying again cannot help before the key, the credit or the model is right.
+bool needsAiSettings(Object error) => switch (AiException.from(error).kind) {
+  AiErrorKind.auth || AiErrorKind.payment || AiErrorKind.modelNotFound => true,
+  _ => false,
+};
+
 class MealSummary {
   const MealSummary(this.text, {required this.byAi, this.error});
 
@@ -113,9 +119,13 @@ class Summaries {
       if (r.value.length > 900 ||
           !summaryKeepsNumbers(r.value, facts) ||
           !summaryIsInLanguage(r.value, language)) {
-        return MealSummary(plain, byAi: false);
+        return MealSummary(
+          plain,
+          byAi: false,
+          error: const AiException(AiErrorKind.badResponse),
+        );
       }
-      await diary.setSummary(meal.row.id, r.value);
+      await diary.setSummary(meal.row, r.value);
       return MealSummary(r.value, byAi: true);
     } on AiException catch (e) {
       return MealSummary(plain, byAi: false, error: e);

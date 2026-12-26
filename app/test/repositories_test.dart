@@ -7,8 +7,13 @@ import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/text.dart';
+import 'package:calolens/features/log/draft.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqlite3/sqlite3.dart' show sqlite3;
 
 import 'support.dart';
 
@@ -102,6 +107,48 @@ void main() {
     });
   });
 
+  test('an emptied value does not keep the old one', () async {
+    const plain = Nutrients(kcal: 60, protein: 2, carbs: 8, fat: 2);
+    final own = await foods.saveCustom(
+      name: 'Chips',
+      brand: 'Brand',
+      per100g: const Nutrients(
+        kcal: 60,
+        protein: 2,
+        carbs: 8,
+        fat: 2,
+        fiber: 9,
+      ),
+      servings: const [],
+    );
+    await foods.saveCustom(
+      id: own.id,
+      name: 'Chips',
+      brand: ' ',
+      per100g: plain,
+      servings: const [],
+    );
+    final saved = (await foods.byId(own.id))!;
+    expect(saved.brand, isNull);
+    expect(saved.per100g.fiber, isNull);
+
+    OffProductRow product({String? brand, double? more}) => OffProductRow(
+      barcode: '1',
+      name: 'Chips',
+      brand: brand,
+      servingGrams: more,
+      fetchedAt: DateTime(2026),
+      kcal: 60,
+      protein: 2,
+      carbs: 8,
+      fat: 2,
+      fiber: more,
+    );
+    await foods.saveProduct(product(brand: 'Brand', more: 9));
+    await foods.saveProduct(product());
+    expect(await foods.product('1'), product());
+  });
+
   group('diary', () {
     final day = DateTime(2026, 12, 25, 13);
 
@@ -116,6 +163,132 @@ void main() {
       expect(await db.select(db.mealEntries).get(), isEmpty);
       await diary.save(m);
       expect((await diary.day(day)).single.entries, hasLength(2));
+    });
+
+    test('an edited meal loses the summary of its old numbers', () async {
+      final m = meal('a', DateTime(2026, 7, 30, 13), [('Idli', 116)]);
+      await diary.save(m);
+      await diary.setSummary(m.row, 'Idli gave you 116 kcal.');
+      final row = (await diary.meal('a'))!.row;
+      final draft = MealDraft(
+        id: row.id,
+        loggedAt: row.loggedAt,
+        slot: MealSlot.lunch,
+        summary: row.summary,
+        photoPath: 'photo.jpg',
+        isNew: false,
+        items: [for (final e in m.entries) DraftItem.saved(e, null)],
+      );
+
+      await diary.save(draft.toMeal());
+      expect((await diary.meal('a'))!.row.summary, isNotNull);
+      final less = draft.items.first.withPortion(
+        const Portion(quantity: 1, unit: PortionUnit.piece, grams: 40),
+      );
+      await diary.save(draft.copyWith(items: [less]).toMeal());
+      final after = (await diary.meal('a'))!.row;
+      expect(after.summary, isNull);
+      expect(after.photoPath, 'photo.jpg');
+    });
+
+    test('a summary that comes after a change is not kept', () async {
+      final m = meal('a', DateTime(2026, 7, 30, 13), [('Idli', 116)]);
+      await diary.save(m);
+      final asked = (await diary.meal('a'))!;
+      await diary.save(
+        Meal(
+          asked.row.copyWith(updatedAt: DateTime(2026, 7, 30, 13, 1)),
+          const [],
+        ),
+      );
+      await diary.setSummary(asked.row, 'Idli gave you 116 kcal.');
+      expect((await diary.meal('a'))!.row.summary, isNull);
+
+      // Undo brings the amounts back that the summary is about.
+      await diary.save(asked);
+      await diary.setSummary(asked.row, 'Idli gave you 116 kcal.');
+      expect((await diary.meal('a'))!.row.summary, isNotNull);
+    });
+
+    group('kept photos', () {
+      late Directory app;
+      final long = DateTime.now().subtract(const Duration(days: 3));
+      setUp(() => app = Directory.systemTemp.createTempSync('calolens_photos'));
+      tearDown(() => app.deleteSync(recursive: true));
+
+      File photo(String name, {DateTime? at}) =>
+          File(p.join(photosIn(app).path, name))
+            ..createSync(recursive: true)
+            ..setLastModifiedSync(at ?? long);
+
+      Meal withPhoto(String id, File f) {
+        final m = meal(id, day, [('a', 100)]);
+        // The folder of the app can move, so only the name counts.
+        final path = '/elsewhere/photos/${p.basename(f.path)}';
+        return Meal(m.row.copyWith(photoPath: Value(path)), m.entries);
+      }
+
+      test('go when no meal names them and they are not new', () async {
+        final named = photo('m1.jpg'), gone = photo('m2.jpg');
+        final hour = DateTime.now().subtract(const Duration(hours: 23));
+        final fresh = photo('m3.jpg', at: hour);
+        // Restored from a backup, which has no photos.
+        final other = photo('m4.jpg');
+        await diary.save(withPhoto('m1', named));
+        await diary.save(withPhoto('m2', gone));
+        await diary.save(meal('m4', day, [('a', 100)]));
+        await diary.delete('m2');
+
+        await diary.clearPhotos(photosIn(app));
+        expect(named.existsSync(), isTrue);
+        expect(gone.existsSync(), isFalse);
+        expect(fresh.existsSync(), isTrue);
+        expect(other.existsSync(), isFalse);
+      });
+
+      test('stay when a meal is deleted right after the start', () async {
+        final f = photo('m1.jpg'), m = withPhoto('m1', f);
+        await diary.save(m);
+        final clearing = diary.clearPhotos(photosIn(app));
+        await diary.delete('m1');
+        await clearing;
+        expect(f.existsSync(), isTrue);
+      });
+
+      test('stay when the diary cannot be read', () async {
+        final f = photo('m1.jpg');
+        await db.customStatement('ALTER TABLE meals RENAME TO lost');
+        await diary.clearPhotos(photosIn(app));
+        expect(f.existsSync(), isTrue);
+      });
+
+      test('are not needed', () async {
+        await diary.clearPhotos(photosIn(app));
+        expect(photosIn(app).existsSync(), isFalse);
+      });
+
+      test('are cleared by a start', () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        const channel = MethodChannel('plugins.flutter.io/path_provider');
+        final temporary = Directory(p.join(app.path, 'temporary'))
+          ..createSync();
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(
+          channel,
+          (c) async =>
+              c.method == 'getTemporaryDirectory' ? temporary.path : app.path,
+        );
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+        final f = photo('m1.jpg'), secrets = MemorySecrets();
+        final data = await openAppData(secrets);
+        for (var i = 0; i < 100 && f.existsSync(); i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        expect(f.existsSync(), isFalse);
+        await data.db.close();
+        await data.pack.close();
+      });
     });
 
     test('copies yesterday without touching it', () async {
@@ -158,6 +331,7 @@ void main() {
     });
 
     test('uses the goal that was in force on that day', () async {
+      expect(await diary.watchGoal(day).first, isNull);
       GoalRow goal(String start, double kcal) => GoalRow(
         startDay: start,
         kcal: kcal,
@@ -171,7 +345,8 @@ void main() {
       await db.into(db.goals).insert(goal('2026-12-20', 2000));
       expect((await diary.watchGoal(DateTime(2026, 12, 19)).first)!.kcal, 1800);
       expect((await diary.watchGoal(day).first)!.kcal, 2000);
-      expect(await diary.watchGoal(DateTime(2026, 11)).first, isNull);
+      // Before the first goal it is the one of today.
+      expect((await diary.watchGoal(DateTime(2026, 11)).first)!.kcal, 2000);
     });
   });
 
@@ -228,8 +403,34 @@ void main() {
         throwsA(isA<DatabaseKeyException>()),
       );
       secrets.values[databaseKeyName] = '0' * 64;
-      await expectLater(openDiary(file, secrets), throwsA(anything));
+      await expectLater(
+        openDiary(file, secrets),
+        throwsA(isA<DatabaseKeyException>()),
+      );
       expect(file.readAsBytesSync(), before);
+    });
+
+    test('does not blame the key for a file it cannot open', () async {
+      final file = Directory('${dir.path}/d.db')..createSync();
+      final secrets = MemorySecrets()..values[databaseKeyName] = '0' * 64;
+      await expectLater(
+        openDiary(File(file.path), secrets),
+        throwsA(isNot(isA<DatabaseKeyException>())),
+      );
+    });
+
+    test('does not blame the key while the file is in use', () async {
+      final secrets = MemorySecrets(), file = File('${dir.path}/d.db');
+      await (await openDiary(file, secrets)).close();
+      final other = sqlite3.open(file.path)
+        ..execute("PRAGMA key = '${secrets.values[databaseKeyName]}'")
+        ..execute('PRAGMA locking_mode = EXCLUSIVE')
+        ..execute('PRAGMA user_version = 1');
+      addTearDown(other.close);
+      await expectLater(
+        openDiary(file, secrets),
+        throwsA(isNot(isA<DatabaseKeyException>())),
+      );
     });
   });
 }

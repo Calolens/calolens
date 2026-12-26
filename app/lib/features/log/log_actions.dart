@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
 import '../../core/foods.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -12,6 +13,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import 'draft.dart';
+import '../../widgets/grow.dart';
 
 /// The ways to log a meal. Names are also route names.
 enum LogWay { speak, photo, search, barcode }
@@ -21,113 +23,167 @@ final recentFoodsProvider = FutureProvider.autoDispose<List<RecentFood>>(
   (ref) => ref.watch(foodsProvider).recent(),
 );
 
-class LogActions extends StatelessWidget {
-  const LogActions({required this.onChoose, super.key});
+/// Every way to add to a meal: speak, photo, search, scan, or one tap on a
+/// food eaten before.
+///
+/// From the Diary it goes to the day shown there. The other pages do not show
+/// a day, so from there it goes to today.
+Future<void> showLogActions(
+  BuildContext context,
+  WidgetRef ref, [
+  MealSlot? slot,
+]) async {
+  final l = context.l, now = DateTime.now();
+  final fromDiary = GoRouter.of(context).state.uri.path == '/';
+  final day = fromDiary ? ref.read(selectedDayProvider) : now;
+  var to = slot ?? MealSlot.at(now);
+  final picked = await showAppSheet<Object>(
+    context,
+    title: switch (l.day(day)) {
+      final d when d == l.today => l.whatDidYouEat,
+      final d when d == l.yesterday => l.whatDidYouEatYesterday,
+      _ => l.whatDidYouEatOn(l.dayInText(day)),
+    },
+    builder: (sheet) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StatefulBuilder(
+          builder: (_, setState) =>
+              SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
+        ),
+        const SizedBox(height: Gap.x18),
+        _Ways(onChoose: (w) => Navigator.pop(sheet, w)),
+        _AddAgain(onPick: (r) => Navigator.pop(sheet, r)),
+      ],
+    ),
+  );
+  if (picked == null || !context.mounted) return;
+  // The screens that follow log to the chosen day.
+  if (!fromDiary) ref.read(selectedDayProvider.notifier).today();
+  if (picked is LogWay) return startLog(context, ref, to, picked);
+  final r = picked as RecentFood;
+  await _saveNow(context, ref, to, [
+    DraftItem.pick(r.food, r.portion, Origin.search, fat: r.fat),
+  ]);
+}
+
+/// The height of the phone between its system bars. A sheet cannot tell,
+/// because it stands between them already.
+double _roomOf(BuildContext context) {
+  final view = View.of(context), bars = view.viewPadding;
+  return MediaQuery.sizeOf(context).height -
+      (bars.top + bars.bottom) / view.devicePixelRatio;
+}
+
+bool _round(BuildContext context) =>
+    context.largeText || _roomOf(context) < 670;
+
+/// The four ways: cards, and circles on a small phone, where cards would push
+/// the foods below the edge.
+class _Ways extends StatelessWidget {
+  const _Ways({required this.onChoose});
 
   final void Function(LogWay) onChoose;
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
-    final large = MediaQuery.textScalerOf(context).scale(1) > 1.15;
-    return Row(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final l = context.l, large = context.largeText;
+    final round = _round(context);
+    final across = round && !large ? 4 : 2;
+    final ways = [
+      for (final (w, icon, label, color) in [
+        (LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow),
+        (LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink),
+        (LogWay.search, AppIcons.search, l.logSearch, Hue.blue),
+        (LogWay.barcode, AppIcons.barcode, l.logBarcode, Hue.bone),
+      ])
+        Expanded(
+          child: WayButton(
+            icon: icon,
+            label: label,
+            color: color,
+            round: round,
+            onTap: () => onChoose(w),
+          ),
+        ),
+    ];
+    return Column(
+      spacing: round ? Gap.x13 : Gap.x9,
       children: [
-        for (final (way, icon, label) in [
-          (LogWay.speak, Icons.mic_none_rounded, l.logSpeak),
-          (LogWay.photo, Icons.photo_camera_outlined, l.logPhoto),
-          (LogWay.search, Icons.search_rounded, l.logSearch),
-          (LogWay.barcode, Icons.qr_code_scanner_rounded, l.logBarcode),
-        ])
-          Expanded(
-            child: MergeSemantics(
-              child: Semantics(
-                button: true,
-                child: Pressable(
-                  borderRadius: Radii.field,
-                  onTap: () => onChoose(way),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Column(
-                      spacing: 8,
-                      children: [
-                        IconDisc(icon, size: 56),
-                        // Large text goes on two lines, so the four names keep
-                        // one size.
-                        if (large)
-                          MediaQuery.withClampedTextScaling(
-                            maxScaleFactor: 1.5,
-                            child: Text(
-                              label,
-                              textAlign: TextAlign.center,
-                              style: context.text.labelMedium,
-                            ),
-                          )
-                        else
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(label, style: context.text.labelMedium),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+        for (var i = 0; i < ways.length; i += across)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: round ? 0 : Gap.x9,
+            children: ways.sublist(i, i + across),
           ),
       ],
     );
   }
 }
 
-/// Every way to add to a meal: speak, photo, search, scan, or one tap on a
-/// food eaten before.
-Future<void> showLogActions(
-  BuildContext context,
-  WidgetRef ref, [
-  MealSlot? slot,
-]) async {
-  var to = slot ?? MealSlot.at(DateTime.now());
-  final picked = await showModalBottomSheet<Object>(
-    context: context,
-    // Above the floating navigation bar.
-    useRootNavigator: true,
-    isScrollControlled: true,
-    showDragHandle: true,
-    useSafeArea: true,
-    builder: (sheet) => StatefulBuilder(
-      builder: (sheet, setState) => SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  sheet.l.logTo(sheet.l.slot(to)),
-                  style: sheet.text.headlineSmall,
+/// One way to log a meal: a coloured card with a thin icon and a short name,
+/// or a coloured circle with its name below.
+class WayButton extends StatelessWidget {
+  const WayButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+    super.key,
+    this.round = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+  final bool round;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: round
+        ? Pressable(
+            // Rounder corners would cut into the name.
+            borderRadius: Radii.nav,
+            onTap: onTap,
+            child: Column(
+              spacing: Gap.x7,
+              children: [
+                Container(
+                  width: Gap.x55,
+                  height: Gap.x55,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 26),
                 ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: context.text.bodySmall?.copyWith(color: Hue.obsidian),
+                ),
+              ],
+            ),
+          )
+        : Sticker(
+            color: color,
+            padding: const EdgeInsets.all(Gap.x18),
+            onTap: onTap,
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Gap.x18,
+                children: [
+                  Icon(icon, size: 31),
+                  Text(label, style: context.text.titleMedium),
+                ],
               ),
-              const SizedBox(height: 16),
-              SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
-              const SizedBox(height: 20),
-              LogActions(onChoose: (w) => Navigator.pop(sheet, w)),
-              _AddAgain(onPick: (r) => Navigator.pop(sheet, r)),
-            ],
+            ),
           ),
-        ),
-      ),
-    ),
   );
-  if (picked == null || !context.mounted) return;
-  if (picked is LogWay) return startLog(context, ref, to, picked);
-  final r = picked as RecentFood;
-  await _saveNow(context, ref, to, [
-    DraftItem.pick(r.food, r.portion, Origin.search, fat: r.fat),
-  ]);
 }
 
 /// Breakfast, lunch, snack or dinner.
@@ -138,13 +194,16 @@ class SlotPicker extends StatelessWidget {
   final void Function(MealSlot) onChanged;
 
   @override
-  Widget build(BuildContext context) => Segments<MealSlot>(
-    options: [for (final s in MealSlot.values) (s, context.l.slot(s))],
-    value: value,
-    onChanged: onChanged,
-  );
+  Widget build(BuildContext context) {
+    return Segments<MealSlot>(
+      options: [for (final s in MealSlot.values) (s, context.l.slot(s))],
+      value: value,
+      onChanged: onChanged,
+    );
+  }
 }
 
+/// What was eaten lately, with the amount of last time. One tap logs it.
 class _AddAgain extends ConsumerWidget {
   const _AddAgain({required this.onPick});
 
@@ -154,47 +213,37 @@ class _AddAgain extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
-    if (recent.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionTitle(l.addAgain),
-        for (final r in recent.take(4))
-          Semantics(
-            button: true,
-            child: Pressable(
-              borderRadius: Radii.field,
-              scale: 0.985,
-              onTap: () => onPick(r),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-                child: Row(
-                  spacing: 12,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 2,
-                        children: [
-                          Text(r.food.title, style: context.text.labelLarge),
-                          Text(
-                            l.portion(
-                              r.portion.quantity,
-                              r.portion.unit,
-                              r.portion.grams,
-                            ),
-                            style: context.text.bodySmall,
-                          ),
-                        ],
+    // As many as fit without scrolling.
+    final rows = switch (_roomOf(context) - (_round(context) ? 0 : 160)) {
+      > 740 => 4,
+      > 660 => 3,
+      _ => 2,
+    };
+    // The sheet grows when the foods arrive, in place of a jump.
+    return Grow(
+      duration: Motion.quick,
+      child: recent.isEmpty
+          ? const SizedBox(width: double.infinity)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionTitle(l.addAgain, top: Gap.x26),
+                for (final (i, r) in recent.take(rows).indexed)
+                  Padding(
+                    padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
+                    child: RowTile(
+                      title: r.food.title,
+                      note: l.portion(
+                        r.portion.quantity,
+                        r.portion.unit,
+                        r.portion.grams,
                       ),
+                      trailing: const PlusMark(Mark.plus),
+                      onTap: () => onPick(r),
                     ),
-                    const IconDisc(Icons.add_rounded, size: 38),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
-          ),
-      ],
     );
   }
 }
@@ -211,7 +260,7 @@ Future<void> startLog(
     return;
   }
   final items = await context.push<List<DraftItem>>(
-    '/${way.name}?slot=${slot.name}',
+    '/${way.name}?slot=${slot.name}&logs=1',
   );
   if (items == null || items.isEmpty || !context.mounted) return;
   await _saveNow(context, ref, slot, items);
@@ -224,19 +273,18 @@ Future<void> _saveNow(
   List<DraftItem> items,
 ) async {
   final diary = ref.read(diaryProvider), l = context.l;
-  final draft = MealDraft.empty(
-    ref.read(selectedDayProvider),
-    slot,
-  ).copyWith(items: items);
+  final day = ref.read(selectedDayProvider);
+  final draft = MealDraft.empty(day, slot).copyWith(items: items);
   await diary.save(draft.toMeal());
   Feel.success();
   if (!context.mounted) return;
   showMessage(
     context,
-    items.length == 1
-        ? l.added(items.single.food!.title)
-        : l.addedMany(items.length),
-    action: SnackBarAction(
+    switch (items) {
+      [final i] => l.added(i.food!.title),
+      _ => l.addedMany(items.length),
+    },
+    action: MessageAction(
       label: l.undo,
       onPressed: () => diary.delete(draft.id),
     ),

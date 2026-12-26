@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:ai_core/ai_core.dart';
 import 'package:dio/dio.dart' show HttpClientAdapter;
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'bootstrap.dart';
@@ -52,17 +54,58 @@ final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
   SettingsNotifier.new,
 );
 
-class SelectedDay extends Notifier<DateTime> {
-  @override
-  DateTime build() => _today();
+/// Replaced in tests.
+final clockProvider = Provider<DateTime Function()>((_) => DateTime.now);
 
-  static DateTime _today() {
-    final n = DateTime.now();
-    return DateTime(n.year, n.month, n.day);
+/// The date of now, without a time. It moves on by itself at midnight and when
+/// the app comes back to the front.
+class Today extends Notifier<DateTime> {
+  Timer? _midnight;
+
+  @override
+  DateTime build() {
+    final life = AppLifecycleListener(onResume: refresh);
+    ref.onDispose(() {
+      life.dispose();
+      _midnight?.cancel();
+    });
+    return _read();
   }
 
+  void refresh() => state = _read();
+
+  DateTime _read() {
+    final now = ref.read(clockProvider)();
+    _midnight?.cancel();
+    _midnight = Timer(
+      DateTime(now.year, now.month, now.day + 1).difference(now),
+      refresh,
+    );
+    return DateTime(now.year, now.month, now.day);
+  }
+}
+
+final todayProvider = NotifierProvider<Today, DateTime>(Today.new);
+
+/// The day the Diary shows and logs to. Today stays today after midnight.
+class SelectedDay extends Notifier<DateTime> {
+  DateTime? _today;
+
+  @override
+  DateTime build() {
+    final now = ref.watch(todayProvider), day = stateOrNull ?? now;
+    final follows = _today == null || day == _today;
+    _today = now;
+    return follows ? now : day;
+  }
+
+  /// Every choice is told, also of the day that is open already, so that the
+  /// week strip can come back to it.
+  @override
+  bool updateShouldNotify(DateTime old, DateTime now) => true;
+
   void set(DateTime d) => state = DateTime(d.year, d.month, d.day);
-  void today() => state = _today();
+  void today() => state = ref.read(todayProvider);
 }
 
 final selectedDayProvider = NotifierProvider<SelectedDay, DateTime>(
@@ -105,7 +148,7 @@ enum AiVendor {
 }
 
 /// Raise this when the consent text changes, so users are asked again.
-const consentVersion = 1;
+const consentVersion = 2;
 
 /// Saved setup for one provider. The key itself stays in the Keystore.
 class ProviderSetup {
@@ -209,7 +252,7 @@ class ProviderSetups extends AsyncNotifier<Map<AiVendor, ProviderSetup>> {
                 ? consentVersion
                 : old?.consentVersion,
             updatedAt: DateTime.now(),
-          ),
+          ).toCompanion(false),
         );
     ref.invalidateSelf();
     await future;
@@ -290,6 +333,21 @@ final activeAiProvider = FutureProvider<ActiveAi?>((ref) async {
     buildProvider(setup, key, adapter: ref.watch(aiHttpAdapterProvider)),
     setup,
     vendor == AiVendor.custom ? setup.host : vendor.label,
+  );
+});
+
+/// The chosen provider while it waits for a new agreement, because the words to
+/// agree to have changed since.
+final agreeAgainProvider = Provider<({String path, String name})?>((ref) {
+  final vendor = AiVendor.parse(
+    ref.watch(settingsProvider.select((s) => s.providerId)),
+  );
+  final setup = ref.watch(providerSetupsProvider).value?[vendor];
+  if (setup == null || setup.consented) return null;
+  if (!setup.hasKey && setup.baseUrl == null) return null;
+  return (
+    path: '/ai/${setup.vendor.name}',
+    name: setup.vendor == AiVendor.custom ? setup.host : setup.vendor.label,
   );
 });
 

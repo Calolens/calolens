@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:food_core/food_core.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,22 +7,19 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../widgets/surfaces.dart';
-
-final _weekProvider = StreamProvider.autoDispose
-    .family<Map<String, Nutrients>, DateTime>(
-      (ref, monday) =>
-          ref.watch(diaryProvider).watchTotals(monday, addDays(monday, 6)),
-    );
+import 'day_parts.dart';
 
 DateTime _monday(DateTime d) => addDays(d, 1 - d.weekday);
 
-/// One week at a time. Swipe for earlier weeks, tap for a day. A dot marks
-/// the days with something logged.
+/// One week at a time, and a small chart of it: each day is a glass that fills
+/// towards the goal. A tap chooses a day. A swipe chooses the same day of
+/// another week, so that the strip and the title always agree.
 class WeekStrip extends ConsumerStatefulWidget {
   const WeekStrip(this.day, {super.key});
 
   final DateTime day;
+
+  static const height = 110.0;
 
   @override
   ConsumerState<WeekStrip> createState() => _WeekStripState();
@@ -32,12 +28,40 @@ class WeekStrip extends ConsumerStatefulWidget {
 class _WeekStripState extends ConsumerState<WeekStrip> {
   late final _pages = PageController(initialPage: _pageOf(widget.day));
 
+  /// How many moves of its own the strip is making. A finger makes the others.
+  int _moves = 0;
+
   /// Weeks before this one.
-  static int _pageOf(DateTime d) {
-    final now = DateTime.now();
-    final a = _monday(DateTime(now.year, now.month, now.day));
-    // Hours, because a day can have 23 or 25 of them.
-    return (a.difference(_monday(d)).inHours / 24 / 7).round();
+  static int _pageOf(DateTime d) =>
+      // Hours, because a day can have 23 or 25 of them.
+      (_monday(today).difference(_monday(d)).inHours / 24 / 7).round();
+
+  void _choose(DateTime d) => ref.read(selectedDayProvider.notifier).set(d);
+
+  void _turned(int page) {
+    if (_moves > 0 || page == _pageOf(widget.day)) return;
+    final d = addDays(_monday(today), widget.day.weekday - 1 - 7 * page);
+    Feel.select();
+    _choose(d.isAfter(today) ? today : d);
+  }
+
+  Future<void> _show(int page) async {
+    final from = _pages.page!.round();
+    _moves++;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pages.jumpToPage(page);
+    } else {
+      // A far week comes from next door, not past all the weeks between.
+      if ((page - from).abs() > 1) _pages.jumpToPage(page + (from - page).sign);
+      await _pages.animateToPage(
+        page,
+        duration: Motion.move,
+        curve: Motion.curve,
+      );
+    }
+    _moves--;
+    // A finger may have stopped it on the way.
+    if (mounted) _turned(_pages.page!.round());
   }
 
   @override
@@ -45,10 +69,7 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
     super.didUpdateWidget(old);
     if (old.day == widget.day || !_pages.hasClients) return;
     final to = _pageOf(widget.day);
-    if (_pages.page?.round() == to) return;
-    MediaQuery.disableAnimationsOf(context)
-        ? _pages.jumpToPage(to)
-        : _pages.animateToPage(to, duration: Motion.move, curve: Motion.curve);
+    if (_moves > 0 || _pages.page?.round() != to) _show(to);
   }
 
   @override
@@ -61,111 +82,61 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
   Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
     maxScaleFactor: 1.2,
     child: SizedBox(
-      height: 72,
+      height: WeekStrip.height,
       // A little wider than the page text, so that each day is wide enough
       // for a finger on a small phone.
       child: LayoutBuilder(
         builder: (context, box) => OverflowBox(
-          maxWidth: box.maxWidth + 16,
+          maxWidth: box.maxWidth + Gap.x18,
           child: PageView.builder(
             controller: _pages,
             reverse: true,
-            itemBuilder: (_, page) => _Week(
-              addDays(_monday(DateTime.now()), -7 * page),
-              selected: widget.day,
-            ),
+            onPageChanged: _turned,
+            itemBuilder: (_, page) => _week(addDays(_monday(today), -7 * page)),
           ),
         ),
       ),
     ),
   );
-}
 
-class _Week extends ConsumerWidget {
-  const _Week(this.monday, {required this.selected});
-
-  final DateTime monday;
-  final DateTime selected;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, c = context.colors;
-    final logged = ref.watch(_weekProvider(monday)).value ?? const {};
-    final today = dayKey(DateTime.now());
-    final letter = DateFormat.E(l.localeName);
-    return Row(
+  Widget _week(DateTime monday) => DaysBuilder(
+    from: monday,
+    to: addDays(monday, 6),
+    builder: (info) => Row(
       children: [
-        for (final d in [for (var i = 0; i < 7; i++) addDays(monday, i)])
-          Expanded(
-            child: Builder(
-              builder: (context) {
-                final key = dayKey(d), on = key == dayKey(selected);
-                final future = key.compareTo(today) > 0;
-                final has = logged.containsKey(key);
-                final name = DateFormat('EEEE d MMMM', l.localeName).format(d);
-                return Semantics(
-                  button: true,
-                  enabled: !future,
-                  selected: on,
-                  label: has ? l.dayLogged(name) : name,
-                  excludeSemantics: true,
-                  onTap: future ? null : () => _go(ref, d),
-                  child: Pressable(
-                    borderRadius: Radii.field,
-                    onTap: future ? null : () => _go(ref, d),
-                    child: AnimatedContainer(
-                      duration: Motion.of(context, Motion.quick),
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: on ? c.primary : Colors.transparent,
-                        borderRadius: Radii.field,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 4,
-                        children: [
-                          Text(
-                            letter.format(d),
-                            style: context.text.labelSmall?.copyWith(
-                              color: on ? c.onPrimary : c.onSurfaceVariant,
-                            ),
-                          ),
-                          Text(
-                            '${d.day}',
-                            style: context.text.labelLarge?.copyWith(
-                              color: on
-                                  ? c.onPrimary
-                                  : future
-                                  ? c.onSurfaceVariant.withValues(alpha: 0.55)
-                                  : c.onSurface,
-                            ),
-                          ),
-                          Container(
-                            width: 5,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: !has
-                                  ? Colors.transparent
-                                  : on
-                                  ? c.onPrimary
-                                  : c.onSurface,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
+        for (var i = 0; i < 7; i++)
+          Expanded(child: _day(addDays(monday, i), info(addDays(monday, i)))),
       ],
-    );
-  }
+    ),
+  );
 
-  static void _go(WidgetRef ref, DateTime d) {
-    Feel.select();
-    ref.read(selectedDayProvider.notifier).set(d);
+  /// One day: its letter, how much was eaten, and the date.
+  Widget _day(DateTime d, DayInfo info) {
+    final on = d == widget.day;
+    return DayButton(
+      day: d,
+      on: on,
+      words: info.words,
+      onChoose: _choose,
+      child: SizedBox(
+        height: WeekStrip.height,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: Gap.x7,
+          children: [
+            Text(
+              DateFormat.EEEEE(context.l.localeName).format(d),
+              style: context.text.bodySmall,
+            ),
+            DayGlass(
+              info.level,
+              size: const Size(24, Gap.x35),
+              ink: d.isAfter(today) ? Hue.ash : null,
+            ),
+            DayNumber(d, on: on, style: context.text.labelMedium),
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -4,8 +4,10 @@ import 'dart:typed_data';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/foods.dart';
+import 'package:calolens/core/settings.dart';
 import 'package:calolens/features/backup/backup.dart';
 import 'package:calolens/features/log/draft.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
 
@@ -67,6 +69,50 @@ void main() {
     expect(again.meals, 0);
     expect(await DiaryRepository(other).day(day), hasLength(2));
     expect((await other.select(other.bodyMetrics).get()).single.weightKg, 70);
+  });
+
+  test('a restored meal loses its old words and keeps its photo', () async {
+    await log(db, 'recipe:idli');
+    final meals = db.select(db.meals);
+    final file = await BackupService(db).create(_pass);
+    final now = await meals.getSingle();
+    // This phone has an older version with more to it.
+    await db
+        .update(db.meals)
+        .write(
+          MealsCompanion(
+            note: const Value('at the station'),
+            summary: const Value('Old words'),
+            photoPath: const Value('photos/a.jpg'),
+            aiRunId: const Value('run'),
+            updatedAt: Value(now.updatedAt.subtract(const Duration(days: 1))),
+          ),
+        );
+    expect((await BackupService(db).restore(file, _pass)).meals, 1);
+    final m = await meals.getSingle();
+    expect((m.note, m.summary), (null, null));
+    expect((m.photoPath, m.aiRunId), ('photos/a.jpg', 'run'));
+  });
+
+  test('only a new diary takes the settings of a backup', () async {
+    await SettingsStore(db).save(const AppSettings(hideNumbers: true));
+    await db
+        .into(db.settings)
+        .insert(const SettingRow(key: 'goal_details', value: '{"age":30}'));
+    final file = await BackupService(db).create(_pass);
+    for (final used in [false, true]) {
+      final other = memoryDb();
+      addTearDown(other.close);
+      await SettingsStore(other).save(const AppSettings(onboarded: true));
+      if (used) await DiaryRepository(other).saveWeight(day, 70);
+      expect(await BackupService(other).isNew(), !used);
+      await BackupService(other).restore(file, _pass);
+      final s = await SettingsStore(other).load();
+      expect((s.onboarded, s.hideNumbers), (true, !used));
+      // What this phone does not have yet comes along.
+      final keys = await other.select(other.settings).get();
+      expect(keys.map((r) => r.key), contains('goal_details'));
+    }
   });
 
   test('wrong passphrase, changed bytes and other files are refused', () async {

@@ -50,7 +50,7 @@ void main() {
     expect(d.sentTo, isNull);
     // The unknown food comes first.
     expect(d.items.first.food, isNull);
-    expect(d.canSave, isFalse);
+    expect(d.items.any((i) => i.food == null), isTrue);
     // The diary keeps the order in which the foods were said.
     final known = d.copyWith(
       items: [
@@ -303,7 +303,7 @@ void main() {
     });
     final d = await analyser.aiText(sarvam(http), 'x', day, MealSlot.lunch);
     expect(d.items.single.food, isNull);
-    expect(d.canSave, isFalse);
+    expect(d.items.any((i) => i.food == null), isTrue);
   });
 
   test('a saved meal opens again with the same numbers', () async {

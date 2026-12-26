@@ -1,12 +1,19 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/icons.dart';
 import '../core/motion.dart';
 import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'controls.dart';
+import 'signed_line.dart';
+import 'surfaces.dart';
+import 'whole_words.dart';
+import 'grow.dart';
 
 /// Page padding that also keeps lines readable on tablets.
 class PageBody extends StatelessWidget {
@@ -14,7 +21,7 @@ class PageBody extends StatelessWidget {
     required this.children,
     super.key,
     this.controller,
-    this.top = 8,
+    this.top = Gap.x7,
   });
 
   final List<Widget> children;
@@ -30,10 +37,10 @@ class PageBody extends StatelessWidget {
         controller: controller,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(
-          16,
+          Gap.page,
           top,
-          16,
-          32 + MediaQuery.paddingOf(context).bottom,
+          Gap.page,
+          Gap.x31 + MediaQuery.paddingOf(context).bottom,
         ),
         children: children,
       ),
@@ -43,7 +50,7 @@ class PageBody extends StatelessWidget {
 
 /// A screen above the tabs: a round back button, a title, and the main action
 /// always in reach at the bottom, above the keyboard too.
-class AppPage extends StatelessWidget {
+class AppPage extends StatefulWidget {
   const AppPage({
     required this.title,
     super.key,
@@ -68,61 +75,70 @@ class AppPage extends StatelessWidget {
   final String? note;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      automaticallyImplyLeading: false,
-      leadingWidth: 64,
-      leading: Navigator.canPop(context)
-          ? const Center(child: BackCircle())
-          : null,
-      title: Text(title),
-      actions: [...actions, const SizedBox(width: 8)],
-    ),
-    body: action == null
-        ? NavShade(child: body ?? PageBody(children: children))
-        : body ?? PageBody(children: children),
-    bottomNavigationBar: action == null
-        ? null
-        : BottomAction(note: note, child: action!),
-  );
+  State<AppPage> createState() => _AppPageState();
 }
 
-/// Fades a page out behind the phone's own navigation buttons.
+class _AppPageState extends State<AppPage> {
+  /// Asked once, because the answer changes while the page leaves.
+  late final _back = Navigator.canPop(context);
+
+  @override
+  Widget build(BuildContext context) {
+    // On a tablet the buttons stand above the edges of the page.
+    final side =
+        Gap.page + math.max(0.0, (MediaQuery.sizeOf(context).width - 600) / 2);
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: side + CircleButton.area,
+        leading: _back
+            ? const Align(
+                alignment: Alignment.centerRight,
+                widthFactor: 1,
+                child: Padding(
+                  padding: EdgeInsets.only(right: CircleButton.inset),
+                  child: BackCircle(),
+                ),
+              )
+            : null,
+        // Smaller in place of cut, when it does not fit beside the button.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(widget.title, maxLines: 1),
+        ),
+        actions: [
+          ...widget.actions,
+          SizedBox(width: side - CircleButton.inset),
+        ],
+      ),
+      body: NavShade(child: widget.body ?? PageBody(children: widget.children)),
+      bottomNavigationBar: widget.action == null
+          ? null
+          : BottomAction(note: widget.note, child: widget.action!),
+    );
+  }
+}
+
+/// Ends a page above the phone's own navigation buttons.
 class NavShade extends StatelessWidget {
   const NavShade({required this.child, super.key});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.paddingOf(context).bottom;
-    final c = context.colors.surface;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        child,
-        if (height > 0)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: height + 16,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [c.withValues(alpha: 0), c.withValues(alpha: 0.96)],
-                    stops: const [0, 0.5],
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      child,
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: MediaQuery.paddingOf(context).bottom,
+        child: const IgnorePointer(child: ColoredBox(color: Hue.paper)),
+      ),
+    ],
+  );
 }
 
 class BackCircle extends StatelessWidget {
@@ -130,7 +146,7 @@ class BackCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CircleButton(
-    icon: Icons.arrow_back_rounded,
+    icon: AppIcons.back,
     label: MaterialLocalizations.of(context).backButtonTooltip,
     onTap: () => Navigator.maybePop(context),
   );
@@ -146,8 +162,11 @@ class BottomAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: ColoredBox(
-      color: context.colors.surface,
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Hue.paper,
+        border: Border(top: hairline),
+      ),
       child: SafeArea(
         top: false,
         child: Center(
@@ -155,7 +174,12 @@ class BottomAction extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 600),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: const EdgeInsets.fromLTRB(
+                Gap.page,
+                Gap.x9,
+                Gap.page,
+                Gap.x13,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -163,7 +187,7 @@ class BottomAction extends StatelessWidget {
                   child,
                   if (note != null)
                     Padding(
-                      padding: const EdgeInsets.only(top: 8),
+                      padding: const EdgeInsets.only(top: Gap.x7),
                       child: Text(
                         note!,
                         textAlign: TextAlign.center,
@@ -191,17 +215,14 @@ class BusyLabel extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     mainAxisAlignment: MainAxisAlignment.center,
-    spacing: 10,
+    spacing: Gap.x9,
     children: [
       if (busy)
         SizedBox.square(
-          dimension: 18,
-          child: CircularProgressIndicator(
-            strokeWidth: 2.5,
-            color: context.colors.onSurfaceVariant,
-          ),
+          dimension: 20,
+          child: CircularProgressIndicator(strokeWidth: 2, color: Hue.ash),
         ),
-      Flexible(child: Text(label, textAlign: TextAlign.center)),
+      Flexible(child: Text(label)),
     ],
   );
 }
@@ -228,6 +249,10 @@ class CountTo extends StatelessWidget {
   final String Function(double) format;
   final TextStyle? style;
 
+  /// The width of a number does not change while it counts.
+  static TextStyle? figures(TextStyle? style) =>
+      style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
   @override
   Widget build(BuildContext context) => Semantics(
     label: format(value),
@@ -239,202 +264,431 @@ class CountTo extends StatelessWidget {
       builder: (_, v, _) => Text(
         format(v),
         maxLines: 1,
-        style: (style ?? context.text.titleMedium)?.copyWith(
-          fontFeatures: const [FontFeature.tabularFigures()],
-        ),
+        style: figures(style ?? context.text.titleMedium),
       ),
     ),
   );
 }
 
-/// The name of a tab, at the top of its page.
-class LargeTitle extends StatelessWidget {
-  const LargeTitle(this.title, {super.key, this.trailing});
+/// The small text above a display number or headline. It says what the big
+/// thing means.
+class Eyebrow extends StatelessWidget {
+  const Eyebrow(this.text, {super.key, this.align = TextAlign.center});
 
-  final String title;
-  final Widget? trailing;
+  final String text;
+  final TextAlign align;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 12, 0, 16),
-    child: Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: context.text.headlineLarge),
+  Widget build(BuildContext context) =>
+      Text(text, textAlign: align, style: context.text.titleMedium);
+}
+
+/// The one giant thing on a page. It fills the width of the phone, up to
+/// 153 px, and never breaks a line. A number has the size of its end value from
+/// the start, so that the page below stays still while it counts.
+class Display extends StatelessWidget {
+  const Display(this.text, {super.key, this.alignment = Alignment.center})
+    : value = null,
+      format = null;
+
+  const Display.number(
+    double this.value, {
+    required String Function(double) this.format,
+    super.key,
+    this.alignment = Alignment.center,
+  }) : text = '';
+
+  final String text;
+  final double? value;
+  final String Function(double)? format;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
+    child: value == null
+        ? _fit(Text(text, maxLines: 1, style: context.text.displayLarge))
+        : Grow(
+            clip: Clip.none,
+            child: Builder(builder: _number),
           ),
+  );
+
+  Widget _number(BuildContext context) {
+    final style = context.text.displayLarge;
+    return _fit(
+      SizedBox.fromSize(
+        size: textSize(context, format!(value!), CountTo.figures(style)!),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: alignment,
+          child: CountTo(value!, format: format!, style: style),
         ),
-        ?trailing,
-      ],
-    ),
+      ),
+    );
+  }
+
+  Widget _fit(Widget child) => SizedBox(
+    width: double.infinity,
+    child: FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: child),
   );
 }
 
+/// The name of a group of rows or cards.
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.title, {super.key, this.action});
+  const SectionTitle(this.title, {super.key, this.action, this.top = Gap.x42});
 
   final String title;
   final Widget? action;
+  final double top;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 28, 0, 12),
-    child: Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: context.text.titleLarge),
+    padding: EdgeInsets.fromLTRB(0, top, 0, Gap.x13),
+    // With large text the action goes below in place of breaking the title.
+    child: action != null && context.largeText
+        ? Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: Gap.x13,
+            runSpacing: Gap.x9,
+            children: [_title(context), action!],
+          )
+        : Row(
+            children: [
+              Expanded(child: _title(context)),
+              ?action,
+            ],
           ),
-        ),
-        ?action,
-      ],
-    ),
+  );
+
+  Widget _title(BuildContext context) => Semantics(
+    header: true,
+    child: Text(title, style: context.text.headlineSmall),
   );
 }
 
-/// Something the app wants the user to notice or check.
+/// Something the app says in between: a question to answer (yellow), a
+/// problem (pink) or something good to know (blue).
 class AskBox extends StatelessWidget {
-  const AskBox({required this.child, super.key});
+  const AskBox({required this.child, super.key, this.color = Hue.ask});
+
+  /// A problem, with a sign in front so that colour is not the only hint. The
+  /// first of [actions] is the best next step, a black pill. Others are ghost
+  /// pills.
+  AskBox.problem(String text, {super.key, List<Widget> actions = const []})
+    : color = Hue.problem,
+      child = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x9,
+        children: [
+          SignedLine(AppIcons.warning, text),
+          if (actions.isNotEmpty) const SizedBox(height: Gap.x4),
+          ...actions,
+        ],
+      );
+
+  AskBox.info(String text, {super.key})
+    : color = Hue.info,
+      child = SignedLine(AppIcons.info, text);
 
   final Widget child;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: buildTheme(Theme.of(context).brightness, onCard: true),
-    child: Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.palette.ask,
-        borderRadius: Radii.field,
-      ),
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Sticker(
+      color: color,
       child: DefaultTextStyle.merge(
-        style: context.text.bodyMedium?.copyWith(color: context.palette.onAsk),
+        style: context.text.bodyMedium,
         child: child,
       ),
     ),
   );
 }
 
-/// Protein, carbs and fat, against the goal when there is one.
+/// Protein, carbs and fat as three glasses that fill towards the goal. Without
+/// a goal they show how the energy is shared between the three, and say so.
 class MacroRow extends StatelessWidget {
-  const MacroRow(this.n, {super.key, this.goal});
+  const MacroRow(this.n, {super.key, this.goal, this.explains = true});
 
   final Nutrients n;
 
   /// Protein, carbs and fat targets in grams.
   final (double, double, double)? goal;
 
+  /// False where the page itself says how the energy is shared.
+  final bool explains;
+
   @override
   Widget build(BuildContext context) {
-    final p = context.palette, l = context.l;
-    return Row(
-      spacing: 16,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (name, value, target, color) in [
-          (l.protein, n.protein, goal?.$1, p.protein),
-          (l.carbs, n.carbs, goal?.$2, p.carbs),
-          (l.fatName, n.fat, goal?.$3, p.fat),
-        ])
-          Expanded(
-            child: MergeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // The colour is a key next to the name, never on its own.
-                  Row(
-                    spacing: 6,
+    final l = context.l;
+    // Three share the width, so large words take some of the padding.
+    final edge = context.largeText ? Gap.x13 : Gap.x18;
+    final energy = n.protein * 4 + n.carbs * 4 + n.fat * 9;
+    final all = [
+      (l.protein, n.protein, goal?.$1, 4, Hue.protein),
+      (l.carbs, n.carbs, goal?.$2, 4, Hue.carbs),
+      (l.fatName, n.fat, goal?.$3, 9, Hue.fat),
+    ];
+    final glasses = LayoutBuilder(
+      builder: (context, box) {
+        final room = (box.maxWidth - 2 * Gap.x9) / 3 - 2 * edge;
+        TextStyle fit(Iterable<String> texts, TextStyle style) =>
+            style.apply(fontSizeFactor: sharedFit(context, texts, style, room));
+        final names = fit(all.map((m) => m.$1), context.text.labelMedium!);
+        final values = fit(
+          all.map((m) => _grams(m.$2)),
+          CountTo.figures(context.text.headlineSmall)!,
+        );
+        final goals = fit([
+          for (final m in all)
+            if (m.$3 case final g?) l.ofGrams(fmt(g)),
+        ], context.text.bodySmall!.copyWith(color: Hue.obsidian));
+        // The three stay equally tall, whatever their numbers.
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Gap.x9,
+            children: [
+              for (final (name, value, target, perGram, color) in all)
+                Expanded(
+                  child: LevelSticker(
+                    level: target != null && target > 0
+                        ? value / target
+                        : energy <= 0
+                        ? 0
+                        : value * perGram / energy,
+                    color: color,
+                    padding: edge,
                     children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: color,
-                          shape: BoxShape.circle,
-                        ),
+                      Text(name, maxLines: 1, style: names),
+                      const SizedBox(height: Gap.x18),
+                      // Room for a longer number on the way to a shorter one.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: CountTo(value, format: _grams, style: values),
                       ),
-                      Expanded(
-                        child: Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.text.labelMedium?.copyWith(
-                            color: context.colors.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
+                      if (target != null)
+                        Text(l.ofGrams(fmt(target)), maxLines: 1, style: goals),
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        CountTo(value, format: (v) => '${fmtGrams(v)} g'),
-                        if (target != null)
-                          Text(
-                            ' / ${fmt(target)}',
-                            style: context.text.bodySmall,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (target != null && target > 0) ...[
-                    const SizedBox(height: 8),
-                    ExcludeSemantics(
-                      child: Bar(value: value / target, color: color),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+                ),
+            ],
           ),
+        );
+      },
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Gap.x9,
+      children: [
+        // For the same reason their text grows only a little.
+        MediaQuery.withClampedTextScaling(maxScaleFactor: 1.1, child: glasses),
+        if (explains && goal == null && energy > 0)
+          Text(l.macroShare, style: context.text.bodySmall),
       ],
     );
   }
+
+  static String _grams(double v) => '${fmtGrams(v)} g';
 }
 
-/// A thin bar that fills to [value].
-class Bar extends StatelessWidget {
-  const Bar({required this.value, required this.color, super.key});
+/// A card that fills from the bottom, like a glass.
+class LevelSticker extends StatelessWidget {
+  const LevelSticker({
+    required this.level,
+    required this.color,
+    required this.children,
+    super.key,
+    this.padding = Gap.x18,
+  });
 
-  final double value;
+  /// How full, from 0 to 1. More than 1 is full.
+  final double level;
   final Color color;
+  final List<Widget> children;
+  final double padding;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(end: value.clamp(0, 1).toDouble()),
-    duration: Motion.of(context, Motion.count),
-    curve: Motion.curve,
-    builder: (_, v, _) => LinearProgressIndicator(
-      minHeight: 6,
-      value: v,
-      color: color,
-      backgroundColor: context.palette.track,
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Container(
+      constraints: const BoxConstraints(minHeight: Gap.x105),
+      foregroundDecoration: const BoxDecoration(
+        borderRadius: Radii.card,
+        border: Border.fromBorderSide(hairline),
+      ),
+      decoration: const BoxDecoration(
+        color: Hue.white,
+        borderRadius: Radii.card,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: level.clamp(0, 1).toDouble()),
+              duration: Motion.of(context, Motion.count),
+              curve: Motion.curve,
+              builder: (_, v, _) => FractionallySizedBox(
+                alignment: Alignment.bottomCenter,
+                heightFactor: v,
+                child: ColoredBox(color: color),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(padding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: children,
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }
 
-void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
+/// A thick outlined track that fills to [value]. Black, so that green stays
+/// free for the one action.
+class Bar extends StatelessWidget {
+  const Bar({
+    required this.value,
+    super.key,
+    this.color = Hue.carbon,
+    this.height = 18,
+  });
+
+  final double value;
+  final Color color;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: height,
+    clipBehavior: Clip.antiAlias,
+    decoration: const BoxDecoration(
+      color: Hue.white,
+      borderRadius: Radii.button,
+    ),
+    foregroundDecoration: const BoxDecoration(
+      borderRadius: Radii.button,
+      border: Border.fromBorderSide(hairline),
+    ),
+    alignment: Alignment.centerLeft,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(end: value.clamp(0, 1).toDouble()),
+      duration: Motion.of(context, Motion.count),
+      curve: Motion.curve,
+      builder: (_, v, _) => FractionallySizedBox(
+        widthFactor: v,
+        heightFactor: 1,
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: color, borderRadius: Radii.button),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Says what just happened. The message belongs to the page it is shown on and
+/// goes when that page does. With a screen reader an undo waits to be reached.
+/// True when the person has left the page of [s], which can still be sliding
+/// away. An answer that arrives late must then not open or close anything.
+bool leftPage(State s) =>
+    !s.mounted || !(ModalRoute.of(s.context)?.isActive ?? true);
+
+/// The button of a message, in the size of its text.
+class MessageAction extends SnackBarAction {
+  const MessageAction({
+    required super.label,
+    required super.onPressed,
+    super.key,
+  });
+
+  @override
+  State<SnackBarAction> createState() => _MessageActionState();
+}
+
+class _MessageActionState extends State<SnackBarAction> {
+  var _used = false;
+
+  void _tap() {
+    if (_used) return;
+    _used = true;
+    widget.onPressed();
+    ScaffoldMessenger.of(context)
+        .hideCurrentSnackBar(reason: SnackBarClosedReason.action);
+  }
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    style: TextButton.styleFrom(
+      backgroundColor: Hue.white,
+      foregroundColor: Hue.obsidian,
+      textStyle: context.text.bodyMedium,
+      // Black stays above and below it. The touch area is 48 all the same.
+      minimumSize: const Size(48, 40),
+      tapTargetSize: MaterialTapTargetSize.padded,
+    ),
+    onPressed: _tap,
+    child: Text(widget.label),
+  );
+}
+
+void showMessage(BuildContext context, String text, {MessageAction? action}) {
+  PageMessages._fresh = true;
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => PageMessages._fresh = false,
+  );
   ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
+    // Also those that wait: only the last message counts.
+    ..clearSnackBars()
     ..showSnackBar(
       SnackBar(
         content: Text(text),
         action: action,
-        persist: false,
+        // The button stays beside the text at every text size.
+        actionOverflowThreshold: 1,
+        persist: action != null && MediaQuery.accessibleNavigationOf(context),
         // Longer when there is something to decide.
         duration: Duration(seconds: action == null ? 4 : 7),
       ),
     );
 }
 
+void hideMessage(BuildContext context) =>
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+/// Takes a message away when another page opens or its own page closes. One
+/// that is shown together with the change belongs to the page that follows.
+class PageMessages extends NavigatorObserver {
+  static bool _fresh = false;
+
+  void _changed(Route<Object?>? route) {
+    if (_fresh || route is! PageRoute) return;
+    // Pages can change in the middle of a build.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_fresh || navigator == null) return;
+      ScaffoldMessenger.maybeOf(navigator!.context)?.hideCurrentSnackBar();
+    });
+  }
+
+  @override
+  void didPush(Route<Object?> route, _) => _changed(route);
+  @override
+  void didPop(Route<Object?> route, _) => _changed(route);
+  @override
+  void didRemove(Route<Object?> route, _) => _changed(route);
+  @override
+  void didReplace({Route<Object?>? newRoute, Route<Object?>? oldRoute}) =>
+      _changed(newRoute);
+}
+
+/// A question before something that cannot be undone. The two buttons stand one
+/// below the other, so that long words fit on every phone.
 Future<bool> confirm(
   BuildContext context, {
   required String title,
@@ -443,19 +697,33 @@ Future<bool> confirm(
 }) async =>
     await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: Text(c.l.cancel),
+      builder: (c) => Dialog(
+        child: SingleChildScrollView(
+          padding: Gap.card,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                namesRoute: true,
+                child: Text(title, style: c.text.headlineSmall),
+              ),
+              const SizedBox(height: Gap.x13),
+              Text(body, style: c.text.bodyMedium),
+              const SizedBox(height: Gap.x26),
+              FilledButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: Text(action),
+              ),
+              const SizedBox(height: Gap.x9),
+              OutlinedButton(
+                onPressed: () => Navigator.pop(c, false),
+                child: Text(c.l.cancel),
+              ),
+            ],
           ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(action),
-          ),
-        ],
+        ),
       ),
     ) ??
     false;

@@ -1,67 +1,119 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/icons.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
-import '../../widgets/surfaces.dart';
+import '../../widgets/controls.dart';
 import 'quick_match.dart';
+import '../../widgets/pill_label.dart';
 
 /// Explains Quick match and downloads or removes its model.
-class QuickMatchCard extends ConsumerWidget {
+class QuickMatchCard extends ConsumerStatefulWidget {
   const QuickMatchCard({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<QuickMatchCard> createState() => _QuickMatchCardState();
+}
+
+class _QuickMatchCardState extends ConsumerState<QuickMatchCard> {
+  /// Null until the user opens or closes the row.
+  bool? _open;
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l, s = ref.watch(quickMatchProvider);
     final model = ref.read(quickMatchProvider.notifier);
     final mb = (quickMatchBytes / 1e6).round();
-    return CloudCard(
+    final (note, needsYou) = switch (s) {
+      QuickMatchAbsent(failed: true) => (l.quickMatchStopped, true),
+      QuickMatchAbsent() => (l.quickMatchOffer, false),
+      QuickMatchLoading(:final progress) => (
+        l.downloaded((progress * 100).round(), mb),
+        true,
+      ),
+      QuickMatchReady() => (l.quickMatchOn, false),
+    };
+    final open = _open ?? needsYou;
+    // A card inside a card has little room for large words.
+    final pill = context.largeText
+        ? smallPill.copyWith(
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: Gap.x18, vertical: Gap.x9),
+            ),
+          )
+        : null;
+    return AccordionRow(
+      roomy: true,
+      icon: context.largeText ? null : AppIcons.phone,
+      title: l.quickMatch,
+      note: note,
+      open: open,
+      onToggle: () => setState(() => _open = !open),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x13,
         children: [
-          Text(l.quickMatch, style: context.text.titleMedium),
-          Text(l.quickMatchBody, style: context.text.bodyMedium),
-          switch (s) {
-            QuickMatchAbsent(:final failed) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 8,
-              children: [
-                if (failed) Text(l.quickMatchFailed),
-                OutlinedButton.icon(
-                  onPressed: () async {
-                    if (await confirm(
-                      context,
-                      title: l.quickMatchAskTitle(mb),
-                      body: l.quickMatchAskBody,
-                      action: l.download,
-                    )) {
-                      await model.download();
-                    }
-                  },
-                  icon: const Icon(Icons.download_rounded),
-                  label: Text(l.quickMatchGet(mb)),
+          if (s is! QuickMatchAbsent || !s.failed)
+            Text(l.quickMatchBody, style: context.text.bodyMedium),
+          ...switch (s) {
+            QuickMatchAbsent(:final problem?) => [
+              Semantics(
+                liveRegion: true,
+                child: AskBox.problem(
+                  quickMatchProblem(l, s),
+                  actions: [
+                    FilledButton(
+                      style: pill,
+                      onPressed: model.download,
+                      child: PillLabel(
+                        AppIcons.download,
+                        problem == DownloadProblem.damaged
+                            ? l.downloadSize(mb)
+                            : l.continueDownload,
+                      ),
+                    ),
+                    if (problem != DownloadProblem.damaged)
+                      OutlinedButton(
+                        style: pill,
+                        onPressed: model.remove,
+                        child: Text(
+                          l.cancelDownload,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                  ],
                 ),
-              ],
-            ),
-            QuickMatchLoading(:final progress) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 8,
-              children: [
-                Bar(value: progress, color: context.palette.energy),
-                Text(
-                  l.downloaded((progress * 100).round(), mb),
-                  style: context.text.bodySmall,
-                ),
-                TextButton(onPressed: model.cancel, child: Text(l.cancel)),
-              ],
-            ),
-            QuickMatchReady() => OutlinedButton.icon(
-              onPressed: model.remove,
-              icon: const Icon(Icons.delete_outline_rounded),
-              label: Text(l.quickMatchRemove(mb)),
-            ),
+              ),
+            ],
+            QuickMatchAbsent() => [
+              Text(l.quickMatchAskBody, style: context.text.bodySmall),
+              OutlinedButton(
+                onPressed: model.download,
+                child: PillLabel(AppIcons.download, l.downloadSize(mb)),
+              ),
+            ],
+            QuickMatchLoading(:final progress) => [
+              Bar(value: progress),
+              Text(note, style: context.text.titleMedium),
+              OutlinedButton(onPressed: model.cancel, child: Text(l.cancel)),
+            ],
+            QuickMatchReady() => [
+              OutlinedButton(
+                onPressed: () async {
+                  if (await confirm(
+                    context,
+                    title: l.quickMatchRemoveTitle,
+                    body: l.quickMatchRemoveBody(mb),
+                    action: l.remove,
+                  )) {
+                    await model.remove();
+                  }
+                },
+                child: PillLabel(AppIcons.delete, l.quickMatchRemove(mb)),
+              ),
+            ],
           },
         ],
       ),

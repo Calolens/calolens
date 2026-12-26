@@ -1,24 +1,30 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:ai_core/ai_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../../core/ai_log.dart';
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
-import '../../widgets/controls.dart';
+import '../../widgets/signed_line.dart';
+import '../../widgets/surfaces.dart';
+import '../../widgets/two_pills.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
+import '../../widgets/grow.dart';
 
 /// The longest recording Sarvam accepts in one request.
 const maxRecording = Duration(seconds: 29);
@@ -33,7 +39,13 @@ class SpeakScreen extends ConsumerStatefulWidget {
   ConsumerState<SpeakScreen> createState() => _SpeakScreenState();
 }
 
-enum _Step { idle, recording, transcribing, analysing }
+enum _Step { idle, starting, recording, transcribing, analysing }
+
+/// Why there is no recording.
+enum _MicTrouble { denied, failed, lost, left }
+
+/// The words as they were left, for undo.
+typedef _Left = ({String text, String typed, bool spoken, String? sentTo});
 
 class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   final _text = TextEditingController();
@@ -43,35 +55,158 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   StreamSubscription<Amplitude>? _levels;
   Timer? _tick;
   _Step _step = _Step.idle;
+
+  /// The words typed by hand. A new recording is added to them, and takes the
+  /// place of an older one.
+  String _typed = '';
   bool _spoken = false;
+
+  /// Matched on this phone, although there is an AI provider.
+  bool _local = false;
   Object? _error;
-  String? _notice;
+
+  /// Whether [_error] came before there were words.
+  bool _unheard = false;
+  _MicTrouble? _micTrouble;
+  bool _nothingFound = false;
+
+  /// The provider that got the recording or the words.
+  String? _sentTo;
+
+  /// What failed last, and how many times in a row.
+  Object? _failing;
+  int _tries = 0;
+
+  /// The words became a meal.
+  bool _settled = false;
+
+  late final AppLifecycleListener _life;
+
+  /// Keeps the field and its keyboard when the main button comes or goes.
+  final _page = GlobalKey();
+  final _note = GlobalKey();
+
+  /// How loud each part of the recording was, for the ring.
+  final _heard = List<double>.filled(_Ring.parts, 0);
+  final _field = FocusNode();
+  bool _opened = false, _restored = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _life = AppLifecycleListener(onHide: _hidden);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_restored) return;
+    _restored = true;
+    if (GoRouterState.of(context).extra case final _Left left) {
+      _text.text = left.text;
+      _typed = left.typed;
+      _spoken = left.spoken;
+      _sentTo = left.sentTo;
+    }
+  }
 
   @override
   void dispose() {
+    _life.dispose();
     _tick?.cancel();
     _levels?.cancel();
     _level.dispose();
     // Leaving in the middle of a recording throws it away.
     _mic?.cancel().whenComplete(_mic!.dispose).ignore();
     _text.dispose();
+    _field.dispose();
     super.dispose();
   }
 
-  Future<void> _toggleMic(ActiveAi ai) async {
-    if (_step == _Step.recording) return _stop(ai);
-    final l = context.l;
-    setState(() {
-      _error = null;
-      _notice = null;
+  void _clearProblems() {
+    _error = null;
+    _unheard = false;
+    _micTrouble = null;
+    _nothingFound = false;
+  }
+
+  /// The part of the longest recording that has passed, from 0 to 1.
+  double get _passed =>
+      _clock.elapsedMicroseconds / maxRecording.inMicroseconds;
+
+  void _count(Object? action) {
+    _tries = action != null && action == _failing ? _tries + 1 : 1;
+    _failing = action;
+  }
+
+  /// Leaving never asks. The way back is in the message.
+  void _leave() {
+    final text = _text.text.trim();
+    // An example is one tap away.
+    if (_settled || text.isEmpty || _typed.trim().isEmpty && !_spoken) return;
+    final router = GoRouter.of(context), l = context.l;
+    final page = '/speak?slot=${widget.slot.name}';
+    final _Left left = (
+      text: text,
+      typed: _typed,
+      spoken: _spoken,
+      sentTo: _sentTo,
+    );
+    // This page is on its way out, maybe in the middle of a build.
+    final navigator = Navigator.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        l.mealNotSaved,
+        action: MessageAction(
+          label: l.undo,
+          onPressed: () => router.push(page, extra: left),
+        ),
+      );
     });
+  }
+
+  /// Nobody sees that the app listens, so it stops. Nothing of it is sent.
+  void _hidden() {
+    if (_step != _Step.recording) return;
+    _silence();
+    _mic?.cancel().ignore();
+    _endMic(_MicTrouble.left);
+  }
+
+  bool get _away => switch (WidgetsBinding.instance.lifecycleState) {
+    AppLifecycleState.hidden || AppLifecycleState.paused => true,
+    _ => false,
+  };
+
+  void _endMic(_MicTrouble trouble) {
+    if (!mounted) return;
+    setState(() {
+      _count(trouble == _MicTrouble.left ? null : _Step.recording);
+      _step = _Step.idle;
+      _micTrouble = trouble;
+    });
+    showTop(context);
+  }
+
+  Future<void> _start(ActiveAi ai) async {
+    if (_step != _Step.idle) return;
+    _field.unfocus();
+    _clock.reset();
+    _heard.fillRange(0, _Ring.parts, 0);
+    setState(() {
+      _clearProblems();
+      _local = false;
+      _step = _Step.starting;
+    });
+    showTop(context);
     final recorder = _mic ??= AudioRecorder();
     try {
-      if (!await recorder.hasPermission()) {
-        if (mounted) setState(() => _notice = l.micDenied);
-        return;
-      }
+      if (!await recorder.hasPermission()) return _endMic(_MicTrouble.denied);
       final dir = await getTemporaryDirectory();
+      if (!mounted) return;
+      if (_away) return _endMic(_MicTrouble.left);
       await recorder.start(
         const RecordConfig(
           encoder: AudioEncoder.wav,
@@ -80,19 +215,25 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         ),
         path: p.join(dir.path, 'meal.wav'),
       );
-    } on Exception {
-      if (mounted) setState(() => _notice = l.micFailed);
-      return;
+    } on Object {
+      return _endMic(_MicTrouble.failed);
     }
     if (!mounted) return;
+    if (_away) {
+      recorder.cancel().ignore();
+      return _endMic(_MicTrouble.left);
+    }
     Feel.add();
     _levels = recorder
         .onAmplitudeChanged(const Duration(milliseconds: 90))
         // Speech is roughly between -45 dB and -5 dB.
-        .listen((a) => _level.value = ((a.current + 45) / 40).clamp(0, 1));
-    _clock
-      ..reset()
-      ..start();
+        .listen((a) {
+          final v = ((a.current + 45) / 40).clamp(0.0, 1.0);
+          final at = (_passed * _Ring.parts).floor().clamp(0, _Ring.parts - 1);
+          _heard[at] = math.max(_heard[at], v);
+          _level.value = v;
+        });
+    _clock.start();
     _tick = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (_clock.elapsed >= maxRecording) {
         _stop(ai);
@@ -103,24 +244,35 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     setState(() => _step = _Step.recording);
   }
 
-  Future<void> _stop(ActiveAi ai) async {
+  void _silence() {
     _tick?.cancel();
     _levels?.cancel();
     _level.value = 0;
     _clock.stop();
+  }
+
+  /// Throws the recording away and stays here.
+  void _discard() {
+    _silence();
+    Feel.add();
+    setState(() => _step = _Step.idle);
+    _mic?.cancel().ignore();
+  }
+
+  Future<void> _stop(ActiveAi ai) async {
+    if (_step != _Step.recording) return;
+    _silence();
     Feel.add();
     setState(() => _step = _Step.transcribing);
-    final path = await _mic!.stop();
-    if (path == null) {
-      if (mounted) setState(() => _step = _Step.idle);
-      return;
-    }
-    final file = File(path);
-    final wav = await file.readAsBytes();
-    // The recording is never kept, whatever happens next.
-    await file.delete();
     try {
+      final path = await _mic!.stop();
+      if (path == null) return _endMic(_MicTrouble.lost);
+      final file = File(path);
+      // The recording is never kept, whatever happens next.
+      final wav = await file.readAsBytes().whenComplete(file.delete);
+      if (!mounted) return;
       final dishes = await ref.read(foodsProvider).dishes();
+      _sentTo = ai.name;
       final (r, _) = await ref
           .read(aiLogProvider)
           .run(
@@ -136,241 +288,598 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 ? speechCost(_clock.elapsed)
                 : null,
           );
-      if (!mounted) return;
+      if (!mounted || leftPage(this)) return;
       _text.text = [
-        if (_text.text.trim().isNotEmpty) _text.text.trim(),
+        if (_typed.trim().isNotEmpty) _typed.trim(),
         r.value,
       ].join(', ');
       _spoken = true;
       await _analyse(ai);
     } on AiException catch (e) {
-      if (mounted) {
-        setState(() {
-          _step = _Step.idle;
-          _error = e;
-        });
-      }
+      _fail(e, _Step.recording);
+    } on Object {
+      _endMic(_MicTrouble.lost);
     }
+  }
+
+  void _fail(Object error, Object action) {
+    if (!mounted) return;
+    setState(() {
+      _count(action);
+      _step = _Step.idle;
+      _error = error;
+      _unheard = action == _Step.recording;
+    });
+    showTop(context);
   }
 
   Future<void> _analyse(ActiveAi? ai) async {
     final text = _text.text.trim();
     if (text.isEmpty) return;
-    FocusScope.of(context).unfocus();
+    _field.unfocus();
     setState(() {
       _step = _Step.analysing;
-      _error = null;
-      _notice = null;
+      _local = ai == null;
+      if (ai != null) _sentTo = ai.name;
+      _clearProblems();
     });
     final analyser = ref.read(analyserProvider);
     final day = ref.read(selectedDayProvider);
     try {
       final draft = ai == null
-          ? await analyser.offlineText(text, day, widget.slot)
+          ? (await analyser.offlineText(
+              text,
+              day,
+              widget.slot,
+            )).copyWith(sentTo: _sentTo)
           : await analyser.aiText(ai, text, day, widget.slot, spoken: _spoken);
-      if (!mounted) return;
+      if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) {
         setState(() {
           _step = _Step.idle;
-          _notice = context.l.noFoodInText;
+          _nothingFound = true;
+          _failing = null;
+        });
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final note = _note.currentContext;
+          if (note != null) Scrollable.ensureVisible(note, alignment: 1);
         });
         return;
       }
+      _settled = true;
       context.pushReplacement('/review', extra: draft);
-    } on AiException catch (e) {
-      if (mounted) {
-        setState(() {
-          _step = _Step.idle;
-          _error = e;
-        });
-      }
+    } on Object catch (e) {
+      _fail(e, (text, ai?.name));
     }
+  }
+
+  /// Without speech, typing is the only way, so the keyboard comes at once.
+  void _openKeyboard() {
+    if (_opened) return;
+    _opened = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _field.requestFocus();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final ai = ref.watch(activeAiProvider).value;
-    final canSpeak = ai?.provider.transcriber != null;
+    final found = ref.watch(activeAiProvider);
+    final again = ref.watch(agreeAgainProvider);
+    final ai = found.value;
+    // Known before the provider is ready, so that the page never jumps.
+    final hasAi =
+        ref.watch(settingsProvider.select((s) => s.providerId)) != null &&
+        (found.isLoading || ai != null);
+    final canSpeak = hasAi && (ai == null || ai.provider.transcriber != null);
     final busy = _step == _Step.transcribing || _step == _Step.analysing;
     final recording = _step == _Step.recording;
-    // Someone typing needs the room above the keyboard for the text.
-    final typing =
-        MediaQuery.viewInsetsOf(context).bottom > 0 &&
-        _text.text.isNotEmpty &&
-        _step == _Step.idle;
-    return AppPage(
-      title: l.speakTitle,
-      note: ai == null ? l.staysOnPhone : l.textGoesTo(ai.name),
-      action: FilledButton(
-        onPressed: busy || recording || _text.text.trim().isEmpty
-            ? null
-            : () => _analyse(ai),
-        child: BusyLabel(l.findFoods, busy: busy),
-      ),
-      children: [
-        TextField(
-          controller: _text,
-          minLines: 3,
-          maxLines: 6,
-          maxLength: 500,
-          enabled: !busy && !recording,
-          textCapitalization: TextCapitalization.sentences,
-          style: context.text.titleMedium?.copyWith(
-            fontWeight: FontWeight.w500,
-          ),
-          decoration: InputDecoration(
-            hintText: l.speakHint,
-            counterText: '',
-            contentPadding: const EdgeInsets.all(20),
-          ),
-          onChanged: (_) => setState(() => _spoken = false),
-        ),
-        const SizedBox(height: 20),
-        if (!typing && (canSpeak || ai != null)) ...[
-          Center(
-            child: _MicButton(
-              recording: recording,
-              level: _level,
-              progress:
-                  _clock.elapsedMilliseconds / maxRecording.inMilliseconds,
-              onPressed: canSpeak && !busy ? () => _toggleMic(ai!) : null,
-            ),
-          ),
-          const SizedBox(height: 8),
-        ],
-        if (!typing)
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              switch (_step) {
-                _Step.recording => l.listening,
-                _Step.transcribing => l.transcribing(ai?.name ?? ''),
-                _Step.analysing =>
-                  ai == null ? l.matching : l.analysing(ai.name),
-                _Step.idle when canSpeak => l.tapToSpeak,
-                _Step.idle when ai == null => l.speakNeedsProvider,
-                _Step.idle => l.speakUnsupported(ai!.name),
-              },
-              textAlign: TextAlign.center,
-              style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onSurfaceVariant,
-              ),
-            ),
-          ),
-        if (ai == null && !busy) ...[
-          const SizedBox(height: 12),
-          Center(
-            child: OutlinedButton.icon(
-              onPressed: () => context.push('/ai'),
-              icon: const Icon(Icons.mic_none_rounded),
-              label: Text(l.setUpAi),
-            ),
-          ),
-        ],
-        if (_notice != null) ...[
-          const SizedBox(height: 16),
-          AskBox(child: Text(_notice!)),
-        ],
-        if (_error != null && ai != null) ...[
-          const SizedBox(height: 16),
-          AiFailure(
-            error: _error!,
-            provider: ai.name,
-            offlineLabel: _text.text.trim().isEmpty ? null : l.workOffline,
-            onOffline: () => _analyse(null),
-          ),
-        ],
-        // Below the microphone, which must not move between start and stop.
-        if (_text.text.isEmpty && _step == _Step.idle) ...[
-          const SizedBox(height: 28),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(l.tryExample, style: context.text.bodySmall),
-          ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            runSpacing: MediaQuery.textScalerOf(context).scale(1) > 1.15
-                ? 8
-                : 0,
-            children: [
-              for (final e in [l.example1, l.example2, l.example3])
-                ActionChip(
-                  label: Text(e),
-                  onPressed: () {
-                    Feel.select();
-                    setState(() {
-                      _spoken = false;
-                      _text.text = e;
-                    });
-                  },
+    final live = recording || _step == _Step.starting;
+    final empty = _text.text.trim().isEmpty;
+    void talk() {
+      if (ai != null) recording ? _stop(ai) : _start(ai);
+    }
+
+    final problem = _problem(ai, talk, empty: empty);
+    // The hero makes room for the keyboard and for a problem.
+    final small =
+        !live &&
+        !(busy && hasAi) &&
+        (!canSpeak ||
+            problem != null ||
+            MediaQuery.viewInsetsOf(context).bottom > 0);
+    if (!canSpeak) _openKeyboard();
+    final add = _typed.trim().isNotEmpty;
+
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
+      child: AppPage(
+        title: l.speakTitle,
+        note: ai == null || _local && busy
+            ? l.staysOnPhone
+            : l.textGoesTo(ai.name),
+        action: live
+            ? TwoPills(
+                FilledButton(
+                  onPressed: recording ? talk : null,
+                  child: Text(l.done),
                 ),
+                OutlinedButton(
+                  onPressed: recording ? _discard : null,
+                  child: Text(l.cancel),
+                ),
+              )
+            // The card holds the ways on.
+            : problem != null
+            ? null
+            : FilledButton(
+                onPressed: busy || empty ? null : () => _analyse(ai),
+                child: BusyLabel(l.findFoods, busy: busy),
+              ),
+        body: PageBody(
+          key: _page,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: problem == null ? 0 : Gap.x13,
+                  ),
+                  child: problem,
+                ),
+                Grow(
+                  child: !small
+                      ? _Talk(
+                          step: _step,
+                          level: _level,
+                          heard: _heard,
+                          passed: _passed,
+                          title: add ? l.speakMore : l.speakReady,
+                          finding: _local
+                              ? l.quickMatchLooking
+                              : l.analysing(ai?.name ?? ''),
+                          provider: ai?.name ?? '',
+                          onTap: busy || ai == null ? null : talk,
+                        )
+                      : _unheard || _micTrouble != null
+                      ? const SizedBox(width: double.infinity)
+                      : _TalkRow(
+                          title: !canSpeak
+                              ? l.speakSetUp
+                              : add
+                              ? l.speakMore
+                              : l.speakInstead,
+                          note: canSpeak
+                              ? null
+                              : again != null
+                              ? l.agreeAgain(again.name)
+                              : ai == null
+                              ? l.speakNeedsProvider
+                              : l.speakUnsupported(ai.name),
+                          onTap: canSpeak
+                              ? talk
+                              : () => context.push(again?.path ?? '/ai'),
+                        ),
+                ),
+              ],
+            ),
+            // While the app listens, only words that will stay are shown.
+            if (add || !live && _step != _Step.transcribing) ...[
+              const SizedBox(height: Gap.x13),
+              TextField(
+                controller: _text,
+                focusNode: _field,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: 500,
+                enabled: !busy && !live,
+                textCapitalization: TextCapitalization.sentences,
+                style: context.text.titleMedium,
+                decoration: InputDecoration(
+                  hintText: canSpeak ? l.typeHint : l.speakHint,
+                  hintMaxLines: 3,
+                  counterText: '',
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Gap.x26,
+                    vertical: Gap.x18,
+                  ),
+                ),
+                onChanged: (v) => setState(() {
+                  _typed = v;
+                  _spoken = false;
+                  // Changed words still hold what was sent.
+                  if (v.trim().isEmpty) _sentTo = null;
+                  // They are all about the words before.
+                  _clearProblems();
+                  _failing = null;
+                }),
+              ),
             ],
-          ),
-        ],
+            if (_nothingFound)
+              Padding(
+                key: _note,
+                padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x9, Gap.x18, 0),
+                child: Semantics(
+                  liveRegion: true,
+                  child: SignedLine(AppIcons.warning, l.noFoodInText),
+                ),
+              ),
+            if (_text.text.isEmpty && !busy && !live) ...[
+              const SizedBox(height: Gap.x18),
+              Text(l.tryExample, style: context.text.bodySmall),
+              const SizedBox(height: Gap.x4),
+              Wrap(
+                spacing: Gap.x7,
+                // Otherwise the touch areas around the chips keep them apart.
+                runSpacing: context.largeText ? Gap.x7 : 0,
+                children: [
+                  for (final e in [l.example1, l.example2, l.example3])
+                    ActionChip(
+                      label: Text(e),
+                      onPressed: () {
+                        Feel.select();
+                        setState(() {
+                          _clearProblems();
+                          _spoken = false;
+                          _typed = '';
+                          _text.text = e;
+                          _failing = null;
+                        });
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget? _problem(ActiveAi? ai, VoidCallback talk, {required bool empty}) {
+    final l = context.l;
+    final find = (
+      icon: AppIcons.search,
+      label: l.findFoods,
+      onTap: () => unawaited(_analyse(ai)),
+    );
+    if (_error case final error?) {
+      return AiFailure(
+        error: error,
+        provider: ai?.name ?? '',
+        tries: _tries,
+        onSettled: () => mounted ? setState(_clearProblems) : null,
+        instead: empty || ai == null || _local
+            ? null
+            : error is AiException && error.kind == AiErrorKind.noSpeech
+            ? find
+            : (
+                icon: AppIcons.phone,
+                label: l.workOffline,
+                onTap: () => unawaited(_analyse(null)),
+              ),
+        retryLabel: _unheard ? l.speakAgain : null,
+        onRetry: _unheard ? talk : () => _analyse(_local ? null : ai),
+      );
+    }
+    final trouble = _micTrouble;
+    if (trouble == null) return null;
+    return ProblemCard(
+      title: switch (trouble) {
+        _MicTrouble.denied => l.noMicrophone,
+        _MicTrouble.failed => l.micFailedTitle,
+        _MicTrouble.lost => l.failedOther,
+        _MicTrouble.left => l.micLeftTitle,
+      },
+      text: l.again(_tries, switch (trouble) {
+        _MicTrouble.denied => l.micDenied,
+        _MicTrouble.failed => l.micFailed,
+        _MicTrouble.lost => l.recordingLost,
+        _MicTrouble.left => l.micLeft,
+      }),
+      steps: [
+        if (!empty) find,
+        if (trouble == _MicTrouble.denied)
+          phoneSettingsStep(context, () => setState(_clearProblems)),
+        (
+          icon: AppIcons.mic,
+          label: trouble == _MicTrouble.left ? l.speakAgain : l.tryAgain,
+          onTap: talk,
+        ),
       ],
     );
   }
 }
 
-/// A large microphone. Rings around it follow the voice, and the outer line
-/// shows how much time is left.
-class _MicButton extends StatelessWidget {
-  const _MicButton({
-    required this.recording,
+/// Talking, as the hero of the page: one big yellow button. Its texts stay in
+/// one place, so that nothing moves under the finger between start and stop.
+class _Talk extends StatelessWidget {
+  const _Talk({
+    required this.step,
     required this.level,
-    required this.progress,
-    required this.onPressed,
+    required this.heard,
+    required this.passed,
+    required this.title,
+    required this.finding,
+    required this.provider,
+    required this.onTap,
   });
 
-  final bool recording;
+  final _Step step;
   final ValueNotifier<double> level;
-  final double progress;
-  final VoidCallback? onPressed;
+  final List<double> heard;
+  final double passed;
+
+  /// Before it listens.
+  final String title;
+
+  /// Who is looking for the foods.
+  final String finding;
+  final String provider;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette, still = MediaQuery.disableAnimationsOf(context);
-    return SizedBox.square(
-      dimension: 168,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          if (recording) ...[
-            if (!still)
-              ValueListenableBuilder(
-                valueListenable: level,
-                builder: (_, v, _) => AnimatedContainer(
-                  duration: const Duration(milliseconds: 120),
-                  width: 112 + 52 * v,
-                  height: 112 + 52 * v,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: p.energy.withValues(alpha: 0.16),
+    final l = context.l;
+    final recording = step == _Step.recording;
+    final left = (maxRecording.inSeconds * (1 - passed)).ceil();
+    final (title, note) = switch (step) {
+      _Step.idle => (this.title, l.speakReadyNote),
+      _Step.starting => (l.micStarting, l.micStartingNote),
+      _Step.recording => (l.secondsLeft(left), l.listening),
+      _Step.transcribing => (l.writingDown, l.transcribing(provider)),
+      _Step.analysing => (l.matching, finding),
+    };
+    return Semantics(
+      button: true,
+      child: Sticker(
+        color: Hue.yellow,
+        padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x18, Gap.x18, Gap.x26),
+        onTap: onTap,
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            children: [
+              ExcludeSemantics(
+                child: _Ring(
+                  step: step,
+                  level: level,
+                  heard: heard,
+                  passed: passed,
+                ),
+              ),
+              const SizedBox(height: Gap.x13),
+              // A screen reader is told once that it listens, not every
+              // second how much time is left.
+              ExcludeSemantics(
+                excluding: recording,
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: context.text.headlineSmall?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
-            SizedBox.square(
-              dimension: 120,
-              child: CircularProgressIndicator(
-                value: progress.clamp(0, 1),
-                strokeWidth: 5,
-                strokeCap: StrokeCap.round,
-                color: p.energy,
-                backgroundColor: p.track,
+              const SizedBox(height: Gap.x4),
+              Semantics(
+                liveRegion: step != _Step.idle,
+                child: Text(
+                  note,
+                  textAlign: TextAlign.center,
+                  style: context.text.bodyMedium,
+                ),
               ),
-            ),
-          ],
-          CircleButton(
-            icon: recording ? Icons.stop_rounded : Icons.mic_rounded,
-            label: recording ? context.l.stopRecording : context.l.logSpeak,
-            filled: true,
-            size: 96,
-            onTap: onPressed,
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
+}
+
+/// The microphone in a ring of marks, one for each half second that can be
+/// recorded. A mark grows as loud as the voice was, and the dots that are left
+/// are the time that is left.
+class _Ring extends StatefulWidget {
+  const _Ring({
+    required this.step,
+    required this.level,
+    required this.heard,
+    required this.passed,
+  });
+
+  static const parts = 58;
+
+  final _Step step;
+  final ValueNotifier<double> level;
+  final List<double> heard;
+  final double passed;
+
+  @override
+  State<_Ring> createState() => _RingState();
+}
+
+class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
+  late final _wave = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
+
+  bool get _busy =>
+      widget.step == _Step.transcribing || widget.step == _Step.analysing;
+
+  void _run() => _busy && !MediaQuery.disableAnimationsOf(context)
+      ? _wave.repeat()
+      : _wave.stop();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _run();
+  }
+
+  @override
+  void didUpdateWidget(_Ring old) {
+    super.didUpdateWidget(old);
+    if (old.step != widget.step) _run();
+  }
+
+  @override
+  void dispose() {
+    _wave.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final recording = widget.step == _Step.recording;
+    final live = recording || widget.step == _Step.starting;
+    final still = MediaQuery.disableAnimationsOf(context);
+    final short = MediaQuery.sizeOf(context).height < 740;
+    return SizedBox.square(
+      dimension: short || context.largeText ? 168 : 190,
+      child: CustomPaint(
+        painter: _RingPainter(
+          heard: widget.heard,
+          passed: recording ? widget.passed : 0,
+          level: widget.level,
+          wave: _busy ? _wave : null,
+        ),
+        child: Center(
+          child: ValueListenableBuilder(
+            valueListenable: widget.level,
+            builder: (_, v, child) => AnimatedContainer(
+              duration: Motion.of(context, Motion.press),
+              width: 96 + (recording && !still ? 12 * v : 0),
+              height: 96 + (recording && !still ? 12 * v : 0),
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Hue.white,
+                border: Border.fromBorderSide(hairline),
+              ),
+              child: child,
+            ),
+            child: Container(
+              width: 80,
+              height: 80,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Hue.carbon,
+              ),
+              child: AnimatedSwitcher(
+                duration: Motion.of(context, Motion.quick),
+                child: Icon(
+                  live ? AppIcons.stop : AppIcons.mic,
+                  key: ValueKey(live),
+                  size: 35,
+                  color: Hue.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({
+    required this.heard,
+    required this.passed,
+    required this.level,
+    required this.wave,
+  }) : super(repaint: Listenable.merge([level, wave]));
+
+  final List<double> heard;
+  final double passed;
+  final ValueNotifier<double> level;
+
+  /// Runs round the ring while the app is thinking.
+  final Animation<double>? wave;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final brush = Paint()
+      ..color = Hue.carbon
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    final centre = size.center(Offset.zero);
+    const parts = _Ring.parts;
+    final inner = size.width / 2 - 24, now = passed * parts;
+    for (var i = 0; i < parts; i++) {
+      final turn = 2 * math.pi * i / parts - math.pi / 2;
+      final way = Offset(math.cos(turn), math.sin(turn));
+      final double length;
+      if (wave != null) {
+        final behind = (wave!.value - i / parts) % 1;
+        length = 18 * math.pow(1 - behind, 3).toDouble();
+      } else if (now > 0 && i <= now) {
+        final v = i + 1 > now ? math.max(heard[i], level.value) : heard[i];
+        length = 5 + 17 * v;
+      } else {
+        length = 0;
+      }
+      canvas.drawLine(
+        centre + way * inner,
+        centre + way * (inner + math.max(length, 0.01)),
+        brush,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) => true;
+}
+
+/// Speaking as a small row, while typing or a problem has the page.
+class _TalkRow extends StatelessWidget {
+  const _TalkRow({
+    required this.title,
+    required this.note,
+    required this.onTap,
+  });
+
+  final String title;
+  final String? note;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: Sticker(
+      color: Hue.yellow,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Gap.x18,
+        vertical: Gap.x18,
+      ),
+      onTap: onTap,
+      child: Row(
+        spacing: Gap.x13,
+        children: [
+          const Icon(AppIcons.mic),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: context.text.titleMedium),
+                if (note != null)
+                  Text(
+                    note!,
+                    style: context.text.bodySmall?.copyWith(
+                      color: Hue.obsidian,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const Icon(AppIcons.chevronRight, size: 18),
+        ],
+      ),
+    ),
+  );
 }

@@ -6,9 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../features/log/analyser.dart';
 import '../l10n/app_localizations.dart';
 import 'diary.dart';
+import 'icons.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.3.0';
+const appVersion = '0.4.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
@@ -87,6 +88,10 @@ extension Labels on AppLocalizations {
         AiErrorKind.cancelled => errorCancelled,
       };
 
+  /// A second failed try says so, or nothing would seem to have happened.
+  String again(int tries, String problem) =>
+      tries < 2 ? problem : '${triedTimes(tries)} $problem';
+
   String day(DateTime d) {
     final now = DateTime.now();
     final key = dayKey(d);
@@ -95,6 +100,12 @@ extension Labels on AppLocalizations {
     return DateFormat('EEE d MMM', localeName).format(d);
   }
 
+  /// "yesterday" or "Tue 22 Dec", inside a sentence. A date is never broken
+  /// over two lines.
+  String dayInText(DateTime d) => day(d) == yesterday
+      ? yesterday.toLowerCase()
+      : day(d).replaceAll(' ', '\u00a0');
+
   /// The narrow space that newer date data puts before "AM" is too thin to
   /// read, so a normal one is used.
   String time(DateTime d) =>
@@ -102,8 +113,20 @@ extension Labels on AppLocalizations {
 }
 
 IconData slotIcon(MealSlot s) => switch (s) {
-  MealSlot.breakfast => Icons.wb_twilight,
-  MealSlot.lunch => Icons.wb_sunny_outlined,
-  MealSlot.snack => Icons.local_cafe_outlined,
-  MealSlot.dinner => Icons.nights_stay_outlined,
+  MealSlot.breakfast => AppIcons.sunrise,
+  MealSlot.lunch => AppIcons.sun,
+  MealSlot.snack => AppIcons.snack,
+  MealSlot.dinner => AppIcons.moon,
 };
+
+final _thousands = RegExp(r'^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$');
+
+/// The number in a field. A comma is a decimal point, as in 71,4. With
+/// [thousands] it can also group the digits, as in 1,200.
+double? readNumber(String text, {bool thousands = false}) {
+  final t = text.trim();
+  final grouped = thousands && _thousands.hasMatch(t);
+  return double.tryParse(
+    t.replaceAll(',', grouped ? '' : '.').replaceFirst(RegExp(r'\.$'), ''),
+  );
+}

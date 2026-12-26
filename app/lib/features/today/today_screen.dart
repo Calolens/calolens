@@ -1,124 +1,209 @@
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/db/database.dart';
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
-import '../../widgets/thali.dart';
+import '../../widgets/swipe_away.dart';
+import '../../widgets/whole_words.dart';
+import '../food/portion_sheet.dart';
+import '../log/draft.dart';
 import '../log/log_actions.dart';
+import '../../widgets/waiting.dart';
+import 'calendar.dart';
+import 'day_parts.dart';
 import 'week_strip.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/grow.dart';
 
-class TodayScreen extends ConsumerWidget {
+/// All that the page shows of one day.
+typedef _Loaded = ({
+  DateTime day,
+  List<Meal> meals,
+  GoalRow? goal,
+  List<Meal> before,
+});
+
+/// The day at a glance: what was eaten, how full the day is, and the meals.
+class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final day = ref.watch(selectedDayProvider);
-    final loaded = ref.watch(dayMealsProvider(day)).value;
-    final meals = loaded ?? const <Meal>[];
-    final goal = ref.watch(goalProvider(day));
-    final g = goal.value;
-    final total = sumNutrients(meals.map((m) => m.total));
-    final bySlot = <MealSlot, double>{};
-    for (final m in meals) {
-      bySlot[m.slot] = (bySlot[m.slot] ?? 0) + m.total.kcal;
-    }
-    final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
+  ConsumerState<TodayScreen> createState() => _TodayScreenState();
+}
 
+class _TodayScreenState extends ConsumerState<TodayScreen> {
+  /// Stays until the next day has loaded, so that the page changes in one step.
+  _Loaded? _shown;
+  bool _copying = false;
+
+  /// Returns what could not be read, if anything.
+  AsyncValue<Object?>? _load(DateTime day) {
+    final before = addDays(day, -1);
+    final meals = ref.watch(dayMealsProvider(day));
+    final mealsBefore = ref.watch(dayMealsProvider(before));
+    final goals = ref.watch(goalsProvider);
+    final all = [meals, mealsBefore, goals];
+    if (all.every((v) => v.hasValue)) {
+      _shown = (
+        day: day,
+        meals: meals.requireValue,
+        goal: goalOn(goals.requireValue, day),
+        before: mealsBefore.requireValue,
+      );
+      return null;
+    }
+    final failed = all.where((v) => v.hasError && !v.hasValue).firstOrNull;
+    if (failed != null) _shown = null;
+    return failed;
+  }
+
+  void _retry() => ref
+    ..invalidate(dayMealsProvider)
+    ..invalidate(goalsProvider)
+    ..invalidate(dayTotalsProvider);
+
+  /// All meals of the day before, in one step.
+  Future<void> _copy(_Loaded s) async {
+    if (_copying) return;
+    _copying = true;
+    final diary = ref.read(diaryProvider), db = ref.read(databaseProvider);
+    try {
+      final ids = await db.transaction(() => diary.copyTo(s.day, s.before));
+      Feel.success();
+      if (!mounted) return;
+      showMessage(
+        context,
+        context.l.copied(ids.length),
+        action: MessageAction(
+          label: context.l.undo,
+          onPressed: () => ids.forEach(diary.delete),
+        ),
+      );
+    } finally {
+      _copying = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final day = ref.watch(selectedDayProvider);
+    final failed = _load(day), shown = _shown;
     return Scaffold(
-      body: ClockShade(
-        child: SingleChildScrollView(
-          child: Stack(
-            children: [
-              const Sky(),
-              SafeArea(
-                bottom: false,
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 600),
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        16,
-                        8,
-                        16,
-                        24 + MediaQuery.paddingOf(context).bottom,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _Header(day),
-                          const SizedBox(height: 8),
-                          WeekStrip(day),
-                          const SizedBox(height: 16),
-                          Thali(
-                            kcalBySlot: bySlot,
-                            showNumbers: !hide,
-                            progress: g == null || hide
-                                ? null
-                                : total.kcal / g.kcal,
-                            onTapSlot: (s) => showLogActions(context, ref, s),
-                            center: _Center(
-                              total.kcal,
-                              g?.kcal,
-                              meals.length,
-                              hide: hide,
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          LogActions(
-                            onChoose: (way) => startLog(
-                              context,
-                              ref,
-                              MealSlot.at(DateTime.now()),
-                              way,
-                            ),
-                          ),
-                          if (!hide) ...[
-                            const SizedBox(height: 20),
-                            CloudCard(
-                              child: MacroRow(
-                                total,
-                                goal: g == null
-                                    ? null
-                                    : (g.protein, g.carbs, g.fat),
-                              ),
-                            ),
-                          ],
-                          if (goal.hasValue && g == null && !hide) ...[
-                            const SizedBox(height: 12),
-                            const _GoalPrompt(),
-                          ],
-                          if (loaded != null && meals.isEmpty) _EmptyDay(day),
-                          for (final slot in MealSlot.values)
-                            if (meals.any((m) => m.slot == slot)) ...[
-                              const SizedBox(height: 12),
-                              _SlotCard(slot, [
-                                for (final m in meals)
-                                  if (m.slot == slot) m,
-                              ]),
-                            ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+      body: SafeArea(
+        bottom: false,
+        child: PageBody(
+          children: [
+            _Header(day),
+            const SizedBox(height: Gap.x9),
+            WeekStrip(day, key: ValueKey(ref.watch(todayProvider))),
+            const SizedBox(height: Gap.x42),
+            if (failed != null)
+              Waiting(
+                failed,
+                // The week strip has the day as its key.
+                key: ValueKey(('problem', day)),
+                lines: 5,
+                problem: l.trendsFailed,
+                onRetry: _retry,
               ),
-            ],
-          ),
+            if (shown != null) ..._day(l, shown),
+          ],
         ),
       ),
     );
   }
+
+  List<Widget> _day(AppLocalizations l, _Loaded s) {
+    final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
+    final goal = s.goal, total = sumNutrients(s.meals.map((m) => m.total));
+    return [
+      MergeSemantics(
+        child: Column(
+          children: [
+            Eyebrow(
+              hide
+                  ? l.mealsLogged(s.meals.length)
+                  : l.day(s.day) == l.today
+                  ? l.eatenToday
+                  : l.eatenThen,
+            ),
+            const SizedBox(height: Gap.x18),
+            Display.number(
+              hide ? s.meals.length.toDouble() : total.kcal,
+              format: fmt,
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: Gap.x26),
+      Grow(
+        child: s.meals.isEmpty && s.before.isNotEmpty
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: Gap.x26),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    style: smallPill,
+                    onPressed: () => _copy(s),
+                    child: PillLabel(
+                      AppIcons.copy,
+                      l.copyPreviousDay(
+                        s.before.length,
+                        l.dayInText(addDays(s.day, -1)),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : const SizedBox(width: double.infinity),
+      ),
+      if (!hide) ...[
+        if (goal != null)
+          _Progress(total.kcal, goal.kcal)
+        else
+          RowTile(
+            roomy: true,
+            icon: AppIcons.goal,
+            title: l.setGoal,
+            note: l.setGoalNote,
+            onTap: () => context.push('/goal'),
+          ),
+        const SizedBox(height: Gap.x18),
+        MacroRow(
+          total,
+          goal: goal == null ? null : (goal.protein, goal.carbs, goal.fat),
+        ),
+        const SizedBox(height: Gap.x42),
+      ] else
+        const SizedBox(height: Gap.x18),
+      for (final slot in MealSlot.values)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.x7),
+          child: _SlotRow(slot, [
+            for (final m in s.meals)
+              if (m.slot == slot) m,
+          ], key: ValueKey((s.day, slot))),
+        ),
+    ];
+  }
 }
 
+/// The chosen day, and the way to the calendar.
 class _Header extends ConsumerWidget {
   const _Header(this.day);
 
@@ -128,40 +213,41 @@ class _Header extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final near = l.day(day) == l.today || l.day(day) == l.yesterday;
+    // One line each at every text size, so that the week below keeps its place.
+    Widget line(String text, TextStyle? style) => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(text, maxLines: 1, style: style),
+    );
     return Row(
+      spacing: Gap.x9,
       children: [
-        const SizedBox(width: 4),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 2,
+            spacing: Gap.x4,
             children: [
               Semantics(
                 header: true,
-                child: Text(l.day(day), style: context.text.headlineLarge),
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.2,
+                  child: line(l.day(day), context.text.headlineLarge),
+                ),
               ),
-              Text(
+              line(
                 DateFormat(
                   near ? 'EEEE d MMMM' : 'MMMM y',
                   l.localeName,
                 ).format(day),
-                style: context.text.bodySmall,
+                context.text.bodySmall,
               ),
             ],
           ),
         ),
         CircleButton(
-          icon: Icons.calendar_month_outlined,
+          icon: AppIcons.calendar,
           label: l.chooseDay,
-          // The plate below has the same colour.
-          color: context.palette.plate,
           onTap: () async {
-            final picked = await showDatePicker(
-              context: context,
-              initialDate: day,
-              firstDate: DateTime(2020),
-              lastDate: DateTime.now(),
-            );
+            final picked = await showCalendar(context, day);
             if (picked != null) {
               ref.read(selectedDayProvider.notifier).set(picked);
             }
@@ -172,280 +258,320 @@ class _Header extends ConsumerWidget {
   }
 }
 
-class _Center extends StatelessWidget {
-  const _Center(this.kcal, this.goal, this.meals, {required this.hide});
+/// How much of the goal is used, as a bar and in words.
+class _Progress extends StatelessWidget {
+  const _Progress(this.kcal, this.goal);
 
   final double kcal;
-  final double? goal;
-  final int meals;
-  final bool hide;
+  final double goal;
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 2,
-      children: [
-        FittedBox(
-          child: CountTo(
-            hide ? meals.toDouble() : kcal,
-            format: fmt,
-            style: context.text.displayMedium,
-          ),
-        ),
-        Text(
-          hide
-              ? context.l.mealsLogged(meals)
-              : goal == null
-              ? 'kcal'
-              : context.l.ofGoal(fmt(goal!)),
-          textAlign: TextAlign.center,
-          textScaler: MediaQuery.textScalerOf(context)
-              .clamp(maxScaleFactor: 1.3),
-          style: context.text.bodySmall,
-        ),
-      ],
-    ),
-  );
-}
-
-class _GoalPrompt extends StatelessWidget {
-  const _GoalPrompt();
-
-  @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Semantics(
-      button: true,
-      child: CloudCard(
-        padding: const EdgeInsets.all(16),
-        onTap: () => context.push('/goal'),
-        child: Row(
-          spacing: 14,
-          children: [
-            Builder(builder: (context) => const IconDisc(Icons.flag_outlined)),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: [
-                  Text(context.l.setGoal, style: context.text.labelLarge),
-                  Text(context.l.setGoalNote, style: context.text.bodySmall),
-                ],
-              ),
-            ),
-            Icon(
-              Icons.chevron_right_rounded,
-              color: context.colors.onSurfaceVariant,
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-class _EmptyDay extends ConsumerWidget {
-  const _EmptyDay(this.day);
-
-  final DateTime day;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    final before = addDays(day, -1);
-    final meals = ref.watch(dayMealsProvider(before)).value ?? const <Meal>[];
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 28, 16, 0),
+  Widget build(BuildContext context) {
+    final l = context.l, left = goal - kcal;
+    return MergeSemantics(
       child: Column(
-        spacing: 6,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x9,
         children: [
-          Text(l.emptyDayTitle, style: context.text.titleLarge),
-          Text(
-            l.nothingLogged,
-            textAlign: TextAlign.center,
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
+          Bar(value: kcal / goal),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: Gap.x13,
+            children: [
+              Text(
+                left >= 0 ? l.kcalLeft(fmt(left)) : l.kcalOver(fmt(-left)),
+                style: context.text.titleMedium,
+              ),
+              Text(
+                l.goalOf(fmt(goal)),
+                style: context.text.titleMedium?.copyWith(color: Hue.ash),
+              ),
+            ],
           ),
-          if (meals.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.content_copy_rounded),
-              label: Text(l.copyPreviousDay(meals.length)),
-              onPressed: () async {
-                final diary = ref.read(diaryProvider);
-                final ids = await diary.copyTo(day, meals);
-                Feel.success();
-                if (!context.mounted) return;
-                showMessage(
-                  context,
-                  l.copied,
-                  action: SnackBarAction(
-                    label: l.undo,
-                    onPressed: () => ids.forEach(diary.delete),
-                  ),
-                );
-              },
-            ),
-          ],
         ],
       ),
     );
   }
 }
 
-/// All meals of one slot. A tap edits a meal and a swipe deletes it.
-class _SlotCard extends ConsumerWidget {
-  const _SlotCard(this.slot, this.meals);
+/// One meal of the day. Empty, a tap adds to it. With food, a tap opens it.
+class _SlotRow extends ConsumerStatefulWidget {
+  const _SlotRow(this.slot, this.meals, {super.key});
 
   final MealSlot slot;
   final List<Meal> meals;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    return CloudCard(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+  ConsumerState<_SlotRow> createState() => _SlotRowState();
+}
+
+class _SlotRowState extends ConsumerState<_SlotRow>
+    with AutomaticKeepAliveClientMixin {
+  bool _open = false;
+
+  /// An open meal stays open while the page scrolls.
+  @override
+  bool get wantKeepAlive => _open;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final l = context.l, slot = widget.slot, meals = widget.meals;
+    if (meals.isEmpty) {
+      return RowTile(
+        icon: slotIcon(slot),
+        title: l.slot(slot),
+        label: l.addTo(l.slot(slot).toLowerCase()),
+        trailing: const PlusMark(Mark.plus),
+        onTap: () => showLogActions(context, ref, slot),
+      );
+    }
+    return AccordionRow(
+      icon: slotIcon(slot),
+      title: l.slot(slot),
+      note: [
+        for (final m in meals)
+          for (final e in m.entries) e.foodName,
+      ].join(', '),
+      value: WithNumbers(
+        child: CountTo(
+          sumNutrients(meals.map((m) => m.total)).kcal,
+          format: (v) => l.kcal(fmt(v)),
+        ),
+      ),
+      open: _open,
+      onToggle: () {
+        setState(() => _open = !_open);
+        updateKeepAlive();
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x7,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 12),
-            child: Row(
-              spacing: 10,
-              children: [
-                Icon(slotIcon(slot), size: 22),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(l.slot(slot), style: context.text.titleMedium),
-                  ),
-                ),
-                WithNumbers(
-                  child: CountTo(
-                    sumNutrients(meals.map((m) => m.total)).kcal,
-                    format: (v) => l.kcal(fmt(v)),
-                  ),
-                ),
-                CircleButton(
-                  icon: Icons.add_rounded,
-                  label: l.logTo(l.slot(slot)),
-                  size: 36,
-                  onTap: () => showLogActions(context, ref, slot),
-                ),
-              ],
-            ),
-          ),
           for (final m in meals) _MealRow(m, key: ValueKey(m.row.id)),
+          OutlinedButton(
+            style: smallPill,
+            onPressed: () => showLogActions(context, ref, slot),
+            child: PillLabel(AppIcons.add, l.addTo(l.slot(slot).toLowerCase())),
+          ),
         ],
       ),
     );
   }
 }
 
+/// One saved meal. A tap on a food changes its amount, a swipe deletes the
+/// meal, and the last line opens all of it.
 class _MealRow extends ConsumerWidget {
   const _MealRow(this.meal, {super.key});
 
   final Meal meal;
 
+  /// Tells what happened to the meal and offers the way back.
+  void _tell(BuildContext context, WidgetRef ref, String text) {
+    final diary = ref.read(diaryProvider);
+    showMessage(
+      context,
+      text,
+      action: MessageAction(
+        label: context.l.undo,
+        onPressed: () => diary.save(meal),
+      ),
+    );
+  }
+
+  void _delete(BuildContext context, WidgetRef ref) {
+    ref.read(diaryProvider).delete(meal.row.id);
+    Feel.warn();
+    _tell(context, ref, context.l.mealDeleted);
+  }
+
+  /// Saves the meal with [next] in place of [old], or without it.
+  Future<void> _change(WidgetRef ref, MealEntryRow old, MealEntryRow? next) =>
+      ref
+          .read(diaryProvider)
+          .save(
+            Meal(
+              // The summary was written about the old amounts.
+              meal.row.copyWith(
+                summary: const Value(null),
+                updatedAt: DateTime.now(),
+              ),
+              [
+                for (final e in meal.entries)
+                  if (e.id != old.id) e else ?next,
+              ],
+            ),
+          );
+
+  Future<void> _open(
+    BuildContext context,
+    WidgetRef ref,
+    MealEntryRow e,
+  ) async {
+    final l = context.l;
+    final food = await ref.read(foodsProvider).byId(e.foodId);
+    if (!context.mounted) return;
+    final item = DraftItem.saved(e, food);
+    final r = await showPortionSheet(
+      context,
+      item.food!,
+      initial: item.portion,
+      fat: item.fat,
+      action: l.save,
+      saves: true,
+      onRemove: () {
+        if (meal.entries.length == 1) return _delete(context, ref);
+        _change(ref, e, null);
+        Feel.warn();
+        _tell(context, ref, l.removed(e.foodName));
+      },
+    );
+    if (r == null) return;
+    var next = item;
+    if (r.$1 != item.portion) next = next.withPortion(r.$1);
+    if (r.$2 != null && r.$2 != item.fat) next = next.withFat(r.$2!);
+    if (next == item) return;
+    await _change(ref, e, next.toEntry(meal.row.id, e.position));
+    Feel.success();
+    if (context.mounted) _tell(context, ref, l.foodChanged(e.foodName));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, row = meal.row, c = context.colors;
-    return Dismissible(
+    final l = context.l, row = meal.row, summary = row.summary;
+    final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
+    return SwipeAway(
       key: ValueKey('swipe-${row.id}'),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        decoration: BoxDecoration(color: c.error, borderRadius: Radii.field),
-        child: Icon(Icons.delete_outline_rounded, color: c.onError),
+      onGone: () => _delete(context, ref),
+      child: PaperCard(
+        padding: const EdgeInsets.symmetric(vertical: Gap.x7),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final e in meal.entries)
+              _FoodLine(e, onTap: () => _open(context, ref, e)),
+            // Numbers in any script, because it was written once.
+            if (summary != null &&
+                !(hide && summary.contains(RegExp(r'\p{Nd}', unicode: true))))
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Gap.x18,
+                  vertical: Gap.x9,
+                ),
+                child: Semantics(
+                  container: true,
+                  child: Text(summary, style: context.text.bodyMedium),
+                ),
+              ),
+            _Line(
+              onTap: () => context.push('/meal/${row.id}'),
+              actions: {
+                CustomSemanticsAction(label: l.delete): () =>
+                    _delete(context, ref),
+              },
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: Gap.x13,
+                children: [
+                  Text(
+                    [
+                      l.time(row.loggedAt),
+                      if (meal.entries.any(
+                        (e) => e.foodSource == FoodSource.aiEstimate.name,
+                      ))
+                        l.sourceAi,
+                    ].join(' · '),
+                    style: context.text.bodySmall,
+                  ),
+                  Text(l.editMeal, style: context.text.labelMedium),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-      onDismissed: (_) {
-        final diary = ref.read(diaryProvider);
-        diary.delete(row.id);
-        Feel.warn();
-        showMessage(
-          context,
-          l.mealDeleted,
-          action: SnackBarAction(
-            label: l.undo,
-            onPressed: () => diary.save(meal),
-          ),
-        );
-      },
-      child: Semantics(
-        button: true,
-        hint: l.editMeal,
-        child: Pressable(
-          borderRadius: Radii.field,
-          scale: 0.985,
-          onTap: () => context.push('/meal/${row.id}'),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+    );
+  }
+}
+
+class _FoodLine extends StatelessWidget {
+  const _FoodLine(this.entry, {required this.onTap});
+
+  final MealEntryRow entry;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, e = entry;
+    final kcal = WithNumbers(
+      child: Text(l.kcal(fmt(e.kcal)), style: context.text.bodyMedium),
+    );
+    return _Line(
+      onTap: onTap,
+      child: Row(
+        spacing: Gap.x13,
+        children: [
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final e in meal.entries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 12,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 1,
-                            children: [
-                              Text(e.foodName, style: context.text.bodyLarge),
-                              Text(
-                                l.portion(
-                                  e.quantity,
-                                  PortionUnit.parse(e.unit) ?? PortionUnit.gram,
-                                  e.grams,
-                                ),
-                                style: context.text.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                        WithNumbers(
-                          child: Text(
-                            l.kcal(fmt(e.kcal)),
-                            style: context.text.bodyMedium?.copyWith(
-                              color: c.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                if (row.summary != null)
-                  Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.only(bottom: 10),
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: context.palette.control,
-                      borderRadius: Radii.field,
-                    ),
-                    child: Text(row.summary!, style: context.text.bodyMedium),
-                  ),
+                WholeWords(e.foodName, style: context.text.titleMedium),
                 Text(
-                  [
-                    l.time(row.loggedAt),
-                    if (meal.entries.any(
-                      (e) => e.foodSource == FoodSource.aiEstimate.name,
-                    ))
-                      l.sourceAi,
-                  ].join(' · '),
+                  portionText(
+                    context,
+                    Portion(
+                      quantity: e.quantity,
+                      unit: PortionUnit.parse(e.unit) ?? PortionUnit.gram,
+                      grams: e.grams,
+                    ),
+                  ),
                   style: context.text.bodySmall,
                 ),
+                if (context.largeText) kcal,
+              ],
+            ),
+          ),
+          if (!context.largeText) kcal,
+        ],
+      ),
+    );
+  }
+}
+
+/// A line of a meal that opens something.
+class _Line extends StatelessWidget {
+  const _Line({required this.onTap, required this.child, this.actions});
+
+  final VoidCallback onTap;
+  final Widget child;
+  final Map<CustomSemanticsAction, VoidCallback>? actions;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      button: true,
+      customSemanticsActions: actions,
+      child: Pressable(
+        scale: 0.985,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Gap.x18,
+              vertical: Gap.x9,
+            ),
+            child: Row(
+              spacing: Gap.x9,
+              children: [
+                Expanded(child: child),
+                const Icon(AppIcons.chevronRight, size: 18),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

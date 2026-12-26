@@ -106,7 +106,10 @@ class FoodRepository {
       satFat: per100g.satFat,
       sodiumMg: per100g.sodiumMg,
     );
-    await _db.into(_db.customFoods).insertOnConflictUpdate(row);
+    // With false, an emptied value replaces the old one.
+    await _db
+        .into(_db.customFoods)
+        .insertOnConflictUpdate(row.toCompanion(false));
     return row.toFood(servings);
   }
 
@@ -120,7 +123,7 @@ class FoodRepository {
       );
 
   Future<void> saveProduct(OffProductRow row) =>
-      _db.into(_db.offProducts).insertOnConflictUpdate(row);
+      _db.into(_db.offProducts).insertOnConflictUpdate(row.toCompanion(false));
 
   Future<OffProductRow?> product(String barcode) => (_db.select(
     _db.offProducts,
@@ -147,6 +150,8 @@ class FoodRepository {
           'SELECT e.food_id AS id, e.quantity AS q, e.unit AS u, '
           'e.grams AS g, e.fat_level AS f, max(m.logged_at) AS t '
           'FROM meal_entries e JOIN meals m ON m.id = e.meal_id '
+          'WHERE e.food_id NOT IN '
+          '(SELECT id FROM custom_foods WHERE archived = 1) '
           'GROUP BY e.food_id ORDER BY t DESC LIMIT ?',
           variables: [Variable(limit)],
         )

@@ -4,7 +4,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 
 | Diary | Photo to foods | Check before saving | Summary |
 | - | - | - | - |
-| ![Diary with a thali-shaped day view](docs/images/diary.png) | ![A photo of dal, rice and salad ready to analyse](docs/images/photo.png) | ![Foods found in the photo with portion questions](docs/images/review.png) | ![Saved meal with a short summary in Malayalam](docs/images/summary.png) |
+| ![The day so far: calories eaten as the largest number, a goal bar, and protein, carbs and fat](docs/images/diary.png) | ![A photo of dal, rice, naan and salad, ready to analyse](docs/images/photo.png) | ![The foods found in the photo, with a question about the portion](docs/images/review.png) | ![The saved meal with a short summary in Malayalam](docs/images/summary.png) |
 
 - **Your own words.** Log by voice, text or photo. English, Hindi, Malayalam, Tamil and other Indian languages work for input and for the summary, which can also be read aloud.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
@@ -29,7 +29,7 @@ You use your own key, and the app talks to the provider directly. The provider b
 | Sarvam AI (suggested) | Yes | Yes | Yes | Yes |
 | OpenAI | Yes | Yes | Yes | No |
 | Anthropic | Yes | Yes | No | No |
-| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | No | No |
+| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | With a speech model | No |
 
 Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The key stays in the phone's secure storage. The privacy screen lists each call, and for Sarvam an estimated cost.
 
@@ -39,7 +39,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 - **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
-- Tested on an Android 11 emulator with real Sarvam calls. The camera, the microphone and real phones still need testing.
+- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - The app's own screens are in English. All text is ready for translation.
 - Built to run on iOS too, but not yet built or tested there.
@@ -58,7 +58,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for the checks and the code layout, [docs/re
 
 ## Documents
 
-[System design](docs/system-design.md) · [Design system](docs/design-system.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
+[System design](docs/system-design.md) · [Design system](DESIGN.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
 
 ## Licences and sources
 
@@ -66,7 +66,8 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 
 - USDA FoodData Central: public domain (CC0 1.0)
 - Our recipes: CC0 1.0
-- [Figtree](https://github.com/erikdkennedy/figtree) typeface: SIL Open Font License 1.1
+- [Space Grotesk](https://github.com/floriankarsten/space-grotesk) typeface: SIL Open Font License 1.1
+- Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

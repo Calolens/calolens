@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 /// Deletes the copies of photos, recordings and backups that the picker and
@@ -16,9 +17,15 @@ Future<void> clearTemporaryFiles({Duration? olderThan}) async {
   }
 }
 
-Future<void> clearFolder(Directory dir, {Duration? olderThan}) async {
+/// Empties [dir], except for the names in [keep].
+Future<void> clearFolder(
+  Directory dir, {
+  Duration? olderThan,
+  Set<String> keep = const {},
+}) async {
   final limit = olderThan == null ? null : DateTime.now().subtract(olderThan);
   await for (final f in dir.list()) {
+    if (keep.contains(p.basename(f.path))) continue;
     try {
       if (limit == null || (await f.stat()).modified.isBefore(limit)) {
         await f.delete(recursive: true);
