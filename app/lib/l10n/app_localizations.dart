@@ -745,18 +745,6 @@ abstract class AppLocalizations {
   /// **'Meal deleted'**
   String get mealDeleted;
 
-  /// No description provided for @discardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave without saving?'**
-  String get discardTitle;
-
-  /// No description provided for @discard.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave'**
-  String get discard;
-
   /// No description provided for @changeFood.
   ///
   /// In en, this message translates to:
@@ -1900,7 +1888,7 @@ abstract class AppLocalizations {
   /// No description provided for @startFailed.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while opening the app\'s data. Your diary has not been changed.'**
+  /// **'Something went wrong while opening the app’s data. Your diary has not been changed.'**
   String get startFailed;
 
   /// No description provided for @startKeyLost.
@@ -2748,12 +2736,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Food deleted. Logged meals stay.'**
   String get foodDeleted;
-
-  /// No description provided for @leaveFoodBody.
-  ///
-  /// In en, this message translates to:
-  /// **'What you typed for this food will be lost.'**
-  String get leaveFoodBody;
 
   /// No description provided for @nameNeeded.
   ///

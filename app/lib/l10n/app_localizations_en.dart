@@ -468,12 +468,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealDeleted => 'Meal deleted';
 
   @override
-  String get discardTitle => 'Leave without saving?';
-
-  @override
-  String get discard => 'Leave';
-
-  @override
   String get changeFood => 'Change food';
 
   @override
@@ -1158,7 +1152,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startFailed =>
-      'Something went wrong while opening the app\'s data. Your diary has not been changed.';
+      'Something went wrong while opening the app’s data. Your diary has not been changed.';
 
   @override
   String get startKeyLost =>
@@ -1674,9 +1668,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodDeleted => 'Food deleted. Logged meals stay.';
-
-  @override
-  String get leaveFoodBody => 'What you typed for this food will be lost.';
 
   @override
   String get nameNeeded => 'Give the food a name.';
