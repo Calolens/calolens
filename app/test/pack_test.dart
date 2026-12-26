@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/icons.dart';
+import 'package:calolens/core/signs.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/quick_match/quick_match.dart';
 import 'package:calolens/l10n/app_localizations_en.dart';
@@ -35,6 +37,27 @@ void main() {
     );
     final file = File('assets/food/core.sqlite').readAsBytesSync();
     expect(sha256.convert(file).toString(), m['sha256']);
+  });
+
+  test('every dish of our own has a sign, few other foods have none', () async {
+    final pack = PackDatabase.open(File('assets/food/core.sqlite'));
+    addTearDown(pack.close);
+    final rows = await pack
+        .customSelect('SELECT source, name FROM foods')
+        .get();
+    final none = [
+      for (final r in rows)
+        if (foodSign(r.read('name')) == AppIcons.food) r.read<String>('source'),
+    ];
+    expect(none, isNot(contains('recipe')));
+    expect(none.length / rows.length, lessThan(0.03));
+  });
+
+  test('who received a meal keeps the logo by name', () {
+    expect(receiverSign('Sarvam AI'), AppIcons.sarvam);
+    expect(receiverSign('OpenAI'), AppIcons.openai);
+    expect(receiverSign('Anthropic'), AppIcons.anthropic);
+    expect(receiverSign('ai.example.com'), AppIcons.server);
   });
 
   test('every Quick match vector belongs to a food in the database', () async {

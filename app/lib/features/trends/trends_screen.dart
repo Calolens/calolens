@@ -130,6 +130,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                   : p.counted.length == 1
                   ? l.trendsOneDay(_name(p.counted.single))
                   : l.trendsAverage,
+              icon: AppIcons.fire,
             ),
             const SizedBox(height: Gap.x18),
             Display.number(p.average.kcal, format: fmt),
@@ -245,7 +246,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
         l.kcal(fmt(kcal)),
       ),
       Protein(:final grams, :final goal, :final short) => _Said(
-        AppIcons.bowl,
+        AppIcons.protein,
         l.factProtein(fmt(grams)),
         short > 0
             ? l.factProteinShort(fmt(short))

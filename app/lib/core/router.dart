@@ -22,6 +22,7 @@ import '../features/trends/trends_screen.dart';
 import '../widgets/common.dart';
 import '../widgets/nav_bar.dart';
 import 'diary.dart';
+import 'icons.dart';
 import 'motion.dart';
 import 'state.dart';
 import 'text.dart';
@@ -153,7 +154,11 @@ class _Tabs extends ConsumerWidget {
         index: shell.currentIndex,
         onSelect: (i) => _select(context, ref, i),
         onAdd: () => showLogActions(context, ref),
-        items: [l.diary, l.trends, l.settings],
+        items: [
+          (AppIcons.diary, l.diary),
+          (AppIcons.trends, l.trends),
+          (AppIcons.settings, l.settings),
+        ],
       ),
     );
   }

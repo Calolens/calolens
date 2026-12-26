@@ -107,7 +107,7 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 **Role:** The three tabs. `NavBar`
 
-Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, and the pill keeps its word and drops its sign.
+Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign.
 
 ### Confetti Accent Card
 
@@ -119,13 +119,13 @@ Solid-fill cards in Sticker Yellow, Cotton Pink or Powder Blue, 17.5px radius, 2
 
 **Role:** Protein, carbs and fat at a glance. `LevelSticker`
 
-A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, so the colour is never the only sign. 18px padding, 13px with large text, and the three amounts always have one size. Without a goal the glasses show how the energy is shared between the three, and a line below says so (`MacroRow`).
+A confetti accent card that fills from the bottom towards the goal, like a glass. The unfilled part is Pure White. A 1px carbon border holds both. The name, the amount and the goal are always written on it, below the icon of the nutrient, so the colour is never the only sign. 18px padding, 13px with large text, and the three amounts always have one size. Without a goal the glasses show how the energy is shared between the three, and a line below says so (`MacroRow`).
 
 ### Accordion Row
 
 **Role:** Anything that expands or opens. `AccordionRow`, `RowTile`
 
-Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text.
+Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text. A row for a food starts with the sign of its kind (see Icons).
 
 The sign says what a tap does:
 
@@ -149,7 +149,7 @@ Space Grotesk 600 at up to 153px, line height 0.77 to 0.80 (0.9 when it has seve
 
 **Role:** Small text above a display headline. `Eyebrow`
 
-Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline below it. It says what the massive number means.
+Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline below it. It says what the massive number means. Above calories eaten, in the Diary, in a meal and in Trends, it starts with the flame.
 
 ### Way Cluster
 
@@ -323,7 +323,16 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border, and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border, and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+
+## Icons
+
+Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. An icon helps to find a word again at a glance. It always stands beside that word, never in its place, except in a Round Button, and a screen reader hears only the word.
+
+- **Nutrients.** Calories are a flame, protein a dumbbell, carbs an ear of grain, fat a drop and fibre a leaf. The same sign everywhere, and never for something else on the same page. Where the three stand in one line, as in the portion sheet, each icon sits on a 26px circle in its confetti colour with a 1px carbon border
+- **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. The sign is only a help to the eye and never changes a number
+- **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In the list of providers each sits on a 42px white circle with a 1px carbon border, and the one in use carries a small check
+- **Not too many.** One icon in a row, before the words. No icon on running text, on headings of a section or on choices inside Segments and chips. With large text, and in narrow rows on a phone under 350px (`context.wide`), the icon goes before a word breaks
 
 ## Layout
 
@@ -360,5 +369,5 @@ The look is loud, the behaviour is calm.
 1. **Black pill:** `#0f0f0f` background, `#ffffff` text, 35px radius, 18px vertical and 26px horizontal padding.
 2. **Confetti accent card:** Cotton Pink (`#ffd0e2`) fill, 17.5px radius, 26px padding. Headline "On target 5 of 7 days" at 25px weight 500, line height 1.13, black. Tag "This week" at 11px weight 500 on a white pill with a 14px radius.
 3. **Accordion row:** `#ecefec` fill, 17.5px radius, 26px vertical padding. "Breakfast" at 18px weight 500, black. On the right a circular plus: 1px `#0f0f0f` border, 24px, thin glyph.
-4. **Navigation bar:** `#ecefec` background, 9px radius, 7px by 18px padding. Diary, Trends and Settings at 13px weight 500, separated by 1px vertical dividers in `#0f0f0f`.
-5. **Display number:** eyebrow "kcal eaten today" at 18px weight 500, black, centred. Below it "615" in Space Grotesk 600 at 153px, line height 0.80, black.
+4. **Navigation bar:** `#ecefec` background, 9px radius, 7px by 18px padding. Diary, Trends and Settings at 13px weight 500, each below its 21px icon, separated by 1px vertical dividers in `#0f0f0f`.
+5. **Display number:** a flame and the eyebrow "kcal eaten today" at 18px weight 500, black, centred. Below it "615" in Space Grotesk 600 at 153px, line height 0.80, black.

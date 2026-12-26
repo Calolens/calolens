@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:path/path.dart' as p;
 
+import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
@@ -437,6 +438,7 @@ class _Total extends ConsumerWidget {
             // A meal goes to the day that the Diary shows.
             if (day != l.today) l.dayInText(draft.loggedAt),
           ].join(', '),
+          icon: hide ? null : AppIcons.fire,
           align: side ? TextAlign.start : TextAlign.center,
         ),
         SizedBox(height: side ? Gap.x11 : Gap.x18),
@@ -559,6 +561,7 @@ class _FoodRow extends StatelessWidget {
               child: Row(
                 spacing: Gap.x11,
                 children: [
+                  if (context.wide) Icon(foodSign(food.name)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -616,7 +619,7 @@ class _Origin extends StatelessWidget {
             if (d.isNew)
               d.sentTo == null
                   ? (AppIcons.phone, l.workedOutHere)
-                  : (AppIcons.cloud, l.sentTo(d.sentTo!)),
+                  : (receiverSign(d.sentTo!), l.sentTo(d.sentTo!)),
             if (d.photo != null) (AppIcons.info, l.photoLimits),
           ])
             Row(

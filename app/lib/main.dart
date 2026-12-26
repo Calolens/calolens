@@ -26,6 +26,12 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Phosphor Icons',
     ], await rootBundle.loadString('assets/fonts/icons-licence.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Lucide',
+    ], await rootBundle.loadString('assets/fonts/lucide-licence.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Lobe Icons',
+    ], await rootBundle.loadString('assets/fonts/lobe-icons-licence.txt'));
   });
   runApp(const Bootstrap());
 }

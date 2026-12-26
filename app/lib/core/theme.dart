@@ -516,4 +516,8 @@ extension ThemeLookup on BuildContext {
 
   /// True when text is so large that things side by side need to stack.
   bool get largeText => MediaQuery.textScalerOf(this).scale(1) > 1.25;
+
+  /// Whether a sign fits beside words that have only part of a row, such as the
+  /// name of a food. On a phone 320px wide and with large text they need the room.
+  bool get wide => !largeText && MediaQuery.sizeOf(this).width >= 350;
 }

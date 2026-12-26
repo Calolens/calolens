@@ -6,6 +6,7 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/foods.dart';
 import '../../core/icons.dart';
@@ -882,6 +883,12 @@ class _FoodRow extends ConsumerWidget {
             child: Row(
               spacing: Gap.x9,
               children: [
+                if (context.wide)
+                  // The name starts where it does in the other rows.
+                  Padding(
+                    padding: const EdgeInsets.only(right: Gap.x4),
+                    child: Icon(foodSign(food.name)),
+                  ),
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(

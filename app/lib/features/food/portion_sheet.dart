@@ -516,11 +516,11 @@ class _Macros extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final all = [
-      (l.protein, '${fmtGrams(n.protein)} g', Hue.protein),
-      (l.carbs, '${fmtGrams(n.carbs)} g', Hue.carbs),
-      (l.fatName, '${fmtGrams(n.fat)} g', Hue.fat),
+      (Macro.protein, '${fmtGrams(n.protein)} g'),
+      (Macro.carbs, '${fmtGrams(n.carbs)} g'),
+      (Macro.fat, '${fmtGrams(n.fat)} g'),
     ];
-    const dot = Gap.x11;
+    const disc = Gap.x26;
     return LayoutBuilder(
       builder: (context, box) {
         final room = (box.maxWidth - 2 * Gap.x9) / 3;
@@ -528,40 +528,41 @@ class _Macros extends StatelessWidget {
         TextStyle fit(Iterable<String> texts, TextStyle style, double room) =>
             style.apply(fontSizeFactor: sharedFit(context, texts, style, room));
         final names = fit(
-          all.map((m) => m.$1),
+          all.map((m) => l.macro(m.$1)),
           context.text.bodySmall!,
-          room - dot - Gap.x7,
+          room - disc - Gap.x7,
         );
         final values = fit(
           all.map((m) => m.$2),
           context.text.titleMedium!,
-          room,
+          room - disc - Gap.x7,
         );
         return Row(
           spacing: Gap.x9,
           children: [
-            for (final (name, value, color) in all)
+            for (final (macro, value) in all)
               Expanded(
                 child: MergeSemantics(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
+                    spacing: Gap.x7,
                     children: [
-                      Row(
-                        spacing: Gap.x7,
+                      Container(
+                        width: disc,
+                        height: disc,
+                        decoration: BoxDecoration(
+                          color: macro.color,
+                          shape: BoxShape.circle,
+                          border: const Border.fromBorderSide(hairline),
+                        ),
+                        child: Icon(macro.icon, size: 16),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: dot,
-                            height: dot,
-                            decoration: BoxDecoration(
-                              color: color,
-                              shape: BoxShape.circle,
-                              border: const Border.fromBorderSide(hairline),
-                            ),
-                          ),
-                          Text(name, style: names),
+                          Text(l.macro(macro), style: names),
+                          Text(value, maxLines: 1, style: values),
                         ],
                       ),
-                      Text(value, maxLines: 1, style: values),
                     ],
                   ),
                 ),

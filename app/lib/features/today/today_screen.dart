@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
@@ -141,6 +142,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   : l.day(s.day) == l.today
                   ? l.eatenToday
                   : l.eatenThen,
+              icon: hide ? null : AppIcons.fire,
             ),
             const SizedBox(height: Gap.x18),
             Display.number(
@@ -512,6 +514,7 @@ class _FoodLine extends StatelessWidget {
       child: Row(
         spacing: Gap.x13,
         children: [
+          if (context.wide) Icon(foodSign(e.foodName)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

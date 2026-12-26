@@ -423,6 +423,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   Widget _field(
     TextEditingController c,
     String label, {
+    IconData? icon,
     Color? fill,
     FocusNode? focus,
     FocusNode? next,
@@ -469,6 +470,13 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       ],
       decoration: InputDecoration(
         labelText: label,
+        prefixIcon: icon == null || !context.wide
+            ? null
+            : Padding(
+                padding: const EdgeInsets.only(left: Gap.x18, right: Gap.x7),
+                child: Icon(icon, size: 21),
+              ),
+        prefixIconConstraints: const BoxConstraints(),
         fillColor: fill,
         hintText: hint,
         // The usual weight can be read without a tap on the field.
@@ -730,6 +738,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                         _field(
                           _protein,
                           l.protein,
+                          icon: AppIcons.protein,
                           fill: Hue.white,
                           focus: _proteinFocus,
                           next: _carbsFocus,
@@ -737,6 +746,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                         _field(
                           _carbs,
                           l.carbs,
+                          icon: AppIcons.carbs,
                           fill: Hue.white,
                           focus: _carbsFocus,
                           next: _fatFocus,
@@ -746,6 +756,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                         _field(
                           _fat,
                           l.fatName,
+                          icon: AppIcons.fat,
                           fill: Hue.white,
                           focus: _fatFocus,
                           next: _fiberFocus,
@@ -753,6 +764,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                         _field(
                           _fiber,
                           l.fiber,
+                          icon: AppIcons.fibre,
                           fill: Hue.white,
                           focus: _fiberFocus,
                         ),

@@ -19,7 +19,7 @@ class NavBar extends StatelessWidget {
     super.key,
   });
 
-  final List<String> items;
+  final List<(IconData, String)> items;
   final int index;
   final void Function(int) onSelect;
   final VoidCallback onAdd;
@@ -45,7 +45,7 @@ class NavBar extends StatelessWidget {
               child: Row(
                 spacing: Gap.x9,
                 children: [
-                  Expanded(child: _tabs(context)),
+                  Expanded(child: _tabs(context, signs: !large)),
                   Semantics(
                     label: context.l.logMeal,
                     button: true,
@@ -72,11 +72,13 @@ class NavBar extends StatelessWidget {
     ),
   );
 
-  Widget _tabs(BuildContext context) => LayoutBuilder(
+  Widget _tabs(BuildContext context, {required bool signs}) => LayoutBuilder(
     builder: (context, box) {
       final style = context.text.labelMedium!;
       // Each tab is as wide as its name needs, with the same room around it.
-      final names = [for (final n in items) textSize(context, n, style).width];
+      final names = [
+        for (final (_, n) in items) textSize(context, n, style).width,
+      ];
       final all = names.reduce((a, b) => a + b), n = items.length;
       final free = box.maxWidth - n;
       final fit = math.min(1.0, (free - n * 2 * Gap.x7) / all);
@@ -89,7 +91,7 @@ class NavBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            for (final (i, name) in items.indexed) ...[
+            for (final (i, (icon, name)) in items.indexed) ...[
               if (i > 0)
                 AnimatedOpacity(
                   // The chosen cell is black and needs no line beside it.
@@ -125,7 +127,18 @@ class NavBar extends StatelessWidget {
                           fontSize: style.fontSize! * fit,
                           color: i == index ? Hue.white : Hue.obsidian,
                         ),
-                        child: Text(name, maxLines: 1, softWrap: false),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (signs)
+                              Icon(
+                                icon,
+                                size: 21,
+                                color: i == index ? Hue.white : Hue.obsidian,
+                              ),
+                            Text(name, maxLines: 1, softWrap: false),
+                          ],
+                        ),
                       ),
                     ),
                   ),
