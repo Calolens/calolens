@@ -306,6 +306,13 @@ void main() {
     await settle(t);
   }
 
+  /// Gives the lunch of today a summary.
+  Future<void> summarise(WidgetTester t, String words) async {
+    final diary = DiaryRepository(db);
+    final meal = await finish(t, diary.meal('lunch-0'));
+    await finish(t, diary.setSummary(meal!.row, words));
+  }
+
   /// A lunch some days ago.
   Future<void> addLunch(WidgetTester t, int ago, double kcal) {
     final at = addDays(DateTime.now(), -ago), id = 'lunch-$ago';
@@ -838,7 +845,7 @@ void main() {
     await start(t);
     await addLunch(t, 0, 500);
     final diary = DiaryRepository(db);
-    await finish(t, diary.setSummary('lunch-0', 'A good lunch.'));
+    await summarise(t, 'A good lunch.');
     Future<(double, String?)> stored() async {
       final m = (await finish(t, diary.meal('lunch-0')))!;
       return (m.total.kcal, m.row.summary);
@@ -2451,14 +2458,13 @@ void main() {
       settings: const AppSettings(onboarded: true, hideNumbers: true),
     );
     await addLunch(t, 0, 500);
-    final diary = DiaryRepository(db);
-    await finish(t, diary.setSummary('lunch-0', 'It gave you ५०० kcal.'));
+    await summarise(t, 'It gave you ५०० kcal.');
     await settle(t);
     await t.tap(find.text('Lunch'));
     await settle(t);
     expect(find.text('Edit meal'), findsOneWidget);
     expect(find.textContaining('kcal'), findsNothing);
-    await finish(t, diary.setSummary('lunch-0', 'Mostly carbs.'));
+    await summarise(t, 'Mostly carbs.');
     await settle(t);
     expect(find.text('Mostly carbs.'), findsOneWidget);
     await stop(t);

@@ -6,13 +6,16 @@ import 'dart:io';
 import 'package:ai_core/ai_core.dart';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/icons.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/food/barcode.dart';
 import 'package:calolens/features/log/draft.dart';
+import 'package:calolens/features/log/review_screen.dart';
 import 'package:calolens/features/quick_match/quick_match.dart';
 import 'package:calolens/main.dart';
+import 'package:calolens/widgets/nav_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -108,12 +111,17 @@ class FakeProvider implements AiProvider, Transcriber {
   FakeProvider({
     this.words,
     this.photo,
+    this.text,
+    this.wait,
     this.deaf = AiErrorKind.noSpeech,
     this.fails = AiErrorKind.network,
   });
 
   final String? words;
-  final MealItems? photo;
+  final MealItems? photo, text;
+
+  /// Finding foods takes this long.
+  final Future<void>? wait;
 
   /// Why it hears no words, and finds no food.
   final AiErrorKind deaf, fails;
@@ -126,7 +134,8 @@ class FakeProvider implements AiProvider, Transcriber {
   @override
   dynamic noSuchMethod(Invocation i) => switch (i.memberName) {
     #transcribe => _hear(),
-    #fromPhoto when photo != null => _see(),
+    #fromPhoto when photo != null => _see(photo!),
+    #fromText when text != null => _see(text!),
     #fromText || #fromPhoto => _fail(),
     _ => super.noSuchMethod(i),
   };
@@ -138,8 +147,11 @@ class FakeProvider implements AiProvider, Transcriber {
         : AiResult(words!, const AiUsage(model: 'x', latency: Duration.zero));
   }
 
-  Future<AiResult<MealItems>> _see() async =>
-      AiResult(photo!, const AiUsage(model: 'x', latency: Duration.zero));
+  Future<AiResult<MealItems>> _see(MealItems items) async {
+    await wait;
+    return AiResult(items, const AiUsage(model: 'x', latency: Duration.zero));
+  }
+
   Future<AiResult<MealItems>> _fail() async => throw AiException(fails);
 }
 
@@ -174,10 +186,12 @@ class FakeLookup implements ProductLookup {
 
   Object answer;
   final codes = <String>[];
+  Future<void>? wait;
 
   @override
   Future<Food> find(String code) async {
     codes.add(code);
+    await wait;
     final a = answer;
     return a is Food ? a : throw a;
   }
@@ -276,6 +290,22 @@ void main() {
         in front ? [...way.reversed.skip(1), AppLifecycleState.resumed] : way) {
       t.binding.handleAppLifecycleStateChanged(s);
     }
+  }
+
+  /// Goes back, and lets [answer] arrive while the page still slides away.
+  Future<void> leaveBefore(WidgetTester t, Completer<void> answer) async {
+    await t.binding.handlePopRoute();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 30));
+    answer.complete();
+    for (var i = 0; i < 40; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      // No time passes for the page.
+      await t.pump();
+    }
+    await settle(t);
   }
 
   Future<void> openSettingsAndBack(WidgetTester t) async {
@@ -496,10 +526,107 @@ void main() {
     });
   });
 
+  const idli = MealItems(isFood: true, items: [MealItem(name: 'idli')]);
+
+  testWidgets('foods that are found too late do not replace the Diary', (
+    t,
+  ) async {
+    final answer = Completer<void>();
+    final ai = FakeProvider(text: idli, wait: answer.future);
+    await open(t, '/speak', ai: ai);
+    await t.enterText(find.byType(TextField), '2 idli');
+    await t.pump();
+    await t.tap(find.text('Find foods'));
+    await t.pump();
+    await leaveBefore(t, answer);
+    expect(find.text('Check your meal'), findsNothing);
+    expect(find.byType(NavBar), findsOneWidget);
+    expect(find.text('Meal not saved'), findsOneWidget);
+    await stop(t);
+  });
+
   group('a photo', () {
     final photo = XFile.fromData(
       img.encodeJpg(img.Image(width: 64, height: 64)),
     );
+
+    testWidgets('that is left can be brought back with its note', (t) async {
+      ImagePickerPlatform.instance = FakePicker(() async => photo);
+      await open(t, '/photo?slot=dinner', ai: FakeProvider(photo: idli));
+      // Without a photo there is nothing to lose.
+      await t.binding.handlePopRoute();
+      await settle(t);
+      expect(find.text('Meal not saved'), findsNothing);
+
+      unawaited(
+        GoRouter.of(t.element(find.byType(Scaffold).last))
+            .push<void>('/photo?slot=dinner'),
+      );
+      await settle(t);
+      await t.tap(find.text('Camera'));
+      await until(t, find.text('Find foods'));
+      await t.enterText(find.byType(TextField), 'Cooked in ghee');
+      await t.pump();
+      await t.binding.handlePopRoute();
+      await until(t, find.text('Meal not saved'));
+      await t.tap(find.text('Undo'));
+      await settle(t);
+      expect(words(t), 'Cooked in ghee');
+
+      // The photo goes on to the review, and is not lost there.
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('Check your meal'));
+      expect(find.text('Meal not saved'), findsNothing);
+      expect(
+        t.widget<ReviewScreen>(find.byType(ReviewScreen)).draft,
+        isA<MealDraft>()
+            .having((d) => d.photo, 'photo', isNotNull)
+            .having((d) => d.slot, 'slot', MealSlot.dinner),
+      );
+      await stop(t);
+    });
+
+    testWidgets('that is brought back is matched on the phone again', (
+      t,
+    ) async {
+      ImagePickerPlatform.instance = FakePicker(() async => photo);
+      await open(
+        t,
+        '/photo',
+        overrides: [
+          quickMatchProvider.overrideWith(Ready.new),
+          suggestFoodsProvider.overrideWith(
+            (ref) =>
+                (_, _) async => [
+                  (await ref.read(foodsProvider).search('idli')).first.food,
+                ],
+          ),
+        ],
+      );
+      await t.tap(find.text('Camera'));
+      await until(t, find.text('Which one is it?'));
+      await t.binding.handlePopRoute();
+      await until(t, find.text('Meal not saved'));
+      await t.tap(find.text('Undo'));
+      await until(t, find.text('Which one is it?'));
+      await stop(t);
+    });
+
+    testWidgets('that is read too late does not replace the Diary', (t) async {
+      ImagePickerPlatform.instance = FakePicker(() async => photo);
+      final answer = Completer<void>();
+      final ai = FakeProvider(photo: idli, wait: answer.future);
+      await open(t, '/photo', ai: ai);
+      await t.tap(find.text('Camera'));
+      await until(t, find.text('Find foods'));
+      await t.tap(find.text('Find foods'));
+      await t.pump();
+      await leaveBefore(t, answer);
+      expect(find.text('Check your meal'), findsNothing);
+      expect(find.byType(NavBar), findsOneWidget);
+      expect(find.text('Meal not saved'), findsOneWidget);
+      await stop(t);
+    });
 
     testWidgets('that cannot be read leaves the buttons working', (t) async {
       final picker = FakePicker(() async => Unreadable());
@@ -696,6 +823,34 @@ void main() {
       scan(t);
       await settle(t);
       expect(look.codes, hasLength(2));
+      await stop(t);
+    });
+
+    testWidgets('that is found too late opens nothing over the Diary', (
+      t,
+    ) async {
+      final answer = Completer<void>();
+      final look = FakeLookup(const LookupException(LookupProblem.notFound));
+      await open(
+        t,
+        '/barcode',
+        overrides: [productLookupProvider.overrideWithValue(look)],
+      );
+      look
+        ..answer = (await finish(
+          t,
+          ProviderScope.containerOf(t.element(find.byType(CaloLensApp)))
+              .read(foodsProvider)
+              .search('idli'),
+        )).first.food
+        ..wait = answer.future;
+      await t.enterText(find.byType(TextField), code);
+      await t.testTextInput.receiveAction(TextInputAction.search);
+      await t.pump();
+      expect(look.codes, [code]);
+      await leaveBefore(t, answer);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.byType(NavBar), findsOneWidget);
       await stop(t);
     });
 

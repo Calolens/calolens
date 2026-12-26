@@ -288,7 +288,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 ? speechCost(_clock.elapsed)
                 : null,
           );
-      if (!mounted) return;
+      if (!mounted || leftPage(this)) return;
       _text.text = [
         if (_typed.trim().isNotEmpty) _typed.trim(),
         r.value,
@@ -333,7 +333,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
               widget.slot,
             )).copyWith(sentTo: _sentTo)
           : await analyser.aiText(ai, text, day, widget.slot, spoken: _spoken);
-      if (!mounted) return;
+      if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) {
         setState(() {
           _step = _Step.idle;

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -9,6 +10,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'db/database.dart';
+import 'diary.dart';
 import 'secrets.dart';
 import 'settings.dart';
 import 'temp_files.dart';
@@ -35,12 +37,9 @@ Future<AppData> openAppData(SecretStore secrets) async {
   final dir = await getApplicationSupportDirectory();
   final db = await openDiary(File(p.join(dir.path, _dbName)), secrets);
   final pack = PackDatabase.open(await installPack(dir, rootBundle));
-  return AppData(
-    db: db,
-    pack: pack,
-    settings: await SettingsStore(db).load(),
-    dir: dir,
-  );
+  final settings = await SettingsStore(db).load();
+  unawaited(DiaryRepository(db).clearPhotos(photosIn(dir)));
+  return AppData(db: db, pack: pack, settings: settings, dir: dir);
 }
 
 /// Opens the diary, creating its key on first use.
@@ -82,6 +81,11 @@ Future<void> setDiaryAside(SecretStore secrets) async {
     if (f.existsSync()) {
       await f.rename(p.join(dir.path, 'unreadable-$stamp-$_dbName$suffix'));
     }
+  }
+  // Its photos go with it. No meal of the new diary names them.
+  final photos = photosIn(dir);
+  if (photos.existsSync()) {
+    await photos.rename(p.join(dir.path, 'unreadable-$stamp-photos'));
   }
   await secrets.delete(databaseKeyName);
 }

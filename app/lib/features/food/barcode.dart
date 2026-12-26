@@ -258,7 +258,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
     } on Object {
       problem = const LookupException(LookupProblem.unavailable);
     }
-    if (!mounted) return;
+    if (!mounted || leftPage(this)) return;
     setState(() {
       _busy = false;
       _found = food;

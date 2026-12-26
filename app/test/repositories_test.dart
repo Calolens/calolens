@@ -8,8 +8,11 @@ import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/text.dart';
 import 'package:calolens/features/log/draft.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
+import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' show sqlite3;
 
 import 'support.dart';
@@ -165,7 +168,7 @@ void main() {
     test('an edited meal loses the summary of its old numbers', () async {
       final m = meal('a', DateTime(2026, 7, 30, 13), [('Idli', 116)]);
       await diary.save(m);
-      await diary.setSummary('a', 'Idli gave you 116 kcal.');
+      await diary.setSummary(m.row, 'Idli gave you 116 kcal.');
       final row = (await diary.meal('a'))!.row;
       final draft = MealDraft(
         id: row.id,
@@ -186,6 +189,112 @@ void main() {
       final after = (await diary.meal('a'))!.row;
       expect(after.summary, isNull);
       expect(after.photoPath, 'photo.jpg');
+    });
+
+    test('a summary that comes after a change is not kept', () async {
+      final m = meal('a', DateTime(2026, 7, 30, 13), [('Idli', 116)]);
+      await diary.save(m);
+      final asked = (await diary.meal('a'))!;
+      await diary.save(
+        Meal(
+          asked.row.copyWith(updatedAt: DateTime(2026, 7, 30, 13, 1)),
+          const [],
+        ),
+      );
+      await diary.setSummary(asked.row, 'Idli gave you 116 kcal.');
+      expect((await diary.meal('a'))!.row.summary, isNull);
+
+      // Undo brings the amounts back that the summary is about.
+      await diary.save(asked);
+      await diary.setSummary(asked.row, 'Idli gave you 116 kcal.');
+      expect((await diary.meal('a'))!.row.summary, isNotNull);
+    });
+
+    group('kept photos', () {
+      late Directory app;
+      final long = DateTime.now().subtract(const Duration(days: 3));
+      setUp(() => app = Directory.systemTemp.createTempSync('calolens_photos'));
+      tearDown(() => app.deleteSync(recursive: true));
+
+      File photo(String name, {DateTime? at}) =>
+          File(p.join(photosIn(app).path, name))
+            ..createSync(recursive: true)
+            ..setLastModifiedSync(at ?? long);
+
+      Meal withPhoto(String id, File f) {
+        final m = meal(id, day, [('a', 100)]);
+        // The folder of the app can move, so only the name counts.
+        final path = '/elsewhere/photos/${p.basename(f.path)}';
+        return Meal(m.row.copyWith(photoPath: Value(path)), m.entries);
+      }
+
+      test('go when no meal names them and they are not new', () async {
+        final named = photo('m1.jpg'), gone = photo('m2.jpg');
+        final hour = DateTime.now().subtract(const Duration(hours: 23));
+        final fresh = photo('m3.jpg', at: hour);
+        // Restored from a backup, which has no photos.
+        final other = photo('m4.jpg');
+        await diary.save(withPhoto('m1', named));
+        await diary.save(withPhoto('m2', gone));
+        await diary.save(meal('m4', day, [('a', 100)]));
+        await diary.delete('m2');
+
+        await diary.clearPhotos(photosIn(app));
+        expect(named.existsSync(), isTrue);
+        expect(gone.existsSync(), isFalse);
+        expect(fresh.existsSync(), isTrue);
+        expect(other.existsSync(), isFalse);
+      });
+
+      test('stay when a meal is deleted right after the start', () async {
+        final f = photo('m1.jpg'), m = withPhoto('m1', f);
+        await diary.save(m);
+        final clearing = diary.clearPhotos(photosIn(app));
+        await diary.delete('m1');
+        await clearing;
+        expect(f.existsSync(), isTrue);
+      });
+
+      test('stay when the diary cannot be read', () async {
+        final f = photo('m1.jpg');
+        await db.customStatement('ALTER TABLE meals RENAME TO lost');
+        await diary.clearPhotos(photosIn(app));
+        expect(f.existsSync(), isTrue);
+      });
+
+      test('are not needed', () async {
+        await diary.clearPhotos(photosIn(app));
+        expect(photosIn(app).existsSync(), isFalse);
+      });
+
+      test('are cleared by a start, and set aside with their diary', () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        const channel = MethodChannel('plugins.flutter.io/path_provider');
+        final temporary = Directory(p.join(app.path, 'temporary'))
+          ..createSync();
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(
+          channel,
+          (c) async =>
+              c.method == 'getTemporaryDirectory' ? temporary.path : app.path,
+        );
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+        final f = photo('m1.jpg'), secrets = MemorySecrets();
+        final data = await openAppData(secrets);
+        for (var i = 0; i < 100 && f.existsSync(); i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+        expect(f.existsSync(), isFalse);
+        await data.db.close();
+        await data.pack.close();
+
+        photo('m2.jpg');
+        await setDiaryAside(secrets);
+        expect(photosIn(app).existsSync(), isFalse);
+        final aside = app.listSync(recursive: true).map((f) => f.path);
+        expect(aside.where((f) => f.endsWith('-photos/m2.jpg')), hasLength(1));
+      });
     });
 
     test('copies yesterday without touching it', () async {

@@ -181,7 +181,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       if (!_draft.isNew) before = await diary.meal(_draft.id);
       String? photoPath;
       if (_draft.photo != null && ref.read(settingsProvider).keepPhotos) {
-        final dir = Directory(p.join(ref.read(appDirProvider).path, 'photos'));
+        final dir = photosIn(ref.read(appDirProvider));
         await dir.create();
         final f = File(p.join(dir.path, '${_draft.id}.jpg'));
         await f.writeAsBytes(_draft.photo!);

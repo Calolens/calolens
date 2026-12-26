@@ -54,6 +54,9 @@ enum _Trouble {
   quickMatch,
 }
 
+/// The photo and its note as they were left, for undo.
+typedef _Left = ({Uint8List photo, String note, String? sentTo});
+
 class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   final _note = TextEditingController();
 
@@ -73,12 +76,29 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   Object? _failing;
   int _tries = 0;
 
+  /// The photo became a meal.
+  bool _settled = false;
+  bool _restored = false;
+
   bool get _busy => _work != null;
 
   @override
   void initState() {
     super.initState();
     _recoverLost();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_restored) return;
+    _restored = true;
+    if (GoRouterState.of(context).extra case final _Left left) {
+      _photo = left.photo;
+      _note.text = left.note;
+      _sentTo = left.sentTo;
+      if (ref.read(activeAiProvider).value == null) _suggestNow();
+    }
   }
 
   /// Android may close the app while the camera is open.
@@ -96,6 +116,28 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   void dispose() {
     _note.dispose();
     super.dispose();
+  }
+
+  /// Leaving never asks. The way back is in the message.
+  void _leave() {
+    final photo = _photo;
+    if (_settled || photo == null) return;
+    final router = GoRouter.of(context), l = context.l;
+    final page = '/photo?slot=${widget.slot.name}';
+    final _Left left = (photo: photo, note: _note.text, sentTo: _sentTo);
+    // This page is on its way out, maybe in the middle of a build.
+    final navigator = Navigator.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        l.mealNotSaved,
+        action: MessageAction(
+          label: l.undo,
+          onPressed: () => router.push(page, extra: left),
+        ),
+      );
+    });
   }
 
   void _clearProblems() {
@@ -220,6 +262,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
 
   void _review(List<DraftItem> items) {
     final empty = MealDraft.empty(ref.read(selectedDayProvider), widget.slot);
+    _settled = true;
     context.pushReplacement(
       '/review',
       extra: MealDraft(
@@ -253,8 +296,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             widget.slot,
             note: note.isEmpty ? null : note,
           );
-      if (!mounted) return;
+      if (!mounted || leftPage(this)) return;
       if (draft.items.isEmpty) return _tell(_Trouble.noFood);
+      _settled = true;
       context.pushReplacement('/review', extra: draft);
     } on Object catch (e) {
       if (mounted) {
@@ -288,139 +332,142 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       onPressed: gallery,
       child: PillLabel(AppIcons.gallery, l.gallery),
     );
-    return AppPage(
-      title: l.photoTitle,
-      note: found.isNotEmpty
-          ? null
-          : ai != null
-          ? _work == _Work.matching
-                ? l.photoStays
-                : l.photoGoesTo(ai.name)
-          : quick is QuickMatchReady && (photo == null || _busy)
-          ? l.photoStays
-          : null,
-      action: photo == null
-          ? switch (_trouble) {
-              // The card already offers the one that failed.
-              _Trouble.cameraDenied || _Trouble.camera => choosePhoto,
-              _Trouble.gallery => OutlinedButton(
-                onPressed: camera,
-                child: PillLabel(AppIcons.camera, l.camera),
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
+      child: AppPage(
+        title: l.photoTitle,
+        note: found.isNotEmpty
+            ? null
+            : ai != null
+            ? _work == _Work.matching
+                  ? l.photoStays
+                  : l.photoGoesTo(ai.name)
+            : quick is QuickMatchReady && (photo == null || _busy)
+            ? l.photoStays
+            : null,
+        action: photo == null
+            ? switch (_trouble) {
+                // The card already offers the one that failed.
+                _Trouble.cameraDenied || _Trouble.camera => choosePhoto,
+                _Trouble.gallery => OutlinedButton(
+                  onPressed: camera,
+                  child: PillLabel(AppIcons.camera, l.camera),
+                ),
+                _ => TwoPills(takePhoto, choosePhoto),
+              }
+            : found.isNotEmpty
+            ? OutlinedButton(
+                onPressed: _busy ? null : _search,
+                child: PillLabel(AppIcons.search, l.noneOfThese),
+              )
+            : _error != null || steps.isNotEmpty
+            ? null
+            : ai != null
+            ? FilledButton(
+                onPressed: _busy ? null : () => _analyse(ai),
+                child: BusyLabel(l.findFoods, busy: _busy),
+              )
+            : FilledButton(
+                onPressed: _busy ? null : _search,
+                child: PillLabel(AppIcons.search, l.searchTheFood),
               ),
-              _ => TwoPills(takePhoto, choosePhoto),
-            }
-          : found.isNotEmpty
-          ? OutlinedButton(
-              onPressed: _busy ? null : _search,
-              child: PillLabel(AppIcons.search, l.noneOfThese),
-            )
-          : _error != null || steps.isNotEmpty
-          ? null
-          : ai != null
-          ? FilledButton(
-              onPressed: _busy ? null : () => _analyse(ai),
-              child: BusyLabel(l.findFoods, busy: _busy),
-            )
-          : FilledButton(
-              onPressed: _busy ? null : _search,
-              child: PillLabel(AppIcons.search, l.searchTheFood),
+        body: PageBody(
+          key: _page,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Gap.x13,
+              children: [
+                if (photo != null || problem == null)
+                  _Frame(
+                    photo: photo,
+                    flat: problem != null || found.isNotEmpty,
+                    doing: switch (_work) {
+                      null => null,
+                      _Work.preparing => l.photoLoading,
+                      _Work.asking => l.analysing(ai?.name ?? ''),
+                      _Work.matching => l.quickMatchLooking,
+                    },
+                    onCamera: camera,
+                    onGallery: gallery,
+                  ),
+                ?problem,
+              ],
             ),
-      body: PageBody(
-        key: _page,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: Gap.x13,
-            children: [
-              if (photo != null || problem == null)
-                _Frame(
-                  photo: photo,
-                  flat: problem != null || found.isNotEmpty,
-                  doing: switch (_work) {
-                    null => null,
-                    _Work.preparing => l.photoLoading,
-                    _Work.asking => l.analysing(ai?.name ?? ''),
-                    _Work.matching => l.quickMatchLooking,
-                  },
-                  onCamera: camera,
-                  onGallery: gallery,
+            if (found.isNotEmpty) ...[
+              SectionTitle(l.quickMatchPick, top: Gap.x26),
+              for (final (i, f) in found.indexed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Gap.x7),
+                  child: Appear(
+                    index: i,
+                    child: RowTile(title: f.title, onTap: () => _choose(f)),
+                  ),
                 ),
-              ?problem,
-            ],
-          ),
-          if (found.isNotEmpty) ...[
-            SectionTitle(l.quickMatchPick, top: Gap.x26),
-            for (final (i, f) in found.indexed)
-              Padding(
-                padding: const EdgeInsets.only(bottom: Gap.x7),
-                child: Appear(
-                  index: i,
-                  child: RowTile(title: f.title, onTap: () => _choose(f)),
+              if (ai != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: Gap.x13),
+                  child: OutlinedButton(
+                    onPressed: _busy ? null : () => _analyse(ai),
+                    child: PillLabel(AppIcons.sparkle, l.photoAsk(ai.name)),
+                  ),
                 ),
-              ),
-            if (ai != null)
-              Padding(
-                padding: const EdgeInsets.only(top: Gap.x13),
-                child: OutlinedButton(
-                  onPressed: _busy ? null : () => _analyse(ai),
-                  child: PillLabel(AppIcons.sparkle, l.photoAsk(ai.name)),
-                ),
-              ),
-          ] else if (photo != null && ai != null) ...[
-            const SizedBox(height: Gap.x13),
-            TextField(
-              controller: _note,
-              readOnly: _busy,
-              minLines: 1,
-              maxLines: 3,
-              maxLength: 200,
-              textInputAction: TextInputAction.done,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l.noteOptional,
-                hintText: l.noteHint,
-                hintMaxLines: 3,
-                counterText: '',
-              ),
-              onChanged: (_) => setState(() {
-                _clearProblems();
-                _failing = null;
-              }),
-            ),
-            if (quick is QuickMatchReady && problem == null && !_busy) ...[
+            ] else if (photo != null && ai != null) ...[
               const SizedBox(height: Gap.x13),
-              OutlinedButton(
-                onPressed: _suggestNow,
-                child: PillLabel(AppIcons.phone, l.quickMatchUse),
+              TextField(
+                controller: _note,
+                readOnly: _busy,
+                minLines: 1,
+                maxLines: 3,
+                maxLength: 200,
+                textInputAction: TextInputAction.done,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  labelText: l.noteOptional,
+                  hintText: l.noteHint,
+                  hintMaxLines: 3,
+                  counterText: '',
+                ),
+                onChanged: (_) => setState(() {
+                  _clearProblems();
+                  _failing = null;
+                }),
+              ),
+              if (quick is QuickMatchReady && problem == null && !_busy) ...[
+                const SizedBox(height: Gap.x13),
+                OutlinedButton(
+                  onPressed: _suggestNow,
+                  child: PillLabel(AppIcons.phone, l.quickMatchUse),
+                ),
+              ],
+            ],
+            if (ai == null && (photo == null || found.isEmpty && !_busy)) ...[
+              SectionTitle(l.photoReaders, top: Gap.x26),
+              if (photo == null && quick is QuickMatchReady)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Gap.x7),
+                  child: RowTile(
+                    icon: AppIcons.phone,
+                    title: l.quickMatch,
+                    note: l.quickMatchOn,
+                    trailing: const PlusMark(Mark.check),
+                  ),
+                ),
+              RowTile(
+                icon: AppIcons.sparkle,
+                title: l.photoAi,
+                note: l.photoAiNote,
+                onTap: () => context.push('/ai'),
               ),
             ],
-          ],
-          if (ai == null && (photo == null || found.isEmpty && !_busy)) ...[
-            SectionTitle(l.photoReaders, top: Gap.x26),
-            if (photo == null && quick is QuickMatchReady)
+            // An offer only for people without AI, or when it just failed.
+            if (quick is! QuickMatchReady && (ai == null || _error != null))
               Padding(
-                padding: const EdgeInsets.only(bottom: Gap.x7),
-                child: RowTile(
-                  icon: AppIcons.phone,
-                  title: l.quickMatch,
-                  note: l.quickMatchOn,
-                  trailing: const PlusMark(Mark.check),
-                ),
+                padding: EdgeInsets.only(top: ai == null ? Gap.x7 : Gap.x13),
+                child: const _QuickMatchRow(),
               ),
-            RowTile(
-              icon: AppIcons.sparkle,
-              title: l.photoAi,
-              note: l.photoAiNote,
-              onTap: () => context.push('/ai'),
-            ),
           ],
-          // An offer only for people without AI, or when it just failed.
-          if (quick is! QuickMatchReady && (ai == null || _error != null))
-            Padding(
-              padding: EdgeInsets.only(top: ai == null ? Gap.x7 : Gap.x13),
-              child: const _QuickMatchRow(),
-            ),
-        ],
+        ),
       ),
     );
   }
