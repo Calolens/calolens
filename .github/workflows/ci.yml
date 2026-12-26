@@ -19,11 +19,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install Flutter
+      # The short checks come first, so that a mistake shows early.
+      - name: Food database builder
+        working-directory: tools/food_db_builder
         run: |
-          git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+          python3 -m pip install -r requirements.txt pytest
+          python3 -m pytest -q
+      - uses: ./.github/actions/setup
+        id: setup
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed app/lib app/test packages
       - run: flutter analyze
@@ -34,11 +37,11 @@ jobs:
       - run: flutter precache --universal
       - run: flutter test
         working-directory: app
-      - name: Food database builder
-        working-directory: tools/food_db_builder
-        run: |
-          python3 -m pip install -r requirements.txt pytest
-          python3 -m pytest -q
+      - if: steps.setup.outputs.found != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .dart_tool/hooks_runner
+          key: ${{ steps.setup.outputs.key }}
 
   android:
     # The release workflow builds its own APKs.
@@ -47,14 +50,28 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: ./.github/actions/setup
+        id: setup
         with:
-          distribution: temurin
-          java-version: 21
-      - name: Install Flutter
-        run: |
-          git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          android: true
       # Debug signed, to prove that the app builds. See release.yml for releases.
-      - run: flutter build apk --release --target-platform android-arm64
+      - name: Build
         working-directory: app
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            flutter build apk --release --target-platform android-arm64
+          else
+            # The same as in release.yml, so that a release finds everything.
+            flutter build apk --release
+            flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
+          fi
+          android/gradlew -p android --stop
+      # Only this job saves, and it never sees the signing key.
+      - if: steps.setup.outputs.found != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            .dart_tool/hooks_runner
+          key: ${{ steps.setup.outputs.key }}
