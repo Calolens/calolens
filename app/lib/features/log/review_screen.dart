@@ -81,7 +81,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     showMessage(
       context,
       context.l.removed(item.food?.title ?? item.heard),
-      action: SnackBarAction(
+      action: MessageAction(
         label: context.l.undo,
         onPressed: () {
           if (!mounted || _settled) return;
@@ -222,7 +222,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       showMessage(
         context,
         l.mealChanged,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () =>
               before == null ? diary.delete(meal.row.id) : diary.save(before),
@@ -243,7 +243,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     showMessage(
       context,
       l.mealDeleted,
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () {
           if (meal != null) diary.save(meal);
@@ -265,7 +265,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       showMessage(
         navigator.context,
         draft.isNew ? l.mealNotSaved : l.changesNotSaved,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () => router.push('/review', extra: draft),
         ),

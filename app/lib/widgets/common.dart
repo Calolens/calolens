@@ -344,17 +344,26 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.fromLTRB(0, top, 0, Gap.x13),
-    child: Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: context.text.headlineSmall),
+    // With large text the action goes below in place of breaking the title.
+    child: action != null && context.largeText
+        ? Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: Gap.x13,
+            runSpacing: Gap.x9,
+            children: [_title(context), action!],
+          )
+        : Row(
+            children: [
+              Expanded(child: _title(context)),
+              ?action,
+            ],
           ),
-        ),
-        ?action,
-      ],
-    ),
+  );
+
+  Widget _title(BuildContext context) => Semantics(
+    header: true,
+    child: Text(title, style: context.text.headlineSmall),
   );
 }
 
@@ -586,7 +595,48 @@ class Bar extends StatelessWidget {
 
 /// Says what just happened. The message belongs to the page it is shown on and
 /// goes when that page does. With a screen reader an undo waits to be reached.
-void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
+/// True when the person has left the page of [s], which can still be sliding
+/// away. An answer that arrives late must then not open or close anything.
+bool leftPage(State s) =>
+    !s.mounted || !(ModalRoute.of(s.context)?.isActive ?? true);
+
+/// The button of a message, in the size of its text.
+class MessageAction extends SnackBarAction {
+  const MessageAction({
+    required super.label,
+    required super.onPressed,
+    super.key,
+  });
+
+  @override
+  State<SnackBarAction> createState() => _MessageActionState();
+}
+
+class _MessageActionState extends State<SnackBarAction> {
+  var _used = false;
+
+  void _tap() {
+    if (_used) return;
+    _used = true;
+    widget.onPressed();
+    ScaffoldMessenger.of(context)
+        .hideCurrentSnackBar(reason: SnackBarClosedReason.action);
+  }
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    style: TextButton.styleFrom(
+      backgroundColor: Hue.white,
+      foregroundColor: Hue.obsidian,
+      textStyle: context.text.bodyMedium,
+      minimumSize: const Size(48, 48),
+    ),
+    onPressed: _tap,
+    child: Text(widget.label),
+  );
+}
+
+void showMessage(BuildContext context, String text, {MessageAction? action}) {
   PageMessages._fresh = true;
   WidgetsBinding.instance.addPostFrameCallback(
     (_) => PageMessages._fresh = false,

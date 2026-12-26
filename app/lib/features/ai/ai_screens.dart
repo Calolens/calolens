@@ -41,7 +41,7 @@ class AiProvidersScreen extends ConsumerWidget {
       showMessage(
         context,
         v == null ? l.aiOff : l.nowInUse(vendorName(l, v)),
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () => settings.change(
             (s) => s.copyWith(providerId: () => active?.name),
@@ -561,7 +561,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     showMessage(
       context,
       _custom ? l.serverRemoved : l.keyRemoved,
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () async {
           try {

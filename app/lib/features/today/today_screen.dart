@@ -88,7 +88,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       showMessage(
         context,
         context.l.copied(ids.length),
-        action: SnackBarAction(
+        action: MessageAction(
           label: context.l.undo,
           onPressed: () => ids.forEach(diary.delete),
         ),
@@ -115,7 +115,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             if (failed != null)
               Waiting(
                 failed,
-                key: ValueKey(day),
+                // The week strip has the day as its key.
+                key: ValueKey(('problem', day)),
                 lines: 5,
                 problem: l.trendsFailed,
                 onRetry: _retry,
@@ -275,6 +276,7 @@ class _Progress extends StatelessWidget {
           Bar(value: kcal / goal),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
+            spacing: Gap.x13,
             children: [
               Text(
                 left >= 0 ? l.kcalLeft(fmt(left)) : l.kcalOver(fmt(-left)),
@@ -371,7 +373,7 @@ class _MealRow extends ConsumerWidget {
     showMessage(
       context,
       text,
-      action: SnackBarAction(
+      action: MessageAction(
         label: context.l.undo,
         onPressed: () => diary.save(meal),
       ),

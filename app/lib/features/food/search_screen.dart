@@ -229,7 +229,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     showMessage(
       context,
       context.l.takenOut(had.length),
-      action: SnackBarAction(
+      action: MessageAction(
         label: context.l.undo,
         onPressed: () {
           if (mounted) setState(() => _chosen.addAll({...had, ..._chosen}));
@@ -265,7 +265,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           [final i] => l.added(i.food!.title),
           _ => l.addedMany(items.length),
         },
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () => diary.delete(draft.id),
         ),
@@ -294,7 +294,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       showMessage(
         navigator.context,
         text,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () async {
             final items = await router.push<List<DraftItem>>(

@@ -95,7 +95,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
       showMessage(
         navigator.context,
         l.savedTitle,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () => diary.delete(widget.mealId),
         ),
@@ -365,6 +365,7 @@ class _DayLeft extends ConsumerWidget {
             Bar(value: eaten / goal.kcal),
             Wrap(
               alignment: WrapAlignment.spaceBetween,
+              spacing: Gap.x13,
               children: [
                 Text(
                   left < 0

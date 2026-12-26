@@ -56,7 +56,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     showMessage(
       context,
       l.weightSaved,
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () => before == null
             ? diary.deleteWeight(dayKey(today))
@@ -76,7 +76,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     showMessage(
       context,
       l.weightDeleted,
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () =>
             diary.saveWeight(DateTime.parse(row.day), row.weightKg),

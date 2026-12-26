@@ -455,8 +455,6 @@ final appTheme = ThemeData(
     elevation: 0,
     backgroundColor: Hue.carbon,
     contentTextStyle: _text.bodyMedium?.copyWith(color: Hue.white),
-    actionTextColor: Hue.obsidian,
-    actionBackgroundColor: Hue.white,
     shape: const RoundedRectangleBorder(borderRadius: Radii.button),
     insetPadding: const EdgeInsets.fromLTRB(Gap.x18, 0, Gap.x18, Gap.x13),
   ),

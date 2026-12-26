@@ -284,7 +284,7 @@ Future<void> _saveNow(
       [final i] => l.added(i.food!.title),
       _ => l.addedMany(items.length),
     },
-    action: SnackBarAction(
+    action: MessageAction(
       label: l.undo,
       onPressed: () => diary.delete(draft.id),
     ),

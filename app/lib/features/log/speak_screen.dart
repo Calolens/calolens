@@ -159,7 +159,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       showMessage(
         navigator.context,
         l.mealNotSaved,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () => router.push(page, extra: left),
         ),

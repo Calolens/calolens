@@ -354,7 +354,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     showMessage(
       context,
       context.l.foodDeleted,
-      action: SnackBarAction(
+      action: MessageAction(
         label: context.l.undo,
         onPressed: () async {
           await foods.saveCustom(
@@ -394,7 +394,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       showMessage(
         navigator.context,
         isNew ? l.foodNotSaved : l.changesNotSaved,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () async {
             final food = await router.push<Food>('/food/new', extra: seed);

@@ -290,7 +290,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       weight == null
           ? l.goalSaved(fmt(g.kcal))
           : l.goalSavedWeight(fmt(g.kcal), _Entry.show(weight)),
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () => db.batch((b) {
           b
@@ -321,7 +321,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       showMessage(
         navigator.context,
         l.goalNotSaved,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.undo,
           onPressed: () => router.push('/goal', extra: typed),
         ),
@@ -349,7 +349,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     showMessage(
       context,
       l.goalRemoved,
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () => db.batch(
           (b) => b

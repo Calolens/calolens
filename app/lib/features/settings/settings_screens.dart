@@ -265,7 +265,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     showMessage(
       context,
       l.historyDeleted,
-      action: SnackBarAction(
+      action: MessageAction(
         label: l.undo,
         onPressed: () => db.batch(
           (b) => b

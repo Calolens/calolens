@@ -98,9 +98,6 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   void _clearProblems() => _passProblem = _againProblem = _problem = null;
 
-  /// The user went back. The page can still be sliding away.
-  bool get _gone => !mounted || !ModalRoute.of(context)!.isActive;
-
   /// [failed] is shown when nothing better is known. [left] is told on the
   /// page behind when this one was left: that it worked, or that it did not.
   Future<void> _run(
@@ -139,7 +136,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       _tried = (failed, _tried.$1 == failed ? _tried.$2 + 1 : 1);
       problem = l.again(_tried.$2, problem);
     }
-    if (_gone) {
+    if (leftPage(this)) {
       if (left == null || !navigator.mounted) return;
       if (done != null) return showMessage(navigator.context, left.$1);
       final _Left rest = (
@@ -152,7 +149,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       return showMessage(
         navigator.context,
         left.$2,
-        action: SnackBarAction(
+        action: MessageAction(
           label: l.openAgain,
           onPressed: () => router.push('/backup', extra: rest),
         ),
@@ -200,7 +197,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       () async {
         final bytes = await BackupService(ref.read(databaseProvider))
             .create(_pass.text);
-        if (_gone) return null;
+        if (leftPage(this)) return null;
         final name = 'calolens-${dayKey(DateTime.now())}.calolens';
         final saved = await FilePicker.saveFile(fileName: name, bytes: bytes);
         return saved == null

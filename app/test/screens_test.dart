@@ -1728,7 +1728,7 @@ void main() {
       showMessage(
         t.element(find.byType(NavBar)),
         'Meal deleted',
-        action: SnackBarAction(label: 'Undo', onPressed: () {}),
+        action: MessageAction(label: 'Undo', onPressed: () {}),
       );
       await settle(t);
       expect(find.text('Meal deleted'), findsOneWidget);
@@ -2217,6 +2217,13 @@ void main() {
     await t.tap(again);
     await settle(t);
     expect(again, findsOneWidget);
+    app.read(selectedDayProvider.notifier).today();
+    await settle(t);
+    await t.tap(again);
+    await settle(t);
+    expect(find.textContaining('Tried 2 times.'), findsOneWidget);
+    app.read(selectedDayProvider.notifier).set(addDays(DateTime.now(), -14));
+    await settle(t);
 
     await rename('away', 'meals');
     await t.tap(again);
