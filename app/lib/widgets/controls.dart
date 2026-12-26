@@ -156,7 +156,7 @@ class Segments<T> extends StatelessWidget {
           context,
           [for (final o in options) o.$2],
           style,
-          box.maxWidth / n - Gap.x13,
+          box.maxWidth / n - Gap.x26,
         );
         return Container(
           height: 52,
