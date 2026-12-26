@@ -73,6 +73,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           android: true
+          older: true
       - name: Prepare the signing key
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

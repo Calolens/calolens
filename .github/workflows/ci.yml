@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # To fill the caches again after someone deleted them.
+  workflow_dispatch:
   # The release workflow runs the tests too.
   workflow_call:
 
@@ -59,7 +61,8 @@ jobs:
           build=true
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # The first parent is the branch this will be merged into.
-            files=$(git diff --name-only HEAD^1 HEAD)
+            # Without --no-renames, a file moved out of the app shows only its new place.
+            files=$(git diff --no-renames --name-only HEAD^1 HEAD)
             # Not every .md file: the ones in prompts/ are part of the app.
             if ! grep -qvE '^(docs/|[^/]+\.md$)' <<< "$files"; then
               echo "::notice::Only documents changed"
@@ -88,6 +91,14 @@ jobs:
             flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=true
           fi
           android/gradlew -p android --stop
+      # Packing needs a few GB, and the disk of the machine is nearly full by now.
+      - name: Make room for saving
+        if: steps.need.outputs.build == 'true' && steps.setup.outputs.found != 'true'
+        run: |
+          df -h /
+          rm -rf app/build
+          df -h /
+          du -sh ~/.gradle/caches .dart_tool/hooks_runner
       # Only this job saves, and it never sees the signing key.
       - if: steps.need.outputs.build == 'true' && steps.setup.outputs.found != 'true'
         uses: actions/cache/save@v6

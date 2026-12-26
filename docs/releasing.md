@@ -13,9 +13,10 @@ If a run fails, fix the cause and choose "Run workflow" on `main` in the Actions
 Compiling the C++ code of the plugins, shrinking the Java code and downloading packages take most of a build and rarely change. CI keeps the results, and `.github/actions/setup` brings them back.
 
 - **Who saves:** only the CI jobs, which never see the signing key. The release workflow only reads. GitHub keeps what a pull request saves away from `main`.
-- **When it is new:** when `pubspec.lock`, the root `pubspec.yaml`, anything in `app/android` or the setup itself changes. The next CI build then does everything once more, for all processors, and saves it.
-- **What is never kept:** the app's own compiled code and the build folders. They can hold signed files, and `app/android` holds the key while a release is built.
-- **To start clean:** delete the entries under Actions, Caches and run CI on `main`.
+- **When it is new:** when `pubspec.lock`, the root `pubspec.yaml`, anything in `app/android` or the setup itself changes. The next CI build then starts from nothing, builds for all processors and saves the result. A release build that runs before that uses the newest older one, and Gradle rebuilds what no longer fits.
+- **What is in it:** downloads, the compiled C++ code of the plugins, and Gradle's build cache, which also holds the app's Java and Kotlin code and packed assets. Gradle uses an entry only when everything it was made from is the same.
+- **What is never in it:** the compiled Dart code, the APKs, the build folders and the signing key.
+- **To start clean:** delete the entries under Actions, Caches, then choose "Run workflow" for CI on `main`.
 
 ## Build a signed APK by hand
 
