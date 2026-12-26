@@ -50,12 +50,35 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # The job itself always runs, so that a required check always reports.
+      - name: Does this change need a build here?
+        id: need
+        run: |
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # The first parent is the branch this will be merged into.
+            files=$(git diff --name-only HEAD^1 HEAD)
+            # The paths of release.yml, which then builds the same commit.
+            if grep -qE '^(app/pubspec\.yaml$|docs/releases/|\.github/workflows/release\.yml$|\.github/actions/)' <<< "$files"; then
+              echo "::notice::The Release workflow builds this change"
+              build=false
+            # Not every .md file: the ones in prompts/ are part of the app.
+            elif ! grep -qvE '^(docs/|[^/]+\.md$)' <<< "$files"; then
+              echo "::notice::Only documents changed"
+              build=false
+            fi
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup
         id: setup
+        if: steps.need.outputs.build == 'true'
         with:
           android: true
       # Debug signed, to prove that the app builds. See release.yml for releases.
       - name: Build
+        if: steps.need.outputs.build == 'true'
         working-directory: app
         run: |
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
@@ -67,7 +90,7 @@ jobs:
           fi
           android/gradlew -p android --stop
       # Only this job saves, and it never sees the signing key.
-      - if: steps.setup.outputs.found != 'true'
+      - if: steps.need.outputs.build == 'true' && steps.setup.outputs.found != 'true'
         uses: actions/cache/save@v6
         with:
           path: |

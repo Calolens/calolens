@@ -8,6 +8,17 @@ The [release workflow](../.github/workflows/release.yml) does the rest. It runs 
 
 If a run fails, fix the cause and choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` are marked as pre-releases.
 
+## What the builds keep
+
+Compiling the C++ code of the plugins, shrinking the Java code and downloading packages take most of a build and rarely change. CI keeps the results, and `.github/actions/setup` brings them back.
+
+- **Who saves:** only the CI jobs, which never see the signing key. The release workflow only reads. GitHub keeps what a pull request saves away from `main`.
+- **When it is new:** when `pubspec.lock`, the root `pubspec.yaml`, anything in `app/android` or the setup itself changes. The next build then takes longer once.
+- **What is never kept:** the app's own compiled code and the build folders. They can hold signed files, and `app/android` holds the key while a release is built.
+- **To start clean:** delete the entries under Actions, Caches and run CI on `main`.
+
+A pull request that changes the version or the release notes is built by the release workflow, so the `android` check of CI only says so and ends. Look at the release check before you merge.
+
 ## Build a signed APK by hand
 
 Put the signing details in `app/android/key.properties`, which Git ignores:
