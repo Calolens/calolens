@@ -18,7 +18,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
-      'Inter',
+      'Figtree',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
   await loadThemeMode();

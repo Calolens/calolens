@@ -56,7 +56,7 @@ Text contrast is at least 4.5:1 in both themes. A test in `app/test/screens_test
 
 ## Type
 
-Inter, in weights 400, 500 and 600, ships with the app. Nothing is heavier than 600. Indian scripts use the phone's own fonts, so running text keeps its normal letter spacing. Tight spacing would break joined letters.
+Figtree, in weights 400, 500 and 600, ships with the app. It is round and friendly like the plate and the pill buttons, and its numbers are clear. Nothing is heavier than 600. Indian scripts use the phone's own fonts, so running text keeps its normal letter spacing. Tight spacing would break joined letters.
 
 | Style | Size / line | Weight | Spacing | Used for |
 | - | - | - | - | - |

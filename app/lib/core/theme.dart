@@ -170,7 +170,7 @@ final _themes = <(Brightness, bool), ThemeData>{};
 ThemeData buildTheme(Brightness brightness, {bool onCard = false}) =>
     _themes[(brightness, onCard)] ??= _build(brightness, onCard);
 
-/// Inter for Latin text. Other scripts use the phone's own fonts, and running
+/// Figtree for Latin text. Other scripts use the phone's own fonts, and running
 /// text keeps its normal spacing so that joined letters stay joined.
 TextTheme _type(Color ink, Color quiet) {
   TextStyle s(
@@ -180,7 +180,7 @@ TextTheme _type(Color ink, Color quiet) {
     double tight = 0,
     Color? color,
   }) => TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'Figtree',
     fontSize: size,
     height: height,
     fontWeight: w,
@@ -297,7 +297,7 @@ ThemeData _build(Brightness brightness, bool onCard) {
   return ThemeData(
     colorScheme: scheme,
     brightness: brightness,
-    fontFamily: 'Inter',
+    fontFamily: 'Figtree',
     textTheme: text,
     extensions: [p],
     scaffoldBackgroundColor: canvas,

@@ -52,11 +52,15 @@ void main() {
       Platform.environment['FLUTTER_ROOT']!,
       'bin/cache/artifacts/material_fonts',
     );
-    const inter = 'assets/fonts/Inter-';
+    const figtree = 'assets/fonts/Figtree-';
     for (final (family, files) in [
       (
-        'Inter',
-        ['${inter}Regular.ttf', '${inter}Medium.ttf', '${inter}SemiBold.ttf'],
+        'Figtree',
+        [
+          '${figtree}Regular.ttf',
+          '${figtree}Medium.ttf',
+          '${figtree}SemiBold.ttf',
+        ],
       ),
       ('MaterialIcons', [p.join(fonts, 'MaterialIcons-Regular.otf')]),
     ]) {
