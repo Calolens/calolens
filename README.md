@@ -4,7 +4,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 
 | Diary | Photo to foods | Check before saving | Summary |
 | - | - | - | - |
-| ![Diary with a thali-shaped day view](docs/images/diary.png) | ![A photo of dal, rice and salad ready to analyse](docs/images/photo.png) | ![Foods found in the photo with portion questions](docs/images/review.png) | ![Saved meal with a short summary in Malayalam](docs/images/summary.png) |
+| ![The day so far: calories eaten as the largest number, a goal bar, and protein, carbs and fat](docs/images/diary.png) | ![A photo of dal, rice, naan and salad, ready to analyse](docs/images/photo.png) | ![The foods found in the photo, with a question about the portion](docs/images/review.png) | ![The saved meal with a short summary in Malayalam](docs/images/summary.png) |
 
 - **Your own words.** Log by voice, text or photo. English, Hindi, Malayalam, Tamil and other Indian languages work for input and for the summary, which can also be read aloud.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
@@ -39,7 +39,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 - **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
-- Tested on an Android 11 emulator with real Sarvam calls. The camera, the microphone and real phones still need testing.
+- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - The app's own screens are in English. All text is ready for translation.
 - Built to run on iOS too, but not yet built or tested there.
