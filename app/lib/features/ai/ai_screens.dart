@@ -389,7 +389,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       missing.$1.requestFocus();
       return;
     }
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     final key = _key.text.trim(), url = _custom ? _url.text.trim() : null;
     final main = _models[AiJob.photo]!.text.trim();
     final models = {

@@ -414,7 +414,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                       options: [(false, l.goalCalculate), (true, l.goalOwn)],
                       value: _manual,
                       onChanged: (v) {
-                        FocusScope.of(context).unfocus();
+                        FocusManager.instance.primaryFocus?.unfocus();
                         setState(() {
                           _manual = v;
                           _asked = false;

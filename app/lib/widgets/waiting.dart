@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/text.dart';
-import '../../widgets/common.dart';
-import '../../widgets/surfaces.dart';
+import '../core/text.dart';
+import 'common.dart';
+import 'surfaces.dart';
 
 /// Stands in for [value] until it is there. The data comes from the phone in a
 /// blink, so the wait is only shown when it is longer. A problem comes in anew

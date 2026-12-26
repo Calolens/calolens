@@ -9,6 +9,7 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/pill_label.dart';
+import 'summary.dart';
 
 /// One way out of a problem.
 typedef WayOut = ({IconData icon, String label, VoidCallback onTap});
@@ -166,10 +167,7 @@ class AiFailure extends StatelessWidget {
     final l = context.l, e = AiException.from(error);
     // Everything a provider does wrong comes as an AiException.
     final own = error is! AiException;
-    final setup =
-        e.kind == AiErrorKind.auth ||
-        e.kind == AiErrorKind.payment ||
-        e.kind == AiErrorKind.modelNotFound;
+    final setup = needsAiSettings(e);
     final passing =
         retryLabel != null ||
         e.kind != AiErrorKind.refused &&

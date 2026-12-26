@@ -155,7 +155,7 @@ Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline b
 
 **Role:** The ways to log a meal. `WayButton`
 
-Sticker cards or soft pastel circles (yellow, pink, blue), each with one thin line icon in black and a short label. Arranged in a row or a two by two grid.
+Sticker cards or soft pastel circles (yellow, pink, blue), each with one thin line icon in black and a short label. Cards stand two by two. On a phone with less than 670px between its system bars they become one row of 55px circles with the name below at 13px, so that the foods to add again stay in view. With large text the circles stand two by two.
 
 ### Phone Frame
 

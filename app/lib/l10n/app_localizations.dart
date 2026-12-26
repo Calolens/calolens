@@ -1414,7 +1414,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorRefused.
   ///
   /// In en, this message translates to:
-  /// **'{provider} declined to answer. Try different words or another photo.'**
+  /// **'{provider} declined to answer. Try it another way.'**
   String errorRefused(String provider);
 
   /// No description provided for @errorTooLarge.
@@ -1560,12 +1560,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The backup is damaged. Nothing was changed.'**
   String get backupDamaged;
-
-  /// No description provided for @backupFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'That did not work. Nothing was changed.'**
-  String get backupFailed;
 
   /// No description provided for @summaries.
   ///
@@ -3322,7 +3316,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalSaved.
   ///
   /// In en, this message translates to:
-  /// **'Your goal is {kcal} kcal a day.'**
+  /// **'Your goal is {kcal} kcal a day'**
   String goalSaved(String kcal);
 
   /// No description provided for @removeGoal.
@@ -3448,13 +3442,13 @@ abstract class AppLocalizations {
   /// No description provided for @backupLocking.
   ///
   /// In en, this message translates to:
-  /// **'Locking the file'**
+  /// **'Locking'**
   String get backupLocking;
 
   /// No description provided for @backupOpening.
   ///
   /// In en, this message translates to:
-  /// **'Opening the file'**
+  /// **'Opening'**
   String get backupOpening;
 
   /// No description provided for @backupIs.
@@ -3592,7 +3586,7 @@ abstract class AppLocalizations {
   /// No description provided for @startFailedAgain.
   ///
   /// In en, this message translates to:
-  /// **'It still did not open. Restart the phone, then try again. Your diary file has not been changed.'**
+  /// **'Restart the phone, then try again. Your diary file has not been changed.'**
   String get startFailedAgain;
 
   /// No description provided for @foodGone.
@@ -3900,6 +3894,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tried {count} times.'**
   String triedTimes(int count);
+
+  /// No description provided for @serverNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server asks for a key. Enter it here.'**
+  String get serverNeedsKey;
+
+  /// No description provided for @noServerHere.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no AI service at this address. It often ends in /v1.'**
+  String get noServerHere;
+
+  /// No description provided for @setupNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} works, but this phone could not save your setup. Try again.'**
+  String setupNotSaved(String provider);
+
+  /// No description provided for @aiNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI settings did not open.'**
+  String get aiNotOpened;
+
+  /// No description provided for @keyNotRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The key was not removed.'**
+  String get keyNotRemoved;
+
+  /// No description provided for @serverNotRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The server was not removed.'**
+  String get serverNotRemoved;
+
+  /// No description provided for @setupNotRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Not restored. Set it up again.'**
+  String get setupNotRestored;
+
+  /// No description provided for @backupSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was not saved. Try again, or choose another place.'**
+  String get backupSaveFailed;
+
+  /// No description provided for @backupReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read. Choose it again.'**
+  String get backupReadFailed;
+
+  /// No description provided for @backupRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was not restored. Nothing was changed. Try again.'**
+  String get backupRestoreFailed;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup not saved'**
+  String get backupNotSaved;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestored;
+
+  /// No description provided for @backupNotRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup not restored'**
+  String get backupNotRestored;
+
+  /// No description provided for @openAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openAgain;
+
+  /// No description provided for @shortcutsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your favourites and recent foods did not load.'**
+  String get shortcutsFailed;
+
+  /// No description provided for @foodsNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food not added} other{{count} foods not added}}'**
+  String foodsNotAdded(int count);
+
+  /// No description provided for @checkEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the estimate'**
+  String get checkEstimate;
+
+  /// No description provided for @withProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'With {protein} g protein'**
+  String withProtein(String protein);
+
+  /// No description provided for @mealChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal changed'**
+  String get mealChanged;
+
+  /// No description provided for @barcodeStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Looked up on this phone. Nothing is sent.'**
+  String get barcodeStays;
+
+  /// No description provided for @micLeftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording stopped'**
+  String get micLeftTitle;
+
+  /// No description provided for @micLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'It ends when you leave the app or the screen goes dark. Nothing was sent.'**
+  String get micLeft;
 }
 
 class _AppLocalizationsDelegate

@@ -17,7 +17,7 @@ import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import 'charts.dart';
 import 'insights.dart';
-import 'waiting.dart';
+import '../../widgets/waiting.dart';
 
 /// Every weight, so that the last one is known however old it is.
 final _weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(

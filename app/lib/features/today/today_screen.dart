@@ -22,7 +22,7 @@ import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import '../log/draft.dart';
 import '../log/log_actions.dart';
-import '../trends/waiting.dart';
+import '../../widgets/waiting.dart';
 import 'calendar.dart';
 import 'day_parts.dart';
 import 'week_strip.dart';

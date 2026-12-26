@@ -75,7 +75,10 @@ double _roomOf(BuildContext context) {
       (bars.top + bars.bottom) / view.devicePixelRatio;
 }
 
-/// The four ways: cards on a tall phone, and circles where cards would push
+bool _round(BuildContext context) =>
+    context.largeText || _roomOf(context) < 670;
+
+/// The four ways: cards, and circles on a small phone, where cards would push
 /// the foods below the edge.
 class _Ways extends StatelessWidget {
   const _Ways({required this.onChoose});
@@ -85,7 +88,7 @@ class _Ways extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l, large = context.largeText;
-    final round = large || _roomOf(context) < 850;
+    final round = _round(context);
     final across = round && !large ? 4 : 2;
     final ways = [
       for (final (w, icon, label, color) in [
@@ -211,7 +214,7 @@ class _AddAgain extends ConsumerWidget {
     final l = context.l;
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
     // As many as fit without scrolling.
-    final rows = switch (_roomOf(context)) {
+    final rows = switch (_roomOf(context) - (_round(context) ? 0 : 160)) {
       > 740 => 4,
       > 660 => 3,
       _ => 2,

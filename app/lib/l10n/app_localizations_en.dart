@@ -870,7 +870,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String errorRefused(String provider) {
-    return '$provider declined to answer. Try different words or another photo.';
+    return '$provider declined to answer. Try it another way.';
   }
 
   @override
@@ -960,9 +960,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupDamaged => 'The backup is damaged. Nothing was changed.';
-
-  @override
-  String get backupFailed => 'That did not work. Nothing was changed.';
 
   @override
   String get summaries => 'Summaries';
@@ -2080,7 +2077,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String goalSaved(String kcal) {
-    return 'Your goal is $kcal kcal a day.';
+    return 'Your goal is $kcal kcal a day';
   }
 
   @override
@@ -2155,10 +2152,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passphraseGood => 'Long enough. Longer is safer.';
 
   @override
-  String get backupLocking => 'Locking the file';
+  String get backupLocking => 'Locking';
 
   @override
-  String get backupOpening => 'Opening the file';
+  String get backupOpening => 'Opening';
 
   @override
   String get backupIs => 'your backup is';
@@ -2256,7 +2253,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startFailedAgain =>
-      'It still did not open. Restart the phone, then try again. Your diary file has not been changed.';
+      'Restart the phone, then try again. Your diary file has not been changed.';
 
   @override
   String get foodGone => 'This food is not on your phone any more.';
@@ -2460,4 +2457,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String triedTimes(int count) {
     return 'Tried $count times.';
   }
+
+  @override
+  String get serverNeedsKey => 'Your server asks for a key. Enter it here.';
+
+  @override
+  String get noServerHere =>
+      'There is no AI service at this address. It often ends in /v1.';
+
+  @override
+  String setupNotSaved(String provider) {
+    return '$provider works, but this phone could not save your setup. Try again.';
+  }
+
+  @override
+  String get aiNotOpened => 'Your AI settings did not open.';
+
+  @override
+  String get keyNotRemoved => 'The key was not removed.';
+
+  @override
+  String get serverNotRemoved => 'The server was not removed.';
+
+  @override
+  String get setupNotRestored => 'Not restored. Set it up again.';
+
+  @override
+  String get backupSaveFailed =>
+      'The backup was not saved. Try again, or choose another place.';
+
+  @override
+  String get backupReadFailed => 'The file could not be read. Choose it again.';
+
+  @override
+  String get backupRestoreFailed =>
+      'The backup was not restored. Nothing was changed. Try again.';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupNotSaved => 'Backup not saved';
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get backupNotRestored => 'Backup not restored';
+
+  @override
+  String get openAgain => 'Open';
+
+  @override
+  String get shortcutsFailed =>
+      'Your favourites and recent foods did not load.';
+
+  @override
+  String foodsNotAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods not added',
+      one: '1 food not added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checkEstimate => 'Check the estimate';
+
+  @override
+  String withProtein(String protein) {
+    return 'With $protein g protein';
+  }
+
+  @override
+  String get mealChanged => 'Meal changed';
+
+  @override
+  String get barcodeStays => 'Looked up on this phone. Nothing is sent.';
+
+  @override
+  String get micLeftTitle => 'The recording stopped';
+
+  @override
+  String get micLeft =>
+      'It ends when you leave the app or the screen goes dark. Nothing was sent.';
 }

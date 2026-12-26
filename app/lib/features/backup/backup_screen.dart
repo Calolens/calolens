@@ -108,7 +108,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     required String failed,
     (String, String)? left,
   }) async {
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _busy = true;
       _clearProblems();

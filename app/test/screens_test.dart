@@ -510,6 +510,27 @@ void main() {
     await settle(t);
   }
 
+  testWidgets('a food for a meal survives a search that was left', (t) async {
+    await start(t);
+    await review(t, lunch([guessed()]));
+    await see(t, find.text('Add food'));
+    await t.tap(find.text('Add food'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'idli');
+    await settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
+    await settle(t);
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    await see(t, find.widgetWithText(RowTile, 'Add food'));
+    expect(find.text('Idli'), findsOneWidget);
+    await stop(t);
+  });
+
   testWidgets('the portion sheet keeps a guessed weight and never sticks', (
     t,
   ) async {
@@ -2051,9 +2072,10 @@ void main() {
     );
     for (final (size, foods) in [
       (const Size(320, 640), 2),
-      (const Size(360, 760), 3),
-      (const Size(360, 800), 4),
-      (const Size(412, 915), 4),
+      (const Size(360, 760), 2),
+      (const Size(360, 800), 2),
+      (const Size(412, 915), 3),
+      (const Size(430, 980), 4),
     ]) {
       await start(t, size: size);
       await addFoods(t, ['aloo_sabzi', 'appam', 'avial', 'baingan_bharta']);

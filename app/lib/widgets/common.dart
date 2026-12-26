@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,7 +50,7 @@ class PageBody extends StatelessWidget {
 
 /// A screen above the tabs: a round back button, a title, and the main action
 /// always in reach at the bottom, above the keyboard too.
-class AppPage extends StatelessWidget {
+class AppPage extends StatefulWidget {
   const AppPage({
     required this.title,
     super.key,
@@ -73,32 +75,48 @@ class AppPage extends StatelessWidget {
   final String? note;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      automaticallyImplyLeading: false,
-      leadingWidth: Gap.page + CircleButton.area,
-      leading: Navigator.canPop(context)
-          ? const Align(
-              alignment: Alignment.centerRight,
-              widthFactor: 1,
-              child: Padding(
-                padding: EdgeInsets.only(right: CircleButton.inset),
-                child: BackCircle(),
-              ),
-            )
-          : null,
-      // Smaller in place of cut, when it does not fit beside the button.
-      title: FittedBox(fit: BoxFit.scaleDown, child: Text(title, maxLines: 1)),
-      actions: [
-        ...actions,
-        const SizedBox(width: Gap.page - CircleButton.inset),
-      ],
-    ),
-    body: NavShade(child: body ?? PageBody(children: children)),
-    bottomNavigationBar: action == null
-        ? null
-        : BottomAction(note: note, child: action!),
-  );
+  State<AppPage> createState() => _AppPageState();
+}
+
+class _AppPageState extends State<AppPage> {
+  /// Asked once, because the answer changes while the page leaves.
+  late final _back = Navigator.canPop(context);
+
+  @override
+  Widget build(BuildContext context) {
+    // On a tablet the buttons stand above the edges of the page.
+    final side =
+        Gap.page + math.max(0.0, (MediaQuery.sizeOf(context).width - 600) / 2);
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: side + CircleButton.area,
+        leading: _back
+            ? const Align(
+                alignment: Alignment.centerRight,
+                widthFactor: 1,
+                child: Padding(
+                  padding: EdgeInsets.only(right: CircleButton.inset),
+                  child: BackCircle(),
+                ),
+              )
+            : null,
+        // Smaller in place of cut, when it does not fit beside the button.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(widget.title, maxLines: 1),
+        ),
+        actions: [
+          ...widget.actions,
+          SizedBox(width: side - CircleButton.inset),
+        ],
+      ),
+      body: NavShade(child: widget.body ?? PageBody(children: widget.children)),
+      bottomNavigationBar: widget.action == null
+          ? null
+          : BottomAction(note: widget.note, child: widget.action!),
+    );
+  }
 }
 
 /// Ends a page above the phone's own navigation buttons.

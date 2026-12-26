@@ -25,6 +25,7 @@ import '../../widgets/surfaces.dart';
 import '../../widgets/swipe_away.dart';
 import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
+import '../food/search_screen.dart';
 import 'draft.dart';
 import 'review_questions.dart';
 import '../../widgets/pill_label.dart';
@@ -92,11 +93,15 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   }
 
   Future<void> _add() async {
+    void use(List<DraftItem> items) {
+      if (mounted) _items([..._draft.items, ...items]);
+    }
+
     final items = await context.push<List<DraftItem>>(
       '/search?slot=${_draft.slot.name}',
+      extra: SearchSeed(onLate: use),
     );
-    if (items == null || items.isEmpty || !mounted) return;
-    _items([..._draft.items, ...items]);
+    if (items != null && items.isNotEmpty) use(items);
   }
 
   Future<void> _changeFood(DraftItem item) async {

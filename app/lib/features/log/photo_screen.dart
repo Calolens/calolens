@@ -23,6 +23,7 @@ import '../../widgets/finder.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import '../food/portion_sheet.dart';
+import '../food/search_screen.dart';
 import '../quick_match/quick_match.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
@@ -206,10 +207,15 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
 
   /// The way on when nothing can read the photo. The photo stays with the meal.
   Future<void> _search() async {
+    void use(List<DraftItem> items) {
+      if (mounted) _review(items);
+    }
+
     final items = await context.push<List<DraftItem>>(
       '/search?slot=${widget.slot.name}',
+      extra: SearchSeed(onLate: use),
     );
-    if (items != null && items.isNotEmpty && mounted) _review(items);
+    if (items != null && items.isNotEmpty) use(items);
   }
 
   void _review(List<DraftItem> items) {
@@ -782,12 +788,9 @@ class _QuickMatchRow extends ConsumerWidget {
     return RowTile(
       icon: AppIcons.phone,
       title: l.quickMatch,
-      note: switch (s is QuickMatchAbsent ? s.problem : null) {
-        DownloadProblem.damaged => l.quickMatchDamaged,
-        DownloadProblem.full => l.quickMatchFull(mb),
-        DownloadProblem.stopped => l.quickMatchFailed,
-        null => l.quickMatchNote(mb),
-      },
+      note: s is QuickMatchAbsent && s.failed
+          ? quickMatchProblem(l, s)
+          : l.quickMatchNote(mb),
       trailing: const Icon(AppIcons.download, size: 21),
       onTap: () async {
         // Going on with a download was agreed to before.

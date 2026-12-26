@@ -19,7 +19,7 @@ import '../../widgets/surfaces.dart';
 import '../log/log_actions.dart';
 import 'charts.dart';
 import 'insights.dart';
-import 'waiting.dart';
+import '../../widgets/waiting.dart';
 import 'weight_card.dart';
 
 /// Twice the longest period, so that another period needs no loading and each
