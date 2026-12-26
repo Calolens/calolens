@@ -4642,7 +4642,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapNote.
   ///
   /// In en, this message translates to:
-  /// **'Out go a photo, your voice or words. Back come names, choices and sentences, but no calories. Those are worked out on the phone.'**
+  /// **'Out go a photo, your voice or words. Back come names, choices and sentences. The phone works out the calories.'**
   String get mapNote;
 
   /// No description provided for @mapNoteOffline.
@@ -4660,7 +4660,7 @@ abstract class AppLocalizations {
   /// No description provided for @howIntro.
   ///
   /// In en, this message translates to:
-  /// **'AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it only for names and choices, and looks the numbers up in a food table.'**
+  /// **'AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it for names and choices, and looks the numbers up in a food table.'**
   String get howIntro;
 
   /// No description provided for @howSteps.
@@ -4746,6 +4746,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dishes are found by their names in several Indian languages too, and without an internet connection.'**
   String get how3Names;
+
+  /// No description provided for @how3Missing.
+  ///
+  /// In en, this message translates to:
+  /// **'If a food is not in the table, you can ask AI to estimate it. Such a number is always marked as an AI estimate.'**
+  String get how3Missing;
 
   /// No description provided for @how4.
   ///

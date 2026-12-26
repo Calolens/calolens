@@ -2912,7 +2912,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapNote =>
-      'Out go a photo, your voice or words. Back come names, choices and sentences, but no calories. Those are worked out on the phone.';
+      'Out go a photo, your voice or words. Back come names, choices and sentences. The phone works out the calories.';
 
   @override
   String get mapNoteOffline =>
@@ -2923,7 +2923,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howIntro =>
-      'AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it only for names and choices, and looks the numbers up in a food table.';
+      'AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it for names and choices, and looks the numbers up in a food table.';
 
   @override
   String get howSteps => 'One meal, step by step';
@@ -2976,6 +2976,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get how3Names =>
       'Dishes are found by their names in several Indian languages too, and without an internet connection.';
+
+  @override
+  String get how3Missing =>
+      'If a food is not in the table, you can ask AI to estimate it. Such a number is always marked as an AI estimate.';
 
   @override
   String get how4 => 'The best match is picked';

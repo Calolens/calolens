@@ -171,10 +171,17 @@ const _best = <AiJob, List<AiVendor>>{
 };
 
 /// The cheapest models that can do a job, by list price in December 2026.
+/// Sarvam 105B Conversations costs less than GLM 5.3 Flash, but it joined foods
+/// and lost amounts when it read typed meals, so it only writes the summary.
 const _cheap = <AiJob, List<EnginePart>>{
   AiJob.photo: _cheapChat,
   AiJob.text: _cheapChat,
-  AiJob.summary: _cheapChat,
+  AiJob.summary: [
+    EnginePart(AiVendor.openai, 'gpt-6-luna'),
+    EnginePart(AiVendor.anthropic, 'claude-haiku-5-5'),
+    EnginePart(AiVendor.sarvam, 'sarvam-105b-conversations'),
+    EnginePart(AiVendor.google, 'gemini-3.5-flash-lite'),
+  ],
   AiJob.photoDecision: [
     EnginePart(AiVendor.google, 'gemini-decision-2'),
     EnginePart(AiVendor.openai, 'gpt-6-luna'),

@@ -31,6 +31,15 @@ void main() {
     }
   });
 
+  test('the lowest price with one key still reads meals well', () {
+    final low = suggestedSetups({sarvam})
+        .firstWhere((s) => s.kind == SetupKind.lowCost)
+        .parts;
+    expect(low[AiJob.photo]!.model, 'glm5.3-flash');
+    expect(low[AiJob.text]!.model, 'glm5.3-flash');
+    expect(low[AiJob.summary]!.model, 'sarvam-105b-conversations');
+  });
+
   test('every suggestion names models its provider has for the job', () {
     for (var mask = 1; mask < 16; mask++) {
       final ready = {

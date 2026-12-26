@@ -81,6 +81,7 @@ class _HowScreenState extends ConsumerState<HowScreen> {
         more: [
           _p(l.how3More),
           _p(l.how3Names),
+          _p(l.how3Missing),
           OutlinedButton(
             style: smallPill,
             onPressed: () => context.push('/sources'),
