@@ -180,6 +180,8 @@ class _Paths extends Fake
 
   @override
   Future<String?> getTemporaryPath() async => dir.path;
+  @override
+  Future<String?> getApplicationSupportPath() async => dir.path;
 }
 
 void _pickBackup(String name, Uint8List bytes) {
@@ -1151,6 +1153,157 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('leaving an AI setup can be undone', (t) async {
+    final http = FakeAi({
+      'models': [
+        {'data': <Object>[]},
+      ],
+    });
+    await start(t, http: http);
+    final left = find.text('Setup not saved');
+    // Two ticks are not worth a message.
+    await agree(t, 'custom', 'your server');
+    await t.tap(find.bySemanticsLabel('Back'));
+    await settle(t);
+    expect(find.text('This phone only'), findsOneWidget);
+    expect(left, findsNothing);
+
+    await agree(t, 'custom', 'your server');
+    const address = 'https://ai.example.org/v1';
+    await t.enterText(
+      find.widgetWithText(TextField, 'Server address'),
+      address,
+    );
+    await t.enterText(find.widgetWithText(TextField, 'Model name'), 'gemma4');
+    await t.enterText(
+      find.widgetWithText(TextField, 'API key, if any'),
+      'my-key',
+    );
+    await settle(t);
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.bySemanticsLabel('Back'));
+      await settle(t);
+      expect(find.text('This phone only'), findsOneWidget);
+      expect(left, findsOneWidget);
+      expect(secrets.values, isEmpty);
+      await t.tap(find.text('Undo'));
+      await settle(t);
+      expect(find.text(address), findsOneWidget);
+      expect(find.text('gemma4'), findsOneWidget);
+    }
+    // The ticks are back too, so one tap is enough.
+    await t.tap(find.text('Check server and use'));
+    await settle(t);
+    expect(find.text('Your server is ready'), findsOneWidget);
+    expect(left, findsNothing);
+    expect(secrets.values[apiKeyName('custom')], 'my-key');
+    await stop(t);
+  });
+
+  testWidgets('leaving while a key is checked means not now', (t) async {
+    final http = _SlowAi({
+      'v2/models': [
+        {'data': <Object>[]},
+      ],
+    });
+    await start(t, http: http);
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.go('/settings');
+    await settle(t);
+    final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
+    String? inUse() => c.read(settingsProvider).providerId;
+
+    /// Passes a little time, less than a page needs to slide away.
+    Future<void> moment() async {
+      for (var i = 0; i < 5; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)),
+        );
+        await t.pump(const Duration(milliseconds: 5));
+      }
+    }
+
+    await agree(t, 'sarvam', 'Sarvam AI');
+    await t.enterText(find.widgetWithText(TextField, 'API key'), 'my-key');
+    await settle(t);
+    await t.tap(find.text('Check key and use'));
+    await moment();
+    await t.tap(find.bySemanticsLabel('Back'));
+    await moment();
+    http.gate.complete();
+    await settle(t);
+    expect(http.calls, 1);
+    expect(router.state.uri.path, '/ai');
+    expect(secrets.values, isEmpty);
+    expect(inUse(), isNull);
+    expect(find.text('Setup not saved'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+
+    // Once it is being saved it is told how that ended, and only one page
+    // closes.
+    Future<void> leaveWhile(String button) async {
+      secrets.wait = const Duration(milliseconds: 100);
+      await t.tap(find.text(button));
+      await moment();
+      await t.tap(find.bySemanticsLabel('Back'));
+      await moment();
+    }
+
+    await leaveWhile('Check key and use');
+    secrets.broken = true;
+    await settle(t);
+    await t.pump(const Duration(milliseconds: 200));
+    await settle(t);
+    expect(router.state.uri.path, '/ai');
+    expect(
+      find.textContaining('this phone could not save your setup'),
+      findsOneWidget,
+    );
+    secrets.broken = false;
+    await t.tap(find.text('Open'));
+    await settle(t);
+    await leaveWhile('Check key and use');
+    await t.pump(const Duration(milliseconds: 600));
+    await settle(t);
+    expect(router.state.uri.path, '/ai');
+    expect(inUse(), 'sarvam');
+    expect(find.text('Sarvam AI is ready'), findsOneWidget);
+
+    // The same when a key is removed, and it still has its undo.
+    router.push('/ai/sarvam').ignore();
+    await t.pump(const Duration(seconds: 1));
+    await settle(t);
+    await see(t, find.text('Remove key and consent'));
+    await leaveWhile('Remove key and consent');
+    await t.pump(const Duration(milliseconds: 600));
+    await settle(t);
+    expect(router.state.uri.path, '/ai');
+    expect(secrets.values, isEmpty);
+    await t.tap(find.text('Undo'));
+    await t.pump(const Duration(milliseconds: 600));
+    await settle(t);
+    expect(secrets.values[apiKeyName('sarvam')], 'my-key');
+    expect(inUse(), 'sarvam');
+
+    // The saved key can come after the page is gone.
+    secrets.wait = Duration.zero;
+    router.push('/ai/sarvam').ignore();
+    await settle(t);
+    secrets.wait = const Duration(seconds: 2);
+    await t.tap(find.text('Check and save'));
+    await moment();
+    await t.tap(find.bySemanticsLabel('Back'));
+    await t.pump(const Duration(seconds: 1));
+    await settle(t);
+    await t.pump(const Duration(seconds: 2));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    expect(router.state.uri.path, '/ai');
+    expect(find.text('Sarvam AI is ready'), findsNothing);
+    await stop(t);
+  });
+
   testWidgets('a phone that cannot store or remove a key says so', (t) async {
     final http = FakeAi({
       'v2/models': [
@@ -2021,6 +2174,39 @@ void main() {
     expect(t.takeException(), isNull);
     expect(find.textContaining('Tried 2 times.'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a key that comes back opens the old diary', (t) async {
+    final dir = Directory.systemTemp.createTempSync('calolens');
+    final paths = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _Paths(dir);
+    addTearDown(() {
+      PathProviderPlatform.instance = paths;
+      dir.deleteSync(recursive: true);
+    });
+    final kept = MemorySecrets();
+    await t.runAsync(() async {
+      final db = await openDiary(File(p.join(dir.path, 'diary.db')), kept);
+      await SettingsStore(db).save(const AppSettings(onboarded: true));
+      await db.close();
+    });
+    final key = kept.values.remove(databaseKeyName)!;
+    await t.pumpWidget(Bootstrap(secrets: kept));
+    await _untilShown(t, 'The key that unlocks your diary');
+    kept.values[databaseKeyName] = key;
+    await t.tap(find.text('Start a new diary'));
+    await settle(t);
+    await t.tap(find.widgetWithText(FilledButton, 'Start a new diary'));
+    await _untilShown(t, 'kcal eaten today');
+    expect(kept.values, {databaseKeyName: key});
+    expect(dir.listSync().map((f) => p.basename(f.path)), contains('diary.db'));
+    final data = ProviderScope.containerOf(
+      t.element(find.byType(Scaffold).last),
+    ).read(appDataProvider);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1));
+    await finish(t, data.db.close());
+    await finish(t, data.pack.close());
   });
 
   testWidgets('a long list of choices opens at the chosen one', (t) async {
@@ -3028,6 +3214,15 @@ void main() {
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/privacy');
     await settle(t);
     expect(find.text('The list could not be read.'), findsOneWidget);
+    final again = find.widgetWithText(FilledButton, 'Try again');
+    // The way on is in reach of a thumb.
+    expect(t.getRect(again).bottom, greaterThan(700));
+    await t.tap(again);
+    await settle(t);
+    expect(
+      find.text('Tried 2 times. The list could not be read.'),
+      findsOneWidget,
+    );
     await finish(t, db.customStatement('ALTER TABLE away RENAME TO ai_runs'));
     await t.tap(find.text('Try again'));
     await settle(t);
@@ -3061,6 +3256,42 @@ void main() {
     await t.tap(find.bySemanticsLabel('Back').last);
     await settle(t);
     expect(find.text('Data and licences'), findsOneWidget);
+    await stop(t);
+  });
+
+  testWidgets('licences that do not open can be tried again', (t) async {
+    var broken = true;
+    var gate = Completer<LicenseEntry>();
+    LicenseRegistry.addLicense(
+      () => broken
+          ? Stream.fromFuture(gate.future)
+          : Stream.value(
+              const LicenseEntryWithLineBreaks(['some_package'], 'Text.'),
+            ),
+    );
+    addTearDown(LicenseRegistry.reset);
+    await start(t);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/sources');
+    await settle(t);
+    await see(t, find.text('Software licences'));
+    await t.tap(find.text('Software licences'));
+    await settle(t);
+    gate.completeError(const FileSystemException('gone'));
+    await settle(t);
+    final again = find.widgetWithText(FilledButton, 'Try again');
+    expect(t.getRect(again).bottom, greaterThan(700));
+    gate = Completer();
+    await t.tap(again);
+    await t.pump();
+    // It stays while it tries again, and shows that.
+    expect(t.widget<FilledButton>(again).onPressed, isNull);
+    gate.completeError(const FileSystemException('gone'));
+    await settle(t);
+    expect(find.textContaining('Tried 2 times.'), findsOneWidget);
+    broken = false;
+    await t.tap(again);
+    await settle(t);
+    expect(find.text('some_\u200bpackage'), findsOneWidget);
     await stop(t);
   });
 

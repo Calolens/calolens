@@ -2543,4 +2543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get micLeft =>
       'It ends when you leave the app or the screen goes dark. Nothing was sent.';
+
+  @override
+  String get setupLeft => 'Setup not saved';
 }

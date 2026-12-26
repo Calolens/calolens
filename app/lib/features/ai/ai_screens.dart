@@ -1,4 +1,5 @@
 import 'package:ai_core/ai_core.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +15,7 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/not_opened.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/pill_label.dart';
@@ -27,7 +29,9 @@ class AiProvidersScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final saved = ref.watch(providerSetupsProvider), setups = saved.value;
-    if (setups == null && saved.hasError) return _NotOpened(l.aiTitle);
+    if (setups == null && saved.hasError) {
+      return _notOpened(context, ref, l.aiTitle);
+    }
     final chosen = AiVendor.parse(
       ref.watch(settingsProvider.select((s) => s.providerId)),
     );
@@ -96,51 +100,12 @@ class AiProvidersScreen extends ConsumerWidget {
 }
 
 /// Stands in for a page whose saved setups could not be read.
-class _NotOpened extends ConsumerStatefulWidget {
-  const _NotOpened(this.title);
-
-  final String title;
-
-  @override
-  ConsumerState<_NotOpened> createState() => _NotOpenedState();
-}
-
-class _NotOpenedState extends ConsumerState<_NotOpened> {
-  int _tries = 1;
-  bool _busy = false;
-
-  Future<void> _retry() async {
-    setState(() => _busy = true);
-    ref.invalidate(providerSetupsProvider);
-    try {
-      await ref.read(providerSetupsProvider.future);
-    } on Object {
-      if (!mounted) return;
-      setState(() {
-        _tries++;
-        _busy = false;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    return AppPage(
-      title: widget.title,
-      action: FilledButton(
-        onPressed: _busy ? null : _retry,
-        child: BusyLabel(l.tryAgain, busy: _busy),
-      ),
-      children: [
-        Semantics(
-          liveRegion: true,
-          child: AskBox.problem(l.again(_tries, l.aiNotOpened)),
-        ),
-      ],
+Widget _notOpened(BuildContext context, WidgetRef ref, String title) =>
+    NotOpened(
+      title: title,
+      problem: context.l.aiNotOpened,
+      retry: () => ref.refresh(providerSetupsProvider.future),
     );
-  }
-}
 
 /// One of the answers. The chosen one is white with a border, a check and the
 /// words "In use".
@@ -288,6 +253,15 @@ const _links = {
   ),
 };
 
+/// A setup as it was left, for undo. It stays in memory, because it can hold
+/// a key.
+typedef _Left = ({
+  List<String> words,
+  bool adult,
+  bool agreed,
+  bool showModels,
+});
+
 /// Consent, key and models for one provider.
 class AiProviderScreen extends ConsumerStatefulWidget {
   const AiProviderScreen(this.vendor, {super.key});
@@ -321,6 +295,12 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
 
   /// What the page shows while it closes.
   ProviderSetup? _closing;
+
+  /// The words as they were saved, to know what the user changed.
+  late List<String> _stored;
+
+  /// The setup is being saved or removed, so leaving loses nothing.
+  bool _settled = false;
 
   AiVendor get _v => widget.vendor;
   bool get _custom => _v == AiVendor.custom;
@@ -356,6 +336,51 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           _custom && e.key != AiJob.photo && e.value == s.models[AiJob.photo];
       _models[e.key]!.text = copy ? '' : e.value;
     }
+    _stored = _words;
+    // Undo after leaving opens the page again with what was typed.
+    if (GoRouterState.of(context).extra case final _Left left) {
+      for (final (i, c) in _fields.indexed) {
+        c.text = left.words[i];
+      }
+      _adult = left.adult;
+      _agreed = left.agreed;
+      _showModels = left.showModels;
+    }
+  }
+
+  List<TextEditingController> get _fields => [_url, _key, ..._models.values];
+  List<String> get _words => [for (final c in _fields) c.text.trim()];
+
+  /// Leaving never asks. The way back is in the message.
+  void _left() {
+    if (!_loaded || _settled || listEquals(_words, _stored)) return;
+    // This page is on its way out, maybe in the middle of a build.
+    final offer = _wayBack(context.l.setupLeft, context.l.undo);
+    WidgetsBinding.instance.addPostFrameCallback((_) => offer());
+  }
+
+  /// Shows [text] on the page behind, with a button that opens this one again
+  /// as it is now.
+  VoidCallback _wayBack(String text, String label) {
+    final router = GoRouter.of(context), navigator = Navigator.of(context);
+    final page = '/ai/${_v.name}';
+    final _Left left = (
+      words: _words,
+      adult: _adult,
+      agreed: _agreed,
+      showModels: _showModels,
+    );
+    return () {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        text,
+        action: MessageAction(
+          label: label,
+          onPressed: () => router.push(page, extra: left),
+        ),
+      );
+    };
   }
 
   /// The last answer was about what stood here before.
@@ -400,7 +425,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         else if (_custom && j != AiJob.speech)
           j: main,
     };
-    final router = GoRouter.of(context);
+    final router = GoRouter.of(context), navigator = Navigator.of(context);
+    final offer = _wayBack(l.setupNotSaved(name), l.openAgain);
+    // The saved key can come after the page is gone.
+    final adapter = ref.read(aiHttpAdapterProvider);
     setState(() => _busy = true);
     try {
       final used = key.isNotEmpty
@@ -409,15 +437,16 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       await buildProvider(
         ProviderSetup(vendor: _v, hasKey: true, models: models, baseUrl: url),
         used,
-        adapter: ref.read(aiHttpAdapterProvider),
+        adapter: adapter,
       ).checkKey();
     } on Exception catch (e) {
-      if (mounted) _refuse(e, l, name, old);
+      if (!leftPage(this)) _refuse(e, l, name, old);
       return;
     }
     // Leaving the page while it checks means "not now".
-    if (!mounted) return;
+    if (leftPage(this)) return;
     _closing = old;
+    _settled = true;
     try {
       final settings = ref.read(settingsProvider.notifier);
       await ref
@@ -431,13 +460,15 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           );
       await settings.change((s) => s.copyWith(providerId: () => _v.name));
     } on Exception {
-      if (mounted) _fail(l, l.setupNotSaved(name));
+      _settled = false;
+      leftPage(this) ? offer() : _fail(l, l.setupNotSaved(name));
       return;
     }
     Feel.success();
-    if (!mounted) return;
-    showMessage(context, l.providerReady(name));
-    _leave(router);
+    if (navigator.mounted) {
+      showMessage(navigator.context, l.providerReady(name));
+    }
+    if (!leftPage(this)) _leave(router);
   }
 
   void _refuse(
@@ -535,11 +566,12 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     if (_removing) return;
     // The page is gone when "Undo" is tapped.
     final l = context.l, v = _v, router = GoRouter.of(context);
+    final navigator = Navigator.of(context);
     final setups = ref.read(providerSetupsProvider.notifier);
     final settings = ref.read(settingsProvider.notifier);
     final wasActive = ref.read(settingsProvider).providerId == v.name;
     setState(() {
-      _removing = true;
+      _removing = _settled = true;
       _closing = old;
     });
     final String? key;
@@ -547,19 +579,25 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       key = await ref.read(secretsProvider).read(apiKeyName(v.name));
       await setups.forget(v);
     } on Exception {
-      if (!mounted) return;
+      if (leftPage(this)) {
+        if (!navigator.mounted) return;
+        return showMessage(
+          navigator.context,
+          _custom ? l.serverNotRemoved : l.keyNotRemoved,
+        );
+      }
       setState(() {
-        _removing = false;
+        _removing = _settled = false;
         _closing = null;
         _removeTries++;
       });
       _show(_removeCard);
       return;
     }
-    if (!mounted) return;
     Feel.warn();
+    if (!navigator.mounted) return;
     showMessage(
-      context,
+      navigator.context,
       _custom ? l.serverRemoved : l.keyRemoved,
       action: MessageAction(
         label: l.undo,
@@ -586,7 +624,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         },
       ),
     );
-    context.pop();
+    if (!leftPage(this)) router.pop();
   }
 
   Future<void> _open(String url) async {
@@ -606,77 +644,82 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final setup = _closing ?? saved.value?[_v];
     if (setup == null) {
       final title = vendorName(l, _v);
-      return saved.hasError ? _NotOpened(title) : AppPage(title: title);
+      return saved.hasError
+          ? _notOpened(context, ref, title)
+          : AppPage(title: title);
     }
     _load(setup);
     final agreed = setup.consented || _agreed && _adult;
     final active =
         setup.ready &&
         ref.watch(settingsProvider.select((s) => s.providerId)) == _v.name;
-    return AppPage(
-      title: vendorName(l, _v),
-      note: agreed ? null : l.tickBoth,
-      action: FilledButton(
-        onPressed: agreed && !_busy && !_removing ? () => _use(setup) : null,
-        child: BusyLabel(
-          _busy
-              ? (_custom ? l.checkingServer : l.checkingKey)
-              : active
-              ? l.checkAndSave
-              : _custom
-              ? l.checkServerAndUse
-              : l.checkAndUse,
-          busy: _busy,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) => didPop ? _left() : null,
+      child: AppPage(
+        title: vendorName(l, _v),
+        note: agreed ? null : l.tickBoth,
+        action: FilledButton(
+          onPressed: agreed && !_busy && !_removing ? () => _use(setup) : null,
+          child: BusyLabel(
+            _busy
+                ? (_custom ? l.checkingServer : l.checkingKey)
+                : active
+                ? l.checkAndSave
+                : _custom
+                ? l.checkServerAndUse
+                : l.checkAndUse,
+            busy: _busy,
+          ),
         ),
-      ),
-      // One column, so that a field with a problem is always built and the
-      // page can scroll to it.
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Someone who comes back wants to change the key, not read again.
-            if (setup.ready) ...[
-              _access(setup, top: 0),
-              const SizedBox(height: Gap.x42),
-              _whatItGets(setup, context.text.headlineSmall),
-            ] else ...[
-              _whatItGets(setup, context.text.headlineLarge),
-              _access(setup, top: Gap.x42),
-            ],
-            if (setup.hasKey || setup.consented) ...[
-              const SizedBox(height: Gap.x18),
-              if (_removeTries == 0)
-                OutlinedButton(
-                  onPressed: _busy || _removing ? null : () => _remove(setup),
-                  child: PillLabel(
-                    AppIcons.delete,
-                    _custom ? l.removeServer : l.removeKey,
-                  ),
-                )
-              else
-                Semantics(
-                  key: _removeCard,
-                  liveRegion: true,
-                  child: AskBox.problem(
-                    l.again(
-                      _removeTries,
-                      _custom ? l.serverNotRemoved : l.keyNotRemoved,
+        // One column, so that a field with a problem is always built and the
+        // page can scroll to it.
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Someone who comes back wants to change the key, not read again.
+              if (setup.ready) ...[
+                _access(setup, top: 0),
+                const SizedBox(height: Gap.x42),
+                _whatItGets(setup, context.text.headlineSmall),
+              ] else ...[
+                _whatItGets(setup, context.text.headlineLarge),
+                _access(setup, top: Gap.x42),
+              ],
+              if (setup.hasKey || setup.consented) ...[
+                const SizedBox(height: Gap.x18),
+                if (_removeTries == 0)
+                  OutlinedButton(
+                    onPressed: _busy || _removing ? null : () => _remove(setup),
+                    child: PillLabel(
+                      AppIcons.delete,
+                      _custom ? l.removeServer : l.removeKey,
                     ),
-                    actions: [
-                      FilledButton(
-                        onPressed: _busy || _removing
-                            ? null
-                            : () => _remove(setup),
-                        child: BusyLabel(l.tryAgain, busy: _removing),
+                  )
+                else
+                  Semantics(
+                    key: _removeCard,
+                    liveRegion: true,
+                    child: AskBox.problem(
+                      l.again(
+                        _removeTries,
+                        _custom ? l.serverNotRemoved : l.keyNotRemoved,
                       ),
-                    ],
+                      actions: [
+                        FilledButton(
+                          onPressed: _busy || _removing
+                              ? null
+                              : () => _remove(setup),
+                          child: BusyLabel(l.tryAgain, busy: _removing),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+              ],
             ],
-          ],
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 

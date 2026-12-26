@@ -56,8 +56,9 @@ class _BootstrapState extends State<Bootstrap> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      if (startOver) await setDiaryAside(widget.secrets);
-      final data = await openAppData(widget.secrets);
+      final data = await (startOver ? startNewDiary : openAppData)(
+        widget.secrets,
+      );
       if (mounted) setState(() => _data = data);
     } on Object catch (e) {
       if (!mounted) return;

@@ -4032,6 +4032,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It ends when you leave the app or the screen goes dark. Nothing was sent.'**
   String get micLeft;
+
+  /// No description provided for @setupLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup not saved'**
+  String get setupLeft;
 }
 
 class _AppLocalizationsDelegate

@@ -32,22 +32,35 @@ class AppData {
   final Directory dir;
 }
 
-Future<AppData> openAppData(SecretStore secrets) async {
+Future<AppData> openAppData(
+  SecretStore secrets, {
+  bool startOver = false,
+}) async {
   await clearTemporaryFiles(olderThan: const Duration(minutes: 10));
   final dir = await getApplicationSupportDirectory();
-  final db = await openDiary(File(p.join(dir.path, _dbName)), secrets);
+  final db = await openDiary(
+    File(p.join(dir.path, _dbName)),
+    secrets,
+    startOver: startOver,
+  );
   final pack = PackDatabase.open(await installPack(dir, rootBundle));
   final settings = await SettingsStore(db).load();
   unawaited(DiaryRepository(db).clearPhotos(photosIn(dir)));
   return AppData(db: db, pack: pack, settings: settings, dir: dir);
 }
 
-/// Opens the diary, creating its key on first use.
-Future<AppDatabase> openDiary(File file, SecretStore secrets) async {
+/// Opens the diary, creating its key on first use. With [startOver] a diary
+/// that does not open with the key is set aside. The key is read only once, so
+/// one that comes back meanwhile cannot take a good diary away.
+Future<AppDatabase> openDiary(
+  File file,
+  SecretStore secrets, {
+  bool startOver = false,
+}) async {
   var key = await secrets.read(databaseKeyName);
   if (key == null) {
     // A diary without its key cannot be read. Never replace it silently.
-    if (file.existsSync()) throw const DatabaseKeyException();
+    if (file.existsSync() && !startOver) throw const DatabaseKeyException();
     final random = Random.secure();
     key = [
       for (var i = 0; i < 32; i++)
@@ -57,7 +70,21 @@ Future<AppDatabase> openDiary(File file, SecretStore secrets) async {
     if (await secrets.read(databaseKeyName) != key) {
       throw const DatabaseKeyException();
     }
+    // Only now, so that the old diary stays when no new key can be kept.
+    if (startOver) await _setAside(file);
   }
+  try {
+    return await _unlock(file, key);
+  } on DatabaseKeyException {
+    if (!startOver) rethrow;
+    // The key stays for the new diary. It can also be the right one for the
+    // old file, which may only be damaged.
+    await _setAside(file);
+    return _unlock(file, key);
+  }
+}
+
+Future<AppDatabase> _unlock(File file, String key) async {
   final db = AppDatabase.encrypted(file, key);
   try {
     await db.customSelect('SELECT 1').get();
@@ -72,22 +99,33 @@ Future<AppDatabase> openDiary(File file, SecretStore secrets) async {
   return db;
 }
 
+/// Opens the app with a new diary when the old one cannot be unlocked. The old
+/// one is tried once more, because a missing key can come back.
+Future<AppData> startNewDiary(SecretStore secrets) async {
+  try {
+    return await openAppData(secrets);
+  } on DatabaseKeyException {
+    return openAppData(secrets, startOver: true);
+  }
+}
+
 /// Moves an unreadable diary aside so a new one can start. Nothing is deleted.
-Future<void> setDiaryAside(SecretStore secrets) async {
-  final dir = await getApplicationSupportDirectory();
+Future<void> _setAside(File diary) async {
   final stamp = DateTime.now().millisecondsSinceEpoch;
+  // Its photos go first: no meal of a new diary names them, so they would be
+  // cleared if they stayed behind.
+  final photos = photosIn(diary.parent);
+  if (photos.existsSync()) {
+    await photos.rename(p.join(diary.parent.path, 'unreadable-$stamp-photos'));
+  }
   for (final suffix in ['', '-wal', '-shm']) {
-    final f = File(p.join(dir.path, '$_dbName$suffix'));
+    final f = File('${diary.path}$suffix');
     if (f.existsSync()) {
-      await f.rename(p.join(dir.path, 'unreadable-$stamp-$_dbName$suffix'));
+      await f.rename(
+        p.join(diary.parent.path, 'unreadable-$stamp-$_dbName$suffix'),
+      );
     }
   }
-  // Its photos go with it. No meal of the new diary names them.
-  final photos = photosIn(dir);
-  if (photos.existsSync()) {
-    await photos.rename(p.join(dir.path, 'unreadable-$stamp-photos'));
-  }
-  await secrets.delete(databaseKeyName);
 }
 
 /// Copies the bundled food database to a file SQLite can open.

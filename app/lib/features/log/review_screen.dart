@@ -214,9 +214,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       }
     }
     if (!mounted) return;
+    // Someone who went back meanwhile stays where they are.
+    final left = leftPage(this);
     // An undo for a food would do nothing on the next page.
     messages.hideCurrentSnackBar();
     if (_draft.isNew) {
+      if (left) return;
       context.pushReplacement('/saved/${meal.row.id}');
     } else {
       showMessage(
@@ -228,7 +231,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               before == null ? diary.delete(meal.row.id) : diary.save(before),
         ),
       );
-      context.pop();
+      if (!left) context.pop();
     }
   }
 
@@ -250,7 +253,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         },
       ),
     );
-    context.pop();
+    if (!leftPage(this)) context.pop();
   }
 
   /// Leaving never asks. The way back is in the message.

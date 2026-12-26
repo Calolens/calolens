@@ -239,7 +239,7 @@ The card slides over one Obsidian card of the same size with a white bin on the 
 
 **Role:** Something went wrong and there is a way on. `AskBox.problem`
 
-Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both. When a whole page is about the problem, the pills stand at the bottom in reach of a thumb. Trying again shows that it is trying, and a second failure says something new: how many times it was tried.
+Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both. When a whole page is about the problem, the pills stand at the bottom in reach of a thumb (`NotOpened`). Trying again shows that it is trying, and a second failure says something new: how many times it was tried.
 
 ### Camera and Voice
 

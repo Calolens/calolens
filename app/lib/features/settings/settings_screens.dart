@@ -15,6 +15,7 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/not_opened.dart';
 import '../../widgets/surfaces.dart';
 import '../quick_match/quick_match_card.dart';
 import '../../widgets/choice_row.dart';
@@ -280,20 +281,17 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   Widget build(BuildContext context) {
     final l = context.l, loaded = ref.watch(_runsProvider);
     final runs = loaded.value;
+    if (loaded.hasError) {
+      return NotOpened(
+        title: l.aiActivity,
+        problem: l.historyFailed,
+        retry: () => ref.refresh(_runsProvider.future),
+      );
+    }
     return AppPage(
       title: l.aiActivity,
       children: [
-        if (loaded.hasError && !loaded.isLoading)
-          AskBox.problem(
-            l.historyFailed,
-            actions: [
-              FilledButton(
-                onPressed: () => ref.invalidate(_runsProvider),
-                child: Text(l.tryAgain),
-              ),
-            ],
-          )
-        else if (runs == null)
+        if (runs == null)
           const TextShimmer()
         else ...[
           _Total(runs),
@@ -580,20 +578,17 @@ class _LicencesScreenState extends ConsumerState<LicencesScreen> {
   Widget build(BuildContext context) {
     final l = context.l, loaded = ref.watch(_licencesProvider);
     final packages = loaded.value;
+    if (loaded.hasError) {
+      return NotOpened(
+        title: l.softwareLicences,
+        problem: l.historyFailed,
+        retry: () => ref.refresh(_licencesProvider.future),
+      );
+    }
     return AppPage(
       title: l.softwareLicences,
       children: [
-        if (loaded.hasError && !loaded.isLoading)
-          AskBox.problem(
-            l.historyFailed,
-            actions: [
-              FilledButton(
-                onPressed: () => ref.invalidate(_licencesProvider),
-                child: Text(l.tryAgain),
-              ),
-            ],
-          )
-        else if (packages == null)
+        if (packages == null)
           const TextShimmer()
         else
           for (final (name, licences) in packages)

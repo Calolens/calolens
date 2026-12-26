@@ -267,7 +267,7 @@ void main() {
         expect(photosIn(app).existsSync(), isFalse);
       });
 
-      test('are cleared by a start, and set aside with their diary', () async {
+      test('are cleared by a start', () async {
         TestWidgetsFlutterBinding.ensureInitialized();
         const channel = MethodChannel('plugins.flutter.io/path_provider');
         final temporary = Directory(p.join(app.path, 'temporary'))
@@ -288,12 +288,6 @@ void main() {
         expect(f.existsSync(), isFalse);
         await data.db.close();
         await data.pack.close();
-
-        photo('m2.jpg');
-        await setDiaryAside(secrets);
-        expect(photosIn(app).existsSync(), isFalse);
-        final aside = app.listSync(recursive: true).map((f) => f.path);
-        expect(aside.where((f) => f.endsWith('-photos/m2.jpg')), hasLength(1));
       });
     });
 
