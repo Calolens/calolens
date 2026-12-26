@@ -42,7 +42,10 @@ class SpeakScreen extends ConsumerStatefulWidget {
 enum _Step { idle, starting, recording, transcribing, analysing }
 
 /// Why there is no recording.
-enum _MicTrouble { denied, failed, lost }
+enum _MicTrouble { denied, failed, lost, left }
+
+/// The words as they were left, for undo.
+typedef _Left = ({String text, String typed, bool spoken, String? sentTo});
 
 class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   final _text = TextEditingController();
@@ -67,6 +70,18 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   _MicTrouble? _micTrouble;
   bool _nothingFound = false;
 
+  /// The provider that got the recording or the words.
+  String? _sentTo;
+
+  /// What failed last, and how many times in a row.
+  Object? _failing;
+  int _tries = 0;
+
+  /// The words became a meal.
+  bool _settled = false;
+
+  late final AppLifecycleListener _life;
+
   /// Keeps the field and its keyboard when the main button comes or goes.
   final _page = GlobalKey();
   final _note = GlobalKey();
@@ -74,10 +89,30 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   /// How loud each part of the recording was, for the ring.
   final _heard = List<double>.filled(_Ring.parts, 0);
   final _field = FocusNode();
-  bool _opened = false;
+  bool _opened = false, _restored = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _life = AppLifecycleListener(onHide: _hidden);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_restored) return;
+    _restored = true;
+    if (GoRouterState.of(context).extra case final _Left left) {
+      _text.text = left.text;
+      _typed = left.typed;
+      _spoken = left.spoken;
+      _sentTo = left.sentTo;
+    }
+  }
 
   @override
   void dispose() {
+    _life.dispose();
     _tick?.cancel();
     _levels?.cancel();
     _level.dispose();
@@ -99,9 +134,56 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   double get _passed =>
       _clock.elapsedMicroseconds / maxRecording.inMicroseconds;
 
+  void _count(Object? action) {
+    _tries = action != null && action == _failing ? _tries + 1 : 1;
+    _failing = action;
+  }
+
+  /// Leaving never asks. The way back is in the message.
+  void _leave() {
+    final text = _text.text.trim();
+    // An example is one tap away.
+    if (_settled || text.isEmpty || _typed.trim().isEmpty && !_spoken) return;
+    final router = GoRouter.of(context), l = context.l;
+    final page = '/speak?slot=${widget.slot.name}';
+    final _Left left = (
+      text: text,
+      typed: _typed,
+      spoken: _spoken,
+      sentTo: _sentTo,
+    );
+    // This page is on its way out, maybe in the middle of a build.
+    final navigator = Navigator.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!navigator.mounted) return;
+      showMessage(
+        navigator.context,
+        l.mealNotSaved,
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () => router.push(page, extra: left),
+        ),
+      );
+    });
+  }
+
+  /// Nobody sees that the app listens, so it stops. Nothing of it is sent.
+  void _hidden() {
+    if (_step != _Step.recording) return;
+    _silence();
+    _mic?.cancel().ignore();
+    _endMic(_MicTrouble.left);
+  }
+
+  bool get _away => switch (WidgetsBinding.instance.lifecycleState) {
+    AppLifecycleState.hidden || AppLifecycleState.paused => true,
+    _ => false,
+  };
+
   void _endMic(_MicTrouble trouble) {
     if (!mounted) return;
     setState(() {
+      _count(trouble == _MicTrouble.left ? null : _Step.recording);
       _step = _Step.idle;
       _micTrouble = trouble;
     });
@@ -110,7 +192,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
 
   Future<void> _start(ActiveAi ai) async {
     if (_step != _Step.idle) return;
-    FocusScope.of(context).unfocus();
+    _field.unfocus();
     _clock.reset();
     _heard.fillRange(0, _Ring.parts, 0);
     setState(() {
@@ -124,6 +206,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       if (!await recorder.hasPermission()) return _endMic(_MicTrouble.denied);
       final dir = await getTemporaryDirectory();
       if (!mounted) return;
+      if (_away) return _endMic(_MicTrouble.left);
       await recorder.start(
         const RecordConfig(
           encoder: AudioEncoder.wav,
@@ -136,6 +219,10 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       return _endMic(_MicTrouble.failed);
     }
     if (!mounted) return;
+    if (_away) {
+      recorder.cancel().ignore();
+      return _endMic(_MicTrouble.left);
+    }
     Feel.add();
     _levels = recorder
         .onAmplitudeChanged(const Duration(milliseconds: 90))
@@ -162,12 +249,12 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     _levels?.cancel();
     _level.value = 0;
     _clock.stop();
-    Feel.add();
   }
 
   /// Throws the recording away and stays here.
   void _discard() {
     _silence();
+    Feel.add();
     setState(() => _step = _Step.idle);
     _mic?.cancel().ignore();
   }
@@ -175,6 +262,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   Future<void> _stop(ActiveAi ai) async {
     if (_step != _Step.recording) return;
     _silence();
+    Feel.add();
     setState(() => _step = _Step.transcribing);
     try {
       final path = await _mic!.stop();
@@ -184,6 +272,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       final wav = await file.readAsBytes().whenComplete(file.delete);
       if (!mounted) return;
       final dishes = await ref.read(foodsProvider).dishes();
+      _sentTo = ai.name;
       final (r, _) = await ref
           .read(aiLogProvider)
           .run(
@@ -207,18 +296,19 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       _spoken = true;
       await _analyse(ai);
     } on AiException catch (e) {
-      _fail(e, unheard: true);
+      _fail(e, _Step.recording);
     } on Object {
       _endMic(_MicTrouble.lost);
     }
   }
 
-  void _fail(Object error, {bool unheard = false}) {
+  void _fail(Object error, Object action) {
     if (!mounted) return;
     setState(() {
+      _count(action);
       _step = _Step.idle;
       _error = error;
-      _unheard = unheard;
+      _unheard = action == _Step.recording;
     });
     showTop(context);
   }
@@ -226,23 +316,29 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   Future<void> _analyse(ActiveAi? ai) async {
     final text = _text.text.trim();
     if (text.isEmpty) return;
-    FocusScope.of(context).unfocus();
+    _field.unfocus();
     setState(() {
       _step = _Step.analysing;
       _local = ai == null;
+      if (ai != null) _sentTo = ai.name;
       _clearProblems();
     });
     final analyser = ref.read(analyserProvider);
     final day = ref.read(selectedDayProvider);
     try {
       final draft = ai == null
-          ? await analyser.offlineText(text, day, widget.slot)
+          ? (await analyser.offlineText(
+              text,
+              day,
+              widget.slot,
+            )).copyWith(sentTo: _sentTo)
           : await analyser.aiText(ai, text, day, widget.slot, spoken: _spoken);
       if (!mounted) return;
       if (draft.items.isEmpty) {
         setState(() {
           _step = _Step.idle;
           _nothingFound = true;
+          _failing = null;
         });
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final note = _note.currentContext;
@@ -250,9 +346,10 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         });
         return;
       }
+      _settled = true;
       context.pushReplacement('/review', extra: draft);
     } on Object catch (e) {
-      _fail(e);
+      _fail(e, (text, ai?.name));
     }
   }
 
@@ -294,135 +391,144 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     if (!canSpeak) _openKeyboard();
     final add = _typed.trim().isNotEmpty;
 
-    return AppPage(
-      title: l.speakTitle,
-      note: ai == null || _local && busy
-          ? l.staysOnPhone
-          : l.textGoesTo(ai.name),
-      action: live
-          ? TwoPills(
-              FilledButton(
-                onPressed: recording ? talk : null,
-                child: Text(l.done),
-              ),
-              OutlinedButton(
-                onPressed: recording ? _discard : null,
-                child: Text(l.cancel),
-              ),
-            )
-          // The card holds the ways on.
-          : problem != null
-          ? null
-          : FilledButton(
-              onPressed: busy || empty ? null : () => _analyse(ai),
-              child: BusyLabel(l.findFoods, busy: busy),
-            ),
-      body: PageBody(
-        key: _page,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(bottom: problem == null ? 0 : Gap.x13),
-                child: problem,
-              ),
-              Grow(
-                child: !small
-                    ? _Talk(
-                        step: _step,
-                        level: _level,
-                        heard: _heard,
-                        passed: _passed,
-                        title: add ? l.speakMore : l.speakReady,
-                        finding: _local
-                            ? l.quickMatchLooking
-                            : l.analysing(ai?.name ?? ''),
-                        provider: ai?.name ?? '',
-                        onTap: busy || ai == null ? null : talk,
-                      )
-                    : _unheard || _micTrouble != null
-                    ? const SizedBox(width: double.infinity)
-                    : _TalkRow(
-                        title: !canSpeak
-                            ? l.speakSetUp
-                            : add
-                            ? l.speakMore
-                            : l.speakInstead,
-                        note: canSpeak
-                            ? null
-                            : ai == null
-                            ? l.speakNeedsProvider
-                            : l.speakUnsupported(ai.name),
-                        onTap: canSpeak ? talk : () => context.push('/ai'),
-                      ),
-              ),
-            ],
-          ),
-          // While the app listens, only words that will stay are shown.
-          if (add || !live && _step != _Step.transcribing) ...[
-            const SizedBox(height: Gap.x13),
-            TextField(
-              controller: _text,
-              focusNode: _field,
-              minLines: 2,
-              maxLines: 5,
-              maxLength: 500,
-              enabled: !busy && !live,
-              textCapitalization: TextCapitalization.sentences,
-              style: context.text.titleMedium,
-              decoration: InputDecoration(
-                hintText: canSpeak ? l.typeHint : l.speakHint,
-                hintMaxLines: 3,
-                counterText: '',
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: Gap.x26,
-                  vertical: Gap.x18,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
+      child: AppPage(
+        title: l.speakTitle,
+        note: ai == null || _local && busy
+            ? l.staysOnPhone
+            : l.textGoesTo(ai.name),
+        action: live
+            ? TwoPills(
+                FilledButton(
+                  onPressed: recording ? talk : null,
+                  child: Text(l.done),
                 ),
+                OutlinedButton(
+                  onPressed: recording ? _discard : null,
+                  child: Text(l.cancel),
+                ),
+              )
+            // The card holds the ways on.
+            : problem != null
+            ? null
+            : FilledButton(
+                onPressed: busy || empty ? null : () => _analyse(ai),
+                child: BusyLabel(l.findFoods, busy: busy),
               ),
-              onChanged: (v) => setState(() {
-                _typed = v;
-                _spoken = false;
-                // They are all about the words before.
-                _clearProblems();
-              }),
-            ),
-          ],
-          if (_nothingFound)
-            Padding(
-              key: _note,
-              padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x9, Gap.x18, 0),
-              child: Semantics(
-                liveRegion: true,
-                child: SignedLine(AppIcons.warning, l.noFoodInText),
-              ),
-            ),
-          if (_text.text.isEmpty && !busy && !live) ...[
-            const SizedBox(height: Gap.x18),
-            Text(l.tryExample, style: context.text.bodySmall),
-            const SizedBox(height: Gap.x4),
-            Wrap(
-              spacing: Gap.x7,
-              // Otherwise the touch areas around the chips keep them apart.
-              runSpacing: context.largeText ? Gap.x7 : 0,
+        body: PageBody(
+          key: _page,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final e in [l.example1, l.example2, l.example3])
-                  ActionChip(
-                    label: Text(e),
-                    onPressed: () {
-                      Feel.select();
-                      setState(() {
-                        _clearProblems();
-                        _spoken = false;
-                        _typed = '';
-                        _text.text = e;
-                      });
-                    },
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: problem == null ? 0 : Gap.x13,
                   ),
+                  child: problem,
+                ),
+                Grow(
+                  child: !small
+                      ? _Talk(
+                          step: _step,
+                          level: _level,
+                          heard: _heard,
+                          passed: _passed,
+                          title: add ? l.speakMore : l.speakReady,
+                          finding: _local
+                              ? l.quickMatchLooking
+                              : l.analysing(ai?.name ?? ''),
+                          provider: ai?.name ?? '',
+                          onTap: busy || ai == null ? null : talk,
+                        )
+                      : _unheard || _micTrouble != null
+                      ? const SizedBox(width: double.infinity)
+                      : _TalkRow(
+                          title: !canSpeak
+                              ? l.speakSetUp
+                              : add
+                              ? l.speakMore
+                              : l.speakInstead,
+                          note: canSpeak
+                              ? null
+                              : ai == null
+                              ? l.speakNeedsProvider
+                              : l.speakUnsupported(ai.name),
+                          onTap: canSpeak ? talk : () => context.push('/ai'),
+                        ),
+                ),
               ],
             ),
+            // While the app listens, only words that will stay are shown.
+            if (add || !live && _step != _Step.transcribing) ...[
+              const SizedBox(height: Gap.x13),
+              TextField(
+                controller: _text,
+                focusNode: _field,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: 500,
+                enabled: !busy && !live,
+                textCapitalization: TextCapitalization.sentences,
+                style: context.text.titleMedium,
+                decoration: InputDecoration(
+                  hintText: canSpeak ? l.typeHint : l.speakHint,
+                  hintMaxLines: 3,
+                  counterText: '',
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Gap.x26,
+                    vertical: Gap.x18,
+                  ),
+                ),
+                onChanged: (v) => setState(() {
+                  _typed = v;
+                  _spoken = false;
+                  // Changed words still hold what was sent.
+                  if (v.trim().isEmpty) _sentTo = null;
+                  // They are all about the words before.
+                  _clearProblems();
+                  _failing = null;
+                }),
+              ),
+            ],
+            if (_nothingFound)
+              Padding(
+                key: _note,
+                padding: const EdgeInsets.fromLTRB(Gap.x18, Gap.x9, Gap.x18, 0),
+                child: Semantics(
+                  liveRegion: true,
+                  child: SignedLine(AppIcons.warning, l.noFoodInText),
+                ),
+              ),
+            if (_text.text.isEmpty && !busy && !live) ...[
+              const SizedBox(height: Gap.x18),
+              Text(l.tryExample, style: context.text.bodySmall),
+              const SizedBox(height: Gap.x4),
+              Wrap(
+                spacing: Gap.x7,
+                // Otherwise the touch areas around the chips keep them apart.
+                runSpacing: context.largeText ? Gap.x7 : 0,
+                children: [
+                  for (final e in [l.example1, l.example2, l.example3])
+                    ActionChip(
+                      label: Text(e),
+                      onPressed: () {
+                        Feel.select();
+                        setState(() {
+                          _clearProblems();
+                          _spoken = false;
+                          _typed = '';
+                          _text.text = e;
+                          _failing = null;
+                        });
+                      },
+                    ),
+                ],
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -438,6 +544,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       return AiFailure(
         error: error,
         provider: ai?.name ?? '',
+        tries: _tries,
+        onSettled: () => mounted ? setState(_clearProblems) : null,
         instead: empty || ai == null || _local
             ? null
             : error is AiException && error.kind == AiErrorKind.noSpeech
@@ -458,17 +566,23 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         _MicTrouble.denied => l.noMicrophone,
         _MicTrouble.failed => l.micFailedTitle,
         _MicTrouble.lost => l.failedOther,
+        _MicTrouble.left => l.micLeftTitle,
       },
-      text: switch (trouble) {
+      text: l.again(_tries, switch (trouble) {
         _MicTrouble.denied => l.micDenied,
         _MicTrouble.failed => l.micFailed,
         _MicTrouble.lost => l.recordingLost,
-      },
+        _MicTrouble.left => l.micLeft,
+      }),
       steps: [
         if (!empty) find,
         if (trouble == _MicTrouble.denied)
           phoneSettingsStep(context, () => setState(_clearProblems)),
-        (icon: AppIcons.mic, label: l.tryAgain, onTap: talk),
+        (
+          icon: AppIcons.mic,
+          label: trouble == _MicTrouble.left ? l.speakAgain : l.tryAgain,
+          onTap: talk,
+        ),
       ],
     );
   }

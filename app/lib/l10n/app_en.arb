@@ -541,7 +541,7 @@
       }
     }
   },
-  "errorRefused": "{provider} declined to answer. Try different words or another photo.",
+  "errorRefused": "{provider} declined to answer. Try it another way.",
   "@errorRefused": {
     "placeholders": {
       "provider": {
@@ -1826,5 +1826,8 @@
       }
     }
   },
-  "mealChanged": "Meal changed"
+  "mealChanged": "Meal changed",
+  "barcodeStays": "Looked up on this phone. Nothing is sent.",
+  "micLeftTitle": "The recording stopped",
+  "micLeft": "It ends when you leave the app or the screen goes dark. Nothing was sent."
 }

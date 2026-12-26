@@ -135,7 +135,9 @@ class AiFailure extends StatelessWidget {
   const AiFailure({
     required this.error,
     required this.provider,
+    required this.onSettled,
     super.key,
+    this.tries = 1,
     this.instead,
     this.onRetry,
     this.retryLabel,
@@ -144,11 +146,19 @@ class AiFailure extends StatelessWidget {
   final Object error;
   final String provider;
 
+  /// Back from the AI settings, where the cause may be gone.
+  final VoidCallback onSettled;
+
+  /// How many times in a row this failed.
+  final int tries;
+
   /// What works without trying the same again.
   final WayOut? instead;
 
-  /// Offered only for problems that can go away by themselves.
+  /// Offered for problems that can go away, also outside the app.
   final VoidCallback? onRetry;
+
+  /// Set when trying again is not the same again, such as new words.
   final String? retryLabel;
 
   @override
@@ -161,10 +171,10 @@ class AiFailure extends StatelessWidget {
         e.kind == AiErrorKind.payment ||
         e.kind == AiErrorKind.modelNotFound;
     final passing =
-        !setup &&
+        retryLabel != null ||
         e.kind != AiErrorKind.refused &&
-        e.kind != AiErrorKind.tooLarge &&
-        e.kind != AiErrorKind.notFood;
+            e.kind != AiErrorKind.tooLarge &&
+            e.kind != AiErrorKind.notFood;
     final again = passing && onRetry != null
         ? (
             icon: AppIcons.repeat,
@@ -186,14 +196,17 @@ class AiFailure extends StatelessWidget {
         AiErrorKind.noSpeech => l.failedSpeech,
         _ => l.failedOther,
       },
-      text: own ? l.appFailed : l.aiError(e, provider),
+      text: l.again(tries, own ? l.appFailed : l.aiError(e, provider)),
       detail: own || e.kind == AiErrorKind.network ? null : e.detail,
       steps: [
         if (setup)
           (
             icon: AppIcons.settings,
             label: l.openAiSettings,
-            onTap: () => context.push('/ai'),
+            onTap: () async {
+              await context.push('/ai');
+              onSettled();
+            },
           ),
         if (silent) ?again,
         ?instead,

@@ -203,6 +203,9 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   /// The barcode that was looked up last.
   String? _seen;
 
+  /// How many times in a row this barcode, and the camera, failed.
+  int _tries = 0, _cameraTries = 1;
+
   @override
   void dispose() {
     _code.dispose();
@@ -236,7 +239,9 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
         _found = null;
       });
     }
-    FocusScope.of(context).unfocus();
+    // Not the scope, which would bring the keyboard back after the sheet.
+    _field.unfocus();
+    if (code != _seen) _tries = 0;
     setState(() {
       _busy = true;
       _problem = null;
@@ -258,6 +263,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
       _busy = false;
       _found = food;
       _problem = problem;
+      _tries = problem == null ? 0 : _tries + 1;
     });
     try {
       food == null ? showTop(context) : await _portion(food);
@@ -281,27 +287,39 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   }
 
   Future<void> _addOwn() async {
+    final code = _seen!;
+    // The page may show another barcode by the time the food is saved.
+    Future<void> use(Food f) async {
+      if (!mounted) return;
+      if (_code.text == code) {
+        setState(() {
+          _found = f;
+          _problem = null;
+        });
+      }
+      await _portion(f);
+    }
+
     final f = await context.push<Food>(
       '/food/new',
-      extra: FoodSeed(
-        id: labelFoodId(_seen!),
-        name: _problem?.name,
-        onLate: (f) => mounted ? _portion(f) : null,
-      ),
+      extra: FoodSeed(id: labelFoodId(code), name: _problem?.name, onLate: use),
     );
-    if (f == null || !mounted) return;
-    setState(() {
-      _found = f;
-      _problem = null;
-    });
-    await _portion(f);
+    if (f != null) await use(f);
   }
 
   Future<void> _turnOn() async {
     await ref
         .read(settingsProvider.notifier)
         .change((s) => s.copyWith(barcodeLookup: true));
+    _tries = 0;
     if (mounted) await _find();
+  }
+
+  Future<void> _reopenCamera() async {
+    await _scanner.start();
+    if (!mounted) return;
+    final failed = _scanner.value.status == zxing.ScannerStatus.error;
+    setState(() => _cameraTries = failed ? _cameraTries + 1 : 1);
   }
 
   @override
@@ -309,6 +327,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
     final l = context.l, problem = _problem?.problem, found = _found;
     final size = MediaQuery.sizeOf(context);
     final told = found != null || problem != null;
+    final online = ref.watch(settingsProvider.select((s) => s.barcodeLookup));
     final low =
         size.height < 700 ||
         size.width > 500 ||
@@ -416,6 +435,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
             onChanged: (_) => setState(() {
               _problem = null;
               _found = null;
+              _tries = 0;
             }),
             onEditingComplete: () =>
                 _code.text.isEmpty ? _field.unfocus() : _find(),
@@ -431,7 +451,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
           ),
         const SizedBox(height: Gap.x18),
         Text(
-          l.barcodePrivacy,
+          online ? l.barcodePrivacy : l.barcodeStays,
           textAlign: TextAlign.center,
           style: context.text.bodySmall,
         ),
@@ -444,13 +464,13 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
     final denied = error is zxing.CameraPermissionException;
     return ProblemCard(
       title: denied ? l.noCamera : l.cameraClosed,
-      text: denied ? l.scannerDenied : l.scannerFailed,
+      text: l.again(_cameraTries, denied ? l.scannerDenied : l.scannerFailed),
       steps: [
         if (denied) phoneSettingsStep(context),
         (
           icon: AppIcons.camera,
           label: l.tryAgain,
-          onTap: () => unawaited(_scanner.start()),
+          onTap: () => unawaited(_reopenCamera()),
         ),
       ],
     );
@@ -473,12 +493,12 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
       LookupProblem.offline => ProblemCard(
         icon: AppIcons.offline,
         title: l.failedNetwork,
-        text: l.barcodeOffline,
+        text: l.again(_tries, l.barcodeOffline),
         steps: [again, own],
       ),
       LookupProblem.unavailable => ProblemCard(
         title: l.failedOther,
-        text: l.barcodeUnavailable,
+        text: l.again(_tries, l.barcodeUnavailable),
         steps: [again, own],
       ),
       LookupProblem.off => ProblemCard(

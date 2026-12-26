@@ -6,9 +6,11 @@ import 'dart:io';
 import 'package:ai_core/ai_core.dart';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
+import 'package:calolens/core/icons.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/food/barcode.dart';
+import 'package:calolens/features/log/draft.dart';
 import 'package:calolens/features/quick_match/quick_match.dart';
 import 'package:calolens/main.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +36,17 @@ Future<void> settle(WidgetTester t, {int quietFor = 4}) async {
   }
 }
 
+/// Waits for database work started inside the test's fake clock.
+Future<T> finish<T>(WidgetTester t, Future<T> work) async {
+  var done = false;
+  work.whenComplete(() => done = true).ignore();
+  for (var i = 0; i < 100 && !done; i++) {
+    await settle(t);
+  }
+  expect(done, isTrue);
+  return work;
+}
+
 Future<void> until(WidgetTester t, Finder f) async {
   for (var i = 0; i < 100 && f.evaluate().isEmpty; i++) {
     await settle(t);
@@ -49,6 +62,7 @@ class FakeMic extends RecordPlatform {
   final bool allowed;
   Completer<void>? opening;
   int starts = 0;
+  int thrownAway = 0;
   bool loses = false;
 
   @override
@@ -72,7 +86,7 @@ class FakeMic extends RecordPlatform {
   @override
   Future<String?> stop(String recorderId) async => loses ? null : file.path;
   @override
-  Future<void> cancel(String recorderId) async {}
+  Future<void> cancel(String recorderId) async => thrownAway++;
   @override
   Future<void> dispose(String recorderId) async {}
   @override
@@ -91,10 +105,19 @@ class FakeMic extends RecordPlatform {
 
 /// Hears [words], and fails to find foods.
 class FakeProvider implements AiProvider, Transcriber {
-  FakeProvider({this.words, this.photo});
+  FakeProvider({
+    this.words,
+    this.photo,
+    this.deaf = AiErrorKind.noSpeech,
+    this.fails = AiErrorKind.network,
+  });
 
   final String? words;
   final MealItems? photo;
+
+  /// Why it hears no words, and finds no food.
+  final AiErrorKind deaf, fails;
+  int recordings = 0;
 
   @override
   String get id => 'sarvam';
@@ -108,13 +131,16 @@ class FakeProvider implements AiProvider, Transcriber {
     _ => super.noSuchMethod(i),
   };
 
-  Future<AiResult<String>> _hear() async => words == null
-      ? throw const AiException(AiErrorKind.noSpeech)
-      : AiResult(words!, const AiUsage(model: 'x', latency: Duration.zero));
+  Future<AiResult<String>> _hear() async {
+    recordings++;
+    return words == null
+        ? throw AiException(deaf)
+        : AiResult(words!, const AiUsage(model: 'x', latency: Duration.zero));
+  }
+
   Future<AiResult<MealItems>> _see() async =>
       AiResult(photo!, const AiUsage(model: 'x', latency: Duration.zero));
-  Future<AiResult<MealItems>> _fail() async =>
-      throw const AiException(AiErrorKind.network);
+  Future<AiResult<MealItems>> _fail() async => throw AiException(fails);
 }
 
 class FakePicker extends ImagePickerPlatform {
@@ -232,18 +258,33 @@ void main() {
   Future<void> stop(WidgetTester t) async {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 1));
-    for (final close in [db.close(), pack.close()]) {
-      var done = false;
-      close.whenComplete(() => done = true).ignore();
-      for (var i = 0; i < 100 && !done; i++) {
-        await settle(t);
-      }
-      expect(done, isTrue);
-    }
+    await finish(t, db.close());
+    await finish(t, pack.close());
   }
 
   String words(WidgetTester t) =>
       t.widget<TextField>(find.byType(TextField)).controller!.text;
+
+  /// To the background, or back to the front.
+  void show(WidgetTester t, {required bool front}) {
+    const way = [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ];
+    for (final s
+        in front ? [...way.reversed.skip(1), AppLifecycleState.resumed] : way) {
+      t.binding.handleAppLifecycleStateChanged(s);
+    }
+  }
+
+  Future<void> openSettingsAndBack(WidgetTester t) async {
+    await t.tap(find.text('Open AI settings'));
+    await settle(t);
+    expect(find.text('Open AI settings'), findsNothing);
+    await t.binding.handlePopRoute();
+    await settle(t);
+  }
 
   group('speaking', () {
     late FakeMic mic;
@@ -347,6 +388,112 @@ void main() {
       expect(find.text('Tap and talk'), findsOneWidget);
       await stop(t);
     });
+
+    testWidgets('goes on after a visit to the AI settings', (t) async {
+      await open(t, '/speak', ai: FakeProvider(deaf: AiErrorKind.auth));
+      await speak(t, 'Tap and talk');
+      expect(find.text('The key does not work'), findsOneWidget);
+      expect(find.text('Speak again'), findsOneWidget);
+      await openSettingsAndBack(t);
+      expect(find.text('The key does not work'), findsNothing);
+      expect(find.text('Tap and talk'), findsOneWidget);
+      await stop(t);
+    });
+
+    testWidgets('is offered again when the provider declines', (t) async {
+      await open(t, '/speak', ai: FakeProvider(deaf: AiErrorKind.refused));
+      await speak(t, 'Tap and talk');
+      expect(find.text('Speak again'), findsOneWidget);
+      await stop(t);
+    });
+
+    testWidgets('counts the same failure, and starts over with new words', (
+      t,
+    ) async {
+      await open(t, '/speak', ai: FakeProvider());
+      final tried = find.textContaining('Tried ');
+      await speak(t, 'Tap and talk');
+      expect(tried, findsNothing);
+      await speak(t, 'Speak again');
+      expect(find.textContaining('Tried 2 times. Hold'), findsOneWidget);
+
+      await t.enterText(find.byType(TextField), '2 idli');
+      await t.pump();
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('No connection'));
+      expect(tried, findsNothing);
+      await t.tap(find.text('Try again'));
+      await until(t, find.textContaining('Tried 2 times. Could not reach'));
+      await t.tap(find.text('Try again'));
+      await until(t, find.textContaining('Tried 3 times.'));
+      await stop(t);
+    });
+
+    testWidgets('ends when the app is left, and nothing is sent', (t) async {
+      final ai = FakeProvider(words: '2 idli');
+      await open(t, '/speak', ai: ai);
+      await t.tap(find.text('Tap and talk'));
+      await until(t, find.text('Done'));
+      show(t, front: false);
+      await t.pump(const Duration(seconds: 40));
+      show(t, front: true);
+      await until(t, find.text('The recording stopped'));
+      expect(mic.thrownAway, 1);
+      expect(ai.recordings, 0);
+
+      // Also when the microphone only answers after that.
+      mic.opening = Completer();
+      await t.tap(find.text('Speak again'));
+      await t.pump();
+      show(t, front: false);
+      mic.opening!.complete();
+      await settle(t);
+      show(t, front: true);
+      await until(t, find.text('The recording stopped'));
+      expect(mic.starts, 1);
+      await stop(t);
+    });
+
+    testWidgets('matched on the phone still says what was sent', (t) async {
+      await open(t, '/speak', ai: FakeProvider());
+      await t.enterText(find.byType(TextField), '2 idli');
+      await t.pump();
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('Match on this phone'));
+      await t.tap(find.text('Match on this phone'));
+      await until(t, find.text('Sent to Sarvam AI with your key'));
+      expect(find.text('Worked out on this phone'), findsNothing);
+      await stop(t);
+    });
+
+    testWidgets('leaves words that undo brings back', (t) async {
+      await open(t, '/speak?slot=dinner');
+      await t.tap(find.text('Dal and 2 roti'));
+      await t.pump();
+      await t.binding.handlePopRoute();
+      await settle(t);
+      // An example is not worth a message.
+      expect(find.text('Meal not saved'), findsNothing);
+
+      unawaited(
+        GoRouter.of(t.element(find.byType(Scaffold).last))
+            .push<void>('/speak?slot=dinner'),
+      );
+      await settle(t);
+      await t.enterText(find.byType(TextField), '2 idli');
+      await t.pump();
+      await t.binding.handlePopRoute();
+      await until(t, find.text('Meal not saved'));
+      await t.tap(find.text('Undo'));
+      await settle(t);
+      expect(words(t), '2 idli');
+
+      // A meal that goes on to the review is not lost.
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('Worked out on this phone'));
+      expect(find.text('Meal not saved'), findsNothing);
+      await stop(t);
+    });
   });
 
   group('a photo', () {
@@ -430,6 +577,71 @@ void main() {
       await until(t, find.text('Which one is it?'));
       expect(find.text('None of these? Search'), findsOneWidget);
       expect(find.textContaining('The photo goes to'), findsNothing);
+      await stop(t);
+    });
+
+    testWidgets('can be sent again after a visit to the AI settings', (
+      t,
+    ) async {
+      ImagePickerPlatform.instance = FakePicker(() async => photo);
+      await open(t, '/photo', ai: FakeProvider(fails: AiErrorKind.auth));
+      await t.tap(find.text('Camera'));
+      await until(t, find.text('Find foods'));
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('The key does not work'));
+      expect(find.textContaining('Tried '), findsNothing);
+      await t.tap(find.text('Try again'));
+      await until(t, find.textContaining('Tried 2 times.'));
+      await openSettingsAndBack(t);
+      expect(find.text('The key does not work'), findsNothing);
+      expect(find.text('Find foods'), findsOneWidget);
+
+      // A new photo is a new start.
+      await t.tap(find.byIcon(AppIcons.camera));
+      await settle(t);
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('The key does not work'));
+      expect(find.textContaining('Tried '), findsNothing);
+      await stop(t);
+    });
+
+    testWidgets('that was sent is told after a search too', (t) async {
+      ImagePickerPlatform.instance = FakePicker(() async => photo);
+      await open(t, '/photo', ai: FakeProvider(fails: AiErrorKind.payment));
+      await t.tap(find.text('Camera'));
+      await until(t, find.text('Find foods'));
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('Out of credit'));
+      await t.tap(find.text('Search foods'));
+      await settle(t);
+      final food = (await finish(
+        t,
+        ProviderScope.containerOf(t.element(find.byType(CaloLensApp)))
+            .read(foodsProvider)
+            .search('idli'),
+      )).first.food;
+      GoRouter.of(t.element(find.byType(Scaffold).last))
+          .pop([DraftItem.pick(food, food.defaultPortion, Origin.search)]);
+      await until(t, find.text('Sent to Sarvam AI with your key'));
+      expect(find.text('Worked out on this phone'), findsNothing);
+      await stop(t);
+    });
+
+    testWidgets('is asked for by a card that says what a tap does', (t) async {
+      final semantics = t.ensureSemantics();
+      final picker = FakePicker(() async => null);
+      ImagePickerPlatform.instance = picker;
+      await open(t, '/photo');
+      expect(
+        t.getSemantics(find.text('Fit the whole plate in')),
+        isSemantics(
+          label: 'Fit the whole plate in\nFrom slightly above, in good light.',
+          isButton: true,
+          hasTapAction: true,
+          onTapHint: 'Take a new photo',
+        ),
+      );
+      semantics.dispose();
       await stop(t);
     });
   });
@@ -535,6 +747,84 @@ void main() {
       await t.enterText(find.byType(TextField), '');
       scan(t);
       await until(t, find.byType(BottomSheet));
+      await stop(t);
+    });
+
+    testWidgets('typed by hand leaves the keyboard closed after its sheet', (
+      t,
+    ) async {
+      final look = FakeLookup(const LookupException(LookupProblem.offline));
+      await open(
+        t,
+        '/barcode',
+        overrides: [productLookupProvider.overrideWithValue(look)],
+      );
+      await t.enterText(find.byType(TextField), code);
+      await t.testTextInput.receiveAction(TextInputAction.search);
+      await until(t, find.text('No connection'));
+      expect(find.textContaining('Tried '), findsNothing);
+      await t.tap(find.text('Try again'));
+      await until(t, find.textContaining('Tried 2 times. Check'));
+
+      // Another number is a new start.
+      await t.enterText(find.byType(TextField), '89010588');
+      await t.testTextInput.receiveAction(TextInputAction.search);
+      await settle(t);
+      expect(find.text('No connection'), findsOneWidget);
+      expect(find.textContaining('Tried '), findsNothing);
+
+      look.answer = (await finish(
+        t,
+        ProviderScope.containerOf(t.element(find.byType(CaloLensApp)))
+            .read(foodsProvider)
+            .search('idli'),
+      )).first.food;
+      await t.enterText(find.byType(TextField), code);
+      await t.testTextInput.receiveAction(TextInputAction.search);
+      await until(t, find.byType(BottomSheet));
+      await t.tapAt(const Offset(20, 20));
+      await settle(t);
+      await until(t, find.text('Found. Tap to choose the amount.'));
+      expect(
+        t.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus,
+        isFalse,
+      );
+      await stop(t);
+    });
+
+    testWidgets('without a camera counts the tries', (t) async {
+      await open(t, '/barcode');
+      expect(find.text('The camera did not open'), findsOneWidget);
+      expect(find.textContaining('Tried '), findsNothing);
+      await t.tap(find.text('Try again'));
+      await until(t, find.textContaining('Tried 2 times.'));
+      await stop(t);
+    });
+
+    testWidgets('is found on the page when undo saved its food', (t) async {
+      await open(t, '/barcode');
+      // Online lookup is off here.
+      expect(
+        find.text('Looked up on this phone. Nothing is sent.'),
+        findsOneWidget,
+      );
+      await t.enterText(find.byType(TextField), code);
+      await t.testTextInput.receiveAction(TextInputAction.search);
+      await until(t, find.text('Add from the label'));
+      await t.tap(find.text('Add from the label'));
+      await settle(t);
+      await t.enterText(find.widgetWithText(TextField, 'Food name'), 'Bhujia');
+      await t.enterText(find.byType(TextField).at(1), '500');
+      await settle(t);
+      await t.binding.handlePopRoute();
+      await until(t, find.text('Food not saved'));
+      await t.tap(find.text('Undo'));
+      await settle(t);
+      await t.tap(find.text('Save food'));
+      await until(t, find.byType(BottomSheet));
+      await t.tapAt(const Offset(20, 20));
+      await until(t, find.text('Found. Tap to choose the amount.'));
+      expect(find.text('Add from the label'), findsNothing);
       await stop(t);
     });
   });

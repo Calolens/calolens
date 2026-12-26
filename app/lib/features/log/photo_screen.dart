@@ -65,6 +65,13 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   _Trouble? _trouble;
   List<Food>? _suggestions;
 
+  /// The provider that was asked about this photo.
+  String? _sentTo;
+
+  /// What failed last, and how many times in a row.
+  Object? _failing;
+  int _tries = 0;
+
   bool get _busy => _work != null;
 
   @override
@@ -95,6 +102,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     _trouble = null;
   }
 
+  void _count(Object? action) {
+    _tries = action != null && action == _failing ? _tries + 1 : 1;
+    _failing = action;
+  }
+
   Future<void> _pick(ImageSource source) async {
     if (_picking) return;
     _picking = true;
@@ -114,15 +126,18 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             : e is PlatformException && e.code == 'camera_access_denied'
             ? _Trouble.cameraDenied
             : _Trouble.camera,
+        source,
       );
     } finally {
       _picking = false;
     }
   }
 
-  void _tell(_Trouble trouble) {
+  /// Counts the failures of an [action] that can be tried again.
+  void _tell(_Trouble trouble, [Object? action]) {
     if (!mounted) return;
     setState(() {
+      _count(action);
       _work = null;
       _trouble = trouble;
     });
@@ -149,6 +164,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       _work = null;
       _photo = ready;
       _suggestions = null;
+      _sentTo = null;
+      _failing = null;
     });
     // Free and private on this phone, so it needs no question.
     if (ref.read(activeAiProvider).value == null) _suggestNow();
@@ -170,7 +187,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     try {
       found = await ref.read(suggestFoodsProvider)(model, _photo!);
     } on Object {
-      return _tell(_Trouble.quickMatch);
+      return _tell(_Trouble.quickMatch, _Work.matching);
     }
     if (found.isEmpty) return _tell(_Trouble.noMatch);
     if (!mounted) return;
@@ -204,15 +221,18 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
         loggedAt: empty.loggedAt,
         slot: empty.slot,
         photo: _photo,
+        sentTo: _sentTo,
         items: items,
       ),
     );
   }
 
   Future<void> _analyse(ActiveAi ai) async {
-    FocusScope.of(context).unfocus();
+    // Not the scope, which would bring the keyboard back later.
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _work = _Work.asking;
+      _sentTo = ai.name;
       _suggestions = null;
       _clearProblems();
     });
@@ -235,6 +255,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
         setState(() {
           _work = null;
           _error = e;
+          _count(_Work.asking);
         });
         showTop(context);
       }
@@ -344,14 +365,21 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             TextField(
               controller: _note,
               readOnly: _busy,
+              minLines: 1,
+              maxLines: 3,
               maxLength: 200,
+              textInputAction: TextInputAction.done,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 labelText: l.noteOptional,
                 hintText: l.noteHint,
+                hintMaxLines: 3,
                 counterText: '',
               ),
-              onChanged: (_) => setState(_clearProblems),
+              onChanged: (_) => setState(() {
+                _clearProblems();
+                _failing = null;
+              }),
             ),
             if (quick is QuickMatchReady && problem == null && !_busy) ...[
               const SizedBox(height: Gap.x13),
@@ -441,6 +469,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       return AiFailure(
         error: error,
         provider: ai?.name ?? '',
+        tries: _tries,
+        onSettled: () => mounted ? setState(_clearProblems) : null,
         instead: quick is QuickMatchReady
             ? (icon: AppIcons.phone, label: l.quickMatchUse, onTap: _suggestNow)
             : (
@@ -462,7 +492,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     };
     return title == null
         ? null
-        : ProblemCard(title: title, text: text, steps: steps);
+        : ProblemCard(title: title, text: l.again(_tries, text), steps: steps);
   }
 }
 
@@ -489,35 +519,38 @@ class _Frame extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l, photo = this.photo;
     if (photo == null) {
-      return Semantics(
-        button: true,
-        child: PaperCard(
-          onTap: onCamera,
-          child: Column(
-            children: [
-              const _Plate(),
-              const SizedBox(height: Gap.x18),
-              Semantics(
-                liveRegion: doing != null,
-                child: Text(
-                  doing ?? l.photoTipTitle,
-                  textAlign: TextAlign.center,
-                  style: context.text.headlineSmall,
+      return MergeSemantics(
+        child: Semantics(
+          button: onCamera != null,
+          onTapHint: onCamera == null ? null : l.newPhoto,
+          child: PaperCard(
+            onTap: onCamera,
+            child: Column(
+              children: [
+                const _Plate(),
+                const SizedBox(height: Gap.x18),
+                Semantics(
+                  liveRegion: doing != null,
+                  child: Text(
+                    doing ?? l.photoTipTitle,
+                    textAlign: TextAlign.center,
+                    style: context.text.headlineSmall,
+                  ),
                 ),
-              ),
-              SizedBox(height: doing == null ? Gap.x4 : Gap.x9),
-              if (doing == null)
-                Text(
-                  l.photoTips,
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMedium?.copyWith(color: Hue.ash),
-                )
-              else
-                const SizedBox.square(
-                  dimension: 21,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-            ],
+                SizedBox(height: doing == null ? Gap.x4 : Gap.x9),
+                if (doing == null)
+                  Text(
+                    l.photoTips,
+                    textAlign: TextAlign.center,
+                    style: context.text.bodyMedium?.copyWith(color: Hue.ash),
+                  )
+                else
+                  const SizedBox.square(
+                    dimension: 21,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+              ],
+            ),
           ),
         ),
       );
