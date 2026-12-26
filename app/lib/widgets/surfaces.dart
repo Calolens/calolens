@@ -204,27 +204,37 @@ class PlusMark extends StatelessWidget {
 
 /// The mark of the app: three overlapping dots.
 class ConfettiDots extends StatelessWidget {
-  const ConfettiDots({super.key, this.size = 14});
+  const ConfettiDots({super.key, this.size = 14, this.place});
 
   final double size;
+
+  /// From one dot to the next, in sizes.
+  static const step = 0.65;
+
+  /// How far a dot is from its place, while it moves.
+  final Offset Function(int dot)? place;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SizedBox(
-      width: size * 2.3,
+      width: size * (1 + 2 * step),
       height: size,
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
           for (final (i, c) in [Hue.pink, Hue.yellow, Hue.blue].indexed)
             Positioned(
-              left: i * size * 0.65,
-              child: Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(
-                  color: c,
-                  shape: BoxShape.circle,
-                  border: const Border.fromBorderSide(hairline),
+              left: i * size * step,
+              child: Transform.translate(
+                offset: place?.call(i) ?? Offset.zero,
+                child: Container(
+                  width: size,
+                  height: size,
+                  decoration: BoxDecoration(
+                    color: c,
+                    shape: BoxShape.circle,
+                    border: const Border.fromBorderSide(hairline),
+                  ),
                 ),
               ),
             ),

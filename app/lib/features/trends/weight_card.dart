@@ -13,6 +13,7 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import 'charts.dart';
@@ -134,9 +135,16 @@ class _WeightCardState extends ConsumerState<WeightCard> {
                       children: [
                         FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(
-                            l.kg(shown.weightKg.toStringAsFixed(1)),
-                            style: context.text.headlineLarge,
+                          child: Row(
+                            spacing: Gap.x9,
+                            children: [
+                              if (!context.largeText)
+                                const Icon(AppIcons.scales, size: 26),
+                              Text(
+                                l.kg(shown.weightKg.toStringAsFixed(1)),
+                                style: context.text.headlineLarge,
+                              ),
+                            ],
                           ),
                         ),
                         Text(
@@ -194,7 +202,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
             OutlinedButton(
               style: smallPill,
               onPressed: () => setState(() => _open = true),
-              child: Text(l.weightChangeToday, textAlign: TextAlign.center),
+              child: PillLabel(AppIcons.edit, l.weightChangeToday),
             ),
         ],
       ),

@@ -251,7 +251,19 @@ A photo and a barcode are framed by four thin carbon corners on a white card wit
 
 **Role:** While the app opens the diary, and when that fails
 
-A quick start shows nothing. After 400ms the confetti dots with the name CaloLens stand in the centre, and below them what the app is doing in Ash Gray. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
+Every fresh start plays the opening once, in about 1.2 seconds, while the diary loads behind it. The pink, yellow and blue dots drop from above and bounce into the logo, and the name CaloLens comes out beside them (700ms). Then the name goes back in, the dots gather in the centre and open as the pink, yellow and blue rings of a lens, with carbon lines between them, and the first page shows through the hole (520ms). Coming back to an app that is still open plays nothing.
+
+When the diary takes longer, the dots hop one after the other until it is ready, and after 400ms the page says "Opening your diary" in Ash Gray. The lens opens only once the first page is there, so nothing jumps. The page can be touched as soon as the lens opens. When the phone asks for less motion there is no opening: the page comes at once, or the still logo with the same words after 400ms. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
+
+### Meal Photos
+
+**Role:** Looking back at what was eaten
+
+- **In the diary.** A meal with a photo shows it at the start of its row, 42px with 9px corners, in place of the icon. The other rows of that day keep the same width free, so that the names stay in line. Opened, the photo stands on top of the foods, 149px high. A tap shows it in full
+- **Meal photos page.** Photos by day, the newest first, in lines that are always full: one photo takes the whole width, more stand two or three in a line, with 7px between them, 17.5px corners and a 1px border. A small white tag in the corner carries the calories. With large text at most two stand in a line. The page opens from a Round Button on the diary and on the camera page once there is a photo, from Settings, and from the page after saving
+- **One photo.** The whole photo is never cut. Below it are the time, the calories, the foods and the three nutrient glasses. A swipe shows the next one. Delete takes only the photo, not the meal, and can be undone. Deleting all of them cannot, so it asks
+- **Nothing yet.** Three paper cards in the confetti colours, and the one step that is missing: take a photo, or switch keeping them on
+- **Private.** The page says that the photos are only on this phone and not in the backup. With "Hide numbers" no calories are shown
 
 ### Celebration
 
@@ -323,7 +335,7 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border, and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 
@@ -332,6 +344,7 @@ Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the conf
 - **Nutrients.** Calories are a flame, protein a dumbbell, carbs an ear of grain, fat a drop and fibre a leaf. The same sign everywhere, and never for something else on the same page. Where the three stand in one line, as in the portion sheet, each icon sits on a 26px circle in its confetti colour with a 1px carbon border
 - **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. The sign is only a help to the eye and never changes a number
 - **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In the list of providers each sits on a 42px white circle with a 1px carbon border, and the one in use carries a small check
+- **Weight.** The scales stand before the weight in Trends, as they do where it is typed in. Charts carry no icons: their bars and lines are the picture
 - **Not too many.** One icon in a row, before the words. No icon on running text, on headings of a section or on choices inside Segments and chips. With large text, and in narrow rows on a phone under 350px (`context.wide`), the icon goes before a word breaks
 
 ## Layout
@@ -348,7 +361,7 @@ The look is loud, the behaviour is calm.
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
-- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
+- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Only the opening takes longer, and only once. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference

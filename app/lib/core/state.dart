@@ -116,6 +116,12 @@ final dayMealsProvider = StreamProvider.autoDispose
     .family<List<Meal>, DateTime>(
       (ref, day) => ref.watch(diaryProvider).watchDay(day),
     );
+final photosProvider = StreamProvider.autoDispose<List<Meal>>(
+  (ref) => ref.watch(diaryProvider).watchPhotos(),
+);
+final hasPhotosProvider = StreamProvider.autoDispose<bool>(
+  (ref) => ref.watch(diaryProvider).watchHasPhotos(),
+);
 final goalProvider = StreamProvider.autoDispose.family<GoalRow?, DateTime>(
   (ref, day) => ref.watch(diaryProvider).watchGoal(day),
 );

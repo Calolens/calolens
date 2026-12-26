@@ -1642,7 +1642,7 @@ abstract class AppLocalizations {
   /// No description provided for @keepPhotosNote.
   ///
   /// In en, this message translates to:
-  /// **'Otherwise they are deleted after logging'**
+  /// **'Only on this phone. You can delete each one.'**
   String get keepPhotosNote;
 
   /// No description provided for @barcodeLookup.
@@ -4050,6 +4050,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setup not saved'**
   String get setupLeft;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal photos'**
+  String get photosTitle;
+
+  /// No description provided for @photosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All the meals you took a photo of'**
+  String get photosNote;
+
+  /// No description provided for @photosEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet'**
+  String get photosEmpty;
+
+  /// No description provided for @photosEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a meal with a photo, and you can look back at it here.'**
+  String get photosEmptyBody;
+
+  /// No description provided for @photosOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are not kept'**
+  String get photosOff;
+
+  /// No description provided for @photosOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch it on, and the photo of each meal you log stays on this phone.'**
+  String get photosOffBody;
+
+  /// No description provided for @photosFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos could not be read.'**
+  String get photosFailed;
+
+  /// No description provided for @photosWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos are only on this phone. The backup file does not have them.'**
+  String get photosWhere;
+
+  /// No description provided for @photosDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all photos'**
+  String get photosDeleteAll;
+
+  /// No description provided for @photosDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all meal photos?'**
+  String get photosDeleteAllTitle;
+
+  /// No description provided for @photosDeleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meals and their calories stay. The photos cannot be brought back.'**
+  String get photosDeleteAllBody;
+
+  /// No description provided for @photosDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'All photos deleted'**
+  String get photosDeleted;
+
+  /// No description provided for @photosNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos were not deleted. Try again.'**
+  String get photosNotDeleted;
+
+  /// No description provided for @photoDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get photoDelete;
+
+  /// No description provided for @photoDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo deleted'**
+  String get photoDeleted;
+
+  /// No description provided for @photoNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo was not deleted. Try again.'**
+  String get photoNotDeleted;
+
+  /// No description provided for @photoKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved'**
+  String get photoKept;
+
+  /// No description provided for @photoKeptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'See all your meal photos'**
+  String get photoKeptNote;
+
+  /// No description provided for @photoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal photo, open it'**
+  String get photoOpen;
+
+  /// No description provided for @photoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n} of {count}'**
+  String photoOf(int n, int count);
 }
 
 class _AppLocalizationsDelegate

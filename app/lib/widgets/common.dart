@@ -665,25 +665,36 @@ class _MessageActionState extends State<SnackBarAction> {
   );
 }
 
-void showMessage(BuildContext context, String text, {MessageAction? action}) {
+///
+/// [onGone] is called when the message leaves without its action.
+void showMessage(
+  BuildContext context,
+  String text, {
+  MessageAction? action,
+  VoidCallback? onGone,
+}) {
   PageMessages._fresh = true;
   WidgetsBinding.instance.addPostFrameCallback(
     (_) => PageMessages._fresh = false,
   );
-  ScaffoldMessenger.of(context)
-    // Also those that wait: only the last message counts.
-    ..clearSnackBars()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(text),
-        action: action,
-        // The button stays beside the text at every text size.
-        actionOverflowThreshold: 1,
-        persist: action != null && MediaQuery.accessibleNavigationOf(context),
-        // Longer when there is something to decide.
-        duration: Duration(seconds: action == null ? 4 : 7),
-      ),
-    );
+  // Also those that wait: only the last message counts.
+  final messages = ScaffoldMessenger.of(context)..clearSnackBars();
+  final shown = messages.showSnackBar(
+    SnackBar(
+      content: Text(text),
+      action: action,
+      // The button stays beside the text at every text size.
+      actionOverflowThreshold: 1,
+      persist: action != null && MediaQuery.accessibleNavigationOf(context),
+      // Longer when there is something to decide.
+      duration: Duration(seconds: action == null ? 4 : 7),
+    ),
+  );
+  if (onGone != null) {
+    shown.closed.then((why) {
+      if (why != SnackBarClosedReason.action) onGone();
+    }).ignore();
+  }
 }
 
 void hideMessage(BuildContext context) =>

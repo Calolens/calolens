@@ -1003,7 +1003,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepPhotos => 'Keep meal photos';
 
   @override
-  String get keepPhotosNote => 'Otherwise they are deleted after logging';
+  String get keepPhotosNote => 'Only on this phone. You can delete each one.';
 
   @override
   String get barcodeLookup => 'Look up barcodes online';
@@ -2554,4 +2554,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLeft => 'Setup not saved';
+
+  @override
+  String get photosTitle => 'Meal photos';
+
+  @override
+  String get photosNote => 'All the meals you took a photo of';
+
+  @override
+  String get photosEmpty => 'No photos yet';
+
+  @override
+  String get photosEmptyBody =>
+      'Log a meal with a photo, and you can look back at it here.';
+
+  @override
+  String get photosOff => 'Photos are not kept';
+
+  @override
+  String get photosOffBody =>
+      'Switch it on, and the photo of each meal you log stays on this phone.';
+
+  @override
+  String get photosFailed => 'Your photos could not be read.';
+
+  @override
+  String get photosWhere =>
+      'Your photos are only on this phone. The backup file does not have them.';
+
+  @override
+  String get photosDeleteAll => 'Delete all photos';
+
+  @override
+  String get photosDeleteAllTitle => 'Delete all meal photos?';
+
+  @override
+  String get photosDeleteAllBody =>
+      'Your meals and their calories stay. The photos cannot be brought back.';
+
+  @override
+  String get photosDeleted => 'All photos deleted';
+
+  @override
+  String get photosNotDeleted => 'The photos were not deleted. Try again.';
+
+  @override
+  String get photoDelete => 'Delete photo';
+
+  @override
+  String get photoDeleted => 'Photo deleted';
+
+  @override
+  String get photoNotDeleted => 'The photo was not deleted. Try again.';
+
+  @override
+  String get photoKept => 'Photo saved';
+
+  @override
+  String get photoKeptNote => 'See all your meal photos';
+
+  @override
+  String get photoOpen => 'Your meal photo, open it';
+
+  @override
+  String photoOf(int n, int count) {
+    return 'Photo $n of $count';
+  }
 }

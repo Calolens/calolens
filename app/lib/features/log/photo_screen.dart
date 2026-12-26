@@ -338,6 +338,14 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
       child: AppPage(
         title: l.photoTitle,
+        actions: [
+          if (ref.watch(hasPhotosProvider).value ?? false)
+            CircleButton(
+              icon: AppIcons.gallery,
+              label: l.photosTitle,
+              onTap: _busy ? null : () => context.push('/photos'),
+            ),
+        ],
         note: found.isNotEmpty
             ? null
             : ai != null

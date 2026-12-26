@@ -173,6 +173,7 @@ class SettingsScreen extends ConsumerWidget {
                 value: s.keepPhotos,
                 set: (s, v) => s.copyWith(keepPhotos: v),
               ),
+              link(AppIcons.gallery, l.photosTitle, '/photos', l.photosNote),
               toggle(
                 AppIcons.barcode,
                 l.barcodeLookup,

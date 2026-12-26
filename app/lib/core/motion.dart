@@ -15,6 +15,18 @@ abstract final class Motion {
   /// A number counts or a bar fills.
   static const count = Duration(milliseconds: 600);
 
+  /// The start: the dots land and the name comes out.
+  static const enter = Duration(milliseconds: 700);
+
+  /// The start: the dots gather, open as a lens and show the app.
+  static const lens = Duration(milliseconds: 520);
+
+  /// The start: one round of hops while the diary opens.
+  static const hop = Duration(milliseconds: 900);
+
+  /// How long a wait may be before the app says what it is doing.
+  static const patience = Duration(milliseconds: 400);
+
   static const curve = Curves.easeOutCubic;
 
   /// No time at all when the phone asks for less motion.

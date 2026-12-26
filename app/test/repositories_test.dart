@@ -262,6 +262,44 @@ void main() {
         expect(f.existsSync(), isTrue);
       });
 
+      test('come newest first, and one can go and come back', () async {
+        final old = photo('m1.jpg'), now = photo('m2.jpg');
+        final a = withPhoto('m1', old), b = withPhoto('m2', now);
+        final later = b.row.loggedAt.add(const Duration(hours: 1));
+        await diary.save(a);
+        await diary.save(Meal(b.row.copyWith(loggedAt: later), b.entries));
+        await diary.save(meal('m3', day, [('a', 100)]));
+        Future<List<String>> shown() async => [
+          for (final m in await diary.watchPhotos().first) m.row.id,
+        ];
+        expect(await shown(), ['m2', 'm1']);
+        expect(photoFile(app, b.row.photoPath!).path, now.path);
+
+        await diary.setPhoto('m2', null);
+        expect(await shown(), ['m1']);
+        expect((await diary.meal('m2'))!.entries, hasLength(1));
+        await diary.setPhoto('m2', b.row.photoPath);
+        expect(await shown(), ['m2', 'm1']);
+        expect(await diary.watchHasPhotos().first, isTrue);
+
+        await diary.deletePhotos(photosIn(app));
+        expect(await shown(), isEmpty);
+        expect(await diary.watchHasPhotos().first, isFalse);
+        expect(photosIn(app).existsSync(), isFalse);
+        expect((await diary.meal('m1'))!.entries, hasLength(1));
+      });
+
+      test('are kept unless that was switched off', () async {
+        // Written by every version before 0.5.0, chosen or not.
+        await db
+            .into(db.settings)
+            .insert(SettingsCompanion.insert(key: 'keep_photos', value: '0'));
+        final store = SettingsStore(db);
+        expect((await store.load()).keepPhotos, isTrue);
+        await store.save(const AppSettings(keepPhotos: false));
+        expect((await store.load()).keepPhotos, isFalse);
+      });
+
       test('are not needed', () async {
         await diary.clearPhotos(photosIn(app));
         expect(photosIn(app).existsSync(), isFalse);

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/bootstrap.dart';
 import 'core/db/database.dart';
-import 'core/motion.dart';
 import 'core/router.dart';
 import 'core/secrets.dart';
 import 'core/state.dart';
@@ -15,7 +12,7 @@ import 'core/text.dart';
 import 'core/theme.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/common.dart' as ui;
-import 'widgets/surfaces.dart';
+import 'widgets/opening.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,6 +49,9 @@ class _BootstrapState extends State<Bootstrap> {
   int _failures = 0;
   bool _busy = false;
 
+  /// The start is over and only the app is left.
+  bool _opened = false;
+
   @override
   void initState() {
     super.initState();
@@ -65,7 +65,12 @@ class _BootstrapState extends State<Bootstrap> {
       final data = await (startOver ? startNewDiary : openAppData)(
         widget.secrets,
       );
-      if (mounted) setState(() => _data = data);
+      if (!mounted) return;
+      setState(() {
+        _data = data;
+        // After a problem the app comes at once.
+        _opened = _failures > 0;
+      });
     } on Object catch (e) {
       if (!mounted) return;
       setState(() {
@@ -79,27 +84,48 @@ class _BootstrapState extends State<Bootstrap> {
 
   @override
   Widget build(BuildContext context) {
-    if (_data case final data?) {
-      return ProviderScope(
-        // Errors are shown at once. Retrying by itself could send data twice.
-        retry: (_, _) => null,
-        overrides: [
-          appDataProvider.overrideWithValue(data),
-          secretsProvider.overrideWithValue(widget.secrets),
-        ],
-        child: const CaloLensApp(),
-      );
-    }
-    return _Shell(
-      home: _failures == 0
-          ? const _Opening()
-          : _StartFailed(
-              keyLost: _problem is DatabaseKeyException,
-              tries: _failures,
-              busy: _busy,
-              onRetry: _open,
-              onStartOver: () => _open(startOver: true),
+    final data = _data;
+    return Stack(
+      textDirection: TextDirection.ltr,
+      fit: StackFit.expand,
+      children: [
+        if (data != null)
+          ProviderScope(
+            key: const ValueKey('app'),
+            // Errors are shown at once. Retrying by itself could send data
+            // twice.
+            retry: (_, _) => null,
+            overrides: [
+              appDataProvider.overrideWithValue(data),
+              secretsProvider.overrideWithValue(widget.secrets),
+            ],
+            child: const CaloLensApp(),
+          ),
+        // Above the app, which shows through once the lens opens. It then no
+        // longer takes a touch or speaks.
+        if (!_opened)
+          IgnorePointer(
+            key: const ValueKey('start'),
+            ignoring: data != null,
+            child: ExcludeSemantics(
+              excluding: data != null,
+              child: _Shell(
+                home: _failures == 0
+                    ? Opening(
+                        ready: data != null,
+                        onDone: () => setState(() => _opened = true),
+                      )
+                    : _StartFailed(
+                        keyLost: _problem is DatabaseKeyException,
+                        tries: _failures,
+                        busy: _busy,
+                        onRetry: _open,
+                        onStartOver: () => _open(startOver: true),
+                      ),
+              ),
             ),
+          ),
+      ],
     );
   }
 }
@@ -160,67 +186,6 @@ class _Shell extends StatelessWidget {
     supportedLocales: AppLocalizations.supportedLocales,
     builder: _withBars,
     home: home,
-  );
-}
-
-/// The name of the app and what it is doing, once that takes long enough to
-/// be noticed. The first start copies the food database.
-class _Opening extends StatefulWidget {
-  const _Opening();
-
-  @override
-  State<_Opening> createState() => _OpeningState();
-}
-
-class _OpeningState extends State<_Opening> {
-  bool _slow = false;
-  late final _wait = Timer(
-    const Duration(milliseconds: 400),
-    () => setState(() => _slow = true),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _wait;
-  }
-
-  @override
-  void dispose() {
-    _wait.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: AnimatedOpacity(
-        opacity: _slow ? 1 : 0,
-        duration: Motion.of(context, Motion.quick),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: Gap.x13,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: Gap.x7,
-              children: [
-                const ConfettiDots(),
-                Text('CaloLens', style: context.text.titleMedium),
-              ],
-            ),
-            if (_slow)
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  context.l.openingDiary,
-                  style: context.text.bodyMedium?.copyWith(color: Hue.ash),
-                ),
-              ),
-          ],
-        ),
-      ),
-    ),
   );
 }
 

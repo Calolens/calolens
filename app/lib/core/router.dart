@@ -15,6 +15,7 @@ import '../features/log/photo_screen.dart';
 import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
 import '../features/log/speak_screen.dart';
+import '../features/photos/photos_screen.dart';
 import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
@@ -101,6 +102,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/food/:id',
         builder: (_, s) => _EditFood(s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/photos', builder: (_, _) => const PhotosScreen()),
+      GoRoute(
+        path: '/photos/:id',
+        builder: (_, s) => PhotoScreenOf(s.pathParameters['id']!),
       ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
       GoRoute(path: '/ai', builder: (_, _) => const AiProvidersScreen()),

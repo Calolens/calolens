@@ -396,11 +396,14 @@ class _Scroll extends StatelessWidget {
 }
 
 /// The meal's photo from this draft, or the one kept with a saved meal.
-ImageProvider? _photo(MealDraft d) => d.photo != null
-    ? MemoryImage(d.photo!)
-    : d.photoPath != null && File(d.photoPath!).existsSync()
-    ? FileImage(File(d.photoPath!))
-    : null;
+ImageProvider? _photo(MealDraft d, Directory app) {
+  if (d.photo case final bytes?) return MemoryImage(bytes);
+  if (d.photoPath case final path?) {
+    final file = photoFile(app, path);
+    if (file.existsSync()) return FileImage(file);
+  }
+  return null;
+}
 
 /// Both ends of [r] in tens, and in ones for a meal too small for that. Null
 /// when they are the same even so.
@@ -424,7 +427,8 @@ class _Total extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, n = draft.total, r = draft.range;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
-    final photo = _photo(draft), side = photo != null;
+    final photo = _photo(draft, ref.watch(appDirProvider)),
+        side = photo != null;
     final day = l.day(draft.loggedAt);
     final likely = _likely(r);
     final number = Column(

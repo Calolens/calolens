@@ -558,6 +558,7 @@ class RowTile extends StatelessWidget {
     required this.title,
     super.key,
     this.icon,
+    this.leading,
     this.note,
     this.trailing,
     this.onTap,
@@ -570,6 +571,9 @@ class RowTile extends StatelessWidget {
 
   final String title;
   final IconData? icon;
+
+  /// A small picture in place of the icon.
+  final Widget? leading;
   final String? note;
 
   /// What a screen reader says when the title alone does not tell what a tap
@@ -615,7 +619,7 @@ class RowTile extends StatelessWidget {
         child: Row(
           spacing: Gap.x13,
           children: [
-            if (icon != null) Icon(icon),
+            if (leading != null) leading! else if (icon != null) Icon(icon),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -656,6 +660,7 @@ class AccordionRow extends StatelessWidget {
     required this.child,
     super.key,
     this.icon,
+    this.leading,
     this.note,
     this.value,
     this.trailing,
@@ -669,6 +674,9 @@ class AccordionRow extends StatelessWidget {
   /// Shown while the row is open.
   final Widget child;
   final IconData? icon;
+
+  /// A small picture in place of the icon.
+  final Widget? leading;
 
   /// A short line under the title, shown while the row is closed.
   final String? note;
@@ -708,7 +716,10 @@ class AccordionRow extends StatelessWidget {
                 child: Row(
                   spacing: Gap.x13,
                   children: [
-                    if (icon != null) Icon(icon),
+                    if (leading != null)
+                      leading!
+                    else if (icon != null)
+                      Icon(icon),
                     Expanded(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
