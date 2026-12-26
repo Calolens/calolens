@@ -180,7 +180,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
-  String get sourceRecipe => 'Our recipe, draft';
+  String get sourceRecipe => 'Our recipe, an estimate';
 
   @override
   String get sourceOff => 'Open Food Facts';
@@ -236,18 +236,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setGoal => 'Set a daily goal';
 
   @override
-  String copyPreviousDay(int count) {
+  String copyPreviousDay(int count, String day) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Copy $count meals from the day before',
-      one: 'Copy 1 meal from the day before',
+      other: 'Copy $count meals from $day',
+      one: 'Copy 1 meal from $day',
     );
     return '$_temp0';
   }
 
   @override
-  String get copied => 'Copied from the day before';
+  String copied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals copied',
+      one: '1 meal copied',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get logSpeak => 'Say or type';
@@ -341,21 +349,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matching => 'Finding the foods';
 
   @override
-  String get speakNeedsProvider =>
-      'Speaking needs an AI provider. Typing works offline.';
+  String get speakNeedsProvider => 'Needs an AI provider. Tap to choose one.';
 
   @override
   String speakUnsupported(String provider) {
-    return '$provider does not turn speech into text here. Type your meal.';
+    return '$provider cannot listen. Choose a provider that can.';
   }
 
   @override
   String get micDenied =>
-      'CaloLens may not use the microphone. Allow it in your phone\'s settings, or type your meal.';
+      'CaloLens may not use the microphone. Allow it in your phone’s settings, or type your meal.';
 
   @override
-  String get micFailed =>
-      'The microphone did not start. Try again, or type your meal.';
+  String get micFailed => 'Try again, or type your meal.';
 
   @override
   String get noFoodInText =>
@@ -397,8 +403,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteHint => 'Cooked in ghee, half eaten';
 
   @override
-  String get cameraFailed =>
-      'The camera or gallery did not open. Check what the app may use in your phone\'s settings.';
+  String get cameraFailed => 'Try again, or choose a photo from the gallery.';
 
   @override
   String get photoUnreadable => 'This file is not a photo the app can read.';
@@ -432,8 +437,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get decisionsFailed =>
-      'The second AI step did not answer, so simple rules picked these. Please check each food.';
+  String get decisionsFailed => 'The AI stopped halfway, so check every food.';
 
   @override
   String youSaid(String text) {
@@ -465,9 +469,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discardTitle => 'Leave without saving?';
-
-  @override
-  String get discardBody => 'Your changes to this meal will be lost.';
 
   @override
   String get discard => 'Leave';
@@ -604,7 +605,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weight => 'Weight';
 
   @override
-  String get weightInvalid => 'Enter a weight between 20 and 400 kg.';
+  String weightInvalid(String least, String most) {
+    return 'Enter a weight between $least and $most kg.';
+  }
 
   @override
   String get goalTitle => 'Daily goal';
@@ -738,15 +741,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sarvamData =>
-      'Photos use open models hosted by Sarvam. Sarvam\'s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.';
+      'Photos use open models hosted by Sarvam. Sarvam’s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.';
 
   @override
   String get openaiData =>
-      'OpenAI\'s own terms decide how long your data is kept and how it is used. Read them before you agree.';
+      'OpenAI’s own rules decide how long your data is kept and how it is used. Read its privacy policy before you agree.';
 
   @override
   String get anthropicData =>
-      'Anthropic\'s own terms decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read the terms before you agree.';
+      'Anthropic’s own rules decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read its privacy policy before you agree.';
 
   @override
   String get customData =>
@@ -788,7 +791,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyStored =>
-      'Kept only in this phone\'s secure storage. Your provider bills you for use.';
+      'Kept only in this phone’s secure storage. Your provider bills you for use.';
 
   @override
   String get models => 'Models';
@@ -891,7 +894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNoSpeech =>
-      'No words were heard. Hold the phone closer and try again, or type your meal.';
+      'Hold the phone closer and try again, or type your meal.';
 
   @override
   String errorBadResponse(String provider) {
@@ -950,7 +953,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBackup => 'Restore it';
 
   @override
-  String get backupNotABackup => 'This is not a CaloLens backup.';
+  String get backupNotABackup =>
+      'This is not a CaloLens backup. Choose another file.';
 
   @override
   String get backupTooNew =>
@@ -1068,7 +1072,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deleting it does not delete what a provider may have kept.';
 
   @override
-  String get sourcesTitle => 'Food data and licences';
+  String get sourcesTitle => 'Data and licences';
 
   @override
   String get usdaBody =>
@@ -1090,7 +1094,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rangesBody =>
-      'The range on the review screen is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.';
+      'The range you see when you check a meal is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.';
 
   @override
   String databaseVersion(String version) {
@@ -1119,11 +1123,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickMatchAskBody =>
-      'The file comes from Hugging Face and takes the same space on your phone. Use Wi-Fi if your data is limited.';
+      'The file comes from Hugging Face and takes the same space on your phone. Use Wi-⁠Fi if your data is limited.';
 
   @override
   String get quickMatchFailed =>
-      'The download stopped. It continues where it left off.';
+      'The download stopped. Check your connection, then continue where it left off.';
 
   @override
   String quickMatchRemove(int mb) {
@@ -1352,10 +1356,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startDiary => 'Start my diary';
 
   @override
-  String get connectSarvam => 'Connect Sarvam AI';
+  String get connectSarvam => 'AI for photos and speech';
 
   @override
-  String get connectSarvamNote => 'Understands photos and speech';
+  String get connectSarvamNote => 'Optional, with a Sarvam AI key';
 
   @override
   String get previewLabel =>
@@ -1383,7 +1387,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickMatchOn => 'Ready, works offline';
 
   @override
-  String get quickMatchStopped => 'The download stopped';
+  String get quickMatchStopped => 'Not finished';
 
   @override
   String downloadSize(int mb) {
@@ -1471,7 +1475,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noFoodTitle => 'No food found';
 
   @override
-  String get cameraClosed => 'Nothing opened';
+  String get cameraClosed => 'The camera did not open';
 
   @override
   String get pointAtBarcode => 'Point at the barcode';
@@ -1487,11 +1491,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scannerDenied =>
-      'CaloLens may not use the camera. Allow it in your phone\'s settings, or type the number.';
+      'CaloLens may not use the camera. Allow it in your phone’s settings, or type the number.';
 
   @override
-  String get scannerFailed =>
-      'The camera did not start. Try again, or type the number.';
+  String get scannerFailed => 'Try again, or type the number.';
 
   @override
   String get lightOn => 'Turn the light on';
@@ -1562,9 +1565,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foods => 'Foods';
-
-  @override
-  String get changeSlot => 'Change the meal of the day';
 
   @override
   String get mealNotSaved => 'Meal not saved';
@@ -1740,7 +1740,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brand => 'Brand';
 
   @override
-  String get trendsAverage => 'kcal a day, on average';
+  String get trendsAverage => 'kcal a day, on average';
 
   @override
   String get trendsTodayOnly => 'kcal today so far';
@@ -1752,17 +1752,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nearGoal(String goal) {
-    return 'Close to your goal of $goal.';
+    return 'Close to your goal of $goal.';
   }
 
   @override
   String underGoal(String kcal, String goal) {
-    return '$kcal kcal under your goal of $goal.';
+    return '$kcal kcal under your goal of $goal.';
   }
 
   @override
   String overGoal(String kcal, String goal) {
-    return '$kcal kcal over your goal of $goal.';
+    return '$kcal kcal over your goal of $goal.';
   }
 
   @override
@@ -1810,12 +1810,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String factMore(String kcal) {
-    return '$kcal kcal a day more';
+    return '$kcal kcal more a day';
   }
 
   @override
   String factLess(String kcal) {
-    return '$kcal kcal a day less';
+    return '$kcal kcal less a day';
   }
 
   @override
@@ -1869,10 +1869,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get factProteinReached => 'Goal reached';
 
   @override
-  String get dayByDay => 'Day by day';
-
-  @override
-  String get touchBar => 'Touch a bar to see its day';
+  String get touchBar => 'Touch a bar to see its day';
 
   @override
   String get notLogged => 'Not logged';
@@ -1892,7 +1889,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String barsWords(int days, String high, String low, int empty) {
+  String barsWords(int days, String said, int empty) {
     String _temp0 = intl.Intl.pluralLogic(
       empty,
       locale: localeName,
@@ -1900,7 +1897,7 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 day has no entries.',
       zero: 'Every day has entries.',
     );
-    return 'Bar chart of $days days. Highest $high, lowest $low. $_temp0';
+    return 'Bar chart of $days days. $said. $_temp0';
   }
 
   @override
@@ -1922,7 +1919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ofLastDays(int count) {
-    return 'Out of the last $count days.';
+    return 'Out of the last $count days.';
   }
 
   @override
@@ -2016,7 +2013,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightNow => 'Weight today';
 
   @override
-  String get weightChangeToday => 'Change today';
+  String get weightChangeToday => 'Change today’s weight';
 
   @override
   String get weightSaved => 'Weight saved';
@@ -2102,7 +2099,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removeGoal => 'Remove goal';
 
   @override
-  String get goalRemoved => 'Goal removed.';
+  String get goalRemoved => 'Goal removed';
 
   @override
   String get backupNote => 'Save your diary to a file, or bring it back';
@@ -2132,7 +2129,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreAdds => 'Adds';
 
   @override
-  String get restoreAddsList => 'Meals and foods\nGoals and weight\nSettings';
+  String get restoreAddsList => 'Meals and foods\nGoals and weight';
 
   @override
   String get restoreKeeps => 'Keeps';
@@ -2241,11 +2238,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showOlder => 'Show older requests';
 
   @override
-  String get historyDeleted => 'History deleted.';
+  String get historyDeleted => 'History deleted';
 
   @override
-  String get historyFailed =>
-      'The list could not be read. Close the app and open it again.';
+  String get historyFailed => 'The list could not be read.';
 
   @override
   String get sourcesIntro =>
@@ -2266,4 +2262,225 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get download => 'Download';
+
+  @override
+  String get openingDiary => 'Opening your diary';
+
+  @override
+  String get startFailedAgain =>
+      'It still did not open. Restart the phone, then try again. Your diary file has not been changed.';
+
+  @override
+  String get foodGone => 'This food is not on your phone any more.';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get checkServerAndUse => 'Check server and use';
+
+  @override
+  String get checkingServer => 'Checking the server';
+
+  @override
+  String get serverKeyStored =>
+      'Only if your server asks for one. Kept in this phone’s secure storage.';
+
+  @override
+  String get removeServer => 'Remove this server';
+
+  @override
+  String get serverRemoved => 'Server removed from this phone';
+
+  @override
+  String get adultConfirmed => 'You are 18 or older';
+
+  @override
+  String consented(String provider) {
+    return 'You agreed to send this data to $provider';
+  }
+
+  @override
+  String get quickMatchDamaged =>
+      'The file arrived damaged. Download it again.';
+
+  @override
+  String quickMatchFull(int mb) {
+    return 'This phone has too little space. Free $mb MB, then continue.';
+  }
+
+  @override
+  String get cancelDownload => 'Cancel download';
+
+  @override
+  String get restoreKeepsSettings => 'Your settings';
+
+  @override
+  String get unitCm => 'cm';
+
+  @override
+  String get goalNotSaved => 'Goal not saved';
+
+  @override
+  String goalSavedWeight(String kcal, String kg) {
+    return 'Your goal is $kcal kcal a day. Weight saved: $kg kg.';
+  }
+
+  @override
+  String get todayWord => 'today';
+
+  @override
+  String barsOnly(String day) {
+    return 'Only $day is logged';
+  }
+
+  @override
+  String barsOneFull(String day) {
+    return '$day is the only full day';
+  }
+
+  @override
+  String barsEnds(String high, String low) {
+    return 'Highest $high, lowest $low';
+  }
+
+  @override
+  String get barsSame => 'The same on each full day';
+
+  @override
+  String barsMeals(int low, int high) {
+    return '$low to $high meals a day';
+  }
+
+  @override
+  String barsMealsSame(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+    );
+    return '$_temp0 a day';
+  }
+
+  @override
+  String get weightAboveZero => 'Enter a weight above 0 g.';
+
+  @override
+  String get foodNotSaved => 'Food not saved';
+
+  @override
+  String get searching => 'Searching';
+
+  @override
+  String foodsFound(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods',
+      one: '1 food',
+    );
+    return '$_temp0 for “$query”';
+  }
+
+  @override
+  String saveMealOpen(int count) {
+    return 'Save meal, $count to check';
+  }
+
+  @override
+  String get deleteMeal => 'Delete meal';
+
+  @override
+  String get savedMealEmpty => 'This meal is empty. Add a food or delete it.';
+
+  @override
+  String get whichMeal => 'Which meal is this?';
+
+  @override
+  String get micFailedTitle => 'The microphone did not start';
+
+  @override
+  String get micStarting => 'One moment';
+
+  @override
+  String get micStartingNote => 'Starting the microphone';
+
+  @override
+  String get recordingLost =>
+      'The recording could not be used. Try again, or type your meal.';
+
+  @override
+  String get speakMore => 'Add by speaking';
+
+  @override
+  String get openPhoneSettings => 'Open phone settings';
+
+  @override
+  String get noCamera => 'The camera is off';
+
+  @override
+  String get cameraDenied =>
+      'CaloLens may not use the camera. Allow it in your phone’s settings, or choose a photo from the gallery.';
+
+  @override
+  String get galleryClosed => 'The gallery did not open';
+
+  @override
+  String get galleryFailed => 'Try again, or take a photo.';
+
+  @override
+  String get photoStays => 'Read on this phone. Nothing is sent.';
+
+  @override
+  String get appFailed => 'Something went wrong in the app. Try again.';
+
+  @override
+  String photoAsk(String provider) {
+    return 'Ask $provider instead';
+  }
+
+  @override
+  String dayEmpty(String day) {
+    return '$day, nothing logged';
+  }
+
+  @override
+  String dayKcal(String day, String kcal) {
+    return '$day, $kcal kcal';
+  }
+
+  @override
+  String dayKcalOf(String day, String kcal, String goal) {
+    return '$day, $kcal of $goal kcal';
+  }
+
+  @override
+  String get whatDidYouEatYesterday => 'What did you eat yesterday?';
+
+  @override
+  String whatDidYouEatOn(String day) {
+    return 'What did you eat on $day?';
+  }
+
+  @override
+  String addedToDay(String food, String day) {
+    return '$food added to $day';
+  }
+
+  @override
+  String addedManyToDay(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods added to $day',
+      one: '1 food added to $day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodChanged(String food) {
+    return '$food changed';
+  }
 }

@@ -286,7 +286,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourceRecipe.
   ///
   /// In en, this message translates to:
-  /// **'Our recipe, draft'**
+  /// **'Our recipe, an estimate'**
   String get sourceRecipe;
 
   /// No description provided for @sourceOff.
@@ -382,14 +382,14 @@ abstract class AppLocalizations {
   /// No description provided for @copyPreviousDay.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Copy 1 meal from the day before} other{Copy {count} meals from the day before}}'**
-  String copyPreviousDay(int count);
+  /// **'{count, plural, =1{Copy 1 meal from {day}} other{Copy {count} meals from {day}}}'**
+  String copyPreviousDay(int count, String day);
 
   /// No description provided for @copied.
   ///
   /// In en, this message translates to:
-  /// **'Copied from the day before'**
-  String get copied;
+  /// **'{count, plural, =1{1 meal copied} other{{count} meals copied}}'**
+  String copied(int count);
 
   /// No description provided for @logSpeak.
   ///
@@ -556,25 +556,25 @@ abstract class AppLocalizations {
   /// No description provided for @speakNeedsProvider.
   ///
   /// In en, this message translates to:
-  /// **'Speaking needs an AI provider. Typing works offline.'**
+  /// **'Needs an AI provider. Tap to choose one.'**
   String get speakNeedsProvider;
 
   /// No description provided for @speakUnsupported.
   ///
   /// In en, this message translates to:
-  /// **'{provider} does not turn speech into text here. Type your meal.'**
+  /// **'{provider} cannot listen. Choose a provider that can.'**
   String speakUnsupported(String provider);
 
   /// No description provided for @micDenied.
   ///
   /// In en, this message translates to:
-  /// **'CaloLens may not use the microphone. Allow it in your phone\'s settings, or type your meal.'**
+  /// **'CaloLens may not use the microphone. Allow it in your phone’s settings, or type your meal.'**
   String get micDenied;
 
   /// No description provided for @micFailed.
   ///
   /// In en, this message translates to:
-  /// **'The microphone did not start. Try again, or type your meal.'**
+  /// **'Try again, or type your meal.'**
   String get micFailed;
 
   /// No description provided for @noFoodInText.
@@ -652,7 +652,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraFailed.
   ///
   /// In en, this message translates to:
-  /// **'The camera or gallery did not open. Check what the app may use in your phone\'s settings.'**
+  /// **'Try again, or choose a photo from the gallery.'**
   String get cameraFailed;
 
   /// No description provided for @photoUnreadable.
@@ -700,7 +700,7 @@ abstract class AppLocalizations {
   /// No description provided for @decisionsFailed.
   ///
   /// In en, this message translates to:
-  /// **'The second AI step did not answer, so simple rules picked these. Please check each food.'**
+  /// **'The AI stopped halfway, so check every food.'**
   String get decisionsFailed;
 
   /// No description provided for @youSaid.
@@ -750,12 +750,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave without saving?'**
   String get discardTitle;
-
-  /// No description provided for @discardBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your changes to this meal will be lost.'**
-  String get discardBody;
 
   /// No description provided for @discard.
   ///
@@ -970,8 +964,8 @@ abstract class AppLocalizations {
   /// No description provided for @weightInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a weight between 20 and 400 kg.'**
-  String get weightInvalid;
+  /// **'Enter a weight between {least} and {most} kg.'**
+  String weightInvalid(String least, String most);
 
   /// No description provided for @goalTitle.
   ///
@@ -1204,19 +1198,19 @@ abstract class AppLocalizations {
   /// No description provided for @sarvamData.
   ///
   /// In en, this message translates to:
-  /// **'Photos use open models hosted by Sarvam. Sarvam\'s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.'**
+  /// **'Photos use open models hosted by Sarvam. Sarvam’s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.'**
   String get sarvamData;
 
   /// No description provided for @openaiData.
   ///
   /// In en, this message translates to:
-  /// **'OpenAI\'s own terms decide how long your data is kept and how it is used. Read them before you agree.'**
+  /// **'OpenAI’s own rules decide how long your data is kept and how it is used. Read its privacy policy before you agree.'**
   String get openaiData;
 
   /// No description provided for @anthropicData.
   ///
   /// In en, this message translates to:
-  /// **'Anthropic\'s own terms decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read the terms before you agree.'**
+  /// **'Anthropic’s own rules decide how long your data is kept and how it is used. The default model needs 30 days of data retention. Read its privacy policy before you agree.'**
   String get anthropicData;
 
   /// No description provided for @customData.
@@ -1288,7 +1282,7 @@ abstract class AppLocalizations {
   /// No description provided for @keyStored.
   ///
   /// In en, this message translates to:
-  /// **'Kept only in this phone\'s secure storage. Your provider bills you for use.'**
+  /// **'Kept only in this phone’s secure storage. Your provider bills you for use.'**
   String get keyStored;
 
   /// No description provided for @models.
@@ -1456,7 +1450,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorNoSpeech.
   ///
   /// In en, this message translates to:
-  /// **'No words were heard. Hold the phone closer and try again, or type your meal.'**
+  /// **'Hold the phone closer and try again, or type your meal.'**
   String get errorNoSpeech;
 
   /// No description provided for @errorBadResponse.
@@ -1558,7 +1552,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupNotABackup.
   ///
   /// In en, this message translates to:
-  /// **'This is not a CaloLens backup.'**
+  /// **'This is not a CaloLens backup. Choose another file.'**
   String get backupNotABackup;
 
   /// No description provided for @backupTooNew.
@@ -1768,7 +1762,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Food data and licences'**
+  /// **'Data and licences'**
   String get sourcesTitle;
 
   /// No description provided for @usdaBody.
@@ -1804,7 +1798,7 @@ abstract class AppLocalizations {
   /// No description provided for @rangesBody.
   ///
   /// In en, this message translates to:
-  /// **'The range on the review screen is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.'**
+  /// **'The range you see when you check a meal is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.'**
   String get rangesBody;
 
   /// No description provided for @databaseVersion.
@@ -1852,13 +1846,13 @@ abstract class AppLocalizations {
   /// No description provided for @quickMatchAskBody.
   ///
   /// In en, this message translates to:
-  /// **'The file comes from Hugging Face and takes the same space on your phone. Use Wi-Fi if your data is limited.'**
+  /// **'The file comes from Hugging Face and takes the same space on your phone. Use Wi-⁠Fi if your data is limited.'**
   String get quickMatchAskBody;
 
   /// No description provided for @quickMatchFailed.
   ///
   /// In en, this message translates to:
-  /// **'The download stopped. It continues where it left off.'**
+  /// **'The download stopped. Check your connection, then continue where it left off.'**
   String get quickMatchFailed;
 
   /// No description provided for @quickMatchRemove.
@@ -2212,13 +2206,13 @@ abstract class AppLocalizations {
   /// No description provided for @connectSarvam.
   ///
   /// In en, this message translates to:
-  /// **'Connect Sarvam AI'**
+  /// **'AI for photos and speech'**
   String get connectSarvam;
 
   /// No description provided for @connectSarvamNote.
   ///
   /// In en, this message translates to:
-  /// **'Understands photos and speech'**
+  /// **'Optional, with a Sarvam AI key'**
   String get connectSarvamNote;
 
   /// No description provided for @previewLabel.
@@ -2272,7 +2266,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickMatchStopped.
   ///
   /// In en, this message translates to:
-  /// **'The download stopped'**
+  /// **'Not finished'**
   String get quickMatchStopped;
 
   /// No description provided for @downloadSize.
@@ -2422,7 +2416,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraClosed.
   ///
   /// In en, this message translates to:
-  /// **'Nothing opened'**
+  /// **'The camera did not open'**
   String get cameraClosed;
 
   /// No description provided for @pointAtBarcode.
@@ -2452,13 +2446,13 @@ abstract class AppLocalizations {
   /// No description provided for @scannerDenied.
   ///
   /// In en, this message translates to:
-  /// **'CaloLens may not use the camera. Allow it in your phone\'s settings, or type the number.'**
+  /// **'CaloLens may not use the camera. Allow it in your phone’s settings, or type the number.'**
   String get scannerDenied;
 
   /// No description provided for @scannerFailed.
   ///
   /// In en, this message translates to:
-  /// **'The camera did not start. Try again, or type the number.'**
+  /// **'Try again, or type the number.'**
   String get scannerFailed;
 
   /// No description provided for @lightOn.
@@ -2580,12 +2574,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Foods'**
   String get foods;
-
-  /// No description provided for @changeSlot.
-  ///
-  /// In en, this message translates to:
-  /// **'Change the meal of the day'**
-  String get changeSlot;
 
   /// No description provided for @mealNotSaved.
   ///
@@ -2866,7 +2854,7 @@ abstract class AppLocalizations {
   /// No description provided for @trendsAverage.
   ///
   /// In en, this message translates to:
-  /// **'kcal a day, on average'**
+  /// **'kcal a day, on average'**
   String get trendsAverage;
 
   /// No description provided for @trendsTodayOnly.
@@ -2884,19 +2872,19 @@ abstract class AppLocalizations {
   /// No description provided for @nearGoal.
   ///
   /// In en, this message translates to:
-  /// **'Close to your goal of {goal}.'**
+  /// **'Close to your goal of {goal}.'**
   String nearGoal(String goal);
 
   /// No description provided for @underGoal.
   ///
   /// In en, this message translates to:
-  /// **'{kcal} kcal under your goal of {goal}.'**
+  /// **'{kcal} kcal under your goal of {goal}.'**
   String underGoal(String kcal, String goal);
 
   /// No description provided for @overGoal.
   ///
   /// In en, this message translates to:
-  /// **'{kcal} kcal over your goal of {goal}.'**
+  /// **'{kcal} kcal over your goal of {goal}.'**
   String overGoal(String kcal, String goal);
 
   /// No description provided for @betweenDays.
@@ -2944,13 +2932,13 @@ abstract class AppLocalizations {
   /// No description provided for @factMore.
   ///
   /// In en, this message translates to:
-  /// **'{kcal} kcal a day more'**
+  /// **'{kcal} kcal more a day'**
   String factMore(String kcal);
 
   /// No description provided for @factLess.
   ///
   /// In en, this message translates to:
-  /// **'{kcal} kcal a day less'**
+  /// **'{kcal} kcal less a day'**
   String factLess(String kcal);
 
   /// No description provided for @factThanBefore.
@@ -3025,16 +3013,10 @@ abstract class AppLocalizations {
   /// **'Goal reached'**
   String get factProteinReached;
 
-  /// No description provided for @dayByDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day by day'**
-  String get dayByDay;
-
   /// No description provided for @touchBar.
   ///
   /// In en, this message translates to:
-  /// **'Touch a bar to see its day'**
+  /// **'Touch a bar to see its day'**
   String get touchBar;
 
   /// No description provided for @notLogged.
@@ -3070,8 +3052,8 @@ abstract class AppLocalizations {
   /// No description provided for @barsWords.
   ///
   /// In en, this message translates to:
-  /// **'Bar chart of {days} days. Highest {high}, lowest {low}. {empty, plural, =0{Every day has entries.} =1{1 day has no entries.} other{{empty} days have no entries.}}'**
-  String barsWords(int days, String high, String low, int empty);
+  /// **'Bar chart of {days} days. {said}. {empty, plural, =0{Every day has entries.} =1{1 day has no entries.} other{{empty} days have no entries.}}'**
+  String barsWords(int days, String said, int empty);
 
   /// No description provided for @averageDay.
   ///
@@ -3094,7 +3076,7 @@ abstract class AppLocalizations {
   /// No description provided for @ofLastDays.
   ///
   /// In en, this message translates to:
-  /// **'Out of the last {count} days.'**
+  /// **'Out of the last {count} days.'**
   String ofLastDays(int count);
 
   /// No description provided for @factInARow.
@@ -3226,7 +3208,7 @@ abstract class AppLocalizations {
   /// No description provided for @weightChangeToday.
   ///
   /// In en, this message translates to:
-  /// **'Change today'**
+  /// **'Change today’s weight'**
   String get weightChangeToday;
 
   /// No description provided for @weightSaved.
@@ -3376,7 +3358,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalRemoved.
   ///
   /// In en, this message translates to:
-  /// **'Goal removed.'**
+  /// **'Goal removed'**
   String get goalRemoved;
 
   /// No description provided for @backupNote.
@@ -3436,7 +3418,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreAddsList.
   ///
   /// In en, this message translates to:
-  /// **'Meals and foods\nGoals and weight\nSettings'**
+  /// **'Meals and foods\nGoals and weight'**
   String get restoreAddsList;
 
   /// No description provided for @restoreKeeps.
@@ -3586,13 +3568,13 @@ abstract class AppLocalizations {
   /// No description provided for @historyDeleted.
   ///
   /// In en, this message translates to:
-  /// **'History deleted.'**
+  /// **'History deleted'**
   String get historyDeleted;
 
   /// No description provided for @historyFailed.
   ///
   /// In en, this message translates to:
-  /// **'The list could not be read. Close the app and open it again.'**
+  /// **'The list could not be read.'**
   String get historyFailed;
 
   /// No description provided for @sourcesIntro.
@@ -3624,6 +3606,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get download;
+
+  /// No description provided for @openingDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your diary'**
+  String get openingDiary;
+
+  /// No description provided for @startFailedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'It still did not open. Restart the phone, then try again. Your diary file has not been changed.'**
+  String get startFailedAgain;
+
+  /// No description provided for @foodGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This food is not on your phone any more.'**
+  String get foodGone;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @checkServerAndUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Check server and use'**
+  String get checkServerAndUse;
+
+  /// No description provided for @checkingServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the server'**
+  String get checkingServer;
+
+  /// No description provided for @serverKeyStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if your server asks for one. Kept in this phone’s secure storage.'**
+  String get serverKeyStored;
+
+  /// No description provided for @removeServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this server'**
+  String get removeServer;
+
+  /// No description provided for @serverRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Server removed from this phone'**
+  String get serverRemoved;
+
+  /// No description provided for @adultConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are 18 or older'**
+  String get adultConfirmed;
+
+  /// No description provided for @consented.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed to send this data to {provider}'**
+  String consented(String provider);
+
+  /// No description provided for @quickMatchDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The file arrived damaged. Download it again.'**
+  String get quickMatchDamaged;
+
+  /// No description provided for @quickMatchFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has too little space. Free {mb} MB, then continue.'**
+  String quickMatchFull(int mb);
+
+  /// No description provided for @cancelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get cancelDownload;
+
+  /// No description provided for @restoreKeepsSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your settings'**
+  String get restoreKeepsSettings;
+
+  /// No description provided for @unitCm.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get unitCm;
+
+  /// No description provided for @goalNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal not saved'**
+  String get goalNotSaved;
+
+  /// No description provided for @goalSavedWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is {kcal} kcal a day. Weight saved: {kg} kg.'**
+  String goalSavedWeight(String kcal, String kg);
+
+  /// No description provided for @todayWord.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get todayWord;
+
+  /// No description provided for @barsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {day} is logged'**
+  String barsOnly(String day);
+
+  /// No description provided for @barsOneFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} is the only full day'**
+  String barsOneFull(String day);
+
+  /// No description provided for @barsEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest {high}, lowest {low}'**
+  String barsEnds(String high, String low);
+
+  /// No description provided for @barsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same on each full day'**
+  String get barsSame;
+
+  /// No description provided for @barsMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} meals a day'**
+  String barsMeals(int low, int high);
+
+  /// No description provided for @barsMealsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal} other{{count} meals}} a day'**
+  String barsMealsSame(int count);
+
+  /// No description provided for @weightAboveZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight above 0 g.'**
+  String get weightAboveZero;
+
+  /// No description provided for @foodNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Food not saved'**
+  String get foodNotSaved;
+
+  /// No description provided for @searching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get searching;
+
+  /// No description provided for @foodsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food} other{{count} foods}} for “{query}”'**
+  String foodsFound(int count, String query);
+
+  /// No description provided for @saveMealOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Save meal, {count} to check'**
+  String saveMealOpen(int count);
+
+  /// No description provided for @deleteMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meal'**
+  String get deleteMeal;
+
+  /// No description provided for @savedMealEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This meal is empty. Add a food or delete it.'**
+  String get savedMealEmpty;
+
+  /// No description provided for @whichMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Which meal is this?'**
+  String get whichMeal;
+
+  /// No description provided for @micFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone did not start'**
+  String get micFailedTitle;
+
+  /// No description provided for @micStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment'**
+  String get micStarting;
+
+  /// No description provided for @micStartingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the microphone'**
+  String get micStartingNote;
+
+  /// No description provided for @recordingLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording could not be used. Try again, or type your meal.'**
+  String get recordingLost;
+
+  /// No description provided for @speakMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add by speaking'**
+  String get speakMore;
+
+  /// No description provided for @openPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get openPhoneSettings;
+
+  /// No description provided for @noCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is off'**
+  String get noCamera;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'CaloLens may not use the camera. Allow it in your phone’s settings, or choose a photo from the gallery.'**
+  String get cameraDenied;
+
+  /// No description provided for @galleryClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The gallery did not open'**
+  String get galleryClosed;
+
+  /// No description provided for @galleryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again, or take a photo.'**
+  String get galleryFailed;
+
+  /// No description provided for @photoStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on this phone. Nothing is sent.'**
+  String get photoStays;
+
+  /// No description provided for @appFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong in the app. Try again.'**
+  String get appFailed;
+
+  /// No description provided for @photoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {provider} instead'**
+  String photoAsk(String provider);
+
+  /// No description provided for @dayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, nothing logged'**
+  String dayEmpty(String day);
+
+  /// No description provided for @dayKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {kcal} kcal'**
+  String dayKcal(String day, String kcal);
+
+  /// No description provided for @dayKcalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {kcal} of {goal} kcal'**
+  String dayKcalOf(String day, String kcal, String goal);
+
+  /// No description provided for @whatDidYouEatYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you eat yesterday?'**
+  String get whatDidYouEatYesterday;
+
+  /// No description provided for @whatDidYouEatOn.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you eat on {day}?'**
+  String whatDidYouEatOn(String day);
+
+  /// No description provided for @addedToDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{food} added to {day}'**
+  String addedToDay(String food, String day);
+
+  /// No description provided for @addedManyToDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food added to {day}} other{{count} foods added to {day}}}'**
+  String addedManyToDay(int count, String day);
+
+  /// No description provided for @foodChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{food} changed'**
+  String foodChanged(String food);
 }
 
 class _AppLocalizationsDelegate
