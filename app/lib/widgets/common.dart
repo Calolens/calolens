@@ -486,34 +486,38 @@ class LevelSticker extends StatelessWidget {
             padding: const EdgeInsets.all(Gap.x13),
             child: SizedBox(
               width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(name, style: context.text.labelMedium),
-                  ),
-                  const SizedBox(height: Gap.x18),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: CountTo(
-                      value,
-                      format: (v) => '${fmtGrams(v)} g',
-                      style: context.text.headlineSmall,
-                    ),
-                  ),
-                  if (goal != null)
+              // Three share the width, so their text grows only a little.
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.1,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(
-                        context.l.ofGrams(fmt(goal!)),
-                        style: context.text.bodySmall?.copyWith(
-                          color: Hue.obsidian,
-                        ),
+                      child: Text(name, style: context.text.labelMedium),
+                    ),
+                    const SizedBox(height: Gap.x18),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: CountTo(
+                        value,
+                        format: (v) => '${fmtGrams(v)} g',
+                        style: context.text.headlineSmall,
                       ),
                     ),
-                ],
+                    if (goal != null)
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          context.l.ofGrams(fmt(goal!)),
+                          style: context.text.bodySmall?.copyWith(
+                            color: Hue.obsidian,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
