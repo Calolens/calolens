@@ -12,9 +12,8 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/surfaces.dart';
 import '../log/analyser.dart' show formatQuantity;
-import 'whole_words.dart';
+import '../../widgets/whole_words.dart';
 
 /// Asks how much of [food] was eaten. Returns null when dismissed.
 ///
@@ -290,9 +289,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
           ),
         ),
         CircleButton(
-          icon: AppIcons.star,
-          // The icon has one shape, so a full disc marks a favourite.
-          filled: starred,
+          icon: starred ? AppIcons.starFull : AppIcons.star,
           label: starred ? l.removeFavourite : l.addFavourite,
           onTap: () {
             Feel.select();
@@ -308,7 +305,8 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
     return Row(
       spacing: Gap.x11,
       children: [
-        _Step(
+        HoldButton(
+          size: 70,
           icon: AppIcons.remove,
           label: l.lessOf(title),
           onStep: () => _step(false),
@@ -348,7 +346,8 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
             ),
           ),
         ),
-        _Step(
+        HoldButton(
+          size: 70,
           icon: AppIcons.add,
           label: l.moreOf(title),
           onStep: () => _step(true),
@@ -356,55 +355,6 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
       ],
     );
   }
-}
-
-/// A big round button. Holding it keeps counting.
-class _Step extends StatefulWidget {
-  const _Step({required this.icon, required this.label, required this.onStep});
-
-  final IconData icon;
-  final String label;
-  final bool Function() onStep;
-
-  @override
-  State<_Step> createState() => _StepState();
-}
-
-class _StepState extends State<_Step> {
-  Timer? _timer;
-
-  void _stop() {
-    _timer?.cancel();
-    _timer = null;
-  }
-
-  @override
-  void dispose() {
-    _stop();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    excludeFromSemantics: true,
-    onLongPressStart: (_) => _timer = Timer.periodic(
-      const Duration(milliseconds: 110),
-      (_) => widget.onStep() ? null : _stop(),
-    ),
-    onLongPressEnd: (_) => _stop(),
-    onLongPressCancel: _stop,
-    child: Semantics(
-      button: true,
-      label: widget.label,
-      child: Pressable(
-        shape: const CircleBorder(side: hairline),
-        color: Hue.white,
-        scale: 0.9,
-        onTap: widget.onStep,
-        child: SizedBox.square(dimension: 70, child: Icon(widget.icon)),
-      ),
-    ),
-  );
 }
 
 /// What this amount comes to: kcal and weight, then the three nutrients.

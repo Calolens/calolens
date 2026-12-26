@@ -288,7 +288,7 @@ final appTheme = ThemeData(
     centerTitle: true,
     toolbarHeight: 70,
     titleTextStyle: _text.titleMedium,
-    systemOverlayStyle: systemBars(Brightness.light),
+    systemOverlayStyle: systemBars,
   ),
   cardTheme: const CardThemeData(
     elevation: 0,
@@ -412,6 +412,7 @@ final appTheme = ThemeData(
     ),
     titleTextStyle: _text.headlineSmall,
     contentTextStyle: _text.bodyMedium,
+    insetPadding: const EdgeInsets.all(Gap.x18),
     actionsPadding: const EdgeInsets.fromLTRB(
       Gap.x26,
       Gap.x9,
@@ -460,21 +461,15 @@ final appTheme = ThemeData(
   ),
 );
 
-/// True while a dark page that is not ours, such as the scanner, is open.
-final darkPageOpen = ValueNotifier(false);
-
-/// Clear system bars, with icons that can be read on the page.
-SystemUiOverlayStyle systemBars(Brightness b) {
-  final icons = b == Brightness.dark ? Brightness.light : Brightness.dark;
-  return SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarBrightness: b,
-    statusBarIconBrightness: icons,
-    systemNavigationBarColor: Colors.transparent,
-    systemNavigationBarIconBrightness: icons,
-    systemNavigationBarContrastEnforced: false,
-  );
-}
+/// Clear system bars with dark icons.
+const systemBars = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarBrightness: Brightness.light,
+  statusBarIconBrightness: Brightness.dark,
+  systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarIconBrightness: Brightness.dark,
+  systemNavigationBarContrastEnforced: false,
+);
 
 /// Shrinks a control a little while a finger is on it.
 class PressScale extends StatelessWidget {

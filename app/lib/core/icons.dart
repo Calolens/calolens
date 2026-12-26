@@ -70,4 +70,5 @@ abstract final class AppIcons {
   static const chat = IconData(0xe16e, fontFamily: _font);
   static const trendUp = IconData(0xe4ae, fontFamily: _font);
   static const trendDown = IconData(0xe4ac, fontFamily: _font);
+  static const starFull = IconData(0xf000, fontFamily: _font);
 }

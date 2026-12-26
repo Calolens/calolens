@@ -197,18 +197,15 @@ class _AddAgain extends ConsumerWidget {
                 for (final (i, r) in recent.take(rows).indexed)
                   Padding(
                     padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
-                    child: Semantics(
-                      button: true,
-                      child: RowTile(
-                        title: r.food.title,
-                        note: l.portion(
-                          r.portion.quantity,
-                          r.portion.unit,
-                          r.portion.grams,
-                        ),
-                        trailing: const PlusMark(Mark.plus),
-                        onTap: () => onPick(r),
+                    child: RowTile(
+                      title: r.food.title,
+                      note: l.portion(
+                        r.portion.quantity,
+                        r.portion.unit,
+                        r.portion.grams,
                       ),
+                      trailing: const PlusMark(Mark.plus),
+                      onTap: () => onPick(r),
                     ),
                   ),
               ],
@@ -229,7 +226,7 @@ Future<void> startLog(
     return;
   }
   final items = await context.push<List<DraftItem>>(
-    '/${way.name}?slot=${slot.name}',
+    '/${way.name}?slot=${slot.name}&logs=1',
   );
   if (items == null || items.isEmpty || !context.mounted) return;
   await _saveNow(context, ref, slot, items);

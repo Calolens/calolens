@@ -72,11 +72,15 @@ class SearchScreen extends ConsumerStatefulWidget {
     this.query = '',
     this.foodOnly = false,
     this.slot = MealSlot.snack,
+    this.logs = false,
   });
 
   final String query;
   final bool foodOnly;
   final MealSlot slot;
+
+  /// Whether the chosen foods become a meal at once, without another page.
+  final bool logs;
 
   @override
   ConsumerState<SearchScreen> createState() => _SearchScreenState();
@@ -161,6 +165,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           : _chosen.isEmpty
           ? l.addTo(l.slot(widget.slot).toLowerCase())
           : null,
+      saves: widget.logs && _chosen.isEmpty,
     );
     if (r == null || !mounted) return;
     final item = DraftItem.pick(f, r.$1, Origin.search, fat: r.$2);
@@ -283,6 +288,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               : _Tray(
                   _chosen.values.toList(),
                   slot: widget.slot,
+                  logs: widget.logs,
                   open: tray != null,
                   onToggle: () {
                     _focus.unfocus();
@@ -517,6 +523,7 @@ class _Tray extends StatelessWidget {
   const _Tray(
     this.items, {
     required this.slot,
+    required this.logs,
     required this.open,
     required this.onToggle,
     required this.onDone,
@@ -524,6 +531,9 @@ class _Tray extends StatelessWidget {
 
   final List<DraftItem> items;
   final MealSlot slot;
+
+  /// Whether the button makes the meal, which turns it green.
+  final bool logs;
   final bool open;
   final VoidCallback onToggle;
   final VoidCallback onDone;
@@ -581,14 +591,17 @@ class _Tray extends StatelessWidget {
         ),
       ),
     );
+    final name = l.addTo(l.slot(slot).toLowerCase());
     // Kept on one line, so that the list above keeps its place.
     final done = MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.25,
-      child: ActionPill(
-        icon: AppIcons.add,
-        label: l.addTo(l.slot(slot).toLowerCase()),
-        onPressed: onDone,
-      ),
+      child: logs
+          ? ActionPill(icon: AppIcons.add, label: name, onPressed: onDone)
+          : FilledButton.icon(
+              icon: const Icon(AppIcons.add),
+              label: Text(name),
+              onPressed: onDone,
+            ),
     );
     return BottomAction(
       child: large

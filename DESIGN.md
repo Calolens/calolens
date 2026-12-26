@@ -173,13 +173,54 @@ Circle, 1px carbon border, 24px, containing a thin plus. It turns into a minus w
 
 **Role:** Text, numbers and search
 
-Plaster (`#eeeeee`) fill, 35px radius, 18px text, no border. Focus shows a 1.5px carbon border. A problem is written under the field in black, with a small sign in front, never by colour alone.
+Plaster (`#eeeeee`) fill, 35px radius, 18px text, no border. The one number a form is about may be 53px. Focus shows a 1.5px carbon border. A problem is written under the field in black, with a small sign in front, never by colour alone.
 
 ### Bottom Sheet
 
 **Role:** A short choice that belongs to the page behind it. `showAppSheet`
 
 Paper White, 1px carbon border at the top, 35px top corners, title at 25px, 26px padding. It closes with a swipe, a tap outside or the choice itself. A sheet never opens another sheet.
+
+### Hold Button and Stepper
+
+**Role:** An amount that goes up or down. `HoldButton`, `AmountStepper`
+
+White circle with a 1px carbon border and a thin plus or minus. A tap is one step, holding it keeps counting. 40px in a Plaster row with the number between them, 70px in the portion sheet, where the number is the largest thing.
+
+### Question Pile
+
+**Role:** What the app is not sure about, before a meal is saved. `AskBox`
+
+One Sticker Yellow card with one question and its likely answers as pills. An answer brings the next card. The button says how many are left. A second question is never visible at the same time.
+
+### Problem Card
+
+**Role:** Something went wrong and there is a way on. `AskBox.problem`
+
+Cotton Pink card with a warning sign level with the first line, one sentence that says what happened, and the best next step as a black pill. Other ways are ghost pills. It replaces the thing that failed, so the page never shows both.
+
+### Camera and Voice
+
+**Role:** The two ways that watch or listen
+
+A photo and a barcode are framed by four thin carbon corners on a white card with 17.5px corners. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+
+### Celebration
+
+**Role:** The moment after a meal is saved
+
+Confetti chips in the three sticker colours fall once, in under a second, and come to rest around the calories of the meal. Never more than once, never on another page, and not at all when the phone asks for less motion.
+
+### Charts
+
+**Role:** Days and weight at a glance
+
+- Black bars with 9px corners on a 1px carbon baseline. No grid, no value axis
+- A touched bar stays black, the others turn Slate, and its value is written above the chart in the place of the average
+- Today is striped, because it is not over. A day without a meal is an empty circle on the baseline, never a bar of zero
+- The goal is a dashed line with its number at the end of the line
+- Weight is one 2px black line with a dot on the last value
+- A sentence above every chart says what it means, and a screen reader hears the same
 
 ### Message
 

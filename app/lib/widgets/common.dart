@@ -9,6 +9,7 @@ import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'controls.dart';
+import 'signed_line.dart';
 import 'surfaces.dart';
 
 /// Page padding that also keeps lines readable on tablets.
@@ -139,8 +140,11 @@ class BottomAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: ColoredBox(
-      color: Hue.paper,
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Hue.paper,
+        border: Border(top: hairline),
+      ),
       child: SafeArea(
         top: false,
         child: Center(
@@ -293,30 +297,6 @@ class Display extends StatelessWidget {
   );
 }
 
-/// The name of a tab, at the top of its page.
-class LargeTitle extends StatelessWidget {
-  const LargeTitle(this.title, {super.key, this.trailing});
-
-  final String title;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(0, Gap.x18, 0, Gap.x18),
-    child: Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: context.text.displaySmall),
-          ),
-        ),
-        ?trailing,
-      ],
-    ),
-  );
-}
-
 /// The name of a group of rows or cards.
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.title, {super.key, this.action, this.top = Gap.x42});
@@ -350,11 +330,11 @@ class AskBox extends StatelessWidget {
   /// A problem, with a sign in front so that colour is not the only hint.
   AskBox.problem(String text, {super.key})
     : color = Hue.problem,
-      child = _Signed(AppIcons.warning, text);
+      child = SignedLine(AppIcons.warning, text);
 
   AskBox.info(String text, {super.key})
     : color = Hue.info,
-      child = _Signed(AppIcons.info, text);
+      child = SignedLine(AppIcons.info, text);
 
   final Widget child;
   final Color color;
@@ -370,23 +350,6 @@ class AskBox extends StatelessWidget {
         child: child,
       ),
     ),
-  );
-}
-
-class _Signed extends StatelessWidget {
-  const _Signed(this.icon, this.text);
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: Gap.x11,
-    children: [
-      Icon(icon, size: 21),
-      Expanded(child: Text(text)),
-    ],
   );
 }
 
@@ -576,6 +539,8 @@ void showMessage(BuildContext context, String text, {SnackBarAction? action}) {
       SnackBar(
         content: Text(text),
         action: action,
+        // The button stays beside the text at every text size.
+        actionOverflowThreshold: 1,
         persist: false,
         // Longer when there is something to decide.
         duration: Duration(seconds: action == null ? 4 : 7),
@@ -594,14 +559,21 @@ Future<bool> confirm(
       builder: (c) => AlertDialog(
         title: Text(title),
         content: Text(body),
+        // One below the other, so that long words fit on every phone.
         actions: [
-          OutlinedButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: Text(c.l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(action),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Gap.x9,
+            children: [
+              FilledButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: Text(action),
+              ),
+              OutlinedButton(
+                onPressed: () => Navigator.pop(c, false),
+                child: Text(c.l.cancel),
+              ),
+            ],
           ),
         ],
       ),

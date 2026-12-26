@@ -147,6 +147,8 @@ class FoodRepository {
           'SELECT e.food_id AS id, e.quantity AS q, e.unit AS u, '
           'e.grams AS g, e.fat_level AS f, max(m.logged_at) AS t '
           'FROM meal_entries e JOIN meals m ON m.id = e.meal_id '
+          'WHERE e.food_id NOT IN '
+          '(SELECT id FROM custom_foods WHERE archived = 1) '
           'GROUP BY e.food_id ORDER BY t DESC LIMIT ?',
           variables: [Variable(limit)],
         )

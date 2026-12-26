@@ -4,6 +4,7 @@ import '../core/icons.dart';
 import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
+import 'whole_words.dart';
 
 /// The three tabs in a bone bar with thin dividers, and the green pill that
 /// logs a meal beside it.
@@ -66,56 +67,70 @@ class NavBar extends StatelessWidget {
     ),
   );
 
-  Widget _tabs(BuildContext context) => Container(
-    height: height,
-    decoration: const BoxDecoration(color: Hue.bone, borderRadius: Radii.nav),
-    child: Row(
-      children: [
-        for (final (i, name) in items.indexed) ...[
-          if (i > 0)
-            AnimatedOpacity(
-              // The chosen cell is black and needs no line beside it.
-              opacity: i == index || i == index + 1 ? 0 : 1,
-              duration: Motion.of(context, Motion.quick),
-              child: const SizedBox(
-                width: 1,
-                height: 18,
-                child: ColoredBox(color: Hue.carbon),
-              ),
-            ),
-          Expanded(
-            child: Semantics(
-              button: true,
-              selected: i == index,
-              child: InkWell(
-                borderRadius: Radii.nav,
-                onTap: () => onSelect(i),
-                child: AnimatedContainer(
+  Widget _tabs(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final style = context.text.labelMedium!;
+      final fit = sharedFit(
+        context,
+        items,
+        style,
+        box.maxWidth / items.length - Gap.x9,
+      );
+      return Container(
+        height: height,
+        decoration: const BoxDecoration(
+          color: Hue.bone,
+          borderRadius: Radii.nav,
+        ),
+        child: Row(
+          children: [
+            for (final (i, name) in items.indexed) ...[
+              if (i > 0)
+                AnimatedOpacity(
+                  // The chosen cell is black and needs no line beside it.
+                  opacity: i == index || i == index + 1 ? 0 : 1,
                   duration: Motion.of(context, Motion.quick),
-                  height: height,
-                  padding: const EdgeInsets.symmetric(horizontal: Gap.x4),
-                  decoration: BoxDecoration(
-                    color: i == index ? Hue.carbon : const Color(0x00ECEFEC),
-                    borderRadius: Radii.nav,
+                  child: const SizedBox(
+                    width: 1,
+                    height: 18,
+                    child: ColoredBox(color: Hue.carbon),
                   ),
-                  alignment: Alignment.center,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: AnimatedDefaultTextStyle(
+                ),
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: i == index,
+                  child: InkWell(
+                    borderRadius: Radii.nav,
+                    onTap: () => onSelect(i),
+                    child: AnimatedContainer(
                       duration: Motion.of(context, Motion.quick),
-                      style: context.text.labelMedium!.copyWith(
-                        color: i == index ? Hue.white : Hue.obsidian,
+                      height: height,
+                      padding: const EdgeInsets.symmetric(horizontal: Gap.x4),
+                      decoration: BoxDecoration(
+                        color: i == index
+                            ? Hue.carbon
+                            : const Color(0x00ECEFEC),
+                        borderRadius: Radii.nav,
                       ),
-                      child: Text(name, maxLines: 1),
+                      alignment: Alignment.center,
+                      child: AnimatedDefaultTextStyle(
+                        duration: Motion.of(context, Motion.quick),
+                        style: style.copyWith(
+                          fontSize: style.fontSize! * fit,
+                          color: i == index ? Hue.white : Hue.obsidian,
+                        ),
+                        child: Text(name, maxLines: 1, softWrap: false),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-        ],
-      ],
-    ),
+            ],
+          ],
+        ),
+      );
+    },
   );
 }
 

@@ -20,7 +20,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../food/portion_sheet.dart';
-import '../food/whole_words.dart';
+import '../../widgets/whole_words.dart';
 import 'draft.dart';
 import 'review_questions.dart';
 

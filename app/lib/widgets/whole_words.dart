@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/text.dart';
+import '../core/text.dart';
 
 /// Text that gets smaller when its longest word is wider than the space, so
 /// that no word is broken in the middle on a small phone with large text.
@@ -37,6 +37,24 @@ class WholeWords extends StatelessWidget {
       },
     );
   }
+}
+
+/// How much smaller text must be so that every label fits into [width] on one
+/// line. All labels of a control then keep one size.
+double sharedFit(
+  BuildContext context,
+  Iterable<String> labels,
+  TextStyle style,
+  double width,
+) {
+  final lines = TextPainter(
+    text: TextSpan(text: labels.join('\n'), style: style),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
+  final fit = math.min(1.0, width / (lines.width + 1));
+  lines.dispose();
+  return fit;
 }
 
 /// "1 katori, 150 g", where the number never loses its "g" to the next line.

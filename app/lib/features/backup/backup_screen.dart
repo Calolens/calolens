@@ -13,7 +13,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
-import '../settings/signed_line.dart';
+import '../../widgets/signed_line.dart';
 import 'backup.dart';
 
 /// Saves the diary to one locked file, or reads such a file back.

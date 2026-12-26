@@ -14,7 +14,7 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/surfaces.dart';
 import '../food/custom_food_screen.dart';
-import '../food/whole_words.dart';
+import '../../widgets/whole_words.dart';
 import 'analyser.dart';
 import 'draft.dart';
 

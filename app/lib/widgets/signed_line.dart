@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme.dart';
+import '../core/theme.dart';
 
 /// A sign in front of a sentence, level with its first line at any text size.
 class SignedLine extends StatelessWidget {

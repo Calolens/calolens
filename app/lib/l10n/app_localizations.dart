@@ -373,23 +373,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{meal logged} other{meals logged}}'**
   String mealsLogged(int count);
 
-  /// No description provided for @ofGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'of {goal} kcal'**
-  String ofGoal(String goal);
-
   /// No description provided for @setGoal.
   ///
   /// In en, this message translates to:
   /// **'Set a daily goal'**
   String get setGoal;
-
-  /// No description provided for @nothingLogged.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing logged for this day yet.'**
-  String get nothingLogged;
 
   /// No description provided for @copyPreviousDay.
   ///
@@ -426,12 +414,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Barcode'**
   String get logBarcode;
-
-  /// No description provided for @logTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to {slot}'**
-  String logTo(String slot);
 
   /// No description provided for @added.
   ///
@@ -481,22 +463,16 @@ abstract class AppLocalizations {
   /// **'Recent'**
   String get recent;
 
-  /// No description provided for @searchIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Search works offline. Try \"idli\", \"ചോറ്\" or \"दाल\".'**
-  String get searchIntro;
-
   /// No description provided for @searchFailed.
   ///
   /// In en, this message translates to:
-  /// **'Search did not work. Try again.'**
+  /// **'Search did not work.'**
   String get searchFailed;
 
   /// No description provided for @noResults.
   ///
   /// In en, this message translates to:
-  /// **'No food matches \"{query}\".'**
+  /// **'No match for “{query}”'**
   String noResults(String query);
 
   /// No description provided for @addOwnFood.
@@ -511,40 +487,16 @@ abstract class AppLocalizations {
   /// **'Edit food'**
   String get editFood;
 
-  /// No description provided for @deleteFoodTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this food?'**
-  String get deleteFoodTitle;
-
-  /// No description provided for @deleteFoodBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It disappears from search. Meals you already logged stay as they are.'**
-  String get deleteFoodBody;
-
-  /// No description provided for @required.
-  ///
-  /// In en, this message translates to:
-  /// **'Needed'**
-  String get required;
-
   /// No description provided for @notANumber.
   ///
   /// In en, this message translates to:
-  /// **'Enter a number'**
+  /// **'Enter a number.'**
   String get notANumber;
-
-  /// No description provided for @servingWeightNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter how much one serving weighs.'**
-  String get servingWeightNeeded;
 
   /// No description provided for @valuesImplausible.
   ///
   /// In en, this message translates to:
-  /// **'These numbers cannot be right for 100 g of food. Check them and try again.'**
+  /// **'These weigh more than the food itself. Check the numbers.'**
   String get valuesImplausible;
 
   /// No description provided for @aiEstimateNote.
@@ -559,40 +511,16 @@ abstract class AppLocalizations {
   /// **'Food name'**
   String get foodName;
 
-  /// No description provided for @brandOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Brand (optional)'**
-  String get brandOptional;
-
   /// No description provided for @usualMeasure.
   ///
   /// In en, this message translates to:
   /// **'Usual measure'**
   String get usualMeasure;
 
-  /// No description provided for @weighs.
-  ///
-  /// In en, this message translates to:
-  /// **'Weight of one'**
-  String get weighs;
-
-  /// No description provided for @per100g.
-  ///
-  /// In en, this message translates to:
-  /// **'Per 100 g'**
-  String get per100g;
-
-  /// No description provided for @perServing.
-  ///
-  /// In en, this message translates to:
-  /// **'Per measure'**
-  String get perServing;
-
   /// No description provided for @speakTitle.
   ///
   /// In en, this message translates to:
-  /// **'Say or type your meal'**
+  /// **'Say or type'**
   String get speakTitle;
 
   /// No description provided for @speakHint.
@@ -625,12 +553,6 @@ abstract class AppLocalizations {
   /// **'Finding the foods'**
   String get matching;
 
-  /// No description provided for @tapToSpeak.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap and say what you ate, in your language'**
-  String get tapToSpeak;
-
   /// No description provided for @speakNeedsProvider.
   ///
   /// In en, this message translates to:
@@ -643,12 +565,6 @@ abstract class AppLocalizations {
   /// **'{provider} does not turn speech into text here. Type your meal.'**
   String speakUnsupported(String provider);
 
-  /// No description provided for @setUpAi.
-  ///
-  /// In en, this message translates to:
-  /// **'Set up AI'**
-  String get setUpAi;
-
   /// No description provided for @micDenied.
   ///
   /// In en, this message translates to:
@@ -658,19 +574,19 @@ abstract class AppLocalizations {
   /// No description provided for @micFailed.
   ///
   /// In en, this message translates to:
-  /// **'The microphone did not start. Type your meal, or try again.'**
+  /// **'The microphone did not start. Try again, or type your meal.'**
   String get micFailed;
 
   /// No description provided for @noFoodInText.
   ///
   /// In en, this message translates to:
-  /// **'No food found in that. Try naming the dishes, for example \"2 idli and sambar\".'**
+  /// **'No food found in that. Try naming the dishes, for example “2 idli and sambar”.'**
   String get noFoodInText;
 
   /// No description provided for @workOffline.
   ///
   /// In en, this message translates to:
-  /// **'Match on this phone instead'**
+  /// **'Match on this phone'**
   String get workOffline;
 
   /// No description provided for @findFoods.
@@ -691,12 +607,6 @@ abstract class AppLocalizations {
   /// **'Your words go to {provider} with your key.'**
   String textGoesTo(String provider);
 
-  /// No description provided for @stopRecording.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop recording'**
-  String get stopRecording;
-
   /// No description provided for @openAiSettings.
   ///
   /// In en, this message translates to:
@@ -706,13 +616,13 @@ abstract class AppLocalizations {
   /// No description provided for @photoTitle.
   ///
   /// In en, this message translates to:
-  /// **'Photo of your meal'**
+  /// **'Meal photo'**
   String get photoTitle;
 
   /// No description provided for @photoTips.
   ///
   /// In en, this message translates to:
-  /// **'Take the photo from slightly above, with the whole plate in view.'**
+  /// **'From slightly above, in good light.'**
   String get photoTips;
 
   /// No description provided for @camera.
@@ -742,7 +652,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraFailed.
   ///
   /// In en, this message translates to:
-  /// **'The camera or gallery did not open. Check the app\'s permissions.'**
+  /// **'The camera or gallery did not open. Check what the app may use in your phone\'s settings.'**
   String get cameraFailed;
 
   /// No description provided for @photoUnreadable.
@@ -754,7 +664,7 @@ abstract class AppLocalizations {
   /// No description provided for @noFoodInPhoto.
   ///
   /// In en, this message translates to:
-  /// **'No food found in this photo. Try another photo, or search for the food.'**
+  /// **'Try another photo, or search for the food.'**
   String get noFoodInPhoto;
 
   /// No description provided for @photoGoesTo.
@@ -762,12 +672,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The photo goes to {provider} with your key, without its location.'**
   String photoGoesTo(String provider);
-
-  /// No description provided for @photoNeedsAi.
-  ///
-  /// In en, this message translates to:
-  /// **'Finding food in photos needs an AI provider.'**
-  String get photoNeedsAi;
 
   /// No description provided for @mealPhoto.
   ///
@@ -790,7 +694,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseCheck.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Please check 1 food} other{Please check {count} foods}}'**
+  /// **'{count, plural, =1{Please check} other{{count} to check}}'**
   String pleaseCheck(int count);
 
   /// No description provided for @decisionsFailed.
@@ -802,7 +706,7 @@ abstract class AppLocalizations {
   /// No description provided for @youSaid.
   ///
   /// In en, this message translates to:
-  /// **'\"{text}\"'**
+  /// **'“{text}”'**
   String youSaid(String text);
 
   /// No description provided for @workedOutHere.
@@ -859,12 +763,6 @@ abstract class AppLocalizations {
   /// **'Leave'**
   String get discard;
 
-  /// No description provided for @moreFor.
-  ///
-  /// In en, this message translates to:
-  /// **'More options for {food}'**
-  String moreFor(String food);
-
   /// No description provided for @changeFood.
   ///
   /// In en, this message translates to:
@@ -874,14 +772,14 @@ abstract class AppLocalizations {
   /// No description provided for @heardAs.
   ///
   /// In en, this message translates to:
-  /// **'from \"{name}\"'**
+  /// **'from “{name}”'**
   String heardAs(String name);
 
   /// No description provided for @askFood.
   ///
   /// In en, this message translates to:
-  /// **'Is this the right food?'**
-  String get askFood;
+  /// **'Which one is “{name}”?'**
+  String askFood(String name);
 
   /// No description provided for @somethingElse.
   ///
@@ -898,32 +796,20 @@ abstract class AppLocalizations {
   /// No description provided for @askHidden.
   ///
   /// In en, this message translates to:
-  /// **'Some food may be hidden. How much was it?'**
+  /// **'Some may be hidden. How much was it?'**
   String get askHidden;
-
-  /// No description provided for @amountIsRight.
-  ///
-  /// In en, this message translates to:
-  /// **'This amount is right'**
-  String get amountIsRight;
 
   /// No description provided for @noMatch.
   ///
   /// In en, this message translates to:
-  /// **'No match for \"{name}\"'**
+  /// **'No match for “{name}”'**
   String noMatch(String name);
 
   /// No description provided for @chooseFirst.
   ///
   /// In en, this message translates to:
-  /// **'Choose a food for \"{name}\" or remove it, then save.'**
+  /// **'Choose a food for “{name}” or remove it.'**
   String chooseFirst(String name);
-
-  /// No description provided for @noMatchBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Search for it, add it yourself, or remove it.'**
-  String get noMatchBody;
 
   /// No description provided for @askForEstimate.
   ///
@@ -934,7 +820,7 @@ abstract class AppLocalizations {
   /// No description provided for @rangeAndMacros.
   ///
   /// In en, this message translates to:
-  /// **'{low} to {high} kcal, {protein} g protein'**
+  /// **'Likely {low} to {high}, with {protein} g protein'**
   String rangeAndMacros(String low, String high, String protein);
 
   /// No description provided for @saveMeal.
@@ -966,12 +852,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Written by {provider} from your confirmed numbers'**
   String writtenBy(String provider);
-
-  /// No description provided for @writtenHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Written on this phone'**
-  String get writtenHere;
 
   /// No description provided for @readAloud.
   ///
@@ -1006,19 +886,13 @@ abstract class AppLocalizations {
   /// No description provided for @barcodeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Barcode'**
-  String get barcodeTitle;
-
-  /// No description provided for @scanBarcode.
-  ///
-  /// In en, this message translates to:
   /// **'Scan a barcode'**
-  String get scanBarcode;
+  String get barcodeTitle;
 
   /// No description provided for @barcodeNumber.
   ///
   /// In en, this message translates to:
-  /// **'Barcode number'**
+  /// **'Or type it'**
   String get barcodeNumber;
 
   /// No description provided for @lookUp.
@@ -1036,7 +910,7 @@ abstract class AppLocalizations {
   /// No description provided for @barcodeNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Open Food Facts does not have this product yet.'**
+  /// **'Open Food Facts does not have it yet. Copy the values from its label, and it is yours to use again.'**
   String get barcodeNotFound;
 
   /// No description provided for @barcodeIncomplete.
@@ -1048,7 +922,7 @@ abstract class AppLocalizations {
   /// No description provided for @barcodeOffline.
   ///
   /// In en, this message translates to:
-  /// **'No connection. Products you scanned before still work offline.'**
+  /// **'Check your connection. Products you scanned before still work offline.'**
   String get barcodeOffline;
 
   /// No description provided for @barcodeUnavailable.
@@ -1060,7 +934,7 @@ abstract class AppLocalizations {
   /// No description provided for @barcodeOff.
   ///
   /// In en, this message translates to:
-  /// **'Online lookup is turned off in Settings, and this product is not saved on your phone.'**
+  /// **'This product is not saved on your phone. Looking it up sends only the barcode number to Open Food Facts.'**
   String get barcodeOff;
 
   /// No description provided for @barcodePrivacy.
@@ -1072,7 +946,7 @@ abstract class AppLocalizations {
   /// No description provided for @addFromLabel.
   ///
   /// In en, this message translates to:
-  /// **'Add it from the label'**
+  /// **'Add from the label'**
   String get addFromLabel;
 
   /// No description provided for @lastDays.
@@ -1081,47 +955,11 @@ abstract class AppLocalizations {
   /// **'{count} days'**
   String lastDays(int count);
 
-  /// No description provided for @energyByDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Energy by day'**
-  String get energyByDay;
-
-  /// No description provided for @daysLoggedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Days logged'**
-  String get daysLoggedTitle;
-
-  /// No description provided for @daysLogged.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of {days} days logged'**
-  String daysLogged(int count, int days);
-
   /// No description provided for @trendsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Log a few meals to see how your days compare.'**
+  /// **'Log a few meals to fill this page.'**
   String get trendsEmpty;
-
-  /// No description provided for @averageKcal.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} kcal on average'**
-  String averageKcal(String value);
-
-  /// No description provided for @averagePerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Average on logged days'**
-  String get averagePerDay;
-
-  /// No description provided for @goalLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashed line: your goal of {goal} kcal'**
-  String goalLine(String goal);
 
   /// No description provided for @weight.
   ///
@@ -1129,29 +967,11 @@ abstract class AppLocalizations {
   /// **'Weight'**
   String get weight;
 
-  /// No description provided for @addWeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Add weight'**
-  String get addWeight;
-
-  /// No description provided for @weightToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Weight today'**
-  String get weightToday;
-
   /// No description provided for @weightInvalid.
   ///
   /// In en, this message translates to:
   /// **'Enter a weight between 20 and 400 kg.'**
   String get weightInvalid;
-
-  /// No description provided for @weightEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No weight added in this period.'**
-  String get weightEmpty;
 
   /// No description provided for @goalTitle.
   ///
@@ -1168,13 +988,13 @@ abstract class AppLocalizations {
   /// No description provided for @goalOwn.
   ///
   /// In en, this message translates to:
-  /// **'I have a goal'**
+  /// **'My number'**
   String get goalOwn;
 
   /// No description provided for @dailyEnergy.
   ///
   /// In en, this message translates to:
-  /// **'Daily energy'**
+  /// **'My goal'**
   String get dailyEnergy;
 
   /// No description provided for @age.
@@ -1198,7 +1018,7 @@ abstract class AppLocalizations {
   /// No description provided for @sexHelp.
   ///
   /// In en, this message translates to:
-  /// **'The formula uses this. Without it, the app uses the middle value.'**
+  /// **'Only for the formula. Without an answer it uses the middle value.'**
   String get sexHelp;
 
   /// No description provided for @female.
@@ -1216,13 +1036,13 @@ abstract class AppLocalizations {
   /// No description provided for @preferNotToSay.
   ///
   /// In en, this message translates to:
-  /// **'Prefer not to say'**
+  /// **'No answer'**
   String get preferNotToSay;
 
   /// No description provided for @activity.
   ///
   /// In en, this message translates to:
-  /// **'Activity'**
+  /// **'How much I move'**
   String get activity;
 
   /// No description provided for @activitySedentary.
@@ -1258,7 +1078,7 @@ abstract class AppLocalizations {
   /// No description provided for @pace.
   ///
   /// In en, this message translates to:
-  /// **'Aim'**
+  /// **'What I want'**
   String get pace;
 
   /// No description provided for @paceMaintain.
@@ -1290,12 +1110,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kcal} kcal a day'**
   String perDay(String kcal);
-
-  /// No description provided for @goalMacros.
-  ///
-  /// In en, this message translates to:
-  /// **'{protein} g protein, {carbs} g carbs, {fat} g fat'**
-  String goalMacros(String protein, String carbs, String fat);
 
   /// No description provided for @maintenance.
   ///
@@ -1342,7 +1156,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiIntro.
   ///
   /// In en, this message translates to:
-  /// **'AI can find foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.'**
+  /// **'AI finds foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.'**
   String get aiIntro;
 
   /// No description provided for @inUse.
@@ -1354,14 +1168,8 @@ abstract class AppLocalizations {
   /// No description provided for @offlineNow.
   ///
   /// In en, this message translates to:
-  /// **'Staying offline'**
+  /// **'This phone only'**
   String get offlineNow;
-
-  /// No description provided for @goOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop using AI'**
-  String get goOffline;
 
   /// No description provided for @customServer.
   ///
@@ -1372,31 +1180,31 @@ abstract class AppLocalizations {
   /// No description provided for @sarvamNote.
   ///
   /// In en, this message translates to:
-  /// **'Best for speech and summaries in Indian languages. Photos use open models hosted by Sarvam.'**
+  /// **'Photos, speech and Indian languages'**
   String get sarvamNote;
 
   /// No description provided for @openaiNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos, speech and text.'**
+  /// **'Photos and speech'**
   String get openaiNote;
 
   /// No description provided for @anthropicNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos and text. No speech.'**
+  /// **'Photos, no speech'**
   String get anthropicNote;
 
   /// No description provided for @customNote.
   ///
   /// In en, this message translates to:
-  /// **'Any OpenAI-compatible server with HTTPS.'**
+  /// **'Any OpenAI-compatible address'**
   String get customNote;
 
   /// No description provided for @sarvamData.
   ///
   /// In en, this message translates to:
-  /// **'Sarvam\'s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.'**
+  /// **'Photos use open models hosted by Sarvam. Sarvam\'s documents disagree about training. Its privacy policy says content is used unless you opt out. Its licence says it is not used unless you opt in. Check the setting in your Sarvam account.'**
   String get sarvamData;
 
   /// No description provided for @openaiData.
@@ -1416,12 +1224,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whoever runs this server can read what you send. Only use a server you trust.'**
   String get customData;
-
-  /// No description provided for @whatIsSent.
-  ///
-  /// In en, this message translates to:
-  /// **'What this provider gets'**
-  String get whatIsSent;
 
   /// No description provided for @sendsPhoto.
   ///
@@ -1474,7 +1276,7 @@ abstract class AppLocalizations {
   /// No description provided for @apiKeyOptional.
   ///
   /// In en, this message translates to:
-  /// **'API key (if needed)'**
+  /// **'API key, if any'**
   String get apiKeyOptional;
 
   /// No description provided for @keySaved.
@@ -1564,7 +1366,7 @@ abstract class AppLocalizations {
   /// No description provided for @modelNeeded.
   ///
   /// In en, this message translates to:
-  /// **'Enter a model name for photos.'**
+  /// **'Enter a model name.'**
   String get modelNeeded;
 
   /// No description provided for @keyNeeded.
@@ -1690,7 +1492,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupIntro.
   ///
   /// In en, this message translates to:
-  /// **'A backup file holds your diary, foods, goals and weight, locked with a passphrase. It leaves out photos, API keys and AI history. Restoring adds to your diary and deletes nothing.'**
+  /// **'One locked file to keep safe or take to a new phone.'**
   String get backupIntro;
 
   /// No description provided for @passphrase.
@@ -1702,7 +1504,7 @@ abstract class AppLocalizations {
   /// No description provided for @passphraseAgain.
   ///
   /// In en, this message translates to:
-  /// **'Passphrase again, for a new backup'**
+  /// **'The same again'**
   String get passphraseAgain;
 
   /// No description provided for @passphraseShort.
@@ -1744,26 +1546,14 @@ abstract class AppLocalizations {
   /// No description provided for @createBackup.
   ///
   /// In en, this message translates to:
-  /// **'Create backup file'**
+  /// **'Save the file'**
   String get createBackup;
 
   /// No description provided for @restoreBackup.
   ///
   /// In en, this message translates to:
-  /// **'Restore from a file'**
+  /// **'Restore it'**
   String get restoreBackup;
-
-  /// No description provided for @backupSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup saved.'**
-  String get backupSaved;
-
-  /// No description provided for @backupRestored.
-  ///
-  /// In en, this message translates to:
-  /// **'Restored {meals, plural, =1{1 meal} other{{meals} meals}}{foods, plural, =0{} =1{ and 1 food} other{ and {foods} foods}}.'**
-  String backupRestored(int meals, int foods);
 
   /// No description provided for @backupNotABackup.
   ///
@@ -1810,13 +1600,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiSummariesNote.
   ///
   /// In en, this message translates to:
-  /// **'Written by your AI provider from confirmed numbers'**
+  /// **'Written by your AI provider from numbers you confirmed'**
   String get aiSummariesNote;
 
   /// No description provided for @summaryLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Language for AI summaries'**
+  /// **'Summary language'**
   String get summaryLanguage;
 
   /// No description provided for @foodISeeMost.
@@ -1894,13 +1684,13 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntro.
   ///
   /// In en, this message translates to:
-  /// **'Every request to an AI provider is listed here, on this phone only. Photos and recordings are not kept in this list.'**
+  /// **'This list stays on your phone. Photos and recordings are not kept in it.'**
   String get privacyIntro;
 
   /// No description provided for @nothingSent.
   ///
   /// In en, this message translates to:
-  /// **'Nothing has been sent.'**
+  /// **'The list is empty.'**
   String get nothingSent;
 
   /// No description provided for @requests.
@@ -1908,12 +1698,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 request} other{{count} requests}}'**
   String requests(int count);
-
-  /// No description provided for @estimatedCost.
-  ///
-  /// In en, this message translates to:
-  /// **'About Rs {amount} before tax, from Sarvam\'s December 2026 prices. Your Sarvam account shows the real cost.'**
-  String estimatedCost(String amount);
 
   /// No description provided for @latestRequests.
   ///
@@ -1924,8 +1708,8 @@ abstract class AppLocalizations {
   /// No description provided for @failed.
   ///
   /// In en, this message translates to:
-  /// **'{kind}, failed'**
-  String failed(String kind);
+  /// **'Failed'**
+  String get failed;
 
   /// No description provided for @kindPhoto.
   ///
@@ -1975,16 +1759,10 @@ abstract class AppLocalizations {
   /// **'Delete this history'**
   String get deleteHistory;
 
-  /// No description provided for @deleteHistoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete the AI history?'**
-  String get deleteHistoryTitle;
-
   /// No description provided for @deleteHistoryBody.
   ///
   /// In en, this message translates to:
-  /// **'This clears the list on your phone. It does not delete what a provider may have kept.'**
+  /// **'Deleting it does not delete what a provider may have kept.'**
   String get deleteHistoryBody;
 
   /// No description provided for @sourcesTitle.
@@ -2050,32 +1828,14 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Say it or snap it'**
+  /// **'Say it.\nSnap it.'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Log Indian and other meals by voice, photo or search. Your diary is encrypted and stays on this phone. There is no account and no CaloLens server.'**
+  /// **'Calories of Indian and other meals, encrypted on this phone. No account, no CaloLens server.'**
   String get welcomeBody;
-
-  /// No description provided for @useSarvam.
-  ///
-  /// In en, this message translates to:
-  /// **'Use Sarvam AI'**
-  String get useSarvam;
-
-  /// No description provided for @chooseOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose another provider'**
-  String get chooseOther;
-
-  /// No description provided for @continueOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue offline'**
-  String get continueOffline;
 
   /// No description provided for @quickMatch.
   ///
@@ -2088,18 +1848,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggests dishes from a photo on this phone, without an AI provider and without internet. You choose the right one and the amount.'**
   String get quickMatchBody;
-
-  /// No description provided for @quickMatchGet.
-  ///
-  /// In en, this message translates to:
-  /// **'Download ({mb} MB)'**
-  String quickMatchGet(int mb);
-
-  /// No description provided for @quickMatchAskTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Download {mb} MB?'**
-  String quickMatchAskTitle(int mb);
 
   /// No description provided for @quickMatchAskBody.
   ///
@@ -2116,7 +1864,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickMatchRemove.
   ///
   /// In en, this message translates to:
-  /// **'Remove from this phone ({mb} MB)'**
+  /// **'Remove ({mb} MB)'**
   String quickMatchRemove(int mb);
 
   /// No description provided for @quickMatchUse.
@@ -2143,16 +1891,10 @@ abstract class AppLocalizations {
   /// **'Photo suggestions use SigLIP 2 by Google, converted for phones by litert-community, under the Apache 2.0 licence.'**
   String get quickMatchSource;
 
-  /// No description provided for @download.
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get download;
-
   /// No description provided for @downloaded.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of {mb} MB'**
+  /// **'{percent}% of {mb} MB'**
   String downloaded(int percent, int mb);
 
   /// No description provided for @startFailedTitle.
@@ -2263,12 +2005,6 @@ abstract class AppLocalizations {
   /// **'See how each day compares'**
   String get setGoalNote;
 
-  /// No description provided for @emptyDayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What did you eat?'**
-  String get emptyDayTitle;
-
   /// No description provided for @tryExample.
   ///
   /// In en, this message translates to:
@@ -2278,26 +2014,20 @@ abstract class AppLocalizations {
   /// No description provided for @example1.
   ///
   /// In en, this message translates to:
-  /// **'2 idli, sambar and filter coffee'**
+  /// **'2 idli and sambar'**
   String get example1;
 
   /// No description provided for @example2.
   ///
   /// In en, this message translates to:
-  /// **'1 katori dal, 2 roti and curd'**
+  /// **'Dal and 2 roti'**
   String get example2;
 
   /// No description provided for @example3.
   ///
   /// In en, this message translates to:
-  /// **'Chicken biryani, half a plate'**
+  /// **'1 plate chicken biryani'**
   String get example3;
-
-  /// No description provided for @allSet.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything is matched. Save, or change an amount.'**
-  String get allSet;
 
   /// No description provided for @log.
   ///
@@ -2340,6 +2070,1560 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goal {kcal}'**
   String goalOf(String kcal);
+
+  /// No description provided for @aiQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Who finds your foods?'**
+  String get aiQuestion;
+
+  /// No description provided for @offlineChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone only'**
+  String get offlineChoice;
+
+  /// No description provided for @offlineChoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sent. Type, search or scan'**
+  String get offlineChoiceNote;
+
+  /// No description provided for @aiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is off'**
+  String get aiOff;
+
+  /// No description provided for @nowInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} is in use'**
+  String nowInUse(String provider);
+
+  /// No description provided for @providerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} settings'**
+  String providerSettings(String provider);
+
+  /// No description provided for @whatItGets.
+  ///
+  /// In en, this message translates to:
+  /// **'What {provider} gets'**
+  String whatItGets(String provider);
+
+  /// No description provided for @whatServerGets.
+  ///
+  /// In en, this message translates to:
+  /// **'What your server gets'**
+  String get whatServerGets;
+
+  /// No description provided for @yourKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Your key'**
+  String get yourKey;
+
+  /// No description provided for @yourServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server'**
+  String get yourServer;
+
+  /// No description provided for @paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get paste;
+
+  /// No description provided for @nothingToPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to paste. Copy your key first.'**
+  String get nothingToPaste;
+
+  /// No description provided for @showKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the key'**
+  String get showKey;
+
+  /// No description provided for @hideKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the key'**
+  String get hideKey;
+
+  /// No description provided for @modelsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Already chosen for you'**
+  String get modelsNote;
+
+  /// No description provided for @modelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Model name'**
+  String get modelName;
+
+  /// No description provided for @modelNameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for everything except speech'**
+  String get modelNameHelp;
+
+  /// No description provided for @otherModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Other models'**
+  String get otherModels;
+
+  /// No description provided for @otherModelsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if one job needs its own model'**
+  String get otherModelsHelp;
+
+  /// No description provided for @sameModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as above'**
+  String get sameModel;
+
+  /// No description provided for @checkAndSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get checkAndSave;
+
+  /// No description provided for @tickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick both boxes to go on'**
+  String get tickBoth;
+
+  /// No description provided for @startDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my diary'**
+  String get startDiary;
+
+  /// No description provided for @connectSarvam.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Sarvam AI'**
+  String get connectSarvam;
+
+  /// No description provided for @connectSarvamNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Understands photos and speech'**
+  String get connectSarvamNote;
+
+  /// No description provided for @previewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A preview of the diary: 615 kcal eaten today, with breakfast and lunch. Stickers around it say 2 idli, dal and rice, and plus 118 kcal.'**
+  String get previewLabel;
+
+  /// No description provided for @previewBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Idli, Sambar'**
+  String get previewBreakfast;
+
+  /// No description provided for @previewLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dal tadka, Rice'**
+  String get previewLunch;
+
+  /// No description provided for @previewSay.
+  ///
+  /// In en, this message translates to:
+  /// **'2 idli'**
+  String get previewSay;
+
+  /// No description provided for @previewSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Dal and rice'**
+  String get previewSnap;
+
+  /// No description provided for @previewAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'+118 kcal'**
+  String get previewAdd;
+
+  /// No description provided for @quickMatchOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes from a photo, offline'**
+  String get quickMatchOffer;
+
+  /// No description provided for @quickMatchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready, works offline'**
+  String get quickMatchOn;
+
+  /// No description provided for @quickMatchStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The download stopped'**
+  String get quickMatchStopped;
+
+  /// No description provided for @downloadSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {mb} MB'**
+  String downloadSize(int mb);
+
+  /// No description provided for @continueDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue download'**
+  String get continueDownload;
+
+  /// No description provided for @quickMatchRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Quick match?'**
+  String get quickMatchRemoveTitle;
+
+  /// No description provided for @quickMatchRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To use it again, you download {mb} MB again.'**
+  String quickMatchRemoveBody(int mb);
+
+  /// No description provided for @whatDidYouEat.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you eat?'**
+  String get whatDidYouEat;
+
+  /// No description provided for @typeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type it, like 3 dosa and chutney'**
+  String get typeHint;
+
+  /// No description provided for @speakReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap and talk'**
+  String get speakReady;
+
+  /// No description provided for @speakReadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you ate, in your language'**
+  String get speakReadyNote;
+
+  /// No description provided for @secondsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 second left} other{{count} seconds left}}'**
+  String secondsLeft(int count);
+
+  /// No description provided for @writingDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing it down'**
+  String get writingDown;
+
+  /// No description provided for @speakInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak instead'**
+  String get speakInstead;
+
+  /// No description provided for @speakSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak your meal'**
+  String get speakSetUp;
+
+  /// No description provided for @speakAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak again'**
+  String get speakAgain;
+
+  /// No description provided for @noMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is off'**
+  String get noMicrophone;
+
+  /// No description provided for @photoTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the whole plate in'**
+  String get photoTipTitle;
+
+  /// No description provided for @photoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting it ready'**
+  String get photoLoading;
+
+  /// No description provided for @otherPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get otherPhoto;
+
+  /// No description provided for @newPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a new photo'**
+  String get newPhoto;
+
+  /// No description provided for @photoReaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Who reads your photo?'**
+  String get photoReaders;
+
+  /// No description provided for @photoAi.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI provider'**
+  String get photoAi;
+
+  /// No description provided for @photoAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds every food and its amount. Needs your own key.'**
+  String get photoAiNote;
+
+  /// No description provided for @searchTheFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Search foods'**
+  String get searchTheFood;
+
+  /// No description provided for @noneOfThese.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these? Search'**
+  String get noneOfThese;
+
+  /// No description provided for @noFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No food found'**
+  String get noFoodTitle;
+
+  /// No description provided for @cameraClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing opened'**
+  String get cameraClosed;
+
+  /// No description provided for @pointAtBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the barcode'**
+  String get pointAtBarcode;
+
+  /// No description provided for @lookingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking it up'**
+  String get lookingUp;
+
+  /// No description provided for @chooseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the amount'**
+  String get chooseAmount;
+
+  /// No description provided for @cameraStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the camera'**
+  String get cameraStarting;
+
+  /// No description provided for @scannerDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'CaloLens may not use the camera. Allow it in your phone\'s settings, or type the number.'**
+  String get scannerDenied;
+
+  /// No description provided for @scannerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera did not start. Try again, or type the number.'**
+  String get scannerFailed;
+
+  /// No description provided for @lightOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the light on'**
+  String get lightOn;
+
+  /// No description provided for @lightOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the light off'**
+  String get lightOff;
+
+  /// No description provided for @barcodeDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'8 to 14 digits'**
+  String get barcodeDigits;
+
+  /// No description provided for @barcodeNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get barcodeNotFoundTitle;
+
+  /// No description provided for @barcodeNoValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Values are missing'**
+  String get barcodeNoValues;
+
+  /// No description provided for @barcodeOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online lookup is off'**
+  String get barcodeOffTitle;
+
+  /// No description provided for @barcodeTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on and look up'**
+  String get barcodeTurnOn;
+
+  /// No description provided for @failedKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The key does not work'**
+  String get failedKey;
+
+  /// No description provided for @failedCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of credit'**
+  String get failedCredit;
+
+  /// No description provided for @failedBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests'**
+  String get failedBusy;
+
+  /// No description provided for @failedModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown model'**
+  String get failedModel;
+
+  /// No description provided for @failedNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get failedNetwork;
+
+  /// No description provided for @failedSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'That took too long'**
+  String get failedSlow;
+
+  /// No description provided for @failedSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'No words heard'**
+  String get failedSpeech;
+
+  /// No description provided for @failedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work'**
+  String get failedOther;
+
+  /// No description provided for @quickMatchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggests dishes on this phone, without AI or internet. {mb} MB.'**
+  String quickMatchNote(int mb);
+
+  /// No description provided for @quickMatchLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking on this phone'**
+  String get quickMatchLooking;
+
+  /// No description provided for @kcalInMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal in this meal'**
+  String get kcalInMeal;
+
+  /// No description provided for @foodsInMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{food in this meal} other{foods in this meal}}'**
+  String foodsInMeal(int count);
+
+  /// No description provided for @foods.
+  ///
+  /// In en, this message translates to:
+  /// **'Foods'**
+  String get foods;
+
+  /// No description provided for @changeSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the meal of the day'**
+  String get changeSlot;
+
+  /// No description provided for @mealNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal not saved'**
+  String get mealNotSaved;
+
+  /// No description provided for @changesNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes not saved'**
+  String get changesNotSaved;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The meal was not saved. Try again.'**
+  String get saveFailed;
+
+  /// No description provided for @fatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'oil or ghee: {level}'**
+  String fatNote(String level);
+
+  /// No description provided for @ourGuess.
+  ///
+  /// In en, this message translates to:
+  /// **'Our guess: {amount}'**
+  String ourGuess(String amount);
+
+  /// No description provided for @otherAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get otherAmount;
+
+  /// No description provided for @noFoodsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'This meal is empty. Add a food to save it.'**
+  String get noFoodsLeft;
+
+  /// No description provided for @searchFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for it'**
+  String get searchFood;
+
+  /// No description provided for @kcalFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal from {foods}'**
+  String kcalFrom(String foods);
+
+  /// No description provided for @leftToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal left today'**
+  String leftToday(String kcal);
+
+  /// No description provided for @noSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary this time. {reason}'**
+  String noSummary(String reason);
+
+  /// No description provided for @stopReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading'**
+  String get stopReading;
+
+  /// No description provided for @kcalUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal'**
+  String get kcalUnit;
+
+  /// No description provided for @searchAnyLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Any food, any language'**
+  String get searchAnyLanguage;
+
+  /// No description provided for @searchAnyLanguageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search works without internet. Try one:'**
+  String get searchAnyLanguageBody;
+
+  /// No description provided for @tryEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'idli'**
+  String get tryEnglish;
+
+  /// No description provided for @tryMalayalam.
+  ///
+  /// In en, this message translates to:
+  /// **'ചോറ്'**
+  String get tryMalayalam;
+
+  /// No description provided for @tryHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'दाल'**
+  String get tryHindi;
+
+  /// No description provided for @noResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer letters or another spelling. Or add it once, and find it here next time.'**
+  String get noResultsBody;
+
+  /// No description provided for @dishesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes come from our own recipes, which are still drafts. Basic foods come from USDA.'**
+  String get dishesNote;
+
+  /// No description provided for @tagYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get tagYours;
+
+  /// No description provided for @tagScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned'**
+  String get tagScanned;
+
+  /// No description provided for @editNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {food}'**
+  String editNamed(String food);
+
+  /// No description provided for @chosenFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen foods'**
+  String get chosenFoods;
+
+  /// No description provided for @showChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the chosen foods'**
+  String get showChosen;
+
+  /// No description provided for @takenOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food taken out} other{{count} foods taken out}}'**
+  String takenOut(int count);
+
+  /// No description provided for @newFood.
+  ///
+  /// In en, this message translates to:
+  /// **'New food'**
+  String get newFood;
+
+  /// No description provided for @saveFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Save food'**
+  String get saveFood;
+
+  /// No description provided for @foodDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Food deleted. Logged meals stay.'**
+  String get foodDeleted;
+
+  /// No description provided for @leaveFoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed for this food will be lost.'**
+  String get leaveFoodBody;
+
+  /// No description provided for @nameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the food a name.'**
+  String get nameNeeded;
+
+  /// No description provided for @kcalNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the kcal.'**
+  String get kcalNeeded;
+
+  /// No description provided for @energyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy in'**
+  String get energyIn;
+
+  /// No description provided for @hundredGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'100 g'**
+  String get hundredGrams;
+
+  /// No description provided for @oneOf.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit}'**
+  String oneOf(String unit);
+
+  /// No description provided for @oneWeighs.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit} weighs'**
+  String oneWeighs(String unit);
+
+  /// No description provided for @usualWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the usual weight. Change it if yours differs.'**
+  String get usualWeight;
+
+  /// No description provided for @energyWorkedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out from protein, carbs and fat'**
+  String get energyWorkedOut;
+
+  /// No description provided for @kcalTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g of food has at most {max} kcal.'**
+  String kcalTooHigh(String grams, String max);
+
+  /// No description provided for @isForOne.
+  ///
+  /// In en, this message translates to:
+  /// **'It is for 1 {unit}'**
+  String isForOne(String unit);
+
+  /// No description provided for @macros.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein, carbs and fat'**
+  String get macros;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @macrosAddUp.
+  ///
+  /// In en, this message translates to:
+  /// **'These add up to about {kcal} kcal, not {typed}.'**
+  String macrosAddUp(String kcal, String typed);
+
+  /// No description provided for @useKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {kcal} kcal'**
+  String useKcal(String kcal);
+
+  /// No description provided for @brandAndMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand and measure'**
+  String get brandAndMeasure;
+
+  /// No description provided for @brand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brand;
+
+  /// No description provided for @trendsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal a day, on average'**
+  String get trendsAverage;
+
+  /// No description provided for @trendsTodayOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal today so far'**
+  String get trendsTodayOnly;
+
+  /// No description provided for @trendsOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal on {day}'**
+  String trendsOneDay(String day);
+
+  /// No description provided for @nearGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Close to your goal of {goal}.'**
+  String nearGoal(String goal);
+
+  /// No description provided for @underGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal under your goal of {goal}.'**
+  String underGoal(String kcal, String goal);
+
+  /// No description provided for @overGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal over your goal of {goal}.'**
+  String overGoal(String kcal, String goal);
+
+  /// No description provided for @betweenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {low} and {high} kcal, depending on the day.'**
+  String betweenDays(String low, String high);
+
+  /// No description provided for @averageSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your average appears after the first full day.'**
+  String get averageSoon;
+
+  /// No description provided for @fromFullDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{From 1 full day.} other{From {count} full days.}}'**
+  String fromFullDays(int count);
+
+  /// No description provided for @todayLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Today counts once it is over.'**
+  String get todayLater;
+
+  /// No description provided for @factsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Log on 1 more day to see what stands out.} other{Log on {count} more days to see what stands out.}}'**
+  String factsSoon(int count);
+
+  /// No description provided for @factTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'On target {hit} of {days} days'**
+  String factTarget(int hit, int days);
+
+  /// No description provided for @factTargetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Within 10% of {goal}'**
+  String factTargetNote(String goal);
+
+  /// No description provided for @factMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal a day more'**
+  String factMore(String kcal);
+
+  /// No description provided for @factLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal a day less'**
+  String factLess(String kcal);
+
+  /// No description provided for @factThanBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Than the {count} days before'**
+  String factThanBefore(int count);
+
+  /// No description provided for @factSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same energy'**
+  String get factSame;
+
+  /// No description provided for @factAsBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'As the {count} days before'**
+  String factAsBefore(int count);
+
+  /// No description provided for @factWeekendMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal more on weekends'**
+  String factWeekendMore(String kcal);
+
+  /// No description provided for @factWeekendLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal less on weekends'**
+  String factWeekendLess(String kcal);
+
+  /// No description provided for @factWeekendNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Than on weekdays'**
+  String get factWeekendNote;
+
+  /// No description provided for @factHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest on {day}'**
+  String factHighest(String day);
+
+  /// No description provided for @factHighestToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest today'**
+  String get factHighestToday;
+
+  /// No description provided for @factProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein {grams} g a day'**
+  String factProtein(String grams);
+
+  /// No description provided for @factProteinShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g short'**
+  String factProteinShort(String grams);
+
+  /// No description provided for @factProteinNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Close to your goal'**
+  String get factProteinNear;
+
+  /// No description provided for @factProteinReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get factProteinReached;
+
+  /// No description provided for @dayByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by day'**
+  String get dayByDay;
+
+  /// No description provided for @touchBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch a bar to see its day'**
+  String get touchBar;
+
+  /// No description provided for @notLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not logged'**
+  String get notLogged;
+
+  /// No description provided for @todaySoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Today so far'**
+  String get todaySoFar;
+
+  /// No description provided for @goalWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goalWord;
+
+  /// No description provided for @averageWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get averageWord;
+
+  /// No description provided for @openDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {day}'**
+  String openDay(String day);
+
+  /// No description provided for @barsWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart of {days} days. Highest {high}, lowest {low}. {empty, plural, =0{Every day has entries.} =1{1 day has no entries.} other{{empty} days have no entries.}}'**
+  String barsWords(int days, String high, String low, int empty);
+
+  /// No description provided for @averageDay.
+  ///
+  /// In en, this message translates to:
+  /// **'An average day'**
+  String get averageDay;
+
+  /// No description provided for @macroShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Each card fills with its share of your energy.'**
+  String get macroShare;
+
+  /// No description provided for @daysWithMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day with a meal logged} other{days with a meal logged}}'**
+  String daysWithMeals(int count);
+
+  /// No description provided for @ofLastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the last {count} days.'**
+  String ofLastDays(int count);
+
+  /// No description provided for @factInARow.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {count} days in a row'**
+  String factInARow(int count);
+
+  /// No description provided for @upToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to today'**
+  String get upToToday;
+
+  /// No description provided for @upToYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to yesterday'**
+  String get upToYesterday;
+
+  /// No description provided for @factMost.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} is logged most often'**
+  String factMost(String meal);
+
+  /// No description provided for @onDays.
+  ///
+  /// In en, this message translates to:
+  /// **'On {count} days'**
+  String onDays(int count);
+
+  /// No description provided for @mealCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal} other{{count} meals}}'**
+  String mealCount(int count);
+
+  /// No description provided for @trendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your week'**
+  String get trendsEmptyTitle;
+
+  /// No description provided for @lookBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Look further back, or log a meal.'**
+  String get lookBack;
+
+  /// No description provided for @highestWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest day'**
+  String get highestWord;
+
+  /// No description provided for @logMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a meal'**
+  String get logMeal;
+
+  /// No description provided for @nothingInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the last {count} days'**
+  String nothingInDays(int count);
+
+  /// No description provided for @showDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} days'**
+  String showDays(int count);
+
+  /// No description provided for @trendsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days did not load. Your diary has not been changed.'**
+  String get trendsFailed;
+
+  /// No description provided for @kg.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg'**
+  String kg(String value);
+
+  /// No description provided for @weightFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight did not load.'**
+  String get weightFailed;
+
+  /// No description provided for @weightFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your weight'**
+  String get weightFirst;
+
+  /// No description provided for @weightFirstNote.
+  ///
+  /// In en, this message translates to:
+  /// **'See how it changes over time'**
+  String get weightFirstNote;
+
+  /// No description provided for @weightLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg less than on {day}'**
+  String weightLess(String kg, String day);
+
+  /// No description provided for @weightMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg more than on {day}'**
+  String weightMore(String kg, String day);
+
+  /// No description provided for @weightSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same as on {day}'**
+  String weightSame(String day);
+
+  /// No description provided for @weightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight today'**
+  String get weightNow;
+
+  /// No description provided for @weightChangeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Change today'**
+  String get weightChangeToday;
+
+  /// No description provided for @weightSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight saved'**
+  String get weightSaved;
+
+  /// No description provided for @weightDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight deleted'**
+  String get weightDeleted;
+
+  /// No description provided for @weightDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the weight of {day}'**
+  String weightDelete(String day);
+
+  /// No description provided for @weightWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Line chart of your weight. {count} entries between {low} and {high} kg.'**
+  String weightWords(int count, String low, String high);
+
+  /// No description provided for @goalNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set yet'**
+  String get goalNotSet;
+
+  /// No description provided for @goalIs.
+  ///
+  /// In en, this message translates to:
+  /// **'my daily goal in kcal'**
+  String get goalIs;
+
+  /// No description provided for @goalExample.
+  ///
+  /// In en, this message translates to:
+  /// **'an example, in kcal a day'**
+  String get goalExample;
+
+  /// No description provided for @goalExampleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your age, height and weight below.'**
+  String get goalExampleNote;
+
+  /// No description provided for @goalExampleOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the number you want to use.'**
+  String get goalExampleOwn;
+
+  /// No description provided for @goalOwnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You chose this number yourself.'**
+  String get goalOwnNote;
+
+  /// No description provided for @goalSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'A balanced day: 20% of the energy from protein, 50% from carbs, 30% from fat.'**
+  String get goalSplit;
+
+  /// No description provided for @forAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'the calculator is for adults'**
+  String get forAdults;
+
+  /// No description provided for @aboutMe.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get aboutMe;
+
+  /// No description provided for @unitYears.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get unitYears;
+
+  /// No description provided for @unitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get unitKg;
+
+  /// No description provided for @unitKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal a day'**
+  String get unitKcal;
+
+  /// No description provided for @unitHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'cm ({feet} ft {inches} in)'**
+  String unitHeight(String feet, String inches);
+
+  /// No description provided for @typeYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Set yours here.'**
+  String get typeYours;
+
+  /// No description provided for @typeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a number from {min} to {max}.'**
+  String typeBetween(String min, String max);
+
+  /// No description provided for @aimLose.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose'**
+  String get aimLose;
+
+  /// No description provided for @aimKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get aimKeep;
+
+  /// No description provided for @aimGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Gain'**
+  String get aimGain;
+
+  /// No description provided for @goalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is {kcal} kcal a day.'**
+  String goalSaved(String kcal);
+
+  /// No description provided for @removeGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove goal'**
+  String get removeGoal;
+
+  /// No description provided for @goalRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal removed.'**
+  String get goalRemoved;
+
+  /// No description provided for @backupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your diary to a file, or bring it back'**
+  String get backupNote;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get backupSave;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestore;
+
+  /// No description provided for @backupHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'In the file'**
+  String get backupHolds;
+
+  /// No description provided for @backupHoldsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary and foods\nGoal and weight\nSettings'**
+  String get backupHoldsList;
+
+  /// No description provided for @backupLeavesOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get backupLeavesOut;
+
+  /// No description provided for @backupLeavesOutList.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos\nAPI keys\nAI history'**
+  String get backupLeavesOutList;
+
+  /// No description provided for @restoreIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a backup to your diary. Nothing is deleted.'**
+  String get restoreIntro;
+
+  /// No description provided for @restoreAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds'**
+  String get restoreAdds;
+
+  /// No description provided for @restoreAddsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals and foods\nGoals and weight\nSettings'**
+  String get restoreAddsList;
+
+  /// No description provided for @restoreKeeps.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps'**
+  String get restoreKeeps;
+
+  /// No description provided for @restoreKeepsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Your newer meals\nYour API keys\nYour photos'**
+  String get restoreKeepsList;
+
+  /// No description provided for @chooseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the file'**
+  String get chooseBackup;
+
+  /// No description provided for @chooseOtherBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose another file'**
+  String get chooseOtherBackup;
+
+  /// No description provided for @passphraseRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it a second time, or tap the eye to check it.'**
+  String get passphraseRepeat;
+
+  /// No description provided for @passphraseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} characters or more. A short sentence works well.'**
+  String passphraseHint(int count);
+
+  /// No description provided for @passphraseLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more character} other{{count} more characters}}'**
+  String passphraseLeft(int count);
+
+  /// No description provided for @passphraseGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Long enough. Longer is safer.'**
+  String get passphraseGood;
+
+  /// No description provided for @backupLocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Locking the file'**
+  String get backupLocking;
+
+  /// No description provided for @backupOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the file'**
+  String get backupOpening;
+
+  /// No description provided for @backupIs.
+  ///
+  /// In en, this message translates to:
+  /// **'your backup is'**
+  String get backupIs;
+
+  /// No description provided for @backupSavedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get backupSavedWord;
+
+  /// No description provided for @backupSavedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{file}\nKeep the file and its passphrase in two safe places.'**
+  String backupSavedNote(String file);
+
+  /// No description provided for @mealsRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{meal restored} other{meals restored}}'**
+  String mealsRestored(int count);
+
+  /// No description provided for @backupNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Your diary already had every meal and food in this backup.'**
+  String get backupNothingNew;
+
+  /// No description provided for @backupUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your diary is up to date{foods, plural, =0{} =1{, with 1 food of your own} other{, with {foods} foods of your own}}.'**
+  String backupUpToDate(int foods);
+
+  /// No description provided for @aiSummariesOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts when you choose an AI provider'**
+  String get aiSummariesOffline;
+
+  /// No description provided for @foodISeeMostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These dishes come first when you search.'**
+  String get foodISeeMostNote;
+
+  /// No description provided for @aiActivityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every request, and what it cost'**
+  String get aiActivityNote;
+
+  /// No description provided for @requestsSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'AI requests in this list'**
+  String get requestsSoFar;
+
+  /// No description provided for @costSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'estimated cost of these requests'**
+  String get costSoFar;
+
+  /// No description provided for @rupees.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{amount}'**
+  String rupees(String amount);
+
+  /// No description provided for @costNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarvam only, before tax, from its December 2026 prices. Your Sarvam account shows the real cost.'**
+  String get costNote;
+
+  /// No description provided for @showOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older requests'**
+  String get showOlder;
+
+  /// No description provided for @historyDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'History deleted.'**
+  String get historyDeleted;
+
+  /// No description provided for @historyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be read. Close the app and open it again.'**
+  String get historyFailed;
+
+  /// No description provided for @sourcesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the numbers come from, and how sure they are.'**
+  String get sourcesIntro;
+
+  /// No description provided for @barcodeFoundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Found. Tap to choose the amount.'**
+  String get barcodeFoundNote;
+
+  /// No description provided for @goalMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'{protein} g protein, {carbs} g carbs, {fat} g fat'**
+  String goalMacros(String protein, String carbs, String fat);
+
+  /// No description provided for @quickMatchAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {mb} MB?'**
+  String quickMatchAskTitle(int mb);
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
 }
 
 class _AppLocalizationsDelegate

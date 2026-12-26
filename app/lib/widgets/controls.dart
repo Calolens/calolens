@@ -10,6 +10,7 @@ import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'surfaces.dart';
+import 'whole_words.dart';
 
 /// A round icon button. The touch area is always 48 wide and high.
 class CircleButton extends StatelessWidget {
@@ -148,65 +149,82 @@ class Segments<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final at = options.indexWhere((o) => o.$1 == value);
     final n = options.length;
-    return Container(
-      height: 52,
-      decoration: const BoxDecoration(
-        color: Hue.bone,
-        borderRadius: Radii.button,
-      ),
-      child: Stack(
-        children: [
-          if (at >= 0)
-            AnimatedAlign(
-              duration: Motion.of(context, Motion.quick),
-              curve: Motion.curve,
-              alignment: Alignment(n == 1 ? 0 : -1 + 2 * at / (n - 1), 0),
-              child: FractionallySizedBox(
-                widthFactor: 1 / n,
-                heightFactor: 1,
-                child: const Padding(
-                  padding: EdgeInsets.all(Gap.x4),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Hue.carbon,
-                      borderRadius: Radii.button,
+    final style = context.text.labelMedium!;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final fit = sharedFit(
+          context,
+          [for (final o in options) o.$2],
+          style,
+          box.maxWidth / n - Gap.x13,
+        );
+        return Container(
+          height: 52,
+          decoration: const BoxDecoration(
+            color: Hue.bone,
+            borderRadius: Radii.button,
+          ),
+          child: Stack(
+            children: [
+              if (at >= 0)
+                AnimatedAlign(
+                  duration: Motion.of(context, Motion.quick),
+                  curve: Motion.curve,
+                  alignment: Alignment(n == 1 ? 0 : -1 + 2 * at / (n - 1), 0),
+                  child: FractionallySizedBox(
+                    widthFactor: 1 / n,
+                    heightFactor: 1,
+                    child: const Padding(
+                      padding: EdgeInsets.all(Gap.x4),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Hue.carbon,
+                          borderRadius: Radii.button,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-          Row(
-            children: [
-              for (final (v, label) in options)
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: v == value,
-                    inMutuallyExclusiveGroup: true,
-                    label: describe?.call(v),
-                    child: InkWell(
-                      customBorder: const StadiumBorder(),
-                      highlightColor: Colors.transparent,
-                      onTap: () {
-                        if (v == value && !confirms) return;
-                        Feel.select();
-                        onChanged(v);
-                      },
-                      child: SizedBox(
-                        height: 52,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: Center(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: AnimatedDefaultTextStyle(
-                                duration: Motion.of(context, Motion.quick),
-                                style: context.text.labelMedium!.copyWith(
-                                  color: v == value ? Hue.white : Hue.obsidian,
-                                ),
-                                child: ExcludeSemantics(
-                                  excluding: describe != null,
-                                  child: Text(label),
+              Row(
+                children: [
+                  for (final (v, label) in options)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: v == value,
+                        inMutuallyExclusiveGroup: true,
+                        label: describe?.call(v),
+                        child: InkWell(
+                          customBorder: const StadiumBorder(),
+                          highlightColor: Colors.transparent,
+                          onTap: () {
+                            if (v == value && !confirms) return;
+                            Feel.select();
+                            onChanged(v);
+                          },
+                          child: SizedBox(
+                            height: 52,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: Gap.x4,
+                              ),
+                              child: Center(
+                                child: AnimatedDefaultTextStyle(
+                                  duration: Motion.of(context, Motion.quick),
+                                  style: style.copyWith(
+                                    fontSize: style.fontSize! * fit,
+                                    color: v == value
+                                        ? Hue.white
+                                        : Hue.obsidian,
+                                  ),
+                                  child: ExcludeSemantics(
+                                    excluding: describe != null,
+                                    child: Text(
+                                      label,
+                                      maxLines: 1,
+                                      softWrap: false,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -214,12 +232,12 @@ class Segments<T> extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
-                ),
+                ],
+              ),
             ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -275,9 +293,10 @@ class AmountStepper extends StatelessWidget {
         color: Hue.plaster,
         borderRadius: Radii.input,
       ),
+      padding: const EdgeInsets.all(Gap.x4),
       child: Row(
         children: [
-          _Hold(
+          HoldButton(
             icon: AppIcons.remove,
             label: l.lessOf(of),
             onStep: () => step(false),
@@ -297,7 +316,7 @@ class AmountStepper extends StatelessWidget {
                     ),
                   ),
           ),
-          _Hold(
+          HoldButton(
             icon: AppIcons.add,
             label: l.moreOf(of),
             onStep: () => step(true),
@@ -308,18 +327,30 @@ class AmountStepper extends StatelessWidget {
   }
 }
 
-class _Hold extends StatefulWidget {
-  const _Hold({required this.icon, required this.label, required this.onStep});
+/// One step for a tap. Holding it keeps counting.
+class HoldButton extends StatefulWidget {
+  const HoldButton({
+    required this.icon,
+    required this.label,
+    required this.onStep,
+    super.key,
+    this.size = 40,
+  });
 
   final IconData icon;
+
+  /// Read by screen readers.
   final String label;
+
+  /// Does one step. Returns false when there is no next one.
   final bool Function() onStep;
+  final double size;
 
   @override
-  State<_Hold> createState() => _HoldState();
+  State<HoldButton> createState() => _HoldButtonState();
 }
 
-class _HoldState extends State<_Hold> {
+class _HoldButtonState extends State<HoldButton> {
   Timer? _timer;
 
   void _stop() {
@@ -342,24 +373,21 @@ class _HoldState extends State<_Hold> {
     onLongPressEnd: (_) => _stop(),
     onLongPressCancel: _stop,
     excludeFromSemantics: true,
-    child: Padding(
-      padding: const EdgeInsets.all(Gap.x4),
-      child: Semantics(
-        button: true,
-        label: widget.label,
-        child: _Tap(
-          onTap: widget.onStep,
-          minSize: 48,
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Hue.white,
-              border: Border.fromBorderSide(hairline),
-            ),
-            child: Icon(widget.icon, size: 22),
+    child: Semantics(
+      button: true,
+      label: widget.label,
+      child: _Tap(
+        onTap: widget.onStep,
+        minSize: math.max(48, widget.size),
+        child: Container(
+          width: widget.size,
+          height: widget.size,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: Hue.white,
+            border: Border.fromBorderSide(hairline),
           ),
+          child: Icon(widget.icon, size: 22),
         ),
       ),
     ),
@@ -409,99 +437,6 @@ Future<T?> showAppSheet<T>(
   ),
 );
 
-/// A setting with a few choices. A tap opens them in a sheet.
-class ChoiceField<T> extends StatelessWidget {
-  const ChoiceField({
-    required this.label,
-    required this.options,
-    required this.value,
-    required this.onChanged,
-    super.key,
-    this.help,
-  });
-
-  final String label;
-  final List<(T, String)> options;
-  final T value;
-  final void Function(T) onChanged;
-  final String? help;
-
-  Future<void> _open(BuildContext context) async {
-    final picked = await showAppSheet<(T,)>(
-      context,
-      title: label,
-      builder: (sheet) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (help != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(help!, style: sheet.text.bodySmall),
-            ),
-          for (final (v, name) in options)
-            Semantics(
-              selected: v == value,
-              inMutuallyExclusiveGroup: true,
-              child: Pressable(
-                borderRadius: Radii.card,
-                color: v == value ? Hue.bone : Colors.transparent,
-                onTap: () {
-                  Feel.select();
-                  Navigator.pop(sheet, (v,));
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(Gap.x18),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text(name, style: sheet.text.labelLarge)),
-                      if (v == value) const Icon(AppIcons.check, size: 22),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-    if (picked != null && picked.$1 != value) onChanged(picked.$1);
-  }
-
-  @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Semantics(
-      button: true,
-      child: Pressable(
-        onTap: () => _open(context),
-        color: Hue.plaster,
-        borderRadius: Radii.input,
-        scale: 0.985,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(Gap.x26, Gap.x9, Gap.x18, Gap.x9),
-          child: Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 2,
-                  children: [
-                    Text(label, style: context.text.bodySmall),
-                    Text(
-                      options.firstWhere((o) => o.$1 == value).$2,
-                      style: context.text.titleMedium,
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(AppIcons.expand, size: 20),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
 /// The round mark on a food row: a plus that turns into a check.
 class AddMark extends StatelessWidget {
   const AddMark({
@@ -544,23 +479,27 @@ class ActionPill extends StatelessWidget {
   final bool busy;
 
   @override
-  Widget build(BuildContext context) => FilledButton(
-    style: limePill,
-    onPressed: busy ? null : onPressed,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: Gap.x9,
-      children: [
-        if (busy)
-          const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
-        else if (icon != null)
-          Icon(icon),
-        Flexible(child: Text(label, textAlign: TextAlign.center)),
-      ],
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    // More would push the sign away from its word.
+    maxScaleFactor: 1.3,
+    child: FilledButton(
+      style: limePill,
+      onPressed: busy ? null : onPressed,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: Gap.x9,
+        children: [
+          if (busy)
+            const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          else if (icon != null)
+            Icon(icon),
+          Flexible(child: Text(label, textAlign: TextAlign.center)),
+        ],
+      ),
     ),
   );
 }
@@ -576,6 +515,7 @@ class RowTile extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.color = Hue.bone,
+    this.isButton = true,
   });
 
   final String title;
@@ -588,8 +528,15 @@ class RowTile extends StatelessWidget {
   final VoidCallback? onLongPress;
   final Color color;
 
+  /// False for a row around a switch, which screen readers call a switch.
+  final bool isButton;
+
   @override
-  Widget build(BuildContext context) => Pressable(
+  Widget build(BuildContext context) => onTap != null && isButton
+      ? Semantics(button: true, child: _row(context))
+      : _row(context);
+
+  Widget _row(BuildContext context) => Pressable(
     borderRadius: Radii.card,
     color: color,
     scale: 0.985,
@@ -613,7 +560,15 @@ class RowTile extends StatelessWidget {
                 spacing: 2,
                 children: [
                   Text(title, style: context.text.titleMedium),
-                  if (note != null) Text(note!, style: context.text.bodySmall),
+                  if (note != null)
+                    Text(
+                      note!,
+                      style: color == Hue.bone || color == Hue.white
+                          ? context.text.bodySmall
+                          : context.text.bodySmall!.copyWith(
+                              color: Hue.obsidian,
+                            ),
+                    ),
                 ],
               ),
             ),

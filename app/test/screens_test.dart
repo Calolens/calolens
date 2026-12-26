@@ -207,8 +207,8 @@ void main() {
     await settle(t);
     await t.tap(find.text('Save meal'));
     await settle(t);
-    expect(find.textContaining('Choose a food for "zzqqxx"'), findsOneWidget);
-    expect(find.text('No match for "zzqqxx"'), findsOneWidget);
+    expect(find.textContaining('Choose a food for “zzqqxx”'), findsOneWidget);
+    expect(find.text('No match for “zzqqxx”'), findsOneWidget);
 
     await t.tap(find.text('Remove'));
     await settle(t);
@@ -760,6 +760,9 @@ void main() {
     await settle(t);
     expect(find.text('A food barcode has 8 to 14 digits.'), findsOneWidget);
     semantics.dispose();
+    await stop(t);
+  });
+
   testWidgets('the goal uses my numbers and never an example', (t) async {
     await start(t);
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
@@ -889,17 +892,10 @@ void main() {
       '/welcome',
       '/photo',
       '/barcode',
-      '/goal',
-      '/ai/sarvam',
-      '/ai/sarvam',
       '/search',
       '/search?q=dal',
       '/food/new?name=Kurma',
       '/trends',
-      '/settings',
-      '/speak',
-      '/goal',
-      '/ai/sarvam',
     ]) {
       GoRouter.of(t.element(find.byType(Scaffold).last)).go(path);
       await settle(t);

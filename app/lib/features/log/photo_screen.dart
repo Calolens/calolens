@@ -275,10 +275,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
               padding: const EdgeInsets.only(bottom: Gap.x7),
               child: Appear(
                 index: i,
-                child: Semantics(
-                  button: true,
-                  child: RowTile(title: f.title, onTap: () => _choose(f)),
-                ),
+                child: RowTile(title: f.title, onTap: () => _choose(f)),
               ),
             ),
         ],
@@ -309,14 +306,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
         ],
         if (ai == null && found.isEmpty && !_busy) ...[
           SectionTitle(l.photoReaders, top: Gap.x26),
-          Semantics(
-            button: true,
-            child: RowTile(
-              icon: AppIcons.sparkle,
-              title: l.photoAi,
-              note: l.photoAiNote,
-              onTap: () => context.push('/ai'),
-            ),
+          RowTile(
+            icon: AppIcons.sparkle,
+            title: l.photoAi,
+            note: l.photoAiNote,
+            onTap: () => context.push('/ai'),
           ),
         ],
         // An offer only for people without AI, or when it just failed.
@@ -697,26 +691,23 @@ class _QuickMatchRow extends ConsumerWidget {
         ),
       );
     }
-    return Semantics(
-      button: true,
-      child: RowTile(
-        icon: AppIcons.phone,
-        title: l.quickMatch,
-        note: s is QuickMatchAbsent && s.failed
-            ? l.quickMatchFailed
-            : l.quickMatchNote(mb),
-        trailing: const Icon(AppIcons.download, size: 21),
-        onTap: () async {
-          if (await confirm(
-            context,
-            title: l.quickMatchAskTitle(mb),
-            body: l.quickMatchAskBody,
-            action: l.download,
-          )) {
-            await model.download();
-          }
-        },
-      ),
+    return RowTile(
+      icon: AppIcons.phone,
+      title: l.quickMatch,
+      note: s is QuickMatchAbsent && s.failed
+          ? l.quickMatchFailed
+          : l.quickMatchNote(mb),
+      trailing: const Icon(AppIcons.download, size: 21),
+      onTap: () async {
+        if (await confirm(
+          context,
+          title: l.quickMatchAskTitle(mb),
+          body: l.quickMatchAskBody,
+          action: l.download,
+        )) {
+          await model.download();
+        }
+      },
     );
   }
 }

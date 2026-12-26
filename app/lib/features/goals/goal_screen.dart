@@ -14,8 +14,7 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/surfaces.dart';
-import '../settings/signed_line.dart';
+import '../../widgets/signed_line.dart';
 
 /// Age, height, sex, activity and aim of the last goal, so that nobody has to
 /// type them again to change one of them. The weight is in the diary.
@@ -555,7 +554,7 @@ class _NumberRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _StepButton(
+          HoldButton(
             icon: AppIcons.remove,
             label: l.lessOf(name.toLowerCase()),
             onStep: () => step(false),
@@ -594,7 +593,7 @@ class _NumberRow extends StatelessWidget {
               ),
             ),
           ),
-          _StepButton(
+          HoldButton(
             icon: AppIcons.add,
             label: l.moreOf(name.toLowerCase()),
             onStep: () => step(true),
@@ -636,68 +635,6 @@ class _NumberRow extends StatelessWidget {
       ],
     );
   }
-}
-
-/// One step for a tap. Holding it keeps counting.
-class _StepButton extends StatefulWidget {
-  const _StepButton({
-    required this.icon,
-    required this.label,
-    required this.onStep,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool Function() onStep;
-
-  @override
-  State<_StepButton> createState() => _StepButtonState();
-}
-
-class _StepButtonState extends State<_StepButton> {
-  Timer? _timer;
-  bool _down = false;
-
-  void _stop() {
-    _timer?.cancel();
-    _timer = null;
-  }
-
-  @override
-  void dispose() {
-    _stop();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    excludeFromSemantics: true,
-    onLongPressStart: (_) => _timer = Timer.periodic(
-      const Duration(milliseconds: 90),
-      (_) => widget.onStep() ? null : _stop(),
-    ),
-    onLongPressEnd: (_) => _stop(),
-    onLongPressCancel: _stop,
-    child: Semantics(
-      button: true,
-      label: widget.label,
-      child: InkResponse(
-        onTap: widget.onStep,
-        onHighlightChanged: (v) => setState(() => _down = v),
-        highlightColor: Colors.transparent,
-        child: SizedBox.square(
-          dimension: 52,
-          child: Center(
-            child: PressScale(
-              pressed: _down,
-              scale: 0.9,
-              child: IconDisc(widget.icon, size: 40, color: Hue.white),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 /// Five bars that grow with the activity. One tap on a bar chooses it.

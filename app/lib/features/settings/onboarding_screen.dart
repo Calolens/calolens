@@ -139,15 +139,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 onPressed: _start,
               ),
               const SizedBox(height: Gap.x9),
-              Semantics(
-                button: true,
-                child: RowTile(
-                  icon: AppIcons.sparkle,
-                  title: l.connectSarvam,
-                  note: l.connectSarvamNote,
-                  // The list of providers is one step back.
-                  onTap: () => _start(['/ai', '/ai/${AiVendor.sarvam.name}']),
-                ),
+              RowTile(
+                icon: AppIcons.sparkle,
+                title: l.connectSarvam,
+                note: l.connectSarvamNote,
+                // The list of providers is one step back.
+                onTap: () => _start(['/ai', '/ai/${AiVendor.sarvam.name}']),
               ),
               if (!context.largeText) small,
             ],

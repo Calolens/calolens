@@ -16,7 +16,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../quick_match/quick_match_card.dart';
-import 'choice_row.dart';
+import '../../widgets/choice_row.dart';
 
 /// Every choice of the app, the ones people change most at the top.
 class SettingsScreen extends ConsumerWidget {
@@ -57,6 +57,7 @@ class SettingsScreen extends ConsumerWidget {
           title: title,
           note: note,
           onTap: flip,
+          isButton: false,
           trailing: Switch(value: value, onChanged: (_) => flip()),
         ),
       );

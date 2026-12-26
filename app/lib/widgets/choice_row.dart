@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/icons.dart';
-import '../../core/motion.dart';
-import '../../core/theme.dart';
-import '../../widgets/controls.dart';
-import '../../widgets/surfaces.dart';
+import '../core/icons.dart';
+import '../core/motion.dart';
+import '../core/theme.dart';
+import 'controls.dart';
+import 'surfaces.dart';
 
 /// A bone row that shows the chosen one of many. A tap opens them in a sheet.
 class ChoiceRow<T> extends StatelessWidget {
@@ -65,15 +65,12 @@ class ChoiceRow<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
-    child: Semantics(
-      button: true,
-      child: RowTile(
-        icon: icon,
-        title: title,
-        note: options.firstWhere((o) => o.$1 == value).$2,
-        trailing: const Icon(AppIcons.expand, size: 21),
-        onTap: () => _open(context),
-      ),
+    child: RowTile(
+      icon: icon,
+      title: title,
+      note: options.firstWhere((o) => o.$1 == value).$2,
+      trailing: const Icon(AppIcons.expand, size: 21),
+      onTap: () => _open(context),
     ),
   );
 }

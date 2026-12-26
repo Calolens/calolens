@@ -234,7 +234,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
   }
 
   Future<void> _portion(Food food) async {
-    final r = await showPortionSheet(context, food);
+    final r = await showPortionSheet(context, food, saves: true);
     if (r != null && mounted) {
       context.pop([DraftItem.pick(food, r.$1, Origin.barcode, fat: r.$2)]);
     }
@@ -297,14 +297,11 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
         if (found != null)
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: Semantics(
-              button: true,
-              child: RowTile(
-                icon: AppIcons.check,
-                title: found.title,
-                note: l.chooseAmount,
-                onTap: () => _portion(found),
-              ),
+            child: RowTile(
+              icon: AppIcons.check,
+              title: found.title,
+              note: l.barcodeFoundNote,
+              onTap: () => _portion(found),
             ),
           )
         else if (problem != null && problem != LookupProblem.invalid)

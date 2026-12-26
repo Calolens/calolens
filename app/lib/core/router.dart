@@ -71,6 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => SearchScreen(
           query: s.uri.queryParameters['q'] ?? '',
           foodOnly: s.uri.queryParameters['food'] == '1',
+          logs: s.uri.queryParameters['logs'] == '1',
           slot: slot(s),
         ),
       ),

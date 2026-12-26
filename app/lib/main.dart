@@ -90,14 +90,8 @@ class CaloLensApp extends ConsumerWidget {
 }
 
 /// Clear bars on every page. MaterialApp alone would make the bottom bar black.
-Widget _withBars(BuildContext context, Widget? child) => ValueListenableBuilder(
-  valueListenable: darkPageOpen,
-  builder: (context, dark, child) => AnnotatedRegion(
-    value: systemBars(dark ? Brightness.dark : Brightness.light),
-    child: child!,
-  ),
-  child: child,
-);
+Widget _withBars(BuildContext context, Widget? child) =>
+    AnnotatedRegion(value: systemBars, child: child!);
 
 const localizationDelegates = [
   AppLocalizations.delegate,
