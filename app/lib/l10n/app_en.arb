@@ -132,33 +132,6 @@
       }
     }
   },
-  "katoriFull": "{slot}, {kcal} kcal logged. Add more",
-  "@katoriFull": {
-    "placeholders": {
-      "slot": {
-        "type": "String"
-      },
-      "kcal": {
-        "type": "String"
-      }
-    }
-  },
-  "katoriLogged": "{slot}, logged. Add more",
-  "@katoriLogged": {
-    "placeholders": {
-      "slot": {
-        "type": "String"
-      }
-    }
-  },
-  "katoriEmpty": "{slot}, nothing logged. Add a meal",
-  "@katoriEmpty": {
-    "placeholders": {
-      "slot": {
-        "type": "String"
-      }
-    }
-  },
   "setGoal": "Set a daily goal",
   "nothingLogged": "Nothing logged for this day yet.",
   "copyPreviousDay": "{count, plural, =1{Copy 1 meal from the day before} other{Copy {count} meals from the day before}}",
@@ -741,11 +714,6 @@
   "backupFailed": "That did not work. Nothing was changed.",
   "summaries": "Summaries",
   "aiSummaries": "AI summaries",
-  "appearance": "Appearance",
-  "themeAutomatic": "Automatic",
-  "themeLight": "Light",
-  "themeDark": "Dark",
-  "themeNote": "Automatic follows your phone.",
   "aiSummariesNote": "Written by your AI provider from confirmed numbers",
   "summaryLanguage": "Language for AI summaries",
   "foodISeeMost": "Food I eat most",
@@ -942,5 +910,40 @@
   "example1": "2 idli, sambar and filter coffee",
   "example2": "1 katori dal, 2 roti and curd",
   "example3": "Chicken biryani, half a plate",
-  "allSet": "Everything is matched. Save, or change an amount."
+  "allSet": "Everything is matched. Save, or change an amount.",
+  "log": "Log",
+  "ofGrams": "of {grams} g",
+  "@ofGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "eatenToday": "kcal eaten today",
+  "eatenThen": "kcal eaten",
+  "kcalLeft": "{kcal} kcal left",
+  "@kcalLeft": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalOver": "{kcal} kcal over",
+  "@kcalOver": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "goalOf": "Goal {kcal}",
+  "@goalOf": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  }
 }

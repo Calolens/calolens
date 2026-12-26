@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/database.dart';
+import '../../core/icons.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
@@ -231,13 +232,13 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
       children: [
         Semantics(
           button: true,
-          child: CloudCard(
+          child: PaperCard(
             onTap: _busy ? null : _scan,
             padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 20),
             child: Column(
               spacing: 16,
               children: [
-                const IconDisc(Icons.qr_code_scanner_rounded, size: 72),
+                const IconDisc(AppIcons.barcode, size: 72),
                 Text(l.scanBarcode, style: context.text.titleMedium),
               ],
             ),

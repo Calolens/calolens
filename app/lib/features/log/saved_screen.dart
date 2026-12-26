@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -96,16 +97,14 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 Text(
                   meal.entries.map((e) => e.foodName).join(' · '),
                   textAlign: TextAlign.center,
-                  style: context.text.bodyLarge?.copyWith(
-                    color: context.colors.onSurfaceVariant,
-                  ),
+                  style: context.text.bodyLarge?.copyWith(color: Hue.ash),
                 ),
               ],
               const SizedBox(height: 24),
               WithNumbers(
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: CloudCard(
+                  child: PaperCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 20,
@@ -121,7 +120,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   ),
                 ),
               ),
-              CloudCard(
+              PaperCard(
                 child: AnimatedSize(
                   duration: Motion.of(context, Motion.move),
                   curve: Motion.curve,
@@ -162,7 +161,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                             if (ai?.provider.speaker != null)
                               OutlinedButton.icon(
                                 onPressed: _speaking ? null : _speak,
-                                icon: const Icon(Icons.volume_up_outlined),
+                                icon: const Icon(AppIcons.speaker),
                                 label: Text(
                                   _speaking ? l.preparingVoice : l.readAloud,
                                 ),
@@ -198,12 +197,7 @@ class _Tick extends StatelessWidget {
       duration: Motion.of(context, Motion.count),
       curve: Curves.easeOutBack,
       builder: (_, v, child) => Transform.scale(scale: v, child: child),
-      child: IconDisc(
-        Icons.check_rounded,
-        size: 72,
-        color: context.palette.good,
-        ink: Palette.charcoal,
-      ),
+      child: IconDisc(AppIcons.check, size: 72, color: Hue.yellow),
     ),
   );
 }

@@ -379,24 +379,6 @@ abstract class AppLocalizations {
   /// **'of {goal} kcal'**
   String ofGoal(String goal);
 
-  /// No description provided for @katoriFull.
-  ///
-  /// In en, this message translates to:
-  /// **'{slot}, {kcal} kcal logged. Add more'**
-  String katoriFull(String slot, String kcal);
-
-  /// No description provided for @katoriLogged.
-  ///
-  /// In en, this message translates to:
-  /// **'{slot}, logged. Add more'**
-  String katoriLogged(String slot);
-
-  /// No description provided for @katoriEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'{slot}, nothing logged. Add a meal'**
-  String katoriEmpty(String slot);
-
   /// No description provided for @setGoal.
   ///
   /// In en, this message translates to:
@@ -1825,36 +1807,6 @@ abstract class AppLocalizations {
   /// **'AI summaries'**
   String get aiSummaries;
 
-  /// No description provided for @appearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get appearance;
-
-  /// No description provided for @themeAutomatic.
-  ///
-  /// In en, this message translates to:
-  /// **'Automatic'**
-  String get themeAutomatic;
-
-  /// No description provided for @themeLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get themeLight;
-
-  /// No description provided for @themeDark.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get themeDark;
-
-  /// No description provided for @themeNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Automatic follows your phone.'**
-  String get themeNote;
-
   /// No description provided for @aiSummariesNote.
   ///
   /// In en, this message translates to:
@@ -2346,6 +2298,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything is matched. Save, or change an amount.'**
   String get allSet;
+
+  /// No description provided for @log.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get log;
+
+  /// No description provided for @ofGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'of {grams} g'**
+  String ofGrams(String grams);
+
+  /// No description provided for @eatenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal eaten today'**
+  String get eatenToday;
+
+  /// No description provided for @eatenThen.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal eaten'**
+  String get eatenThen;
+
+  /// No description provided for @kcalLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal left'**
+  String kcalLeft(String kcal);
+
+  /// No description provided for @kcalOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal over'**
+  String kcalOver(String kcal);
+
+  /// No description provided for @goalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {kcal}'**
+  String goalOf(String kcal);
 }
 
 class _AppLocalizationsDelegate

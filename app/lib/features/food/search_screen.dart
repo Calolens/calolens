@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
 import '../../core/foods.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -164,14 +165,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 hintText: l.searchHint,
                 hintMaxLines: 1,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                prefixIcon: const Icon(Icons.search_rounded),
+                prefixIcon: const Icon(AppIcons.search),
                 suffixIcon: ListenableBuilder(
                   listenable: _field,
                   builder: (_, _) => _field.text.isEmpty
                       ? const SizedBox.shrink()
                       : IconButton(
                           tooltip: l.clear,
-                          icon: const Icon(Icons.close_rounded),
+                          icon: const Icon(AppIcons.close),
                           onPressed: () {
                             _wait?.cancel();
                             _field.clear();
@@ -218,7 +219,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Widget _addOwnTile() => _Row(
     onTap: _addOwn,
-    leading: IconDisc(Icons.edit_outlined, color: context.palette.card),
+    leading: IconDisc(AppIcons.edit, color: Hue.white),
     title: context.l.addOwnFood,
   );
 
@@ -259,9 +260,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             child: Text(
               l.searchIntro,
               textAlign: TextAlign.center,
-              style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onSurfaceVariant,
-              ),
+              style: context.text.bodyMedium?.copyWith(color: Hue.ash),
             ),
           ),
         _addOwnTile(),
@@ -358,7 +357,7 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Pressable(
-    borderRadius: Radii.field,
+    borderRadius: Radii.card,
     scale: 0.985,
     onTap: onTap,
     onLongPress: onLongPress,

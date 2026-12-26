@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/icons.dart';
+
 import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
@@ -19,6 +21,7 @@ class CircleButton extends StatelessWidget {
     this.filled = false,
     this.size = 44,
     this.color,
+    this.bare = false,
   });
 
   final IconData icon;
@@ -30,9 +33,12 @@ class CircleButton extends StatelessWidget {
   final double size;
   final Color? color;
 
+  /// Only the icon, for a quiet action in a row or a title bar.
+  final bool bare;
+
   @override
   Widget build(BuildContext context) {
-    final off = onTap == null, c = context.colors;
+    final off = onTap == null;
     return Tooltip(
       message: label,
       excludeFromSemantics: true,
@@ -51,18 +57,19 @@ class CircleButton extends StatelessWidget {
             height: size,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: filled
-                  ? (off ? context.palette.track : c.primary)
-                  : color ?? context.palette.control,
+              color: filled ? (off ? Hue.plaster : Hue.carbon) : color,
+              border: filled || bare || color != null
+                  ? null
+                  : Border.all(color: off ? Hue.slate : Hue.carbon),
             ),
             child: Icon(
               icon,
               size: size * 0.5,
               color: off
-                  ? c.onSurfaceVariant.withValues(alpha: 0.6)
+                  ? Hue.slate
                   : filled
-                  ? c.onPrimary
-                  : c.onSurface,
+                  ? Hue.white
+                  : Hue.obsidian,
             ),
           ),
         ),
@@ -105,7 +112,7 @@ class _TapState extends State<_Tap> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: _focus
-                  ? Border.all(color: context.palette.energy, width: 3)
+                  ? Border.all(color: Hue.carbon, width: 2, strokeAlign: 4)
                   : null,
             ),
             child: widget.child,
@@ -116,7 +123,7 @@ class _TapState extends State<_Tap> {
   );
 }
 
-/// Two to five choices in one pill. The dark thumb slides to the chosen one.
+/// Two to five choices in one bone pill. The black thumb slides to the chosen one.
 class Segments<T> extends StatelessWidget {
   const Segments({
     required this.options,
@@ -140,12 +147,12 @@ class Segments<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = options.indexWhere((o) => o.$1 == value);
-    final n = options.length, c = context.colors;
+    final n = options.length;
     return Container(
-      height: 48,
-      decoration: ShapeDecoration(
-        color: context.palette.control,
-        shape: const StadiumBorder(),
+      height: 52,
+      decoration: const BoxDecoration(
+        color: Hue.bone,
+        borderRadius: Radii.button,
       ),
       child: Stack(
         children: [
@@ -157,12 +164,12 @@ class Segments<T> extends StatelessWidget {
               child: FractionallySizedBox(
                 widthFactor: 1 / n,
                 heightFactor: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
+                child: const Padding(
+                  padding: EdgeInsets.all(Gap.x4),
                   child: DecoratedBox(
-                    decoration: ShapeDecoration(
-                      color: c.primary,
-                      shape: const StadiumBorder(),
+                    decoration: BoxDecoration(
+                      color: Hue.carbon,
+                      borderRadius: Radii.button,
                     ),
                   ),
                 ),
@@ -186,7 +193,7 @@ class Segments<T> extends StatelessWidget {
                         onChanged(v);
                       },
                       child: SizedBox(
-                        height: 48,
+                        height: 52,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           child: Center(
@@ -195,8 +202,7 @@ class Segments<T> extends StatelessWidget {
                               child: AnimatedDefaultTextStyle(
                                 duration: Motion.of(context, Motion.quick),
                                 style: context.text.labelMedium!.copyWith(
-                                  fontSize: 14,
-                                  color: v == value ? c.onPrimary : c.onSurface,
+                                  color: v == value ? Hue.white : Hue.obsidian,
                                 ),
                                 child: ExcludeSemantics(
                                   excluding: describe != null,
@@ -265,14 +271,14 @@ class AmountStepper extends StatelessWidget {
     }
 
     return Container(
-      decoration: ShapeDecoration(
-        color: context.palette.control,
-        shape: const StadiumBorder(),
+      decoration: const BoxDecoration(
+        color: Hue.plaster,
+        borderRadius: Radii.input,
       ),
       child: Row(
         children: [
           _Hold(
-            icon: Icons.remove_rounded,
+            icon: AppIcons.remove,
             label: l.lessOf(of),
             onStep: () => step(false),
           ),
@@ -292,7 +298,7 @@ class AmountStepper extends StatelessWidget {
                   ),
           ),
           _Hold(
-            icon: Icons.add_rounded,
+            icon: AppIcons.add,
             label: l.moreOf(of),
             onStep: () => step(true),
           ),
@@ -337,7 +343,7 @@ class _HoldState extends State<_Hold> {
     onLongPressCancel: _stop,
     excludeFromSemantics: true,
     child: Padding(
-      padding: const EdgeInsets.all(2),
+      padding: const EdgeInsets.all(Gap.x4),
       child: Semantics(
         button: true,
         label: widget.label,
@@ -347,12 +353,10 @@ class _HoldState extends State<_Hold> {
           child: Container(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              // On the page the stepper has the card colour itself.
-              color: context.palette.control == context.palette.card
-                  ? context.colors.surface
-                  : context.palette.card,
+              color: Hue.white,
+              border: Border.fromBorderSide(hairline),
             ),
             child: Icon(widget.icon, size: 22),
           ),
@@ -380,7 +384,7 @@ Future<T?> showAppSheet<T>(
     child: SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+        padding: const EdgeInsets.fromLTRB(Gap.x26, 0, Gap.x26, Gap.x26),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -396,7 +400,7 @@ Future<T?> showAppSheet<T>(
                 ?action,
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: Gap.x18),
             Builder(builder: builder),
           ],
         ),
@@ -439,18 +443,18 @@ class ChoiceField<T> extends StatelessWidget {
               selected: v == value,
               inMutuallyExclusiveGroup: true,
               child: Pressable(
-                borderRadius: Radii.field,
-                color: v == value ? sheet.palette.card : Colors.transparent,
+                borderRadius: Radii.card,
+                color: v == value ? Hue.bone : Colors.transparent,
                 onTap: () {
                   Feel.select();
                   Navigator.pop(sheet, (v,));
                 },
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(Gap.x18),
                   child: Row(
                     children: [
                       Expanded(child: Text(name, style: sheet.text.labelLarge)),
-                      if (v == value) const Icon(Icons.check_rounded, size: 22),
+                      if (v == value) const Icon(AppIcons.check, size: 22),
                     ],
                   ),
                 ),
@@ -468,11 +472,11 @@ class ChoiceField<T> extends StatelessWidget {
       button: true,
       child: Pressable(
         onTap: () => _open(context),
-        color: context.palette.control,
-        borderRadius: Radii.field,
+        color: Hue.plaster,
+        borderRadius: Radii.input,
         scale: 0.985,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 9.5, 16, 9.5),
+          padding: const EdgeInsets.fromLTRB(Gap.x26, Gap.x9, Gap.x18, Gap.x9),
           child: Row(
             spacing: 8,
             children: [
@@ -484,15 +488,12 @@ class ChoiceField<T> extends StatelessWidget {
                     Text(label, style: context.text.bodySmall),
                     Text(
                       options.firstWhere((o) => o.$1 == value).$2,
-                      style: context.text.bodyLarge,
+                      style: context.text.titleMedium,
                     ),
                   ],
                 ),
               ),
-              Icon(
-                Icons.expand_more_rounded,
-                color: context.colors.onSurfaceVariant,
-              ),
+              const Icon(AppIcons.expand, size: 20),
             ],
           ),
         ),
@@ -501,7 +502,7 @@ class ChoiceField<T> extends StatelessWidget {
   );
 }
 
-/// The round mark on a food row: a plus that turns into a tick.
+/// The round mark on a food row: a plus that turns into a check.
 class AddMark extends StatelessWidget {
   const AddMark({
     required this.on,
@@ -515,35 +516,220 @@ class AddMark extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Semantics(
-      button: true,
-      label: label,
-      child: _Tap(
-        onTap: onTap,
-        minSize: 48,
-        child: AnimatedContainer(
-          duration: Motion.of(context, Motion.quick),
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: on ? c.primary : context.palette.control,
-          ),
-          child: AnimatedSwitcher(
-            duration: Motion.of(context, Motion.quick),
-            transitionBuilder: (child, a) =>
-                ScaleTransition(scale: a, child: child),
-            child: Icon(
-              on ? Icons.check_rounded : Icons.add_rounded,
-              key: ValueKey(on),
-              size: 22,
-              color: on ? c.onPrimary : c.onSurface,
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    child: _Tap(
+      onTap: onTap,
+      minSize: 48,
+      child: PlusMark(on ? Mark.check : Mark.plus, size: 31),
+    ),
+  );
+}
+
+/// The one green button of a screen: it logs or saves a meal, or starts the
+/// app. Every other button is black or outlined.
+class ActionPill extends StatelessWidget {
+  const ActionPill({
+    required this.label,
+    required this.onPressed,
+    super.key,
+    this.icon,
+    this.busy = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+    style: limePill,
+    onPressed: busy ? null : onPressed,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: Gap.x9,
+      children: [
+        if (busy)
+          const SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        else if (icon != null)
+          Icon(icon),
+        Flexible(child: Text(label, textAlign: TextAlign.center)),
+      ],
+    ),
+  );
+}
+
+/// A bone row that opens something: an icon, a title, a short note.
+class RowTile extends StatelessWidget {
+  const RowTile({
+    required this.title,
+    super.key,
+    this.icon,
+    this.note,
+    this.trailing,
+    this.onTap,
+    this.onLongPress,
+    this.color = Hue.bone,
+  });
+
+  final String title;
+  final IconData? icon;
+  final String? note;
+
+  /// What stands at the end. A row that opens a page shows an arrow by itself.
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    borderRadius: Radii.card,
+    color: color,
+    scale: 0.985,
+    onTap: onTap,
+    onLongPress: onLongPress,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 66),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Gap.x18,
+          vertical: Gap.x13,
+        ),
+        child: Row(
+          spacing: Gap.x13,
+          children: [
+            if (icon != null) Icon(icon),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: [
+                  Text(title, style: context.text.titleMedium),
+                  if (note != null) Text(note!, style: context.text.bodySmall),
+                ],
+              ),
+            ),
+            if (trailing != null)
+              trailing!
+            else if (onTap != null)
+              const Icon(AppIcons.chevronRight, size: 18),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// A bone row that opens in place. [open] and [onToggle] belong to the screen,
+/// so that it can remember them.
+class AccordionRow extends StatelessWidget {
+  const AccordionRow({
+    required this.title,
+    required this.open,
+    required this.onToggle,
+    required this.child,
+    super.key,
+    this.icon,
+    this.note,
+    this.value,
+    this.trailing,
+  });
+
+  final String title;
+  final bool open;
+  final VoidCallback onToggle;
+
+  /// Shown while the row is open.
+  final Widget child;
+  final IconData? icon;
+
+  /// A short line under the title, shown while the row is closed.
+  final String? note;
+
+  /// A number at the end, before the mark.
+  final Widget? value;
+
+  /// In place of the plus that opens the row.
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Hue.bone,
+    borderRadius: Radii.card,
+    clipBehavior: Clip.antiAlias,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          button: true,
+          expanded: open,
+          child: InkWell(
+            onTap: () {
+              Feel.select();
+              onToggle();
+            },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 70),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Gap.x18,
+                  vertical: Gap.x11,
+                ),
+                child: Row(
+                  spacing: Gap.x13,
+                  children: [
+                    if (icon != null) Icon(icon),
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 2,
+                        children: [
+                          Text(title, style: context.text.titleMedium),
+                          if (note != null && !open)
+                            Text(
+                              note!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.text.bodySmall,
+                            ),
+                          if (context.largeText) ?value,
+                        ],
+                      ),
+                    ),
+                    if (!context.largeText) ?value,
+                    trailing ?? PlusMark(open ? Mark.minus : Mark.plus),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
-      ),
-    );
-  }
+        AnimatedSize(
+          duration: Motion.of(context, Motion.move),
+          curve: Motion.curve,
+          alignment: Alignment.topCenter,
+          child: open
+              ? Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Gap.x18,
+                    0,
+                    Gap.x18,
+                    Gap.x18,
+                  ),
+                  child: child,
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
+    ),
+  );
 }

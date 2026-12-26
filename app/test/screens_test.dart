@@ -7,7 +7,6 @@ import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/theme.dart';
-import 'package:calolens/core/theme_mode.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:dio/dio.dart';
@@ -52,16 +51,13 @@ void main() {
       Platform.environment['FLUTTER_ROOT']!,
       'bin/cache/artifacts/material_fonts',
     );
-    const figtree = 'assets/fonts/Figtree-';
+    const own = 'assets/fonts';
     for (final (family, files) in [
       (
-        'Figtree',
-        [
-          '${figtree}Regular.ttf',
-          '${figtree}Medium.ttf',
-          '${figtree}SemiBold.ttf',
-        ],
+        'SpaceGrotesk',
+        ['$own/SpaceGrotesk-Medium.ttf', '$own/SpaceGrotesk-SemiBold.ttf'],
       ),
+      ('CaloLensIcons', ['$own/CaloLensIcons.ttf']),
       ('MaterialIcons', [p.join(fonts, 'MaterialIcons-Regular.otf')]),
     ]) {
       final loader = FontLoader(family);
@@ -131,6 +127,8 @@ void main() {
 
   testWidgets('type a meal offline, check it, save it', (t) async {
     await start(t);
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
     await t.tap(find.text('Say or type'));
     await settle(t);
     expect(
@@ -156,6 +154,8 @@ void main() {
     t,
   ) async {
     await start(t);
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
     await t.tap(find.text('Say or type'));
     await settle(t);
     await t.enterText(find.byType(TextField).first, '2 idli and zzqqxx');
@@ -223,6 +223,8 @@ void main() {
 
   testWidgets('add several foods from search without leaving it', (t) async {
     await start(t);
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
     await t.tap(find.text('Search'));
     await settle(t);
     await t.enterText(find.byType(TextField), 'idli');
@@ -256,6 +258,8 @@ void main() {
 
   testWidgets('swipe a meal away and undo', (t) async {
     await start(t);
+    await t.tap(find.bySemanticsLabel('Add a meal'));
+    await settle(t);
     await t.tap(find.text('Search'));
     await settle(t);
     await t.enterText(find.byType(TextField), 'idli');
@@ -263,6 +267,14 @@ void main() {
     await t.tap(find.bySemanticsLabel(RegExp('^Add .*[Ii]dli')).first);
     await settle(t);
     await t.tap(find.textContaining('Add to '));
+    await settle(t);
+    // The meal is folded into its row, under the message. A tap opens it.
+    await t.pump(const Duration(seconds: 6));
+    await settle(t);
+    await see(t, find.text('Idli'));
+    await t.ensureVisible(find.text('Idli'));
+    await settle(t);
+    await t.tap(find.text('Idli'));
     await settle(t);
     final row = find.byWidgetPredicate(
       (w) => w is Dismissible && w.direction == DismissDirection.endToStart,
@@ -345,7 +357,8 @@ void main() {
 
   testWidgets('settings rows do not overlap for screen readers', (t) async {
     final semantics = t.ensureSemantics();
-    await start(t);
+    // The whole page at once, so that no row is cut off by the bar.
+    await start(t, size: const Size(360, 2600));
     GoRouter.of(t.element(find.byType(Scaffold).last)).go('/settings');
     await settle(t);
 
@@ -397,96 +410,46 @@ void main() {
     await stop(t);
   });
 
-  testWidgets('the theme can be chosen, and is kept', (t) async {
-    final dir = Directory.systemTemp.createTempSync('theme');
-    final messenger = t.binding.defaultBinaryMessenger;
-    const paths = MethodChannel('plugins.flutter.io/path_provider');
-    const native = MethodChannel('app.calolens/theme');
-    final told = <String>[];
-    messenger
-      ..setMockMethodCallHandler(paths, (_) async => dir.path)
-      ..setMockMethodCallHandler(native, (c) async {
-        told.add(File('${dir.path}/theme').readAsStringSync());
-        return null;
-      });
-    addTearDown(() {
-      messenger
-        ..setMockMethodCallHandler(paths, null)
-        ..setMockMethodCallHandler(native, null);
-      themeMode.value = ThemeMode.system;
-      dir.deleteSync(recursive: true);
-    });
-    Brightness shown() =>
-        Theme.of(t.element(find.byType(Scaffold).last)).brightness;
-
-    await start(t);
-    await t.tap(find.text('Settings'));
-    await settle(t);
-    expect(shown(), Brightness.light);
-
-    await see(t, find.text('Dark'));
-    await t.tap(find.text('Dark'));
-    await settle(t);
-    expect(shown(), Brightness.dark);
-    expect(told, ['dark']);
-
-    // A new start reads the choice again.
-    themeMode.value = ThemeMode.system;
-    await t.runAsync(loadThemeMode);
-    expect(themeMode.value, ThemeMode.dark);
-
-    // The choice wins over the phone, until it is automatic again.
+  testWidgets('the app stays light on a phone set to dark', (t) async {
     t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    await t.tap(find.text('Light'));
-    await settle(t);
-    expect(shown(), Brightness.light);
-    await t.tap(find.text('Automatic'));
-    await settle(t);
-    expect(shown(), Brightness.dark);
-    expect(told, ['dark', 'light', 'system']);
-
-    // A damaged file must not stop the app.
-    File('${dir.path}/theme').writeAsStringSync('?');
-    await t.runAsync(loadThemeMode);
-    expect(themeMode.value, ThemeMode.system);
+    await start(t);
+    final page = t.element(find.byType(Scaffold).last);
+    expect(Theme.of(page).brightness, Brightness.light);
+    expect(Theme.of(page).scaffoldBackgroundColor, Hue.paper);
     await stop(t);
   });
 
-  test('text colours have enough contrast in both themes', () {
+  test('text colours have enough contrast', () {
     double contrast(Color a, Color b) {
       final x = a.computeLuminance(), y = b.computeLuminance();
       return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
     }
 
-    for (final brightness in Brightness.values) {
-      final theme = buildTheme(brightness), c = theme.colorScheme;
-      final p = theme.extension<Palette>()!;
-      for (final (name, fg, bg) in [
-        ('text', c.onSurface, c.surface),
-        ('text on cards', c.onSurface, p.card),
-        ('quiet text', c.onSurfaceVariant, c.surface),
-        ('quiet text on cards', c.onSurfaceVariant, p.card),
-        ('quiet text on controls', c.onSurfaceVariant, p.onCard.control),
-        ('quiet text on the sky', c.onSurfaceVariant, p.skyTop),
-        ('buttons', c.onPrimary, c.primary),
-        ('questions', p.onAsk, p.ask),
-        ('titles in questions', c.onSurface, p.ask),
-        ('disabled buttons', c.onSurfaceVariant, p.track),
-        ('navigation', c.onSurfaceVariant, p.bar.withValues(alpha: 1)),
-        ('controls in questions', c.onSurface, p.onCard.control),
-        ('plate', c.onSurface, p.plate),
-        ('errors', c.error, c.surface),
-        ('errors on cards', c.error, p.card),
-      ]) {
+    const light = [
+      Hue.paper,
+      Hue.white,
+      Hue.bone,
+      Hue.plaster,
+      Hue.yellow,
+      Hue.pink,
+      Hue.blue,
+    ];
+    for (final (name, fg, grounds) in [
+      ('text', Hue.obsidian, [...light, Hue.lime]),
+      ('muted text', Hue.ash, [Hue.paper, Hue.white, Hue.bone, Hue.plaster]),
+      ('text on black', Hue.white, [Hue.carbon]),
+    ]) {
+      for (final bg in grounds) {
         expect(
           contrast(fg, bg),
           greaterThanOrEqualTo(4.5),
-          reason: '$name, ${brightness.name}',
+          reason: '$name on $bg',
         );
       }
-      for (final bg in [c.surface, p.card, p.plate]) {
-        expect(contrast(p.energy, bg), greaterThanOrEqualTo(3));
-      }
+    }
+    // Borders and charts.
+    for (final bg in light) {
+      expect(contrast(Hue.carbon, bg), greaterThanOrEqualTo(3));
     }
   });
 }

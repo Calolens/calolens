@@ -5,12 +5,14 @@ import 'package:ai_core/ai_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../../core/ai_log.dart';
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -253,9 +255,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 _Step.idle => l.speakUnsupported(ai!.name),
               },
               textAlign: TextAlign.center,
-              style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onSurfaceVariant,
-              ),
+              style: context.text.bodyMedium?.copyWith(color: Hue.ash),
             ),
           ),
         if (ai == null && !busy) ...[
@@ -263,7 +263,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           Center(
             child: OutlinedButton.icon(
               onPressed: () => context.push('/ai'),
-              icon: const Icon(Icons.mic_none_rounded),
+              icon: const Icon(AppIcons.mic),
               label: Text(l.setUpAi),
             ),
           ),
@@ -331,7 +331,7 @@ class _MicButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette, still = MediaQuery.disableAnimationsOf(context);
+    final still = MediaQuery.disableAnimationsOf(context);
     return SizedBox.square(
       dimension: 168,
       child: Stack(
@@ -347,7 +347,7 @@ class _MicButton extends StatelessWidget {
                   height: 112 + 52 * v,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: p.energy.withValues(alpha: 0.16),
+                    color: Hue.yellow,
                   ),
                 ),
               ),
@@ -355,15 +355,15 @@ class _MicButton extends StatelessWidget {
               dimension: 120,
               child: CircularProgressIndicator(
                 value: progress.clamp(0, 1),
-                strokeWidth: 5,
+                strokeWidth: 4,
                 strokeCap: StrokeCap.round,
-                color: p.energy,
-                backgroundColor: p.track,
+                color: Hue.carbon,
+                backgroundColor: Hue.bone,
               ),
             ),
           ],
           CircleButton(
-            icon: recording ? Icons.stop_rounded : Icons.mic_rounded,
+            icon: recording ? AppIcons.stop : AppIcons.mic,
             label: recording ? context.l.stopRecording : context.l.logSpeak,
             filled: true,
             size: 96,

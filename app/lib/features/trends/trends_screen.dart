@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -63,11 +64,11 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             ),
             const SizedBox(height: 16),
             if (logged == 0)
-              CloudCard(
+              PaperCard(
                 child: Row(
                   spacing: 14,
                   children: [
-                    const IconDisc(Icons.bar_chart_rounded),
+                    const IconDisc(AppIcons.trends),
                     Expanded(
                       child: Text(
                         l.trendsEmpty,
@@ -78,7 +79,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                 ),
               )
             else if (hide)
-              CloudCard(
+              PaperCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 6,
@@ -92,7 +93,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                 ),
               )
             else ...[
-              CloudCard(
+              PaperCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -119,7 +120,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              CloudCard(
+              PaperCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 16,
@@ -137,7 +138,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             ],
             if (!hide) ...[
               const SizedBox(height: 12),
-              CloudCard(
+              PaperCard(
                 child: _Weight(from: from, today: today, days: _days),
               ),
             ],
@@ -162,7 +163,7 @@ class _EnergyChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, colors = context.colors;
+    final l = context.l;
     final values = [for (final d in days) totals[dayKey(d)]?.kcal ?? 0.0];
     final most = math.max(values.reduce(math.max), goal ?? 0);
     final step = most <= 1500 ? 500.0 : 1000.0;
@@ -195,14 +196,14 @@ class _EnergyChart extends StatelessWidget {
                     drawVerticalLine: false,
                     horizontalInterval: step,
                     getDrawingHorizontalLine: (_) =>
-                        FlLine(color: context.palette.track, strokeWidth: 1),
+                        FlLine(color: Hue.bone, strokeWidth: 1),
                   ),
                   extraLinesData: ExtraLinesData(
                     horizontalLines: [
                       if (goal != null)
                         HorizontalLine(
                           y: goal!,
-                          color: colors.onSurface,
+                          color: Hue.carbon,
                           strokeWidth: 1.5,
                           dashArray: [6, 4],
                         ),
@@ -244,14 +245,14 @@ class _EnergyChart extends StatelessWidget {
                   ),
                   barTouchData: BarTouchData(
                     touchTooltipData: BarTouchTooltipData(
-                      getTooltipColor: (_) => colors.inverseSurface,
+                      getTooltipColor: (_) => Hue.carbon,
                       fitInsideHorizontally: true,
                       fitInsideVertically: true,
                       getTooltipItem: (g, _, rod, _) => rod.toY == 0
                           ? null
                           : BarTooltipItem(
                               '${l.day(days[g.x])}\n${l.kcal(fmt(rod.toY))}',
-                              TextStyle(color: colors.onInverseSurface),
+                              TextStyle(color: Hue.white),
                             ),
                     ),
                   ),
@@ -263,7 +264,7 @@ class _EnergyChart extends StatelessWidget {
                           BarChartRodData(
                             toY: v,
                             width: days.length > 7 ? 6 : 22,
-                            color: context.palette.energy,
+                            color: Hue.carbon,
                             borderRadius: BorderRadius.vertical(
                               top: Radius.circular(days.length > 7 ? 3 : 8),
                             ),
@@ -340,7 +341,7 @@ class _Weight extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, colors = context.colors;
+    final l = context.l;
     final rows =
         ref.watch(_weightsProvider(from)).value ?? const <BodyMetricRow>[];
     final last = rows.lastOrNull;
@@ -382,7 +383,7 @@ class _Weight extends ConsumerWidget {
             ),
             const SizedBox(width: 12),
             CircleButton(
-              icon: Icons.add_rounded,
+              icon: AppIcons.add,
               label: l.addWeight,
               onTap: () => _add(context, ref, last?.weightKg),
             ),
@@ -405,7 +406,7 @@ class _Weight extends ConsumerWidget {
                   gridData: FlGridData(
                     drawVerticalLine: false,
                     getDrawingHorizontalLine: (_) =>
-                        FlLine(color: context.palette.track, strokeWidth: 1),
+                        FlLine(color: Hue.bone, strokeWidth: 1),
                   ),
                   titlesData: FlTitlesData(
                     topTitles: const AxisTitles(),
@@ -424,7 +425,7 @@ class _Weight extends ConsumerWidget {
                   ),
                   lineTouchData: LineTouchData(
                     touchTooltipData: LineTouchTooltipData(
-                      getTooltipColor: (_) => colors.inverseSurface,
+                      getTooltipColor: (_) => Hue.carbon,
                       fitInsideHorizontally: true,
                       fitInsideVertically: true,
                       getTooltipItems: (spots) => [
@@ -432,7 +433,7 @@ class _Weight extends ConsumerWidget {
                           LineTooltipItem(
                             '${l.day(addDays(from, s.x.round()))}\n'
                             '${s.y.toStringAsFixed(1)} kg',
-                            TextStyle(color: colors.onInverseSurface),
+                            TextStyle(color: Hue.white),
                           ),
                       ],
                     ),
@@ -440,15 +441,15 @@ class _Weight extends ConsumerWidget {
                   lineBarsData: [
                     LineChartBarData(
                       spots: points,
-                      color: context.palette.energy,
+                      color: Hue.carbon,
                       barWidth: 2.5,
                       isStrokeCapRound: true,
                       dotData: FlDotData(
                         getDotPainter: (_, _, _, _) => FlDotCirclePainter(
                           radius: 4,
-                          color: context.palette.energy,
+                          color: Hue.carbon,
                           strokeWidth: 2,
-                          strokeColor: context.palette.card,
+                          strokeColor: Hue.white,
                         ),
                       ),
                     ),

@@ -10,7 +10,6 @@ import 'core/secrets.dart';
 import 'core/state.dart';
 import 'core/text.dart';
 import 'core/theme.dart';
-import 'core/theme_mode.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/common.dart' as ui;
 
@@ -18,10 +17,12 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([
-      'Figtree',
+      'Space Grotesk',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Phosphor Icons',
+    ], await rootBundle.loadString('assets/fonts/icons-licence.txt'));
   });
-  await loadThemeMode();
   runApp(const Bootstrap());
 }
 
@@ -76,21 +77,14 @@ class CaloLensApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
-    return ValueListenableBuilder(
-      valueListenable: themeMode,
-      builder: (context, mode, _) => MaterialApp.router(
-        title: 'CaloLens',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
-        darkTheme: buildTheme(Brightness.dark),
-        themeMode: mode,
-        // Cards have a theme of their own, which cannot fade with the page.
-        themeAnimationStyle: AnimationStyle.noAnimation,
-        localizationsDelegates: localizationDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        routerConfig: router,
-        builder: _withBars,
-      ),
+    return MaterialApp.router(
+      title: 'CaloLens',
+      debugShowCheckedModeBanner: false,
+      theme: appTheme,
+      localizationsDelegates: localizationDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: router,
+      builder: _withBars,
     );
   }
 }
@@ -99,7 +93,7 @@ class CaloLensApp extends ConsumerWidget {
 Widget _withBars(BuildContext context, Widget? child) => ValueListenableBuilder(
   valueListenable: darkPageOpen,
   builder: (context, dark, child) => AnnotatedRegion(
-    value: systemBars(dark ? Brightness.dark : Theme.of(context).brightness),
+    value: systemBars(dark ? Brightness.dark : Brightness.light),
     child: child!,
   ),
   child: child,
@@ -118,9 +112,7 @@ class _Shell extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: buildTheme(Brightness.light),
-    darkTheme: buildTheme(Brightness.dark),
-    themeMode: themeMode.value,
+    theme: appTheme,
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: _withBars,

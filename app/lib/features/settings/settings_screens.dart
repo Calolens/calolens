@@ -7,12 +7,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ai_log.dart';
 import '../../core/db/database.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/settings.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../core/theme_mode.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -37,10 +37,7 @@ class SettingsScreen extends ConsumerWidget {
           title: title,
           note: note,
           onTap: () => context.push(path),
-          trailing: Icon(
-            Icons.chevron_right_rounded,
-            color: context.colors.onSurfaceVariant,
-          ),
+          trailing: Icon(AppIcons.chevronRight, color: Hue.ash),
         );
     Widget toggle(
       IconData icon,
@@ -73,39 +70,22 @@ class SettingsScreen extends ConsumerWidget {
             LargeTitle(l.settings),
             _Group([
               link(
-                Icons.auto_awesome_outlined,
+                AppIcons.sparkle,
                 l.aiTitle,
                 '/ai',
                 ai?.name ?? l.offlineNow,
               ),
               link(
-                Icons.flag_outlined,
+                AppIcons.goal,
                 l.goalTitle,
                 '/goal',
                 goal == null || s.hideNumbers ? null : l.kcal(fmt(goal.kcal)),
               ),
             ]),
-            SectionTitle(l.appearance),
-            ValueListenableBuilder(
-              valueListenable: themeMode,
-              builder: (context, mode, _) => Segments(
-                options: [
-                  (ThemeMode.system, l.themeAutomatic),
-                  (ThemeMode.light, l.themeLight),
-                  (ThemeMode.dark, l.themeDark),
-                ],
-                value: mode,
-                onChanged: setThemeMode,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-              child: Text(l.themeNote, style: context.text.bodySmall),
-            ),
             SectionTitle(l.summaries),
             _Group([
               toggle(
-                Icons.notes_rounded,
+                AppIcons.notes,
                 l.aiSummaries,
                 l.aiSummariesNote,
                 value: s.aiSummaries,
@@ -153,32 +133,32 @@ class SettingsScreen extends ConsumerWidget {
             SectionTitle(l.privacyAndNumbers),
             _Group([
               toggle(
-                Icons.visibility_off_outlined,
+                AppIcons.eyeOff,
                 l.hideNumbers,
                 l.hideNumbersNote,
                 value: s.hideNumbers,
                 onChanged: (v) => change((s) => s.copyWith(hideNumbers: v)),
               ),
               toggle(
-                Icons.photo_outlined,
+                AppIcons.photo,
                 l.keepPhotos,
                 l.keepPhotosNote,
                 value: s.keepPhotos,
                 onChanged: (v) => change((s) => s.copyWith(keepPhotos: v)),
               ),
               toggle(
-                Icons.qr_code_scanner_rounded,
+                AppIcons.barcode,
                 l.barcodeLookup,
                 l.barcodeLookupNote,
                 value: s.barcodeLookup,
                 onChanged: (v) => change((s) => s.copyWith(barcodeLookup: v)),
               ),
-              link(Icons.receipt_long_outlined, l.aiActivity, '/privacy'),
+              link(AppIcons.receipt, l.aiActivity, '/privacy'),
             ]),
             SectionTitle(l.dataTitle),
             _Group([
-              link(Icons.lock_outline_rounded, l.backupTitle, '/backup'),
-              link(Icons.menu_book_outlined, l.sourcesTitle, '/sources'),
+              link(AppIcons.lock, l.backupTitle, '/backup'),
+              link(AppIcons.book, l.sourcesTitle, '/sources'),
             ]),
             const SizedBox(height: 24),
             Text(
@@ -199,7 +179,7 @@ class _Group extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => CloudCard(
+  Widget build(BuildContext context) => PaperCard(
     padding: const EdgeInsets.all(8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -229,7 +209,7 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Pressable(
-    borderRadius: Radii.field,
+    borderRadius: Radii.card,
     scale: 0.985,
     onTap: onTap,
     child: ConstrainedBox(
@@ -299,11 +279,11 @@ class PrivacyScreen extends ConsumerWidget {
         Text(l.privacyIntro, style: context.text.bodyMedium),
         const SizedBox(height: 16),
         if (runs.isEmpty)
-          CloudCard(
+          PaperCard(
             child: Row(
               spacing: 14,
               children: [
-                const IconDisc(Icons.check_rounded),
+                const IconDisc(AppIcons.check),
                 Expanded(
                   child: Text(l.nothingSent, style: context.text.titleMedium),
                 ),
@@ -313,7 +293,7 @@ class PrivacyScreen extends ConsumerWidget {
         for (final e in byProvider.entries)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: CloudCard(
+            child: PaperCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 4,
@@ -338,7 +318,7 @@ class PrivacyScreen extends ConsumerWidget {
           ),
         if (runs.isNotEmpty) ...[
           SectionTitle(l.latestRequests),
-          CloudCard(
+          PaperCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 16,
@@ -409,7 +389,7 @@ class SourcesScreen extends ConsumerWidget {
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: CloudCard(
+            child: PaperCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 6,

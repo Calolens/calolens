@@ -4,6 +4,7 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -150,7 +151,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       actions: [
         if (editing)
           CircleButton(
-            icon: Icons.delete_outline_rounded,
+            icon: AppIcons.delete,
             label: l.delete,
             onTap: () async {
               if (!await confirm(

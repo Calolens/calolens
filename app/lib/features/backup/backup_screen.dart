@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
@@ -120,11 +121,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             suffixIcon: IconButton(
               tooltip: _show ? l.hidePassphrase : l.showPassphrase,
               onPressed: () => setState(() => _show = !_show),
-              icon: Icon(
-                _show
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
-              ),
+              icon: Icon(_show ? AppIcons.eyeOff : AppIcons.eye),
             ),
           ),
         ),

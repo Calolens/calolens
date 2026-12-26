@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -121,9 +122,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                         ),
                       ),
                       CircleButton(
-                        icon: starred
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
+                        icon: starred ? AppIcons.star : AppIcons.star,
                         label: starred ? l.removeFavourite : l.addFavourite,
                         onTap: () {
                           Feel.select();
@@ -181,9 +180,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                     Text(
                       l.unit(_unit, _quantity ?? 1),
                       textAlign: TextAlign.center,
-                      style: context.text.bodyMedium?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                      ),
+                      style: context.text.bodyMedium?.copyWith(color: Hue.ash),
                     )
                   else
                     Wrap(
@@ -231,7 +228,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                   if (n == null)
                     AskBox(child: Text(l.amountInvalid))
                   else
-                    CloudCard(
+                    PaperCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         spacing: 16,

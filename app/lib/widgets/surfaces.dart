@@ -1,15 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
+import '../core/icons.dart';
 import '../core/motion.dart';
 import '../core/theme.dart';
 
-/// A card: one flat colour, round corners, no border and no shadow. Controls
-/// inside it turn white, so they still stand out.
-class CloudCard extends StatelessWidget {
-  const CloudCard({
+/// A panel of content: white with a thin black border.
+class PaperCard extends StatelessWidget {
+  const PaperCard({
     required this.child,
     super.key,
-    this.padding = const EdgeInsets.all(20),
+    this.padding = Gap.card,
     this.onTap,
   });
 
@@ -18,16 +20,76 @@ class CloudCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: buildTheme(Theme.of(context).brightness, onCard: true),
-    child: Builder(
-      builder: (context) => Pressable(
-        onTap: onTap,
-        borderRadius: Radii.card,
-        color: context.palette.card,
-        scale: 0.985,
-        child: Padding(padding: padding, child: child),
-      ),
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    shape: const RoundedRectangleBorder(
+      borderRadius: Radii.card,
+      side: hairline,
+    ),
+    color: Hue.white,
+    scale: 0.985,
+    child: Padding(padding: padding, child: child),
+  );
+}
+
+/// A confetti card in yellow, pink or blue. At most three in one view.
+class Sticker extends StatelessWidget {
+  const Sticker({
+    required this.color,
+    required this.child,
+    super.key,
+    this.padding = Gap.card,
+    this.onTap,
+    this.turn = 0,
+  });
+
+  final Color color;
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final VoidCallback? onTap;
+
+  /// Degrees, for stickers that are only decoration.
+  final double turn;
+
+  @override
+  Widget build(BuildContext context) {
+    final card = Pressable(
+      onTap: onTap,
+      borderRadius: Radii.card,
+      color: color,
+      scale: 0.97,
+      child: Padding(padding: padding, child: child),
+    );
+    return turn == 0
+        ? card
+        : Transform.rotate(angle: turn * math.pi / 180, child: card);
+  }
+}
+
+/// The small white pill on a sticker.
+class Tag extends StatelessWidget {
+  const Tag(this.text, {super.key, this.color = Hue.white, this.icon});
+
+  final String text;
+  final Color color;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: Gap.x11, vertical: Gap.x4),
+    decoration: BoxDecoration(color: color, borderRadius: Radii.tag),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: Gap.x4,
+      children: [
+        if (icon != null) Icon(icon, size: 14),
+        Flexible(
+          child: Text(
+            text,
+            style: context.text.bodySmall?.copyWith(color: Hue.obsidian),
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -82,49 +144,100 @@ class _PressableState extends State<Pressable> {
   );
 }
 
-/// A small icon on a round background, in front of a row or a title.
+/// An icon in a thin circle, in front of a row or a title. With [color] it is
+/// a soft filled circle and has no line.
 class IconDisc extends StatelessWidget {
-  const IconDisc(this.icon, {super.key, this.size = 40, this.color, this.ink});
+  const IconDisc(this.icon, {super.key, this.size = 44, this.color});
 
   final IconData icon;
   final double size;
   final Color? color;
-  final Color? ink;
 
   @override
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
     decoration: BoxDecoration(
-      color: color ?? context.palette.control,
+      color: color,
       shape: BoxShape.circle,
+      border: color == null ? const Border.fromBorderSide(hairline) : null,
     ),
-    child: Icon(icon, size: size * 0.5, color: ink ?? context.colors.onSurface),
+    child: Icon(icon, size: size * 0.5, color: Hue.obsidian),
   );
 }
 
-/// The morning sky behind the top of the diary and the welcome screen.
-class Sky extends StatelessWidget {
-  const Sky({super.key, this.height = 460});
+/// What a [PlusMark] shows.
+enum Mark { plus, minus, check }
 
-  final double height;
+/// The outlined circle with a plus. It turns into a minus while its row is
+/// open, and into a check once a food is chosen. Draws only; the row or a
+/// CircleButton around it answers the touch.
+class PlusMark extends StatelessWidget {
+  const PlusMark(this.mark, {super.key, this.size = 24});
+
+  final Mark mark;
+  final double size;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: height,
-    width: double.infinity,
-    child: DecoratedBox(
+  Widget build(BuildContext context) {
+    final on = mark == Mark.check;
+    return AnimatedContainer(
+      duration: Motion.of(context, Motion.quick),
+      width: size,
+      height: size,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            context.palette.skyTop,
-            context.palette.skyBottom,
-            context.colors.surface,
-          ],
-          stops: const [0, 0.72, 1],
+        shape: BoxShape.circle,
+        color: on ? Hue.carbon : Colors.transparent,
+        border: const Border.fromBorderSide(hairline),
+      ),
+      child: AnimatedSwitcher(
+        duration: Motion.of(context, Motion.quick),
+        transitionBuilder: (child, a) => RotationTransition(
+          turns: Tween(begin: 0.75, end: 1.0).animate(a),
+          child: ScaleTransition(scale: a, child: child),
         ),
+        child: Icon(
+          switch (mark) {
+            Mark.plus => AppIcons.add,
+            Mark.minus => AppIcons.remove,
+            Mark.check => AppIcons.check,
+          },
+          key: ValueKey(mark),
+          size: size * 0.58,
+          color: on ? Hue.white : Hue.obsidian,
+        ),
+      ),
+    );
+  }
+}
+
+/// The mark of the app: three overlapping dots.
+class ConfettiDots extends StatelessWidget {
+  const ConfettiDots({super.key, this.size = 14});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(
+      width: size * 2.3,
+      height: size,
+      child: Stack(
+        children: [
+          for (final (i, c) in [Hue.pink, Hue.yellow, Hue.blue].indexed)
+            Positioned(
+              left: i * size * 0.65,
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  color: c,
+                  shape: BoxShape.circle,
+                  border: const Border.fromBorderSide(hairline),
+                ),
+              ),
+            ),
+        ],
       ),
     ),
   );
@@ -158,11 +271,11 @@ class _ClockShadeState extends State<ClockShade> {
             widget.child,
             IgnorePointer(
               child: AnimatedOpacity(
-                opacity: _on ? 0.94 : 0,
+                opacity: _on ? 1 : 0,
                 duration: Motion.of(context, Motion.quick),
                 child: Container(
                   height: MediaQuery.paddingOf(context).top,
-                  color: context.colors.surface,
+                  color: Hue.paper,
                 ),
               ),
             ),
@@ -171,11 +284,12 @@ class _ClockShadeState extends State<ClockShade> {
       );
 }
 
-/// Grey lines that shimmer where text is about to appear.
+/// Quiet lines that breathe where text is about to appear.
 class TextShimmer extends StatefulWidget {
-  const TextShimmer({super.key, this.lines = 3});
+  const TextShimmer({super.key, this.lines = 3, this.color = Hue.bone});
 
   final int lines;
+  final Color color;
 
   @override
   State<TextShimmer> createState() => _TextShimmerState();
@@ -185,13 +299,16 @@ class _TextShimmerState extends State<TextShimmer>
     with SingleTickerProviderStateMixin {
   late final _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1300),
+    duration: const Duration(milliseconds: 700),
+    value: 1,
   );
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    MediaQuery.disableAnimationsOf(context) ? _c.stop() : _c.repeat();
+    MediaQuery.disableAnimationsOf(context)
+        ? _c.stop()
+        : _c.repeat(min: 0.4, max: 1, reverse: true);
   }
 
   @override
@@ -201,33 +318,26 @@ class _TextShimmerState extends State<TextShimmer>
   }
 
   @override
-  Widget build(BuildContext context) {
-    final base = context.palette.track, light = context.palette.control;
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
-        children: [
-          for (var i = 0; i < widget.lines; i++)
-            FractionallySizedBox(
-              widthFactor: i == widget.lines - 1 ? 0.6 : 1,
-              child: Container(
-                height: 14,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(7),
-                  gradient: LinearGradient(
-                    begin: Alignment(-3 + 4 * _c.value, 0),
-                    end: Alignment(-1 + 4 * _c.value, 0),
-                    colors: [base, light, base],
-                  ),
-                ),
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _c,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Gap.x11,
+      children: [
+        for (var i = 0; i < widget.lines; i++)
+          FractionallySizedBox(
+            widthFactor: i == widget.lines - 1 ? 0.6 : 1,
+            child: Container(
+              height: 13,
+              decoration: BoxDecoration(
+                borderRadius: Radii.nav,
+                color: widget.color,
               ),
             ),
-        ],
-      ),
-    );
-  }
+          ),
+      ],
+    ),
+  );
 }
 
 /// Fades and slides in once, [index] steps after the first one.

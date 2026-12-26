@@ -2,8 +2,10 @@ import 'package:ai_core/ai_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/secrets.dart';
 import '../../core/state.dart';
@@ -34,7 +36,7 @@ class AiProvidersScreen extends ConsumerWidget {
             child: MergeSemantics(
               child: Semantics(
                 button: true,
-                child: CloudCard(
+                child: PaperCard(
                   padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
                   onTap: () => context.push('/ai/${v.name}'),
                   child: Row(
@@ -60,17 +62,13 @@ class AiProvidersScreen extends ConsumerWidget {
                         Semantics(
                           label: l.inUse,
                           child: IconDisc(
-                            Icons.check_rounded,
+                            AppIcons.check,
                             size: 32,
-                            color: context.colors.primary,
-                            ink: context.colors.onPrimary,
+                            color: Hue.yellow,
                           ),
                         )
                       else
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          color: context.colors.onSurfaceVariant,
-                        ),
+                        Icon(AppIcons.chevronRight, color: Hue.ash),
                     ],
                   ),
                 ),
@@ -268,18 +266,17 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         child: BusyLabel(_busy ? l.checkingKey : l.checkAndUse, busy: _busy),
       ),
       children: [
-        CloudCard(
+        PaperCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 14,
             children: [
               Text(l.whatIsSent, style: context.text.titleMedium),
               for (final (icon, t) in [
-                (Icons.photo_outlined, l.sendsPhoto),
-                if (_v != AiVendor.anthropic)
-                  (Icons.mic_none_rounded, l.sendsVoice),
-                (Icons.notes_rounded, l.sendsNumbers),
-                (Icons.lock_outline_rounded, l.neverSends),
+                (AppIcons.photo, l.sendsPhoto),
+                if (_v != AiVendor.anthropic) (AppIcons.mic, l.sendsVoice),
+                (AppIcons.notes, l.sendsNumbers),
+                (AppIcons.lock, l.neverSends),
               ])
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,13 +300,13 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
               OutlinedButton.icon(
                 style: _linkStyle,
                 onPressed: () => _open(links.$1),
-                icon: const Icon(Icons.open_in_new_rounded),
+                icon: const Icon(AppIcons.external),
                 label: Text(l.getKey),
               ),
               OutlinedButton.icon(
                 style: _linkStyle,
                 onPressed: () => _open(links.$2),
-                icon: const Icon(Icons.open_in_new_rounded),
+                icon: const Icon(AppIcons.external),
                 label: Text(l.readPrivacyPolicy),
               ),
             ],
@@ -349,9 +346,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
           title: Text(l.models),
           subtitle: Text(
             l.modelsHelp,
-            style: context.text.bodySmall?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
+            style: context.text.bodySmall?.copyWith(color: Hue.ash),
           ),
           children: [
             for (final j in _jobs)

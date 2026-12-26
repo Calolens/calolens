@@ -238,21 +238,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String katoriFull(String slot, String kcal) {
-    return '$slot, $kcal kcal logged. Add more';
-  }
-
-  @override
-  String katoriLogged(String slot) {
-    return '$slot, logged. Add more';
-  }
-
-  @override
-  String katoriEmpty(String slot) {
-    return '$slot, nothing logged. Add a meal';
-  }
-
-  @override
   String get setGoal => 'Set a daily goal';
 
   @override
@@ -1125,21 +1110,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiSummaries => 'AI summaries';
 
   @override
-  String get appearance => 'Appearance';
-
-  @override
-  String get themeAutomatic => 'Automatic';
-
-  @override
-  String get themeLight => 'Light';
-
-  @override
-  String get themeDark => 'Dark';
-
-  @override
-  String get themeNote => 'Automatic follows your phone.';
-
-  @override
   String get aiSummariesNote =>
       'Written by your AI provider from confirmed numbers';
 
@@ -1450,4 +1420,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allSet => 'Everything is matched. Save, or change an amount.';
+
+  @override
+  String get log => 'Log';
+
+  @override
+  String ofGrams(String grams) {
+    return 'of $grams g';
+  }
+
+  @override
+  String get eatenToday => 'kcal eaten today';
+
+  @override
+  String get eatenThen => 'kcal eaten';
+
+  @override
+  String kcalLeft(String kcal) {
+    return '$kcal kcal left';
+  }
+
+  @override
+  String kcalOver(String kcal) {
+    return '$kcal kcal over';
+  }
+
+  @override
+  String goalOf(String kcal) {
+    return 'Goal $kcal';
+  }
 }

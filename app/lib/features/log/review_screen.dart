@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:path/path.dart' as p;
 
 import '../../core/ai_log.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -180,7 +182,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         actions: [
           if (!d.isNew)
             CircleButton(
-              icon: Icons.delete_outline_rounded,
+              icon: AppIcons.delete,
               label: l.delete,
               onTap: () {
                 setState(() => _saving = true);
@@ -230,7 +232,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: _add,
-            icon: const Icon(Icons.add_rounded),
+            icon: const Icon(AppIcons.add),
             label: Text(l.addFood),
           ),
           if (d.photo != null) ...[
@@ -272,7 +274,7 @@ class _Source extends StatelessWidget {
         children: [
           if (photo != null)
             ClipRRect(
-              borderRadius: Radii.image,
+              borderRadius: Radii.card,
               child: SizedBox(
                 height: 184,
                 width: double.infinity,
@@ -294,11 +296,9 @@ class _Source extends StatelessWidget {
                 spacing: 6,
                 children: [
                   Icon(
-                    d.sentTo == null
-                        ? Icons.phone_android_rounded
-                        : Icons.cloud_outlined,
+                    d.sentTo == null ? AppIcons.phone : AppIcons.cloud,
                     size: 16,
-                    color: context.colors.onSurfaceVariant,
+                    color: Hue.ash,
                   ),
                   Expanded(
                     child: Text(
@@ -385,7 +385,7 @@ class _ItemCard extends ConsumerWidget {
     final from = normalise(item.heard) != normalise(food.name)
         ? l.heardAs(item.heard)
         : null;
-    return CloudCard(
+    return PaperCard(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -417,7 +417,7 @@ class _ItemCard extends ConsumerWidget {
               ),
               PopupMenuButton<VoidCallback>(
                 tooltip: l.moreFor(food.title),
-                icon: const Icon(Icons.more_vert_rounded),
+                icon: const Icon(AppIcons.more),
                 onSelected: (f) => f(),
                 itemBuilder: (_) => [
                   PopupMenuItem(
@@ -440,7 +440,7 @@ class _ItemCard extends ConsumerWidget {
                     spacing: 8,
                     children: [
                       ActionChip(
-                        avatar: const Icon(Icons.check_rounded, size: 18),
+                        avatar: const Icon(AppIcons.check, size: 18),
                         label: Text(food.name),
                         onPressed: () {
                           Feel.select();
@@ -456,7 +456,7 @@ class _ItemCard extends ConsumerWidget {
                           },
                         ),
                       ActionChip(
-                        avatar: const Icon(Icons.search_rounded, size: 18),
+                        avatar: const Icon(AppIcons.search, size: 18),
                         label: Text(l.somethingElse),
                         onPressed: () => _changeFood(context),
                       ),
@@ -476,7 +476,7 @@ class _ItemCard extends ConsumerWidget {
                   else
                     // The question, and what the numbers below count.
                     InkWell(
-                      borderRadius: Radii.field,
+                      borderRadius: Radii.card,
                       onTap: () => _changePortion(context),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 48),
@@ -503,7 +503,7 @@ class _ItemCard extends ConsumerWidget {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.tune_rounded, size: 20),
+                            const Icon(AppIcons.tune, size: 20),
                           ],
                         ),
                       ),
@@ -656,7 +656,7 @@ class _UnmatchedState extends ConsumerState<_Unmatched> {
             spacing: 8,
             children: [
               ActionChip(
-                avatar: const Icon(Icons.search_rounded, size: 18),
+                avatar: const Icon(AppIcons.search, size: 18),
                 label: Text(l.search),
                 onPressed: () async {
                   final f = await context.push<Food>(
@@ -669,7 +669,7 @@ class _UnmatchedState extends ConsumerState<_Unmatched> {
                 },
               ),
               ActionChip(
-                avatar: const Icon(Icons.add_rounded, size: 18),
+                avatar: const Icon(AppIcons.add, size: 18),
                 label: Text(l.addOwnFood),
                 onPressed: _own,
               ),
@@ -680,12 +680,12 @@ class _UnmatchedState extends ConsumerState<_Unmatched> {
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Icon(Icons.auto_awesome_outlined, size: 18),
+                      : const Icon(AppIcons.sparkle, size: 18),
                   label: Text(l.askForEstimate(ai.name)),
                   onPressed: _busy ? null : () => _estimate(ai),
                 ),
               ActionChip(
-                avatar: const Icon(Icons.close_rounded, size: 18),
+                avatar: const Icon(AppIcons.close, size: 18),
                 label: Text(l.remove),
                 onPressed: widget.onRemove,
               ),

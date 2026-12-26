@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
 import '../../core/foods.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -35,17 +36,17 @@ class LogActions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final (way, icon, label) in [
-          (LogWay.speak, Icons.mic_none_rounded, l.logSpeak),
-          (LogWay.photo, Icons.photo_camera_outlined, l.logPhoto),
-          (LogWay.search, Icons.search_rounded, l.logSearch),
-          (LogWay.barcode, Icons.qr_code_scanner_rounded, l.logBarcode),
+          (LogWay.speak, AppIcons.mic, l.logSpeak),
+          (LogWay.photo, AppIcons.camera, l.logPhoto),
+          (LogWay.search, AppIcons.search, l.logSearch),
+          (LogWay.barcode, AppIcons.barcode, l.logBarcode),
         ])
           Expanded(
             child: MergeSemantics(
               child: Semantics(
                 button: true,
                 child: Pressable(
-                  borderRadius: Radii.field,
+                  borderRadius: Radii.card,
                   onTap: () => onChoose(way),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
@@ -163,7 +164,7 @@ class _AddAgain extends ConsumerWidget {
           Semantics(
             button: true,
             child: Pressable(
-              borderRadius: Radii.field,
+              borderRadius: Radii.card,
               scale: 0.985,
               onTap: () => onPick(r),
               child: Padding(
@@ -188,7 +189,7 @@ class _AddAgain extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const IconDisc(Icons.add_rounded, size: 38),
+                    const IconDisc(AppIcons.add, size: 38),
                   ],
                 ),
               ),

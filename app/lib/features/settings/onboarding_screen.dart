@@ -2,13 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/diary.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/surfaces.dart';
-import '../../widgets/thali.dart';
 
 /// First start: what the app does with data, and who analyses meals.
 class OnboardingScreen extends ConsumerWidget {
@@ -29,38 +27,10 @@ class OnboardingScreen extends ConsumerWidget {
     return Scaffold(
       body: Stack(
         children: [
-          const Sky(),
           SafeArea(
             child: PageBody(
               top: 16,
               children: [
-                ExcludeSemantics(
-                  child: IgnorePointer(
-                    child: Appear(
-                      child: Center(
-                        child: SizedBox(
-                          width: 228,
-                          child: Thali(
-                            kcalBySlot: const {
-                              MealSlot.breakfast: 0,
-                              MealSlot.lunch: 0,
-                            },
-                            showNumbers: false,
-                            progress: 0.4,
-                            onTapSlot: (_) {},
-                            center: FittedBox(
-                              child: Text(
-                                'CaloLens',
-                                textScaler: TextScaler.noScaling,
-                                style: context.text.titleLarge,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
                 const SizedBox(height: 24),
                 Appear(
                   index: 1,
@@ -78,9 +48,7 @@ class OnboardingScreen extends ConsumerWidget {
                       Text(
                         l.welcomeBody,
                         textAlign: TextAlign.center,
-                        style: context.text.bodyLarge?.copyWith(
-                          color: context.colors.onSurfaceVariant,
-                        ),
+                        style: context.text.bodyLarge?.copyWith(color: Hue.ash),
                       ),
                     ],
                   ),

@@ -18,7 +18,7 @@ import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
-import '../widgets/capsule_nav.dart';
+import '../widgets/nav_bar.dart';
 import 'diary.dart';
 import 'state.dart';
 import 'text.dart';
@@ -114,18 +114,13 @@ class _Tabs extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     return Scaffold(
-      extendBody: true,
       body: shell,
-      bottomNavigationBar: CapsuleNav(
+      bottomNavigationBar: NavBar(
         index: shell.currentIndex,
         onSelect: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         onAdd: () => showLogActions(context, ref),
-        items: [
-          (Icons.today_outlined, Icons.today_rounded, l.diary),
-          (Icons.bar_chart_rounded, Icons.bar_chart_rounded, l.trends),
-          (Icons.settings_outlined, Icons.settings_rounded, l.settings),
-        ],
+        items: [l.diary, l.trends, l.settings],
       ),
     );
   }

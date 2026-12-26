@@ -2,11 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/icons.dart';
+
 import '../core/motion.dart';
 import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'controls.dart';
+import 'surfaces.dart';
 
 /// Page padding that also keeps lines readable on tablets.
 class PageBody extends StatelessWidget {
@@ -30,10 +33,10 @@ class PageBody extends StatelessWidget {
         controller: controller,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(
-          16,
+          Gap.page,
           top,
-          16,
-          32 + MediaQuery.paddingOf(context).bottom,
+          Gap.page,
+          Gap.x31 + MediaQuery.paddingOf(context).bottom,
         ),
         children: children,
       ),
@@ -71,12 +74,18 @@ class AppPage extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       automaticallyImplyLeading: false,
-      leadingWidth: 64,
+      leadingWidth: Gap.page + 48,
       leading: Navigator.canPop(context)
-          ? const Center(child: BackCircle())
+          ? const Padding(
+              padding: EdgeInsets.only(left: Gap.x13),
+              child: Center(child: BackCircle()),
+            )
           : null,
       title: Text(title),
-      actions: [...actions, const SizedBox(width: 8)],
+      actions: [
+        ...actions,
+        const SizedBox(width: Gap.x13),
+      ],
     ),
     body: action == null
         ? NavShade(child: body ?? PageBody(children: children))
@@ -87,42 +96,26 @@ class AppPage extends StatelessWidget {
   );
 }
 
-/// Fades a page out behind the phone's own navigation buttons.
+/// Ends a page above the phone's own navigation buttons.
 class NavShade extends StatelessWidget {
   const NavShade({required this.child, super.key});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.paddingOf(context).bottom;
-    final c = context.colors.surface;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        child,
-        if (height > 0)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: height + 16,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [c.withValues(alpha: 0), c.withValues(alpha: 0.96)],
-                    stops: const [0, 0.5],
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      child,
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: MediaQuery.paddingOf(context).bottom,
+        child: const IgnorePointer(child: ColoredBox(color: Hue.paper)),
+      ),
+    ],
+  );
 }
 
 class BackCircle extends StatelessWidget {
@@ -130,7 +123,7 @@ class BackCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CircleButton(
-    icon: Icons.arrow_back_rounded,
+    icon: AppIcons.back,
     label: MaterialLocalizations.of(context).backButtonTooltip,
     onTap: () => Navigator.maybePop(context),
   );
@@ -147,7 +140,7 @@ class BottomAction extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: ColoredBox(
-      color: context.colors.surface,
+      color: Hue.paper,
       child: SafeArea(
         top: false,
         child: Center(
@@ -155,7 +148,12 @@ class BottomAction extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 600),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: const EdgeInsets.fromLTRB(
+                Gap.page,
+                Gap.x9,
+                Gap.page,
+                Gap.x13,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -195,11 +193,8 @@ class BusyLabel extends StatelessWidget {
     children: [
       if (busy)
         SizedBox.square(
-          dimension: 18,
-          child: CircularProgressIndicator(
-            strokeWidth: 2.5,
-            color: context.colors.onSurfaceVariant,
-          ),
+          dimension: 20,
+          child: CircularProgressIndicator(strokeWidth: 2, color: Hue.ash),
         ),
       Flexible(child: Text(label, textAlign: TextAlign.center)),
     ],
@@ -247,6 +242,57 @@ class CountTo extends StatelessWidget {
   );
 }
 
+/// The small text above a display number or headline. It says what the big
+/// thing means.
+class Eyebrow extends StatelessWidget {
+  const Eyebrow(this.text, {super.key, this.align = TextAlign.center});
+
+  final String text;
+  final TextAlign align;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text, textAlign: align, style: context.text.titleMedium);
+}
+
+/// The one giant thing on a page. It fills the width of the phone, up to
+/// 153 px, and never breaks a line. For a counting number pass [value].
+class Display extends StatelessWidget {
+  const Display(this.text, {super.key, this.alignment = Alignment.center})
+    : value = null,
+      format = null;
+
+  const Display.number(
+    double this.value, {
+    required String Function(double) this.format,
+    super.key,
+    this.alignment = Alignment.center,
+  }) : text = '';
+
+  final String text;
+  final double? value;
+  final String Function(double)? format;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
+    child: SizedBox(
+      width: double.infinity,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: alignment,
+        child: value == null
+            ? Text(text, maxLines: 1, style: context.text.displayLarge)
+            : CountTo(
+                value!,
+                format: format!,
+                style: context.text.displayLarge,
+              ),
+      ),
+    ),
+  );
+}
+
 /// The name of a tab, at the top of its page.
 class LargeTitle extends StatelessWidget {
   const LargeTitle(this.title, {super.key, this.trailing});
@@ -256,13 +302,13 @@ class LargeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 12, 0, 16),
+    padding: const EdgeInsets.fromLTRB(0, Gap.x18, 0, Gap.x18),
     child: Row(
       children: [
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: context.text.headlineLarge),
+            child: Text(title, style: context.text.displaySmall),
           ),
         ),
         ?trailing,
@@ -271,21 +317,23 @@ class LargeTitle extends StatelessWidget {
   );
 }
 
+/// The name of a group of rows or cards.
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.title, {super.key, this.action});
+  const SectionTitle(this.title, {super.key, this.action, this.top = Gap.x42});
 
   final String title;
   final Widget? action;
+  final double top;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 28, 0, 12),
+    padding: EdgeInsets.fromLTRB(0, top, 0, Gap.x13),
     child: Row(
       children: [
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: context.text.titleLarge),
+            child: Text(title, style: context.text.headlineSmall),
           ),
         ),
         ?action,
@@ -294,31 +342,56 @@ class SectionTitle extends StatelessWidget {
   );
 }
 
-/// Something the app wants the user to notice or check.
+/// Something the app says in between: a question to answer (yellow), a
+/// problem (pink) or something good to know (blue).
 class AskBox extends StatelessWidget {
-  const AskBox({required this.child, super.key});
+  const AskBox({required this.child, super.key, this.color = Hue.ask});
+
+  /// A problem, with a sign in front so that colour is not the only hint.
+  AskBox.problem(String text, {super.key})
+    : color = Hue.problem,
+      child = _Signed(AppIcons.warning, text);
+
+  AskBox.info(String text, {super.key})
+    : color = Hue.info,
+      child = _Signed(AppIcons.info, text);
 
   final Widget child;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: buildTheme(Theme.of(context).brightness, onCard: true),
-    child: Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.palette.ask,
-        borderRadius: Radii.field,
-      ),
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Sticker(
+      color: color,
+      padding: const EdgeInsets.all(Gap.x18),
       child: DefaultTextStyle.merge(
-        style: context.text.bodyMedium?.copyWith(color: context.palette.onAsk),
+        style: context.text.bodyMedium,
         child: child,
       ),
     ),
   );
 }
 
-/// Protein, carbs and fat, against the goal when there is one.
+class _Signed extends StatelessWidget {
+  const _Signed(this.icon, this.text);
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: Gap.x11,
+    children: [
+      Icon(icon, size: 21),
+      Expanded(child: Text(text)),
+    ],
+  );
+}
+
+/// Protein, carbs and fat as three glasses that fill towards the goal. Without
+/// a goal they show how the energy is shared between the three.
 class MacroRow extends StatelessWidget {
   const MacroRow(this.n, {super.key, this.goal});
 
@@ -329,94 +402,165 @@ class MacroRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette, l = context.l;
-    return Row(
-      spacing: 16,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (name, value, target, color) in [
-          (l.protein, n.protein, goal?.$1, p.protein),
-          (l.carbs, n.carbs, goal?.$2, p.carbs),
-          (l.fatName, n.fat, goal?.$3, p.fat),
-        ])
-          Expanded(
-            child: MergeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // The colour is a key next to the name, never on its own.
-                  Row(
-                    spacing: 6,
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: color,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.text.labelMedium?.copyWith(
-                            color: context.colors.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        CountTo(value, format: (v) => '${fmtGrams(v)} g'),
-                        if (target != null)
-                          Text(
-                            ' / ${fmt(target)}',
-                            style: context.text.bodySmall,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (target != null && target > 0) ...[
-                    const SizedBox(height: 8),
-                    ExcludeSemantics(
-                      child: Bar(value: value / target, color: color),
-                    ),
-                  ],
-                ],
+    final l = context.l;
+    final energy = n.protein * 4 + n.carbs * 4 + n.fat * 9;
+    // The three stay equally tall, whatever their numbers.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x9,
+        children: [
+          for (final (name, value, target, perGram, color) in [
+            (l.protein, n.protein, goal?.$1, 4, Hue.protein),
+            (l.carbs, n.carbs, goal?.$2, 4, Hue.carbs),
+            (l.fatName, n.fat, goal?.$3, 9, Hue.fat),
+          ])
+            Expanded(
+              child: LevelSticker(
+                name: name,
+                value: value,
+                goal: target,
+                level: target != null && target > 0
+                    ? value / target
+                    : energy <= 0
+                    ? 0
+                    : value * perGram / energy,
+                color: color,
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// A thin bar that fills to [value].
-class Bar extends StatelessWidget {
-  const Bar({required this.value, required this.color, super.key});
+/// A card that fills from the bottom, like a glass.
+class LevelSticker extends StatelessWidget {
+  const LevelSticker({
+    required this.name,
+    required this.value,
+    required this.level,
+    required this.color,
+    super.key,
+    this.goal,
+  });
 
+  final String name;
+
+  /// Grams.
   final double value;
+  final double? goal;
+
+  /// How full, from 0 to 1. More than 1 is full.
+  final double level;
   final Color color;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(end: value.clamp(0, 1).toDouble()),
-    duration: Motion.of(context, Motion.count),
-    curve: Motion.curve,
-    builder: (_, v, _) => LinearProgressIndicator(
-      minHeight: 6,
-      value: v,
-      color: color,
-      backgroundColor: context.palette.track,
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 105),
+      foregroundDecoration: const BoxDecoration(
+        borderRadius: Radii.card,
+        border: Border.fromBorderSide(hairline),
+      ),
+      decoration: const BoxDecoration(
+        color: Hue.white,
+        borderRadius: Radii.card,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: level.clamp(0, 1).toDouble()),
+              duration: Motion.of(context, Motion.count),
+              curve: Motion.curve,
+              builder: (_, v, _) => FractionallySizedBox(
+                alignment: Alignment.bottomCenter,
+                heightFactor: v,
+                child: ColoredBox(color: color),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(Gap.x13),
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(name, style: context.text.labelMedium),
+                  ),
+                  const SizedBox(height: Gap.x18),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: CountTo(
+                      value,
+                      format: (v) => '${fmtGrams(v)} g',
+                      style: context.text.headlineSmall,
+                    ),
+                  ),
+                  if (goal != null)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        context.l.ofGrams(fmt(goal!)),
+                        style: context.text.bodySmall?.copyWith(
+                          color: Hue.obsidian,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A thick outlined track that fills to [value]. Black, so that green stays
+/// free for the one action.
+class Bar extends StatelessWidget {
+  const Bar({
+    required this.value,
+    super.key,
+    this.color = Hue.carbon,
+    this.height = 18,
+  });
+
+  final double value;
+  final Color color;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: height,
+    clipBehavior: Clip.antiAlias,
+    decoration: const BoxDecoration(
+      color: Hue.white,
+      borderRadius: Radii.button,
+    ),
+    foregroundDecoration: const BoxDecoration(
+      borderRadius: Radii.button,
+      border: Border.fromBorderSide(hairline),
+    ),
+    alignment: Alignment.centerLeft,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(end: value.clamp(0, 1).toDouble()),
+      duration: Motion.of(context, Motion.count),
+      curve: Motion.curve,
+      builder: (_, v, _) => FractionallySizedBox(
+        widthFactor: v,
+        heightFactor: 1,
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: color, borderRadius: Radii.button),
+        ),
+      ),
     ),
   );
 }
@@ -447,7 +591,7 @@ Future<bool> confirm(
         title: Text(title),
         content: Text(body),
         actions: [
-          TextButton(
+          OutlinedButton(
             onPressed: () => Navigator.pop(c, false),
             child: Text(c.l.cancel),
           ),

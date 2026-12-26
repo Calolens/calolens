@@ -1,10 +1,8 @@
-<!-- A thali with four katoris. The rim shows the day filling up. -->
+<!-- A plate with four bowls, like stickers. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M54,23a31,31 0,1 1,0 62a31,31 0,1 1,0 -62z"/>
-    <path android:strokeColor="#DCE2EE" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M54,29a25,25 0,1 1,0 50a25,25 0,1 1,0 -50z"/>
-    <path android:strokeColor="#415EEE" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M54,29a25,25 0,1 1,-25 25"/>
-    <path android:fillColor="#1F2025" android:pathData="M46,40a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
-    <path android:fillColor="#1F2025" android:pathData="M62,40a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
-    <path android:fillColor="#1F2025" android:pathData="M62,56a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
-    <path android:fillColor="#DCE2EE" android:pathData="M46,56a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z"/>
+    <path android:fillColor="#FFFFFF" android:strokeColor="#0F0F0F" android:strokeWidth="2.5" android:pathData="M54,23.5a31,31 0,1 1,0 62a31,31 0,1 1,0 -62z"/>
+    <path android:fillColor="#FFD0E2" android:strokeColor="#0F0F0F" android:strokeWidth="2" android:pathData="M44,36.5a8.5,8.5 0,1 1,0 17.0a8.5,8.5 0,1 1,0 -17.0z"/>
+    <path android:fillColor="#FCEA59" android:strokeColor="#0F0F0F" android:strokeWidth="2" android:pathData="M64,36.5a8.5,8.5 0,1 1,0 17.0a8.5,8.5 0,1 1,0 -17.0z"/>
+    <path android:fillColor="#A7CBF6" android:strokeColor="#0F0F0F" android:strokeWidth="2" android:pathData="M64,55.5a8.5,8.5 0,1 1,0 17.0a8.5,8.5 0,1 1,0 -17.0z"/>
+    <path android:fillColor="#05C92F" android:strokeColor="#0F0F0F" android:strokeWidth="2" android:pathData="M44,55.5a8.5,8.5 0,1 1,0 17.0a8.5,8.5 0,1 1,0 -17.0z"/>
 </vector>

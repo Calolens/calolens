@@ -6,9 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../features/log/analyser.dart';
 import '../l10n/app_localizations.dart';
 import 'diary.dart';
+import 'icons.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.3.0';
+const appVersion = '0.4.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
@@ -102,8 +103,8 @@ extension Labels on AppLocalizations {
 }
 
 IconData slotIcon(MealSlot s) => switch (s) {
-  MealSlot.breakfast => Icons.wb_twilight,
-  MealSlot.lunch => Icons.wb_sunny_outlined,
-  MealSlot.snack => Icons.local_cafe_outlined,
-  MealSlot.dinner => Icons.nights_stay_outlined,
+  MealSlot.breakfast => AppIcons.sunrise,
+  MealSlot.lunch => AppIcons.sun,
+  MealSlot.snack => AppIcons.snack,
+  MealSlot.dinner => AppIcons.moon,
 };

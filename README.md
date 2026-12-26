@@ -58,7 +58,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for the checks and the code layout, [docs/re
 
 ## Documents
 
-[System design](docs/system-design.md) · [Design system](docs/design-system.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
+[System design](docs/system-design.md) · [Design system](DESIGN.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
 
 ## Licences and sources
 
@@ -66,7 +66,8 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 
 - USDA FoodData Central: public domain (CC0 1.0)
 - Our recipes: CC0 1.0
-- [Figtree](https://github.com/erikdkennedy/figtree) typeface: SIL Open Font License 1.1
+- [Space Grotesk](https://github.com/floriankarsten/space-grotesk) typeface: SIL Open Font License 1.1
+- Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

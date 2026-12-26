@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
+import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/temp_files.dart';
@@ -195,14 +196,14 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                    icon: const Icon(Icons.photo_library_outlined),
+                    icon: const Icon(AppIcons.gallery),
                     label: Text(l.gallery),
                   ),
                 ),
                 Expanded(
                   child: FilledButton.icon(
                     onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                    icon: const Icon(Icons.photo_camera_outlined),
+                    icon: const Icon(AppIcons.camera),
                     label: Text(l.camera),
                   ),
                 ),
@@ -227,14 +228,14 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                  icon: const Icon(Icons.photo_library_outlined),
+                  icon: const Icon(AppIcons.gallery),
                   label: Text(l.gallery),
                 ),
               ),
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                  icon: const Icon(Icons.photo_camera_outlined),
+                  icon: const Icon(AppIcons.camera),
                   label: Text(l.camera),
                 ),
               ),
@@ -279,9 +280,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
           Text(
             l.photoNeedsAi,
             textAlign: TextAlign.center,
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
+            style: context.text.bodyMedium?.copyWith(color: Hue.ash),
           ),
           if (photo == null) ...[
             const SizedBox(height: 12),
@@ -298,7 +297,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
           if (photo != null)
             OutlinedButton.icon(
               onPressed: _busy ? null : () => _suggest(quick.model),
-              icon: const Icon(Icons.phone_android_rounded),
+              icon: const Icon(AppIcons.phone),
               label: Text(l.quickMatchUse),
             ),
           if (_suggestions?.isNotEmpty ?? false) ...[
@@ -365,9 +364,9 @@ class _FrameState extends State<_Frame> with SingleTickerProviderStateMixin {
     return AspectRatio(
       aspectRatio: 4 / 3,
       child: ClipRRect(
-        borderRadius: Radii.image,
+        borderRadius: Radii.card,
         child: ColoredBox(
-          color: context.palette.card,
+          color: Hue.white,
           child: AnimatedSwitcher(
             duration: Motion.of(context, Motion.move),
             child: photo == null
@@ -378,11 +377,7 @@ class _FrameState extends State<_Frame> with SingleTickerProviderStateMixin {
                         mainAxisSize: MainAxisSize.min,
                         spacing: 16,
                         children: [
-                          IconDisc(
-                            Icons.photo_camera_outlined,
-                            size: 72,
-                            color: context.colors.surface,
-                          ),
+                          IconDisc(AppIcons.camera, size: 72, color: Hue.paper),
                           Flexible(
                             child: Text(
                               l.photoTips,

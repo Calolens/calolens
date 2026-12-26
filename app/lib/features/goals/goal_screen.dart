@@ -167,7 +167,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               : Column(
                   spacing: 12,
                   children: [
-                    CloudCard(
+                    PaperCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         spacing: 8,

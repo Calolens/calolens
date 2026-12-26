@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/icons.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
@@ -16,7 +17,7 @@ class QuickMatchCard extends ConsumerWidget {
     final l = context.l, s = ref.watch(quickMatchProvider);
     final model = ref.read(quickMatchProvider.notifier);
     final mb = (quickMatchBytes / 1e6).round();
-    return CloudCard(
+    return PaperCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,
@@ -40,7 +41,7 @@ class QuickMatchCard extends ConsumerWidget {
                       await model.download();
                     }
                   },
-                  icon: const Icon(Icons.download_rounded),
+                  icon: const Icon(AppIcons.download),
                   label: Text(l.quickMatchGet(mb)),
                 ),
               ],
@@ -49,7 +50,7 @@ class QuickMatchCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 8,
               children: [
-                Bar(value: progress, color: context.palette.energy),
+                Bar(value: progress, color: Hue.carbon),
                 Text(
                   l.downloaded((progress * 100).round(), mb),
                   style: context.text.bodySmall,
@@ -59,7 +60,7 @@ class QuickMatchCard extends ConsumerWidget {
             ),
             QuickMatchReady() => OutlinedButton.icon(
               onPressed: model.remove,
-              icon: const Icon(Icons.delete_outline_rounded),
+              icon: const Icon(AppIcons.delete),
               label: Text(l.quickMatchRemove(mb)),
             ),
           },
