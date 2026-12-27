@@ -98,10 +98,10 @@ class _AppPageState extends State<AppPage> {
         leadingWidth: side + CircleButton.area,
         leading: _back
             ? const Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 widthFactor: 1,
                 child: Padding(
-                  padding: EdgeInsets.only(right: CircleButton.inset),
+                  padding: EdgeInsetsDirectional.only(end: CircleButton.inset),
                   child: BackCircle(),
                 ),
               )
@@ -274,6 +274,8 @@ class CountTo extends StatelessWidget {
       curve: Motion.curve,
       builder: (_, v, _) => Text(
         format(v),
+        // A number and its unit, also in a page from right to left.
+        textDirection: TextDirection.ltr,
         maxLines: 1,
         style: figures(style ?? context.text.titleMedium),
       ),
@@ -323,7 +325,7 @@ class Display extends StatelessWidget {
   final String text;
   final double? value;
   final String Function(double)? format;
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   @override
   Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
@@ -336,7 +338,7 @@ class Display extends StatelessWidget {
   );
 
   Widget _number(BuildContext context) {
-    final style = context.text.displayLarge;
+    final style = numberText.displayLarge;
     return _fit(
       SizedBox.fromSize(
         size: textSize(context, format!(value!), CountTo.figures(style)!),
@@ -604,7 +606,7 @@ class Bar extends StatelessWidget {
       borderRadius: Radii.button,
       border: Border.fromBorderSide(hairline),
     ),
-    alignment: Alignment.centerLeft,
+    alignment: AlignmentDirectional.centerStart,
     child: TweenAnimationBuilder<double>(
       tween: Tween(end: value.clamp(0, 1).toDouble()),
       duration: Motion.of(context, Motion.count),

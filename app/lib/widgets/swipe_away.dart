@@ -4,7 +4,7 @@ import '../core/icons.dart';
 import '../core/motion.dart';
 import '../core/theme.dart';
 
-/// A card that a swipe to the left deletes. It slides over one black card, so
+/// A card that a swipe towards the start deletes. It slides over one black card, so
 /// the corners of both stay round.
 class SwipeAway extends StatefulWidget {
   const SwipeAway({
@@ -29,8 +29,8 @@ class _SwipeAwayState extends State<SwipeAway> {
       if (_moving)
         Positioned.fill(
           child: Container(
-            alignment: Alignment.centerRight,
-            padding: const EdgeInsets.only(right: Gap.x26),
+            alignment: AlignmentDirectional.centerEnd,
+            padding: const EdgeInsetsDirectional.only(end: Gap.x26),
             decoration: const BoxDecoration(
               color: Hue.carbon,
               borderRadius: Radii.card,

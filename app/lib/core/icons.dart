@@ -9,12 +9,28 @@ abstract final class AppIcons {
   static const remove = IconData(0xe32a, fontFamily: _font);
   static const check = IconData(0xe182, fontFamily: _font);
   static const close = IconData(0xe4f6, fontFamily: _font);
-  static const back = IconData(0xe058, fontFamily: _font);
-  static const forward = IconData(0xe06c, fontFamily: _font);
+  static const back = IconData(
+    0xe058,
+    fontFamily: _font,
+    matchTextDirection: true,
+  );
+  static const forward = IconData(
+    0xe06c,
+    fontFamily: _font,
+    matchTextDirection: true,
+  );
   static const up = IconData(0xe08e, fontFamily: _font);
   static const down = IconData(0xe03e, fontFamily: _font);
-  static const chevronRight = IconData(0xe13a, fontFamily: _font);
-  static const chevronLeft = IconData(0xe138, fontFamily: _font);
+  static const chevronRight = IconData(
+    0xe13a,
+    fontFamily: _font,
+    matchTextDirection: true,
+  );
+  static const chevronLeft = IconData(
+    0xe138,
+    fontFamily: _font,
+    matchTextDirection: true,
+  );
   static const expand = IconData(0xe136, fontFamily: _font);
   static const collapse = IconData(0xe13c, fontFamily: _font);
   static const more = IconData(0xe208, fontFamily: _font);
@@ -35,7 +51,11 @@ abstract final class AppIcons {
   static const repeat = IconData(0xe036, fontFamily: _font);
   static const download = IconData(0xe20c, fontFamily: _font);
   static const upload = IconData(0xe4c0, fontFamily: _font);
-  static const external = IconData(0xe5de, fontFamily: _font);
+  static const external = IconData(
+    0xe5de,
+    fontFamily: _font,
+    matchTextDirection: true,
+  );
   static const star = IconData(0xe46a, fontFamily: _font);
   static const diary = IconData(0xe34e, fontFamily: _font);
   static const trends = IconData(0xe150, fontFamily: _font);

@@ -122,7 +122,8 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
         height: WeekStrip.height,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: Gap.x7,
+          // The hanging letters of Urdu need more of the height.
+          spacing: context.text.bodySmall!.height! > 1.5 ? Gap.x4 : Gap.x7,
           children: [
             Text(
               DateFormat.EEEEE(context.l.localeName).format(d),

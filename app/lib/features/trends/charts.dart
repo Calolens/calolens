@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/motion.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/surfaces.dart';
 
 /// A bar for each day. A touch or a slide along the chart picks a day, a
 /// second touch lets it go. The last day is today, drawn with stripes because
@@ -99,39 +100,42 @@ class DayBars extends StatelessWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                Positioned(
-                  left: 0,
+                PositionedDirectional(
+                  start: 0,
                   top: 0,
                   width: plot,
                   height: _height,
                   child: _Grow(
                     // The bars grow again when the period changes.
                     key: ValueKey(n),
-                    builder: (t) => CustomPaint(
-                      painter: _BarsPainter(
-                        values: values,
-                        top: top,
-                        head: _head,
-                        line: line?.$2,
-                        picked: picked,
-                        grow: t,
-                        thick: week,
+                    builder: (t) => Turned(
+                      child: CustomPaint(
+                        painter: _BarsPainter(
+                          values: values,
+                          top: top,
+                          head: _head,
+                          line: line?.$2,
+                          picked: picked,
+                          grow: t,
+                          thick: week,
+                        ),
                       ),
                     ),
                   ),
                 ),
                 if (line case (final name, final value))
-                  Positioned(
-                    right: 0,
+                  PositionedDirectional(
+                    end: 0,
                     top: y(value),
                     child: FractionalTranslation(
                       translation: const Offset(0, -0.5),
                       child: Text(
                         '$name\n${fmt(value)}',
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.end,
                         style: small.copyWith(
                           color: Hue.obsidian,
-                          height: 1.15,
+                          // The hanging letters of Urdu need their line.
+                          height: small.height! > 1.5 ? null : 1.15,
                         ),
                       ),
                     ),
@@ -184,12 +188,19 @@ class DayBars extends StatelessWidget {
   );
 
   /// Centred under its bar, but never outside the chart.
-  Widget _label(double x, double width, Widget child) => Positioned(
-    left: 0,
+  Widget _label(double x, double width, Widget child) => PositionedDirectional(
+    start: 0,
     top: _height + Gap.x7,
     width: width,
     height: 24,
-    child: CustomSingleChildLayout(delegate: _Centred(x), child: child),
+    child: Builder(
+      builder: (context) => CustomSingleChildLayout(
+        delegate: _Centred(
+          Directionality.of(context) == TextDirection.rtl ? width - x : x,
+        ),
+        child: child,
+      ),
+    ),
   );
 }
 
@@ -433,8 +444,8 @@ class WeightLine extends StatelessWidget {
           edge + (_height - 2 * edge) * (1 - (p.$2 - floor) / span),
         );
         final at = [for (final p in points) place(p)];
-        Widget mark(double kg) => Positioned(
-          right: 0,
+        Widget mark(double kg) => PositionedDirectional(
+          end: 0,
           top: place((from, kg)).dy,
           child: FractionalTranslation(
             translation: const Offset(0, -0.5),
@@ -466,12 +477,18 @@ class WeightLine extends StatelessWidget {
                 height: _height,
                 child: Stack(
                   children: [
-                    Positioned.fill(
-                      right: side,
+                    PositionedDirectional(
+                      start: 0,
+                      end: side,
+                      top: 0,
+                      bottom: 0,
                       child: _Grow(
                         key: ValueKey(length),
-                        builder: (t) =>
-                            CustomPaint(painter: _LinePainter(at, picked, t)),
+                        builder: (t) => Turned(
+                          child: CustomPaint(
+                            painter: _LinePainter(at, picked, t),
+                          ),
+                        ),
                       ),
                     ),
                     mark(high),
@@ -481,7 +498,7 @@ class WeightLine extends StatelessWidget {
               ),
               const SizedBox(height: Gap.x7),
               Padding(
-                padding: EdgeInsets.only(right: side),
+                padding: EdgeInsetsDirectional.only(end: side),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -563,7 +580,7 @@ class _Touch extends StatefulWidget {
   final int? picked;
   final String Function(int) valueWords;
 
-  /// The entry under a distance from the left.
+  /// The entry under a distance from the start.
   final int Function(double) at;
 
   /// How high an entry stands, from 0 to 1. A finger feels it.
@@ -594,7 +611,13 @@ class _TouchState extends State<_Touch> {
 
   @override
   Widget build(BuildContext context) {
-    final p = widget.picked, count = widget.count, at = widget.at;
+    final p = widget.picked, count = widget.count;
+    // Time runs the way the text does.
+    int at(double dx) => widget.at(
+      Directionality.of(context) == TextDirection.rtl
+          ? context.size!.width - dx
+          : dx,
+    );
     final up = p == null ? count - 1 : p + 1, down = (p ?? count) - 1;
     return Semantics(
       container: true,
@@ -651,6 +674,7 @@ class _FixedText extends StatelessWidget {
 double _widthOf(BuildContext context, String text, TextStyle style) {
   final p = TextPainter(
     text: TextSpan(text: text, style: style),
+    locale: Localizations.maybeLocaleOf(context),
     textDirection: TextDirection.ltr,
     textScaler: MediaQuery.textScalerOf(context),
   )..layout();

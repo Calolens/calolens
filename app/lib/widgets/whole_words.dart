@@ -39,6 +39,8 @@ Size textSize(
 }) {
   final p = TextPainter(
     text: TextSpan(text: text, style: style),
+    // The same letters can be wider in another language.
+    locale: Localizations.maybeLocaleOf(context),
     textDirection: Directionality.of(context),
     textScaler: MediaQuery.textScalerOf(context),
   )..layout(maxWidth: width);
@@ -56,7 +58,8 @@ double sharedFit(
   double width,
 ) {
   final longest = textSize(context, labels.join('\n'), style).width;
-  return math.min(1, width / (longest + 1));
+  // Letters do not shrink by exactly the same share.
+  return math.min(1, width / (longest * 1.03 + 1));
 }
 
 /// "1 katori, 150 g", where the number never loses its "g" to the next line.

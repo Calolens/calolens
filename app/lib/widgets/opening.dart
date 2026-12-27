@@ -205,6 +205,8 @@ class _Mark extends StatelessWidget {
         Curves.easeOutCubic.transform(_part(enter, 0.56, 1)) * (1 - gather);
     return Row(
       mainAxisSize: MainAxisSize.min,
+      // The mark is the same in every language.
+      textDirection: TextDirection.ltr,
       children: [
         ConfettiDots(
           size: _dot,

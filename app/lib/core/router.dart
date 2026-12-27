@@ -20,6 +20,7 @@ import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
 import '../features/log/speak_screen.dart';
 import '../features/photos/photos_screen.dart';
+import '../features/settings/language_screen.dart';
 import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
@@ -113,6 +114,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => PhotoScreenOf(s.pathParameters['id']!),
       ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
+      GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),
       GoRoute(path: '/engine', builder: (_, _) => const EngineScreen()),
       GoRoute(
         path: '/engine/:job',

@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -155,12 +157,15 @@ class _SheetBorder extends RoundedRectangleBorder {
 
 /// Space Grotesk for Latin text. Other scripts use the phone's own fonts.
 /// Medium for everything that is read, semibold for everything that is seen.
-final _text = () {
+///
+/// Letters of other scripts reach higher and lower. A line of theirs is never
+/// lower than [least], so that no mark is cut or touches the next line.
+TextTheme _textOf(double least) {
   TextStyle s(double size, double height, {Color color = Hue.obsidian}) =>
       TextStyle(
         fontFamily: 'SpaceGrotesk',
         fontSize: size,
-        height: height,
+        height: max(height, least),
         fontWeight: size >= 35 ? FontWeight.w600 : FontWeight.w500,
         letterSpacing: 0,
         color: color,
@@ -182,10 +187,22 @@ final _text = () {
     labelMedium: s(14, 1.3),
     labelSmall: s(11, 1.5),
   );
-}();
+}
+
+/// The text of the app in English.
+final _latin = _textOf(0);
+
+/// The giant numbers. They are 0 to 9 in every language, so they keep the tight
+/// line.
+final numberText = _latin;
 
 /// The shape and feel of every pill.
-ButtonStyle _pill(Color fill, Color ink, {BorderSide side = BorderSide.none}) {
+ButtonStyle _pill(
+  Color fill,
+  Color ink,
+  TextTheme text, {
+  BorderSide side = BorderSide.none,
+}) {
   Color fg(Set<WidgetState> s) =>
       s.contains(WidgetState.disabled) ? Hue.ash : ink;
   return ButtonStyle(
@@ -202,7 +219,7 @@ ButtonStyle _pill(Color fill, Color ink, {BorderSide side = BorderSide.none}) {
     backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
     overlayColor: const WidgetStatePropertyAll(Colors.transparent),
     splashFactory: NoSplash.splashFactory,
-    textStyle: WidgetStatePropertyAll(_text.labelLarge),
+    textStyle: WidgetStatePropertyAll(text.labelLarge),
     iconSize: const WidgetStatePropertyAll(22),
     foregroundColor: WidgetStateProperty.resolveWith(fg),
     iconColor: WidgetStateProperty.resolveWith(fg),
@@ -245,7 +262,8 @@ const _focusRing = RoundedRectangleBorder(
 );
 
 /// The green pill. Use it through ActionPill.
-final limePill = _pill(Hue.lime, Hue.obsidian);
+ButtonStyle limePill(BuildContext context) =>
+    _pill(Hue.lime, Hue.obsidian, context.text);
 
 /// Smaller pills, for the end of a row.
 const smallPill = ButtonStyle(
@@ -298,10 +316,26 @@ const _scheme = ColorScheme(
   shadow: Colors.transparent,
 );
 
-final appTheme = ThemeData(
+/// The theme in the language with this code.
+ThemeData themeFor(String code) =>
+    _themes[_leastOf(code)] ??= _theme(_textOf(_leastOf(code)));
+
+final appTheme = themeFor('en');
+
+final _themes = <double, ThemeData>{};
+
+/// How high a line is at least, in sizes of its letters.
+double _leastOf(String code) => switch (code) {
+  'en' => 0,
+  // The hanging letters of Urdu need the most room.
+  'ur' || 'ks' => 1.9,
+  _ => 1.4,
+};
+
+ThemeData _theme(TextTheme text) => ThemeData(
   colorScheme: _scheme,
   fontFamily: 'SpaceGrotesk',
-  textTheme: _text,
+  textTheme: text,
   scaffoldBackgroundColor: Hue.paper,
   splashFactory: NoSplash.splashFactory,
   splashColor: Colors.transparent,
@@ -313,7 +347,7 @@ final appTheme = ThemeData(
     scrolledUnderElevation: 0,
     centerTitle: true,
     toolbarHeight: 70,
-    titleTextStyle: _text.titleMedium,
+    titleTextStyle: text.titleMedium,
     systemOverlayStyle: systemBars,
   ),
   cardTheme: const CardThemeData(
@@ -322,9 +356,11 @@ final appTheme = ThemeData(
     color: Hue.white,
     shape: RoundedRectangleBorder(borderRadius: Radii.card, side: hairline),
   ),
-  filledButtonTheme: FilledButtonThemeData(style: _pill(Hue.carbon, Hue.white)),
+  filledButtonTheme: FilledButtonThemeData(
+    style: _pill(Hue.carbon, Hue.white, text),
+  ),
   outlinedButtonTheme: OutlinedButtonThemeData(
-    style: _pill(Colors.transparent, Hue.obsidian, side: hairline),
+    style: _pill(Colors.transparent, Hue.obsidian, text, side: hairline),
   ),
   textButtonTheme: TextButtonThemeData(
     style: ButtonStyle(
@@ -335,7 +371,7 @@ final appTheme = ThemeData(
       shape: const WidgetStatePropertyAll(
         RoundedRectangleBorder(borderRadius: Radii.button),
       ),
-      textStyle: WidgetStatePropertyAll(_text.labelLarge),
+      textStyle: WidgetStatePropertyAll(text.labelLarge),
       foregroundColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.disabled) ? Hue.ash : Hue.obsidian,
       ),
@@ -361,16 +397,25 @@ final appTheme = ThemeData(
     focusedErrorBorder: const _FieldBorder(
       borderSide: BorderSide(color: Hue.carbon, width: 1.5),
     ),
-    hintStyle: _text.bodyLarge?.copyWith(color: Hue.ash, height: 1.25),
-    labelStyle: _text.bodyLarge?.copyWith(color: Hue.ash, height: 1.25),
+    hintStyle: text.bodyLarge?.copyWith(
+      color: Hue.ash,
+      height: max(1.25, text.titleMedium!.height!),
+    ),
+    labelStyle: text.bodyLarge?.copyWith(
+      color: Hue.ash,
+      height: max(1.25, text.titleMedium!.height!),
+    ),
     // Flutter draws the raised label at three quarters of its size. This
     // makes it as large as other small text.
-    floatingLabelStyle: _text.bodySmall?.copyWith(fontSize: 13 / 0.75),
-    helperStyle: _text.bodySmall,
+    floatingLabelStyle: text.bodySmall?.copyWith(fontSize: 13 / 0.75),
+    helperStyle: text.bodySmall,
     helperMaxLines: 6,
-    errorStyle: _text.bodySmall?.copyWith(color: Hue.obsidian),
+    errorStyle: text.bodySmall?.copyWith(color: Hue.obsidian),
     errorMaxLines: 6,
-    suffixStyle: _text.bodyLarge?.copyWith(color: Hue.ash, height: 1.25),
+    suffixStyle: text.bodyLarge?.copyWith(
+      color: Hue.ash,
+      height: max(1.25, text.titleMedium!.height!),
+    ),
     prefixIconColor: Hue.obsidian,
     suffixIconColor: Hue.obsidian,
   ),
@@ -381,7 +426,7 @@ final appTheme = ThemeData(
     elevation: 0,
     pressElevation: 0,
     padding: const EdgeInsets.symmetric(horizontal: Gap.x7, vertical: Gap.x9),
-    labelStyle: _text.labelMedium?.copyWith(
+    labelStyle: text.labelMedium?.copyWith(
       color: WidgetStateColor.resolveWith(
         (s) => s.contains(WidgetState.selected) ? Hue.white : Hue.obsidian,
       ),
@@ -414,8 +459,8 @@ final appTheme = ThemeData(
   listTileTheme: ListTileThemeData(
     contentPadding: const EdgeInsets.symmetric(horizontal: Gap.x18),
     minTileHeight: 60,
-    titleTextStyle: _text.labelLarge,
-    subtitleTextStyle: _text.bodySmall,
+    titleTextStyle: text.labelLarge,
+    subtitleTextStyle: text.bodySmall,
     iconColor: Hue.obsidian,
   ),
   bottomSheetTheme: const BottomSheetThemeData(
@@ -436,8 +481,8 @@ final appTheme = ThemeData(
       borderRadius: Radii.input,
       side: hairline,
     ),
-    titleTextStyle: _text.headlineSmall,
-    contentTextStyle: _text.bodyMedium,
+    titleTextStyle: text.headlineSmall,
+    contentTextStyle: text.bodyMedium,
     insetPadding: const EdgeInsets.all(Gap.x18),
   ),
   popupMenuTheme: PopupMenuThemeData(
@@ -447,20 +492,20 @@ final appTheme = ThemeData(
       borderRadius: Radii.card,
       side: hairline,
     ),
-    textStyle: _text.labelLarge,
+    textStyle: text.labelLarge,
     menuPadding: const EdgeInsets.symmetric(vertical: Gap.x9),
   ),
   snackBarTheme: SnackBarThemeData(
     behavior: SnackBarBehavior.floating,
     elevation: 0,
     backgroundColor: Hue.carbon,
-    contentTextStyle: _text.bodyMedium?.copyWith(color: Hue.white),
+    contentTextStyle: text.bodyMedium?.copyWith(color: Hue.white),
     shape: const RoundedRectangleBorder(borderRadius: Radii.button),
     insetPadding: const EdgeInsets.fromLTRB(Gap.x18, 0, Gap.x18, Gap.x13),
   ),
   tooltipTheme: TooltipThemeData(
     decoration: const BoxDecoration(color: Hue.carbon, borderRadius: Radii.tag),
-    textStyle: _text.bodySmall?.copyWith(color: Hue.white),
+    textStyle: text.bodySmall?.copyWith(color: Hue.white),
   ),
   progressIndicatorTheme: const ProgressIndicatorThemeData(
     color: Hue.carbon,

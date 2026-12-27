@@ -411,8 +411,16 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             maxLength: 14,
             decoration: InputDecoration(
-              labelText: l.barcodeNumber,
-              hintText: l.barcodeDigits,
+              // Long in some languages, and there is only one line.
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(l.barcodeNumber),
+              ),
+              hint: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(l.barcodeDigits),
+              ),
               counterText: '',
               suffixIcon: _busy
                   ? const Padding(
@@ -423,7 +431,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
                       ),
                     )
                   : Padding(
-                      padding: const EdgeInsets.only(right: Gap.x7),
+                      padding: const EdgeInsetsDirectional.only(end: Gap.x7),
                       child: CircleButton(
                         icon: AppIcons.search,
                         label: l.lookUp,
@@ -573,7 +581,7 @@ class _Camera extends StatelessWidget {
                 ),
                 if (layout.state.torch != zxing.TorchState.unavailable)
                   Align(
-                    alignment: Alignment.topRight,
+                    alignment: AlignmentDirectional.topEnd,
                     child: Padding(
                       padding: const EdgeInsets.all(Gap.x7),
                       child: CircleButton(

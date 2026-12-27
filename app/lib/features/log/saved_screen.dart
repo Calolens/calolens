@@ -191,7 +191,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         : ref.watch(goalProvider(DateUtils.dateOnly(meal.row.loggedAt))).value;
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final total = _arrived && meal != null ? meal.total : Nutrients.zero;
-    final names = [for (final e in meal?.entries ?? const []) e.foodName];
+    final names = [for (final e in meal?.entries ?? const []) l.entry(e)];
     // Some names hold commas themselves: "Rice, white, cooked".
     final foods = names.join(names.any((n) => n.contains(',')) ? '; ' : ', ');
     return PopScope(
@@ -330,7 +330,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 ),
         ),
       ],
-      if (reader != null && s != null) ...[
+      if (reader != null &&
+          s != null &&
+          ref.read(summariesProvider).voiceLanguage(byAi: s.byAi) != null) ...[
         const SizedBox(height: Gap.x18),
         if (_voiceError != null)
           Padding(

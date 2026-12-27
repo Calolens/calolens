@@ -6,7 +6,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 | - | - | - | - |
 | ![The day so far: calories eaten as the largest number, a goal bar, and protein, carbs and fat](docs/images/diary.png) | ![A photo of dal, rice, naan and salad, ready to analyse](docs/images/photo.png) | ![The foods found in the photo, with a question about the portion](docs/images/review.png) | ![The saved meal with a short summary in Malayalam](docs/images/summary.png) |
 
-- **Your own words.** Log by voice, text or photo. English, Hindi, Malayalam, Tamil and other Indian languages work for input and for the summary, which can also be read aloud.
+- **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Log by voice, text or photo in many of them, and get a summary in 11, which can also be read aloud.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 - **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central.
 - **Works offline.** Search, typed meals, your own foods, scanned products, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
@@ -44,9 +44,9 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 - **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
-- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. The camera, the microphone and real phones still need testing.
+- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
-- The app's own screens are in English. All text is ready for translation.
+- **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods and scanned products keep the names they came with.
 - Built to run on iOS too, but not yet built or tested there.
 - Not included yet: reminders, app lock, health app sync.
 
@@ -72,6 +72,7 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - USDA FoodData Central: public domain (CC0 1.0)
 - Our recipes: CC0 1.0
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk) typeface: SIL Open Font License 1.1
+- Names of days and months: Flutter and [Unicode CLDR](https://cldr.unicode.org), Unicode License v3
 - Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence. Four food icons from [Lucide](https://lucide.dev): ISC licence
 - The logos of Sarvam AI, Google, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawing for Google is from Phosphor Icons. The last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data

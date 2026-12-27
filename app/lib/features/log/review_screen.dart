@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:path/path.dart' as p;
 
 import '../../core/signs.dart';
@@ -81,7 +80,9 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     Feel.gone();
     showMessage(
       context,
-      context.l.removed(item.food?.title ?? item.heard),
+      context.l.removed(
+        item.food == null ? item.heard : context.l.food(item.food!),
+      ),
       action: MessageAction(
         label: context.l.undo,
         onPressed: () {
@@ -439,11 +440,11 @@ class _Total extends ConsumerWidget {
           : CrossAxisAlignment.center,
       children: [
         Eyebrow(
-          [
+          l.list([
             hide ? l.foodsInMeal(draft.items.length) : l.kcalInMeal,
             // A meal goes to the day that the Diary shows.
             if (day != l.today) l.dayInText(draft.loggedAt),
-          ].join(', '),
+          ]),
           icon: hide ? null : AppIcons.fire,
           align: side ? TextAlign.start : TextAlign.center,
         ),
@@ -451,7 +452,7 @@ class _Total extends ConsumerWidget {
         Display.number(
           hide ? draft.items.length.toDouble() : n.kcal,
           format: fmt,
-          alignment: side ? Alignment.centerLeft : Alignment.center,
+          alignment: side ? AlignmentDirectional.centerStart : Alignment.center,
         ),
       ],
     );
@@ -573,7 +574,10 @@ class _FoodRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: Gap.x4,
                       children: [
-                        WholeWords(food.title, style: context.text.titleMedium),
+                        WholeWords(
+                          l.food(food),
+                          style: context.text.titleMedium,
+                        ),
                         Text(
                           [
                             portionText(context, item.portion),

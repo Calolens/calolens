@@ -765,7 +765,7 @@ class _NumberRow extends StatelessWidget {
             child: Semantics(
               liveRegion: true,
               child: Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: SignedLine(
                   AppIcons.warning,
                   problem!,

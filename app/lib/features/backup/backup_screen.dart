@@ -401,7 +401,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     problem: _passProblem,
     onDone: onDone,
     end: Padding(
-      padding: const EdgeInsets.only(right: Gap.x9),
+      padding: const EdgeInsetsDirectional.only(end: Gap.x9),
       child: IconButton(
         tooltip: _show ? context.l.hidePassphrase : context.l.showPassphrase,
         onPressed: () => setState(() => _show = !_show),
@@ -430,7 +430,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     onEditingComplete: onDone,
     onChanged: (_) => setState(_clearProblems),
     decoration: InputDecoration(
-      labelText: label,
+      // Long in some languages, and there is only one line.
+      label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
       suffixIcon: end,
       error: problem == null
           ? null

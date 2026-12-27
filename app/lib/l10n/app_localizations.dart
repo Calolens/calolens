@@ -5,7 +5,29 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_as.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_brx.dart';
+import 'app_localizations_doi.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_gu.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_kn.dart';
+import 'app_localizations_kok.dart';
+import 'app_localizations_ks.dart';
+import 'app_localizations_mai.dart';
+import 'app_localizations_ml.dart';
+import 'app_localizations_mni.dart';
+import 'app_localizations_mr.dart';
+import 'app_localizations_ne.dart';
+import 'app_localizations_or.dart';
+import 'app_localizations_pa.dart';
+import 'app_localizations_sa.dart';
+import 'app_localizations_sat.dart';
+import 'app_localizations_sd.dart';
+import 'app_localizations_ta.dart';
+import 'app_localizations_te.dart';
+import 'app_localizations_ur.dart';
 
 // ignore_for_file: type=lint
 
@@ -89,7 +111,31 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('as'),
+    Locale('bn'),
+    Locale('brx'),
+    Locale('doi'),
+    Locale('en'),
+    Locale('gu'),
+    Locale('hi'),
+    Locale('kn'),
+    Locale('kok'),
+    Locale('ks'),
+    Locale('mai'),
+    Locale('ml'),
+    Locale('mni'),
+    Locale('mr'),
+    Locale('ne'),
+    Locale('or'),
+    Locale('pa'),
+    Locale('sa'),
+    Locale('sat'),
+    Locale('sd'),
+    Locale('ta'),
+    Locale('te'),
+    Locale('ur'),
+  ];
 
   /// No description provided for @today.
   ///
@@ -4944,6 +4990,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“In” and “out” are for a million tokens, which are pieces of words or of a photo.'**
   String get priceNoteTokens;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get appLanguage;
+
+  /// No description provided for @languageAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the phone'**
+  String get languageAuto;
+
+  /// No description provided for @languageBeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta'**
+  String get languageBeta;
+
+  /// No description provided for @languageChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice changes the app’s text, the names of our Indian dishes and the meal summary. Other foods stay in English.'**
+  String get languageChanges;
+
+  /// No description provided for @languageSummaryStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Summaries stay in {language}. They are not available in this language yet.'**
+  String languageSummaryStays(String language);
+
+  /// No description provided for @languageByAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI wrote these translations, and no native speaker has checked them yet. Those marked Beta probably have more mistakes.'**
+  String get languageByAi;
+
+  /// No description provided for @languageReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a mistake'**
+  String get languageReport;
+
+  /// The dishes of our recipes by their ID. Empty for every other food.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, roti{Roti (chapati)} ghee_roti{Roti with ghee} paratha{Plain paratha} aloo_paratha{Aloo paratha} naan{Naan} poori{Poori} jeera_rice{Jeera rice} veg_pulao{Vegetable pulao} chicken_biryani{Chicken biryani} veg_biryani{Vegetable biryani} khichdi{Moong dal khichdi} dal_tadka{Dal tadka} dal_makhani{Dal makhani} rajma{Rajma masala} chole{Chole (chana masala)} kadhi{Kadhi} palak_paneer{Palak paneer} paneer_butter_masala{Paneer butter masala} matar_paneer{Matar paneer} aloo_gobi{Aloo gobi} aloo_sabzi{Aloo sabzi} bhindi_masala{Bhindi masala} baingan_bharta{Baingan bharta} chicken_curry{Chicken curry} butter_chicken{Butter chicken} tandoori_chicken{Tandoori chicken} mutton_curry{Mutton curry} raita{Cucumber raita} chicken_65{Chicken 65} poha{Poha} samosa{Samosa} pakora{Onion pakora} parippu_vada{Parippu vada} dhokla{Dhokla} besan_chilla{Besan chilla} pav_bhaji{Pav bhaji (bhaji only)} masala_omelette{Masala omelette} gulab_jamun{Gulab jamun} kheer{Rice kheer} gajar_halwa{Gajar halwa} sooji_halwa{Sooji halwa} besan_ladoo{Besan ladoo} masala_chai_sugar{Milk tea with sugar} masala_chai_plain{Milk tea without sugar} sweet_lassi{Sweet lassi} buttermilk{Salted buttermilk (chaas)} idli{Idli} dosa{Plain dosa} masala_dosa{Masala dosa} uttapam{Onion uttapam} medu_vada{Medu vada} upma{Rava upma} ven_pongal{Ven pongal} sambar{Sambar} rasam{Rasam} coconut_chutney{Coconut chutney} lemon_rice{Lemon rice} curd_rice{Curd rice} puttu{Puttu} kadala_curry{Kadala curry} appam{Appam} idiyappam{Idiyappam} vegetable_stew{Kerala vegetable stew} avial{Avial} cabbage_thoran{Cabbage thoran} beans_thoran{Green bean thoran} kerala_parotta{Kerala parotta} kerala_fish_curry{Kerala fish curry} fish_fry{Fish fry} beef_ularthiyathu{Kerala beef fry} egg_curry{Egg curry} pazham_pori{Pazham pori} banana_chips{Kerala banana chips} semiya_payasam{Semiya payasam} filter_coffee_sugar{Filter coffee with sugar} filter_coffee_plain{Filter coffee without sugar} other{}}'**
+  String dishName(String id);
 }
 
 class _AppLocalizationsDelegate
@@ -4956,8 +5050,31 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'as',
+    'bn',
+    'brx',
+    'doi',
+    'en',
+    'gu',
+    'hi',
+    'kn',
+    'kok',
+    'ks',
+    'mai',
+    'ml',
+    'mni',
+    'mr',
+    'ne',
+    'or',
+    'pa',
+    'sa',
+    'sat',
+    'sd',
+    'ta',
+    'te',
+    'ur',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -4966,8 +5083,52 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'as':
+      return AppLocalizationsAs();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'brx':
+      return AppLocalizationsBrx();
+    case 'doi':
+      return AppLocalizationsDoi();
     case 'en':
       return AppLocalizationsEn();
+    case 'gu':
+      return AppLocalizationsGu();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'kn':
+      return AppLocalizationsKn();
+    case 'kok':
+      return AppLocalizationsKok();
+    case 'ks':
+      return AppLocalizationsKs();
+    case 'mai':
+      return AppLocalizationsMai();
+    case 'ml':
+      return AppLocalizationsMl();
+    case 'mni':
+      return AppLocalizationsMni();
+    case 'mr':
+      return AppLocalizationsMr();
+    case 'ne':
+      return AppLocalizationsNe();
+    case 'or':
+      return AppLocalizationsOr();
+    case 'pa':
+      return AppLocalizationsPa();
+    case 'sa':
+      return AppLocalizationsSa();
+    case 'sat':
+      return AppLocalizationsSat();
+    case 'sd':
+      return AppLocalizationsSd();
+    case 'ta':
+      return AppLocalizationsTa();
+    case 'te':
+      return AppLocalizationsTe();
+    case 'ur':
+      return AppLocalizationsUr();
   }
 
   throw FlutterError(

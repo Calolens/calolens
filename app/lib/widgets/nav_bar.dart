@@ -27,9 +27,33 @@ class NavBar extends StatelessWidget {
   static const height = 58.0;
 
   @override
-  Widget build(BuildContext context) => _bar(context, large: context.largeText);
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => _bar(
+      context,
+      large: context.largeText,
+      plus: !context.largeText && _roomForPlus(context, box.maxWidth),
+    ),
+  );
 
-  Widget _bar(BuildContext context, {required bool large}) => ColoredBox(
+  /// Whether the names of the tabs stay readable beside a button with a sign.
+  /// The words are long in some languages.
+  bool _roomForPlus(BuildContext context, double width) {
+    double wide(String s, TextStyle style) => textSize(context, s, style).width;
+    final button =
+        wide(context.l.log, context.text.titleMedium!) + 2 * Gap.x18 + 32;
+    final free =
+        math.min(width, 480) - 2 * Gap.page - Gap.x9 - button - items.length;
+    final names = [
+      for (final (_, n) in items) wide(n, context.text.labelMedium!),
+    ].reduce((a, b) => a + b);
+    return (free - items.length * 2 * Gap.x7) / names > 0.85;
+  }
+
+  Widget _bar(
+    BuildContext context, {
+    required bool large,
+    required bool plus,
+  }) => ColoredBox(
     color: Hue.paper,
     child: SafeArea(
       top: false,
@@ -52,14 +76,14 @@ class NavBar extends StatelessWidget {
                     excludeSemantics: true,
                     onTap: onAdd,
                     child: FilledButton.icon(
-                      style: limePill.copyWith(
+                      style: limePill(context).copyWith(
                         padding: const WidgetStatePropertyAll(
                           EdgeInsets.symmetric(horizontal: Gap.x18),
                         ),
                       ),
                       onPressed: onAdd,
-                      // Large words need the room of the sign.
-                      icon: large ? null : const Icon(AppIcons.add),
+                      // Large and long words need the room of the sign.
+                      icon: plus ? const Icon(AppIcons.add) : null,
                       label: Text(context.l.log),
                     ),
                   ),

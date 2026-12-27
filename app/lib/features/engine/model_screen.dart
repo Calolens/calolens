@@ -267,7 +267,7 @@ class _ModelScreenState extends ConsumerState<ModelScreen> {
         suffixIcon: _typed.text.trim().isEmpty
             ? null
             : Padding(
-                padding: const EdgeInsets.only(right: Gap.x9),
+                padding: const EdgeInsetsDirectional.only(end: Gap.x9),
                 child: OutlinedButton(
                   style: smallPill,
                   onPressed: _useTyped,
