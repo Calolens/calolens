@@ -362,6 +362,7 @@ One sentence with the result as its headline, then the numbers it comes from: th
 
 **Role:** Short articles about food and training. `GuidesScreen`, `GuideScreen`
 
+- **The way in.** One bone card in Trends, below what the food adds up to and above the weight. It also shows without any meals and when numbers are hidden. Settings does not list the guides
 - **The list.** One bone row for each guide with its icon, its title and the minutes it takes to read
 - **A guide.** A 35px headline, the most important thing in a Sticker Yellow card, then short sections with a 25px title, text at 18px and at most one flat drawing or table each. Lines of text are never longer than 640px. Numbers of foods come from the food table of the app
 - **Sources.** The studies stand in an Accordion Row at the end, with a link to each. A guide says what is uncertain, and when to ask a doctor

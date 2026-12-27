@@ -113,7 +113,6 @@ class SettingsScreen extends ConsumerWidget {
                         final all => l.names([for (final s in all) s.name]),
                       },
               ),
-              link(AppIcons.guides, l.guides, '/guides', l.guidesNote),
               link(
                 AppIcons.globe,
                 l.appLanguage,

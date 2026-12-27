@@ -81,12 +81,20 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             const SizedBox(height: Gap.x31),
             if (hide)
               ..._without(ref.watch(_mealsProvider(today)), today)
-            else ...[
+            else
               ..._with(
                 ref.watch(_totalsProvider(today)),
                 ref.watch(goalProvider(today)),
                 today,
               ),
+            const SizedBox(height: Gap.x42),
+            RowTile(
+              icon: AppIcons.guides,
+              title: context.l.guides,
+              note: context.l.guidesNote,
+              onTap: () => context.push('/guides'),
+            ),
+            if (!hide) ...[
               SectionTitle(context.l.weight),
               WeightCard(today: today, length: _length),
               const SizedBox(height: Gap.x13),

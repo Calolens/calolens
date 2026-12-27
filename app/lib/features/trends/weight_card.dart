@@ -382,9 +382,6 @@ class _EntryState extends State<_Entry> {
       onPressed: _save,
       child: Text(l.save),
     );
-    // The word for Save is long in some languages.
-    final wordy =
-        textSize(context, l.save, context.text.titleMedium!).width > 72;
     final problem = _wrong
         ? ProblemLine(l.weightInvalid(fmt(leastKg), fmt(mostKg)))
         : null;
@@ -407,20 +404,41 @@ class _EntryState extends State<_Entry> {
               ),
             ],
           ),
-        if (context.largeText || wordy) ...[
-          amount,
-          ?problem,
-          save,
-        ] else ...[
-          Row(
-            spacing: Gap.x9,
-            children: [
-              Expanded(child: amount),
-              save,
-            ],
-          ),
-          ?problem,
-        ],
+        LayoutBuilder(
+          builder: (context, box) {
+            double wide(String s) => textSize(context, s, style!).width;
+            final button = textSize(
+              context,
+              l.save,
+              smallPill.textStyle!.resolve({})!,
+            ).width;
+            // A small phone or a long word for Save would cut off the number.
+            final room = box.maxWidth - Gap.x9 - button - 2 * Gap.x18;
+            final needs = widget.start == null
+                ? 0
+                : 2 * (40 + Gap.x4) + wide('888.8') + Gap.x4 + wide('kg') + 4;
+            return context.largeText || wide(l.save) > 72 || room < needs
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.x9,
+                    children: [amount, ?problem, save],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.x9,
+                    children: [
+                      Row(
+                        spacing: Gap.x9,
+                        children: [
+                          Expanded(child: amount),
+                          save,
+                        ],
+                      ),
+                      ?problem,
+                    ],
+                  );
+          },
+        ),
       ],
     );
   }

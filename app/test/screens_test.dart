@@ -3090,6 +3090,45 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('a weight is not cut off on the smallest phone', (t) async {
+    final now = DateTime.now();
+    await start(t, size: const Size(320, 2400));
+    await finish(t, DiaryRepository(db).saveWeight(addDays(now, -3), 108.5));
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    await see(t, find.text('Weight today'));
+    final field = t
+        .state<EditableTextState>(find.byType(EditableText))
+        .renderEditable;
+    expect(field.plainText, contains('108.5'));
+    expect(field.maxScrollExtent, 0);
+    await stop(t);
+  });
+
+  for (final hide in [false, true]) {
+    testWidgets('the guides are in Trends, numbers hidden: $hide', (t) async {
+      await start(
+        t,
+        size: const Size(360, 2400),
+        settings: AppSettings(onboarded: true, hideNumbers: hide),
+      );
+      await t.tap(find.text('Settings'));
+      await settle(t);
+      expect(find.text('Guides'), findsNothing);
+
+      // Without any meals, and with some.
+      await t.tap(find.text('Trends'));
+      await settle(t);
+      expect(find.text('Guides'), findsOneWidget);
+      await addLunch(t, 1, 1800);
+      await settle(t);
+      await t.tap(find.text('Guides'));
+      await settle(t);
+      expect(find.text('Protein from Indian food'), findsOneWidget);
+      await stop(t);
+    });
+  }
+
   testWidgets('trends say what the days mean and open a touched day', (
     t,
   ) async {
