@@ -980,7 +980,7 @@ class _FoodRow extends ConsumerWidget {
     final tag = switch (food.source) {
       FoodSource.user => l.tagYours,
       FoodSource.aiEstimate => l.sourceAi,
-      FoodSource.off => l.tagScanned,
+      FoodSource.off => l.packagedFoods,
       FoodSource.usda || FoodSource.uk || FoodSource.recipe => null,
     };
     return Semantics(

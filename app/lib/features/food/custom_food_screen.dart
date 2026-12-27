@@ -9,6 +9,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
@@ -557,8 +558,19 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   /// A problem under a field, with a sign so that it is not only text.
   Widget _problem(String text) => ProblemLine(text, small: true);
 
-  /// Side by side, or one under the other when text is large.
-  Widget _pair(Widget a, Widget b) => context.largeText
+  /// Whether the names of all [labels] can be read in full with two fields side
+  /// by side in [width]. In some languages the words are too long for that.
+  bool _fitInPairs(double width, List<String> labels) {
+    if (context.largeText) return false;
+    final style = DefaultTextStyle.of(context).style
+        .merge(Theme.of(context).inputDecorationTheme.floatingLabelStyle);
+    final room =
+        (width - Gap.x9) / 2 - Gap.x26 * 2 - (context.wide ? Gap.x18 : 0);
+    return labels.every((l) => textSize(context, l, style).width <= room);
+  }
+
+  /// Side by side, or one under the other.
+  Widget _pair(bool side, Widget a, Widget b) => !side
       ? Column(spacing: Gap.x9, children: [a, b])
       : Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -806,69 +818,84 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                       : l.optional,
                   open: _macrosOpen,
                   onToggle: () => setState(() => _macrosOpen = !_macrosOpen),
-                  child: Column(
-                    spacing: Gap.x9,
-                    children: [
-                      _pair(
-                        _field(
-                          _protein,
-                          l.protein,
-                          icon: AppIcons.protein,
-                          fill: Hue.white,
-                          focus: _proteinFocus,
-                          next: _carbsFocus,
-                        ),
-                        _field(
-                          _carbs,
-                          l.carbs,
-                          icon: AppIcons.carbs,
-                          fill: Hue.white,
-                          focus: _carbsFocus,
-                          next: _fatFocus,
-                        ),
-                      ),
-                      _pair(
-                        _field(
-                          _fat,
-                          l.fatName,
-                          icon: AppIcons.fat,
-                          fill: Hue.white,
-                          focus: _fatFocus,
-                          next: _fiberFocus,
-                        ),
-                        _field(
-                          _fiber,
-                          l.fiber,
-                          icon: AppIcons.fibre,
-                          fill: Hue.white,
-                          focus: _fiberFocus,
-                          next: _satFatFocus,
-                        ),
-                      ),
-                      _field(
-                        _satFat,
-                        l.satFat,
-                        fill: Hue.white,
-                        focus: _satFatFocus,
-                        next: _sugarFocus,
-                      ),
-                      _pair(
-                        _field(
-                          _sugar,
-                          l.sugar,
-                          fill: Hue.white,
-                          focus: _sugarFocus,
-                          next: _sodiumFocus,
-                        ),
-                        _field(
-                          _sodium,
-                          l.sodium,
-                          fill: Hue.white,
-                          focus: _sodiumFocus,
-                          unit: 'mg',
-                        ),
-                      ),
-                    ],
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final side = _fitInPairs(box.maxWidth, [
+                        l.protein,
+                        l.carbs,
+                        l.fatName,
+                        l.fiber,
+                        l.sugar,
+                        l.sodium,
+                      ]);
+                      return Column(
+                        spacing: Gap.x9,
+                        children: [
+                          _pair(
+                            side,
+                            _field(
+                              _protein,
+                              l.protein,
+                              icon: AppIcons.protein,
+                              fill: Hue.white,
+                              focus: _proteinFocus,
+                              next: _carbsFocus,
+                            ),
+                            _field(
+                              _carbs,
+                              l.carbs,
+                              icon: AppIcons.carbs,
+                              fill: Hue.white,
+                              focus: _carbsFocus,
+                              next: _fatFocus,
+                            ),
+                          ),
+                          _pair(
+                            side,
+                            _field(
+                              _fat,
+                              l.fatName,
+                              icon: AppIcons.fat,
+                              fill: Hue.white,
+                              focus: _fatFocus,
+                              next: _fiberFocus,
+                            ),
+                            _field(
+                              _fiber,
+                              l.fiber,
+                              icon: AppIcons.fibre,
+                              fill: Hue.white,
+                              focus: _fiberFocus,
+                              next: _satFatFocus,
+                            ),
+                          ),
+                          _field(
+                            _satFat,
+                            l.satFat,
+                            fill: Hue.white,
+                            focus: _satFatFocus,
+                            next: _sugarFocus,
+                          ),
+                          _pair(
+                            side,
+                            _field(
+                              _sugar,
+                              l.sugar,
+                              fill: Hue.white,
+                              focus: _sugarFocus,
+                              next: _sodiumFocus,
+                            ),
+                            _field(
+                              _sodium,
+                              l.sodium,
+                              fill: Hue.white,
+                              focus: _sodiumFocus,
+                              unit: 'mg',
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 if (clash != null && clash != _Clash.kcalTooHigh)

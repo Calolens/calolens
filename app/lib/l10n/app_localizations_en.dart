@@ -1579,9 +1579,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagYours => 'Yours';
 
   @override
-  String get tagScanned => 'Scanned';
-
-  @override
   String editNamed(String food) {
     return 'Edit $food';
   }
@@ -4011,7 +4008,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodPicturesNote =>
-      'The small ones come together, so nobody learns what you eat. The large one of a food you open comes by itself.';
+      'The small ones come together, so nobody learns what you eat. The large one loads when you open a food.';
 
   @override
   String pictureBy(String author, String licence) {

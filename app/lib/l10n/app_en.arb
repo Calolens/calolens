@@ -971,7 +971,6 @@
   "noResultsBody": "Try fewer letters or another spelling. Or add it once, and find it here next time.",
   "dishesNote": "Dishes come from our own recipes, which are still drafts. Basic foods come from the USDA and the UK.",
   "tagYours": "Yours",
-  "tagScanned": "Scanned",
   "editNamed": "Edit {food}",
   "@editNamed": {
     "placeholders": {
@@ -2815,7 +2814,7 @@
   "guideProgress": "Measuring progress",
   "guidesNote": "Eating, training, sleep and more",
   "foodPictures": "Download food pictures",
-  "foodPicturesNote": "The small ones come together, so nobody learns what you eat. The large one of a food you open comes by itself.",
+  "foodPicturesNote": "The small ones come together, so nobody learns what you eat. The large one loads when you open a food.",
   "pictureBy": "Photo: {author}, {licence}",
   "@pictureBy": {
     "placeholders": {

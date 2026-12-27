@@ -2633,12 +2633,6 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get tagYours;
 
-  /// No description provided for @tagScanned.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanned'**
-  String get tagScanned;
-
   /// No description provided for @editNamed.
   ///
   /// In en, this message translates to:
@@ -6344,7 +6338,7 @@ abstract class AppLocalizations {
   /// No description provided for @foodPicturesNote.
   ///
   /// In en, this message translates to:
-  /// **'The small ones come together, so nobody learns what you eat. The large one of a food you open comes by itself.'**
+  /// **'The small ones come together, so nobody learns what you eat. The large one loads when you open a food.'**
   String get foodPicturesNote;
 
   /// No description provided for @pictureBy.

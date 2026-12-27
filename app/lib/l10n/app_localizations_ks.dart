@@ -180,7 +180,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
-  String get sourceUk => 'UK food data';
+  String get sourceUk => 'برطانیہُک کھیٚن ڈیٹا';
 
   @override
   String get sourceRecipe => 'سٲنۍ ترکیٖب، اَکھ اَندازہٕ';
@@ -978,11 +978,11 @@ class AppLocalizationsKs extends AppLocalizations {
       'صِرف یَتھ فونَس پؠٹھ۔ تُہۍ ہیٚکِو پرٛیتھ اَکھ مِٹٲوِتھ۔';
 
   @override
-  String get barcodeLookup => 'بارکوڈ آن لاین ژھانٛڈِو';
+  String get barcodeLookup => 'پیکٹ وٲلۍ کھیٚن چیٖز آن لاین ژھانٛڈِو';
 
   @override
   String get barcodeLookupNote =>
-      'بارکوڈ نَمبَر چھُ Open Food Facts کُن گَژھان';
+      'بارکوڈ نَمبَر، یا سُہ لَفٕظ یُس تُہۍ ژھانٛڈان چھِوٕ، چھُ Open Food Facts کُن گَژھان';
 
   @override
   String get dataTitle => 'ڈیٹا';
@@ -1047,18 +1047,18 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get usdaBody =>
-      'بُنیٲدی کھیٚن چیٖز چھِ اَمریٖکہٕ کِس زِراعَت مَحکمَس (USDA) نِشہِ یِوان۔ یہِ ڈیٹا چھُ پَبلِک ڈومینَس منٛز (CC0)۔ USDA چھُ نہٕ یَمہِ ایپِ ہٕنٛز تٲیید کَران۔';
+      'وارِیاہ بُنیٲدی کھیٚن چیٖز چھِ اَمریٖکہٕ کِس زِراعَت مَحکمَس (USDA) نِشہِ یِوان۔ یہِ ڈیٹا چھُ پَبلِک ڈومینَس منٛز (CC0)۔ USDA چھُ نہٕ یَمہِ ایپِ ہٕنٛز تٲیید کَران۔';
 
   @override
   String get recipesTitle => 'CaloLens ترکیٖبہٕ';
 
   @override
   String get recipesBody =>
-      'ہِنٛدوستٲنۍ پَکوانَن ہُنٛد حِساب چھُ سانیَو پَننیَو ترکیٖبَو تہٕ USDA چیٖزَو پؠٹھہٕ کَرنہٕ یِوان۔ یِم چھِ گۄڈنِکۍ ڈرافٹ، یِم کٲنٛسہِ وُنہِ تولِتھ چھِ نہٕ وُچھؠمٕتۍ۔ تُہُنٛد رَنُن ہیٚکِ وارِیاہ اَلَگ ٲسِتھ، خاص کٔرِتھ تیٖلَس منٛز۔';
+      'ہِنٛدوستٲنۍ پَکوانَن ہُنٛد حِساب چھُ سانیَو پَننیَو ترکیٖبَو تہٕ USDA تہٕ برطانیہٕ کہِ ڈیٹا کیَو چیٖزَو پؠٹھہٕ کَرنہٕ یِوان۔ یِم چھِ گۄڈنِکۍ ڈرافٹ، یِم کٲنٛسہِ وُنہِ تولِتھ چھِ نہٕ وُچھؠمٕتۍ۔ تُہُنٛد رَنُن ہیٚکِ وارِیاہ اَلَگ ٲسِتھ، خاص کٔرِتھ تیٖلَس منٛز۔';
 
   @override
   String get offBody =>
-      'سکین کٔرؠمٕتۍ پروڈَکٹ چھِ Open Food Facts تہٕ تَمٕکیَو رَضاکارَو نِشہِ یِوان، Open Database License (ODbL) تَحَت۔ یِم چھِ باقی کھیٚن چیٖزَو نِشہِ اَلَگ تھاونہٕ یِوان۔';
+      'پیکٹ وٲلۍ کھیٚن چیٖز چھِ Open Food Facts تہٕ تَمٕکیَو رَضاکارَو نِشہِ یِوان، Open Database License (ODbL) تَحَت۔ یِم چھِ باقی کھیٚن چیٖزَو نِشہِ اَلَگ تھاونہٕ یِوان۔';
 
   @override
   String get rangesTitle => 'کیلوری رینجَن مُتعلِق';
@@ -1588,13 +1588,10 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get dishesNote =>
-      'پَکوان چھِ سانیَو پَننیَو ترکیٖبَو پؠٹھہٕ، یِم وُنہِ ڈرافٹ چھِ۔ بُنیٲدی کھیٚن چیٖز چھِ USDA پؠٹھہٕ۔';
+      'پَکوان چھِ سانیَو پَننیَو ترکیٖبَو پؠٹھہٕ، یِم وُنہِ ڈرافٹ چھِ۔ بُنیٲدی کھیٚن چیٖز چھِ USDA تہٕ برطانیہٕ پؠٹھہٕ۔';
 
   @override
   String get tagYours => 'تُہُنٛد';
-
-  @override
-  String get tagScanned => 'سکین کۆرمُت';
 
   @override
   String editNamed(String food) {
@@ -4049,7 +4046,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get foodPicturesNote =>
-      'سارِنٕے پَکوانَن ہٕنٛدۍ فوٹو چھِ GitHub پؠٹھہٕ اَکی سٲتی یِوان۔ اَگَر تُہۍ بیٚیہِ کانٛہہ کھیٚن چیٖز کھولِو، صِرف چھُ تَمیُک ناو Wikipedia کُن گَژھان۔';
+      'لۆکٕٹۍ فوٹو چھِ اِکہِ وَٹہٕ یِوان، توَے چھُ نہٕ کٲنٛسہِ پَتاہ لَگان زِ تُہۍ کیا چھِوٕ کھیوان۔ بۆڈ فوٹو چھُ تیٚلہِ لوڈ گَژھان، ییٚلہِ تُہۍ کانٛہہ کھیٚن چیٖز کھولان چھِوٕ۔';
 
   @override
   String pictureBy(String author, String licence) {
@@ -4061,344 +4058,347 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get pictureCreditsIntro =>
-      'یِم فوٹو چھِ Wikimedia Commons کین رَضاکارَن ہٕنٛدۍ۔ یِم آیہِ لۆکٕٹۍ کَرنہٕ تہٕ کینٛہہ آیہِ ژَٹنہٕ۔ لایسَنس وُچھنہٕ خٲطرٕ اَکھ دَبٲوِو۔';
+      'یِم فوٹو چھِ Wikimedia Commons کیَو رَضاکارَو نِشہِ یِوان۔ یِم چھِ لۆکٕٹۍ کَرنہٕ آمٕتۍ، تہٕ کیٚنٛژَن ہٕنٛدۍ کِنارٕ چھِ ژَٹنہٕ آمٕتۍ۔ لایسَنس وُچھنہٕ خٲطرٕ اَکِس پؠٹھ دَبٲوِو۔';
 
   @override
-  String get leavesFood =>
-      'تُہۍ یُس کھیٚن چیٖز کھولِو تَمیُک ناو، تَمہِ کِس فوٹوہَس خٲطرٕ';
+  String get leavesFood => 'تُہۍ کَمہِ کھیٚن چیٖزُک فوٹو کھولان چھِوٕ';
 
   @override
-  String get foodDatabase => 'Food database';
+  String get foodDatabase => 'کھیٚن چیٖزَن ہُنٛد ڈیٹابیس';
 
   @override
-  String get foodDatabaseNote => 'Every food, its numbers and its picture';
+  String get foodDatabaseNote =>
+      'پرٛیتھ کھیٚن چیٖز، تَمٕکۍ نَمبَر تہٕ تَمیُک فوٹو';
 
   @override
-  String get allFoods => 'All foods';
+  String get allFoods => 'سٲری کھیٚن چیٖز';
 
   @override
   String foodCount(int count, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$shown foods',
-      one: '1 food',
+      other: '$shown کھیٚن چیٖز',
+      one: '$count کھیٚن چیٖز',
     );
     return '$_temp0';
   }
 
   @override
-  String get foodSources => 'Sources';
+  String get foodSources => 'ذٔریعہٕ';
 
   @override
   String get foodSourcesNote =>
-      'When two sources have the same food, the search shows the one that stands higher. Meals you logged stay as they are.';
+      'ییٚلہِ دۄن ذٔریعَن منٛز کُنے کھیٚن چیٖز آسِ، تَلاش چھےٚ تَمیُک ہاوان یُس ہیوٚر چھُ۔ تُہٕنٛدۍ دَرٕج کٔرؠمٕتۍ کھیٚن چھِ تِتھے پٲٹھۍ روزان۔';
 
   @override
-  String get yourFoods => 'Your foods';
+  String get yourFoods => 'تُہٕنٛدۍ کھیٚن چیٖز';
 
   @override
-  String get yourFoodsNote => 'Always on, always first';
+  String get yourFoodsNote => 'ہَمیشہٕ آن، ہَمیشہٕ گۄڈٕ';
 
   @override
-  String get indianDishes => 'Indian dishes';
+  String get indianDishes => 'ہِنٛدوستٲنۍ پَکوان';
 
   @override
-  String get packagedFoods => 'Packaged foods';
+  String get packagedFoods => 'پیکٹ وٲلۍ کھیٚن چیٖز';
 
   @override
-  String get sourceUsdaLong => 'USDA food data';
+  String get sourceUsdaLong => 'USDA کھیٚن ڈیٹا';
 
   @override
   String moveUp(String name) {
-    return 'Move $name up';
+    return '$name ہیوٚر کٔرِو';
   }
 
   @override
   String moveDown(String name) {
-    return 'Move $name down';
+    return '$name بۄن کٔرِو';
   }
 
   @override
-  String get pictures => 'Pictures';
+  String get pictures => 'فوٹو';
 
   @override
-  String get picturesAll => 'Keep all pictures on this phone';
+  String get picturesAll => 'سٲری فوٹو یَتھ فونَس پؠٹھ تھٲوِو';
 
   @override
   String picturesAllNote(String mb) {
-    return '$mb MB, best over Wi-Fi. New ones follow by themselves.';
+    return '⁦$mb MB⁩، Wi-Fi پؠٹھ چھُ بِہتَر۔ نٔوۍ فوٹو یِن پانے۔';
   }
 
   @override
   String picturesComing(String here, String total) {
-    return '$here of $total are here';
+    return '$total منٛزٕ وٲتۍ $here';
   }
 
   @override
   String picturesHere(String total, String mb) {
-    return 'All $total are here, $mb MB';
+    return 'سٲری $total وٲتۍ، ⁦$mb MB⁩';
   }
 
   @override
   String get picturesStopped =>
-      'It stopped. Check your connection, then try again.';
+      'ڈاونلوڈ رُکیوو۔ پَنُن اِنٹرنیٹ وُچھِو، تہٕ بیٚیہِ کوٗشِش کٔرِو۔';
 
   @override
-  String get picturesLook => 'Look for new pictures';
+  String get picturesLook => 'نٔوۍ فوٹو ژھانٛڈِو';
 
   @override
-  String get picturesFresh => 'New pictures are here';
+  String get picturesFresh => 'نٔوۍ فوٹو وٲتۍ';
 
   @override
-  String get picturesSame => 'You have the newest pictures';
+  String get picturesSame => 'تۄہہِ نِشہِ چھِ ساروِے کھۄتہٕ نٔوۍ فوٹو';
 
   @override
-  String get picturesFailed =>
-      'The pictures did not load. Check your connection.';
+  String get picturesFailed => 'فوٹو گٔیہِ نہٕ لوڈ۔ پَنُن اِنٹرنیٹ وُچھِو۔';
 
   @override
-  String get picturesDelete => 'Delete large pictures';
+  String get picturesDelete => 'بٔڈۍ فوٹو مِٹٲوِو';
 
   @override
-  String get picturesDeleted => 'Large pictures deleted';
+  String get picturesDeleted => 'بٔڈۍ فوٹو آیہِ مِٹاونہٕ';
 
   @override
-  String get nutrientsShown => 'Nutrients to show';
+  String get nutrientsShown => 'ہاونہٕ خٲطرٕ غِذٲیی اَجزا';
 
   @override
   String get nutrientsShownNote =>
-      'Besides protein, carbs and fat. Many foods have no data for some of these.';
+      'پروٹیٖن، کاربز تہٕ چَربی ہٕنٛدِ عَلاوٕ۔ یِمَو منٛزٕ کیٚنٛژَن ہُنٛد ڈیٹا چھُ نہٕ وارِیاہَن کھیٚن چیٖزَن منٛز۔';
 
   @override
-  String get sugar => 'Sugar';
+  String get sugar => 'کھَنٛڈ';
 
   @override
-  String get satFat => 'Saturated fat';
+  String get satFat => 'سیچوریٹِڈ چَربی';
 
   @override
-  String get sodium => 'Sodium';
+  String get sodium => 'سوڈِیَم';
 
   @override
-  String get filter => 'Filter';
+  String get filter => 'فِلٹَر';
 
   @override
-  String get filterAll => 'All';
+  String get filterAll => 'سٲری';
 
   @override
-  String get filterEdited => 'Edited';
+  String get filterEdited => 'بَدلٲوؠمٕتۍ';
 
   @override
-  String get filterHidden => 'Hidden';
+  String get filterHidden => 'کھٔٹِتھ';
 
   @override
   String filtersOn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count filters',
-      one: '1 filter',
+      other: '$count فِلٹَر',
+      one: '$count فِلٹَر',
     );
     return '$_temp0';
   }
 
   @override
-  String get filterClear => 'Clear filters';
+  String get filterClear => 'فِلٹَر ہَٹٲوِو';
 
   @override
   String filterShow(int count, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Show $shown foods',
-      one: 'Show 1 food',
-      zero: 'No foods',
+      other: '$shown کھیٚن چیٖز ہٲوِو',
+      one: '$count کھیٚن چیٖز ہٲوِو',
+      zero: 'کانٛہہ کھیٚن چیٖز نہٕ',
     );
     return '$_temp0';
   }
 
   @override
-  String get foodKind => 'Kind of food';
+  String get foodKind => 'کھیٚن چیٖزٕچ قِسٕم';
 
   @override
-  String get foodSource => 'Source';
+  String get foodSource => 'ذٔریعہٕ';
 
   @override
-  String get foodOrder => 'Order';
+  String get foodOrder => 'تَرتیٖب';
 
   @override
-  String get orderName => 'Name';
+  String get orderName => 'ناو';
 
   @override
-  String get orderKcal => 'Most calories';
+  String get orderKcal => 'ساروِے کھۄتہٕ زیادٕ کیلوری';
 
   @override
-  String get orderProtein => 'Most protein';
+  String get orderProtein => 'ساروِے کھۄتہٕ زیادٕ پروٹیٖن';
 
   @override
-  String get kindFlatbread => 'Roti and dosa';
+  String get kindFlatbread => 'روٹی تہٕ ڈوسا';
 
   @override
-  String get kindBread => 'Bread';
+  String get kindBread => 'ڈَبَل روٹی';
 
   @override
-  String get kindGrain => 'Rice and grains';
+  String get kindGrain => 'بَتہٕ تہٕ اَناج';
 
   @override
-  String get kindCurry => 'Dal and curry';
+  String get kindCurry => 'دال تہٕ کَری';
 
   @override
-  String get kindMeat => 'Meat';
+  String get kindMeat => 'ماز';
 
   @override
-  String get kindFish => 'Fish';
+  String get kindFish => 'گاڈٕ';
 
   @override
-  String get kindEgg => 'Egg';
+  String get kindEgg => 'ٹھوٗل';
 
   @override
-  String get kindDairy => 'Milk and curd';
+  String get kindDairy => 'دۄد تہٕ زامُت دۄد';
 
   @override
-  String get kindVegetable => 'Vegetables';
+  String get kindVegetable => 'سَبزی';
 
   @override
-  String get kindFruit => 'Fruit';
+  String get kindFruit => 'میوٕ';
 
   @override
-  String get kindNut => 'Nuts and seeds';
+  String get kindNut => 'ڈرٛاے فروٗٹ تہٕ بیول';
 
   @override
-  String get kindSweet => 'Sweets';
+  String get kindSweet => 'مِٹھٲے';
 
   @override
-  String get kindSnack => 'Snacks';
+  String get kindSnack => 'سنیکس';
 
   @override
-  String get kindFastFood => 'Fast food';
+  String get kindFastFood => 'فاسٹ فوڈ';
 
   @override
-  String get kindHotDrink => 'Tea and coffee';
+  String get kindHotDrink => 'چاے تہٕ کافی';
 
   @override
-  String get kindDrink => 'Cold drinks';
+  String get kindDrink => 'کولڈ ڈرِنٛکس';
 
   @override
-  String get kindFat => 'Oil and ghee';
+  String get kindFat => 'تیٖل تہٕ گیَو';
 
   @override
-  String get kindOther => 'Other';
+  String get kindOther => 'باقی';
 
   @override
-  String get noFoodsHere => 'Nothing here';
+  String get noFoodsHere => 'ییٚتہِ چھُ نہٕ کیٚنٛہہ';
 
   @override
-  String get noFoodsYours => 'Foods you add yourself stand here.';
+  String get noFoodsYours =>
+      'یِم کھیٚن چیٖز تُہۍ پانہٕ شٲمِل کٔرِو، تِم آسَن ییٚتہِ۔';
 
   @override
   String get noFoodsEdited =>
-      'Open any food and tap Edit to change its numbers, name or picture.';
+      'کانٛہہ تہِ کھیٚن چیٖز کھولِو تہٕ اَمٕکۍ نَمبَر، ناو یا فوٹو بَدلاونہٕ خٲطرٕ “کھیٚن چیٖز بَدلٲوِو” پؠٹھ دَبٲوِو۔';
 
   @override
-  String get noFoodsFavourites => 'Tap the star of a food to find it here.';
+  String get noFoodsFavourites =>
+      'کُنہِ کھیٚن چیٖزٕ کِس تارکَس پؠٹھ دَبٲوِو، تیٚلہِ میلہِ سُہ ییٚتہِ۔';
 
   @override
   String get noFoodsHidden =>
-      'Foods you hide leave every list and search, and wait here.';
+      'یِم کھیٚن چیٖز تُہۍ کھٔٹِو، تِم چھِ پرٛیتھ فِہرِستہِ تہٕ تَلاشہٕ منٛزٕ ہَٹان، تہٕ ییٚتہِ روزان۔';
 
   @override
   String get noFoodsFilter =>
-      'No food fits. Try fewer filters or another word.';
+      'کانٛہہ کھیٚن چیٖز میوٗل نہٕ۔ کَم فِلٹَر یا بیٛاکھ لَفٕظ وَرتٲوِو۔';
 
   @override
-  String get noData => 'No data';
+  String get noData => 'ڈیٹا نہٕ';
 
   @override
-  String get hideFood => 'Hide';
+  String get hideFood => 'کھٔٹِو';
 
   @override
-  String get unhideFood => 'Show again';
+  String get unhideFood => 'بیٚیہِ ہٲوِو';
 
   @override
-  String get foodHidden => 'Hidden. Logged meals stay.';
+  String get foodHidden =>
+      'کھیٚن چیٖز آو کھَٹنہٕ۔ دَرٕج کٔرؠمٕتۍ کھیٚن چھِ روزان۔';
 
   @override
-  String get foodShown => 'The food is back';
+  String get foodShown => 'کھیٚن چیٖز آو واپَس';
 
   @override
-  String get addToMeal => 'Add to a meal';
+  String get addToMeal => 'کھیٚنَس منٛز شٲمِل کٔرِو';
 
   @override
-  String get backToOriginal => 'Back to the original';
+  String get backToOriginal => 'اَصٕل واپَس اَنِو';
 
   @override
-  String get originalBack => 'The original is back';
+  String get originalBack => 'اَصٕل آو واپَس';
 
   @override
-  String get similarFood => 'A similar food';
+  String get similarFood => 'اَتھ ہیُو کھیٚن چیٖز';
 
   @override
   String updateOldMeals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count old meals have other numbers.',
-      one: '1 old meal has other numbers.',
+      other: '$count پرٛانؠن کھیٚنَن منٛز چھِ اَلَگ نَمبَر۔',
+      one: '$count پرٛانِس کھیٚنَس منٛز چھِ اَلَگ نَمبَر۔',
     );
     return '$_temp0';
   }
 
   @override
-  String get updateOldMealsYes => 'Update';
+  String get updateOldMealsYes => 'اَپڈیٹ کٔرِو';
 
   @override
   String oldMealsUpdated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count meals updated',
-      one: '1 meal updated',
+      other: '$count کھیٚن آیہِ اَپڈیٹ کَرنہٕ',
+      one: '$count کھیٚن آو اَپڈیٹ کَرنہٕ',
     );
     return '$_temp0';
   }
 
   @override
-  String get picture => 'Picture';
+  String get picture => 'فوٹو';
 
   @override
-  String get pictureTake => 'Take a photo';
+  String get pictureTake => 'فوٹو تُلِو';
 
   @override
-  String get pictureChoose => 'Choose from the app';
+  String get pictureChoose => 'ایپِ منٛزٕ ژارِو';
 
   @override
-  String get pictureNone => 'No picture';
+  String get pictureNone => 'کانٛہہ فوٹو نہٕ';
 
   @override
-  String get pictureUsual => 'The usual picture';
+  String get pictureUsual => 'عام فوٹو';
 
   @override
-  String get pictureYours => 'Your photo';
+  String get pictureYours => 'تُہُنٛد فوٹو';
 
   @override
-  String get searchPictures => 'Search pictures';
+  String get searchPictures => 'فوٹو ژھانٛڈِو';
 
   @override
-  String get searchPackaged => 'Search packaged foods online';
+  String get searchPackaged => 'پیکٹ وٲلۍ کھیٚن چیٖز آن لاین ژھانٛڈِو';
 
   @override
-  String get searchPackagedNote => 'Sends only this word to Open Food Facts';
+  String get searchPackagedNote =>
+      'صِرف یہِ لَفٕظ چھُ Open Food Facts کُن گَژھان';
 
   @override
   String packagedNone(String query) {
-    return 'Open Food Facts has no complete product for “$query”.';
+    return 'Open Food Facts منٛز چھُ نہٕ “$query” خٲطرٕ کانٛہہ تیُتھ پروڈَکٹ یَمیُک ڈیٹا مُکَمَل آسِ۔';
   }
 
   @override
   String get packagedBusy =>
-      'Open Food Facts gets too many searches now. Try again in a minute.';
+      'Open Food Facts پؠٹھ چھےٚ وُنۍ حَدٕ کھۄتہٕ زیادٕ تَلاش سَپدان۔ اَکھ مِنَٹ پرٛٲرِتھ کٔرِو بیٚیہِ کوٗشِش۔';
 
   @override
   String get ukBody =>
-      'Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it.';
+      'وارِیاہ کھیٚن چیٖز چھِ McCance and Widdowson’s Composition of Foods پؠٹھہٕ یِوان، یُس برطانیہٕ چہِ حکوٗمَتِ شایع کۆرمُت چھُ۔ اَتھ منٛز چھےٚ پَبلِک سیکٹَرٕچ معلوٗمات، یۄسہٕ Open Government Licence v3.0 لایسَنسَس تَحَت چھےٚ۔ برطانیہ چھُ نہٕ یَمہِ ایپِ ہٕنٛز تٲیید کَران۔ اَمہِ ڈیٹا کؠن کاربزَن منٛز چھُ نہٕ فایبَر شٲمِل، USDA کؠن کاربزَن منٛز چھُ شٲمِل۔';
 }
