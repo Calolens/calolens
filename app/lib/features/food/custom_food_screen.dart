@@ -473,7 +473,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         prefixIcon: icon == null || !context.wide
             ? null
             : Padding(
-                padding: const EdgeInsets.only(left: Gap.x18, right: Gap.x7),
+                padding: const EdgeInsetsDirectional.only(
+                  start: Gap.x18,
+                  end: Gap.x7,
+                ),
                 child: Icon(icon, size: 21),
               ),
         prefixIconConstraints: const BoxConstraints(),
@@ -583,7 +586,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
               hintText: worked ? fmt(_macroKcal) : '0',
               hintStyle: context.text.displaySmall?.copyWith(color: Hue.ash),
               suffix: Padding(
-                padding: const EdgeInsets.only(left: Gap.x7),
+                padding: const EdgeInsetsDirectional.only(start: Gap.x7),
                 child: Text(l.kcalUnit),
               ),
               helper: worked

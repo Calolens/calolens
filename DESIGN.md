@@ -37,7 +37,7 @@ The single typeface of the whole app, a geometric grotesque deployed at extreme 
 - **Sizes:** 11, 13, 14, 18, 21, 25, 26, 28, 32, 35, 53, 70, 84, 105, 153, 158, 176
 - **Line height:** 0.77 to 0.90 for display (70 to 176px), 1.0 to 1.13 for subheadings (25 to 53px), 1.25 to 1.50 for body
 - **Letter spacing:** normal at all sizes. The visual tightness comes from line-height compression, not from negative tracking
-- **Other scripts:** Malayalam, Hindi and other Indian scripts use the phone's own font, with a normal line height so that marks above and below are never cut
+- **Other scripts:** Space Grotesk has only Latin letters. Every other script uses the phone's own font. A line of it is never lower than 1.4, and never lower than 1.9 in Urdu and Kashmiri, whose letters hang, so that marks above and below are never cut. The numbers 0 to 9 are written the same in every language and keep the tight line. `themeFor` does this
 
 ### Type Scale
 
@@ -107,7 +107,7 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 **Role:** The three tabs. `NavBar`
 
-Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign.
+Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign. The pill also drops its sign where the names would otherwise shrink below 85%, as with the long words of some languages.
 
 ### Confetti Accent Card
 
@@ -286,6 +286,19 @@ Confetti chips in the three sticker colours fall once, in under a second, and co
 **Role:** One of several setups, where each needs a line of explanation. `ChoiceCard`
 
 Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The chosen one is Pure White with a 1px carbon border and the tag "In use". A logo on a 42px circle stands in front where a provider is meant (`VendorLogo`), and the chosen one carries a small check. A tap chooses at once and the message offers undo.
+
+### Language
+
+**Role:** The choice between English and the 22 languages of the Eighth Schedule of the Constitution of India. `LanguageScreen`
+
+- **Way in.** A row with a globe near the top of Settings, and a ghost pill with a globe at the top of the welcome page, both with the name of the language the app is in
+- **The list.** "Same as the phone" first, then every language by its English name. A row shows the language in its own script, so that its speakers find it, and its English name below. The chosen one is bone with a check. One tap changes the whole app at once, this page too, and nothing asks for a confirmation
+- **Beta.** A yellow tag marks a language whose translation probably has more mistakes. The top of the page says that AI wrote the translations, and the last row reports a mistake
+- **What follows.** The names of our own dishes, dates, the meal summary and its voice. Where there are no summaries in a language, the chosen row says in which language they stay. All other foods keep the name they came with
+
+**Right to left.** In Urdu and Kashmiri the whole page is mirrored: rows, arrows, the way back, charts, the week, the welcome picture and a note that leaves the pile. Time runs from right to left. The mark of the app, photos, numbers and logos are never mirrored. In code: `start` and `end` in place of left and right, and `Turned` around a drawing that has a direction.
+
+**Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end.
 
 ### Engine
 

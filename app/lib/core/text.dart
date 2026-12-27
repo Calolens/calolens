@@ -5,12 +5,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/log/analyser.dart';
 import '../l10n/app_localizations.dart';
+import 'db/database.dart';
 import 'diary.dart';
 import 'icons.dart';
 import 'theme.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.6.0';
+const appVersion = '0.7.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
@@ -26,12 +27,36 @@ String fmt(double v) => _whole.format(v);
 String fmtGrams(double v) => v < 10 ? _tenth.format(v) : _whole.format(v);
 
 extension Labels on AppLocalizations {
+  bool get _rightToLeft => localeName == 'ur' || localeName == 'ks';
+
+  /// A number and its Latin unit. They keep their order in a line that runs
+  /// from right to left. The texts in the language files do the same.
+  String measure(String number, String unit) =>
+      _rightToLeft ? '\u2066$number $unit\u2069' : '$number $unit';
+
+  /// "Dal, Rice, Naan".
+  String list(Iterable<String> all) =>
+      all.join(_rightToLeft ? '\u060c ' : ', ');
+
   /// "Google", "Google and Sarvam AI" or "Google, OpenAI and Sarvam AI".
   String names(Iterable<String> all) {
     final n = all.toList();
     return n.length < 2
         ? n.join()
-        : andJoin(n.sublist(0, n.length - 1).join(', '), n.last);
+        : andJoin(list(n.sublist(0, n.length - 1)), n.last);
+  }
+
+  /// The name of a food in the language of the app. Our own dishes have one in
+  /// each language, all other foods only the name they came with.
+  String food(Food f) => _named(f.id, f.title);
+
+  /// The same for a food in the diary, which keeps the English name.
+  String entry(MealEntryRow e) => _named(e.foodId, e.foodName);
+
+  String _named(String id, String name) {
+    if (!id.startsWith('recipe:')) return name;
+    final dish = dishName(id.substring(7));
+    return dish.isEmpty ? name : dish;
   }
 
   String slot(MealSlot s) => switch (s) {
@@ -62,8 +87,11 @@ extension Labels on AppLocalizations {
 
   /// "2 pieces, 80 g" or "120 g".
   String portion(double quantity, PortionUnit u, double grams) => u.isWeight
-      ? '${fmtGrams(quantity)} ${unit(u, quantity)}'
-      : '${formatQuantity(quantity)} ${unit(u, quantity)}, ${fmt(grams)} g';
+      ? measure(fmtGrams(quantity), unit(u, quantity))
+      : list([
+          '${formatQuantity(quantity)} ${unit(u, quantity)}',
+          measure(fmt(grams), 'g'),
+        ]);
 
   String fat(FatLevel f) => switch (f) {
     FatLevel.none => fatNone,

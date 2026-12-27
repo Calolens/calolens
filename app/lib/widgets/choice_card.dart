@@ -108,8 +108,8 @@ class VendorLogo extends StatelessWidget {
         ),
         child: Icon(icon),
       ),
-      Positioned(
-        right: -Gap.x4,
+      PositionedDirectional(
+        end: -Gap.x4,
         bottom: -Gap.x4,
         child: AnimatedScale(
           scale: checked ? 1 : 0,

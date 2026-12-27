@@ -20,6 +20,7 @@ import '../../widgets/not_opened.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/pill_label.dart';
+import '../../widgets/whole_words.dart';
 import '../engine/engine_text.dart';
 
 /// Stands in for a page whose saved setups could not be read.
@@ -571,7 +572,7 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       children: [
         Semantics(
           header: true,
-          child: Text(
+          child: WholeWords(
             _custom ? l.whatServerGets : l.whatItGets(_v.label),
             style: title,
           ),
@@ -652,7 +653,10 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
         if (context.largeText && getKey != null)
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x13),
-            child: Align(alignment: Alignment.centerLeft, child: getKey),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: getKey,
+            ),
           ),
         if (_problem case final problem?)
           Padding(
@@ -738,14 +742,15 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       // Also swaps "Paste" for the eye.
       onChanged: (_) => _changed(),
       decoration: InputDecoration(
-        labelText: label,
+        // Long in some languages, and there is only one line.
+        label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
         hintText: hint,
         helperText: helper,
-        helperMaxLines: 6,
+        helperMaxLines: 12,
         suffixIcon: suffix == null
             ? null
             : Padding(
-                padding: const EdgeInsets.only(right: Gap.x9),
+                padding: const EdgeInsetsDirectional.only(end: Gap.x9),
                 child: suffix,
               ),
         error: problem == null

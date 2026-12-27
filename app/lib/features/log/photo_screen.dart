@@ -419,7 +419,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                     index: i,
                     child: RowTile(
                       icon: context.wide ? foodSign(f.name) : null,
-                      title: f.title,
+                      title: l.food(f),
                       onTap: () => _choose(f),
                     ),
                   ),
@@ -673,7 +673,7 @@ class _Frame extends StatelessWidget {
           if (doing != null) ...[
             const _ScanLine(),
             Align(
-              alignment: Alignment.bottomLeft,
+              alignment: AlignmentDirectional.bottomStart,
               child: Padding(
                 padding: const EdgeInsets.all(Gap.x13),
                 child: Semantics(
@@ -684,7 +684,7 @@ class _Frame extends StatelessWidget {
             ),
           ] else
             Align(
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.topEnd,
               child: Padding(
                 padding: const EdgeInsets.all(Gap.x9),
                 child: Row(

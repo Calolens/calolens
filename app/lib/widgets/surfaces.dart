@@ -202,6 +202,19 @@ class PlusMark extends StatelessWidget {
   }
 }
 
+/// A drawing from left to right, turned round where text runs the other way.
+class Turned extends StatelessWidget {
+  const Turned({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Transform.flip(
+    flipX: Directionality.of(context) == TextDirection.rtl,
+    child: child,
+  );
+}
+
 /// The mark of the app: three overlapping dots.
 class ConfettiDots extends StatelessWidget {
   const ConfettiDots({super.key, this.size = 14, this.place});

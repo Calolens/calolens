@@ -7,6 +7,7 @@ import 'package:food_core/food_core.dart';
 import '../../core/ai_log.dart';
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
+import '../../core/language.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../l10n/app_localizations.dart';
@@ -55,7 +56,7 @@ String templateSummary(
   Meal meal, {
   required bool hideNumbers,
 }) {
-  final foods = [for (final e in meal.entries) e.foodName], n = meal.total;
+  final foods = [for (final e in meal.entries) l.entry(e)], n = meal.total;
   // Some names hold commas themselves: "Rice, white, cooked".
   final names = foods.join(foods.any((f) => f.contains(',')) ? '; ' : ', ');
   return hideNumbers
@@ -107,7 +108,8 @@ class Summaries {
       hideNumbers: hide,
     );
     final language =
-        SarvamProvider.summaryLanguages[settings.language] ?? 'English';
+        SarvamProvider.summaryLanguages[_ref.read(summaryLanguageProvider)] ??
+        'English';
     try {
       final (r, _) = await _ref
           .read(aiLogProvider)
@@ -132,21 +134,24 @@ class Summaries {
     }
   }
 
+  /// The language the voice reads in. The app's own words are in the language of
+  /// the app, which no voice may cover.
+  String? voiceLanguage({required bool byAi}) => byAi
+      ? _ref.read(summaryLanguageProvider)
+      : _ref.read(appLanguageProvider).summaries;
+
   /// Audio for [text], or null when the provider cannot speak.
   Future<Uint8List?> speak(String text, {required bool byAi}) async {
     final ai = await _ref.read(jobAiProvider(AiJob.voice).future);
     final speaker = ai?.provider.speaker;
-    if (ai == null || speaker == null) return null;
+    final language = voiceLanguage(byAi: byAi);
+    if (ai == null || speaker == null || language == null) return null;
     final (r, _) = await _ref
         .read(aiLogProvider)
         .run(
           ai.provider.id,
           'voice',
-          // The template is always in the app's own language.
-          () => speaker.speak(
-            text,
-            byAi ? _ref.read(settingsProvider).language : 'en-IN',
-          ),
+          () => speaker.speak(text, language),
           cost: voiceCost(
             ai.setup.vendor,
             ai.setup.models[AiJob.voice]!,

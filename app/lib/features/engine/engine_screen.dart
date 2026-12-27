@@ -16,6 +16,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/not_opened.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/whole_words.dart';
 import 'engine_text.dart';
 import 'meal_map.dart';
 
@@ -72,7 +73,10 @@ class _EngineScreenState extends ConsumerState<EngineScreen> {
       children: [
         Semantics(
           header: true,
-          child: Text(l.engineQuestion, style: context.text.headlineLarge),
+          child: WholeWords(
+            l.engineQuestion,
+            style: context.text.headlineLarge,
+          ),
         ),
         const SizedBox(height: Gap.x13),
         Text(

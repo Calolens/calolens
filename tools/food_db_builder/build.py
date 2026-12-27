@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sqlite3
 import sys
 
@@ -254,6 +255,25 @@ def load_recipes(folder, ingredients, by_name):
     return foods
 
 
+def add_translations(folder, dishes):
+    """The app shows our dishes in its own language, so search must find them
+    under the names it shows."""
+    taken = {fold_spelling(n) for d in dishes for n in [d["name"]] + [a for a, _ in d["aliases"]]}
+    for path in sorted(pathlib.Path(folder).glob("app_*.arb")):
+        texts = json.loads(path.read_text(encoding="utf-8"))
+        names = dict(re.findall(r"(\w+)\{([^{}]+)\}", texts.get("dishName", "").partition("select,")[2]))
+        for dish in dishes:
+            name = names.get(dish["id"].removeprefix("recipe:"))
+            if name is None:
+                continue
+            # The part in brackets is an explanation or a second name.
+            for part in filter(None, re.split(r"\s*[()]\s*", name)):
+                key = fold_spelling(part)
+                if key not in taken:
+                    taken.add(key)
+                    dish["aliases"].append((part, texts["@@locale"]))
+
+
 def add_staples(file, foods, dishes):
     """Gives common USDA foods their everyday names. Returns those foods."""
     path = pathlib.Path(file)
@@ -337,6 +357,7 @@ def build(
     recipes=HERE / "recipes",
     ingredients_file=HERE / "ingredients.yaml",
     staples_file=HERE / "staples.yaml",
+    texts=None,
     version="dev",
 ):
     ingredients = yaml.safe_load(pathlib.Path(ingredients_file).read_text(encoding="utf-8"))
@@ -347,6 +368,8 @@ def build(
         if f["name"] not in by_name or f["dataset"] == "SRLegacyFoods":
             by_name[f["name"]] = f
     dishes = load_recipes(recipes, ingredients, by_name)
+    if texts:
+        add_translations(texts, dishes)
     kept, dropped = [], []
     for f in usda:
         (dropped if check_plausible(f) else kept).append(f)
@@ -374,7 +397,9 @@ def main():
     p.add_argument("--version", default="dev")
     a = p.parse_args()
     try:
-        dishes, kept, dropped = build(a.usda, a.out, version=a.version)
+        dishes, kept, dropped = build(
+            a.usda, a.out, texts=HERE.parents[1] / "app/lib/l10n", version=a.version
+        )
     except BuildError as e:
         sys.exit(f"Build stopped: {e}")
     out = pathlib.Path(a.out)

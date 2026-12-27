@@ -176,6 +176,10 @@ def drawn(svg: Path, em: int, size: float, middle: tuple[float, float]):
     return pen.glyph()
 
 
+# Point the other way where text runs from right to left.
+TURNS = {"back", "forward", "chevronRight", "chevronLeft", "external"}
+
+
 def main(source: Path) -> None:
     app = Path(__file__).parents[2] / "app"
     codes = codes_of(source / "regular", "ph", ICONS)
@@ -226,7 +230,10 @@ def main(source: Path) -> None:
         "",
     ]
     for name, code in codes.items():
-        lines.append(f"  static const {name} = IconData(0x{code:x}, fontFamily: _font);")
+        turns = ", matchTextDirection: true" if name in TURNS else ""
+        lines.append(
+            f"  static const {name} = IconData(0x{code:x}, fontFamily: _font{turns});"
+        )
     lines += ["}", ""]
     (app / "lib/core/icons.dart").write_text("\n".join(lines))
 

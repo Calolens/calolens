@@ -24,7 +24,8 @@ String _date(AppLocalizations l, DateTime d) => d.year == DateTime.now().year
     ? l.day(d)
     : DateFormat('d MMM y', l.localeName).format(d);
 
-String _foods(Meal m) => [for (final e in m.entries) e.foodName].join(', ');
+String _foods(AppLocalizations l, Meal m) =>
+    l.list([for (final e in m.entries) l.entry(e)]);
 
 /// Every meal photo, by day, the newest first.
 class PhotosScreen extends ConsumerWidget {
@@ -175,7 +176,7 @@ class _Tile extends ConsumerWidget {
     return Semantics(
       container: true,
       button: true,
-      label: [l.slot(meal.slot), _foods(meal), if (!hide) kcal].join(', '),
+      label: l.list([l.slot(meal.slot), _foods(l, meal), if (!hide) kcal]),
       excludeSemantics: true,
       onTap: () => context.push('/photos/${row.id}'),
       child: Pressable(
@@ -187,7 +188,7 @@ class _Tile extends ConsumerWidget {
             MealPhoto(row.photoPath!, width: width),
             if (!hide)
               Align(
-                alignment: Alignment.bottomLeft,
+                alignment: AlignmentDirectional.bottomStart,
                 child: Padding(
                   padding: const EdgeInsets.all(Gap.x7),
                   child: FittedBox(
@@ -428,7 +429,7 @@ class _Photo extends ConsumerWidget {
               ],
               const SizedBox(height: Gap.x9),
               Text(
-                _foods(meal),
+                _foods(l, meal),
                 textAlign: TextAlign.center,
                 style: context.text.bodyLarge,
               ),

@@ -88,7 +88,9 @@ class MiniMap extends StatelessWidget {
     builder: (context, t) => Stack(
       alignment: Alignment.center,
       children: [
-        Positioned.fill(child: CustomPaint(painter: _LinePainter(t))),
+        Positioned.fill(
+          child: Turned(child: CustomPaint(painter: _LinePainter(t))),
+        ),
         const Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -354,17 +356,18 @@ class SureScale extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l, share = (limit * 100).round();
-    Widget part(Color color, int flex, BorderRadius radius) => Expanded(
-      flex: flex,
-      child: Container(
-        height: Gap.x18,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: radius,
-          border: const Border.fromBorderSide(hairline),
-        ),
-      ),
-    );
+    Widget part(Color color, int flex, BorderRadiusDirectional radius) =>
+        Expanded(
+          flex: flex,
+          child: Container(
+            height: Gap.x18,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: radius,
+              border: const Border.fromBorderSide(hairline),
+            ),
+          ),
+        );
     return Semantics(
       container: true,
       label: l.sureWords(share),
@@ -378,12 +381,16 @@ class SureScale extends StatelessWidget {
                 part(
                   Hue.ask,
                   share,
-                  const BorderRadius.horizontal(left: Radius.circular(9)),
+                  const BorderRadiusDirectional.horizontal(
+                    start: Radius.circular(9),
+                  ),
                 ),
                 part(
                   Hue.white,
                   100 - share,
-                  const BorderRadius.horizontal(right: Radius.circular(9)),
+                  const BorderRadiusDirectional.horizontal(
+                    end: Radius.circular(9),
+                  ),
                 ),
               ],
             ),

@@ -167,6 +167,23 @@ def test_servings_leave_out_whole_melons_and_pieces_of_drinks():
     assert units((usual, 28), ("1 cup", 40), ("1 slice", 28)) == [("slice", 28), ("cup", 40)]
 
 
+def test_dishes_are_found_under_the_names_the_app_shows(tmp_path):
+    def text(lang, dishes):
+        text = {"@@locale": lang, "dishName": "{id, select, " + dishes + " other{}}"}
+        (tmp_path / f"app_{lang}.arb").write_text(json.dumps(text))
+
+    text("bn", "roti{রুটি (চাপাটি)} dal{ডাল}")
+    text("as", "roti{ৰুটি} dal{ডাল}")
+    dishes = [
+        {"id": "recipe:roti", "name": "Roti", "aliases": [("chapati", "en")]},
+        {"id": "recipe:dal", "name": "Dal", "aliases": []},
+    ]
+    build.add_translations(tmp_path, dishes)
+    assert dishes[0]["aliases"] == [("chapati", "en"), ("ৰুটি", "as"), ("রুটি", "bn"), ("চাপাটি", "bn")]
+    # The same name in two languages is enough once.
+    assert dishes[1]["aliases"] == [("ডাল", "as")]
+
+
 def test_staples_get_names_and_reject_mistakes(tmp_path):
     def food(name):
         return {"id": name, "name": name, "dataset": "SurveyFoods", "aliases": []}

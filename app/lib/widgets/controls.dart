@@ -206,7 +206,7 @@ class Segments<T> extends StatelessWidget {
               AnimatedAlign(
                 duration: Motion.of(context, Motion.quick),
                 curve: Motion.curve,
-                alignment: Alignment(
+                alignment: AlignmentDirectional(
                   place(at % across, across),
                   place(at ~/ across, down),
                 ),
@@ -549,7 +549,7 @@ class ActionPill extends StatelessWidget {
   Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
     maxScaleFactor: 1.3,
     child: FilledButton(
-      style: limePill,
+      style: limePill(context),
       onPressed: busy ? null : onPressed,
       child: PillLabel(icon, label, busy: busy),
     ),
@@ -736,7 +736,7 @@ class AccordionRow extends StatelessWidget {
                           if (note != null && !open)
                             Text(
                               note!,
-                              maxLines: context.largeText ? 3 : 1,
+                              maxLines: context.largeText ? 4 : (roomy ? 2 : 1),
                               overflow: TextOverflow.ellipsis,
                               style: context.text.bodySmall,
                             ),

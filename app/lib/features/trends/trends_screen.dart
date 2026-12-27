@@ -20,6 +20,7 @@ import '../log/log_actions.dart';
 import 'charts.dart';
 import 'insights.dart';
 import '../../widgets/waiting.dart';
+import '../../widgets/whole_words.dart';
 import 'weight_card.dart';
 
 /// Twice the longest period, so that another period needs no loading and each
@@ -382,27 +383,36 @@ class _Header extends StatelessWidget {
       value: length,
       onChanged: onChanged,
     );
-    if (context.largeText) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Gap.x11,
-        children: [title, period],
-      );
-    }
-    return Row(
-      spacing: Gap.x18,
-      children: [
-        title,
-        Expanded(
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 184),
-              child: period,
+    return LayoutBuilder(
+      builder: (context, box) {
+        final beside =
+            box.maxWidth -
+            Gap.x18 -
+            textSize(context, l.trends, context.text.headlineLarge!).width;
+        // A long word for Trends takes the line for itself.
+        if (context.largeText || beside < 144) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Gap.x11,
+            children: [title, period],
+          );
+        }
+        return Row(
+          spacing: Gap.x18,
+          children: [
+            title,
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 184),
+                  child: period,
+                ),
+              ),
             ),
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 }
@@ -572,7 +582,7 @@ class _DaysCardState extends ConsumerState<_DaysCard> {
           // Both take their room all the time, so the chart never jumps.
           IndexedStack(
             index: at < 0 ? 0 : 1,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             children: [
               ExcludeSemantics(child: _TwoLines(_said(), l.touchBar)),
               Row(

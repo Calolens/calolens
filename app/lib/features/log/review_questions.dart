@@ -156,7 +156,7 @@ class _QuestionDeckState extends State<QuestionDeck> {
       SemanticsService.sendAnnouncement(
         View.of(context),
         [
-          if (ask == _Ask.amount || ask == _Ask.fat) item.food!.title,
+          if (ask == _Ask.amount || ask == _Ask.fat) context.l.food(item.food!),
           question,
           ?hint,
         ].join('. '),
@@ -208,14 +208,15 @@ class _QuestionDeckState extends State<QuestionDeck> {
     );
   }
 
-  /// An answered note is pulled off the pile to the left.
+  /// An answered note is pulled off the pile, to the left in most languages.
   static Widget _peel(Widget child, Animation<double> a) => AnimatedBuilder(
     animation: a,
-    builder: (_, child) {
+    builder: (context, child) {
+      final turn = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
       final away = a.status == AnimationStatus.reverse ? 1 - a.value : 0.0;
       return FractionalTranslation(
-        translation: Offset(-1.2 * away, 0),
-        child: Transform.rotate(angle: -0.12 * away, child: child),
+        translation: Offset(-1.2 * away * turn, 0),
+        child: Transform.rotate(angle: -0.12 * away * turn, child: child),
       );
     },
     child: child,
@@ -265,7 +266,7 @@ class _OpenSides extends CustomClipper<Rect> {
   final l = context.l;
   return switch (ask) {
     _Ask.match => (l.noMatch(item.heard), null),
-    _Ask.food => (l.askFood(item.heard), l.ourGuess(item.food!.name)),
+    _Ask.food => (l.askFood(item.heard), l.ourGuess(l.food(item.food!))),
     _Ask.amount => (
       item.doubts.contains(Doubt.hidden) ? l.askHidden : l.askAmount,
       l.ourGuess(portionText(context, item.portion)),
@@ -306,13 +307,16 @@ class _Note extends StatelessWidget {
     final tag = Tag(context.l.pleaseCheck(open));
     final (question, hint) = _words(context, item, ask);
     final name = ask == _Ask.amount || ask == _Ask.fat
-        ? WholeWords(item.food!.title, style: context.text.titleMedium)
+        ? WholeWords(
+            context.l.food(item.food!),
+            style: context.text.titleMedium,
+          )
         : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (context.largeText || name == null) ...[
-          Align(alignment: Alignment.centerLeft, child: tag),
+          Align(alignment: AlignmentDirectional.centerStart, child: tag),
           if (name != null) ...[const SizedBox(height: Gap.x9), name],
         ] else
           Row(
@@ -441,7 +445,7 @@ class _Line extends StatelessWidget {
           horizontal: Gap.x18,
           vertical: Gap.x9,
         ),
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: Row(
           spacing: Gap.x11,
           children: [
@@ -577,7 +581,7 @@ class _WhichFood extends StatelessWidget {
           children: [
             for (final f in [food, ...others])
               _Line(
-                f.name,
+                l.food(f),
                 chosen: f.id == chosen?.id,
                 icon: f.id == chosen?.id ? AppIcons.check : null,
                 onTap: () => choose(f),
@@ -635,9 +639,9 @@ class _HowMuch extends StatelessWidget {
             if (of(q).isPlausible || q == now.quantity)
               (
                 label: unit.isWeight
-                    ? '${fmtGrams(q)} ${l.unit(unit, q)}'
+                    ? l.measure(fmtGrams(q), l.unit(unit, q))
                     : formatQuantity(q),
-                weight: unit.isWeight ? null : '${fmt(of(q).grams)} g',
+                weight: unit.isWeight ? null : l.measure(fmt(of(q).grams), 'g'),
                 describe: l.portion(q, unit, of(q).grams),
                 chosen: q == chosen,
                 onTap: () => choose(q),

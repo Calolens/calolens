@@ -1,0 +1,3220 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get today => 'আজ';
+
+  @override
+  String get yesterday => 'গতকাল';
+
+  @override
+  String get diary => 'ডায়েরি';
+
+  @override
+  String get trends => 'ট্রেন্ড';
+
+  @override
+  String get settings => 'সেটিংস';
+
+  @override
+  String get slotBreakfast => 'সকালের খাবার';
+
+  @override
+  String get slotLunch => 'দুপুরের খাবার';
+
+  @override
+  String get slotSnack => 'বিকেলের জলখাবার';
+
+  @override
+  String get slotDinner => 'রাতের খাবার';
+
+  @override
+  String kcal(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String get protein => 'প্রোটিন';
+
+  @override
+  String get carbs => 'কার্ব';
+
+  @override
+  String get fatName => 'ফ্যাট';
+
+  @override
+  String get fiber => 'ফাইবার';
+
+  @override
+  String get energy => 'শক্তি';
+
+  @override
+  String unitPiece(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'পিস',
+      one: 'পিস',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitKatori(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'বাটি',
+      one: 'বাটি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitBowl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'বড় বাটি',
+      one: 'বড় বাটি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitCup(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'কাপ',
+      one: 'কাপ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitGlass(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'গ্লাস',
+      one: 'গ্লাস',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitPlate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'প্লেট',
+      one: 'প্লেট',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitLadle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'হাতা',
+      one: 'হাতা',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitTablespoon => 'টেবিল চামচ';
+
+  @override
+  String get unitTeaspoon => 'চা চামচ';
+
+  @override
+  String unitSlice(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'স্লাইস',
+      one: 'স্লাইস',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitServing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'সার্ভিং',
+      one: 'সার্ভিং',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fatNone => 'একদম না';
+
+  @override
+  String get fatLittle => 'অল্প';
+
+  @override
+  String get fatNormal => 'স্বাভাবিক';
+
+  @override
+  String get fatLots => 'অনেকটা';
+
+  @override
+  String get fatQuestion => 'কতটা তেল, ঘি বা মাখন?';
+
+  @override
+  String get sourceUsda => 'USDA';
+
+  @override
+  String get sourceRecipe => 'আমাদের রেসিপি থেকে অনুমান';
+
+  @override
+  String get sourceOff => 'Open Food Facts';
+
+  @override
+  String get sourceUser => 'আপনার খাবার';
+
+  @override
+  String get sourceAi => 'AI-এর অনুমান';
+
+  @override
+  String get cancel => 'বাতিল করুন';
+
+  @override
+  String get save => 'সেভ করুন';
+
+  @override
+  String get done => 'হয়ে গেছে';
+
+  @override
+  String get undo => 'আগের মতো করুন';
+
+  @override
+  String get delete => 'মুছুন';
+
+  @override
+  String get remove => 'সরান';
+
+  @override
+  String get add => 'যোগ করুন';
+
+  @override
+  String get search => 'খুঁজুন';
+
+  @override
+  String get clear => 'খালি করুন';
+
+  @override
+  String get tryAgain => 'আবার চেষ্টা করুন';
+
+  @override
+  String mealsLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'বেলার খাবার লেখা হয়েছে',
+      one: 'বেলার খাবার লেখা হয়েছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setGoal => 'দৈনিক লক্ষ্য ঠিক করুন';
+
+  @override
+  String copyPreviousDay(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$day খাওয়া $count বেলার খাবার কপি করুন',
+      one: '$day খাওয়া $count বেলার খাবার কপি করুন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String copied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বেলার খাবার কপি হয়েছে',
+      one: '$count বেলার খাবার কপি হয়েছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logSpeak => 'বলুন বা টাইপ করুন';
+
+  @override
+  String get logPhoto => 'ছবি';
+
+  @override
+  String get logSearch => 'খুঁজুন';
+
+  @override
+  String get logBarcode => 'বারকোড';
+
+  @override
+  String added(String food) {
+    return '$food যোগ হয়েছে';
+  }
+
+  @override
+  String get amount => 'পরিমাণ';
+
+  @override
+  String get amountInvalid => '1 g থেকে 2 kg-এর মধ্যে পরিমাণ লিখুন।';
+
+  @override
+  String get addFavourite => 'পছন্দের তালিকায় রাখুন';
+
+  @override
+  String get removeFavourite => 'পছন্দের তালিকা থেকে সরান';
+
+  @override
+  String get searchHint => 'খাবার খুঁজুন';
+
+  @override
+  String get favourites => 'পছন্দের খাবার';
+
+  @override
+  String get recent => 'সাম্প্রতিক';
+
+  @override
+  String get searchFailed => 'খোঁজা গেল না।';
+
+  @override
+  String noResults(String query) {
+    return '“$query” পাওয়া যায়নি';
+  }
+
+  @override
+  String get addOwnFood => 'নিজের খাবার যোগ করুন';
+
+  @override
+  String get editFood => 'খাবারের তথ্য বদলান';
+
+  @override
+  String get notANumber => 'একটি সংখ্যা লিখুন।';
+
+  @override
+  String get valuesImplausible =>
+      'এগুলোর মোট ওজন খাবারের ওজনের চেয়েও বেশি। সংখ্যাগুলো দেখে নিন।';
+
+  @override
+  String get aiEstimateNote =>
+      'এই সংখ্যাগুলো AI-এর অনুমান, কোনো খাবারের ডেটাবেস থেকে নেওয়া নয়। সেভ করার আগে দেখে নিন।';
+
+  @override
+  String get foodName => 'খাবারের নাম';
+
+  @override
+  String get usualMeasure => 'সাধারণ মাপ';
+
+  @override
+  String get speakTitle => 'বলুন বা টাইপ করুন';
+
+  @override
+  String get speakHint => '2টো ইডলি, সাম্বার আর চিনি দেওয়া ফিল্টার কফি';
+
+  @override
+  String get listening => 'শুনছি। থামাতে ট্যাপ করুন।';
+
+  @override
+  String transcribing(String provider) {
+    return '$provider আপনার কথা লেখায় বদলাচ্ছে';
+  }
+
+  @override
+  String analysing(String provider) {
+    return '$provider খাবারগুলো চিনছে';
+  }
+
+  @override
+  String get matching => 'খাবারগুলো খোঁজা হচ্ছে';
+
+  @override
+  String get speakNeedsProvider =>
+      'একটি AI প্রোভাইডার লাগবে। বেছে নিতে ট্যাপ করুন।';
+
+  @override
+  String get micDenied =>
+      'CaloLens-এর মাইক্রোফোন ব্যবহারের অনুমতি নেই। ফোনের সেটিংসে অনুমতি দিন, অথবা কী খেয়েছেন টাইপ করুন।';
+
+  @override
+  String get micFailed => 'আবার চেষ্টা করুন, অথবা কী খেয়েছেন টাইপ করুন।';
+
+  @override
+  String get noFoodInText =>
+      'এতে কোনো খাবার পাওয়া যায়নি। পদের নাম বলে দেখুন, যেমন “2টো ইডলি আর সাম্বার”।';
+
+  @override
+  String get workOffline => 'এই ফোনেই মেলান';
+
+  @override
+  String get findFoods => 'খাবার খুঁজে বের করুন';
+
+  @override
+  String get staysOnPhone => 'এই ফোনেই মেলানো হয়। কিছুই পাঠানো হয় না।';
+
+  @override
+  String textGoesTo(String provider) {
+    return 'আপনার কথা বা লেখা আপনার API কী দিয়ে $provider-কে পাঠানো হয়।';
+  }
+
+  @override
+  String get openAiSettings => 'AI সেটিংস খুলুন';
+
+  @override
+  String get photoTitle => 'খাবারের ছবি';
+
+  @override
+  String get photoTips => 'একটু ওপর থেকে, ভালো আলোয়।';
+
+  @override
+  String get camera => 'ক্যামেরা';
+
+  @override
+  String get gallery => 'গ্যালারি';
+
+  @override
+  String get noteOptional => 'নোট (ঐচ্ছিক)';
+
+  @override
+  String get noteHint => 'ঘিয়ে রান্না, অর্ধেকটা খেয়েছি';
+
+  @override
+  String get cameraFailed =>
+      'আবার চেষ্টা করুন, অথবা গ্যালারি থেকে একটি ছবি বেছে নিন।';
+
+  @override
+  String get photoUnreadable => 'এই ফাইলটি এমন ছবি নয় যা অ্যাপ পড়তে পারে।';
+
+  @override
+  String get noFoodInPhoto => 'অন্য একটি ছবি দিয়ে দেখুন, অথবা খাবারটি খুঁজুন।';
+
+  @override
+  String photoGoesTo(String provider) {
+    return 'ছবিটি আপনার API কী দিয়ে $provider-কে পাঠানো হয়, ছবির লোকেশন ছাড়া।';
+  }
+
+  @override
+  String get mealPhoto => 'আপনার খাবারের ছবি';
+
+  @override
+  String get reviewTitle => 'এই বেলার খাবার দেখে নিন';
+
+  @override
+  String get editMeal => 'এই বেলার খাবার বদলান';
+
+  @override
+  String pleaseCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি দেখে নিন',
+      one: 'দেখে নিন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get decisionsFailed =>
+      'AI মাঝপথে থেমে গেছে, তাই প্রতিটি খাবার দেখে নিন।';
+
+  @override
+  String youSaid(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get workedOutHere => 'এই ফোনেই হিসাব করা';
+
+  @override
+  String sentTo(String provider) {
+    return 'আপনার API কী দিয়ে $provider-কে পাঠানো হয়েছে';
+  }
+
+  @override
+  String get addFood => 'খাবার যোগ করুন';
+
+  @override
+  String get photoLimits =>
+      'ছবিতে লুকোনো তেল বা নিচে থাকা খাবার দেখা যায় না, তাই পরিমাণগুলো অনুমান।';
+
+  @override
+  String removed(String food) {
+    return '$food সরানো হয়েছে';
+  }
+
+  @override
+  String get mealDeleted => 'এই বেলার খাবার মোছা হয়েছে';
+
+  @override
+  String get mealNotDeleted => 'এই বেলার খাবার মোছা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get changeFood => 'অন্য খাবার বাছুন';
+
+  @override
+  String heardAs(String name) {
+    return '“$name” থেকে';
+  }
+
+  @override
+  String askFood(String name) {
+    return '“$name” বলতে কোনটি?';
+  }
+
+  @override
+  String get somethingElse => 'অন্য কিছু';
+
+  @override
+  String get askAmount => 'কতটা ছিল?';
+
+  @override
+  String get askHidden => 'কিছুটা হয়তো ঢাকা পড়ে আছে। কতটা ছিল?';
+
+  @override
+  String noMatch(String name) {
+    return '“$name” পাওয়া যায়নি';
+  }
+
+  @override
+  String chooseFirst(String name) {
+    return '“$name” হিসেবে একটি খাবার বেছে নিন, অথবা এটি সরান।';
+  }
+
+  @override
+  String askForEstimate(String provider) {
+    return '$provider-কে অনুমান করতে বলুন';
+  }
+
+  @override
+  String rangeAndMacros(String low, String high, String protein) {
+    return 'সম্ভবত $low থেকে $high, সঙ্গে $protein g প্রোটিন';
+  }
+
+  @override
+  String get saveMeal => 'এই বেলার খাবার সেভ করুন';
+
+  @override
+  String get mealMissing => 'এই বেলার খাবার আর আপনার ডায়েরিতে নেই।';
+
+  @override
+  String get savedTitle => 'এই বেলার খাবার সেভ হয়েছে';
+
+  @override
+  String get writingSummary => 'সারাংশ লেখা হচ্ছে';
+
+  @override
+  String writtenBy(String provider) {
+    return 'আপনার নিশ্চিত করা সংখ্যা থেকে $provider লিখেছে';
+  }
+
+  @override
+  String get readAloud => 'পড়ে শোনান';
+
+  @override
+  String get preparingVoice => 'অডিও তৈরি হচ্ছে';
+
+  @override
+  String summaryPlain(String foods) {
+    return 'ডায়েরিতে লিখেছেন: $foods।';
+  }
+
+  @override
+  String summaryTemplate(
+    String foods,
+    String kcal,
+    String protein,
+    String carbs,
+    String fat,
+  ) {
+    return '$foods: $kcal kcal, সঙ্গে $protein g প্রোটিন, $carbs g কার্ব ও $fat g ফ্যাট।';
+  }
+
+  @override
+  String get barcodeTitle => 'বারকোড স্ক্যান করুন';
+
+  @override
+  String get barcodeNumber => 'অথবা টাইপ করুন';
+
+  @override
+  String get lookUp => 'খুঁজুন';
+
+  @override
+  String get barcodeInvalid => 'খাবারের বারকোডে 8 থেকে 14টি সংখ্যা থাকে।';
+
+  @override
+  String get barcodeNotFound =>
+      'Open Food Facts-এ এটি এখনও নেই। লেবেল থেকে মানগুলো লিখে নিন, তাহলে পরে আবার ব্যবহার করতে পারবেন।';
+
+  @override
+  String get barcodeIncomplete =>
+      'Open Food Facts-এ এই প্রোডাক্ট আছে, কিন্তু এর পুষ্টির মান নেই বা ভুল।';
+
+  @override
+  String get barcodeOffline =>
+      'ইন্টারনেট সংযোগ দেখে নিন। আগে স্ক্যান করা প্রোডাক্ট অফলাইনেও কাজ করে।';
+
+  @override
+  String get barcodeUnavailable =>
+      'Open Food Facts সাড়া দিচ্ছে না। পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get barcodeOff =>
+      'এই প্রোডাক্ট আপনার ফোনে সেভ করা নেই। খুঁজলে শুধু বারকোড নম্বরটি Open Food Facts-এ পাঠানো হয়।';
+
+  @override
+  String get barcodePrivacy =>
+      'শুধু বারকোড নম্বরটি পাঠানো হয়, Open Food Facts-এ। সেখানকার তথ্য স্বেচ্ছাসেবকদের দেওয়া, তাই লেবেলের সঙ্গে মিলিয়ে নিন।';
+
+  @override
+  String get addFromLabel => 'লেবেল দেখে যোগ করুন';
+
+  @override
+  String lastDays(int count) {
+    return '$count দিন';
+  }
+
+  @override
+  String get trendsEmpty => 'কয়েক বেলার খাবার লিখলেই এই পাতা ভরে উঠবে।';
+
+  @override
+  String get weight => 'ওজন';
+
+  @override
+  String weightInvalid(String least, String most) {
+    return '$least থেকে $most kg-এর মধ্যে ওজন লিখুন।';
+  }
+
+  @override
+  String get goalTitle => 'দৈনিক লক্ষ্য';
+
+  @override
+  String get goalCalculate => 'হিসাব করে নিন';
+
+  @override
+  String get goalOwn => 'আমার সংখ্যা';
+
+  @override
+  String get dailyEnergy => 'আমার লক্ষ্য';
+
+  @override
+  String get age => 'বয়স';
+
+  @override
+  String get height => 'উচ্চতা';
+
+  @override
+  String get sex => 'লিঙ্গ';
+
+  @override
+  String get sexHelp =>
+      'শুধু হিসাবের সূত্রের জন্য। উত্তর না দিলে মাঝামাঝি মান ধরা হয়।';
+
+  @override
+  String get female => 'মহিলা';
+
+  @override
+  String get male => 'পুরুষ';
+
+  @override
+  String get preferNotToSay => 'উত্তর নেই';
+
+  @override
+  String get activity => 'কতটা নড়াচড়া করি';
+
+  @override
+  String get activitySedentary => 'বেশির ভাগ সময় বসে থাকি';
+
+  @override
+  String get activityLight => 'সপ্তাহে 1 থেকে 3 দিন হালকা ব্যায়াম';
+
+  @override
+  String get activityModerate => 'সপ্তাহে 3 থেকে 5 দিন ব্যায়াম';
+
+  @override
+  String get activityActive => 'সপ্তাহে 6 থেকে 7 দিন ব্যায়াম';
+
+  @override
+  String get activityVeryActive => 'শারীরিক পরিশ্রমের কাজ বা কঠিন ব্যায়াম';
+
+  @override
+  String get pace => 'আমি কী চাই';
+
+  @override
+  String get paceMaintain => 'ওজন একই রাখতে';
+
+  @override
+  String paceLose(String kg) {
+    return 'সপ্তাহে $kg kg কমাতে';
+  }
+
+  @override
+  String paceGain(String kg) {
+    return 'সপ্তাহে $kg kg বাড়াতে';
+  }
+
+  @override
+  String get goalAdultsOnly =>
+      'এই হিসাব প্রাপ্তবয়স্কদের জন্য তৈরি। আপনার বয়স 18 বছরের কম হলে ডাক্তার বা ডায়েটিশিয়ানের পরামর্শ নিন।';
+
+  @override
+  String perDay(String kcal) {
+    return 'দিনে $kcal kcal';
+  }
+
+  @override
+  String maintenance(String kcal) {
+    return 'আপনার সম্ভবত দিনে প্রায় $kcal kcal খরচ হয়।';
+  }
+
+  @override
+  String warnFloor(String kcal) {
+    return 'এই অ্যাপ $kcal kcal-এর কম লক্ষ্য ঠিক করে না। এর চেয়ে কম খেতে চাইলে ডাক্তারের সঙ্গে কথা বলে পরিকল্পনা করুন।';
+  }
+
+  @override
+  String get warnDeficit =>
+      'আপনার সম্ভবত যতটা খরচ হয়, এটি তার চেয়ে অনেক কম। ধীরে এগোলে নিয়ম ধরে রাখা সহজ হয়।';
+
+  @override
+  String get warnUnderweight =>
+      'উচ্চতার তুলনায় আপনার ওজন এমনিতেই কম। আরও ওজন কমানোর আগে ডাক্তারের সঙ্গে কথা বলুন।';
+
+  @override
+  String get notMedical =>
+      'CaloLens অনুমান দেয়, চিকিৎসার পরামর্শ নয়। আপনি অন্তঃসত্ত্বা বা অসুস্থ হলে, অথবা কখনও খাওয়াদাওয়ার ব্যাধি (ইটিং ডিসঅর্ডার) হয়ে থাকলে, আগে বিশেষজ্ঞের পরামর্শ নিন।';
+
+  @override
+  String get saveGoal => 'লক্ষ্য সেভ করুন';
+
+  @override
+  String get inUse => 'চালু আছে';
+
+  @override
+  String get offlineNow => 'শুধু এই ফোনে';
+
+  @override
+  String agreeAgain(String provider) {
+    return 'আপনি আরেকবার সম্মতি না দেওয়া পর্যন্ত $provider অপেক্ষা করবে';
+  }
+
+  @override
+  String get customServer => 'আপনার নিজের সার্ভার';
+
+  @override
+  String get sarvamNote => 'সব কাজ, ভারতীয় ভাষার জন্য তৈরি';
+
+  @override
+  String get openaiNote => 'ছবি ও কথা, পড়ে শোনানো নেই';
+
+  @override
+  String get anthropicNote => 'ছবি ও লেখা, কথা নয়';
+
+  @override
+  String get customNote => 'OpenAI-এর সঙ্গে মানানসই যেকোনো ঠিকানা';
+
+  @override
+  String get sarvamData =>
+      'ছবির জন্য Sarvam-এর হোস্ট করা ওপেন মডেল ব্যবহার হয়। মডেলকে শেখাতে ডেটা ব্যবহার হয় কি না, তা নিয়ে Sarvam-এর নথিগুলোয় দুই রকম কথা আছে। গোপনীয়তা নীতি বলছে, আপনি বারণ না করলে কনটেন্ট ব্যবহার করা হয়। লাইসেন্স বলছে, আপনি অনুমতি না দিলে তা ব্যবহার করা হয় না। আপনার Sarvam অ্যাকাউন্টে সেটিংটি দেখে নিন।';
+
+  @override
+  String get openaiData =>
+      'আপনার ডেটা কতদিন রাখা হবে এবং কীভাবে ব্যবহার করা হবে, তা OpenAI-এর নিজস্ব নিয়মে ঠিক হয়। সম্মতি দেওয়ার আগে তাদের গোপনীয়তা নীতি পড়ে নিন।';
+
+  @override
+  String get anthropicData =>
+      'আপনার ডেটা কতদিন রাখা হবে এবং কীভাবে ব্যবহার করা হবে, তা Anthropic-এর নিজস্ব নিয়মে ঠিক হয়। ডিফল্ট মডেলের জন্য 30 দিন ডেটা রেখে দেওয়া আবশ্যক। সম্মতি দেওয়ার আগে তাদের গোপনীয়তা নীতি পড়ে নিন।';
+
+  @override
+  String get customData =>
+      'এই সার্ভার যিনি চালান, আপনি যা পাঠান তা তিনি পড়তে পারেন। যে সার্ভারকে আপনি ভরসা করেন, শুধু সেটিই ব্যবহার করুন।';
+
+  @override
+  String get sendsPhoto =>
+      'খাবারের যেসব ছবি আপনি বিশ্লেষণ করতে দেন, ছোট করে এবং লোকেশন ছাড়া';
+
+  @override
+  String get sendsVoice =>
+      'ভয়েস রেকর্ডিং, পাঠানোর ঠিক পরেই এই ফোন যা মুছে দেয়';
+
+  @override
+  String get sendsNumbers =>
+      'আপনি যা টাইপ করেন এবং যে ধরনের খাবার সবচেয়ে বেশি খান। সারাংশের জন্য: সেভ করা বেলার খাবার, দিনের মোট হিসাব ও আপনার লক্ষ্য';
+
+  @override
+  String get neverSends => 'আপনার ওজন বা অন্য দিনের খাবার কখনওই নয়';
+
+  @override
+  String get getKey => 'API কী নিন';
+
+  @override
+  String get readPrivacyPolicy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get serverAddress => 'সার্ভারের ঠিকানা';
+
+  @override
+  String get apiKey => 'API কী';
+
+  @override
+  String get apiKeyOptional => 'API কী, যদি থাকে';
+
+  @override
+  String get keySaved =>
+      'একটি API কী সেভ করা আছে। সেটিই রাখতে চাইলে খালি রাখুন।';
+
+  @override
+  String get keyStored =>
+      'শুধু এই ফোনের সুরক্ষিত স্টোরেজে রাখা হয়। ব্যবহারের খরচ আপনার প্রোভাইডার আপনার থেকে নেয়।';
+
+  @override
+  String get jobPhoto => 'ছবি';
+
+  @override
+  String get jobText => 'কথা বা লেখা';
+
+  @override
+  String get jobPhotoDecision => 'ছবি দেখে বাছাই';
+
+  @override
+  String get jobTextDecision => 'কথা বা লেখা থেকে বাছাই';
+
+  @override
+  String get jobSummary => 'সারাংশ';
+
+  @override
+  String get jobSpeech => 'কথা থেকে লেখা';
+
+  @override
+  String get jobVoice => 'পড়ে শোনানো';
+
+  @override
+  String get adultConfirm => 'আমার বয়স 18 বা তার বেশি';
+
+  @override
+  String consent(String provider) {
+    return 'এই ডেটা $provider-কে পাঠাতে আমি সম্মত';
+  }
+
+  @override
+  String get httpsNeeded => 'https:// দিয়ে শুরু হয় এমন একটি ঠিকানা লিখুন';
+
+  @override
+  String get modelNeeded =>
+      'এই সার্ভার কোনো তালিকা দেয়নি। একটি মডেলের নাম লিখুন।';
+
+  @override
+  String get keyNeeded => 'আপনার API কী লিখুন।';
+
+  @override
+  String get checkingKey => 'API কী যাচাই করা হচ্ছে';
+
+  @override
+  String get checkAndUse => 'API কী যাচাই করে চালু করুন';
+
+  @override
+  String providerReady(String provider) {
+    return '$provider তৈরি';
+  }
+
+  @override
+  String get keyRemoved => 'এই ফোন থেকে API কী সরানো হয়েছে';
+
+  @override
+  String get removeKey => 'API কী ও সম্মতি সরান';
+
+  @override
+  String errorAuth(String provider) {
+    return '$provider এই API কী মেনে নেয়নি। এটি পুরোটা আছে কি না এবং এখনও চালু কি না দেখে নিন।';
+  }
+
+  @override
+  String errorPayment(String provider) {
+    return 'আপনার $provider অ্যাকাউন্টে ক্রেডিট শেষ।';
+  }
+
+  @override
+  String errorRateLimited(String provider) {
+    return 'আপনার অ্যাকাউন্ট থেকে $provider খুব বেশি অনুরোধ পাচ্ছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String errorModel(String provider) {
+    return 'অ্যাপে ঠিক করা মডেলটি $provider চেনে না। অন্য একটি বেছে নিন।';
+  }
+
+  @override
+  String errorRefused(String provider) {
+    return '$provider উত্তর দিতে রাজি হয়নি। অন্যভাবে চেষ্টা করুন।';
+  }
+
+  @override
+  String get errorTooLarge =>
+      'এটি পাঠানোর পক্ষে খুব বড়। আরও ছোট একটি ছবি দিয়ে দেখুন।';
+
+  @override
+  String errorNetwork(String provider) {
+    return '$provider পর্যন্ত পৌঁছানো যায়নি। ইন্টারনেট সংযোগ দেখে নিন।';
+  }
+
+  @override
+  String errorTimeout(String provider) {
+    return '$provider উত্তর দিতে খুব বেশি সময় নিয়েছে। আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get errorNoSpeech =>
+      'ফোনটি আরও কাছে ধরে আবার চেষ্টা করুন, অথবা কী খেয়েছেন টাইপ করুন।';
+
+  @override
+  String errorBadResponse(String provider) {
+    return '$provider এমন উত্তর দিয়েছে যা অ্যাপ ব্যবহার করতে পারেনি। আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String errorServer(String provider) {
+    return 'এই মুহূর্তে $provider পরিষেবায় সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get errorNotFood => 'AI এই খাবারটি চেনে না। আপনি নিজে যোগ করুন।';
+
+  @override
+  String get errorCancelled => 'থামানো হয়েছে।';
+
+  @override
+  String get backupTitle => 'ব্যাকআপ';
+
+  @override
+  String get backupIntro =>
+      'তালা দেওয়া একটিই ফাইল। নিরাপদে রেখে দিন বা নতুন ফোনে নিয়ে যান।';
+
+  @override
+  String get passphrase => 'পাসফ্রেজ';
+
+  @override
+  String get passphraseAgain => 'একই পাসফ্রেজ আবার';
+
+  @override
+  String passphraseShort(int count) {
+    return 'অন্তত $countটি অক্ষর ব্যবহার করুন।';
+  }
+
+  @override
+  String get passphraseMismatch => 'দুটি পাসফ্রেজ আলাদা।';
+
+  @override
+  String get passphraseNeeded => 'ব্যাকআপের পাসফ্রেজ লিখুন।';
+
+  @override
+  String get passphraseWarning =>
+      'পাসফ্রেজ হারিয়ে গেলে কেউ তা উদ্ধার করতে পারবে না। নিরাপদ কোথাও লিখে রাখুন।';
+
+  @override
+  String get showPassphrase => 'পাসফ্রেজ দেখান';
+
+  @override
+  String get hidePassphrase => 'পাসফ্রেজ লুকান';
+
+  @override
+  String get createBackup => 'ফাইলটি সেভ করুন';
+
+  @override
+  String get restoreBackup => 'ফিরিয়ে আনুন';
+
+  @override
+  String get backupNotABackup =>
+      'এটি CaloLens-এর ব্যাকআপ নয়। অন্য একটি ফাইল বেছে নিন।';
+
+  @override
+  String get backupTooNew =>
+      'এই ব্যাকআপ আরও নতুন ভার্সনে তৈরি। আগে CaloLens আপডেট করুন।';
+
+  @override
+  String get backupWrongPassphrase =>
+      'পাসফ্রেজ ভুল, অথবা ফাইলটি বদলানো হয়েছে।';
+
+  @override
+  String get backupDamaged => 'ব্যাকআপটি নষ্ট হয়ে গেছে। কিছুই বদলানো হয়নি।';
+
+  @override
+  String get summaries => 'সারাংশ';
+
+  @override
+  String get aiSummaries => 'AI-এর লেখা সারাংশ';
+
+  @override
+  String get aiSummariesNote =>
+      'আপনার নিশ্চিত করা সংখ্যা থেকে আপনার AI প্রোভাইডার লেখে';
+
+  @override
+  String get summaryLanguage => 'সারাংশের ভাষা';
+
+  @override
+  String get foodISeeMost => 'যে খাবার সবচেয়ে বেশি খাই';
+
+  @override
+  String get southIndian => 'দক্ষিণ ভারতীয়';
+
+  @override
+  String get northIndian => 'উত্তর ভারতীয়';
+
+  @override
+  String get privacyAndNumbers => 'গোপনীয়তা ও সংখ্যা';
+
+  @override
+  String get hideNumbers => 'সংখ্যা লুকান';
+
+  @override
+  String get hideNumbersNote => 'ক্যালোরি না দেখেই লিখুন কী খেয়েছেন';
+
+  @override
+  String get keepPhotos => 'খাবারের ছবি রেখে দিন';
+
+  @override
+  String get keepPhotosNote => 'শুধু এই ফোনে। প্রতিটি ছবি আপনি মুছতে পারেন।';
+
+  @override
+  String get barcodeLookup => 'অনলাইনে বারকোড খুঁজুন';
+
+  @override
+  String get barcodeLookupNote => 'বারকোড নম্বরটি Open Food Facts-এ পাঠায়';
+
+  @override
+  String get dataTitle => 'ডেটা';
+
+  @override
+  String get aiActivity => 'AI-কে যা পাঠানো হয়েছে';
+
+  @override
+  String get privacyIntro =>
+      'এই তালিকা আপনার ফোনেই থাকে। এতে ছবি ও রেকর্ডিং রাখা হয় না।';
+
+  @override
+  String get nothingSent => 'তালিকাটি খালি।';
+
+  @override
+  String requests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি অনুরোধ',
+      one: '$countটি অনুরোধ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get latestRequests => 'সাম্প্রতিক অনুরোধ';
+
+  @override
+  String get failed => 'ব্যর্থ';
+
+  @override
+  String get kindPhoto => 'খাবারের ছবি';
+
+  @override
+  String get kindText => 'টাইপ করা লেখা বা বলা কথা';
+
+  @override
+  String get kindDecide => 'এক বেলার খাবার নিয়ে প্রশ্ন';
+
+  @override
+  String get kindSummary => 'সারাংশের জন্য খাবারের ক্যালোরি ও পুষ্টির হিসাব';
+
+  @override
+  String get kindSpeech => 'ভয়েস রেকর্ডিং';
+
+  @override
+  String get kindVoice => 'পড়ে শোনানোর জন্য সারাংশের লেখা';
+
+  @override
+  String get kindEstimate => 'একটি খাবারের নাম';
+
+  @override
+  String get deleteHistory => 'এই ইতিহাস মুছুন';
+
+  @override
+  String get deleteHistoryBody =>
+      'প্রোভাইডার কিছু রেখে দিয়ে থাকলে, এটি মুছলে তা মোছা হয় না।';
+
+  @override
+  String get sourcesTitle => 'ডেটা ও লাইসেন্স';
+
+  @override
+  String get usdaBody =>
+      'সাধারণ খাবারের তথ্য মার্কিন কৃষি বিভাগ (USDA) থেকে নেওয়া। এই ডেটা পাবলিক ডোমেনে আছে (CC0)। USDA এই অ্যাপকে অনুমোদন বা সুপারিশ করে না।';
+
+  @override
+  String get recipesTitle => 'CaloLens-এর রেসিপি';
+
+  @override
+  String get recipesBody =>
+      'ভারতীয় পদগুলোর হিসাব আমাদের নিজেদের রেসিপি ও USDA-র উপকরণের তথ্য থেকে করা। এগুলো প্রথম খসড়া, এখনও কেউ ওজন করে মিলিয়ে দেখেননি। আপনার রান্না অনেকটাই আলাদা হতে পারে, বিশেষ করে তেলের পরিমাণে।';
+
+  @override
+  String get offBody =>
+      'স্ক্যান করা প্রোডাক্টের তথ্য Open Food Facts ও তাদের স্বেচ্ছাসেবকদের থেকে নেওয়া, Open Database License (ODbL)-এর অধীনে। এগুলো অন্য খাবার থেকে আলাদা করে রাখা হয়।';
+
+  @override
+  String get rangesTitle => 'ক্যালোরির রেঞ্জ সম্পর্কে';
+
+  @override
+  String get rangesBody =>
+      'এক বেলার খাবার দেখে নেওয়ার সময় যে রেঞ্জ দেখেন, তা একটি ধরে নেওয়া হিসাব, মেপে বের করা ত্রুটি নয়: ওজন করা খাবারে প্রায় 10%, ঘরোয়া মাপে 20%, টাইপ করা বা মুখে বলা পরিমাণে 25% এবং ছবিতে 35%।';
+
+  @override
+  String databaseVersion(String version) {
+    return 'খাবারের ডেটাবেস $version';
+  }
+
+  @override
+  String get softwareLicences => 'সফ্টওয়্যার লাইসেন্স';
+
+  @override
+  String get legalese => 'AGPL-3.0 লাইসেন্সের অধীনে মুক্ত সফ্টওয়্যার।';
+
+  @override
+  String get welcomeTitle => 'মুখে বলুন।\nছবি তুলুন।';
+
+  @override
+  String get welcomeBody =>
+      'ভারতীয় ও অন্যান্য খাবারের ক্যালোরি, এই ফোনে এনক্রিপ্ট করা। কোনো অ্যাকাউন্ট নেই, CaloLens-এর কোনো সার্ভার নেই।';
+
+  @override
+  String get quickMatch => 'ঝটপট খোঁজ';
+
+  @override
+  String get quickMatchBody =>
+      'AI প্রোভাইডার ও ইন্টারনেট ছাড়াই, এই ফোনে ছবি দেখে পদের নাম সাজেস্ট করে। কোনটি ঠিক এবং কতটা, তা আপনি বেছে নেন।';
+
+  @override
+  String get quickMatchAskBody =>
+      'ফাইলটি Hugging Face থেকে আসে এবং আপনার ফোনে একই পরিমাণ জায়গা নেয়। আপনার ডেটা সীমিত হলে Wi-Fi ব্যবহার করুন।';
+
+  @override
+  String get quickMatchFailed =>
+      'ডাউনলোড থেমে গেছে। ইন্টারনেট সংযোগ দেখে নিন, তারপর যেখানে থেমেছিল সেখান থেকে চালিয়ে যান।';
+
+  @override
+  String quickMatchRemove(int mb) {
+    return 'সরান ($mb MB)';
+  }
+
+  @override
+  String get quickMatchUse => 'এই ফোনেই সাজেস্ট করুন';
+
+  @override
+  String get quickMatchPick => 'এর মধ্যে কোনটি?';
+
+  @override
+  String get quickMatchBroken =>
+      'এই ফোনে ঝটপট খোঁজ কাজ করেনি। তার বদলে খাবারটি নাম দিয়ে খুঁজুন।';
+
+  @override
+  String get quickMatchSource =>
+      'ছবি থেকে সাজেশনের জন্য Google-এর SigLIP 2 ব্যবহার হয়। ফোনের জন্য এটি রূপান্তর করেছে litert-community, Apache 2.0 লাইসেন্সের অধীনে।';
+
+  @override
+  String downloaded(int percent, int mb) {
+    return '$mb MB-এর $percent%';
+  }
+
+  @override
+  String get startFailedTitle => 'আপনার ডায়েরি খোলেনি';
+
+  @override
+  String get startFailed =>
+      'অ্যাপের ডেটা খোলার সময় কিছু সমস্যা হয়েছে। আপনার ডায়েরিতে কোনো বদল হয়নি।';
+
+  @override
+  String get startKeyLost =>
+      'যে চাবি দিয়ে আপনার ডায়েরির তালা খোলে, সেটি নেই বা মিলছে না। ফোন রিস্টার্ট করলে কখনও কখনও কাজ হয়। আপনার ডায়েরির ফাইলে কোনো বদল হয়নি।';
+
+  @override
+  String get startOver => 'নতুন ডায়েরি শুরু করুন';
+
+  @override
+  String get startOverTitle => 'নতুন ডায়েরি শুরু করবেন?';
+
+  @override
+  String get startOverBody =>
+      'পুরোনো ডায়েরি সরিয়ে রাখা হয়, মোছা হয় না, তবে অ্যাপ সেটি আর পড়তে পারবে না। আপনার কাছে ব্যাকআপ ফাইল থাকলে তা নতুন ডায়েরিতে ফিরিয়ে আনতে পারবেন।';
+
+  @override
+  String get addAgain => 'আবার যোগ করুন';
+
+  @override
+  String addedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি খাবার যোগ হয়েছে',
+      one: '$countটি খাবার যোগ হয়েছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addTo(String slot) {
+    return '$slot হিসেবে যোগ করুন';
+  }
+
+  @override
+  String chosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি খাবার',
+      one: '$countটি খাবার',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessOf(String food) {
+    return '$food কমান';
+  }
+
+  @override
+  String moreOf(String food) {
+    return '$food বাড়ান';
+  }
+
+  @override
+  String quickAdd(String food) {
+    return '$food যোগ করুন';
+  }
+
+  @override
+  String quickRemove(String food) {
+    return '$food বাদ দিন';
+  }
+
+  @override
+  String get chooseDay => 'একটি দিন বাছুন';
+
+  @override
+  String dayLogged(String day) {
+    return '$day, কিছু লেখা আছে';
+  }
+
+  @override
+  String get setGoalNote => 'প্রতিটি দিন মিলিয়ে দেখুন';
+
+  @override
+  String get tryExample => 'এর একটি দিয়ে দেখুন';
+
+  @override
+  String get example1 => '2টো ইডলি আর সাম্বার';
+
+  @override
+  String get example2 => 'ডাল আর 2টো রুটি';
+
+  @override
+  String get example3 => '1 প্লেট চিকেন বিরিয়ানি';
+
+  @override
+  String get log => 'লিখুন';
+
+  @override
+  String ofGrams(String grams) {
+    return 'লক্ষ্য $grams g';
+  }
+
+  @override
+  String get eatenToday => 'kcal আজ খেয়েছেন';
+
+  @override
+  String get eatenThen => 'kcal খেয়েছেন';
+
+  @override
+  String kcalLeft(String kcal) {
+    return '$kcal kcal বাকি';
+  }
+
+  @override
+  String kcalOver(String kcal) {
+    return '$kcal kcal বেশি';
+  }
+
+  @override
+  String goalOf(String kcal) {
+    return 'লক্ষ্য $kcal';
+  }
+
+  @override
+  String get offlineChoice => 'শুধু এই ফোনে';
+
+  @override
+  String get offlineChoiceNote =>
+      'কিছুই পাঠানো হয় না। টাইপ করুন, খুঁজুন বা স্ক্যান করুন';
+
+  @override
+  String get aiOff => 'AI বন্ধ আছে';
+
+  @override
+  String nowInUse(String provider) {
+    return '$provider চালু আছে';
+  }
+
+  @override
+  String whatItGets(String provider) {
+    return '$provider যা পায়';
+  }
+
+  @override
+  String get whatServerGets => 'আপনার সার্ভার যা পায়';
+
+  @override
+  String get yourKey => 'আপনার API কী';
+
+  @override
+  String get yourServer => 'আপনার সার্ভার';
+
+  @override
+  String get paste => 'পেস্ট করুন';
+
+  @override
+  String get nothingToPaste =>
+      'পেস্ট করার মতো কিছু নেই। আগে আপনার API কী কপি করুন।';
+
+  @override
+  String get showKey => 'API কী দেখান';
+
+  @override
+  String get hideKey => 'API কী লুকান';
+
+  @override
+  String get modelName => 'মডেলের নাম';
+
+  @override
+  String get modelNameHelp =>
+      'আপনার সার্ভারের তালিকা থেকে বাছতে চাইলে খালি রাখুন';
+
+  @override
+  String get checkAndSave => 'যাচাই করে সেভ করুন';
+
+  @override
+  String get tickBoth => 'এগোতে হলে দুটি বাক্সেই টিক দিন';
+
+  @override
+  String get startDiary => 'আমার ডায়েরি শুরু করুন';
+
+  @override
+  String get connectSarvam => 'ছবি ও কথার জন্য AI';
+
+  @override
+  String get connectSarvamNote => 'ঐচ্ছিক, Sarvam AI-এর API কী লাগবে';
+
+  @override
+  String get previewLabel =>
+      'ডায়েরির একটি নমুনা: আজ 615 kcal খাওয়া হয়েছে, সকালের খাবার ও দুপুরের খাবার মিলিয়ে। চারপাশের স্টিকারে লেখা 2টো ইডলি, ডাল আর ভাত, এবং যোগ 118 kcal।';
+
+  @override
+  String get previewBreakfast => 'ইডলি, সাম্বার';
+
+  @override
+  String get previewLunch => 'ডাল তড়কা, ভাত';
+
+  @override
+  String get previewSay => '2টো ইডলি';
+
+  @override
+  String get previewSnap => 'ডাল আর ভাত';
+
+  @override
+  String get previewAdd => '+118 kcal';
+
+  @override
+  String get quickMatchOffer => 'অফলাইনে ছবি থেকে পদের নাম';
+
+  @override
+  String get quickMatchOn => 'তৈরি, অফলাইনে কাজ করে';
+
+  @override
+  String get quickMatchStopped => 'শেষ হয়নি';
+
+  @override
+  String downloadSize(int mb) {
+    return '$mb MB ডাউনলোড করুন';
+  }
+
+  @override
+  String get continueDownload => 'ডাউনলোড চালিয়ে যান';
+
+  @override
+  String get quickMatchRemoveTitle => 'ঝটপট খোঁজ সরাবেন?';
+
+  @override
+  String quickMatchRemoveBody(int mb) {
+    return 'আবার ব্যবহার করতে হলে $mb MB আবার ডাউনলোড করতে হবে।';
+  }
+
+  @override
+  String get whatDidYouEat => 'কী খেয়েছেন?';
+
+  @override
+  String get typeHint => 'অথবা টাইপ করুন, যেমন 3টে ধোসা আর চাটনি';
+
+  @override
+  String get speakReady => 'ট্যাপ করে বলুন';
+
+  @override
+  String get speakReadyNote => 'কী খেয়েছেন, নিজের ভাষায় বলুন';
+
+  @override
+  String secondsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আর $count সেকেন্ড বাকি',
+      one: 'আর $count সেকেন্ড বাকি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get writingDown => 'লেখা হচ্ছে';
+
+  @override
+  String get speakInstead => 'তার বদলে মুখে বলুন';
+
+  @override
+  String get speakSetUp => 'কী খেয়েছেন মুখে বলুন';
+
+  @override
+  String get speakAgain => 'আবার বলুন';
+
+  @override
+  String get noMicrophone => 'মাইক্রোফোন বন্ধ আছে';
+
+  @override
+  String get photoTipTitle => 'পুরো প্লেট যেন ছবিতে আসে';
+
+  @override
+  String get photoLoading => 'তৈরি করা হচ্ছে';
+
+  @override
+  String get otherPhoto => 'অন্য ছবি বাছুন';
+
+  @override
+  String get newPhoto => 'নতুন ছবি তুলুন';
+
+  @override
+  String get photoReaders => 'আপনার ছবি কে দেখবে?';
+
+  @override
+  String get photoAi => 'একটি AI প্রোভাইডার';
+
+  @override
+  String get photoAiNote =>
+      'প্রতিটি খাবার ও তার পরিমাণ খুঁজে বের করে। আপনার নিজের API কী লাগবে।';
+
+  @override
+  String get searchTheFood => 'খাবার খুঁজুন';
+
+  @override
+  String get noneOfThese => 'এর কোনোটিই নয়? খুঁজুন';
+
+  @override
+  String get noFoodTitle => 'কোনো খাবার পাওয়া যায়নি';
+
+  @override
+  String get cameraClosed => 'ক্যামেরা খোলেনি';
+
+  @override
+  String get pointAtBarcode => 'বারকোডের দিকে ধরুন';
+
+  @override
+  String get lookingUp => 'খোঁজা হচ্ছে';
+
+  @override
+  String get chooseAmount => 'পরিমাণ বেছে নিন';
+
+  @override
+  String get cameraStarting => 'ক্যামেরা চালু হচ্ছে';
+
+  @override
+  String get scannerDenied =>
+      'CaloLens-এর ক্যামেরা ব্যবহারের অনুমতি নেই। ফোনের সেটিংসে অনুমতি দিন, অথবা নম্বরটি টাইপ করুন।';
+
+  @override
+  String get scannerFailed => 'আবার চেষ্টা করুন, অথবা নম্বরটি টাইপ করুন।';
+
+  @override
+  String get lightOn => 'আলো জ্বালান';
+
+  @override
+  String get lightOff => 'আলো নেভান';
+
+  @override
+  String get barcodeDigits => '8 থেকে 14টি সংখ্যা';
+
+  @override
+  String get barcodeNotFoundTitle => 'পাওয়া যায়নি';
+
+  @override
+  String get barcodeNoValues => 'পুষ্টির মান নেই';
+
+  @override
+  String get barcodeOffTitle => 'অনলাইনে খোঁজা বন্ধ আছে';
+
+  @override
+  String get barcodeTurnOn => 'চালু করে খুঁজুন';
+
+  @override
+  String get failedKey => 'API কী কাজ করছে না';
+
+  @override
+  String get failedCredit => 'ক্রেডিট শেষ';
+
+  @override
+  String get failedBusy => 'অনুরোধ খুব বেশি';
+
+  @override
+  String get failedModel => 'অচেনা মডেল';
+
+  @override
+  String get failedNetwork => 'সংযোগ নেই';
+
+  @override
+  String get failedSlow => 'খুব বেশি সময় লেগেছে';
+
+  @override
+  String get failedSpeech => 'কোনো কথা শোনা যায়নি';
+
+  @override
+  String get failedOther => 'কাজ হয়নি';
+
+  @override
+  String quickMatchNote(int mb) {
+    return 'AI বা ইন্টারনেট ছাড়াই এই ফোনে পদের নাম সাজেস্ট করে। $mb MB।';
+  }
+
+  @override
+  String get quickMatchLooking => 'এই ফোনে খোঁজা হচ্ছে';
+
+  @override
+  String get kcalInMeal => 'kcal এই বেলার খাবারে';
+
+  @override
+  String foodsInMeal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'রকম খাবার এই বেলায়',
+      one: 'রকম খাবার এই বেলায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foods => 'খাবার';
+
+  @override
+  String get mealNotSaved => 'এই বেলার খাবার সেভ হয়নি';
+
+  @override
+  String get changesNotSaved => 'বদলগুলো সেভ হয়নি';
+
+  @override
+  String get saveFailed => 'এই বেলার খাবার সেভ হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String fatNote(String level) {
+    return 'তেল বা ঘি: $level';
+  }
+
+  @override
+  String ourGuess(String amount) {
+    return 'আমাদের আন্দাজ: $amount';
+  }
+
+  @override
+  String get otherAmount => 'অন্য';
+
+  @override
+  String get noFoodsLeft =>
+      'এই বেলায় কোনো খাবার নেই। সেভ করতে একটি খাবার যোগ করুন।';
+
+  @override
+  String get searchFood => 'এটি খুঁজুন';
+
+  @override
+  String kcalFrom(String foods) {
+    return 'kcal, $foods থেকে';
+  }
+
+  @override
+  String leftToday(String kcal) {
+    return 'আজ $kcal kcal বাকি';
+  }
+
+  @override
+  String noSummary(String reason) {
+    return 'এবার সারাংশ নেই। $reason';
+  }
+
+  @override
+  String get stopReading => 'পড়া থামান';
+
+  @override
+  String get kcalUnit => 'kcal';
+
+  @override
+  String get searchAnyLanguage => 'যেকোনো খাবার, যেকোনো ভাষায়';
+
+  @override
+  String get searchAnyLanguageBody =>
+      'ইন্টারনেট ছাড়াই খোঁজা যায়। একটি দিয়ে দেখুন:';
+
+  @override
+  String get tryEnglish => 'idli';
+
+  @override
+  String get tryMalayalam => 'ചോറ്';
+
+  @override
+  String get tryHindi => 'दाल';
+
+  @override
+  String get noResultsBody =>
+      'কম অক্ষর বা অন্য বানান দিয়ে দেখুন। অথবা একবার যোগ করুন, পরের বার এখানেই পাবেন।';
+
+  @override
+  String get dishesNote =>
+      'পদগুলো আমাদের নিজেদের রেসিপি থেকে নেওয়া, যা এখনও খসড়া। সাধারণ খাবারের তথ্য USDA থেকে নেওয়া।';
+
+  @override
+  String get tagYours => 'আপনার';
+
+  @override
+  String get tagScanned => 'স্ক্যান করা';
+
+  @override
+  String editNamed(String food) {
+    return '$food বদলান';
+  }
+
+  @override
+  String get chosenFoods => 'বাছাই করা খাবার';
+
+  @override
+  String get showChosen => 'বাছাই করা খাবার দেখান';
+
+  @override
+  String takenOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি খাবার বাদ দেওয়া হয়েছে',
+      one: '$countটি খাবার বাদ দেওয়া হয়েছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newFood => 'নতুন খাবার';
+
+  @override
+  String get saveFood => 'খাবার সেভ করুন';
+
+  @override
+  String get foodDeleted =>
+      'খাবারটি মোছা হয়েছে। ডায়েরিতে লেখা বেলার খাবার থেকে যাবে।';
+
+  @override
+  String get nameNeeded => 'খাবারটির একটি নাম দিন।';
+
+  @override
+  String get kcalNeeded => 'kcal কত, তা লিখুন।';
+
+  @override
+  String get energyIn => 'শক্তির পরিমাণ';
+
+  @override
+  String get hundredGrams => '100 g';
+
+  @override
+  String oneOf(String unit) {
+    return '1 $unit';
+  }
+
+  @override
+  String oneWeighs(String unit) {
+    return '1 $unit ওজনে';
+  }
+
+  @override
+  String get usualWeight =>
+      'সাধারণত ওজন এতটাই হয়। আপনারটা আলাদা হলে বদলে দিন।';
+
+  @override
+  String get energyWorkedOut => 'প্রোটিন, কার্ব ও ফ্যাট থেকে হিসাব করা';
+
+  @override
+  String kcalTooHigh(String grams, String max) {
+    return '$grams g খাবারে সর্বোচ্চ $max kcal থাকতে পারে।';
+  }
+
+  @override
+  String isForOne(String unit) {
+    return 'এটি 1 $unit হিসেবে';
+  }
+
+  @override
+  String get macros => 'প্রোটিন, কার্ব ও ফ্যাট';
+
+  @override
+  String get optional => 'ঐচ্ছিক';
+
+  @override
+  String macrosAddUp(String kcal, String typed) {
+    return 'এগুলো যোগ করলে প্রায় $kcal kcal হয়, $typed নয়।';
+  }
+
+  @override
+  String useKcal(String kcal) {
+    return '$kcal kcal ব্যবহার করুন';
+  }
+
+  @override
+  String get brandAndMeasure => 'ব্র্যান্ড ও মাপ';
+
+  @override
+  String get brand => 'ব্র্যান্ড';
+
+  @override
+  String get trendsAverage => 'kcal, দিনে গড়ে';
+
+  @override
+  String get trendsTodayOnly => 'kcal, আজ এখনও পর্যন্ত';
+
+  @override
+  String trendsOneDay(String day) {
+    return 'kcal, $day';
+  }
+
+  @override
+  String nearGoal(String goal) {
+    return 'আপনার $goal লক্ষ্যের কাছাকাছি।';
+  }
+
+  @override
+  String underGoal(String kcal, String goal) {
+    return 'আপনার $goal লক্ষ্যের চেয়ে $kcal kcal কম।';
+  }
+
+  @override
+  String overGoal(String kcal, String goal) {
+    return 'আপনার $goal লক্ষ্যের চেয়ে $kcal kcal বেশি।';
+  }
+
+  @override
+  String betweenDays(String low, String high) {
+    return 'দিন অনুযায়ী $low থেকে $high kcal-এর মধ্যে।';
+  }
+
+  @override
+  String get averageSoon => 'প্রথম পুরো দিনটি শেষ হলে আপনার গড় দেখা যাবে।';
+
+  @override
+  String fromFullDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি পুরো দিনের হিসাবে।',
+      one: '$countটি পুরো দিনের হিসাবে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayLater => 'আজকের দিন শেষ হলে তবেই হিসাবে ধরা হবে।';
+
+  @override
+  String factsSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আর $count দিন লিখুন, তাহলে চোখে পড়ার মতো বিষয়গুলো দেখতে পাবেন।',
+      one: 'আর $count দিন লিখুন, তাহলে চোখে পড়ার মতো বিষয়গুলো দেখতে পাবেন।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String factTarget(int hit, int days) {
+    return '$days দিনের মধ্যে $hit দিন লক্ষ্যে';
+  }
+
+  @override
+  String factTargetNote(String goal) {
+    return '$goal থেকে বড়জোর 10% কম-বেশি';
+  }
+
+  @override
+  String factMore(String kcal) {
+    return 'দিনে $kcal kcal বেশি';
+  }
+
+  @override
+  String factLess(String kcal) {
+    return 'দিনে $kcal kcal কম';
+  }
+
+  @override
+  String factThanBefore(int count) {
+    return 'আগের $count দিনের তুলনায়';
+  }
+
+  @override
+  String get factSame => 'শক্তি প্রায় একই';
+
+  @override
+  String factAsBefore(int count) {
+    return 'আগের $count দিনের মতোই';
+  }
+
+  @override
+  String factWeekendMore(String kcal) {
+    return 'সপ্তাহান্তে $kcal kcal বেশি';
+  }
+
+  @override
+  String factWeekendLess(String kcal) {
+    return 'সপ্তাহান্তে $kcal kcal কম';
+  }
+
+  @override
+  String get factWeekendNote => 'সপ্তাহের অন্য দিনের তুলনায়';
+
+  @override
+  String factHighest(String day) {
+    return 'সবচেয়ে বেশি $day';
+  }
+
+  @override
+  String get factHighestToday => 'সবচেয়ে বেশি আজ';
+
+  @override
+  String factProtein(String grams) {
+    return 'দিনে $grams g প্রোটিন';
+  }
+
+  @override
+  String factProteinShort(String grams) {
+    return '$grams g কম পড়েছে';
+  }
+
+  @override
+  String get factProteinNear => 'আপনার লক্ষ্যের কাছাকাছি';
+
+  @override
+  String get factProteinReached => 'লক্ষ্য পূরণ হয়েছে';
+
+  @override
+  String get touchBar => 'কোনো বার ছুঁয়ে সেই দিনটি দেখুন';
+
+  @override
+  String get notLogged => 'লেখা হয়নি';
+
+  @override
+  String get todaySoFar => 'আজ এখনও পর্যন্ত';
+
+  @override
+  String get goalWord => 'লক্ষ্য';
+
+  @override
+  String get averageWord => 'গড়';
+
+  @override
+  String openDay(String day) {
+    return '$day খুলুন';
+  }
+
+  @override
+  String barsWords(int days, String said, int empty) {
+    String _temp0 = intl.Intl.pluralLogic(
+      empty,
+      locale: localeName,
+      other: '$empty দিন কিছু লেখা নেই।',
+      one: '$empty দিন কিছু লেখা নেই।',
+      zero: 'প্রতিদিন কিছু না কিছু লেখা আছে।',
+    );
+    return '$days দিনের বার চার্ট। $said। $_temp0';
+  }
+
+  @override
+  String get averageDay => 'গড়পড়তা একটি দিন';
+
+  @override
+  String get macroShare =>
+      'প্রতিটি কার্ড ততটাই ভরে, আপনার মোট শক্তির যতটা তা থেকে আসে।';
+
+  @override
+  String daysWithMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'দিন খাবার লেখা হয়েছে',
+      one: 'দিন খাবার লেখা হয়েছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ofLastDays(int count) {
+    return 'গত $count দিনের মধ্যে।';
+  }
+
+  @override
+  String factInARow(int count) {
+    return 'টানা $count দিন লেখা হয়েছে';
+  }
+
+  @override
+  String get upToToday => 'আজ পর্যন্ত';
+
+  @override
+  String get upToYesterday => 'গতকাল পর্যন্ত';
+
+  @override
+  String factMost(String meal) {
+    return '$meal সবচেয়ে বেশি বার লেখা হয়';
+  }
+
+  @override
+  String onDays(int count) {
+    return '$count দিন';
+  }
+
+  @override
+  String mealCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বেলার খাবার',
+      one: '$count বেলার খাবার',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trendsEmptyTitle => 'আপনার সপ্তাহকে চিনুন';
+
+  @override
+  String get lookBack => 'আরও আগের দিন দেখুন, অথবা এক বেলার খাবার লিখুন।';
+
+  @override
+  String get highestWord => 'সবচেয়ে বেশি যেদিন';
+
+  @override
+  String get logMeal => 'এক বেলার খাবার লিখুন';
+
+  @override
+  String nothingInDays(int count) {
+    return 'গত $count দিনে কিছু নেই';
+  }
+
+  @override
+  String showDays(int count) {
+    return '$count দিন দেখান';
+  }
+
+  @override
+  String get trendsFailed =>
+      'আপনার দিনগুলো লোড হয়নি। আপনার ডায়েরিতে কোনো বদল হয়নি।';
+
+  @override
+  String kg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String get weightFailed => 'আপনার ওজন লোড হয়নি।';
+
+  @override
+  String get weightFirst => 'আপনার ওজন যোগ করুন';
+
+  @override
+  String get weightFirstNote => 'সময়ের সঙ্গে কীভাবে বদলায় দেখুন';
+
+  @override
+  String weightLess(String kg, String day) {
+    return '$day তারিখের চেয়ে $kg kg কম';
+  }
+
+  @override
+  String weightMore(String kg, String day) {
+    return '$day তারিখের চেয়ে $kg kg বেশি';
+  }
+
+  @override
+  String weightSame(String day) {
+    return '$day তারিখের প্রায় সমান';
+  }
+
+  @override
+  String get weightNow => 'আজকের ওজন';
+
+  @override
+  String get weightChangeToday => 'আজকের ওজন বদলান';
+
+  @override
+  String get weightSaved => 'ওজন সেভ হয়েছে';
+
+  @override
+  String get weightDeleted => 'ওজন মোছা হয়েছে';
+
+  @override
+  String weightDelete(String day) {
+    return '$day তারিখের ওজন মুছুন';
+  }
+
+  @override
+  String weightWords(int count, String low, String high) {
+    return 'আপনার ওজনের লাইন চার্ট। $low থেকে $high kg-এর মধ্যে $count বার লেখা হয়েছে।';
+  }
+
+  @override
+  String get goalNotSet => 'এখনও ঠিক করা হয়নি';
+
+  @override
+  String get goalIs => 'আমার দৈনিক লক্ষ্য, kcal হিসেবে';
+
+  @override
+  String get goalExample => 'একটি উদাহরণ, দিনে কত kcal';
+
+  @override
+  String get goalExampleNote => 'নিচে আপনার বয়স, উচ্চতা ও ওজন দিন।';
+
+  @override
+  String get goalExampleOwn => 'যে সংখ্যা ব্যবহার করতে চান, তা দিন।';
+
+  @override
+  String get goalOwnNote => 'এই সংখ্যা আপনি নিজে বেছেছেন।';
+
+  @override
+  String get goalSplit =>
+      'সুষম একটি দিন: 20% শক্তি প্রোটিন থেকে, 50% কার্ব থেকে, 30% ফ্যাট থেকে।';
+
+  @override
+  String get forAdults => 'এই হিসাব প্রাপ্তবয়স্কদের জন্য';
+
+  @override
+  String get aboutMe => 'আমার সম্পর্কে';
+
+  @override
+  String get unitYears => 'বছর';
+
+  @override
+  String get unitKg => 'kg';
+
+  @override
+  String get unitKcal => 'kcal, দিনে';
+
+  @override
+  String unitHeight(String feet, String inches) {
+    return 'cm ($feet ft $inches in)';
+  }
+
+  @override
+  String get typeYours => 'আপনারটা এখানে দিন।';
+
+  @override
+  String typeBetween(String min, String max) {
+    return '$min থেকে $max-এর মধ্যে একটি সংখ্যা দিন।';
+  }
+
+  @override
+  String get aimLose => 'কমানো';
+
+  @override
+  String get aimKeep => 'একই রাখা';
+
+  @override
+  String get aimGain => 'বাড়ানো';
+
+  @override
+  String goalSaved(String kcal) {
+    return 'আপনার লক্ষ্য দিনে $kcal kcal';
+  }
+
+  @override
+  String get removeGoal => 'লক্ষ্য সরান';
+
+  @override
+  String get goalRemoved => 'লক্ষ্য সরানো হয়েছে';
+
+  @override
+  String get backupNote => 'ডায়েরি ফাইলে সেভ করুন, বা ফিরিয়ে আনুন';
+
+  @override
+  String get backupSave => 'সেভ করুন';
+
+  @override
+  String get backupRestore => 'ফিরিয়ে আনুন';
+
+  @override
+  String get backupHolds => 'ফাইলে যা থাকে';
+
+  @override
+  String get backupHoldsList => 'ডায়েরি ও নিজের খাবার\nলক্ষ্য ও ওজন\nসেটিংস';
+
+  @override
+  String get backupLeavesOut => 'যা থাকে না';
+
+  @override
+  String get backupLeavesOutList => 'ছবি\nAPI কী\nAI-এর ইতিহাস';
+
+  @override
+  String get restoreIntro =>
+      'ব্যাকআপটি আপনার ডায়েরিতে যোগ হয়। কিছুই মোছা হয় না।';
+
+  @override
+  String get restoreAdds => 'যোগ হয়';
+
+  @override
+  String get restoreAddsList => 'বেলার খাবার ও নিজের খাবার\nলক্ষ্য ও ওজন';
+
+  @override
+  String get restoreKeeps => 'একই থাকে';
+
+  @override
+  String get restoreKeepsList =>
+      'আপনার নতুন লেখা বেলার খাবার\nআপনার API কী\nআপনার ছবি';
+
+  @override
+  String get chooseBackup => 'ফাইলটি বেছে নিন';
+
+  @override
+  String get chooseOtherBackup => 'অন্য ফাইল বাছতে ট্যাপ করুন';
+
+  @override
+  String get passphraseRepeat =>
+      'আরেকবার টাইপ করুন, অথবা চোখের চিহ্নে ট্যাপ করে মিলিয়ে নিন।';
+
+  @override
+  String passphraseHint(int count) {
+    return '$countটি বা তার বেশি অক্ষর। ছোট একটি বাক্য হলে ভালো।';
+  }
+
+  @override
+  String passphraseLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আরও $countটি অক্ষর',
+      one: 'আরও $countটি অক্ষর',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get passphraseGood => 'যথেষ্ট লম্বা। আরও লম্বা হলে আরও নিরাপদ।';
+
+  @override
+  String get backupLocking => 'তালা দেওয়া হচ্ছে';
+
+  @override
+  String get backupOpening => 'খোলা হচ্ছে';
+
+  @override
+  String get backupIs => 'আপনার ব্যাকআপ';
+
+  @override
+  String get backupSavedWord => 'সেভ হয়েছে';
+
+  @override
+  String backupSavedNote(String file) {
+    return '$file\nফাইল ও তার পাসফ্রেজ দুটি নিরাপদ জায়গায় রাখুন।';
+  }
+
+  @override
+  String mealsRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'বেলার খাবার ফিরে এসেছে',
+      one: 'বেলার খাবার ফিরে এসেছে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupNothingNew =>
+      'এই ব্যাকআপের সব বেলার খাবার ও নিজের খাবার আপনার ডায়েরিতে আগে থেকেই ছিল।';
+
+  @override
+  String backupUpToDate(int foods) {
+    String _temp0 = intl.Intl.pluralLogic(
+      foods,
+      locale: localeName,
+      other: ', সঙ্গে আপনার নিজের $foodsটি খাবার',
+      one: ', সঙ্গে আপনার নিজের $foodsটি খাবার',
+      zero: '',
+    );
+    return 'আপনার ডায়েরিতে এখন সব আছে$_temp0।';
+  }
+
+  @override
+  String get aiSummariesOffline => 'কে লিখবে তা বেছে নিলে শুরু হবে';
+
+  @override
+  String get foodISeeMostNote => 'খোঁজার সময় এই পদগুলো আগে আসে।';
+
+  @override
+  String get aiActivityNote => 'প্রতিটি অনুরোধ, আর Sarvam AI হলে আনুমানিক খরচ';
+
+  @override
+  String get requestsSoFar => 'এই তালিকায় AI অনুরোধ';
+
+  @override
+  String get costSoFar => 'এই অনুরোধগুলোর আনুমানিক খরচ';
+
+  @override
+  String rupees(String amount) {
+    return '₹$amount';
+  }
+
+  @override
+  String get costNote =>
+      'শুধু Sarvam-এর, ট্যাক্স ছাড়া, 2026 সালের ডিসেম্বরের দাম অনুযায়ী। আসল খরচ আপনার Sarvam অ্যাকাউন্টে দেখা যায়।';
+
+  @override
+  String get showOlder => 'আরও পুরোনো অনুরোধ দেখান';
+
+  @override
+  String get historyDeleted => 'ইতিহাস মোছা হয়েছে';
+
+  @override
+  String get historyFailed => 'তালিকাটি পড়া যায়নি।';
+
+  @override
+  String get sourcesIntro => 'সংখ্যাগুলো কোথা থেকে আসে, আর কতটা নিশ্চিত।';
+
+  @override
+  String get barcodeFoundNote => 'পাওয়া গেছে। পরিমাণ বেছে নিতে ট্যাপ করুন।';
+
+  @override
+  String goalMacros(String protein, String carbs, String fat) {
+    return '$protein g প্রোটিন, $carbs g কার্ব, $fat g ফ্যাট';
+  }
+
+  @override
+  String quickMatchAskTitle(int mb) {
+    return '$mb MB ডাউনলোড করবেন?';
+  }
+
+  @override
+  String get download => 'ডাউনলোড করুন';
+
+  @override
+  String get openingDiary => 'আপনার ডায়েরি খোলা হচ্ছে';
+
+  @override
+  String get startFailedAgain =>
+      'ফোন রিস্টার্ট করে আবার চেষ্টা করুন। আপনার ডায়েরির ফাইলে কোনো বদল হয়নি।';
+
+  @override
+  String get foodGone => 'এই খাবারটি আর আপনার ফোনে নেই।';
+
+  @override
+  String get goBack => 'ফিরে যান';
+
+  @override
+  String get checkServerAndUse => 'সার্ভার যাচাই করে চালু করুন';
+
+  @override
+  String get checkingServer => 'সার্ভার যাচাই করা হচ্ছে';
+
+  @override
+  String get serverKeyStored =>
+      'আপনার সার্ভার চাইলে তবেই দিন। এই ফোনের সুরক্ষিত স্টোরেজে রাখা হয়।';
+
+  @override
+  String get removeServer => 'এই সার্ভার সরান';
+
+  @override
+  String get serverRemoved => 'এই ফোন থেকে সার্ভার সরানো হয়েছে';
+
+  @override
+  String get adultConfirmed => 'আপনার বয়স 18 বা তার বেশি';
+
+  @override
+  String consented(String provider) {
+    return 'এই ডেটা $provider-কে পাঠাতে আপনি সম্মতি দিয়েছেন';
+  }
+
+  @override
+  String get quickMatchDamaged =>
+      'ফাইলটি নষ্ট অবস্থায় এসেছে। আবার ডাউনলোড করুন।';
+
+  @override
+  String quickMatchFull(int mb) {
+    return 'এই ফোনে জায়গা খুব কম। $mb MB খালি করে চালিয়ে যান।';
+  }
+
+  @override
+  String get cancelDownload => 'ডাউনলোড বাতিল করুন';
+
+  @override
+  String get restoreKeepsSettings => 'আপনার সেটিংস';
+
+  @override
+  String get unitCm => 'cm';
+
+  @override
+  String get goalNotSaved => 'লক্ষ্য সেভ হয়নি';
+
+  @override
+  String goalSavedWeight(String kcal, String kg) {
+    return 'আপনার লক্ষ্য দিনে $kcal kcal। ওজন সেভ হয়েছে: $kg kg।';
+  }
+
+  @override
+  String get todayWord => 'আজ';
+
+  @override
+  String barsOnly(String day) {
+    return 'শুধু $day খাবার লেখা হয়েছে';
+  }
+
+  @override
+  String barsOneFull(String day) {
+    return 'পুরো দিন শুধু একটি, $day';
+  }
+
+  @override
+  String barsEnds(String high, String low) {
+    return 'সবচেয়ে বেশি $high, সবচেয়ে কম $low';
+  }
+
+  @override
+  String get barsSame => 'প্রতিটি পুরো দিনে একই';
+
+  @override
+  String barsMeals(int low, int high) {
+    return 'দিনে $low থেকে $high বেলার খাবার';
+  }
+
+  @override
+  String barsMealsSame(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count বেলার খাবার',
+      one: '$count বেলার খাবার',
+    );
+    return 'দিনে $_temp0';
+  }
+
+  @override
+  String get weightAboveZero => '0 g-এর বেশি ওজন লিখুন।';
+
+  @override
+  String get foodNotSaved => 'খাবারটি সেভ হয়নি';
+
+  @override
+  String get searching => 'খোঁজা হচ্ছে';
+
+  @override
+  String foodsFound(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি খাবার',
+      one: '$countটি খাবার',
+    );
+    return '“$query” খুঁজে $_temp0 পাওয়া গেছে';
+  }
+
+  @override
+  String saveMealOpen(int count) {
+    return 'এই বেলার খাবার সেভ করুন, $countটি দেখা বাকি';
+  }
+
+  @override
+  String get deleteMeal => 'এই বেলার খাবার মুছুন';
+
+  @override
+  String get savedMealEmpty =>
+      'এই বেলায় কোনো খাবার নেই। একটি খাবার যোগ করুন বা এটি মুছে দিন।';
+
+  @override
+  String get whichMeal => 'এটি কোন বেলার খাবার?';
+
+  @override
+  String get micFailedTitle => 'মাইক্রোফোন চালু হয়নি';
+
+  @override
+  String get micStarting => 'এক মুহূর্ত';
+
+  @override
+  String get micStartingNote => 'মাইক্রোফোন চালু হচ্ছে';
+
+  @override
+  String get recordingLost =>
+      'রেকর্ডিংটি ব্যবহার করা যায়নি। আবার চেষ্টা করুন, অথবা কী খেয়েছেন টাইপ করুন।';
+
+  @override
+  String get speakMore => 'মুখে বলে যোগ করুন';
+
+  @override
+  String get openPhoneSettings => 'ফোনের সেটিংস খুলুন';
+
+  @override
+  String get noCamera => 'ক্যামেরা বন্ধ আছে';
+
+  @override
+  String get cameraDenied =>
+      'CaloLens-এর ক্যামেরা ব্যবহারের অনুমতি নেই। ফোনের সেটিংসে অনুমতি দিন, অথবা গ্যালারি থেকে একটি ছবি বেছে নিন।';
+
+  @override
+  String get galleryClosed => 'গ্যালারি খোলেনি';
+
+  @override
+  String get galleryFailed => 'আবার চেষ্টা করুন, অথবা একটি ছবি তুলুন।';
+
+  @override
+  String get photoStays => 'এই ফোনেই দেখা হয়। কিছুই পাঠানো হয় না।';
+
+  @override
+  String get appFailed => 'অ্যাপে কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String photoAsk(String provider) {
+    return 'তার বদলে $provider-কে জিজ্ঞাসা করুন';
+  }
+
+  @override
+  String dayEmpty(String day) {
+    return '$day, কিছু লেখা নেই';
+  }
+
+  @override
+  String dayKcal(String day, String kcal) {
+    return '$day, $kcal kcal';
+  }
+
+  @override
+  String dayKcalOf(String day, String kcal, String goal) {
+    return '$day, $goal kcal-এর মধ্যে $kcal';
+  }
+
+  @override
+  String get whatDidYouEatYesterday => 'গতকাল কী খেয়েছেন?';
+
+  @override
+  String whatDidYouEatOn(String day) {
+    return '$day কী খেয়েছেন?';
+  }
+
+  @override
+  String foodChanged(String food) {
+    return '$food বদলানো হয়েছে';
+  }
+
+  @override
+  String triedTimes(int count) {
+    return '$count বার চেষ্টা করা হয়েছে।';
+  }
+
+  @override
+  String get serverNeedsKey => 'আপনার সার্ভার API কী চাইছে। এখানে লিখুন।';
+
+  @override
+  String get noServerHere =>
+      'এই ঠিকানায় কোনো AI পরিষেবা নেই। ঠিকানার শেষে অনেক সময় /v1 থাকে।';
+
+  @override
+  String setupNotSaved(String provider) {
+    return '$provider কাজ করছে, কিন্তু এই ফোন আপনার সেটআপ সেভ করতে পারেনি। আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get aiNotOpened => 'আপনার AI সেটিংস খোলেনি।';
+
+  @override
+  String get keyNotRemoved => 'API কী সরানো যায়নি।';
+
+  @override
+  String get serverNotRemoved => 'সার্ভার সরানো যায়নি।';
+
+  @override
+  String get setupNotRestored => 'ফিরিয়ে আনা যায়নি। আবার সেট আপ করুন।';
+
+  @override
+  String get backupSaveFailed =>
+      'ব্যাকআপ সেভ হয়নি। আবার চেষ্টা করুন, অথবা অন্য জায়গা বেছে নিন।';
+
+  @override
+  String get backupReadFailed => 'ফাইলটি পড়া যায়নি। আবার বেছে নিন।';
+
+  @override
+  String get backupRestoreFailed =>
+      'ব্যাকআপ ফিরিয়ে আনা যায়নি। কিছুই বদলানো হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get backupSaved => 'ব্যাকআপ সেভ হয়েছে';
+
+  @override
+  String get backupNotSaved => 'ব্যাকআপ সেভ হয়নি';
+
+  @override
+  String get backupRestored => 'ব্যাকআপ ফিরিয়ে আনা হয়েছে';
+
+  @override
+  String get backupNotRestored => 'ব্যাকআপ ফিরিয়ে আনা যায়নি';
+
+  @override
+  String get openAgain => 'খুলুন';
+
+  @override
+  String get shortcutsFailed => 'আপনার পছন্দের ও সাম্প্রতিক খাবার লোড হয়নি।';
+
+  @override
+  String foodsNotAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি খাবার যোগ হয়নি',
+      one: '$countটি খাবার যোগ হয়নি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checkEstimate => 'অনুমানটি দেখে নিন';
+
+  @override
+  String withProtein(String protein) {
+    return 'সঙ্গে $protein g প্রোটিন';
+  }
+
+  @override
+  String get mealChanged => 'এই বেলার খাবার বদলানো হয়েছে';
+
+  @override
+  String get barcodeStays => 'এই ফোনেই খোঁজা হয়। কিছুই পাঠানো হয় না।';
+
+  @override
+  String get micLeftTitle => 'রেকর্ডিং থেমে গেছে';
+
+  @override
+  String get micLeft =>
+      'অ্যাপ থেকে বেরোলে বা স্ক্রিন বন্ধ হলে রেকর্ডিং শেষ হয়ে যায়। কিছুই পাঠানো হয়নি।';
+
+  @override
+  String get setupLeft => 'সেটআপ সেভ হয়নি';
+
+  @override
+  String get photosTitle => 'খাবারের ছবি';
+
+  @override
+  String get photosNote => 'যেসব খাবারের ছবি তুলেছেন, সব এখানে';
+
+  @override
+  String get photosEmpty => 'এখনও কোনো ছবি নেই';
+
+  @override
+  String get photosEmptyBody =>
+      'ছবি দিয়ে এক বেলার খাবার লিখুন, পরে এখানে ফিরে দেখতে পাবেন।';
+
+  @override
+  String get photosOff => 'ছবি রেখে দেওয়া হচ্ছে না';
+
+  @override
+  String get photosOffBody =>
+      'এটি চালু করলে, যেসব বেলার খাবার আপনি লেখেন তার ছবি এই ফোনেই থেকে যায়।';
+
+  @override
+  String get photosFailed => 'আপনার ছবিগুলো পড়া যায়নি।';
+
+  @override
+  String get photosWhere =>
+      'আপনার ছবিগুলো শুধু এই ফোনেই আছে। ব্যাকআপ ফাইলে এগুলো থাকে না।';
+
+  @override
+  String get photosDeleteAll => 'সব ছবি মুছুন';
+
+  @override
+  String get photosDeleteAllTitle => 'খাবারের সব ছবি মুছবেন?';
+
+  @override
+  String get photosDeleteAllBody =>
+      'আপনার বেলার খাবার ও তার ক্যালোরি থেকে যাবে। ছবিগুলো আর ফিরিয়ে আনা যাবে না।';
+
+  @override
+  String get photosDeleted => 'সব ছবি মোছা হয়েছে';
+
+  @override
+  String get photosNotDeleted => 'ছবিগুলো মোছা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get photoDelete => 'ছবি মুছুন';
+
+  @override
+  String get photoDeleted => 'ছবি মোছা হয়েছে';
+
+  @override
+  String get photoNotDeleted => 'ছবিটি মোছা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get photoKept => 'ছবি সেভ হয়েছে';
+
+  @override
+  String get photoKeptNote => 'আপনার খাবারের সব ছবি দেখুন';
+
+  @override
+  String get photoOpen => 'আপনার খাবারের ছবি, খুলুন';
+
+  @override
+  String photoOf(int n, int count) {
+    return 'ছবি $n, মোট $count';
+  }
+
+  @override
+  String get engineTitle => 'ইঞ্জিন';
+
+  @override
+  String get engineQuestion => 'কে কী করে?';
+
+  @override
+  String get engineIntro =>
+      'CaloLens-এর নিজের কোনো সার্ভার বা AI নেই। আপনার বেছে নেওয়া প্রোভাইডারদের কাছে আপনার অ্যাকাউন্ট দিয়েই এটি কাজ করে, আর প্রতিটি কাজ আলাদা প্রোভাইডারকে দেওয়া যায়।';
+
+  @override
+  String get readAgain => 'পড়ে সম্মতি দিন';
+
+  @override
+  String get setupTitle => 'আপনার API কী অনুযায়ী সাজেশন';
+
+  @override
+  String get setupBest => 'সেরা ফল';
+
+  @override
+  String get setupLow => 'সবচেয়ে কম দাম';
+
+  @override
+  String get setupOne => 'একটিই কোম্পানি';
+
+  @override
+  String get setupOneNote => 'আপনি যাকে বাছবেন, সবকিছু তাকেই পাঠানো হয়';
+
+  @override
+  String setupOnly(String provider) {
+    return 'শুধু $provider';
+  }
+
+  @override
+  String get setupOwn => 'নিজের মতো সাজানো';
+
+  @override
+  String setupAll(String provider) {
+    return '$provider: সব কাজ।';
+  }
+
+  @override
+  String setupAllBut(String provider, String jobs) {
+    return '$provider: $jobs বাদে সব কাজ।';
+  }
+
+  @override
+  String setupPart(String provider, String jobs) {
+    return '$provider: $jobs।';
+  }
+
+  @override
+  String setupRest(String provider) {
+    return '$provider: বাকি সব কাজ।';
+  }
+
+  @override
+  String andJoin(String first, String last) {
+    return '$first ও $last';
+  }
+
+  @override
+  String get jobsTitle => 'প্রতিটি কাজ';
+
+  @override
+  String get jobsUnderstand => 'খাবার চেনা';
+
+  @override
+  String get jobsDecide => 'ঠিক খাবার ও পরিমাণ বাছা';
+
+  @override
+  String get jobsTell => 'আপনাকে জানানো';
+
+  @override
+  String modelBy(String model, String provider) {
+    return '$model, $provider';
+  }
+
+  @override
+  String get keysTitle => 'আপনার API কী';
+
+  @override
+  String get keyReady => 'API কী সেভ করা আছে';
+
+  @override
+  String get googleNote => 'ছবি, কথা ও পড়ে শোনানো';
+
+  @override
+  String get googleData =>
+      'Google-এর শর্তে বলা আছে, এই পরিষেবা পেশাদার বা ব্যবসায়িক ব্যবহারের জন্য, সাধারণ ভোক্তাদের জন্য নয়, এবং শুধু প্রাপ্তবয়স্কদের জন্য। ফ্রি API কী ব্যবহার করলে Google আপনার ছবি এবং কথা বা লেখা তাদের প্রোডাক্ট উন্নত করতে কাজে লাগাতে পারে, এবং মানুষ সেগুলো পড়তে পারে। বিলিং চালু থাকলে তা করে না। ইউরোপীয় অর্থনৈতিক অঞ্চল (EEA), সুইজারল্যান্ড ও যুক্তরাজ্যে বিলিং চালু করা আবশ্যক। সম্মতি দেওয়ার আগে শর্তগুলো পড়ে নিন।';
+
+  @override
+  String get readTerms => 'শর্তগুলো পড়ুন';
+
+  @override
+  String get whichKey => 'কোন API কী নেব?';
+
+  @override
+  String get whichKeySarvam =>
+      'একটি API কী: Sarvam AI সব কাজ করে এবং ভারতীয় ভাষার জন্য তৈরি। শুধু এই প্রোভাইডারকেই আমরা সত্যিকারের খাবার দিয়ে পরীক্ষা করেছি।';
+
+  @override
+  String get whichKeyGoogle =>
+      'একটি API কী: Google-ও সব কাজ করে এবং তাদের ফ্রি প্ল্যান আছে। ফ্রি API কী ব্যবহার করলে, আপনি যা পাঠান তা Google কাজে লাগাতে পারে এবং মানুষ তা পড়তে পারে।';
+
+  @override
+  String get whichKeyTwo =>
+      'দুটি API কী: Sarvam AI ও Google। Google ছবি দেখে, বাকি কাজ Sarvam AI করে।';
+
+  @override
+  String get whichKeyOthers =>
+      'এখানে OpenAI দিয়ে পড়ে শোনানো যায় না, আর Anthropic দিয়ে কথা শোনা বা বলা কোনোটিই হয় না। দুটিই Sarvam AI বা Google-এর পাশাপাশি সবচেয়ে ভালো কাজ করে।';
+
+  @override
+  String get whichKeyHonest =>
+      'এই পরামর্শের ভিত্তি দুটি: প্রোভাইডাররা নিজেদের মডেল সম্পর্কে যা বলে, আর Sarvam AI নিয়ে আমাদের নিজেদের পরীক্ষা। কোন প্রোভাইডার ছবি কেমন চেনে, তা আমরা তুলনা করে দেখিনি।';
+
+  @override
+  String get howTitle => 'CaloLens কীভাবে কাজ করে';
+
+  @override
+  String get howNote => 'ছবি থেকে সংখ্যা, ধাপে ধাপে';
+
+  @override
+  String get jobPhotoAbout =>
+      'আপনার ছবি দেখে প্রতিটি খাবারের নাম ও পরিমাণ বলে।';
+
+  @override
+  String get jobTextAbout =>
+      'আপনি যা টাইপ করেছেন বা বলেছেন তা পড়ে খাবারের নাম বলে। খাবারের তালিকায় নেই এমন খাবারের অনুমানও দেয়।';
+
+  @override
+  String get jobPhotoDecisionAbout =>
+      'ছবিটি আবার দেখে ছোট ছোট প্রশ্নের উত্তর দেয়। তালিকার কোন খাবার এটি? কতটা? কতটা তেল? নিশ্চিত না হলে অ্যাপ আপনাকে জিজ্ঞাসা করে।';
+
+  @override
+  String get jobTextDecisionAbout =>
+      'আপনার কথা বা লেখা আবার পড়ে ছোট ছোট প্রশ্নের উত্তর দেয়। তালিকার কোন খাবার এটি? কতটা তেল? নিশ্চিত না হলে অ্যাপ আপনাকে জিজ্ঞাসা করে।';
+
+  @override
+  String get jobSummaryAbout =>
+      'সেভ করা বেলার খাবার নিয়ে কয়েকটি বাক্য লেখে, শুধু আপনার নিশ্চিত করা সংখ্যা থেকে।';
+
+  @override
+  String get jobSpeechAbout => 'আপনি যা বলেন তা লিখে নেয়।';
+
+  @override
+  String get jobVoiceAbout => 'আপনাকে সারাংশ পড়ে শোনায়।';
+
+  @override
+  String get jobPhotoOff => 'খাবার আপনি বেছে নেন, অথবা ঝটপট খোঁজ সাজেস্ট করে';
+
+  @override
+  String get jobTextOff => 'এই ফোনের সহজ কিছু নিয়ম দিয়ে খাবার খোঁজা হয়';
+
+  @override
+  String get jobDecisionOff =>
+      'সহজ কিছু নিয়ম দিয়ে বাছা হয়, আর অ্যাপ আপনাকে বেশি প্রশ্ন করে';
+
+  @override
+  String get jobSummaryOff => 'অ্যাপ সাদামাটা একটি লাইন লেখে';
+
+  @override
+  String get jobSpeechOff => 'বলার বদলে আপনি টাইপ করেন';
+
+  @override
+  String get jobVoiceOff => 'পড়ে শোনানো হয় না';
+
+  @override
+  String jobIsOff(String job) {
+    return '$job: বন্ধ';
+  }
+
+  @override
+  String jobNowBy(String job, String model) {
+    return '$job: $model';
+  }
+
+  @override
+  String get withoutAi => 'AI ছাড়া';
+
+  @override
+  String get moreProviders => 'আরও প্রোভাইডার';
+
+  @override
+  String get addKey => 'আপনার API কী যোগ করুন';
+
+  @override
+  String get addServer => 'সার্ভারের ঠিকানা যোগ করুন';
+
+  @override
+  String get suggested => 'সাজেস্ট করা';
+
+  @override
+  String get freeTier => 'ফ্রি প্ল্যান';
+
+  @override
+  String get traitStrongest => 'সবচেয়ে দক্ষ, তবে ধীর ও বেশি দামি';
+
+  @override
+  String get traitBalanced => 'সব দিক মিলিয়ে ভালো';
+
+  @override
+  String get traitFast => 'দ্রুত, দামও কম';
+
+  @override
+  String get traitDecides => 'বাছাইয়ের জন্য তৈরি, কতটা নিশ্চিত তা-ও বলে';
+
+  @override
+  String get traitIndian => 'ভারতীয় ভাষার জন্য তৈরি';
+
+  @override
+  String priceTokens(String input, String output) {
+    return 'পাঠাতে $input, উত্তরে $output';
+  }
+
+  @override
+  String priceTokensIn(String input) {
+    return 'পাঠাতে $input, উত্তর ফ্রি';
+  }
+
+  @override
+  String priceMinute(String price) {
+    return 'মিনিটে $price';
+  }
+
+  @override
+  String priceCharacters(String price) {
+    return '1,000 অক্ষরে $price';
+  }
+
+  @override
+  String get priceNote =>
+      '2026 সালের ডিসেম্বরের ঘোষিত দাম, ট্যাক্স ছাড়া। আজকের দাম আপনার প্রোভাইডারের নিজস্ব পাতায় পাবেন।';
+
+  @override
+  String get openaiNoVoice =>
+      'OpenAI তাদের পড়ে শোনানোর মডেলগুলো 6 জানুয়ারি 2027 তারিখে বন্ধ করে দিচ্ছে, তাই CaloLens সেগুলো রাখেনি।';
+
+  @override
+  String cannotDo(String provider) {
+    return 'এই কাজের জন্য $provider কোনো মডেল দেয় না।';
+  }
+
+  @override
+  String otherModelsOf(String provider) {
+    return '$provider: আরও মডেল';
+  }
+
+  @override
+  String modelCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nটি মডেল',
+      one: '$nটি মডেল',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherModelsNote =>
+      'আজ আপনার প্রোভাইডারের তালিকায় আছে। CaloLens-এ এগুলো কেউ পরীক্ষা করেননি।';
+
+  @override
+  String get loadingModels => 'আজকের মডেলগুলো খোঁজা হচ্ছে';
+
+  @override
+  String get listNotLoaded =>
+      'আজকের তালিকা লোড হয়নি। অ্যাপের এই ভার্সন যে মডেলগুলো চেনে, সেগুলো এখানে আছে।';
+
+  @override
+  String get serverNoList => 'এই সার্ভার তার মডেলের কোনো তালিকা দেয়নি।';
+
+  @override
+  String get modelGone => 'প্রোভাইডারের তালিকায় আর নেই। অন্য একটি বেছে নিন।';
+
+  @override
+  String get modelNameServer => 'আপনার সার্ভারে নামটি ঠিক যেমন আছে';
+
+  @override
+  String get useIt => 'ব্যবহার করুন';
+
+  @override
+  String get pickMainModel => 'কোন মডেল?';
+
+  @override
+  String get speakNotSet =>
+      'কথাকে লেখায় বদলানোর জন্য এখনও কেউ নেই। কে করবে বেছে নিন।';
+
+  @override
+  String get placePhone => 'এই ফোনে';
+
+  @override
+  String get placeProvider => 'প্রোভাইডারকে পাঠানো';
+
+  @override
+  String get placeYou => 'আপনি';
+
+  @override
+  String get mapTable => 'খাবারের তালিকা';
+
+  @override
+  String get mapMaths => 'হিসাব';
+
+  @override
+  String get mapDiary => 'ডায়েরি';
+
+  @override
+  String get mapPhoto => 'ছবি';
+
+  @override
+  String get mapVoice => 'ভয়েস';
+
+  @override
+  String get mapWordsIn => 'লেখা';
+
+  @override
+  String mapWords(String providers) {
+    return 'একটি আঁকা ছবি। আপনি ফোনকে একটি ছবি, আপনার ভয়েস বা লেখা দেন। খাবারের তালিকা, হিসাব ও ডায়েরি ফোনেই থাকে। ফোন $providers-কে সাহায্য করতে বলে আর উত্তরে লেখা পায়।';
+  }
+
+  @override
+  String get mapWordsOffline =>
+      'একটি আঁকা ছবি। আপনি ফোনকে একটি ছবি, আপনার ভয়েস বা লেখা দেন। খাবারের তালিকা, হিসাব ও ডায়েরি ফোনেই থাকে। ফোন থেকে কিছুই বাইরে যায় না।';
+
+  @override
+  String get mapNote =>
+      'বাইরে যায় একটি ছবি, আপনার ভয়েস বা লেখা। ফিরে আসে নাম, বাছাই ও বাক্য। ক্যালোরির হিসাব ফোন নিজেই করে।';
+
+  @override
+  String get mapNoteOffline =>
+      'এখন ফোন থেকে কিছুই বাইরে যায় না। API কী থাকলে নিচে একটি প্রোভাইডার দেখা যেত।';
+
+  @override
+  String get howHeadline => 'AI খাবার চেনে। হিসাব করে ফোন।';
+
+  @override
+  String get howIntro =>
+      'প্লেটে কী আছে তা AI ভালো চিনতে পারে, কিন্তু তাতে কত ক্যালোরি তা ভালো জানে না। তাই CaloLens তার কাছে নাম ও বাছাই চায়, আর সংখ্যাগুলো খুঁজে নেয় খাবারের তালিকা থেকে।';
+
+  @override
+  String get howSteps => 'এক বেলার খাবার, ধাপে ধাপে';
+
+  @override
+  String jobIs(String what, String who) {
+    return '$what: $who';
+  }
+
+  @override
+  String get how1 => 'আপনি খাবার দেখান';
+
+  @override
+  String get how1Note => 'ছবি, ভয়েস বা দু-একটি কথা দিয়ে।';
+
+  @override
+  String get how1Photo =>
+      'ফোন ছবিটি ছোট করে এবং কোথায় তোলা হয়েছে সেই তথ্য বাদ দেয়।';
+
+  @override
+  String get how1Voice =>
+      'একটি রেকর্ডিং সর্বোচ্চ 30 সেকেন্ডের হয় এবং পাঠানোর ঠিক পরেই ফোন থেকে মুছে যায়।';
+
+  @override
+  String get how1Other =>
+      'নাম দিয়ে খোঁজা, বারকোড ও সাম্প্রতিক খাবারের জন্য AI একেবারেই লাগে না।';
+
+  @override
+  String get how2 => 'খাবারগুলোর নাম জানা যায়';
+
+  @override
+  String get how2Note => 'AI খাবার দেখে বলে, যেমন, “ডাল তড়কা, 1 বাটি”।';
+
+  @override
+  String get how2More =>
+      'AI পায় ছবি বা কথা, সেটি দিনের কোন বেলার খাবার, আর আপনার বেছে নেওয়া রান্নার ধরন। উত্তরে জানায় নাম, পরিমাণ এবং খাবারটি কীভাবে রান্না হয়েছে।';
+
+  @override
+  String get how3 => 'ফোন সেগুলো খুঁজে নেয়';
+
+  @override
+  String get how3Note =>
+      '13,000-এর বেশি খাবারের একটি তালিকায়, যা অ্যাপের মধ্যেই আছে।';
+
+  @override
+  String get how3More =>
+      'বেশির ভাগই মার্কিন কৃষি বিভাগের খাবারের ডেটা থেকে নেওয়া। ভারতীয় পদগুলো আমাদের নিজেদের রেসিপি, একই ডেটা থেকে হিসাব করা এবং এখনও ওজন করে মিলিয়ে দেখা হয়নি।';
+
+  @override
+  String get how3Names =>
+      'বেশ কয়েকটি ভারতীয় ভাষার নাম দিয়েও পদ খুঁজে পাওয়া যায়, ইন্টারনেট সংযোগ ছাড়াই।';
+
+  @override
+  String get how3Missing =>
+      'কোনো খাবার তালিকায় না থাকলে আপনি AI-কে অনুমান করতে বলতে পারেন। এমন সংখ্যার পাশে সবসময় লেখা থাকে যে এটি AI-এর অনুমান।';
+
+  @override
+  String get how4 => 'সবচেয়ে মানানসইটি বাছা হয়';
+
+  @override
+  String get how4Note =>
+      'ডাল তড়কা, নাকি ডাল মাখানি? এক বাটি, নাকি দুই? AI বেছে নেয়।';
+
+  @override
+  String get how4More =>
+      'AI শুধু তালিকার খাবার, পরিমাণ ও তেলের চারটি মাত্রার মধ্যে থেকেই বাছতে পারে। প্রতিটি বাছাইয়ের সঙ্গে সে কতটা নিশ্চিত, তা-ও জানায়।';
+
+  @override
+  String get how4Judge =>
+      'বাছাইয়ের জন্য তৈরি মডেল সম্ভাবনার সত্যিকারের হিসাব দেয়। অন্য যেকোনো মডেল কতটা নিশ্চিত তা শুধু আন্দাজ করে, তাই তখন অ্যাপ আপনাকে বেশি বার জিজ্ঞাসা করে।';
+
+  @override
+  String get how5 => 'বাকিটা আপনি বলেন';
+
+  @override
+  String get how5Note => 'যা নিশ্চিত নয়, তা একটি ছোট প্রশ্ন হয়ে আসে।';
+
+  @override
+  String get how5More =>
+      'সেভ করার আগে আপনি প্রতিটি খাবার ও প্রতিটি পরিমাণ বদলাতে পারেন। আপনি সেভ না করা পর্যন্ত কিছুই সেভ হয় না।';
+
+  @override
+  String get how6 => 'ফোন হিসাব করে';
+
+  @override
+  String get how6Note => 'খাবারের 100 g-তে যা আছে, তাকে ওজন দিয়ে গুণ করে।';
+
+  @override
+  String get how6Hidden =>
+      'আপনি সংখ্যা লুকিয়ে রেখেছেন, তাই এখানে কোনো উদাহরণ দেখানো হচ্ছে না।';
+
+  @override
+  String how6Sum(String portion, String food, String per100, String kcal) {
+    return '$food, $portion: 100 g-তে $per100 kcal হলে মোট $kcal kcal।';
+  }
+
+  @override
+  String get how6Oil =>
+      'তেল ও ঘিয়ে সবচেয়ে বেশি তফাত হয়, আর এগুলোই চোখে দেখে বোঝা সবচেয়ে কঠিন। একই ডালে তেল বা ঘি:';
+
+  @override
+  String get how7 => 'ডায়েরিতে থেকে যায়';
+
+  @override
+  String get how7Note => 'এনক্রিপ্ট করা, আর শুধু এই ফোনেই।';
+
+  @override
+  String get how7More =>
+      'কোনো অ্যাকাউন্ট নেই, অন্য কোথাও কোনো কপিও নেই। ব্যাকআপ হলো একটি ফাইল যা আপনি নিজে তৈরি করেন, এমন পাসওয়ার্ড দিয়ে যা শুধু আপনিই জানেন।';
+
+  @override
+  String get how8 => 'আপনি সারাংশ পান';
+
+  @override
+  String get how8Note =>
+      'আপনার ভাষায় কয়েকটি বাক্য, আর তা পড়ে শোনানোর একটি কণ্ঠ।';
+
+  @override
+  String get how8More =>
+      'AI শুধু আপনার নিশ্চিত করা সংখ্যাগুলো পায়। তার লেখায় অন্য কোনো সংখ্যা বা অন্য ভাষা থাকলে অ্যাপ সেটি ফেলে দেয় এবং নিজেই সাদামাটা একটি লাইন লেখে।';
+
+  @override
+  String get howLeaves => 'ফোন থেকে যা বাইরে যায়';
+
+  @override
+  String get leavesPhoto => 'খাবারের একটি ছবি';
+
+  @override
+  String get leavesVoice => 'আপনার ভয়েস';
+
+  @override
+  String get leavesWords => 'আপনার কথা বা লেখা';
+
+  @override
+  String get leavesNumbers =>
+      'সারাংশের জন্য এক বেলার খাবারের ক্যালোরি ও পুষ্টির হিসাব, আর আপনার লক্ষ্য';
+
+  @override
+  String get leavesNobody => 'এখানেই থাকে';
+
+  @override
+  String get howLimits => 'এটি যা পারে না';
+
+  @override
+  String get howLimit1 =>
+      'ছবিতে তেল, চিনি বা নিচে কী আছে তা দেখা যায় না। তাই অ্যাপ জিজ্ঞাসা করে।';
+
+  @override
+  String get howLimit2 =>
+      'বাড়ির রান্না কখনওই হুবহু তালিকার পদের মতো হয় না। আরও কাছাকাছি হিসাব পেতে খাবারটি একবার ওজন করে নিজের খাবার হিসেবে সেভ করুন।';
+
+  @override
+  String get howLimit3 =>
+      'AI খাবারের ভুল নাম বলতে পারে, আর তা-ও নিশ্চিত সুরে। সেভ করার আগে নামগুলো দেখে নিন।';
+
+  @override
+  String sureWords(int share) {
+    return 'AI $share শতাংশ পর্যন্ত নিশ্চিত হলে অ্যাপ আপনাকে জিজ্ঞাসা করে। তার বেশি হলে নিজেই বেছে নেয়, আর তখনও আপনি তা বদলাতে পারেন।';
+  }
+
+  @override
+  String sureBelow(int share) {
+    return '$share%-এর কম নিশ্চিত: আপনাকে জিজ্ঞাসা করা হয়';
+  }
+
+  @override
+  String sureAbove(int share) {
+    return '$share% বা বেশি: আপনার হয়ে বেছে নেওয়া হয়';
+  }
+
+  @override
+  String get priceNoteTokens =>
+      '“পাঠাতে” ও “উত্তরে” লেখা দাম দশ লক্ষ টোকেনের জন্য। টোকেন হলো শব্দ বা ছবির ছোট ছোট টুকরো।';
+
+  @override
+  String get appLanguage => 'অ্যাপের ভাষা';
+
+  @override
+  String get languageAuto => 'ফোনের ভাষা অনুযায়ী';
+
+  @override
+  String get languageBeta => 'বিটা';
+
+  @override
+  String get languageChanges =>
+      'আপনি যে ভাষা বাছেন, তাতে অ্যাপের লেখা, আমাদের ভারতীয় পদের নাম ও খাবারের সারাংশ বদলে যায়। অন্য খাবারের নাম ইংরেজিতেই থাকে।';
+
+  @override
+  String languageSummaryStays(String language) {
+    return 'সারাংশ $language ভাষাতেই থাকবে। অ্যাপের এই ভাষায় এখনও সারাংশ পাওয়া যায় না।';
+  }
+
+  @override
+  String get languageByAi =>
+      'এই অনুবাদগুলো AI-এর লেখা, এই ভাষাগুলো যাঁদের মাতৃভাষা তাঁদের কেউ এখনও এগুলো দেখে দেননি। বিটা লেখা ভাষাগুলোয় সম্ভবত ভুল বেশি আছে।';
+
+  @override
+  String get languageReport => 'ভুল জানান';
+
+  @override
+  String dishName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'roti': 'রুটি (চাপাটি)',
+      'ghee_roti': 'ঘি মাখানো রুটি',
+      'paratha': 'সাদা পরোটা',
+      'aloo_paratha': 'আলু পরোটা',
+      'naan': 'নান',
+      'poori': 'পুরি',
+      'jeera_rice': 'জিরা রাইস',
+      'veg_pulao': 'ভেজ পোলাও',
+      'chicken_biryani': 'চিকেন বিরিয়ানি',
+      'veg_biryani': 'ভেজ বিরিয়ানি',
+      'khichdi': 'মুগ ডালের খিচুড়ি',
+      'dal_tadka': 'ডাল তড়কা',
+      'dal_makhani': 'ডাল মাখানি',
+      'rajma': 'রাজমা মশলা',
+      'chole': 'ছোলে (চানা মশলা)',
+      'kadhi': 'কঢ়ি',
+      'palak_paneer': 'পালক পনির',
+      'paneer_butter_masala': 'পনির বাটার মশলা',
+      'matar_paneer': 'মটর পনির',
+      'aloo_gobi': 'আলু ফুলকপির তরকারি',
+      'aloo_sabzi': 'আলুর তরকারি',
+      'bhindi_masala': 'ভিন্ডি মশলা',
+      'baingan_bharta': 'বেগুন ভর্তা',
+      'chicken_curry': 'চিকেন কারি',
+      'butter_chicken': 'বাটার চিকেন',
+      'tandoori_chicken': 'তন্দুরি চিকেন',
+      'mutton_curry': 'মাটন কারি',
+      'raita': 'শসার রায়তা',
+      'chicken_65': 'চিকেন 65',
+      'poha': 'চিঁড়ের পোহা',
+      'samosa': 'শিঙাড়া (সামোসা)',
+      'pakora': 'পেঁয়াজি',
+      'parippu_vada': 'ডালের বড়া (পরিপ্পু বড়া)',
+      'dhokla': 'ধোকলা',
+      'besan_chilla': 'বেসনের চিল্লা',
+      'pav_bhaji': 'পাও ভাজি (শুধু ভাজি)',
+      'masala_omelette': 'মশলা অমলেট',
+      'gulab_jamun': 'গুলাব জামুন',
+      'kheer': 'চালের পায়েস',
+      'gajar_halwa': 'গাজরের হালুয়া',
+      'sooji_halwa': 'সুজির হালুয়া',
+      'besan_ladoo': 'বেসনের লাড্ডু',
+      'masala_chai_sugar': 'দুধ চা, চিনি দেওয়া',
+      'masala_chai_plain': 'দুধ চা, চিনি ছাড়া',
+      'sweet_lassi': 'মিষ্টি লস্যি',
+      'buttermilk': 'নোনতা ঘোল (ছাস)',
+      'idli': 'ইডলি',
+      'dosa': 'সাদা ধোসা',
+      'masala_dosa': 'মশলা ধোসা',
+      'uttapam': 'পেঁয়াজ উত্তাপম',
+      'medu_vada': 'মেদু বড়া',
+      'upma': 'সুজির উপমা',
+      'ven_pongal': 'ভেন পোঙ্গল',
+      'sambar': 'সাম্বার',
+      'rasam': 'রসম',
+      'coconut_chutney': 'নারকেলের চাটনি',
+      'lemon_rice': 'লেমন রাইস',
+      'curd_rice': 'দই ভাত',
+      'puttu': 'পুট্টু',
+      'kadala_curry': 'কাডালা কারি (কালো ছোলা)',
+      'appam': 'আপ্পাম',
+      'idiyappam': 'ইডিয়াপ্পাম',
+      'vegetable_stew': 'কেরালার ভেজ স্টু',
+      'avial': 'আভিয়াল',
+      'cabbage_thoran': 'বাঁধাকপির থোরান',
+      'beans_thoran': 'বিনসের থোরান',
+      'kerala_parotta': 'কেরালা পরোটা',
+      'kerala_fish_curry': 'কেরালার ফিশ কারি',
+      'fish_fry': 'মাছ ভাজা',
+      'beef_ularthiyathu': 'কেরালার বিফ ফ্রাই',
+      'egg_curry': 'ডিমের কারি',
+      'pazham_pori': 'পাকা কলার ভাজা (পাজম পোরি)',
+      'banana_chips': 'কেরালার কলার চিপস',
+      'semiya_payasam': 'সিমাইয়ের পায়েস',
+      'filter_coffee_sugar': 'ফিল্টার কফি, চিনি দেওয়া',
+      'filter_coffee_plain': 'ফিল্টার কফি, চিনি ছাড়া',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+}

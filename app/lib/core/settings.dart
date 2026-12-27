@@ -16,7 +16,8 @@ class AppSettings {
     this.keepPhotos = true,
     this.aiSummaries = true,
     this.barcodeLookup = true,
-    this.language = 'en-IN',
+    this.appLanguage,
+    this.language,
     this.cuisines = const {},
   });
 
@@ -29,13 +30,19 @@ class AppSettings {
       keepPhotos: flag('save_photos', true),
       aiSummaries: flag('ai_summaries', true),
       barcodeLookup: flag('barcode_lookup', true),
-      language: m['language'] ?? 'en-IN',
+      appLanguage: _said(m['app_language']),
+      // Before 0.7.0 English was stored without anyone choosing it.
+      language: m['app_language'] == null && m['language'] == 'en-IN'
+          ? null
+          : _said(m['language']),
       cuisines: {
         for (final c in (m['cuisines'] ?? '').split(','))
           if (c.isNotEmpty) c,
       },
     );
   }
+
+  static String? _said(String? v) => v == null || v.isEmpty ? null : v;
 
   final bool onboarded;
 
@@ -49,8 +56,11 @@ class AppSettings {
   final bool aiSummaries;
   final bool barcodeLookup;
 
-  /// BCP-47 code for summaries and speech.
-  final String language;
+  /// The code of an app language. Null to follow the phone.
+  final String? appLanguage;
+
+  /// BCP-47 code for summaries and speech. Null to follow the app.
+  final String? language;
   final Set<String> cuisines;
 
   Map<String, String> toMap() => {
@@ -60,7 +70,8 @@ class AppSettings {
     'save_photos': keepPhotos ? '1' : '0',
     'ai_summaries': aiSummaries ? '1' : '0',
     'barcode_lookup': barcodeLookup ? '1' : '0',
-    'language': language,
+    'app_language': appLanguage ?? '',
+    'language': language ?? '',
     'cuisines': cuisines.join(','),
   };
 
@@ -80,9 +91,18 @@ class AppSettings {
     keepPhotos: keepPhotos ?? this.keepPhotos,
     aiSummaries: aiSummaries ?? this.aiSummaries,
     barcodeLookup: barcodeLookup ?? this.barcodeLookup,
+    appLanguage: appLanguage,
     language: language ?? this.language,
     cuisines: cuisines ?? this.cuisines,
   );
+
+  /// With the app in another language, or as the phone when null.
+  AppSettings inLanguage(String? app, {required String? summaries}) =>
+      AppSettings.fromMap({
+        ...toMap(),
+        'app_language': app ?? '',
+        'language': summaries ?? '',
+      });
 }
 
 class SettingsStore {

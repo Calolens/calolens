@@ -6,7 +6,6 @@ import 'package:ai_core/ai_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -507,7 +506,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 style: context.text.titleMedium,
                 decoration: InputDecoration(
                   hintText: canSpeak ? l.typeHint : l.speakHint,
-                  hintMaxLines: 3,
+                  hintMaxLines: 5,
                   counterText: '',
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: Gap.x26,

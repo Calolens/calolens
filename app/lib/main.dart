@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/bootstrap.dart';
 import 'core/db/database.dart';
+import 'core/language.dart';
 import 'core/router.dart';
 import 'core/secrets.dart';
 import 'core/state.dart';
@@ -136,10 +137,12 @@ class CaloLensApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    final language = ref.watch(appLanguageProvider);
     return MaterialApp.router(
       title: 'CaloLens',
       debugShowCheckedModeBanner: false,
-      theme: appTheme,
+      theme: themeFor(language.code),
+      locale: language.locale,
       localizationsDelegates: localizationDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
@@ -153,7 +156,7 @@ class CaloLensApp extends ConsumerWidget {
 /// where it has more room.
 Widget _withBars(BuildContext context, Widget? child) {
   final theme = Theme.of(context);
-  return AnnotatedRegion(
+  return AnnotatedRegion<SystemUiOverlayStyle>(
     value: systemBars,
     child: context.largeText
         ? Theme(
@@ -168,11 +171,6 @@ Widget _withBars(BuildContext context, Widget? child) {
   );
 }
 
-const localizationDelegates = [
-  AppLocalizations.delegate,
-  ...GlobalMaterialLocalizations.delegates,
-];
-
 class _Shell extends StatelessWidget {
   const _Shell({required this.home});
 
@@ -181,7 +179,8 @@ class _Shell extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: appTheme,
+    theme: themeFor(phoneLanguage().code),
+    locale: phoneLanguage().locale,
     localizationsDelegates: localizationDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: _withBars,

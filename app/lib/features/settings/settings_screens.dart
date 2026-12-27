@@ -9,6 +9,7 @@ import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/db/database.dart';
 import '../../core/icons.dart';
+import '../../core/language.dart';
 import '../../core/motion.dart';
 import '../../core/settings.dart';
 import '../../core/state.dart';
@@ -29,6 +30,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, s = ref.watch(settingsProvider);
+    final language = ref.watch(appLanguageProvider);
     final receivers = ref.watch(receiversProvider);
     final writer = ref.watch(jobAiProvider(AiJob.summary));
     final again = ref.watch(agreeAgainProvider(null));
@@ -81,7 +83,7 @@ class SettingsScreen extends ConsumerWidget {
                 // One long word, which must not break on a small phone.
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(l.settings, style: context.text.displaySmall),
                 ),
               ),
@@ -111,6 +113,14 @@ class SettingsScreen extends ConsumerWidget {
                         final all => l.names([for (final s in all) s.name]),
                       },
               ),
+              link(
+                AppIcons.globe,
+                l.appLanguage,
+                '/language',
+                s.appLanguage == null
+                    ? '${l.languageAuto}: ${language.name}'
+                    : language.name,
+              ),
             ]),
             SectionTitle(l.summaries),
             _Rows([
@@ -126,10 +136,10 @@ class SettingsScreen extends ConsumerWidget {
               ChoiceRow<String>(
                 icon: sign(AppIcons.translate),
                 title: l.summaryLanguage,
-                value: s.language,
+                value: ref.watch(summaryLanguageProvider),
                 options: [
-                  for (final e in SarvamProvider.summaryLanguages.entries)
-                    (e.key, e.value),
+                  for (final code in SarvamProvider.summaryLanguages.keys)
+                    (code, summaryName(code)),
                 ],
                 onChanged: (v) => change((s) => s.copyWith(language: v)),
               ),

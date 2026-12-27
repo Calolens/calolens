@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Corrections to recipes and food names are as welcome as code.
+Thank you for helping. Corrections to recipes, food names and translations are as welcome as code.
 
 ## Set up
 
@@ -33,17 +33,27 @@ flutter analyze
 | `packages/ai_core/` | AI providers, reply checks. Plain Dart |
 | `prompts/` | The text sent to AI models. Run `dart run tool/embed_prompts.dart` in `packages/ai_core` after a change |
 | `tools/food_db_builder/` | Builds the food database from USDA data and our recipes |
+| `app/lib/l10n/` | All text of the app, one file for each language |
+| `tools/l10n/` | Builds the names of days and months that Flutter does not have |
 | `tools/quick_match/` | Builds the dish vectors for on-device photo suggestions |
 
 ## Recipes
 
 Our dishes are YAML files in `tools/food_db_builder/recipes/`. Each lists ingredients in grams, the cooked weight and household measures. Weigh a real one if you can and say so in the pull request. Please do not copy values from IFCT, INDB or commercial apps: their licences do not allow it.
 
+## Translations
+
+Each language has a file `app/lib/l10n/app_<code>.arb`. Find the English text in `app_en.arb`, take its key, and correct the text under the same key in your language. Words in curly brackets, such as `{kcal}`, are filled in by the app and stay as they are. Then run `flutter gen-l10n` in `app/`.
+
+The names of our dishes are in `dishName` in the same files. After a change there, build the food database again (see `tools/food_db_builder/`), so that search finds the new name.
+
+You do not need to know how to code. An [issue](../../issues/new) with the wrong text and a better one is enough.
+
 ## Rules for changes
 
 - Nutrients come from a food database or the user. AI values are allowed only for unmatched foods, and always labelled.
 - No analytics, no ads, no server.
-- New text goes in `app/lib/l10n/app_en.arb`. Write plainly, without praise or blame about food.
+- New text goes in `app/lib/l10n/app_en.arb` and in the file of every other language. A test checks that none is missing. Write plainly, without praise or blame about food.
 - Never commit API keys or signing keys.
 
 By contributing you agree that your work is licensed under AGPL-3.0.

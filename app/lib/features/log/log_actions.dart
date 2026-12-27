@@ -234,7 +234,7 @@ class _AddAgain extends ConsumerWidget {
                     padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
                     child: RowTile(
                       icon: context.wide ? foodSign(r.food.name) : null,
-                      title: r.food.title,
+                      title: l.food(r.food),
                       note: l.portion(
                         r.portion.quantity,
                         r.portion.unit,
@@ -283,7 +283,7 @@ Future<void> _saveNow(
   showMessage(
     context,
     switch (items) {
-      [final i] => l.added(i.food!.title),
+      [final i] => l.added(l.food(i.food!)),
       _ => l.addedMany(items.length),
     },
     action: MessageAction(

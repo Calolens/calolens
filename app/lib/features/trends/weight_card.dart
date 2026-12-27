@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/database.dart';
@@ -16,6 +16,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/whole_words.dart';
 import 'charts.dart';
 import 'insights.dart';
 import '../../widgets/waiting.dart';
@@ -365,6 +366,8 @@ class _EntryState extends State<_Entry> {
                 return true;
               },
               child: Row(
+                // The number comes before its unit in every language.
+                textDirection: TextDirection.ltr,
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: Gap.x4,
                 children: [
@@ -379,6 +382,9 @@ class _EntryState extends State<_Entry> {
       onPressed: _save,
       child: Text(l.save),
     );
+    // The word for Save is long in some languages.
+    final wordy =
+        textSize(context, l.save, context.text.titleMedium!).width > 72;
     final problem = _wrong
         ? ProblemLine(l.weightInvalid(fmt(leastKg), fmt(mostKg)))
         : null;
@@ -401,7 +407,7 @@ class _EntryState extends State<_Entry> {
               ),
             ],
           ),
-        if (context.largeText) ...[
+        if (context.largeText || wordy) ...[
           amount,
           ?problem,
           save,

@@ -12,6 +12,32 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>as</string>
+		<string>bn</string>
+		<string>brx</string>
+		<string>doi</string>
+		<string>gu</string>
+		<string>hi</string>
+		<string>kn</string>
+		<string>ks</string>
+		<string>kok</string>
+		<string>mai</string>
+		<string>ml</string>
+		<string>mni</string>
+		<string>mr</string>
+		<string>ne</string>
+		<string>or</string>
+		<string>pa</string>
+		<string>sa</string>
+		<string>sat</string>
+		<string>sd</string>
+		<string>ta</string>
+		<string>te</string>
+		<string>ur</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>CaloLens</string>
 	<key>CFBundleExecutable</key>

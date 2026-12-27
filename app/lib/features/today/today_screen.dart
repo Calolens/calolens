@@ -353,10 +353,10 @@ class _SlotRowState extends ConsumerState<_SlotRow>
     return AccordionRow(
       leading: photo == null ? sign : MealThumb(photo, instead: sign),
       title: l.slot(slot),
-      note: [
+      note: l.list([
         for (final m in meals)
-          for (final e in m.entries) e.foodName,
-      ].join(', '),
+          for (final e in m.entries) l.entry(e),
+      ]),
       value: WithNumbers(
         child: CountTo(
           sumNutrients(meals.map((m) => m.total)).kcal,
@@ -448,7 +448,7 @@ class _MealRow extends ConsumerWidget {
         if (meal.entries.length == 1) return _delete(context, ref);
         _change(ref, e, null);
         Feel.gone();
-        _tell(context, ref, l.removed(e.foodName));
+        _tell(context, ref, l.removed(l.entry(e)));
       },
     );
     if (r == null) return;
@@ -458,7 +458,7 @@ class _MealRow extends ConsumerWidget {
     if (next == item) return;
     await _change(ref, e, next.toEntry(meal.row.id, e.position));
     Feel.success();
-    if (context.mounted) _tell(context, ref, l.foodChanged(e.foodName));
+    if (context.mounted) _tell(context, ref, l.foodChanged(l.entry(e)));
   }
 
   @override
@@ -558,7 +558,7 @@ class _FoodLine extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                WholeWords(e.foodName, style: context.text.titleMedium),
+                WholeWords(l.entry(e), style: context.text.titleMedium),
                 Text(
                   portionText(
                     context,

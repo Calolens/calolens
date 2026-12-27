@@ -22,6 +22,7 @@ import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/grow.dart';
+import '../../widgets/whole_words.dart';
 
 final _resultsProvider = FutureProvider.autoDispose
     .family<List<FoodMatch>, String>((ref, q) async {
@@ -273,7 +274,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       showMessage(
         navigator.context,
         switch (items) {
-          [final i] => l.added(i.food!.title),
+          [final i] => l.added(l.food(i.food!)),
           _ => l.addedMany(items.length),
         },
         action: MessageAction(
@@ -388,14 +389,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           automaticallyImplyLeading: false,
           leadingWidth: edge + Gap.page + CircleButton.area,
           leading: Padding(
-            padding: EdgeInsets.only(left: edge + Gap.x13),
+            padding: EdgeInsetsDirectional.only(start: edge + Gap.x13),
             child: const Center(child: BackCircle()),
           ),
           titleSpacing: Gap.x7,
           toolbarHeight: Gap.x80,
           title: Padding(
-            padding: EdgeInsets.only(right: edge + Gap.page - Gap.x7),
-            child: _searchField(),
+            padding: EdgeInsetsDirectional.only(end: edge + Gap.page - Gap.x7),
+            child: LayoutBuilder(
+              builder: (_, box) => _searchField(box.maxWidth),
+            ),
           ),
         ),
         body: NavShade(
@@ -437,7 +440,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     );
   }
 
-  Widget _searchField() => TextField(
+  Widget _searchField(double width) => TextField(
     controller: _field,
     focusNode: _focus,
     // With a word already in it, the answers matter more than the keyboard.
@@ -446,9 +449,21 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     onChanged: _typed,
     style: context.text.bodyLarge?.copyWith(height: 1.25),
     decoration: InputDecoration(
-      // The long hint does not fit when text is large.
-      hintText: context.largeText ? context.l.search : context.l.searchHint,
-      hintMaxLines: 1,
+      // The long hint does not always fit between the two signs.
+      hint: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          textSize(
+                    context,
+                    context.l.searchHint,
+                    context.text.bodyLarge!,
+                  ).width >
+                  width - 2 * Gap.x55
+              ? context.l.search
+              : context.l.searchHint,
+        ),
+      ),
       contentPadding: const EdgeInsets.symmetric(vertical: Gap.x18),
       prefixIcon: const Icon(AppIcons.search),
       suffixIcon: ListenableBuilder(
@@ -647,7 +662,7 @@ class _Languages extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: Gap.x18),
-        Text(l.searchAnyLanguage, style: context.text.headlineLarge),
+        WholeWords(l.searchAnyLanguage, style: context.text.headlineLarge),
         const SizedBox(height: Gap.x13),
         Text(l.searchAnyLanguageBody, style: context.text.bodyMedium),
         const SizedBox(height: Gap.x18),
@@ -755,7 +770,7 @@ class _Tray extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             heightFactor: 1,
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -874,7 +889,7 @@ class _FoodRow extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 66),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(
+            padding: EdgeInsetsDirectional.fromSTEB(
               Gap.x18,
               0,
               chosen == null ? Gap.x18 : Gap.x7,
@@ -886,7 +901,7 @@ class _FoodRow extends ConsumerWidget {
                 if (context.wide)
                   // The name starts where it does in the other rows.
                   Padding(
-                    padding: const EdgeInsets.only(right: Gap.x4),
+                    padding: const EdgeInsetsDirectional.only(end: Gap.x4),
                     child: Icon(foodSign(food.name)),
                   ),
                 Expanded(
@@ -905,7 +920,7 @@ class _FoodRow extends ConsumerWidget {
                       spacing: Gap.x4,
                       children: [
                         // Never cut: raw and cooked differ in the last word.
-                        Text(food.title, style: context.text.titleMedium),
+                        Text(l.food(food), style: context.text.titleMedium),
                         if (large && !hide)
                           Text(l.kcal(kcal), style: context.text.bodyMedium),
                         Text(
@@ -940,8 +955,8 @@ class _FoodRow extends ConsumerWidget {
                   AddMark(
                     on: on,
                     label: on
-                        ? l.quickRemove(food.title)
-                        : l.quickAdd(food.title),
+                        ? l.quickRemove(l.food(food))
+                        : l.quickAdd(l.food(food)),
                     onTap: onToggle,
                   ),
               ],
@@ -957,7 +972,7 @@ class _FoodRow extends ConsumerWidget {
       : Semantics(
           container: true,
           button: true,
-          label: context.l.editNamed(food.title),
+          label: context.l.editNamed(context.l.food(food)),
           excludeSemantics: true,
           onTap: onEdit,
           child: InkWell(

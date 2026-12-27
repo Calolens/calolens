@@ -13,6 +13,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/whole_words.dart';
 import '../log/analyser.dart';
 import 'engine_text.dart';
 import 'meal_map.dart';
@@ -141,7 +142,7 @@ class _HowScreenState extends ConsumerState<HowScreen> {
       children: [
         Semantics(
           header: true,
-          child: Text(l.howHeadline, style: context.text.headlineLarge),
+          child: WholeWords(l.howHeadline, style: context.text.headlineLarge),
         ),
         const SizedBox(height: Gap.x13),
         Text(l.howIntro, style: context.text.bodyLarge),
@@ -260,13 +261,13 @@ class _Step extends StatelessWidget {
         spacing: Gap.x13,
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Tag(where, color: step.place.color),
           ),
           Text(step.note, style: context.text.titleSmall),
           for (final w in step.more)
             w is OutlinedButton
-                ? Align(alignment: Alignment.centerLeft, child: w)
+                ? Align(alignment: AlignmentDirectional.centerStart, child: w)
                 : w,
         ],
       ),
@@ -281,15 +282,15 @@ class _Step extends StatelessWidget {
       children: [
         // From the middle of this dot to the next one.
         if (!last)
-          const Positioned(
-            left: Gap.x42 / 2 - 1,
+          const PositionedDirectional(
+            start: Gap.x42 / 2 - 1,
             top: Gap.x35,
             bottom: 0,
             child: SizedBox(width: 2, child: ColoredBox(color: Hue.carbon)),
           ),
         if (number > 1)
-          const Positioned(
-            left: Gap.x42 / 2 - 1,
+          const PositionedDirectional(
+            start: Gap.x42 / 2 - 1,
             top: 0,
             height: Gap.x18,
             child: SizedBox(width: 2, child: ColoredBox(color: Hue.carbon)),
@@ -331,7 +332,7 @@ class _Sum extends StatelessWidget {
         Text(
           l.how6Sum(
             l.portion(p.quantity, p.unit, p.grams),
-            food.name,
+            l.food(food),
             fmt(food.per100g.kcal),
             fmt(kcal(FatLevel.normal)),
           ),

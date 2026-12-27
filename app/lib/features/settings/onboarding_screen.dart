@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
 import '../../core/icons.dart';
+import '../../core/language.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
@@ -88,10 +89,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           spacing: Gap.x7,
                           children: [
                             const ConfettiDots(),
-                            Flexible(
+                            Expanded(
                               child: Text(
                                 'CaloLens',
                                 style: context.text.titleMedium,
+                              ),
+                            ),
+                            OutlinedButton.icon(
+                              style: smallPill,
+                              onPressed: () => context.push('/language'),
+                              icon: const Icon(AppIcons.globe, size: 18),
+                              label: Text(
+                                ref.watch(appLanguageProvider).name,
+                                semanticsLabel:
+                                    '${l.appLanguage}: ${ref.watch(appLanguageProvider).name}',
                               ),
                             ),
                           ],
@@ -110,7 +121,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   l.welcomeTitle,
                                   // As tight as two lines of words allow.
                                   style: context.text.displayLarge?.copyWith(
-                                    height: 0.9,
+                                    height: max(
+                                      0.9,
+                                      context.text.displayLarge!.height!,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -256,21 +270,23 @@ class _PosterState extends State<_Poster> with SingleTickerProviderStateMixin {
                     child: Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        Positioned.fill(
+                        PositionedDirectional(
                           top: Gap.x4,
-                          left: all - phone,
+                          start: all - phone,
+                          end: 0,
+                          bottom: 0,
                           child: const PhoneFrame(child: _TinyDiary()),
                         ),
-                        Positioned(
-                          right: phone - Gap.x26,
+                        PositionedDirectional(
+                          end: phone - Gap.x26,
                           top: h * 0.22,
                           child: _land(
                             0,
                             _chip(Hue.pink, -7, l.previewSay, AppIcons.mic),
                           ),
                         ),
-                        Positioned(
-                          right: phone - Gap.x42,
+                        PositionedDirectional(
+                          end: phone - Gap.x42,
                           bottom: h * 0.1,
                           child: _land(
                             1,
@@ -283,8 +299,8 @@ class _PosterState extends State<_Poster> with SingleTickerProviderStateMixin {
                           ),
                         ),
                         // Beside the date, where it hides nothing.
-                        Positioned(
-                          right: -Gap.x9,
+                        PositionedDirectional(
+                          end: -Gap.x9,
                           top: -Gap.x9,
                           child: _land(2, _chip(Hue.blue, 6, l.previewAdd)),
                         ),

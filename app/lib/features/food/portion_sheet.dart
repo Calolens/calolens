@@ -360,7 +360,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
               Semantics(
                 header: true,
                 child: WholeWords(
-                  food.title,
+                  context.l.food(food),
                   style: context.text.headlineSmall,
                 ),
               ),
@@ -383,7 +383,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
   }
 
   Widget _amount(BuildContext context) {
-    final l = context.l, title = widget.food.title;
+    final l = context.l, title = l.food(widget.food);
     return Row(
       spacing: Gap.x7,
       children: [

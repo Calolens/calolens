@@ -2168,5 +2168,28 @@
       }
     }
   },
-  "priceNoteTokens": "“In” and “out” are for a million tokens, which are pieces of words or of a photo."
+  "priceNoteTokens": "“In” and “out” are for a million tokens, which are pieces of words or of a photo.",
+  "appLanguage": "App language",
+  "languageAuto": "Same as the phone",
+  "languageBeta": "Beta",
+  "languageChanges": "Your choice changes the app’s text, the names of our Indian dishes and the meal summary. Other foods stay in English.",
+  "languageSummaryStays": "Summaries stay in {language}. They are not available in this language yet.",
+  "@languageSummaryStays": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languageByAi": "AI wrote these translations, and no native speaker has checked them yet. Those marked Beta probably have more mistakes.",
+  "languageReport": "Report a mistake",
+  "dishName": "{id, select, roti{Roti (chapati)} ghee_roti{Roti with ghee} paratha{Plain paratha} aloo_paratha{Aloo paratha} naan{Naan} poori{Poori} jeera_rice{Jeera rice} veg_pulao{Vegetable pulao} chicken_biryani{Chicken biryani} veg_biryani{Vegetable biryani} khichdi{Moong dal khichdi} dal_tadka{Dal tadka} dal_makhani{Dal makhani} rajma{Rajma masala} chole{Chole (chana masala)} kadhi{Kadhi} palak_paneer{Palak paneer} paneer_butter_masala{Paneer butter masala} matar_paneer{Matar paneer} aloo_gobi{Aloo gobi} aloo_sabzi{Aloo sabzi} bhindi_masala{Bhindi masala} baingan_bharta{Baingan bharta} chicken_curry{Chicken curry} butter_chicken{Butter chicken} tandoori_chicken{Tandoori chicken} mutton_curry{Mutton curry} raita{Cucumber raita} chicken_65{Chicken 65} poha{Poha} samosa{Samosa} pakora{Onion pakora} parippu_vada{Parippu vada} dhokla{Dhokla} besan_chilla{Besan chilla} pav_bhaji{Pav bhaji (bhaji only)} masala_omelette{Masala omelette} gulab_jamun{Gulab jamun} kheer{Rice kheer} gajar_halwa{Gajar halwa} sooji_halwa{Sooji halwa} besan_ladoo{Besan ladoo} masala_chai_sugar{Milk tea with sugar} masala_chai_plain{Milk tea without sugar} sweet_lassi{Sweet lassi} buttermilk{Salted buttermilk (chaas)} idli{Idli} dosa{Plain dosa} masala_dosa{Masala dosa} uttapam{Onion uttapam} medu_vada{Medu vada} upma{Rava upma} ven_pongal{Ven pongal} sambar{Sambar} rasam{Rasam} coconut_chutney{Coconut chutney} lemon_rice{Lemon rice} curd_rice{Curd rice} puttu{Puttu} kadala_curry{Kadala curry} appam{Appam} idiyappam{Idiyappam} vegetable_stew{Kerala vegetable stew} avial{Avial} cabbage_thoran{Cabbage thoran} beans_thoran{Green bean thoran} kerala_parotta{Kerala parotta} kerala_fish_curry{Kerala fish curry} fish_fry{Fish fry} beef_ularthiyathu{Kerala beef fry} egg_curry{Egg curry} pazham_pori{Pazham pori} banana_chips{Kerala banana chips} semiya_payasam{Semiya payasam} filter_coffee_sugar{Filter coffee with sugar} filter_coffee_plain{Filter coffee without sugar} other{}}",
+  "@dishName": {
+    "description": "The dishes of our recipes by their ID. Empty for every other food.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
 }
