@@ -102,6 +102,7 @@
   "fatLots": "A lot",
   "fatQuestion": "How much oil, ghee or butter?",
   "sourceUsda": "USDA",
+  "sourceUk": "UK food data",
   "sourceRecipe": "Our recipe, an estimate",
   "sourceOff": "Open Food Facts",
   "sourceUser": "Your food",
@@ -596,8 +597,8 @@
   "hideNumbersNote": "Log what you eat without seeing calories",
   "keepPhotos": "Keep meal photos",
   "keepPhotosNote": "Only on this phone. You can delete each one.",
-  "barcodeLookup": "Look up barcodes online",
-  "barcodeLookupNote": "Sends the barcode number to Open Food Facts",
+  "barcodeLookup": "Look up packaged foods online",
+  "barcodeLookupNote": "Sends the barcode number, or the word you search for, to Open Food Facts",
   "dataTitle": "Data",
   "aiActivity": "What was sent to AI",
   "privacyIntro": "This list stays on your phone. Photos and recordings are not kept in it.",
@@ -622,10 +623,10 @@
   "deleteHistory": "Delete this history",
   "deleteHistoryBody": "Deleting it does not delete what a provider may have kept.",
   "sourcesTitle": "Data and licences",
-  "usdaBody": "Basic foods come from the U.S. Department of Agriculture. This data is in the public domain (CC0). USDA does not endorse this app.",
+  "usdaBody": "Many basic foods come from the U.S. Department of Agriculture. This data is in the public domain (CC0). USDA does not endorse this app.",
   "recipesTitle": "CaloLens recipes",
-  "recipesBody": "Indian dishes are calculated from our own recipes and USDA ingredients. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.",
-  "offBody": "Scanned products come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.",
+  "recipesBody": "Indian dishes are calculated from our own recipes and ingredients of the USDA and UK data. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.",
+  "offBody": "Packaged foods come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.",
   "rangesTitle": "About the calorie ranges",
   "rangesBody": "The range you see when you check a meal is an assumption, not a measured error: about 10% for weighed food, 20% for household measures, 25% for typed or spoken amounts and 35% for photos.",
   "databaseVersion": "Food database {version}",
@@ -968,9 +969,8 @@
   "tryMalayalam": "ചോറ്",
   "tryHindi": "दाल",
   "noResultsBody": "Try fewer letters or another spelling. Or add it once, and find it here next time.",
-  "dishesNote": "Dishes come from our own recipes, which are still drafts. Basic foods come from USDA.",
+  "dishesNote": "Dishes come from our own recipes, which are still drafts. Basic foods come from the USDA and the UK.",
   "tagYours": "Yours",
-  "tagScanned": "Scanned",
   "editNamed": "Edit {food}",
   "@editNamed": {
     "placeholders": {
@@ -1442,7 +1442,7 @@
   "backupHolds": "In the file",
   "backupHoldsList": "Diary and foods\nGoal and weight\nSettings",
   "backupLeavesOut": "Left out",
-  "backupLeavesOutList": "Photos\nAPI keys\nAI history",
+  "backupLeavesOutList": "Meal photos\nAPI keys\nAI history",
   "restoreIntro": "Adds a backup to your diary. Nothing is deleted.",
   "restoreAdds": "Adds",
   "restoreAddsList": "Meals and foods\nGoals and weight",
@@ -2813,8 +2813,8 @@
   "guideSupplements": "Supplements",
   "guideProgress": "Measuring progress",
   "guidesNote": "Eating, training, sleep and more",
-  "foodPictures": "Download food photos",
-  "foodPicturesNote": "All dishes together from GitHub. For another food that you open, only its name goes to Wikipedia.",
+  "foodPictures": "Download food pictures",
+  "foodPicturesNote": "The small ones come together, so nobody learns what you eat. The large one loads when you open a food.",
   "pictureBy": "Photo: {author}, {licence}",
   "@pictureBy": {
     "placeholders": {
@@ -2827,6 +2827,186 @@
     }
   },
   "pictureCredits": "Photo credits",
-  "pictureCreditsIntro": "The photos come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.",
-  "leavesFood": "The name of a food you open, for its photo"
+  "pictureCreditsIntro": "The pictures come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.",
+  "leavesFood": "Which picture of a food you open",
+  "foodDatabase": "Food database",
+  "foodDatabaseNote": "Every food, its numbers and its picture",
+  "allFoods": "All foods",
+  "foodCount": "{count, plural, =1{1 food} other{{shown} foods}}",
+  "@foodCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "foodSources": "Sources",
+  "foodSourcesNote": "When two sources have the same food, the search shows the one that stands higher. Meals you logged stay as they are.",
+  "yourFoods": "Your foods",
+  "yourFoodsNote": "Always on, always first",
+  "indianDishes": "Indian dishes",
+  "packagedFoods": "Packaged foods",
+  "sourceUsdaLong": "USDA food data",
+  "moveUp": "Move {name} up",
+  "@moveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDown": "Move {name} down",
+  "@moveDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pictures": "Pictures",
+  "picturesAll": "Keep all pictures on this phone",
+  "picturesAllNote": "{mb} MB, best over Wi-Fi. New ones follow by themselves.",
+  "@picturesAllNote": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "picturesComing": "{here} of {total} are here",
+  "@picturesComing": {
+    "placeholders": {
+      "here": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "picturesHere": "All {total} are here, {mb} MB",
+  "@picturesHere": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "picturesStopped": "It stopped. Check your connection, then try again.",
+  "picturesLook": "Look for new pictures",
+  "picturesFresh": "New pictures are here",
+  "picturesSame": "You have the newest pictures",
+  "picturesFailed": "The pictures did not load. Check your connection.",
+  "picturesDelete": "Delete large pictures",
+  "picturesDeleted": "Large pictures deleted",
+  "nutrientsShown": "Nutrients to show",
+  "nutrientsShownNote": "Besides protein, carbs and fat. Many foods have no data for some of these.",
+  "sugar": "Sugar",
+  "satFat": "Saturated fat",
+  "sodium": "Sodium",
+  "filter": "Filter",
+  "filterAll": "All",
+  "filterEdited": "Edited",
+  "filterHidden": "Hidden",
+  "filtersOn": "{count, plural, =1{1 filter} other{{count} filters}}",
+  "@filtersOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterClear": "Clear filters",
+  "filterShow": "{count, plural, =0{No foods} =1{Show 1 food} other{Show {shown} foods}}",
+  "@filterShow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "foodKind": "Kind of food",
+  "foodSource": "Source",
+  "foodOrder": "Order",
+  "orderName": "Name",
+  "orderKcal": "Most calories",
+  "orderProtein": "Most protein",
+  "kindFlatbread": "Roti and dosa",
+  "kindBread": "Bread",
+  "kindGrain": "Rice and grains",
+  "kindCurry": "Dal and curry",
+  "kindMeat": "Meat",
+  "kindFish": "Fish",
+  "kindEgg": "Egg",
+  "kindDairy": "Milk and curd",
+  "kindVegetable": "Vegetables",
+  "kindFruit": "Fruit",
+  "kindNut": "Nuts and seeds",
+  "kindSweet": "Sweets",
+  "kindSnack": "Snacks",
+  "kindFastFood": "Fast food",
+  "kindHotDrink": "Tea and coffee",
+  "kindDrink": "Cold drinks",
+  "kindFat": "Oil and ghee",
+  "kindOther": "Other",
+  "noFoodsHere": "Nothing here",
+  "noFoodsYours": "Foods you add yourself stand here.",
+  "noFoodsEdited": "Open any food and tap Edit to change its numbers, name or picture.",
+  "noFoodsFavourites": "Tap the star of a food to find it here.",
+  "noFoodsHidden": "Foods you hide leave every list and search, and wait here.",
+  "noFoodsFilter": "No food fits. Try fewer filters or another word.",
+  "noData": "No data",
+  "hideFood": "Hide",
+  "unhideFood": "Show again",
+  "foodHidden": "Hidden. Logged meals stay.",
+  "foodShown": "The food is back",
+  "addToMeal": "Add to a meal",
+  "backToOriginal": "Back to the original",
+  "originalBack": "The original is back",
+  "similarFood": "A similar food",
+  "updateOldMeals": "{count, plural, =1{1 old meal has other numbers.} other{{count} old meals have other numbers.}}",
+  "@updateOldMeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateOldMealsYes": "Update",
+  "oldMealsUpdated": "{count, plural, =1{1 meal updated} other{{count} meals updated}}",
+  "@oldMealsUpdated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "picture": "Picture",
+  "pictureTake": "Take a photo",
+  "pictureChoose": "Choose from the app",
+  "pictureNone": "No picture",
+  "pictureUsual": "The usual picture",
+  "pictureYours": "Your photo",
+  "searchPictures": "Search pictures",
+  "searchPackaged": "Search packaged foods online",
+  "searchPackagedNote": "Sends only this word to Open Food Facts",
+  "packagedNone": "Open Food Facts has no complete product for “{query}”.",
+  "@packagedNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "packagedBusy": "Open Food Facts gets too many searches now. Try again in a minute.",
+  "ukBody": "Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it."
 }

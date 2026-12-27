@@ -180,6 +180,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'ब्रिटेन का फ़ूड डेटा';
+
+  @override
   String get sourceRecipe => 'हमारी रेसिपी, एक अनुमान';
 
   @override
@@ -969,10 +972,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get keepPhotosNote => 'सिर्फ़ इस फ़ोन पर। आप हर फ़ोटो मिटा सकते हैं।';
 
   @override
-  String get barcodeLookup => 'बारकोड ऑनलाइन खोजें';
+  String get barcodeLookup => 'पैकेट वाली चीज़ें ऑनलाइन खोजें';
 
   @override
-  String get barcodeLookupNote => 'बारकोड नंबर Open Food Facts को भेजा जाता है';
+  String get barcodeLookupNote =>
+      'बारकोड नंबर, या आप जो शब्द खोजते हैं वह, Open Food Facts को भेजा जाता है';
 
   @override
   String get dataTitle => 'डेटा';
@@ -1037,18 +1041,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get usdaBody =>
-      'खाने की बुनियादी चीज़ों का डेटा अमेरिका के कृषि विभाग (USDA) से आता है। यह डेटा पब्लिक डोमेन (CC0) में है। USDA इस ऐप का समर्थन नहीं करता।';
+      'खाने की कई बुनियादी चीज़ों का डेटा अमेरिका के कृषि विभाग (USDA) से आता है। यह डेटा पब्लिक डोमेन (CC0) में है। USDA इस ऐप का समर्थन नहीं करता।';
 
   @override
   String get recipesTitle => 'CaloLens की रेसिपी';
 
   @override
   String get recipesBody =>
-      'भारतीय डिश का हिसाब हमारी अपनी रेसिपी और USDA की सामग्री के डेटा से लगाया गया है। ये शुरुआती ड्राफ़्ट हैं, जिन्हें अभी तक किसी ने तौलकर नहीं जाँचा है। आपका खाना काफ़ी अलग हो सकता है, खासकर तेल के मामले में।';
+      'भारतीय डिश का हिसाब हमारी अपनी रेसिपी और USDA व ब्रिटेन के डेटा में दी गई सामग्री से लगाया गया है। ये शुरुआती ड्राफ़्ट हैं, जिन्हें अभी तक किसी ने तौलकर नहीं जाँचा है। आपका खाना काफ़ी अलग हो सकता है, खासकर तेल के मामले में।';
 
   @override
   String get offBody =>
-      'स्कैन किए गए प्रोडक्ट Open Food Facts और उसके वॉलंटियर से आते हैं, ओपन डेटाबेस लाइसेंस (ODbL) के तहत। इन्हें खाने की बाकी चीज़ों से अलग रखा जाता है।';
+      'पैकेट वाली चीज़ें Open Food Facts और उसके वॉलंटियर से आती हैं, ओपन डेटाबेस लाइसेंस (ODbL) के तहत। इन्हें खाने की बाकी चीज़ों से अलग रखा जाता है।';
 
   @override
   String get rangesTitle => 'कैलोरी की रेंज के बारे में';
@@ -1577,13 +1581,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get dishesNote =>
-      'डिश हमारी अपनी रेसिपी से आती हैं, जो अभी ड्राफ़्ट हैं। खाने की बुनियादी चीज़ें USDA से आती हैं।';
+      'डिश हमारी अपनी रेसिपी से आती हैं, जो अभी ड्राफ़्ट हैं। खाने की बुनियादी चीज़ें USDA और ब्रिटेन के डेटा से आती हैं।';
 
   @override
   String get tagYours => 'आपकी';
-
-  @override
-  String get tagScanned => 'स्कैन की गई';
 
   @override
   String editNamed(String food) {
@@ -2060,7 +2061,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get backupLeavesOut => 'फ़ाइल में नहीं';
 
   @override
-  String get backupLeavesOutList => 'फ़ोटो\nAPI कुंजियाँ\nAI का इतिहास';
+  String get backupLeavesOutList => 'भोजन की फ़ोटो\nAPI कुंजियाँ\nAI का इतिहास';
 
   @override
   String get restoreIntro =>
@@ -4018,11 +4019,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get guidesNote => 'खाना, ट्रेनिंग, नींद और बहुत कुछ';
 
   @override
-  String get foodPictures => 'खाने की फ़ोटो डाउनलोड करें';
+  String get foodPictures => 'खाने की चीज़ों की फ़ोटो डाउनलोड करें';
 
   @override
   String get foodPicturesNote =>
-      'सभी डिश की फ़ोटो एक साथ GitHub से आती हैं। आप खाने की कोई और चीज़ खोलें, तो सिर्फ़ उसका नाम Wikipedia को जाता है।';
+      'सभी छोटी फ़ोटो एक साथ आती हैं, इसलिए किसी को पता नहीं चलता कि आप क्या खाते हैं। बड़ी फ़ोटो तब लोड होती है, जब आप खाने की कोई चीज़ खोलते हैं।';
 
   @override
   String pictureBy(String author, String licence) {
@@ -4034,9 +4035,345 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pictureCreditsIntro =>
-      'ये फ़ोटो Wikimedia Commons के स्वयंसेवकों की हैं। इन्हें छोटा किया गया है और कुछ को काटा गया है। लाइसेंस देखने के लिए किसी फ़ोटो पर टैप करें।';
+      'ये फ़ोटो Wikimedia Commons के वॉलंटियर से आती हैं। इन्हें छोटा किया गया है, और कुछ को किनारों से काटा गया है। किसी फ़ोटो का लाइसेंस देखने के लिए उस पर टैप करें।';
 
   @override
-  String get leavesFood =>
-      'आप जो खाने की चीज़ खोलें उसका नाम, उसकी फ़ोटो के लिए';
+  String get leavesFood => 'आप किस चीज़ की फ़ोटो खोलते हैं';
+
+  @override
+  String get foodDatabase => 'फ़ूड डेटाबेस';
+
+  @override
+  String get foodDatabaseNote => 'खाने की हर चीज़, उसके आँकड़े और उसकी फ़ोटो';
+
+  @override
+  String get allFoods => 'खाने की सभी चीज़ें';
+
+  @override
+  String foodCount(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown चीज़ें',
+      one: '$count चीज़',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodSources => 'स्रोत';
+
+  @override
+  String get foodSourcesNote =>
+      'अगर एक ही चीज़ दो स्रोतों में हो, तो खोज में उस स्रोत की चीज़ दिखती है जो सूची में ऊपर है। आपके दर्ज किए हुए भोजन वैसे ही रहते हैं।';
+
+  @override
+  String get yourFoods => 'आपकी अपनी चीज़ें';
+
+  @override
+  String get yourFoodsNote => 'हमेशा चालू, हमेशा सबसे पहले';
+
+  @override
+  String get indianDishes => 'भारतीय डिश';
+
+  @override
+  String get packagedFoods => 'पैकेट वाली चीज़ें';
+
+  @override
+  String get sourceUsdaLong => 'USDA का फ़ूड डेटा';
+
+  @override
+  String moveUp(String name) {
+    return '$name को ऊपर ले जाएँ';
+  }
+
+  @override
+  String moveDown(String name) {
+    return '$name को नीचे ले जाएँ';
+  }
+
+  @override
+  String get pictures => 'फ़ोटो';
+
+  @override
+  String get picturesAll => 'सभी फ़ोटो इस फ़ोन पर रखें';
+
+  @override
+  String picturesAllNote(String mb) {
+    return '$mb MB, Wi-Fi पर डाउनलोड करना बेहतर है। नई फ़ोटो अपने आप आ जाती हैं।';
+  }
+
+  @override
+  String picturesComing(String here, String total) {
+    return '$total में से $here आ गई हैं';
+  }
+
+  @override
+  String picturesHere(String total, String mb) {
+    return 'सभी $total आ गई हैं, $mb MB';
+  }
+
+  @override
+  String get picturesStopped =>
+      'डाउनलोड रुक गया। अपना इंटरनेट कनेक्शन देखें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get picturesLook => 'नई फ़ोटो खोजें';
+
+  @override
+  String get picturesFresh => 'नई फ़ोटो आ गई हैं';
+
+  @override
+  String get picturesSame => 'आपके पास सबसे नई फ़ोटो हैं';
+
+  @override
+  String get picturesFailed =>
+      'फ़ोटो लोड नहीं हुईं। अपना इंटरनेट कनेक्शन देखें।';
+
+  @override
+  String get picturesDelete => 'बड़ी फ़ोटो मिटाएँ';
+
+  @override
+  String get picturesDeleted => 'बड़ी फ़ोटो मिटाई गईं';
+
+  @override
+  String get nutrientsShown => 'कौन से पोषक तत्व दिखाएँ';
+
+  @override
+  String get nutrientsShownNote =>
+      'प्रोटीन, कार्ब्स और वसा के अलावा। खाने की कई चीज़ों के लिए इनमें से कुछ का डेटा नहीं है।';
+
+  @override
+  String get sugar => 'शुगर';
+
+  @override
+  String get satFat => 'संतृप्त वसा';
+
+  @override
+  String get sodium => 'सोडियम';
+
+  @override
+  String get filter => 'फ़िल्टर';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String get filterEdited => 'बदली हुई';
+
+  @override
+  String get filterHidden => 'छिपी हुई';
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़िल्टर',
+      one: '$count फ़िल्टर',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterClear => 'फ़िल्टर हटाएँ';
+
+  @override
+  String filterShow(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown चीज़ें दिखाएँ',
+      one: '$count चीज़ दिखाएँ',
+      zero: 'कोई चीज़ नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodKind => 'खाने का प्रकार';
+
+  @override
+  String get foodSource => 'स्रोत';
+
+  @override
+  String get foodOrder => 'क्रम';
+
+  @override
+  String get orderName => 'नाम';
+
+  @override
+  String get orderKcal => 'सबसे ज़्यादा कैलोरी';
+
+  @override
+  String get orderProtein => 'सबसे ज़्यादा प्रोटीन';
+
+  @override
+  String get kindFlatbread => 'रोटी और डोसा';
+
+  @override
+  String get kindBread => 'ब्रेड';
+
+  @override
+  String get kindGrain => 'चावल और अनाज';
+
+  @override
+  String get kindCurry => 'दाल और करी';
+
+  @override
+  String get kindMeat => 'मांस';
+
+  @override
+  String get kindFish => 'मछली';
+
+  @override
+  String get kindEgg => 'अंडा';
+
+  @override
+  String get kindDairy => 'दूध और दही';
+
+  @override
+  String get kindVegetable => 'सब्ज़ियाँ';
+
+  @override
+  String get kindFruit => 'फल';
+
+  @override
+  String get kindNut => 'मेवे और बीज';
+
+  @override
+  String get kindSweet => 'मिठाइयाँ';
+
+  @override
+  String get kindSnack => 'स्नैक';
+
+  @override
+  String get kindFastFood => 'फ़ास्ट फ़ूड';
+
+  @override
+  String get kindHotDrink => 'चाय और कॉफ़ी';
+
+  @override
+  String get kindDrink => 'ठंडे पेय';
+
+  @override
+  String get kindFat => 'तेल और घी';
+
+  @override
+  String get kindOther => 'अन्य';
+
+  @override
+  String get noFoodsHere => 'यहाँ कुछ नहीं है';
+
+  @override
+  String get noFoodsYours => 'जो चीज़ें आप खुद जोड़ते हैं, वे यहाँ दिखती हैं।';
+
+  @override
+  String get noFoodsEdited =>
+      'किसी चीज़ के आँकड़े, नाम या फ़ोटो बदलने के लिए उसे खोलें और “चीज़ में बदलाव करें” पर टैप करें।';
+
+  @override
+  String get noFoodsFavourites =>
+      'किसी चीज़ के तारे पर टैप करें, फिर वह यहाँ मिलेगी।';
+
+  @override
+  String get noFoodsHidden =>
+      'जो चीज़ें आप छिपाते हैं, वे हर सूची और खोज से हट जाती हैं और यहाँ रहती हैं।';
+
+  @override
+  String get noFoodsFilter =>
+      'कोई चीज़ मेल नहीं खाती। कुछ फ़िल्टर हटाकर या कोई दूसरा शब्द डालकर देखें।';
+
+  @override
+  String get noData => 'डेटा नहीं है';
+
+  @override
+  String get hideFood => 'छिपाएँ';
+
+  @override
+  String get unhideFood => 'फिर से दिखाएँ';
+
+  @override
+  String get foodHidden => 'चीज़ छिपाई गई। दर्ज किए हुए भोजन बने रहेंगे।';
+
+  @override
+  String get foodShown => 'चीज़ फिर से दिखेगी';
+
+  @override
+  String get addToMeal => 'भोजन में जोड़ें';
+
+  @override
+  String get backToOriginal => 'मूल रूप में वापस लाएँ';
+
+  @override
+  String get originalBack => 'मूल रूप वापस आ गया';
+
+  @override
+  String get similarFood => 'इससे मिलती-जुलती चीज़';
+
+  @override
+  String updateOldMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पुराने भोजन के आँकड़े अलग हैं।',
+      one: '$count पुराने भोजन के आँकड़े अलग हैं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateOldMealsYes => 'अपडेट करें';
+
+  @override
+  String oldMealsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count भोजन अपडेट हुए',
+      one: '$count भोजन अपडेट हुआ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picture => 'फ़ोटो';
+
+  @override
+  String get pictureTake => 'फ़ोटो लें';
+
+  @override
+  String get pictureChoose => 'ऐप में से चुनें';
+
+  @override
+  String get pictureNone => 'कोई फ़ोटो नहीं';
+
+  @override
+  String get pictureUsual => 'ऐप की सामान्य फ़ोटो';
+
+  @override
+  String get pictureYours => 'आपकी फ़ोटो';
+
+  @override
+  String get searchPictures => 'फ़ोटो खोजें';
+
+  @override
+  String get searchPackaged => 'पैकेट वाली चीज़ें ऑनलाइन खोजें';
+
+  @override
+  String get searchPackagedNote =>
+      'सिर्फ़ यही शब्द Open Food Facts को भेजा जाता है';
+
+  @override
+  String packagedNone(String query) {
+    return '“$query” के लिए Open Food Facts में पूरी जानकारी वाला कोई प्रोडक्ट नहीं है।';
+  }
+
+  @override
+  String get packagedBusy =>
+      'Open Food Facts पर अभी बहुत ज़्यादा खोजें हो रही हैं। एक मिनट बाद फिर कोशिश करें।';
+
+  @override
+  String get ukBody =>
+      'खाने की कई चीज़ों का डेटा McCance and Widdowson’s Composition of Foods से आता है, जिसे ब्रिटेन की सरकार ने प्रकाशित किया है। इसमें सार्वजनिक क्षेत्र की जानकारी है, जिसका लाइसेंस Open Government Licence v3.0 के तहत दिया गया है। ब्रिटेन इस ऐप का समर्थन नहीं करता। ब्रिटेन के डेटा के कार्ब्स में फ़ाइबर शामिल नहीं है, जबकि USDA के कार्ब्स में शामिल है।';
 }

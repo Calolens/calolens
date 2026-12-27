@@ -177,7 +177,8 @@ No app named "Calends" or "Calendz" was found. The reference app is almost certa
 | Source | License | Use in app | Notes |
 | - | - | - | - |
 | USDA FoodData Central | CC0 (public domain) | **Bundle** Foundation, SR Legacy and FNDDS subsets | Safest to bundle. The API needs a data.gov key; never ship a key in the app |
-| Open Food Facts (OFF) | Database ODbL 1.0, records DbCL, images CC BY-SA 3.0 | Online barcode lookup with a local cache; optional downloadable regional packs | API limits: 15 product reads/min and 10 searches/min. A custom User-Agent is required. Keep OFF data in a separate table because of share-alike |
+| Open Food Facts (OFF) | Database ODbL 1.0, records DbCL, images CC BY-SA 3.0 | Online barcode lookup and search by name after a tap, with a local cache; optional downloadable regional packs | API limits: 15 product reads/min and 10 searches/min. A custom User-Agent is required. Keep OFF data in a separate table because of share-alike |
+| UK CoFID 2021 | Open Government Licence v3.0 | **Bundle**, with the credit it asks for | About 2,600 foods. Carbs leave out fibre |
 | IFCT 2017 (ICMR-NIN) | **No open license found** | Only after written permission from NIN | 528 key Indian foods |
 | Indian Nutrient Databank (INDB) | **No license on the repo** | Only after the authors agree | 1,014 Indian recipes and 1,095 raw foods. Contact the authors |
 | CoFID (UK) | Possibly Open Government Licence v3 **[verify]** | Optional pack | Check whether the licence covers the dataset |
@@ -250,8 +251,8 @@ flowchart TB
   subgraph Direct[Called directly by the phone, no project server]
     Sarvam[Sarvam API: first suggestion]
     Others[OpenAI, Anthropic, Gemini, custom address]
-    OFF[Open Food Facts: barcode only]
-    PIC[GitHub and Wikipedia: pictures of foods]
+    OFF[Open Food Facts: barcode, or a word after a tap]
+    PIC[jsDelivr or GitHub: pictures of foods]
     Files[Public file host: models and food packs]
   end
   Input ==> Mode
@@ -555,7 +556,7 @@ Build steps:
 - Local SQLite FTS5 with prefix matching, over name plus aliases.
 - Ranking: exact alias match, then user history frequency, then the cuisine pack boost, then FTS rank.
 - Typo tolerance: trigram or fuzzy fallback **[evaluate FTS5 trigram tokenizer]**.
-- **Do not** search as you type against the Open Food Facts API. Its search limit is 10 per minute. Search locally, and call OFF only for barcode lookups, with a local cache.
+- **Do not** search as you type against the Open Food Facts API. Its search limit is 10 per minute. Search locally, and call OFF only for a barcode or after a tap on "Search packaged foods online", at most 8 times a minute.
 - Recent, favourite and "same as yesterday" meals cover most real logging.
 
 ### 7.3 Barcode flow
@@ -664,8 +665,9 @@ Crash reporting, if added at all, is opt-in and self-hostable.
 | Meal photos | App-private storage; deleted after logging by default | Only when sent to a cloud AI provider the user selected, after EXIF stripping |
 | Voice recordings | Deleted after transcription | Only when sent to the chosen speech provider |
 | API keys | Keychain or Keystore | Only to that provider's own endpoint |
-| Pictures of dishes | On the device | Downloaded all at once from this repository, so the host does not learn which dish is needed. For other foods that the user opens, only the name of the food goes to Wikipedia, and not even that while no AI provider is set up. One switch in Settings turns both off |
-| Barcode numbers | On the device | Sent to Open Food Facts for lookup (disclosed in onboarding; can be turned off) |
+| Pictures of foods | On the device | Small versions of all pictures are downloaded in one file from this repository, through jsDelivr or GitHub, so the host does not learn which one is needed. A large one is loaded when the user opens a food, which tells the host its picture. That does not happen while no AI provider is set up. With "Keep all pictures on this phone" every large one comes at once. One switch turns all of it off. Names of foods are never sent |
+| Pictures the user chose for a food | Encrypted SQLite on the device | Only in the encrypted backup file |
+| Barcode numbers and searches for packaged food | On the device | Sent to Open Food Facts: a barcode for its lookup, a word only after a tap on the search button (one switch turns both off) |
 | Health data | HealthKit or Health Connect | Not sent to us; synced on the device only |
 
 ### 11.2 Consent and transparency

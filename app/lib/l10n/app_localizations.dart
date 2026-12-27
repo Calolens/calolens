@@ -329,6 +329,12 @@ abstract class AppLocalizations {
   /// **'USDA'**
   String get sourceUsda;
 
+  /// No description provided for @sourceUk.
+  ///
+  /// In en, this message translates to:
+  /// **'UK food data'**
+  String get sourceUk;
+
   /// No description provided for @sourceRecipe.
   ///
   /// In en, this message translates to:
@@ -1622,13 +1628,13 @@ abstract class AppLocalizations {
   /// No description provided for @barcodeLookup.
   ///
   /// In en, this message translates to:
-  /// **'Look up barcodes online'**
+  /// **'Look up packaged foods online'**
   String get barcodeLookup;
 
   /// No description provided for @barcodeLookupNote.
   ///
   /// In en, this message translates to:
-  /// **'Sends the barcode number to Open Food Facts'**
+  /// **'Sends the barcode number, or the word you search for, to Open Food Facts'**
   String get barcodeLookupNote;
 
   /// No description provided for @dataTitle.
@@ -1736,7 +1742,7 @@ abstract class AppLocalizations {
   /// No description provided for @usdaBody.
   ///
   /// In en, this message translates to:
-  /// **'Basic foods come from the U.S. Department of Agriculture. This data is in the public domain (CC0). USDA does not endorse this app.'**
+  /// **'Many basic foods come from the U.S. Department of Agriculture. This data is in the public domain (CC0). USDA does not endorse this app.'**
   String get usdaBody;
 
   /// No description provided for @recipesTitle.
@@ -1748,13 +1754,13 @@ abstract class AppLocalizations {
   /// No description provided for @recipesBody.
   ///
   /// In en, this message translates to:
-  /// **'Indian dishes are calculated from our own recipes and USDA ingredients. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.'**
+  /// **'Indian dishes are calculated from our own recipes and ingredients of the USDA and UK data. They are first drafts that nobody has checked by weighing yet. Your cooking may differ a lot, above all in oil.'**
   String get recipesBody;
 
   /// No description provided for @offBody.
   ///
   /// In en, this message translates to:
-  /// **'Scanned products come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.'**
+  /// **'Packaged foods come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.'**
   String get offBody;
 
   /// No description provided for @rangesTitle.
@@ -2618,7 +2624,7 @@ abstract class AppLocalizations {
   /// No description provided for @dishesNote.
   ///
   /// In en, this message translates to:
-  /// **'Dishes come from our own recipes, which are still drafts. Basic foods come from USDA.'**
+  /// **'Dishes come from our own recipes, which are still drafts. Basic foods come from the USDA and the UK.'**
   String get dishesNote;
 
   /// No description provided for @tagYours.
@@ -2626,12 +2632,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yours'**
   String get tagYours;
-
-  /// No description provided for @tagScanned.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanned'**
-  String get tagScanned;
 
   /// No description provided for @editNamed.
   ///
@@ -3320,7 +3320,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupLeavesOutList.
   ///
   /// In en, this message translates to:
-  /// **'Photos\nAPI keys\nAI history'**
+  /// **'Meal photos\nAPI keys\nAI history'**
   String get backupLeavesOutList;
 
   /// No description provided for @restoreIntro.
@@ -6332,13 +6332,13 @@ abstract class AppLocalizations {
   /// No description provided for @foodPictures.
   ///
   /// In en, this message translates to:
-  /// **'Download food photos'**
+  /// **'Download food pictures'**
   String get foodPictures;
 
   /// No description provided for @foodPicturesNote.
   ///
   /// In en, this message translates to:
-  /// **'All dishes together from GitHub. For another food that you open, only its name goes to Wikipedia.'**
+  /// **'The small ones come together, so nobody learns what you eat. The large one loads when you open a food.'**
   String get foodPicturesNote;
 
   /// No description provided for @pictureBy.
@@ -6356,14 +6356,560 @@ abstract class AppLocalizations {
   /// No description provided for @pictureCreditsIntro.
   ///
   /// In en, this message translates to:
-  /// **'The photos come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.'**
+  /// **'The pictures come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.'**
   String get pictureCreditsIntro;
 
   /// No description provided for @leavesFood.
   ///
   /// In en, this message translates to:
-  /// **'The name of a food you open, for its photo'**
+  /// **'Which picture of a food you open'**
   String get leavesFood;
+
+  /// No description provided for @foodDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Food database'**
+  String get foodDatabase;
+
+  /// No description provided for @foodDatabaseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every food, its numbers and its picture'**
+  String get foodDatabaseNote;
+
+  /// No description provided for @allFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'All foods'**
+  String get allFoods;
+
+  /// No description provided for @foodCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food} other{{shown} foods}}'**
+  String foodCount(int count, String shown);
+
+  /// No description provided for @foodSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get foodSources;
+
+  /// No description provided for @foodSourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When two sources have the same food, the search shows the one that stands higher. Meals you logged stay as they are.'**
+  String get foodSourcesNote;
+
+  /// No description provided for @yourFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Your foods'**
+  String get yourFoods;
+
+  /// No description provided for @yourFoodsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on, always first'**
+  String get yourFoodsNote;
+
+  /// No description provided for @indianDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian dishes'**
+  String get indianDishes;
+
+  /// No description provided for @packagedFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Packaged foods'**
+  String get packagedFoods;
+
+  /// No description provided for @sourceUsdaLong.
+  ///
+  /// In en, this message translates to:
+  /// **'USDA food data'**
+  String get sourceUsdaLong;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String moveUp(String name);
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String moveDown(String name);
+
+  /// No description provided for @pictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get pictures;
+
+  /// No description provided for @picturesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep all pictures on this phone'**
+  String get picturesAll;
+
+  /// No description provided for @picturesAllNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB, best over Wi-Fi. New ones follow by themselves.'**
+  String picturesAllNote(String mb);
+
+  /// No description provided for @picturesComing.
+  ///
+  /// In en, this message translates to:
+  /// **'{here} of {total} are here'**
+  String picturesComing(String here, String total);
+
+  /// No description provided for @picturesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'All {total} are here, {mb} MB'**
+  String picturesHere(String total, String mb);
+
+  /// No description provided for @picturesStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'It stopped. Check your connection, then try again.'**
+  String get picturesStopped;
+
+  /// No description provided for @picturesLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for new pictures'**
+  String get picturesLook;
+
+  /// No description provided for @picturesFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'New pictures are here'**
+  String get picturesFresh;
+
+  /// No description provided for @picturesSame.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the newest pictures'**
+  String get picturesSame;
+
+  /// No description provided for @picturesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pictures did not load. Check your connection.'**
+  String get picturesFailed;
+
+  /// No description provided for @picturesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete large pictures'**
+  String get picturesDelete;
+
+  /// No description provided for @picturesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Large pictures deleted'**
+  String get picturesDeleted;
+
+  /// No description provided for @nutrientsShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrients to show'**
+  String get nutrientsShown;
+
+  /// No description provided for @nutrientsShownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Besides protein, carbs and fat. Many foods have no data for some of these.'**
+  String get nutrientsShownNote;
+
+  /// No description provided for @sugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get sugar;
+
+  /// No description provided for @satFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturated fat'**
+  String get satFat;
+
+  /// No description provided for @sodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium'**
+  String get sodium;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get filterEdited;
+
+  /// No description provided for @filterHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get filterHidden;
+
+  /// No description provided for @filtersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 filter} other{{count} filters}}'**
+  String filtersOn(int count);
+
+  /// No description provided for @filterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get filterClear;
+
+  /// No description provided for @filterShow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No foods} =1{Show 1 food} other{Show {shown} foods}}'**
+  String filterShow(int count, String shown);
+
+  /// No description provided for @foodKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of food'**
+  String get foodKind;
+
+  /// No description provided for @foodSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get foodSource;
+
+  /// No description provided for @foodOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get foodOrder;
+
+  /// No description provided for @orderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get orderName;
+
+  /// No description provided for @orderKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Most calories'**
+  String get orderKcal;
+
+  /// No description provided for @orderProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Most protein'**
+  String get orderProtein;
+
+  /// No description provided for @kindFlatbread.
+  ///
+  /// In en, this message translates to:
+  /// **'Roti and dosa'**
+  String get kindFlatbread;
+
+  /// No description provided for @kindBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get kindBread;
+
+  /// No description provided for @kindGrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice and grains'**
+  String get kindGrain;
+
+  /// No description provided for @kindCurry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dal and curry'**
+  String get kindCurry;
+
+  /// No description provided for @kindMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat'**
+  String get kindMeat;
+
+  /// No description provided for @kindFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get kindFish;
+
+  /// No description provided for @kindEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg'**
+  String get kindEgg;
+
+  /// No description provided for @kindDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk and curd'**
+  String get kindDairy;
+
+  /// No description provided for @kindVegetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get kindVegetable;
+
+  /// No description provided for @kindFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit'**
+  String get kindFruit;
+
+  /// No description provided for @kindNut.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuts and seeds'**
+  String get kindNut;
+
+  /// No description provided for @kindSweet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweets'**
+  String get kindSweet;
+
+  /// No description provided for @kindSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get kindSnack;
+
+  /// No description provided for @kindFastFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast food'**
+  String get kindFastFood;
+
+  /// No description provided for @kindHotDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea and coffee'**
+  String get kindHotDrink;
+
+  /// No description provided for @kindDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold drinks'**
+  String get kindDrink;
+
+  /// No description provided for @kindFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil and ghee'**
+  String get kindFat;
+
+  /// No description provided for @kindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kindOther;
+
+  /// No description provided for @noFoodsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get noFoodsHere;
+
+  /// No description provided for @noFoodsYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Foods you add yourself stand here.'**
+  String get noFoodsYours;
+
+  /// No description provided for @noFoodsEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Open any food and tap Edit to change its numbers, name or picture.'**
+  String get noFoodsEdited;
+
+  /// No description provided for @noFoodsFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the star of a food to find it here.'**
+  String get noFoodsFavourites;
+
+  /// No description provided for @noFoodsHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Foods you hide leave every list and search, and wait here.'**
+  String get noFoodsHidden;
+
+  /// No description provided for @noFoodsFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No food fits. Try fewer filters or another word.'**
+  String get noFoodsFilter;
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get noData;
+
+  /// No description provided for @hideFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hideFood;
+
+  /// No description provided for @unhideFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get unhideFood;
+
+  /// No description provided for @foodHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. Logged meals stay.'**
+  String get foodHidden;
+
+  /// No description provided for @foodShown.
+  ///
+  /// In en, this message translates to:
+  /// **'The food is back'**
+  String get foodShown;
+
+  /// No description provided for @addToMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to a meal'**
+  String get addToMeal;
+
+  /// No description provided for @backToOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the original'**
+  String get backToOriginal;
+
+  /// No description provided for @originalBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The original is back'**
+  String get originalBack;
+
+  /// No description provided for @similarFood.
+  ///
+  /// In en, this message translates to:
+  /// **'A similar food'**
+  String get similarFood;
+
+  /// No description provided for @updateOldMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 old meal has other numbers.} other{{count} old meals have other numbers.}}'**
+  String updateOldMeals(int count);
+
+  /// No description provided for @updateOldMealsYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateOldMealsYes;
+
+  /// No description provided for @oldMealsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal updated} other{{count} meals updated}}'**
+  String oldMealsUpdated(int count);
+
+  /// No description provided for @picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get picture;
+
+  /// No description provided for @pictureTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get pictureTake;
+
+  /// No description provided for @pictureChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the app'**
+  String get pictureChoose;
+
+  /// No description provided for @pictureNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No picture'**
+  String get pictureNone;
+
+  /// No description provided for @pictureUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual picture'**
+  String get pictureUsual;
+
+  /// No description provided for @pictureYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get pictureYours;
+
+  /// No description provided for @searchPictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pictures'**
+  String get searchPictures;
+
+  /// No description provided for @searchPackaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Search packaged foods online'**
+  String get searchPackaged;
+
+  /// No description provided for @searchPackagedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends only this word to Open Food Facts'**
+  String get searchPackagedNote;
+
+  /// No description provided for @packagedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts has no complete product for “{query}”.'**
+  String packagedNone(String query);
+
+  /// No description provided for @packagedBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts gets too many searches now. Try again in a minute.'**
+  String get packagedBusy;
+
+  /// No description provided for @ukBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it.'**
+  String get ukBody;
 }
 
 class _AppLocalizationsDelegate

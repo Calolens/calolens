@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +17,7 @@ import '../../widgets/whole_words.dart';
 import '../workout/workout_rows.dart';
 import 'draft.dart';
 import '../../widgets/grow.dart';
+import '../food/portion_sheet.dart';
 import '../pictures/food_sign.dart';
 
 /// The ways to log a meal. Names are also route names.
@@ -281,6 +283,22 @@ Future<void> startLog(
   );
   if (items == null || items.isEmpty || !context.mounted) return;
   await _saveNow(context, ref, slot, items);
+}
+
+/// Asks how much of [food] was eaten and logs it to today, with undo.
+Future<void> logFood(BuildContext context, WidgetRef ref, Food food) async {
+  final l = context.l, slot = MealSlot.at(DateTime.now());
+  final r = await showPortionSheet(
+    context,
+    food,
+    action: l.addTo(l.slot(slot).toLowerCase()),
+    saves: true,
+  );
+  if (r == null || !context.mounted) return;
+  ref.read(selectedDayProvider.notifier).today();
+  await _saveNow(context, ref, slot, [
+    DraftItem.pick(food, r.$1, Origin.search, fat: r.$2),
+  ]);
 }
 
 Future<void> _saveNow(

@@ -180,6 +180,9 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'ब्रिटेन दा खाने दा डेटा';
+
+  @override
   String get sourceRecipe => 'साढ़ी रेसिपी, इक अंदाजा';
 
   @override
@@ -966,11 +969,11 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get keepPhotosNote => 'सिर्फ इस फोनै पर। तुस हर फोटो मटाई सकदे ओ।';
 
   @override
-  String get barcodeLookup => 'बारकोड आनलाइन तुप्पो';
+  String get barcodeLookup => 'पैकेट आह्‌ली चीजां आनलाइन तुप्पो';
 
   @override
   String get barcodeLookupNote =>
-      'बारकोड दा नंबर Open Food Facts गी भेजेआ जंदा ऐ';
+      'बारकोड दा नंबर, जां ओह शब्द जेह्‌ड़ा तुस तुप्पदे ओ, Open Food Facts गी भेजेआ जंदा ऐ';
 
   @override
   String get dataTitle => 'डेटा';
@@ -1035,18 +1038,18 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get usdaBody =>
-      'बुनियादी चीजां अमरीका दे खेतीबाड़ी विभाग (USDA) थमां औंदियां न। एह डेटा पब्लिक डोमेन (CC0) च ऐ। USDA इस ऐप दी सफारश नेईं करदा।';
+      'मतियां बुनियादी चीजां अमरीका दे खेतीबाड़ी विभाग (USDA) थमां औंदियां न। एह डेटा पब्लिक डोमेन (CC0) च ऐ। USDA इस ऐप दी सफारश नेईं करदा।';
 
   @override
   String get recipesTitle => 'CaloLens दियां रेसिपियां';
 
   @override
   String get recipesBody =>
-      'भारती पकवानें दा स्हाब साढ़ियें अपनियें रेसिपियें ते USDA दी सामग्री थमां लाया जंदा ऐ। एह पैह्‌ले मसौदे न, जिनेंगी अजें कुसै ने तोलियै नेईं जांचेआ। तुंदा बनाने दा तरीका मता बक्खरा होई सकदा ऐ, सभनें कोला मता तेलै च।';
+      'भारती पकवानें दा स्हाब साढ़ियें अपनियें रेसिपियें, ते USDA ते ब्रिटेन दे डेटा दी सामग्री थमां लाया जंदा ऐ। एह पैह्‌ले मसौदे न, जिनेंगी अजें कुसै ने तोलियै नेईं जांचेआ। तुंदा बनाने दा तरीका मता बक्खरा होई सकदा ऐ, सभनें कोला मता तेलै च।';
 
   @override
   String get offBody =>
-      'स्कैन कीती दियां चीजां Open Food Facts ते उसदे वालंटियरें थमां औंदियां न, ओपन डेटाबेस लाइसेंस (ODbL) दे तैह्‌त। उनेंगी दूइयें चीजें थमां बक्खरा रक्खेआ जंदा ऐ।';
+      'पैकेट आह्‌ली चीजां Open Food Facts ते उसदे वालंटियरें थमां औंदियां न, ओपन डेटाबेस लाइसेंस (ODbL) दे तैह्‌त। उनेंगी दूइयें चीजें थमां बक्खरा रक्खेआ जंदा ऐ।';
 
   @override
   String get rangesTitle => 'कैलोरी रेंज बारै';
@@ -1575,13 +1578,10 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get dishesNote =>
-      'पकवान साढ़ियें अपनियें रेसिपियें थमां औंदे न, जेह्‌ड़ियां अजें मसौदा न। बुनियादी चीजां USDA थमां औंदियां न।';
+      'पकवान साढ़ियें अपनियें रेसिपियें थमां औंदे न, जेह्‌ड़ियां अजें मसौदा न। बुनियादी चीजां USDA ते ब्रिटेन थमां औंदियां न।';
 
   @override
   String get tagYours => 'तुंदी';
-
-  @override
-  String get tagScanned => 'स्कैन कीती दी';
 
   @override
   String editNamed(String food) {
@@ -2057,7 +2057,8 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get backupLeavesOut => 'फाइल च नेईं';
 
   @override
-  String get backupLeavesOutList => 'फोटो\nAPI कुंजियां\nAI हिस्ट्री';
+  String get backupLeavesOutList =>
+      'खाने दियां फोटो\nAPI कुंजियां\nAI हिस्ट्री';
 
   @override
   String get restoreIntro =>
@@ -4018,11 +4019,11 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get guidesNote => 'खाना-पीना, ट्रेनिंग, नींदर ते होर मता किश';
 
   @override
-  String get foodPictures => 'खाने दियें चीजें दियां फोटो डाउनलोड करो';
+  String get foodPictures => 'चीजें दियां फोटो डाउनलोड करो';
 
   @override
   String get foodPicturesNote =>
-      'सारे पकवानें दियां फोटो GitHub थमां इक्कै बारी औंदियां न। तुस खाने दी कोई होर चीज खोह्‌लो तां सिर्फ उसदा नां Wikipedia गी जंदा ऐ।';
+      'निक्कियां फोटो किट्ठियां औंदियां न, इस करी कुसै गी पता नेईं लगदा जे तुस केह खंदे ओ। जिसलै तुस कोई चीज खोह्‌लदे ओ, उसलै बड्डी फोटो लोड होंदी ऐ।';
 
   @override
   String pictureBy(String author, String licence) {
@@ -4034,9 +4035,345 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get pictureCreditsIntro =>
-      'एह् फोटो Wikimedia Commons दे स्वयंसेवकें दियां न। इनेंगी निक्का कीता गेदा ऐ ते किश गी कट्टेआ गेदा ऐ। लाइसेंस दिक्खने आस्तै इक पर टैप करो।';
+      'एह फोटो Wikimedia Commons दे वालंटियरें थमां औंदियां न। इनेंगी निक्का कीता गेदा ऐ, ते किश फोटो कट्टी दियां न। लाइसेंस दिक्खने आस्तै कुसै फोटो पर टैप करो।';
 
   @override
-  String get leavesFood =>
-      'तुस खाने दी जेह्‌ड़ी चीज खोह्‌लो उसदा नां, उसदी फोटो आस्तै';
+  String get leavesFood => 'तुस कुस चीजा दी फोटो खोह्‌लदे ओ';
+
+  @override
+  String get foodDatabase => 'खाने दा डेटाबेस';
+
+  @override
+  String get foodDatabaseNote => 'हर चीज, उसदे नंबर ते उसदी फोटो';
+
+  @override
+  String get allFoods => 'सब चीजां';
+
+  @override
+  String foodCount(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown चीजां',
+      one: '$count चीज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodSources => 'सरोत';
+
+  @override
+  String get foodSourcesNote =>
+      'जेकर दो सरोतें च इक्कै चीज होऐ, तां तुप्पने पर उस सरोत दी चीज दस्सी जंदी ऐ जेह्‌ड़ा लिस्ट च उप्पर ऐ। तुंदे दर्ज कीते दे खाने जियां न तियां गै रौंह्‌दे न।';
+
+  @override
+  String get yourFoods => 'तुंदियां चीजां';
+
+  @override
+  String get yourFoodsNote => 'म्हेशा चालू, म्हेशा पैह्‌लें';
+
+  @override
+  String get indianDishes => 'भारती पकवान';
+
+  @override
+  String get packagedFoods => 'पैकेट आह्‌ली चीजां';
+
+  @override
+  String get sourceUsdaLong => 'USDA दा खाने दा डेटा';
+
+  @override
+  String moveUp(String name) {
+    return '$name: उप्पर करो';
+  }
+
+  @override
+  String moveDown(String name) {
+    return '$name: थल्लै करो';
+  }
+
+  @override
+  String get pictures => 'फोटो';
+
+  @override
+  String get picturesAll => 'सब फोटो इस फोनै पर रक्खो';
+
+  @override
+  String picturesAllNote(String mb) {
+    return '$mb MB, Wi-Fi पर सभनें कोला खरा। नमियां फोटो अपने आप औंदियां रौंह्‌दियां न।';
+  }
+
+  @override
+  String picturesComing(String here, String total) {
+    return '$total चा $here आई गेइयां';
+  }
+
+  @override
+  String picturesHere(String total, String mb) {
+    return 'सब $total आई गेइयां, $mb MB';
+  }
+
+  @override
+  String get picturesStopped =>
+      'डाउनलोड रुकी गेआ। अपना इंटरनेट जांचो, फ्ही परतियै कोशश करो।';
+
+  @override
+  String get picturesLook => 'नमियां फोटो तुप्पो';
+
+  @override
+  String get picturesFresh => 'नमियां फोटो आई गेइयां';
+
+  @override
+  String get picturesSame => 'तुंदे कोल सभनें कोला नमियां फोटो न';
+
+  @override
+  String get picturesFailed => 'फोटो लोड नेईं होइयां। अपना इंटरनेट जांचो।';
+
+  @override
+  String get picturesDelete => 'बड्डियां फोटो मटाओ';
+
+  @override
+  String get picturesDeleted => 'बड्डियां फोटो मटाई दित्तियां';
+
+  @override
+  String get nutrientsShown => 'दस्सने आह्‌ले पोशक तत्व';
+
+  @override
+  String get nutrientsShownNote =>
+      'प्रोटीन, कार्ब्स ते वसा दे अलावा। मतियें चीजें आस्तै इंदे चा किश दा डेटा नेईं ऐ।';
+
+  @override
+  String get sugar => 'खंड';
+
+  @override
+  String get satFat => 'संतृप्त वसा';
+
+  @override
+  String get sodium => 'सोडियम';
+
+  @override
+  String get filter => 'फिल्टर';
+
+  @override
+  String get filterAll => 'सब';
+
+  @override
+  String get filterEdited => 'सुधारी दियां';
+
+  @override
+  String get filterHidden => 'लुकाई दियां';
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फिल्टर',
+      one: '$count फिल्टर',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterClear => 'फिल्टर हटाओ';
+
+  @override
+  String filterShow(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown चीजां दस्सो',
+      one: '$count चीज दस्सो',
+      zero: 'कोई चीज नेईं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodKind => 'चीजा दी किस्म';
+
+  @override
+  String get foodSource => 'सरोत';
+
+  @override
+  String get foodOrder => 'तरतीब';
+
+  @override
+  String get orderName => 'नां';
+
+  @override
+  String get orderKcal => 'सभनें कोला मती कैलोरी';
+
+  @override
+  String get orderProtein => 'सभनें कोला मता प्रोटीन';
+
+  @override
+  String get kindFlatbread => 'रुट्टी ते डोसा';
+
+  @override
+  String get kindBread => 'ब्रेड';
+
+  @override
+  String get kindGrain => 'चौल ते अनाज';
+
+  @override
+  String get kindCurry => 'दाल ते करी';
+
+  @override
+  String get kindMeat => 'मास';
+
+  @override
+  String get kindFish => 'मच्छी';
+
+  @override
+  String get kindEgg => 'अंडा';
+
+  @override
+  String get kindDairy => 'दुद्ध ते देहीं';
+
+  @override
+  String get kindVegetable => 'सब्जियां';
+
+  @override
+  String get kindFruit => 'फल';
+
+  @override
+  String get kindNut => 'मेवे ते बीज';
+
+  @override
+  String get kindSweet => 'मठेआई';
+
+  @override
+  String get kindSnack => 'स्नैक्स';
+
+  @override
+  String get kindFastFood => 'फास्ट फूड';
+
+  @override
+  String get kindHotDrink => 'चाह् ते काफी';
+
+  @override
+  String get kindDrink => 'ठंडे पेय';
+
+  @override
+  String get kindFat => 'तेल ते घ्यो';
+
+  @override
+  String get kindOther => 'होर';
+
+  @override
+  String get noFoodsHere => 'इत्थै किश नेईं ऐ';
+
+  @override
+  String get noFoodsYours =>
+      'जेह्‌ड़ियां चीजां तुस आपूं जोड़दे ओ, ओह इत्थै रौंह्‌दियां न।';
+
+  @override
+  String get noFoodsEdited =>
+      'कोई बी चीज खोह्‌लो, ते उसदे नंबर, नां जां फोटो बदलने आस्तै “चीज सुधारो” पर टैप करो।';
+
+  @override
+  String get noFoodsFavourites =>
+      'कुसै चीजा दे तारे पर टैप करो, फ्ही ओह इत्थै लब्भग।';
+
+  @override
+  String get noFoodsHidden =>
+      'जेह्‌ड़ियां चीजां तुस लुकांदे ओ, ओह हर लिस्ट ते तुप्पने थमां हटी जंदियां न, ते इत्थै रौंह्‌दियां न।';
+
+  @override
+  String get noFoodsFilter =>
+      'कोई चीज मेल नेईं खंदी। घट्ट फिल्टर जां कोई होर शब्द अजमाओ।';
+
+  @override
+  String get noData => 'डेटा नेईं';
+
+  @override
+  String get hideFood => 'लुकाओ';
+
+  @override
+  String get unhideFood => 'परतियै दस्सो';
+
+  @override
+  String get foodHidden => 'लुकाई दित्ती। दर्ज कीते दे खाने रौंह्‌दे न।';
+
+  @override
+  String get foodShown => 'चीज वापस आई गेई';
+
+  @override
+  String get addToMeal => 'खाने च जोड़ो';
+
+  @override
+  String get backToOriginal => 'असली रूप वापस लैओ';
+
+  @override
+  String get originalBack => 'असली रूप वापस आई गेआ';
+
+  @override
+  String get similarFood => 'इस्सै जनेही होर चीज';
+
+  @override
+  String updateOldMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पुराने खानें च बक्खरे नंबर न।',
+      one: '$count पुराने खाने च बक्खरे नंबर न।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateOldMealsYes => 'अपडेट करो';
+
+  @override
+  String oldMealsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खाने अपडेट होए',
+      one: '$count खाना अपडेट होआ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picture => 'फोटो';
+
+  @override
+  String get pictureTake => 'फोटो लैओ';
+
+  @override
+  String get pictureChoose => 'ऐप थमां चुनो';
+
+  @override
+  String get pictureNone => 'कोई फोटो नेईं';
+
+  @override
+  String get pictureUsual => 'आम फोटो';
+
+  @override
+  String get pictureYours => 'तुंदी फोटो';
+
+  @override
+  String get searchPictures => 'फोटो तुप्पो';
+
+  @override
+  String get searchPackaged => 'पैकेट आह्‌ली चीजां आनलाइन तुप्पो';
+
+  @override
+  String get searchPackagedNote =>
+      'सिर्फ एह शब्द Open Food Facts गी भेजेआ जंदा ऐ';
+
+  @override
+  String packagedNone(String query) {
+    return 'Open Food Facts च “$query” आस्तै पूरी जानकारी आह्‌ली कोई चीज नेईं ऐ।';
+  }
+
+  @override
+  String get packagedBusy =>
+      'Open Food Facts पर इसलै बड़े मते लोक तुप्पा दे न। इक मिंट बाद परतियै कोशश करो।';
+
+  @override
+  String get ukBody =>
+      'मतियां चीजां McCance and Widdowson’s Composition of Foods थमां औंदियां न, जिसी ब्रिटेन दी सरकार ने छापेआ ऐ। इस च सार्वजनिक खेत्तर दी जानकारी ऐ, जिसदा लाइसेंस Open Government Licence v3.0 दे तैह्‌त दित्ता गेदा ऐ। ब्रिटेन इस ऐप दी सफारश नेईं करदा। इसदे कार्ब्स च फाइबर शामल नेईं ऐ, USDA दे कार्ब्स च शामल ऐ।';
 }

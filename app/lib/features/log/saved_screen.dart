@@ -257,6 +257,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                           ? null
                           : (goal.protein, goal.carbs, goal.fat),
                     ),
+                    ExtrasLine(total),
                     if (meal != null) _DayLeft(meal.row.loggedAt),
                   ],
                   if (meal != null) ..._words(context),

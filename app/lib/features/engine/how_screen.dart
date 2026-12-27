@@ -202,8 +202,8 @@ class _HowScreenState extends ConsumerState<HowScreen> {
                 AppIcons.bowl,
                 l.jobIs(
                   l.leavesFood,
-                  ref.watch(namesToWikipediaProvider).value ?? false
-                      ? 'Wikipedia'
+                  ref.watch(singlePicturesProvider).value ?? false
+                      ? 'jsDelivr'
                       : l.leavesNobody,
                 ),
               ),

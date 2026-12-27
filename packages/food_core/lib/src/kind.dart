@@ -40,6 +40,7 @@ enum FoodKind {
 /// "with sugar", "in oil" and brackets do not change what a food is.
 final _aside = RegExp(
   r'\([^)]*\)|\b(with(out)?|made (with|from)|in|no|added|free of) (added )?'
+  r'(?:unsalted |salted |rapeseed |corn |sunflower |vegetable |blended |olive )?'
   r'(sugar|oil|ghee|salt|fat|butter|milk|water|syrup|juice)\b',
 );
 
@@ -212,4 +213,57 @@ kefir|cottage|khoa|mozzarella|cheddar'''),
 butter|margarine|margarine-like|shortening|lard|oil|fat|mayonnaise|dressing|
 ghee|vanaspati|tallow|drippings'''),
   ),
+  // Names from the UK list that nothing above knows.
+  (
+    FoodKind.vegetable,
+    _any('''
+aubergine|courgette|swede|marrow|cho cho|kohl rabi|rocket|raddiccio|gherkin|
+pak choi|beansprout|beetroot|sweetcorn|tannia|laverbread|callaloo|mchicha|
+piccalilli|ratatouille|tinda|tori|lotus tuber|saag|bele|chervil|dill|sage(?! valley)|
+thyme|rosemary|tarragon|marjoram|mixed herb|tabouleh'''),
+  ),
+  (
+    FoodKind.fish,
+    _any('''
+coley|dab|hake|hoki|plaice|turbot|skate|whiting|sprat|kipper|bloater|monkfish|
+mullet|pangasius|ling|bream|scampi|cuttlefish|cockle|whelk|winkle|langoustine|
+caviare|taramasalata|shark|john dory|katla|boal|ayr|bacha|chital|kalabasu|
+khatiyu|bouillabaisse|kedgeree'''),
+  ),
+  (
+    FoodKind.fruit,
+    _any('''
+[a-z]+currant|damson|greengage|sultana|medlar|pomelo|ortanique|feijoa|babaco|
+mangosteen|ackee|peel|matoki'''),
+  ),
+  (
+    FoodKind.sweet,
+    _any('''
+trifle|toffee|sweet|treacle|icing|meringue|macaroon|marzipan|nougat|flapjack|
+gingerbread|shortbread|tiramisu|liquorice allsort|malteser|mars bar|milky way|
+bounty bar|topic|smartie-type|peppermint|truffle|blancmange|knickerbocker glory|
+jellabi|gajjeralla|pinni|sevyian|jamen|mincemeat|glucose liquid|gelatine'''),
+  ),
+  (
+    FoodKind.meat,
+    _any('''
+haggis|kidney|heart|tripe|oxtail|brawn|saveloy|suet|goulash|toad in the hole|
+hotpot|coq au vin|moussaka|pastichio'''),
+  ),
+  (
+    FoodKind.drink,
+    _any(
+      'lager|shandy|stout|sherry|port|vermouth|spirit|lucozade|ovaltine|complan',
+    ),
+  ),
+  (FoodKind.bread, _any('crumpet|bannock|oatcake|minibread|welsh rarebit')),
+  (FoodKind.curry, _any('dahl|gram|khadhi|houmous|guacamole|pesto|tzatziki')),
+  (
+    FoodKind.snack,
+    _any('papadum|bombay mix|twiglet|chevda|pasty|quiche|pot savourie'),
+  ),
+  (FoodKind.grain, _any('risotto|lasagne|sago|wheatgerm|coo-coo')),
+  (FoodKind.nut, _any('tigernut')),
+  (FoodKind.fat, _any('butteroil')),
+  (FoodKind.fastFood, _any('vegeburger')),
 ];

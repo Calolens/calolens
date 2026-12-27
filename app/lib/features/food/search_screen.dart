@@ -6,6 +6,7 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/foods.dart';
 import '../../core/icons.dart';
@@ -15,9 +16,11 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../log/draft.dart';
 import '../pictures/food_sign.dart';
+import 'barcode.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
 import '../../widgets/pill_label.dart';
@@ -27,19 +30,9 @@ import '../../widgets/whole_words.dart';
 final _resultsProvider = FutureProvider.autoDispose
     .family<List<FoodMatch>, String>((ref, q) async {
       ref.watch(ownFoodsChangedProvider);
-      final list = await ref
+      return ref
           .watch(foodsProvider)
           .search(q, cuisines: ref.watch(settingsProvider).cuisines);
-      String name(FoodMatch m) => m.food.title.toLowerCase();
-      final dishes = {
-        for (final m in list)
-          if (m.food.source == FoodSource.recipe) name(m),
-      };
-      // The same dish twice would be a choice between two unknown numbers.
-      return [
-        for (final m in list)
-          if (m.food.source != FoodSource.usda || !dishes.contains(name(m))) m,
-      ];
     });
 
 /// Favourites and recent foods, each with the amount used last time.
@@ -134,6 +127,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   /// list does not flicker while someone types.
   ({String query, List<FoodMatch> list})? _shown;
 
+  /// Packaged foods that were searched for online. The word is [_onlineFor].
+  Future<void>? _asking;
+  String? _onlineFor;
+  List<OffProductRow> _online = const [];
+  LookupProblem? _onlineProblem;
+
   /// The chosen foods while the tray is open. A food that is taken out keeps
   /// its row until the tray closes, so that it can go back in.
   List<DraftItem>? _tray;
@@ -177,6 +176,42 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     _focus.requestFocus();
   }
 
+  /// Asks Open Food Facts for this word. Only a tap does it, never typing.
+  Future<void> _askOnline(String query) async {
+    _focus.unfocus();
+    setState(() {
+      _onlineFor = query;
+      _online = const [];
+      _onlineProblem = null;
+    });
+    var found = const <OffProductRow>[];
+    LookupProblem? problem;
+    final asking = _asking = () async {
+      try {
+        found = await ref.read(productLookupProvider).search(query);
+      } on LookupException catch (e) {
+        problem = e.problem;
+      } on Object {
+        problem = LookupProblem.unavailable;
+      }
+    }();
+    await asking;
+    if (!mounted || _asking != asking) return;
+    if (problem != null) Feel.stop();
+    setState(() {
+      _asking = null;
+      _online = found;
+      _onlineProblem = problem;
+    });
+  }
+
+  /// A product stays on the phone once it is used, so that it is there again
+  /// without a search.
+  Future<void> _keep(Food f) async {
+    final row = _online.where((r) => 'off:${r.barcode}' == f.id).firstOrNull;
+    if (row != null) await ref.read(foodsProvider).saveProduct(row);
+  }
+
   /// Adds with the usual amount, or takes the food out again.
   void _toggle(Food f, Portion p, FatLevel? fat) {
     _chosen.containsKey(f.id) ? Feel.takeOut() : Feel.add();
@@ -184,6 +219,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     setState(() {
       if (had == null) {
         _chosen[f.id] = DraftItem.pick(f, p, Origin.search, fat: fat);
+        unawaited(_keep(f));
       } else {
         _chosen.remove(f.id);
       }
@@ -200,7 +236,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   Future<void> _open(Food f, [Portion? p, FatLevel? fat]) async {
-    if (widget.foodOnly) return context.pop(f);
+    if (widget.foodOnly) {
+      await _keep(f);
+      if (mounted) context.pop(f);
+      return;
+    }
     final l = context.l, had = _chosen[f.id];
     final r = await showPortionSheet(
       context,
@@ -215,6 +255,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       saves: widget.logs && _chosen.isEmpty,
     );
     if (r == null || !mounted) return;
+    await _keep(f);
+    if (!mounted) return;
     final item = DraftItem.pick(f, r.$1, Origin.search, fat: r.$2);
     // One food needs no second confirmation.
     if (_chosen.isEmpty) return _leave([item]);
@@ -333,7 +375,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   void _editOwn(Food f) =>
-      context.push('/food/${Uri.encodeComponent(f.id)}').ignore();
+      context.push('/food/${Uri.encodeComponent(f.id)}/edit').ignore();
 
   /// Keeps what was chosen in step with a food that was changed, deleted or
   /// brought back.
@@ -359,7 +401,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     });
   }
 
-  Widget _tile(Food f, {Portion? portion, FatLevel? fat}) {
+  Widget _tile(Food f, {Portion? portion, FatLevel? fat, bool tagged = true}) {
     final had = _chosen[f.id], p = had?.portion ?? portion ?? f.defaultPortion;
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.x4),
@@ -368,6 +410,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         portion: p,
         fat: had?.fat ?? fat,
         chosen: widget.foodOnly ? null : had != null,
+        tagged: tagged,
         onTap: () => _open(f, p, fat),
         onToggle: () => _toggle(f, p, fat),
         onEdit: _isOwn(f) && !widget.foodOnly ? () => _editOwn(f) : null,
@@ -489,6 +532,59 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     ),
   );
 
+  /// Packaged foods from the internet: the way to them, then what was found.
+  List<Widget> _packaged(String query, [List<FoodMatch> above = const []]) {
+    final l = context.l;
+    final s = ref.watch(settingsProvider);
+    if (!s.barcodeLookup || !s.foodSources.has(FoodSource.off)) return const [];
+    if (_onlineFor != query) {
+      return [
+        Padding(
+          padding: const EdgeInsets.only(top: Gap.x18),
+          child: RowTile(
+            icon: context.largeText ? null : AppIcons.globe,
+            title: l.searchPackaged,
+            note: l.searchPackagedNote,
+            onTap: () => _askOnline(query),
+          ),
+        ),
+      ];
+    }
+    final here = {for (final m in above) m.food.id};
+    final found = [
+      for (final r in _online)
+        if (!here.contains('off:${r.barcode}')) r.toFood(),
+    ];
+    final problem = _onlineProblem;
+    return [
+      SectionTitle(l.sourceTitle(FoodSource.off), top: Gap.x31),
+      if (_asking != null)
+        Semantics(
+          liveRegion: true,
+          label: l.searching,
+          child: const TextShimmer(),
+        )
+      else if (problem != null) ...[
+        ProblemLine(switch (problem) {
+          LookupProblem.offline => l.failedNetwork,
+          LookupProblem.busy => l.packagedBusy,
+          _ => l.barcodeUnavailable,
+        }),
+        const SizedBox(height: Gap.x9),
+        OutlinedButton(
+          onPressed: () => _askOnline(query),
+          child: Text(l.tryAgain),
+        ),
+      ] else if (found.isEmpty)
+        Semantics(
+          liveRegion: true,
+          child: Text(l.packagedNone(query), style: context.text.bodyMedium),
+        )
+      else
+        for (final f in found) _tile(f, tagged: false),
+    ];
+  }
+
   Widget _list(List<Widget> children, {Key? key}) =>
       PageBody(key: key, top: Gap.x4, children: children);
 
@@ -574,6 +670,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   ]);
 
   Widget _found(String query, List<FoodMatch> list) {
+    final packaged = _packaged(query, list);
+    final after = [
+      ...packaged,
+      _addOwnRow(),
+      Padding(
+        padding: const EdgeInsets.only(top: Gap.x18),
+        child: Text(context.l.dishesNote, style: context.text.bodySmall),
+      ),
+    ];
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -588,15 +693,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             Gap.x31 + MediaQuery.paddingOf(context).bottom,
           ),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          itemCount: list.length + 2,
-          itemBuilder: (context, i) {
-            if (i < list.length) return _tile(list[i].food);
-            if (i == list.length) return _addOwnRow();
-            return Padding(
-              padding: const EdgeInsets.only(top: Gap.x18),
-              child: Text(context.l.dishesNote, style: context.text.bodySmall),
-            );
-          },
+          itemCount: list.length + after.length,
+          itemBuilder: (context, i) =>
+              i < list.length ? _tile(list[i].food) : after[i - list.length],
         ),
       ),
     );
@@ -623,6 +722,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         onPressed: _addOwn,
         child: PillLabel(AppIcons.edit, l.addOwnFood),
       ),
+      ..._packaged(query),
     ]);
   }
 }
@@ -859,11 +959,15 @@ class _FoodRow extends ConsumerWidget {
     required this.onTap,
     required this.onToggle,
     required this.onEdit,
+    this.tagged = true,
   });
 
   final Food food;
   final Portion portion;
   final FatLevel? fat;
+
+  /// False below a heading that already names the source.
+  final bool tagged;
 
   /// Null when the row has no plus.
   final bool? chosen;
@@ -881,8 +985,8 @@ class _FoodRow extends ConsumerWidget {
     final tag = switch (food.source) {
       FoodSource.user => l.tagYours,
       FoodSource.aiEstimate => l.sourceAi,
-      FoodSource.off => l.tagScanned,
-      FoodSource.usda || FoodSource.recipe => null,
+      FoodSource.off => tagged ? l.packagedFoods : null,
+      FoodSource.usda || FoodSource.uk || FoodSource.recipe => null,
     };
     return Semantics(
       button: true,

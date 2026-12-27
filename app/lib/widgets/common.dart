@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/icons.dart';
 import '../core/motion.dart';
+import '../core/settings.dart';
 import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
@@ -47,6 +48,65 @@ class PageBody extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A page with hundreds of rows, which are drawn as they come into view.
+class LongList extends StatelessWidget {
+  const LongList({
+    required this.count,
+    required this.builder,
+    super.key,
+    this.top = Gap.x18,
+  });
+
+  final int count;
+  final IndexedWidgetBuilder builder;
+  final double top;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topCenter,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 600),
+      child: ListView.builder(
+        padding: EdgeInsets.fromLTRB(
+          Gap.page,
+          top,
+          Gap.page,
+          Gap.x31 + MediaQuery.paddingOf(context).bottom,
+        ),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        itemCount: count,
+        itemBuilder: builder,
+      ),
+    ),
+  );
+}
+
+/// The nutrients people chose to see, in one line. What the data does not have
+/// is left out.
+class ExtrasLine extends ConsumerWidget {
+  const ExtrasLine(this.n, {super.key, this.top = Gap.x11});
+
+  final Nutrients n;
+  final double top;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final shown = ref.watch(settingsProvider.select((s) => s.nutrients));
+    final known = [
+      for (final e in Extra.values)
+        if (shown.contains(e))
+          if (e.of(n) case final v?) '${l.extra(e)} ${l.extraAmount(e, v)}',
+    ];
+    return known.isEmpty
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: EdgeInsets.only(top: top),
+            child: Text(l.list(known), style: context.text.bodySmall),
+          );
+  }
 }
 
 /// A screen above the tabs: a round back button, a title, and the main action

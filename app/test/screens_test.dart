@@ -2153,7 +2153,7 @@ void main() {
     );
     final router = GoRouter.of(t.element(find.byType(Scaffold).last));
     for (final id in [plain, part]) {
-      router.push('/food/${Uri.encodeComponent(id)}').ignore();
+      router.push('/food/${Uri.encodeComponent(id)}/edit').ignore();
       await settle(t);
       expect(find.text('Edit food'), findsOneWidget);
       expect(find.textContaining('These add up to'), findsNothing);
@@ -2161,7 +2161,7 @@ void main() {
       await settle(t);
     }
     // Three zeros that were typed are no reason to offer 0 kcal.
-    router.push('/food/${Uri.encodeComponent(plain)}').ignore();
+    router.push('/food/${Uri.encodeComponent(plain)}/edit').ignore();
     await settle(t);
     await t.tap(find.text('Protein, carbs and fat'));
     await settle(t);
@@ -2213,11 +2213,11 @@ void main() {
     ]) {
       final all = await finish(t, FoodRepository(db, pack).search(query));
       final same = all.where((m) => m.food.name.toLowerCase() == query);
-      expect(same, hasLength(2));
+      expect(same, hasLength(1));
       await t.enterText(find.byType(TextField), query);
       // The other foods stay, and the count agrees with the list.
       final count = find.bySemanticsLabel(
-        RegExp('^${all.length - 1} foods? for “$query”'),
+        RegExp('^${all.length} foods? for “$query”'),
       );
       // The real foods take longer than the few of the other tests.
       for (var i = 0; i < 100 && count.evaluate().isEmpty; i++) {
@@ -2258,6 +2258,8 @@ void main() {
 
     // The wrong field opens when its part of the form is closed.
     await t.enterText(find.byType(TextField).at(2), '480');
+    await t.ensureVisible(find.text('Protein, carbs and fat'));
+    await settle(t);
     await t.tap(find.text('Protein, carbs and fat'));
     await settle(t);
     await t.enterText(find.byType(TextField).at(3), '71,4');
@@ -2664,12 +2666,14 @@ void main() {
 
   testWidgets('a food that is gone has a way back', (t) async {
     await start(t);
-    GoRouter.of(t.element(find.byType(NavBar))).push('/food/user:gone');
-    await settle(t);
-    expect(find.text('Edit food'), findsOneWidget);
-    await t.tap(find.text('Go back'));
-    await settle(t);
-    expect(find.byType(NavBar), findsOneWidget);
+    for (final page in ['/food/user:gone', '/food/user:gone/edit']) {
+      GoRouter.of(t.element(find.byType(NavBar))).push(page);
+      await settle(t);
+      expect(find.byType(NavBar), findsNothing);
+      await t.tap(find.text('Go back'));
+      await settle(t);
+      expect(find.byType(NavBar), findsOneWidget);
+    }
     await stop(t);
   });
 
@@ -3564,6 +3568,50 @@ void main() {
     expect(find.text('Restore it'), findsNothing);
     expect(app.read(settingsProvider).hideNumbers, isTrue);
     await _untilShown(t, 'Backup restored');
+    await stop(t);
+  });
+
+  testWidgets('a restored backup is told in the language it brings', (t) async {
+    await start(t);
+    final old = memoryDb();
+    final file = await t.runAsync(() async {
+      await SettingsStore(old).save(const AppSettings(appLanguage: 'hi'));
+      // One own food, and one of the database with other numbers.
+      for (final id in ['user:1', 'recipe:idli']) {
+        await old
+            .into(old.customFoods)
+            .insert(
+              CustomFoodRow(
+                id: id,
+                source: 'user',
+                name: 'Ghar ki dal',
+                servingsJson: '[]',
+                archived: false,
+                updatedAt: DateTime(2026, 12, 20),
+                kcal: 120,
+                protein: 6,
+                carbs: 15,
+                fat: 4,
+              ),
+            );
+      }
+      final file = await BackupService(old).create('six ripe mangoes');
+      await old.close();
+      return file;
+    });
+    _pickBackup('calolens-2026-12-20.calolens', file!);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'six ripe mangoes');
+    await t.tap(find.text('Restore it'));
+    await t.pump();
+    final l = lookupAppLocalizations(const Locale('hi'));
+    await _untilShown(t, l.mealsRestored(0));
+    expect(find.text(l.backupUpToDate(1)), findsOneWidget);
     await stop(t);
   });
 

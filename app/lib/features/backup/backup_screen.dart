@@ -11,6 +11,7 @@ import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -203,9 +204,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         return saved == null
             ? null
             : _Success(
-                eyebrow: l.backupIs,
-                word: l.backupSavedWord,
-                note: l.backupSavedNote(_short(name)),
+                eyebrow: (l) => l.backupIs,
+                word: (l) => l.backupSavedWord,
+                note: (l) => l.backupSavedNote(_short(name)),
               );
       },
       failed: l.backupSaveFailed,
@@ -244,11 +245,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             .restore(_file!.$2, _pass.text);
         await settings.reload();
         return _Success(
-          eyebrow: l.mealsRestored(r.meals),
+          eyebrow: (l) => l.mealsRestored(r.meals),
           count: r.meals,
-          note: r.meals + r.foods == 0
+          note: (l) => r.meals + r.foods == 0
               ? l.backupNothingNew
-              : l.backupUpToDate(r.foods),
+              : l.backupUpToDate(r.ownFoods),
         );
       },
       failed: l.backupRestoreFailed,
@@ -524,18 +525,19 @@ class _TwoLists extends StatelessWidget {
   }
 }
 
-/// The work is done: one big word or number, and what it means.
+/// The work is done: one big word or number, and what it means. The words are
+/// chosen when shown, because a backup can bring another app language.
 class _Success extends StatelessWidget {
   const _Success({
     required this.eyebrow,
     required this.note,
-    this.word = '',
+    this.word,
     this.count,
   });
 
-  final String eyebrow;
-  final String note;
-  final String word;
+  final String Function(AppLocalizations) eyebrow;
+  final String Function(AppLocalizations) note;
+  final String Function(AppLocalizations)? word;
   final int? count;
 
   @override
@@ -547,15 +549,15 @@ class _Success extends StatelessWidget {
           padding: const EdgeInsets.only(top: Gap.x80),
           child: Column(
             children: [
-              Eyebrow(eyebrow),
+              Eyebrow(eyebrow(context.l)),
               const SizedBox(height: Gap.x18),
               if (count != null)
                 Display.number(count!.toDouble(), format: fmt)
-              else
-                Display(word),
+              else if (word != null)
+                Display(word!(context.l)),
               const SizedBox(height: Gap.x26),
               Text(
-                note,
+                note(context.l),
                 textAlign: TextAlign.center,
                 style: context.text.titleMedium,
               ),

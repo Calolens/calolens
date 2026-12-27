@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:calolens/core/bootstrap.dart';
+import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/pictures/pictures.dart';
 import 'package:calolens/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,14 +17,19 @@ import 'support.dart';
 
 /// The whole app with an empty diary, for tests of its pages.
 class App {
-  App(this.t);
+  App(this.t, {PackDatabase? foods}) : pack = foods ?? fixturePack();
 
   final WidgetTester t;
   final db = memoryDb();
-  final pack = fixturePack();
+
+  /// A few foods, unless a test needs the real list.
+  final PackDatabase pack;
 
   /// Offline unless a test says otherwise.
   var web = FakeWeb();
+
+  /// Other parts that a test puts in place of the real ones.
+  List<Override> more = const [];
 
   /// The default test font is much wider than real text.
   static Future<void> loadFont() async {
@@ -68,6 +75,7 @@ class App {
           ),
           secretsProvider.overrideWithValue(MemorySecrets()),
           pictureHttpProvider.overrideWithValue(web.dio),
+          ...more,
           if (clock != null) clockProvider.overrideWithValue(clock),
         ],
         child: const CaloLensApp(),
@@ -116,7 +124,13 @@ class App {
     await t.scrollUntilVisible(
       f,
       150,
-      scrollable: find.byType(Scrollable).hitTestable().first,
+      // Not a text field, which scrolls sideways.
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .hitTestable()
+          .first,
     );
     await settle();
   }

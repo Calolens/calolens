@@ -21,9 +21,11 @@ IconData receiverSign(String name) => vendorSign(
   ),
 );
 
-/// A sign for the kind of a food. It goes by the English name, so a food with
-/// another name gets the fork and knife.
-IconData foodSign(String name) => switch (FoodKind.of(name)) {
+/// A sign for a food that has only its English name. One with another name gets
+/// the fork and knife.
+IconData foodSign(String name) => kindSign(FoodKind.of(name));
+
+IconData kindSign(FoodKind kind) => switch (kind) {
   FoodKind.flatbread => AppIcons.flatbread,
   FoodKind.bread => AppIcons.bread,
   FoodKind.grain => AppIcons.grain,

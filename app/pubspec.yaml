@@ -1,7 +1,7 @@
 name: calolens
 description: "Open-source, privacy-first calorie and macro tracker."
 publish_to: 'none'
-version: 0.8.0+9
+version: 0.9.0+10
 resolution: workspace
 
 environment:
@@ -55,7 +55,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/food/
-    - assets/dishes/
+    - assets/pictures/
     - assets/quick_match/
     - assets/guides/en/
     - assets/guides/hi/

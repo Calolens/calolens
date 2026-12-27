@@ -180,6 +180,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'பிரிட்டன் உணவுத் தரவு';
+
+  @override
   String get sourceRecipe => 'எங்கள் செய்முறை, தோராய மதிப்பு';
 
   @override
@@ -981,11 +984,11 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்தப் போனில் மட்டுமே. ஒவ்வொன்றையும் நீங்கள் நீக்கலாம்.';
 
   @override
-  String get barcodeLookup => 'பார்கோடுகளை ஆன்லைனில் தேடு';
+  String get barcodeLookup => 'பாக்கெட் உணவுகளை ஆன்லைனில் தேடு';
 
   @override
   String get barcodeLookupNote =>
-      'பார்கோடு எண்ணை Open Food Facts தளத்துக்கு அனுப்பும்';
+      'பார்கோடு எண்ணை அல்லது நீங்கள் தேடும் வார்த்தையை Open Food Facts தளத்துக்கு அனுப்பும்';
 
   @override
   String get dataTitle => 'தரவு';
@@ -1050,18 +1053,18 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get usdaBody =>
-      'அடிப்படை உணவுகளின் தரவு அமெரிக்க வேளாண்மைத் துறையிடமிருந்து (USDA) வருகிறது. இந்தத் தரவு பொது உரிமையில் உள்ளது (CC0). USDA இந்த ஆப்பைப் பரிந்துரைப்பதில்லை.';
+      'பல அடிப்படை உணவுகளின் தரவு அமெரிக்க வேளாண்மைத் துறையிடமிருந்து (USDA) வருகிறது. இந்தத் தரவு பொது உரிமையில் உள்ளது (CC0). USDA இந்த ஆப்பைப் பரிந்துரைப்பதில்லை.';
 
   @override
   String get recipesTitle => 'CaloLens செய்முறைகள்';
 
   @override
   String get recipesBody =>
-      'இந்திய உணவு வகைகள் எங்கள் சொந்தச் செய்முறைகளையும் USDA மூலப்பொருட்களையும் வைத்துக் கணக்கிடப்படுகின்றன. இவை முதல் வரைவுகள், இன்னும் யாரும் எடைபோட்டுச் சரிபார்க்கவில்லை. உங்கள் சமையல் பெரிதும் மாறுபடலாம், குறிப்பாக எண்ணெயில்.';
+      'இந்திய உணவு வகைகள் எங்கள் சொந்தச் செய்முறைகளையும், USDA மற்றும் பிரிட்டன் தரவில் உள்ள மூலப்பொருட்களையும் வைத்துக் கணக்கிடப்படுகின்றன. இவை முதல் வரைவுகள், இன்னும் யாரும் எடைபோட்டுச் சரிபார்க்கவில்லை. உங்கள் சமையல் பெரிதும் மாறுபடலாம், குறிப்பாக எண்ணெயில்.';
 
   @override
   String get offBody =>
-      'ஸ்கேன் செய்த பொருட்களின் தரவு Open Food Facts மற்றும் அதன் தன்னார்வலர்களிடமிருந்து, Open Database License (ODbL) உரிமத்தின் கீழ் வருகிறது. இவை மற்ற உணவுகளிலிருந்து தனியாகச் சேமிக்கப்படுகின்றன.';
+      'பாக்கெட் உணவுகளின் தரவு Open Food Facts மற்றும் அதன் தன்னார்வலர்களிடமிருந்து, Open Database License (ODbL) உரிமத்தின் கீழ் வருகிறது. இவை மற்ற உணவுகளிலிருந்து தனியாகச் சேமிக்கப்படுகின்றன.';
 
   @override
   String get rangesTitle => 'கலோரி வரம்புகள் பற்றி';
@@ -1593,13 +1596,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dishesNote =>
-      'உணவு வகைகள் எங்கள் சொந்தச் செய்முறைகளிலிருந்து வருகின்றன, அவை இன்னும் வரைவுகள்தான். அடிப்படை உணவுகள் USDA தரவிலிருந்து வருகின்றன.';
+      'உணவு வகைகள் எங்கள் சொந்தச் செய்முறைகளிலிருந்து வருகின்றன, அவை இன்னும் வரைவுகள்தான். அடிப்படை உணவுகள் USDA மற்றும் பிரிட்டன் தரவிலிருந்து வருகின்றன.';
 
   @override
   String get tagYours => 'உங்களது';
-
-  @override
-  String get tagScanned => 'ஸ்கேன் செய்தது';
 
   @override
   String editNamed(String food) {
@@ -2086,7 +2086,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get backupLeavesOut => 'ஃபைலில் இல்லாதவை';
 
   @override
-  String get backupLeavesOutList => 'போட்டோக்கள்\nAPI விசைகள்\nAI வரலாறு';
+  String get backupLeavesOutList =>
+      'சாப்பாட்டுப் போட்டோக்கள்\nAPI விசைகள்\nAI வரலாறு';
 
   @override
   String get restoreIntro =>
@@ -4071,11 +4072,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get guidesNote => 'உணவு, பயிற்சி, தூக்கம் மற்றும் பல';
 
   @override
-  String get foodPictures => 'உணவுப் போட்டோக்களை டவுன்லோடு செய்';
+  String get foodPictures => 'உணவுப் படங்களை டவுன்லோடு செய்';
 
   @override
   String get foodPicturesNote =>
-      'எல்லா உணவு வகைகளின் போட்டோக்களும் GitHub-இலிருந்து ஒன்றாக வரும். வேறு உணவைத் திறந்தால், அதன் பெயர் மட்டும் Wikipedia-வுக்குச் செல்லும்.';
+      'சிறிய படங்கள் ஒன்றாக வருகின்றன, அதனால் நீங்கள் என்ன சாப்பிடுகிறீர்கள் என்று யாருக்கும் தெரியாது. நீங்கள் ஒரு உணவைத் திறக்கும்போது அதன் பெரிய படம் டவுன்லோடு ஆகும்.';
 
   @override
   String pictureBy(String author, String licence) {
@@ -4087,8 +4088,347 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get pictureCreditsIntro =>
-      'இந்தப் போட்டோக்கள் Wikimedia Commons தன்னார்வலர்களுடையவை. அவை சிறிதாக்கப்பட்டுள்ளன, சில வெட்டப்பட்டுள்ளன. உரிமத்தைப் பார்க்க ஒன்றைத் தட்டுங்கள்.';
+      'இந்தப் படங்கள் Wikimedia Commons தளத்தின் தன்னார்வலர்களிடமிருந்து வருகின்றன. அவை சிறிதாக்கப்பட்டுள்ளன, சிலவற்றின் ஓரங்கள் வெட்டப்பட்டுள்ளன. உரிமத்தைப் பார்க்க ஒன்றைத் தட்டுங்கள்.';
 
   @override
-  String get leavesFood => 'நீங்கள் திறக்கும் உணவின் பெயர், அதன் போட்டோவுக்காக';
+  String get leavesFood => 'எந்த உணவின் படத்தை நீங்கள் திறக்கிறீர்கள் என்பது';
+
+  @override
+  String get foodDatabase => 'உணவுத் தரவுத்தளம்';
+
+  @override
+  String get foodDatabaseNote => 'எல்லா உணவுகளும், அவற்றின் எண்களும் படங்களும்';
+
+  @override
+  String get allFoods => 'எல்லா உணவுகளும்';
+
+  @override
+  String foodCount(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown உணவுகள்',
+      one: '$count உணவு',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodSources => 'தரவு மூலங்கள்';
+
+  @override
+  String get foodSourcesNote =>
+      'ஒரே உணவு இரண்டு மூலங்களில் இருந்தால், இந்தப் பட்டியலில் மேலே உள்ள மூலத்தின் உணவையே தேடல் காட்டும். நீங்கள் பதிவு செய்த சாப்பாடு அப்படியே இருக்கும்.';
+
+  @override
+  String get yourFoods => 'உங்கள் உணவுகள்';
+
+  @override
+  String get yourFoodsNote =>
+      'எப்போதும் ஆனில் இருக்கும், எப்போதும் முதலில் வரும்';
+
+  @override
+  String get indianDishes => 'இந்திய உணவு வகைகள்';
+
+  @override
+  String get packagedFoods => 'பாக்கெட் உணவுகள்';
+
+  @override
+  String get sourceUsdaLong => 'USDA உணவுத் தரவு';
+
+  @override
+  String moveUp(String name) {
+    return '$name: மேலே நகர்த்து';
+  }
+
+  @override
+  String moveDown(String name) {
+    return '$name: கீழே நகர்த்து';
+  }
+
+  @override
+  String get pictures => 'படங்கள்';
+
+  @override
+  String get picturesAll => 'எல்லாப் படங்களையும் இந்தப் போனில் வைத்திரு';
+
+  @override
+  String picturesAllNote(String mb) {
+    return '$mb MB, Wi-Fi மூலம் எடுப்பது நல்லது. புதியவை தானாகவே வரும்.';
+  }
+
+  @override
+  String picturesComing(String here, String total) {
+    return '$total படங்களில் $here வந்துவிட்டன';
+  }
+
+  @override
+  String picturesHere(String total, String mb) {
+    return '$total படங்களும் வந்துவிட்டன, $mb MB';
+  }
+
+  @override
+  String get picturesStopped =>
+      'டவுன்லோடு நின்றுவிட்டது. உங்கள் இணைய இணைப்பைச் சரிபார்த்து, மீண்டும் முயலுங்கள்.';
+
+  @override
+  String get picturesLook => 'புதிய படங்கள் உள்ளனவா எனப் பார்';
+
+  @override
+  String get picturesFresh => 'புதிய படங்கள் வந்துவிட்டன';
+
+  @override
+  String get picturesSame => 'உங்களிடம் இருப்பவை மிகப் புதிய படங்கள்';
+
+  @override
+  String get picturesFailed =>
+      'படங்கள் கிடைக்கவில்லை. உங்கள் இணைய இணைப்பைச் சரிபாருங்கள்.';
+
+  @override
+  String get picturesDelete => 'பெரிய படங்களை நீக்கு';
+
+  @override
+  String get picturesDeleted => 'பெரிய படங்கள் நீக்கப்பட்டன';
+
+  @override
+  String get nutrientsShown => 'காட்ட வேண்டிய ஊட்டச்சத்துகள்';
+
+  @override
+  String get nutrientsShownNote =>
+      'புரதம், மாவுச்சத்து, கொழுப்பு ஆகியவற்றுடன் சேர்த்து. பல உணவுகளுக்கு இவற்றில் சிலவற்றின் தரவு இல்லை.';
+
+  @override
+  String get sugar => 'சர்க்கரை';
+
+  @override
+  String get satFat => 'நிறைவுற்ற கொழுப்பு';
+
+  @override
+  String get sodium => 'சோடியம்';
+
+  @override
+  String get filter => 'ஃபில்டர்';
+
+  @override
+  String get filterAll => 'எல்லாம்';
+
+  @override
+  String get filterEdited => 'திருத்தியது';
+
+  @override
+  String get filterHidden => 'மறைத்தது';
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ஃபில்டர்கள்',
+      one: '$count ஃபில்டர்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterClear => 'ஃபில்டர்களை அகற்று';
+
+  @override
+  String filterShow(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown உணவுகளைக் காட்டு',
+      one: '$count உணவைக் காட்டு',
+      zero: 'உணவுகள் இல்லை',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodKind => 'உணவின் வகை';
+
+  @override
+  String get foodSource => 'தரவு மூலம்';
+
+  @override
+  String get foodOrder => 'வரிசை';
+
+  @override
+  String get orderName => 'பெயர்';
+
+  @override
+  String get orderKcal => 'அதிக கலோரி';
+
+  @override
+  String get orderProtein => 'அதிக புரதம்';
+
+  @override
+  String get kindFlatbread => 'ரொட்டி, தோசை';
+
+  @override
+  String get kindBread => 'பிரெட்';
+
+  @override
+  String get kindGrain => 'சாதம், தானியங்கள்';
+
+  @override
+  String get kindCurry => 'பருப்பு, குழம்பு';
+
+  @override
+  String get kindMeat => 'இறைச்சி';
+
+  @override
+  String get kindFish => 'மீன்';
+
+  @override
+  String get kindEgg => 'முட்டை';
+
+  @override
+  String get kindDairy => 'பால், தயிர்';
+
+  @override
+  String get kindVegetable => 'காய்கறிகள்';
+
+  @override
+  String get kindFruit => 'பழங்கள்';
+
+  @override
+  String get kindNut => 'நட்ஸ், விதைகள்';
+
+  @override
+  String get kindSweet => 'இனிப்புகள்';
+
+  @override
+  String get kindSnack => 'ஸ்நாக்ஸ்';
+
+  @override
+  String get kindFastFood => 'ஃபாஸ்ட் ஃபுட்';
+
+  @override
+  String get kindHotDrink => 'டீ, காபி';
+
+  @override
+  String get kindDrink => 'குளிர்பானங்கள்';
+
+  @override
+  String get kindFat => 'எண்ணெய், நெய்';
+
+  @override
+  String get kindOther => 'மற்றவை';
+
+  @override
+  String get noFoodsHere => 'இங்கே எதுவும் இல்லை';
+
+  @override
+  String get noFoodsYours => 'நீங்களே சேர்க்கும் உணவுகள் இங்கே இருக்கும்.';
+
+  @override
+  String get noFoodsEdited =>
+      'எண்கள், பெயர் அல்லது படத்தை மாற்ற, ஏதாவது ஒரு உணவைத் திறந்து “உணவைத் திருத்து” என்பதைத் தட்டுங்கள்.';
+
+  @override
+  String get noFoodsFavourites =>
+      'ஒரு உணவின் நட்சத்திரத்தைத் தட்டினால், அது இங்கே இருக்கும்.';
+
+  @override
+  String get noFoodsHidden =>
+      'நீங்கள் மறைக்கும் உணவுகள் எல்லாப் பட்டியல்களிலிருந்தும் தேடலிலிருந்தும் விலகி, இங்கே இருக்கும்.';
+
+  @override
+  String get noFoodsFilter =>
+      'பொருந்தும் உணவு எதுவும் இல்லை. ஃபில்டர்களைக் குறைத்துப் பாருங்கள், அல்லது வேறு வார்த்தையில் தேடுங்கள்.';
+
+  @override
+  String get noData => 'தரவு இல்லை';
+
+  @override
+  String get hideFood => 'மறை';
+
+  @override
+  String get unhideFood => 'மீண்டும் காட்டு';
+
+  @override
+  String get foodHidden =>
+      'மறைக்கப்பட்டது. பதிவு செய்த சாப்பாடு அப்படியே இருக்கும்.';
+
+  @override
+  String get foodShown => 'உணவு மீண்டும் வந்துவிட்டது';
+
+  @override
+  String get addToMeal => 'சாப்பாட்டில் சேர்';
+
+  @override
+  String get backToOriginal => 'அசல் நிலைக்கு மாற்று';
+
+  @override
+  String get originalBack => 'அசல் நிலைக்கு வந்துவிட்டது';
+
+  @override
+  String get similarFood => 'இதைப் போன்ற ஒரு உணவு';
+
+  @override
+  String updateOldMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பழைய சாப்பாட்டுப் பதிவுகளில் வேறு எண்கள் உள்ளன.',
+      one: '$count பழைய சாப்பாட்டுப் பதிவில் வேறு எண்கள் உள்ளன.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateOldMealsYes => 'அப்டேட் செய்';
+
+  @override
+  String oldMealsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count சாப்பாட்டுப் பதிவுகள் அப்டேட் ஆயின',
+      one: '$count சாப்பாட்டுப் பதிவு அப்டேட் ஆனது',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picture => 'படம்';
+
+  @override
+  String get pictureTake => 'போட்டோ எடு';
+
+  @override
+  String get pictureChoose => 'ஆப்பிலிருந்து தேர்ந்தெடு';
+
+  @override
+  String get pictureNone => 'படம் வேண்டாம்';
+
+  @override
+  String get pictureUsual => 'வழக்கமான படம்';
+
+  @override
+  String get pictureYours => 'உங்கள் போட்டோ';
+
+  @override
+  String get searchPictures => 'படங்களைத் தேடு';
+
+  @override
+  String get searchPackaged => 'பாக்கெட் உணவுகளை ஆன்லைனில் தேடு';
+
+  @override
+  String get searchPackagedNote =>
+      'இந்த வார்த்தையை மட்டுமே Open Food Facts தளத்துக்கு அனுப்பும்';
+
+  @override
+  String packagedNone(String query) {
+    return '“$query” என்ற தேடலுக்கு முழு விவரங்கள் உள்ள பொருள் எதுவும் Open Food Facts தளத்தில் இல்லை.';
+  }
+
+  @override
+  String get packagedBusy =>
+      'Open Food Facts தளத்துக்கு இப்போது மிக அதிகமான தேடல்கள் வருகின்றன. ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.';
+
+  @override
+  String get ukBody =>
+      'பல உணவுகளின் தரவு பிரிட்டன் அரசு வெளியிட்ட McCance and Widdowson’s Composition of Foods என்ற தொகுப்பிலிருந்து வருகிறது. Open Government Licence v3.0 உரிமத்தின் கீழ் வழங்கப்படும் பொதுத்துறைத் தகவல் இதில் உள்ளது. பிரிட்டன் இந்த ஆப்பைப் பரிந்துரைப்பதில்லை. இதன் மாவுச்சத்து அளவில் நார்ச்சத்து சேராது, USDA தரவின் அளவில் அது சேரும்.';
 }

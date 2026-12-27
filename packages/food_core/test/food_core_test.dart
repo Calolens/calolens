@@ -42,6 +42,34 @@ const _apple = Food(
 const _all = [_apple, _makhani, _dal, _sambar, _idli];
 
 void main() {
+  test('an edited food keeps its other names, its oil and its pair', () {
+    const dal = Food(
+      id: 'recipe:dal',
+      source: FoodSource.recipe,
+      name: 'Dal',
+      aliases: ['daal'],
+      same: 'recipe:dal',
+      addedFat100g: 6,
+      per100g: Nutrients(kcal: 120, protein: 6, carbs: 14, fat: 7),
+    );
+    final mine = dal.editedAs(
+      const Food(
+        id: 'recipe:dal',
+        source: FoodSource.recipe,
+        name: 'Dal at home',
+        ownKind: FoodKind.curry,
+        per100g: Nutrients(kcal: 90, protein: 6, carbs: 14, fat: 2),
+      ),
+    );
+    expect(mine.edited, isTrue);
+    expect(mine.name, 'Dal at home');
+    expect(mine.aliases, ['daal', 'Dal']);
+    expect((mine.same, mine.kind), ('recipe:dal', FoodKind.curry));
+    // Taking all the oil out may not take away more fat than there is.
+    expect(mine.addedFat100g, 2);
+    expect(calculate(mine, 100, fat: FatLevel.none).fat, 0);
+  });
+
   group('nutrients', () {
     test('two idlis weigh 80 g and scale from per-100 g values', () {
       final p = Portion.resolve(2, PortionUnit.piece, _idli.servings);

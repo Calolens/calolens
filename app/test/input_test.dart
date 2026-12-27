@@ -195,6 +195,9 @@ class FakeLookup implements ProductLookup {
     final a = answer;
     return a is Food ? a : throw a;
   }
+
+  @override
+  Future<List<OffProductRow>> search(String words) async => const [];
 }
 
 class Ready extends QuickMatchModel {

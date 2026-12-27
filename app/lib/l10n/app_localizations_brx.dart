@@ -180,6 +180,9 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'इउ.के. नि आदारनि डाटा';
+
+  @override
   String get sourceRecipe => 'जोंनि रेसिपि, आन्दाज';
 
   @override
@@ -966,10 +969,11 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get keepPhotosNote => 'बे फोनावल’। मोनफा फटोखौ नोंथाङा हुगारनो हायो।';
 
   @override
-  String get barcodeLookup => 'बारकड इन्टारनेटाव नागिरदो';
+  String get barcodeLookup => 'पेकेट आदारखौ इन्टारनेटाव नागिरदो';
 
   @override
-  String get barcodeLookupNote => 'बारकड अनजिमाखौ Open Food Facts आव दैथायहरो';
+  String get barcodeLookupNote =>
+      'बारकड अनजिमाखौ, एबा नोंथाङा नागिरनाय सोदोबखौ, Open Food Facts आव दैथायहरो';
 
   @override
   String get dataTitle => 'डाटा';
@@ -1034,18 +1038,18 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get usdaBody =>
-      'गुदि आदारफोरा आमेरिकानि आबाद बिफाननिफ्राय फैदों। बे डाटाया पाब्लिक डमेनाव दं (CC0)। USDA आ बे एपखौ बाहायनो बोसोन होआ।';
+      'गोबां गुदि आदारफोरा आमेरिकानि आबाद बिफान (USDA) निफ्राय फैदों। बे डाटाया पाब्लिक डमेनाव दं (CC0)। USDA आ बे एपखौ बाहायनो बोसोन होआ।';
 
   @override
   String get recipesTitle => 'CaloLens नि रेसिपि';
 
   @override
   String get recipesBody =>
-      'भारतारि आदारफोरखौ जोंनि गावनि रेसिपि आरो USDA नि मुवाफोरनिफ्राय सानबाय। बेफोरा गिबि खसरा, दासिम रावबो गिलिरथि सुनानै नायबिजिराखै। नोंथांनि संनाया जोबोद गुबुन जानो हागौ, बांसिनै थावाव।';
+      'भारतारि आदारफोरखौ जोंनि गावनि रेसिपि, आरो USDA आरो इउ.के. नि डाटानि मुवाफोरनिफ्राय सानबाय। बेफोरा गिबि खसरा, दासिम रावबो गिलिरथि सुनानै नायबिजिराखै। नोंथांनि संनाया जोबोद गुबुन जानो हागौ, बांसिनै थावाव।';
 
   @override
   String get offBody =>
-      'स्केन खालामनाय बेसादफोरा Open Food Facts आरो बेनि गावनि गोसोजों मावग्रा सुबुंफोरनिफ्राय फैयो, Open Database License (ODbL) नि सिङाव। बेफोरखौ गुबुन आदारनिफ्राय आलादा दोनो।';
+      'पेकेट आदारफोरा Open Food Facts आरो बेनि गावनि गोसोजों मावग्रा सुबुंफोरनिफ्राय फैयो, Open Database License (ODbL) नि सिङाव। बेफोरखौ गुबुन आदारनिफ्राय आलादा दोनो।';
 
   @override
   String get rangesTitle => 'केलरिनि सिमानि सोमोन्दै';
@@ -1574,13 +1578,10 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get dishesNote =>
-      'संनाय आदारफोरा जोंनि गावनि रेसिपिनिफ्राय, बेफोरा दासिम खसरा। गुदि आदारफोरा USDA निफ्राय फैदों।';
+      'संनाय आदारफोरा जोंनि गावनि रेसिपिनिफ्राय, बेफोरा दासिम खसरा। गुदि आदारफोरा USDA आरो इउ.के. निफ्राय फैदों।';
 
   @override
   String get tagYours => 'नोंथांनि';
-
-  @override
-  String get tagScanned => 'स्केन';
 
   @override
   String editNamed(String food) {
@@ -2057,7 +2058,7 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get backupLeavesOut => 'फाइलाव गैया';
 
   @override
-  String get backupLeavesOutList => 'फटो\nAPI साबि\nAI जारिमिन';
+  String get backupLeavesOutList => 'जानायनि फटो\nAPI साबि\nAI जारिमिन';
 
   @override
   String get restoreIntro =>
@@ -4023,7 +4024,7 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get foodPicturesNote =>
-      'गासै संनाय आदारनि फटोआ GitHub निफ्राय लोगोसे फैयो। नोंथाङा गुबुन आदारखौ खेवोब्ला बेनि मुंआल’ Wikipedia आव थाङो।';
+      'उन्दै फटोफोरा लोगोसे फैयो, बेनिखायनो नोंथाङा मा जायो रावबो मिथिया। नोंथाङा मोनसे आदारखौ खेवोब्ला गेदेर फटोआ लोड जायो।';
 
   @override
   String pictureBy(String author, String licence) {
@@ -4035,8 +4036,343 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get pictureCreditsIntro =>
-      'बे फटोफोरा Wikimedia Commons नि गावनि गोसोजों मावग्रा सुबुंफोरनि। बेफोरखौ उन्दै खालामनाय जादों आरो खायसेखौ हाखावनाय जादों। लाइसेन्स नायनो थाखाय मोनसेखौ नारसिनदो।';
+      'फटोफोरा Wikimedia Commons नि गावनि गोसोजों मावग्रा सुबुंफोरनिफ्राय फैयो। बेफोरखौ उन्दै खालामनाय जादों, आरो माखासेनि रुगुंखौ दानखावनाय जादों। लाइसेन्सखौ नायनो मोनसे फटोखौ नारसिनदो।';
 
   @override
-  String get leavesFood => 'नोंथाङा खेवनाय आदारनि मुं, बेनि फटोनि थाखाय';
+  String get leavesFood => 'नोंथाङा बबे आदारनि फटोखौ खेवो';
+
+  @override
+  String get foodDatabase => 'आदारनि डाटाबेस';
+
+  @override
+  String get foodDatabaseNote => 'गासै आदार, बेनि अनजिमा आरो फटो';
+
+  @override
+  String get allFoods => 'गासै आदार';
+
+  @override
+  String foodCount(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown आदार',
+      one: '$count आदार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodSources => 'फुंखाफोर';
+
+  @override
+  String get foodSourcesNote =>
+      'मोननै फुंखायाव एखे आदार थायोब्ला, फारिलाइयाव गोजौसिनाव थानाय फुंखानि आदारखौ नागिरनाया दिन्थियो। नोंथाङा लिरनाय जानायफोरा एखेनो थायो।';
+
+  @override
+  String get yourFoods => 'नोंथांनि आदार';
+
+  @override
+  String get yourFoodsNote => 'जेब्लाबो सालु, जेब्लाबो गिबियाव';
+
+  @override
+  String get indianDishes => 'भारतारि आदार';
+
+  @override
+  String get packagedFoods => 'पेकेट आदार';
+
+  @override
+  String get sourceUsdaLong => 'USDA नि आदारनि डाटा';
+
+  @override
+  String moveUp(String name) {
+    return '$name गोजौथिं लांदो';
+  }
+
+  @override
+  String moveDown(String name) {
+    return '$name गाहायथिं लांदो';
+  }
+
+  @override
+  String get pictures => 'फटो';
+
+  @override
+  String get picturesAll => 'गासै फटोखौ बे फोनाव दोनदो';
+
+  @override
+  String picturesAllNote(String mb) {
+    return '$mb MB, Wi-Fi जों साबसिन मोजां। गोदान फटोफोरा गावनो गाव फैयो।';
+  }
+
+  @override
+  String picturesComing(String here, String total) {
+    return '$total नि गेजेराव $here फैबाय';
+  }
+
+  @override
+  String picturesHere(String total, String mb) {
+    return 'गासै $total फैबाय, $mb MB';
+  }
+
+  @override
+  String get picturesStopped =>
+      'डाउनलडा बन्द जाबाय। इन्टारनेट नायबिजिरदो, बेनि उनाव फिन नाजादो।';
+
+  @override
+  String get picturesLook => 'गोदान फटो नागिरदो';
+
+  @override
+  String get picturesFresh => 'गोदान फटो फैबाय';
+
+  @override
+  String get picturesSame => 'नोंथांहा साबसिन गोदान फटोफोर दं';
+
+  @override
+  String get picturesFailed => 'फटोफोरा लोड जायाखै। इन्टारनेट नायबिजिरदो।';
+
+  @override
+  String get picturesDelete => 'गेदेर फटो हुगारदो';
+
+  @override
+  String get picturesDeleted => 'गेदेर फटोखौ हुगारबाय';
+
+  @override
+  String get nutrientsShown => 'दिन्थिनो थाखाय पुष्टिमुवाफोर';
+
+  @override
+  String get nutrientsShownNote =>
+      'प्रोटिन, कार्ब आरो फेट अनगायै। गोबां आदाराव बेफोरनि माखासेनि डाटा गैया।';
+
+  @override
+  String get sugar => 'सिनि';
+
+  @override
+  String get satFat => 'सेचुरेटेड फेट';
+
+  @override
+  String get sodium => 'सडियाम';
+
+  @override
+  String get filter => 'फिल्टार';
+
+  @override
+  String get filterAll => 'गासै';
+
+  @override
+  String get filterEdited => 'सुजुनाय';
+
+  @override
+  String get filterHidden => 'एरखोमानाय';
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फिल्टार',
+      one: '$count फिल्टार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterClear => 'फिल्टार दिहुनदो';
+
+  @override
+  String filterShow(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown आदार दिन्थिदो',
+      one: '$count आदार दिन्थिदो',
+      zero: 'आदार गैया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodKind => 'आदारनि रोखोम';
+
+  @override
+  String get foodSource => 'फुंखा';
+
+  @override
+  String get foodOrder => 'फारि';
+
+  @override
+  String get orderName => 'मुं';
+
+  @override
+  String get orderKcal => 'साबसिन बांसिन केलरि';
+
+  @override
+  String get orderProtein => 'साबसिन बांसिन प्रोटिन';
+
+  @override
+  String get kindFlatbread => 'रुटि आरो द’सा';
+
+  @override
+  String get kindBread => 'पाउरुटि';
+
+  @override
+  String get kindGrain => 'मायरं आरो दाना';
+
+  @override
+  String get kindCurry => 'दालि आरो कारि';
+
+  @override
+  String get kindMeat => 'बेदर';
+
+  @override
+  String get kindFish => 'ना';
+
+  @override
+  String get kindEgg => 'दावदै';
+
+  @override
+  String get kindDairy => 'गाइखेर आरो दही';
+
+  @override
+  String get kindVegetable => 'मैगं';
+
+  @override
+  String get kindFruit => 'फिथाइ';
+
+  @override
+  String get kindNut => 'बादाम आरो बेगर';
+
+  @override
+  String get kindSweet => 'मिठाइ';
+
+  @override
+  String get kindSnack => 'नास्था';
+
+  @override
+  String get kindFastFood => 'फास्ट फुड';
+
+  @override
+  String get kindHotDrink => 'साहा आरो कफि';
+
+  @override
+  String get kindDrink => 'गोजां लोंनाय मुवा';
+
+  @override
+  String get kindFat => 'थाव आरो घिउ';
+
+  @override
+  String get kindOther => 'गुबुन';
+
+  @override
+  String get noFoodsHere => 'बेयाव जेबो गैया';
+
+  @override
+  String get noFoodsYours => 'नोंथाङा गावनो दाजाबनाय आदारफोरा बेयाव थायो।';
+
+  @override
+  String get noFoodsEdited =>
+      'जायखि जाया आदारखौ खेवदो, आरो बेनि अनजिमा, मुं एबा फटोखौ सोलायनो थाखाय “आदार सुजुदो” खौ नारसिनदो।';
+
+  @override
+  String get noFoodsFavourites =>
+      'आदारनि हाथर्खिखौ नारसिनदो, अब्ला बेखौ बेयाव मोनगोन।';
+
+  @override
+  String get noFoodsHidden =>
+      'नोंथाङा एरखोमानाय आदारफोरा गासै फारिलाइ आरो नागिरनायनिफ्राय ओंखारो, आरो बेयाव थायो।';
+
+  @override
+  String get noFoodsFilter =>
+      'जेबो आदारा गोरोबा। खम फिल्टार एबा गुबुन सोदोबजों नाजादो।';
+
+  @override
+  String get noData => 'डाटा गैया';
+
+  @override
+  String get hideFood => 'एरखोमादो';
+
+  @override
+  String get unhideFood => 'फिन दिन्थिदो';
+
+  @override
+  String get foodHidden => 'एरखोमाबाय। लिरनाय जानायफोरा थायो।';
+
+  @override
+  String get foodShown => 'आदारा फैफिनबाय';
+
+  @override
+  String get addToMeal => 'जानायाव दाजाबदो';
+
+  @override
+  String get backToOriginal => 'गुबैखौ लाबोफिनदो';
+
+  @override
+  String get originalBack => 'गुबैया फैफिनबाय';
+
+  @override
+  String get similarFood => 'बेबायदि गुबुन आदार';
+
+  @override
+  String updateOldMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count गोजाम जानायाव गुबुन अनजिमा दं।',
+      one: '$count गोजाम जानायाव गुबुन अनजिमा दं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateOldMealsYes => 'आपडेट खालामदो';
+
+  @override
+  String oldMealsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count जानाय आपडेट जाबाय',
+      one: '$count जानाय आपडेट जाबाय',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picture => 'फटो';
+
+  @override
+  String get pictureTake => 'फटो लादो';
+
+  @override
+  String get pictureChoose => 'एपनिफ्राय सायख’दो';
+
+  @override
+  String get pictureNone => 'फटो गैया';
+
+  @override
+  String get pictureUsual => 'सरासनस्रा फटो';
+
+  @override
+  String get pictureYours => 'नोंथांनि फटो';
+
+  @override
+  String get searchPictures => 'फटो नागिरदो';
+
+  @override
+  String get searchPackaged => 'पेकेट आदारखौ इन्टारनेटाव नागिरदो';
+
+  @override
+  String get searchPackagedNote => 'बे सोदोबखौल’ Open Food Facts आव दैथायहरो';
+
+  @override
+  String packagedNone(String query) {
+    return '“$query” थाखाय Open Food Facts आव आबुं डाटा थानाय बेसाद गैया।';
+  }
+
+  @override
+  String get packagedBusy =>
+      'Open Food Facts आव दा जोबोद गोबां नागिरनाय फैगासिनो दं। मिनिटसेनि उनाव फिन नाजादो।';
+
+  @override
+  String get ukBody =>
+      'गोबां आदारफोरा McCance and Widdowson’s Composition of Foods निफ्राय फैदों, बेखौ इउ.के. नि सरकारा दिहुनबाय। बेयाव Open Government Licence v3.0 नि सिङाव लाइसेन्स होजानाय सरकारि खौरां दं। इउ.के. आ बे एपखौ बाहायनो बोसोन होआ। बेनि कार्बाव फाइबारखौ सानाखै, USDA नि कार्बाव सानबाय।';
 }

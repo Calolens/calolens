@@ -9,10 +9,13 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/grow.dart';
+import '../database/all_foods.dart' show isOwnFood;
+import 'picture_choice.dart';
 
 /// Names the last of the user's own foods that was saved, deleted or brought
 /// back, so that an open list of foods loads again.
@@ -38,6 +41,8 @@ typedef _Left = ({
   bool macrosOpen,
   bool moreOpen,
   bool typed,
+  FoodKind? kind,
+  PictureChoice? picture,
 });
 
 /// Values to start the form with, for example from an AI estimate.
@@ -74,7 +79,7 @@ class FoodSeed {
   final _Left? _left;
 }
 
-/// Adds or edits one of the user's own foods. Pops with the saved [Food].
+/// Adds a food of the user, or changes any food. Pops with the saved [Food].
 ///
 /// Only a name and the kcal are needed. Everything else is folded away.
 class CustomFoodScreen extends ConsumerStatefulWidget {
@@ -106,15 +111,22 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   final _carbs = TextEditingController();
   final _fat = TextEditingController();
   final _fiber = TextEditingController();
+  final _sugar = TextEditingController();
+  final _satFat = TextEditingController();
+  final _sodium = TextEditingController();
   final _nameFocus = FocusNode(),
       _kcalFocus = FocusNode(),
       _gramsFocus = FocusNode(),
       _proteinFocus = FocusNode(),
       _carbsFocus = FocusNode(),
       _fatFocus = FocusNode(),
-      _fiberFocus = FocusNode();
+      _fiberFocus = FocusNode(),
+      _sugarFocus = FocusNode(),
+      _satFatFocus = FocusNode(),
+      _sodiumFocus = FocusNode();
   late final _texts = [
     _name, _brand, _grams, _kcal, _protein, _carbs, _fat, _fiber, //
+    _sugar, _satFat, _sodium,
   ];
   final _clashKey = GlobalKey(), _energyKey = GlobalKey();
 
@@ -123,10 +135,26 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   /// Whether the user said which measure is usual.
   late bool _hasMeasure = _serving != null;
 
+  /// A food of the database, whose numbers are there for 100 g.
+  late final _listed = _food != null && !isOwnFood(_food);
+
   /// Whether the numbers are for one [_unit] and not for 100 g.
-  late bool _perOne = _parse(_grams) != null;
-  late bool _macrosOpen = _estimate;
+  late bool _perOne = !_listed && _parse(_grams) != null;
+  late bool _macrosOpen = _estimate || _listed;
   bool _moreOpen = false;
+  bool _kindOpen = false;
+
+  /// What was chosen here. Null leaves the kind and the picture as they are.
+  FoodKind? _kind;
+  PictureChoice? _picture;
+
+  /// The name as the form shows it, which for a dish is the one in the language
+  /// of the app, and the weight as it was filled in.
+  String? _shownName;
+  late final _shownGrams = _plain(_serving?.grams);
+
+  FoodKind get _kindNow =>
+      _kind ?? _food?.ownKind ?? FoodKind.of(_name.text.trim());
 
   /// While false, the numbers are the ones the form started with.
   bool _typed = false;
@@ -142,11 +170,8 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   static String? _capital(String? s) =>
       s == null || s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
-  static String? _plain(double? v) => v == null
-      ? null
-      : v == v.roundToDouble()
-      ? '${v.round()}'
-      : v.toStringAsFixed(1);
+  static String? _plain(double? v) =>
+      v?.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
 
   /// A comma can be a decimal point, as in 71,4. In kcal and in a weight it
   /// can also stand for thousands, as in 1,200.
@@ -174,7 +199,20 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     _macrosOpen = left.macrosOpen;
     _moreOpen = left.moreOpen;
     _typed = left.typed;
+    _kind = left.kind;
+    _picture = left.picture;
     _changed = true;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final food = _food;
+    if (food == null || _shownName != null) return;
+    // The name alone, without the brand.
+    final shown = food.brand == null ? context.l.food(food) : food.name;
+    if (_name.text == food.name) _name.text = shown;
+    _shownName = shown;
   }
 
   @override
@@ -184,7 +222,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     }
     for (final f in [
       _nameFocus, _kcalFocus, _gramsFocus, _proteinFocus, _carbsFocus, //
-      _fatFocus, _fiberFocus,
+      _fatFocus, _fiberFocus, _sugarFocus, _satFatFocus, _sodiumFocus,
     ]) {
       f.dispose();
     }
@@ -203,6 +241,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       (_carbs, given(n.carbs)),
       (_fat, given(n.fat)),
       (_fiber, n.fiber),
+      (_sugar, n.sugar),
+      (_satFat, n.satFat),
+      (_sodium, n.sodiumMg?.roundToDouble()),
     ]) {
       c.text = _plain(v) ?? '';
     }
@@ -271,6 +312,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       carbs: _parse(_carbs) ?? 0,
       fat: _parse(_fat) ?? 0,
       fiber: _parse(_fiber),
+      sugar: _parse(_sugar),
+      satFat: _parse(_satFat),
+      sodiumMg: _parse(_sodium),
     ).scale(_perOne ? 100 / _weight : 1);
   }
 
@@ -307,6 +351,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       (_carbs, _carbsFocus),
       (_fat, _fatFocus),
       (_fiber, _fiberFocus),
+      (_sugar, _sugarFocus),
+      (_satFat, _satFatFocus),
+      (_sodium, _sodiumFocus),
     ]) {
       if (!_isWrong(c)) continue;
       Feel.stop();
@@ -338,19 +385,38 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     }
     setState(() => _saving = true);
     final changed = ref.read(ownFoodsChangedProvider.notifier);
-    final saved = await ref
-        .read(foodsProvider)
-        .saveCustom(
-          id: _food?.id ?? widget.seed?.id,
-          name: _name.text,
-          brand: _brand.text,
-          per100g: n,
-          servings: [
-            if (_perOne || _hasMeasure || _parse(_grams) != null)
-              Serving(_unit, _weight),
-          ],
-          source: _food?.source ?? widget.seed?.source ?? FoodSource.user,
-        );
+    final foods = ref.read(foodsProvider), food = _food;
+    final typedName = _name.text.trim();
+    final sameMeasure = _unit == _serving?.unit && _grams.text == _shownGrams;
+    final saved = await foods.saveCustom(
+      id: _food?.id ?? widget.seed?.id,
+      name: food != null && typedName == _shownName ? food.name : typedName,
+      brand: _brand.text,
+      per100g: n,
+      servings: [
+        if (sameMeasure)
+          _serving!
+        else if (_perOne || _hasMeasure || _parse(_grams) != null)
+          Serving(_unit, _weight),
+        // The form shows the first measure only. The others stay.
+        for (final s in food?.servings.skip(1) ?? const <Serving>[])
+          if (s.unit != _unit) s,
+      ],
+      kind: _kind ?? food?.ownKind,
+      source: _food?.source ?? widget.seed?.source ?? FoodSource.user,
+    );
+    if (_picture case final chosen?) {
+      chosen.usual ||
+              chosen.photo == null &&
+                  chosen.key == null &&
+                  saved.id.startsWith('user:')
+          ? await foods.clearPicture(saved.id)
+          : await foods.setPicture(
+              saved.id,
+              photo: chosen.photo,
+              picture: chosen.key,
+            );
+    }
     changed.tell(saved.id);
     Feel.success();
     if (mounted) context.pop(saved);
@@ -370,14 +436,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       action: MessageAction(
         label: context.l.undo,
         onPressed: () async {
-          await foods.saveCustom(
-            id: food.id,
-            name: food.name,
-            brand: food.brand,
-            per100g: food.per100g,
-            servings: food.servings,
-            source: food.source,
-          );
+          await foods.unhide(food.id);
           changed.tell(food.id);
         },
       ),
@@ -399,6 +458,8 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       macrosOpen: _macrosOpen,
       moreOpen: _moreOpen,
       typed: _typed,
+      kind: _kind,
+      picture: _picture,
     ));
     // This page is on its way out, maybe in the middle of a build.
     final navigator = Navigator.of(context);
@@ -433,6 +494,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     bool number = true,
     bool autofocus = false,
     int length = 7,
+    String unit = 'g',
     TextCapitalization capitals = TextCapitalization.none,
   }) {
     final wrong = !(_tried && number && _isWrong(c))
@@ -486,7 +548,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         floatingLabelBehavior: hint == null
             ? null
             : FloatingLabelBehavior.always,
-        suffixText: number ? 'g' : null,
+        suffixText: number ? unit : null,
         helperText: helper,
         error: problem == null ? null : _problem(problem),
       ),
@@ -496,8 +558,19 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   /// A problem under a field, with a sign so that it is not only text.
   Widget _problem(String text) => ProblemLine(text, small: true);
 
-  /// Side by side, or one under the other when text is large.
-  Widget _pair(Widget a, Widget b) => context.largeText
+  /// Whether the names of all [labels] can be read in full with two fields side
+  /// by side in [width]. In some languages the words are too long for that.
+  bool _fitInPairs(double width, List<String> labels) {
+    if (context.largeText) return false;
+    final style = DefaultTextStyle.of(context).style
+        .merge(Theme.of(context).inputDecorationTheme.floatingLabelStyle);
+    final room =
+        (width - Gap.x9) / 2 - Gap.x26 * 2 - (context.wide ? Gap.x18 : 0);
+    return labels.every((l) => textSize(context, l, style).width <= room);
+  }
+
+  /// Side by side, or one under the other.
+  Widget _pair(bool side, Widget a, Widget b) => !side
       ? Column(spacing: Gap.x9, children: [a, b])
       : Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -661,7 +734,8 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       child: AppPage(
         title: food == null ? l.newFood : l.editFood,
         actions: [
-          if (food != null)
+          // Another food is hidden on its page, not deleted.
+          if (food != null && food.id.startsWith('user:'))
             CircleButton(
               icon: AppIcons.delete,
               label: l.delete,
@@ -680,6 +754,16 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                   AskBox(child: Text(l.aiEstimateNote)),
                   const SizedBox(height: Gap.x18),
                 ],
+                PictureField(
+                  food: food,
+                  kind: _kindNow,
+                  choice: _picture,
+                  onChoice: (p) => setState(() {
+                    _picture = p;
+                    _changed = true;
+                  }),
+                ),
+                const SizedBox(height: Gap.x18),
                 _field(
                   _name,
                   l.foodName,
@@ -734,49 +818,114 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                       : l.optional,
                   open: _macrosOpen,
                   onToggle: () => setState(() => _macrosOpen = !_macrosOpen),
-                  child: Column(
-                    spacing: Gap.x9,
-                    children: [
-                      _pair(
-                        _field(
-                          _protein,
-                          l.protein,
-                          icon: AppIcons.protein,
-                          fill: Hue.white,
-                          focus: _proteinFocus,
-                          next: _carbsFocus,
-                        ),
-                        _field(
-                          _carbs,
-                          l.carbs,
-                          icon: AppIcons.carbs,
-                          fill: Hue.white,
-                          focus: _carbsFocus,
-                          next: _fatFocus,
-                        ),
-                      ),
-                      _pair(
-                        _field(
-                          _fat,
-                          l.fatName,
-                          icon: AppIcons.fat,
-                          fill: Hue.white,
-                          focus: _fatFocus,
-                          next: _fiberFocus,
-                        ),
-                        _field(
-                          _fiber,
-                          l.fiber,
-                          icon: AppIcons.fibre,
-                          fill: Hue.white,
-                          focus: _fiberFocus,
-                        ),
-                      ),
-                    ],
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final side = _fitInPairs(box.maxWidth, [
+                        l.protein,
+                        l.carbs,
+                        l.fatName,
+                        l.fiber,
+                        l.sugar,
+                        l.sodium,
+                      ]);
+                      return Column(
+                        spacing: Gap.x9,
+                        children: [
+                          _pair(
+                            side,
+                            _field(
+                              _protein,
+                              l.protein,
+                              icon: AppIcons.protein,
+                              fill: Hue.white,
+                              focus: _proteinFocus,
+                              next: _carbsFocus,
+                            ),
+                            _field(
+                              _carbs,
+                              l.carbs,
+                              icon: AppIcons.carbs,
+                              fill: Hue.white,
+                              focus: _carbsFocus,
+                              next: _fatFocus,
+                            ),
+                          ),
+                          _pair(
+                            side,
+                            _field(
+                              _fat,
+                              l.fatName,
+                              icon: AppIcons.fat,
+                              fill: Hue.white,
+                              focus: _fatFocus,
+                              next: _fiberFocus,
+                            ),
+                            _field(
+                              _fiber,
+                              l.fiber,
+                              icon: AppIcons.fibre,
+                              fill: Hue.white,
+                              focus: _fiberFocus,
+                              next: _satFatFocus,
+                            ),
+                          ),
+                          _field(
+                            _satFat,
+                            l.satFat,
+                            fill: Hue.white,
+                            focus: _satFatFocus,
+                            next: _sugarFocus,
+                          ),
+                          _pair(
+                            side,
+                            _field(
+                              _sugar,
+                              l.sugar,
+                              fill: Hue.white,
+                              focus: _sugarFocus,
+                              next: _sodiumFocus,
+                            ),
+                            _field(
+                              _sodium,
+                              l.sodium,
+                              fill: Hue.white,
+                              focus: _sodiumFocus,
+                              unit: 'mg',
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 if (clash != null && clash != _Clash.kcalTooHigh)
                   _clashBox(clash),
+                const SizedBox(height: Gap.x7),
+                AccordionRow(
+                  roomy: true,
+                  title: l.foodKind,
+                  note: l.foodKindName(_kindNow),
+                  open: _kindOpen,
+                  onToggle: () => setState(() => _kindOpen = !_kindOpen),
+                  child: Wrap(
+                    spacing: Gap.x7,
+                    runSpacing: context.largeText ? Gap.x7 : 0,
+                    children: [
+                      for (final k in FoodKind.values)
+                        ChoiceChip(
+                          label: Text(l.foodKindName(k)),
+                          selected: k == _kindNow,
+                          onSelected: (_) {
+                            Feel.select();
+                            setState(() {
+                              _kind = k;
+                              _changed = true;
+                            });
+                          },
+                        ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: Gap.x7),
                 AccordionRow(
                   roomy: true,

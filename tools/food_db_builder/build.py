@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Builds the bundled food database.
 
-    python3 build.py --usda DIR --version 2026.12 --out ../../app/assets/food/core.sqlite
+    python3 build.py --data DIR --version 2026.12 --out ../../app/assets/food/core.sqlite
 
-DIR holds the unzipped USDA FoodData Central JSON files (see sources/fetch.py).
-The output holds only public domain data: USDA FoodData Central (CC0) and the
-project's own recipes, whose nutrients are calculated from USDA ingredients.
+DIR holds the files that sources/fetch.py downloads. The output holds only open
+data: USDA FoodData Central (CC0), the UK's CoFID (Open Government Licence) and
+the project's own recipes, whose nutrients are calculated from their
+ingredients. It needs Dart, which gives each food its kind.
 """
 
 import argparse
@@ -14,14 +15,16 @@ import json
 import pathlib
 import re
 import sqlite3
+import subprocess
 import sys
 
 import yaml
 
 from text import fold_spelling, normalise
+from uk import load_uk
 
 HERE = pathlib.Path(__file__).parent
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 # USDA nutrient number -> column.
 NUTRIENTS = {
@@ -40,6 +43,7 @@ UNITS = {
     "tablespoon", "teaspoon", "slice", "serving",
 }
 UNIT_IDS = {"tablespoon": "tbsp", "teaspoon": "tsp", "gram": "g"}
+UK_FILE = "cofid_2021.xlsx"
 SKIP_CATEGORIES = ("baby", "human milk", "infant", "formula")
 
 
@@ -204,9 +208,10 @@ def compile_recipe(dish, cuisine, ingredients, by_name):
         if key not in ingredients:
             raise BuildError(f"{where}: unknown ingredient {key!r}")
         spec = ingredients[key]
-        food = by_name.get(spec["usda"])
+        source = "uk" if "uk" in spec else "usda"
+        food = by_name.get((source, spec[source]))
         if food is None:
-            raise BuildError(f"ingredient {key!r}: no USDA food {spec['usda']!r}")
+            raise BuildError(f"ingredient {key!r}: no {source.upper()} food {spec[source]!r}")
         for c in COLUMNS:
             # One unknown ingredient value makes the dish value unknown.
             if totals[c] is not None:
@@ -275,7 +280,7 @@ def add_translations(folder, dishes):
 
 
 def add_staples(file, foods, dishes):
-    """Gives common USDA foods their everyday names. Returns those foods."""
+    """Gives common foods their everyday names. Returns those foods."""
     path = pathlib.Path(file)
     if not path.exists():
         return []
@@ -283,13 +288,13 @@ def add_staples(file, foods, dishes):
     by_name = {}
     for f in foods:
         # Survey foods are described as eaten and have the best measures.
-        if f["name"] not in by_name or f["dataset"] == "SurveyFoods":
+        if f["name"] not in by_name or f["dataset"] == "SurveyFoods" and by_name[f["name"]]["source"] == "usda":
             by_name[f["name"]] = f
     staples = []
     for name, aliases in yaml.safe_load(path.read_text(encoding="utf-8")).items():
         food = by_name.get(name)
         if food is None:
-            raise BuildError(f"staples: no USDA food {name!r}")
+            raise BuildError(f"staples: no food {name!r}")
         for lang, names in aliases.items():
             for alias in names:
                 key = fold_spelling(alias)
@@ -299,6 +304,58 @@ def add_staples(file, foods, dishes):
         taken |= {fold_spelling(a) for a, _ in food["aliases"]}
         staples.append(food)
     return staples
+
+
+def join_same(file, foods, dishes, uk):
+    """Marks the pairs in same.yaml, so that a search shows only one of them.
+    Returns the UK foods in them."""
+    path = pathlib.Path(file)
+    if not path.exists():
+        return []
+    ours = {}
+    for f in [*foods, *dishes]:
+        # As for the everyday names, the food as eaten wins.
+        for key in (f["name"], f["id"]):
+            if key not in ours or f.get("dataset") == "SurveyFoods":
+                ours[key] = f
+    theirs, joined = {f["name"]: f for f in uk}, []
+    for key, name in yaml.safe_load(path.read_text(encoding="utf-8")).items():
+        a, b = ours.get(key), theirs.get(name)
+        if a is None or b is None:
+            raise BuildError(f"same: no food {key if a is None else name!r}")
+        a["same"] = b["same"] = a["id"]
+        b["aliases"] = list(a["aliases"])
+        b["servings"] = b["servings"] or a["servings"]
+        joined.append(b)
+    return joined
+
+
+def dart_kinds(names):
+    """The kind of each food, from the rules the app has for its signs."""
+    core = HERE.parents[1] / "packages/food_core"
+    r = subprocess.run(
+        ["dart", "run", "tool/kinds.dart"], cwd=core, input="\n".join(names) + "\n",
+        capture_output=True, text=True, encoding="utf-8",
+    )
+    kinds = r.stdout.split()
+    if r.returncode or len(kinds) != len(names):
+        raise BuildError(f"kinds: {r.stderr.strip() or 'one answer for each name was expected'}")
+    return kinds
+
+
+def link_pictures(file, foods):
+    """Each food's picture, and whether it only shows something similar."""
+    path = pathlib.Path(file)
+    if not path.exists():
+        return
+    links = {
+        food: (picture, near)
+        for picture, groups in json.loads(path.read_text(encoding="utf-8")).items()
+        for near, ids in ((0, groups.get("is", [])), (1, groups.get("near", [])))
+        for food in ids
+    }
+    for f in foods:
+        f["picture"], f["near"] = links.get(f["id"], (None, 0))
 
 
 def write_pack(path, foods, meta):
@@ -315,7 +372,13 @@ def write_pack(path, foods, meta):
           name TEXT NOT NULL, cuisine TEXT,
           kcal REAL NOT NULL, protein REAL NOT NULL, carbs REAL NOT NULL, fat REAL NOT NULL,
           fiber REAL, sugar REAL, sat_fat REAL, sodium_mg REAL,
-          added_fat REAL, servings TEXT NOT NULL);
+          added_fat REAL, servings TEXT NOT NULL,
+          -- The same food in another source has the same value here.
+          same TEXT,
+          kind TEXT NOT NULL,
+          -- A picture in pictures/v2. With near it shows something similar.
+          picture TEXT, near INTEGER NOT NULL);
+        CREATE INDEX foods_kind ON foods (kind);
         CREATE TABLE aliases (food INTEGER NOT NULL, alias TEXT NOT NULL, lang TEXT NOT NULL);
         CREATE INDEX aliases_food ON aliases (food);
         -- Marks (M*) must count as letters, or Indic words split at vowel signs.
@@ -327,12 +390,16 @@ def write_pack(path, foods, meta):
     )
     for i, f in enumerate(foods, 1):
         db.execute(
-            "INSERT INTO foods VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO foods VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             [i, f["id"], f["source"], f["name"], f["cuisine"]]
             + [None if f[c] is None else round(f[c], 2) for c in COLUMNS]
             + [
                 None if f["added_fat"] is None else round(f["added_fat"], 2),
                 json.dumps(f["servings"], separators=(",", ":")),
+                f.get("same"),
+                f["kind"],
+                f.get("picture"),
+                f.get("near", 0),
             ],
         )
         db.executemany("INSERT INTO aliases VALUES (?,?,?)", [(i, a, l) for a, l in f["aliases"]])
@@ -352,28 +419,46 @@ def write_pack(path, foods, meta):
 
 
 def build(
-    usda_dir,
+    data_dir,
     out,
     recipes=HERE / "recipes",
     ingredients_file=HERE / "ingredients.yaml",
     staples_file=HERE / "staples.yaml",
+    same_file=HERE / "same.yaml",
+    links_file=HERE.parents[1] / "pictures/links.json",
+    uk=(),
+    kinds=dart_kinds,
     texts=None,
     version="dev",
 ):
     ingredients = yaml.safe_load(pathlib.Path(ingredients_file).read_text(encoding="utf-8"))
-    usda, files = load_usda(usda_dir)
+    usda, files = load_usda(data_dir)
     by_name = {}
     for f in usda:
         # SR Legacy has the most complete values, so it wins for ingredients.
-        if f["name"] not in by_name or f["dataset"] == "SRLegacyFoods":
-            by_name[f["name"]] = f
+        key = ("usda", f["name"])
+        if key not in by_name or f["dataset"] == "SRLegacyFoods":
+            by_name[key] = f
+    by_name |= {("uk", f["name"]): f for f in uk}
     dishes = load_recipes(recipes, ingredients, by_name)
     if texts:
         add_translations(texts, dishes)
     kept, dropped = [], []
-    for f in usda:
+    for f in [*usda, *uk]:
         (dropped if check_plausible(f) else kept).append(f)
     staples = add_staples(staples_file, kept, dishes)
+    staples += join_same(
+        same_file,
+        [f for f in kept if f["source"] == "usda"],
+        dishes,
+        [f for f in kept if f["source"] == "uk"],
+    )
+    everything = [*dishes, *kept]
+    for f, kind in zip(everything, kinds([f["name"] for f in everything])):
+        f["kind"] = kind
+    link_pictures(links_file, everything)
+    # A UK food can be here twice, by its own and as one of a pair.
+    staples = list({f["id"]: f for f in staples}.values())
     first = {f["id"] for f in staples}
     write_pack(
         out,
@@ -383,7 +468,15 @@ def build(
             "version": version,
             "usda_files": ", ".join(sorted(set(files))),
             "usda_licence": "CC0 1.0 (public domain), USDA FoodData Central",
-            "recipe_licence": "CC0 1.0, CaloLens contributors. Calculated from USDA ingredients",
+            **(
+                {
+                    "uk_files": UK_FILE,
+                    "uk_licence": "Open Government Licence v3.0, CoFID 2021, Public Health England",
+                }
+                if uk
+                else {}
+            ),
+            "recipe_licence": "CC0 1.0, CaloLens contributors. Calculated from their ingredients",
             "recipe_status": "First draft, not checked by weighing",
         },
     )
@@ -392,13 +485,17 @@ def build(
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--usda", required=True)
+    p.add_argument("--data", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--version", default="dev")
     a = p.parse_args()
     try:
         dishes, kept, dropped = build(
-            a.usda, a.out, texts=HERE.parents[1] / "app/lib/l10n", version=a.version
+            a.data,
+            a.out,
+            uk=load_uk(pathlib.Path(a.data) / UK_FILE),
+            texts=HERE.parents[1] / "app/lib/l10n",
+            version=a.version,
         )
     except BuildError as e:
         sys.exit(f"Build stopped: {e}")
@@ -407,7 +504,9 @@ def main():
     manifest = {"version": a.version, "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
     out.with_name("manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     size = out.stat().st_size / 1e6
-    print(f"{len(dishes)} dishes, {len(kept)} USDA foods, {len(dropped)} dropped, {size:.1f} MB")
+    british = sum(f["source"] == "uk" for f in kept)
+    print(f"{len(dishes)} dishes, {len(kept) - british} USDA foods, {british} UK foods, {len(dropped)} dropped, {size:.1f} MB")
+    print(f"{sum(f.get('picture') is None for f in [*dishes, *kept])} without a picture")
     for d in sorted(dishes, key=lambda d: -d["kcal"]):
         s = d["servings"][0]
         print(

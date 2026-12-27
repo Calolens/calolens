@@ -9,7 +9,11 @@ import '../features/engine/engine_screen.dart';
 import '../features/engine/how_screen.dart';
 import '../features/engine/model_screen.dart';
 import '../features/backup/backup_screen.dart';
+import '../features/database/database_screen.dart';
+import '../features/database/food_list_screen.dart';
+import '../features/database/food_screen.dart';
 import '../features/food/barcode.dart';
+import '../features/food/picture_choice.dart';
 import '../features/food/custom_food_screen.dart';
 import '../features/food/search_screen.dart';
 import '../features/guides/guide.dart';
@@ -113,7 +117,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/food/:id',
-        builder: (_, s) => _EditFood(s.pathParameters['id']!),
+        builder: (_, s) => FoodScreen(s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/food/:id/edit',
+        builder: (_, s) => _EditFood(
+          s.pathParameters['id']!,
+          seed: s.extra is FoodSeed ? s.extra! as FoodSeed : null,
+        ),
+      ),
+      GoRoute(
+        path: '/pictures',
+        builder: (_, _) => const PicturePickerScreen(),
+      ),
+      GoRoute(path: '/database', builder: (_, _) => const DatabaseScreen()),
+      GoRoute(
+        path: '/database/foods',
+        builder: (_, _) => const FoodListScreen(),
       ),
       GoRoute(path: '/photos', builder: (_, _) => const PhotosScreen()),
       GoRoute(
@@ -220,14 +240,17 @@ final _ownFoodProvider = FutureProvider.autoDispose.family<Food?, String>(
 );
 
 class _EditFood extends ConsumerWidget {
-  const _EditFood(this.id);
+  const _EditFood(this.id, {this.seed});
 
   final String id;
+  final FoodSeed? seed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, found = ref.watch(_ownFoodProvider(id));
-    if (found.value case final food?) return CustomFoodScreen(food: food);
+    if (found.value case final food?) {
+      return CustomFoodScreen(food: food, seed: seed);
+    }
     if (found.isLoading) {
       return AppPage(
         title: l.editFood,

@@ -180,6 +180,9 @@ class AppLocalizationsMni extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'UK ꯒꯤ ꯆꯤꯟꯖꯥꯛꯀꯤ ꯗꯦꯇꯥ';
+
+  @override
   String get sourceRecipe => 'ꯑꯩꯈꯣꯌꯒꯤ ꯔꯦꯁꯤꯄꯤ, ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡ';
 
   @override
@@ -967,10 +970,11 @@ class AppLocalizationsMni extends AppLocalizations {
   String get keepPhotosNote => 'ꯐꯣꯟ ꯑꯁꯤ ꯈꯛꯇꯗꯅꯤ꯫ ꯑꯗꯣꯝꯅ ꯑꯃꯃꯝ ꯗꯤꯂꯤꯠ ꯇꯧꯕ ꯌꯥꯢ꯫';
 
   @override
-  String get barcodeLookup => 'ꯕꯥꯔꯀꯣꯗ ꯑꯣꯟꯂꯥꯏꯟꯗ ꯊꯤꯕ';
+  String get barcodeLookup => 'ꯄꯦꯀꯦꯠꯀꯤ ꯆꯤꯟꯖꯥꯛ ꯑꯣꯟꯂꯥꯏꯟꯗ ꯊꯤꯕ';
 
   @override
-  String get barcodeLookupNote => 'ꯕꯥꯔꯀꯣꯗꯀꯤ ꯃꯁꯤꯡ Open Food Facts ꯇ ꯊꯥꯢ';
+  String get barcodeLookupNote =>
+      'ꯕꯥꯔꯀꯣꯗꯀꯤ ꯃꯁꯤꯡ, ꯅꯠꯇ꯭ꯔꯒ ꯑꯗꯣꯝꯅ ꯊꯤꯕ ꯋꯥꯍꯩ, Open Food Facts ꯇ ꯊꯥꯢ';
 
   @override
   String get dataTitle => 'ꯗꯦꯇꯥ';
@@ -1035,18 +1039,18 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get usdaBody =>
-      'ꯕꯦꯁꯤꯛ ꯆꯤꯟꯖꯥꯛꯁꯤꯡꯒꯤ ꯗꯦꯇꯥ ꯑꯃꯦꯔꯤꯀꯥꯒꯤ ꯂꯧꯎ ꯁꯤꯡꯎ ꯗꯤꯄꯥꯔꯠꯃꯦꯟꯠꯇꯒꯤ (USDA) ꯂꯥꯛꯄꯅꯤ꯫ ꯗꯦꯇꯥ ꯑꯁꯤ ꯄꯕ꯭ꯂꯤꯛ ꯗꯣꯃꯦꯟꯗ (CC0) ꯂꯩ꯫ USDA ꯅ ꯑꯦꯞ ꯑꯁꯤꯕꯨ ꯁꯧꯒꯠꯇꯦ꯫';
+      'ꯕꯦꯁꯤꯛ ꯆꯤꯟꯖꯥꯛ ꯀꯌꯥ ꯑꯃꯒꯤ ꯗꯦꯇꯥ ꯑꯃꯦꯔꯤꯀꯥꯒꯤ ꯂꯧꯎ ꯁꯤꯡꯎ ꯗꯤꯄꯥꯔꯠꯃꯦꯟꯠꯇꯒꯤ (USDA) ꯂꯥꯛꯄꯅꯤ꯫ ꯗꯦꯇꯥ ꯑꯁꯤ ꯄꯕ꯭ꯂꯤꯛ ꯗꯣꯃꯦꯟꯗ (CC0) ꯂꯩ꯫ USDA ꯅ ꯑꯦꯞ ꯑꯁꯤꯕꯨ ꯁꯧꯒꯠꯇꯦ꯫';
 
   @override
   String get recipesTitle => 'CaloLens ꯀꯤ ꯔꯦꯁꯤꯄꯤ';
 
   @override
   String get recipesBody =>
-      'ꯏꯟꯗꯤꯌꯥꯒꯤ ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ ꯑꯁꯤ ꯑꯩꯈꯣꯌꯒꯤ ꯔꯦꯁꯤꯄꯤ ꯑꯃꯁꯨꯡ USDA ꯒꯤ ꯏꯟꯒ꯭ꯔꯦꯗꯤꯌꯟꯇꯁꯤꯡꯗꯒꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯕꯅꯤ꯫ ꯃꯁꯤ ꯑꯍꯥꯟꯕ ꯗ꯭ꯔꯥꯐꯠꯅꯤ, ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯀꯅꯥꯅꯁꯨ ꯑꯔꯨꯝꯕ ꯑꯣꯟꯗꯨꯅ ꯌꯦꯡꯁꯤꯟꯗ꯭ꯔꯤ꯫ ꯑꯗꯣꯝꯅ ꯊꯣꯡꯕ ꯑꯗꯨ ꯌꯥꯝꯅ ꯈꯦꯟꯅꯕ ꯌꯥꯢ, ꯃꯔꯨꯑꯣꯢꯅ ꯊꯥꯎꯗ꯫';
+      'ꯏꯟꯗꯤꯌꯥꯒꯤ ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ ꯑꯁꯤ ꯑꯩꯈꯣꯌꯒꯤ ꯔꯦꯁꯤꯄꯤ ꯑꯃꯁꯨꯡ USDA ꯑꯃꯁꯨꯡ UK ꯒꯤ ꯗꯦꯇꯥꯒꯤ ꯏꯟꯒ꯭ꯔꯦꯗꯤꯌꯟꯇꯁꯤꯡꯗꯒꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯕꯅꯤ꯫ ꯃꯁꯤ ꯑꯍꯥꯟꯕ ꯗ꯭ꯔꯥꯐꯠꯅꯤ, ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯀꯅꯥꯅꯁꯨ ꯑꯔꯨꯝꯕ ꯑꯣꯟꯗꯨꯅ ꯌꯦꯡꯁꯤꯟꯗ꯭ꯔꯤ꯫ ꯑꯗꯣꯝꯅ ꯊꯣꯡꯕ ꯑꯗꯨ ꯌꯥꯝꯅ ꯈꯦꯟꯅꯕ ꯌꯥꯢ, ꯃꯔꯨꯑꯣꯢꯅ ꯊꯥꯎꯗ꯫';
 
   @override
   String get offBody =>
-      'ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯄ꯭ꯔꯣꯗꯛꯇꯁꯤꯡ Open Food Facts ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯗꯒꯤ Open Database License (ODbL) ꯒꯤ ꯃꯈꯥꯗ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯗꯨ ꯑꯇꯩ ꯆꯤꯟꯖꯥꯛꯁꯤꯡꯗꯒꯤ ꯇꯣꯉꯥꯟꯅ ꯊꯝꯃꯤ꯫';
+      'ꯄꯦꯀꯦꯠꯀꯤ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ Open Food Facts ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯗꯒꯤ Open Database License (ODbL) ꯒꯤ ꯃꯈꯥꯗ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯗꯨ ꯑꯇꯩ ꯆꯤꯟꯖꯥꯛꯁꯤꯡꯗꯒꯤ ꯇꯣꯉꯥꯟꯅ ꯊꯝꯃꯤ꯫';
 
   @override
   String get rangesTitle => 'ꯀꯦꯂꯣꯔꯤꯒꯤ ꯔꯦꯟꯖꯒꯤ ꯃꯔꯃꯗ';
@@ -1574,13 +1578,10 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get dishesNote =>
-      'ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ ꯑꯩꯈꯣꯌꯒꯤ ꯔꯦꯁꯤꯄꯤꯗꯒꯤ ꯂꯥꯛꯄꯅꯤ, ꯃꯁꯤ ꯍꯧꯖꯤꯛꯁꯨ ꯗ꯭ꯔꯥꯐꯠꯅꯤ꯫ ꯕꯦꯁꯤꯛ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ USDA ꯗꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫';
+      'ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ ꯑꯩꯈꯣꯌꯒꯤ ꯔꯦꯁꯤꯄꯤꯗꯒꯤ ꯂꯥꯛꯄꯅꯤ, ꯃꯁꯤ ꯍꯧꯖꯤꯛꯁꯨ ꯗ꯭ꯔꯥꯐꯠꯅꯤ꯫ ꯕꯦꯁꯤꯛ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ USDA ꯑꯃꯁꯨꯡ UK ꯗꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫';
 
   @override
   String get tagYours => 'ꯑꯗꯣꯝꯒꯤ';
-
-  @override
-  String get tagScanned => 'ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ';
 
   @override
   String editNamed(String food) {
@@ -2058,7 +2059,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get backupLeavesOut => 'ꯌꯥꯎꯗꯕ';
 
   @override
-  String get backupLeavesOutList => 'ꯐꯣꯇꯣ\nAPI ꯀꯤ\nAI ꯍꯤꯁ꯭ꯇꯣꯔꯤ';
+  String get backupLeavesOutList => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ\nAPI ꯀꯤ\nAI ꯍꯤꯁ꯭ꯇꯣꯔꯤ';
 
   @override
   String get restoreIntro =>
@@ -4019,7 +4020,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get foodPicturesNote =>
-      'ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯐꯣꯇꯣ GitHub ꯇꯒꯤ ꯄꯨꯟꯅ ꯂꯥꯛꯏ꯫ ꯑꯗꯣꯝꯅ ꯑꯇꯣꯞꯄ ꯆꯤꯟꯖꯥꯛ ꯑꯃ ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯃꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯈꯛꯇꯃꯛ Wikipedia ꯗ ꯆꯠꯂꯤ꯫';
+      'ꯑꯄꯤꯛꯄ ꯐꯣꯇꯣꯁꯤꯡ ꯄꯨꯟꯅ ꯂꯥꯛꯏ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯑꯗꯣꯝꯅ ꯀꯔꯤ ꯆꯥꯕꯒꯦ ꯍꯥꯢꯕ ꯀꯅꯥꯅꯁꯨ ꯈꯪꯗꯦ꯫ ꯑꯗꯣꯝꯅ ꯆꯤꯟꯖꯥꯛ ꯑꯃ ꯍꯥꯡꯗꯣꯛꯄ ꯃꯇꯝꯗ ꯃꯁꯤꯒꯤ ꯑꯆꯥꯎꯕ ꯐꯣꯇꯣ ꯂꯣꯗ ꯇꯧꯢ꯫';
 
   @override
   String pictureBy(String author, String licence) {
@@ -4031,8 +4032,344 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get pictureCreditsIntro =>
-      'ꯐꯣꯇꯣ ꯑꯁꯤ Wikimedia Commons ꯀꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯒꯤꯅꯤ꯫ ꯃꯈꯣꯢꯕꯨ ꯑꯄꯤꯛꯄ ꯑꯣꯢꯍꯟꯂꯦ, ꯈꯔꯗꯤ ꯀꯛꯂꯦ꯫ ꯂꯥꯏꯁꯦꯟꯁ ꯌꯦꯡꯅꯕ ꯑꯃ ꯅꯝꯕꯤꯌꯨ꯫';
+      'ꯐꯣꯇꯣꯁꯤꯡ ꯑꯁꯤ Wikimedia Commons ꯀꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯗꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯈꯣꯢ ꯑꯁꯤ ꯄꯤꯛꯍꯟꯈ꯭ꯔꯦ, ꯑꯃꯁꯨꯡ ꯈꯔꯗꯤ ꯃꯄꯥꯟ ꯀꯛꯈ꯭ꯔꯦ꯫ ꯂꯥꯏꯁꯦꯟꯁ ꯌꯦꯡꯅꯕ ꯐꯣꯇꯣ ꯑꯃꯗ ꯅꯝꯕꯤꯌꯨ꯫';
 
   @override
-  String get leavesFood => 'ꯑꯗꯣꯝꯅ ꯍꯥꯡꯗꯣꯛꯂꯤꯕ ꯆꯤꯟꯖꯥꯛꯀꯤ ꯃꯃꯤꯡ, ꯃꯗꯨꯒꯤ ꯐꯣꯇꯣꯒꯤꯗꯃꯛ';
+  String get leavesFood => 'ꯑꯗꯣꯝꯅ ꯍꯥꯡꯗꯣꯛꯄ ꯐꯣꯇꯣ ꯑꯗꯨ ꯀꯔꯝꯕ ꯆꯤꯟꯖꯥꯛꯀꯤꯅꯣ ꯍꯥꯢꯕ';
+
+  @override
+  String get foodDatabase => 'ꯆꯤꯟꯖꯥꯛꯀꯤ ꯗꯦꯇꯥꯕꯦꯖ';
+
+  @override
+  String get foodDatabaseNote => 'ꯆꯤꯟꯖꯥꯛ ꯈꯨꯗꯤꯡꯃꯛ, ꯃꯁꯤꯒꯤ ꯃꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯐꯣꯇꯣ';
+
+  @override
+  String get allFoods => 'ꯆꯤꯟꯖꯥꯛ ꯄꯨꯝꯅꯃꯛ';
+
+  @override
+  String foodCount(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ꯆꯤꯟꯖꯥꯛ $shown',
+      one: 'ꯆꯤꯟꯖꯥꯛ $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodSources => 'ꯁꯣꯔꯁ';
+
+  @override
+  String get foodSourcesNote =>
+      'ꯁꯣꯔꯁ ꯑꯅꯤꯗ ꯃꯥꯟꯅꯕ ꯆꯤꯟꯖꯥꯛ ꯂꯩꯔꯕꯗꯤ, ꯊꯤꯕ ꯃꯇꯝꯗ ꯂꯤꯁꯠꯇ ꯍꯦꯟꯅ ꯃꯊꯛꯇ ꯂꯩꯕ ꯑꯗꯨ ꯎꯠꯀꯅꯤ꯫ ꯑꯗꯣꯝꯅ ꯏꯁꯤꯟꯈ꯭ꯔꯕ ꯆꯥꯛꯁꯤꯡꯗꯤ ꯍꯣꯡꯗꯦ꯫';
+
+  @override
+  String get yourFoods => 'ꯑꯗꯣꯝꯒꯤ ꯆꯤꯟꯖꯥꯛ';
+
+  @override
+  String get yourFoodsNote => 'ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯑꯣꯟ, ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯑꯍꯥꯟꯕꯗ';
+
+  @override
+  String get indianDishes => 'ꯏꯟꯗꯤꯌꯥꯒꯤ ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛ';
+
+  @override
+  String get packagedFoods => 'ꯄꯦꯀꯦꯠꯀꯤ ꯆꯤꯟꯖꯥꯛ';
+
+  @override
+  String get sourceUsdaLong => 'USDA ꯒꯤ ꯆꯤꯟꯖꯥꯛꯀꯤ ꯗꯦꯇꯥ';
+
+  @override
+  String moveUp(String name) {
+    return '$name ꯃꯊꯛꯇ ꯄꯨꯕꯤꯌꯨ';
+  }
+
+  @override
+  String moveDown(String name) {
+    return '$name ꯃꯈꯥꯗ ꯄꯨꯕꯤꯌꯨ';
+  }
+
+  @override
+  String get pictures => 'ꯐꯣꯇꯣ';
+
+  @override
+  String get picturesAll => 'ꯐꯣꯇꯣ ꯄꯨꯝꯅꯃꯛ ꯐꯣꯟ ꯑꯁꯤꯗ ꯊꯝꯕ';
+
+  @override
+  String picturesAllNote(String mb) {
+    return '$mb MB, Wi-Fi ꯗ ꯇꯧꯕꯅ ꯍꯦꯟꯅ ꯐꯩ꯫ ꯑꯅꯧꯕ ꯐꯣꯇꯣꯁꯤꯡ ꯃꯁꯥꯅ ꯂꯥꯛꯀꯅꯤ꯫';
+  }
+
+  @override
+  String picturesComing(String here, String total) {
+    return '$total ꯒꯤ ꯃꯅꯨꯡꯗ $here ꯂꯥꯛꯂꯦ';
+  }
+
+  @override
+  String picturesHere(String total, String mb) {
+    return '$total ꯄꯨꯝꯅꯃꯛ ꯂꯥꯛꯂꯦ, $mb MB';
+  }
+
+  @override
+  String get picturesStopped =>
+      'ꯗꯥꯎꯅꯂꯣꯗ ꯂꯦꯞꯈ꯭ꯔꯦ꯫ ꯑꯗꯣꯝꯒꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ, ꯑꯗꯨꯒ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫';
+
+  @override
+  String get picturesLook => 'ꯑꯅꯧꯕ ꯐꯣꯇꯣ ꯊꯤꯕꯤꯌꯨ';
+
+  @override
+  String get picturesFresh => 'ꯑꯅꯧꯕ ꯐꯣꯇꯣ ꯂꯥꯛꯂꯦ';
+
+  @override
+  String get picturesSame => 'ꯑꯗꯣꯝꯗ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯑꯅꯧꯕ ꯐꯣꯇꯣ ꯂꯩꯔꯦ';
+
+  @override
+  String get picturesFailed =>
+      'ꯐꯣꯇꯣꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯕ ꯉꯝꯈꯤꯗꯦ꯫ ꯑꯗꯣꯝꯒꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ꯫';
+
+  @override
+  String get picturesDelete => 'ꯑꯆꯥꯎꯕ ꯐꯣꯇꯣ ꯗꯤꯂꯤꯠ ꯇꯧꯕꯤꯌꯨ';
+
+  @override
+  String get picturesDeleted => 'ꯑꯆꯥꯎꯕ ꯐꯣꯇꯣ ꯗꯤꯂꯤꯠ ꯇꯧꯔꯦ';
+
+  @override
+  String get nutrientsShown => 'ꯎꯠꯀꯗꯕ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯌꯟꯇꯁꯤꯡ';
+
+  @override
+  String get nutrientsShownNote =>
+      'ꯄ꯭ꯔꯣꯇꯤꯟ, ꯀꯥꯔꯕ ꯑꯃꯁꯨꯡ ꯐꯦꯠꯀ ꯂꯣꯌꯅꯅ꯫ ꯆꯤꯟꯖꯥꯛ ꯀꯌꯥ ꯑꯃꯗ ꯃꯁꯤꯒꯤ ꯃꯅꯨꯡꯗ ꯈꯔꯒꯤ ꯗꯦꯇꯥ ꯂꯩꯇꯦ꯫';
+
+  @override
+  String get sugar => 'ꯆꯤꯅꯤ';
+
+  @override
+  String get satFat => 'ꯁꯦꯆꯨꯔꯦꯇꯦꯗ ꯐꯦꯠ';
+
+  @override
+  String get sodium => 'ꯁꯣꯗꯤꯌꯝ';
+
+  @override
+  String get filter => 'ꯐꯤꯜꯇꯔ';
+
+  @override
+  String get filterAll => 'ꯄꯨꯝꯅꯃꯛ';
+
+  @override
+  String get filterEdited => 'ꯁꯦꯝꯗꯣꯛꯂꯕ';
+
+  @override
+  String get filterHidden => 'ꯂꯣꯠꯂꯕ';
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ꯐꯤꯜꯇꯔ $count',
+      one: 'ꯐꯤꯜꯇꯔ $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterClear => 'ꯐꯤꯜꯇꯔ ꯂꯧꯊꯣꯛꯄꯤꯌꯨ';
+
+  @override
+  String filterShow(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ꯆꯤꯟꯖꯥꯛ $shown ꯎꯠꯄꯤꯌꯨ',
+      one: 'ꯆꯤꯟꯖꯥꯛ $count ꯎꯠꯄꯤꯌꯨ',
+      zero: 'ꯆꯤꯟꯖꯥꯛ ꯂꯩꯇꯦ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodKind => 'ꯆꯤꯟꯖꯥꯛꯀꯤ ꯃꯈꯜ';
+
+  @override
+  String get foodSource => 'ꯁꯣꯔꯁ';
+
+  @override
+  String get foodOrder => 'ꯄꯔꯦꯡ';
+
+  @override
+  String get orderName => 'ꯃꯃꯤꯡ';
+
+  @override
+  String get orderKcal => 'ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯕ ꯀꯦꯂꯣꯔꯤ';
+
+  @override
+  String get orderProtein => 'ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯕ ꯄ꯭ꯔꯣꯇꯤꯟ';
+
+  @override
+  String get kindFlatbread => 'ꯔꯣꯇꯤ ꯑꯃꯁꯨꯡ ꯗꯣꯁꯥ';
+
+  @override
+  String get kindBread => 'ꯕ꯭ꯔꯦꯗ';
+
+  @override
+  String get kindGrain => 'ꯆꯦꯡ ꯑꯃꯁꯨꯡ ꯃꯍꯩ ꯃꯔꯣꯡ';
+
+  @override
+  String get kindCurry => 'ꯗꯥꯜ ꯑꯃꯁꯨꯡ ꯑꯦꯟꯁꯥꯡ';
+
+  @override
+  String get kindMeat => 'ꯁꯥ';
+
+  @override
+  String get kindFish => 'ꯉꯥ';
+
+  @override
+  String get kindEgg => 'ꯌꯦꯔꯨꯝ';
+
+  @override
+  String get kindDairy => 'ꯁꯪꯒꯣꯝ ꯑꯃꯁꯨꯡ ꯗꯍꯤ';
+
+  @override
+  String get kindVegetable => 'ꯃꯅꯥ ꯃꯁꯤꯡ';
+
+  @override
+  String get kindFruit => 'ꯎꯍꯩ';
+
+  @override
+  String get kindNut => 'ꯕꯥꯗꯥꯝ ꯑꯃꯁꯨꯡ ꯃꯔꯨ';
+
+  @override
+  String get kindSweet => 'ꯃꯤꯊꯥꯏ';
+
+  @override
+  String get kindSnack => 'ꯁ꯭ꯅꯦꯛꯁ';
+
+  @override
+  String get kindFastFood => 'ꯐꯥꯁ꯭ꯇ ꯐꯨꯗ';
+
+  @override
+  String get kindHotDrink => 'ꯆꯥ ꯑꯃꯁꯨꯡ ꯀꯣꯐꯤ';
+
+  @override
+  String get kindDrink => 'ꯀꯣꯜꯗ ꯗ꯭ꯔꯤꯡꯀꯁ';
+
+  @override
+  String get kindFat => 'ꯊꯥꯎ ꯑꯃꯁꯨꯡ ꯘꯤ';
+
+  @override
+  String get kindOther => 'ꯑꯇꯩ';
+
+  @override
+  String get noFoodsHere => 'ꯃꯐꯝ ꯑꯁꯤꯗ ꯀꯔꯤꯃꯠꯇ ꯂꯩꯇꯦ';
+
+  @override
+  String get noFoodsYours => 'ꯑꯗꯣꯝ ꯃꯁꯥꯅ ꯍꯥꯞꯆꯤꯟꯕ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ ꯃꯐꯝ ꯑꯁꯤꯗ ꯂꯩ꯫';
+
+  @override
+  String get noFoodsEdited =>
+      'ꯆꯤꯟꯖꯥꯛ ꯑꯃꯒꯤ ꯃꯁꯤꯡ, ꯃꯃꯤꯡ ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯇꯣ ꯍꯣꯡꯗꯣꯛꯅꯕ, ꯃꯗꯨ ꯍꯥꯡꯗꯣꯛꯇꯨꯅ “ꯆꯤꯟꯖꯥꯛ ꯁꯦꯝꯗꯣꯛꯄꯤꯌꯨ” ꯗ ꯅꯝꯕꯤꯌꯨ꯫';
+
+  @override
+  String get noFoodsFavourites =>
+      'ꯆꯤꯟꯖꯥꯛ ꯑꯃ ꯃꯐꯝ ꯑꯁꯤꯗ ꯐꯪꯅꯕ ꯃꯁꯤꯒꯤ ꯁ꯭ꯇꯥꯔꯗ ꯅꯝꯕꯤꯌꯨ꯫';
+
+  @override
+  String get noFoodsHidden =>
+      'ꯑꯗꯣꯝꯅ ꯂꯣꯠꯄ ꯆꯤꯟꯖꯥꯛꯁꯤꯡ ꯂꯤꯁꯠ ꯑꯃꯁꯨꯡ ꯊꯤꯕ ꯄꯨꯝꯅꯃꯛꯇ ꯎꯠꯂꯔꯣꯢ, ꯃꯐꯝ ꯑꯁꯤꯗ ꯂꯩꯒꯅꯤ꯫';
+
+  @override
+  String get noFoodsFilter =>
+      'ꯆꯨꯅꯕ ꯆꯤꯟꯖꯥꯛ ꯂꯩꯇꯦ꯫ ꯐꯤꯜꯇꯔ ꯍꯟꯊꯕꯤꯌꯨ ꯅꯠꯇ꯭ꯔꯒ ꯑꯇꯣꯞꯄ ꯋꯥꯍꯩ ꯑꯃ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫';
+
+  @override
+  String get noData => 'ꯗꯦꯇꯥ ꯂꯩꯇꯦ';
+
+  @override
+  String get hideFood => 'ꯂꯣꯠꯄꯤꯌꯨ';
+
+  @override
+  String get unhideFood => 'ꯑꯃꯨꯛ ꯎꯠꯄꯤꯌꯨ';
+
+  @override
+  String get foodHidden => 'ꯂꯣꯠꯂꯦ꯫ ꯏꯁꯤꯟꯈ꯭ꯔꯕ ꯆꯥꯛꯁꯤꯡꯗꯤ ꯂꯩꯒꯅꯤ꯫';
+
+  @override
+  String get foodShown => 'ꯆꯤꯟꯖꯥꯛ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅ ꯎꯠꯂꯦ';
+
+  @override
+  String get addToMeal => 'ꯆꯥꯛ ꯑꯃꯗ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
+
+  @override
+  String get backToOriginal => 'ꯑꯣꯔꯤꯖꯤꯅꯦꯜꯗ ꯍꯟꯕꯤꯌꯨ';
+
+  @override
+  String get originalBack => 'ꯑꯣꯔꯤꯖꯤꯅꯦꯜ ꯑꯗꯨ ꯍꯟꯂꯛꯂꯦ';
+
+  @override
+  String get similarFood => 'ꯃꯥꯟꯅꯕ ꯆꯤꯟꯖꯥꯛ ꯑꯃ';
+
+  @override
+  String updateOldMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ꯑꯔꯤꯕ ꯆꯥꯛ $count ꯗ ꯇꯣꯉꯥꯟꯕ ꯃꯁꯤꯡ ꯌꯥꯎꯏ꯫',
+      one: 'ꯑꯔꯤꯕ ꯆꯥꯛ $count ꯗ ꯇꯣꯉꯥꯟꯕ ꯃꯁꯤꯡ ꯌꯥꯎꯏ꯫',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateOldMealsYes => 'ꯑꯞꯗꯦꯠ ꯇꯧꯕꯤꯌꯨ';
+
+  @override
+  String oldMealsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ꯆꯥꯛ $count ꯑꯞꯗꯦꯠ ꯇꯧꯔꯦ',
+      one: 'ꯆꯥꯛ $count ꯑꯞꯗꯦꯠ ꯇꯧꯔꯦ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picture => 'ꯐꯣꯇꯣ';
+
+  @override
+  String get pictureTake => 'ꯐꯣꯇꯣ ꯂꯧꯕꯤꯌꯨ';
+
+  @override
+  String get pictureChoose => 'ꯑꯦꯞꯇꯒꯤ ꯈꯟꯕꯤꯌꯨ';
+
+  @override
+  String get pictureNone => 'ꯐꯣꯇꯣ ꯌꯥꯎꯗꯕ';
+
+  @override
+  String get pictureUsual => 'ꯑꯦꯞ ꯃꯁꯥꯒꯤ ꯐꯣꯇꯣ';
+
+  @override
+  String get pictureYours => 'ꯑꯗꯣꯝꯒꯤ ꯐꯣꯇꯣ';
+
+  @override
+  String get searchPictures => 'ꯐꯣꯇꯣ ꯊꯤꯕꯤꯌꯨ';
+
+  @override
+  String get searchPackaged => 'ꯄꯦꯀꯦꯠꯀꯤ ꯆꯤꯟꯖꯥꯛ ꯑꯣꯟꯂꯥꯏꯟꯗ ꯊꯤꯕꯤꯌꯨ';
+
+  @override
+  String get searchPackagedNote => 'ꯋꯥꯍꯩ ꯑꯁꯤ ꯈꯛꯇ Open Food Facts ꯇ ꯊꯥꯢ';
+
+  @override
+  String packagedNone(String query) {
+    return 'Open Food Facts ꯇ “$query” ꯒꯤꯗꯃꯛ ꯗꯦꯇꯥ ꯃꯄꯨꯡ ꯐꯥꯕ ꯄ꯭ꯔꯣꯗꯛꯠ ꯂꯩꯇꯦ꯫';
+  }
+
+  @override
+  String get packagedBusy =>
+      'ꯍꯧꯖꯤꯛ Open Food Facts ꯇ ꯊꯤꯕ ꯌꯥꯝꯅ ꯌꯥꯝꯂꯦ꯫ ꯃꯤꯅꯤꯠ ꯑꯃꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫';
+
+  @override
+  String get ukBody =>
+      'ꯆꯤꯟꯖꯥꯛ ꯀꯌꯥ ꯑꯃꯒꯤ ꯗꯦꯇꯥ UK ꯁꯔꯀꯥꯔꯅ ꯐꯣꯡꯕ McCance and Widdowson’s Composition of Foods ꯇꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯁꯤꯗ Open Government Licence v3.0 ꯒꯤ ꯃꯈꯥꯗ ꯂꯥꯏꯁꯦꯟꯁ ꯄꯤꯔꯕ ꯄꯕ꯭ꯂꯤꯛ ꯁꯦꯛꯇꯔꯒꯤ ꯏꯟꯐꯣꯔꯃꯦꯁꯟ ꯌꯥꯎꯏ꯫ UK ꯅ ꯑꯦꯞ ꯑꯁꯤꯕꯨ ꯁꯧꯒꯠꯇꯦ꯫ ꯃꯁꯤꯒꯤ ꯀꯥꯔꯕꯗ ꯐꯥꯏꯕꯔ ꯌꯥꯎꯗꯦ, USDA ꯒꯤ ꯀꯥꯔꯕꯗꯗꯤ ꯌꯥꯎꯏ꯫';
 }
