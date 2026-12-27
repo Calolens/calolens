@@ -1,3 +1,5 @@
+import 'package:ai_core/ai_core.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -171,7 +173,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         actions: [
           FilledButton(
             onPressed: () async {
-              if (setup) await context.push('/ai');
+              if (setup) await context.push('/engine');
               if (mounted) again();
             },
             child: Text(setup ? l.openAiSettings : l.tryAgain),
@@ -290,10 +292,11 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
   /// above, so it is read aloud but not shown.
   List<Widget> _words(BuildContext context) {
     final l = context.l, s = _summary;
-    final ai = ref.watch(activeAiProvider).value;
-    if (ai == null) return const [];
-    final writes = ref.watch(settingsProvider.select((s) => s.aiSummaries));
-    final canSpeak = ai.provider.speaker != null;
+    final writer = ref.watch(jobAiProvider(AiJob.summary)).value;
+    final reader = ref.watch(jobAiProvider(AiJob.voice)).value;
+    final writes =
+        writer != null &&
+        ref.watch(settingsProvider.select((s) => s.aiSummaries));
     return [
       if (writes) ...[
         const SizedBox(height: Gap.x42),
@@ -303,7 +306,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   s!.error!,
                   l.again(
                     _noSummary,
-                    l.noSummary(l.aiError(s.error!, ai.name)),
+                    l.noSummary(l.aiError(s.error!, writer.name)),
                   ),
                   _write,
                 )
@@ -318,7 +321,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                       ] else ...[
                         SelectableText(s.text, style: context.text.bodyLarge),
                         Text(
-                          l.writtenBy(ai.name),
+                          l.writtenBy(writer.name),
                           style: context.text.bodySmall,
                         ),
                       ],
@@ -327,7 +330,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 ),
         ),
       ],
-      if (canSpeak && s != null) ...[
+      if (reader != null && s != null) ...[
         const SizedBox(height: Gap.x18),
         if (_voiceError != null)
           Padding(
@@ -335,7 +338,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             padding: const EdgeInsets.only(bottom: Gap.x18),
             child: _problem(
               _voiceError!,
-              l.again(_noVoice, l.aiError(_voiceError!, ai.name)),
+              l.again(_noVoice, l.aiError(_voiceError!, reader.name)),
               _speak,
             ),
           )

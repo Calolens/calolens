@@ -238,15 +238,15 @@ void main() {
               settings: AppSettings(
                 onboarded: true,
                 barcodeLookup: false,
-                providerId: ai == null ? null : 'sarvam',
+                engine: ai == null ? const {} : engineOf(AiVendor.sarvam),
               ),
               dir: own,
             ),
           ),
           secretsProvider.overrideWithValue(MemorySecrets()),
           if (ai != null)
-            activeAiProvider.overrideWith(
-              (ref) async => ActiveAi(
+            jobAiProvider.overrideWith(
+              (ref, job) async => ActiveAi(
                 ai,
                 ProviderSetup(
                   vendor: AiVendor.sarvam,

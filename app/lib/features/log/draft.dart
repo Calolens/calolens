@@ -216,7 +216,7 @@ class MealDraft {
     this.photo,
     this.photoPath,
     this.aiRunId,
-    this.sentTo,
+    this.sentTo = const {},
     this.summary,
     this.decisionsFailed = false,
     this.isNew = true,
@@ -247,8 +247,8 @@ class MealDraft {
   final String? photoPath;
   final String? aiRunId;
 
-  /// The provider that analysed this meal, or null when it stayed offline.
-  final String? sentTo;
+  /// Everyone who got something of this meal. Empty when it stayed here.
+  final Set<String> sentTo;
   final String? summary;
 
   /// The decision step failed, so fixed rules picked the answers.
@@ -263,7 +263,7 @@ class MealDraft {
     MealSlot? slot,
     List<DraftItem>? items,
     DateTime? loggedAt,
-    String? sentTo,
+    Set<String>? sentTo,
   }) => MealDraft(
     id: id,
     loggedAt: loggedAt ?? this.loggedAt,

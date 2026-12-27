@@ -10,7 +10,7 @@ import 'icons.dart';
 import 'theme.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.5.0';
+const appVersion = '0.6.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
@@ -26,6 +26,14 @@ String fmt(double v) => _whole.format(v);
 String fmtGrams(double v) => v < 10 ? _tenth.format(v) : _whole.format(v);
 
 extension Labels on AppLocalizations {
+  /// "Google", "Google and Sarvam AI" or "Google, OpenAI and Sarvam AI".
+  String names(Iterable<String> all) {
+    final n = all.toList();
+    return n.length < 2
+        ? n.join()
+        : andJoin(n.sublist(0, n.length - 1).join(', '), n.last);
+  }
+
   String slot(MealSlot s) => switch (s) {
     MealSlot.breakfast => slotBreakfast,
     MealSlot.lunch => slotLunch,

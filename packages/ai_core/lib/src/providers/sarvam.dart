@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 
 import '../decisions.dart';
 import '../errors.dart';
+import '../models.dart';
 import '../provider.dart';
 import 'openai_compatible.dart';
 
@@ -50,6 +51,8 @@ class SarvamProvider extends OpenAiCompatibleProvider {
     'od-IN': 'Odia',
   };
 
+  static const _decisionModels = {'clef', 'sarvam-prism'};
+
   /// Uses the decision models, which return probabilities and no text.
   @override
   Future<AiResult<List<Decision>>> decide(
@@ -60,34 +63,18 @@ class SarvamProvider extends OpenAiCompatibleProvider {
     final model = modelFor(
       image == null ? AiJob.textDecision : AiJob.photoDecision,
     );
+    // A chat model that was picked for this job answers in JSON.
+    if (!_decisionModels.contains(model)) {
+      return super.decide(state, questions, image: image);
+    }
     final clock = Stopwatch()..start();
     final r = await http.post('v2/systemone', {
       'model': model,
       'state': state,
-      'questions': {for (final q in questions) q.id: _question(q)},
+      'questions': {for (final q in questions) q.id: typedQuestion(q)},
       if (image != null) 'images': [image.dataUrl],
     });
-    final answers = r['answers'];
-    if (answers is! Map) {
-      throw const AiException(AiErrorKind.badResponse, 'No answers');
-    }
-    final out = <Decision>[];
-    for (final q in questions) {
-      final a = answers[q.id];
-      if (a is! Map) continue;
-      final Object? probabilities;
-      if (q is YesNoQuestion) {
-        final yes = a['noul'];
-        probabilities = yes is num ? {'yes': yes, 'no': 1 - yes} : null;
-      } else {
-        probabilities = a['probabilities'];
-      }
-      final d = Decision.tryParse(q, probabilities);
-      if (d != null) out.add(d);
-    }
-    if (out.isEmpty) {
-      throw const AiException(AiErrorKind.badResponse, 'No usable answers');
-    }
+    final out = parseTypedDecisions(r['answers'], questions);
     final usage = r['usage'];
     return AiResult(
       out,
@@ -97,24 +84,112 @@ class SarvamProvider extends OpenAiCompatibleProvider {
         inputTokens: usage is Map
             ? (usage['input_tokens'] ?? usage['prompt_tokens']) as int?
             : null,
-        raw: jsonEncode(answers),
+        raw: jsonEncode(r['answers']),
       ),
     );
   }
 
-  static Map<String, Object?> _question(Question q) => switch (q) {
-    ChoiceQuestion(:final options) => {
-      'type': 'choice',
-      'instructions': q.instructions,
-      'criteria': options,
-    },
-    ScoreQuestion(:final levels) => {
-      'type': 'score',
-      'instructions': q.instructions,
-      'criteria': levels,
-    },
-    YesNoQuestion() => {'type': 'noul', 'instructions': q.instructions},
-  };
+  /// In JSON mode Sarvam 105B mostly answers with "...". It writes good JSON
+  /// when only the prompt asks for it. See docs/model-checks.md.
+  @override
+  bool structuredFor(String model) => model != 'sarvam-105b';
+
+  static const knownModels = [
+    ModelInfo(
+      'gemma4',
+      imageJobs,
+      name: 'Gemma 4 31B',
+      trait: ModelTrait.balanced,
+      price: ModelPrice('INR', 35, output: 90),
+    ),
+    ModelInfo(
+      'glm5.3-flash',
+      imageJobs,
+      name: 'GLM 5.3 Flash',
+      trait: ModelTrait.fast,
+      price: ModelPrice('INR', 13.5, output: 45),
+    ),
+    ModelInfo(
+      'sarvam-105b-conversations',
+      textJobs,
+      name: 'Sarvam 105B Conversations',
+      trait: ModelTrait.indian,
+      price: ModelPrice('INR', 10, output: 25),
+    ),
+    ModelInfo(
+      'sarvam-105b',
+      textJobs,
+      name: 'Sarvam 105B',
+      trait: ModelTrait.indian,
+      price: ModelPrice('INR', 10, output: 25),
+    ),
+    ModelInfo(
+      'clef',
+      decisionJobs,
+      name: 'Clef',
+      trait: ModelTrait.decides,
+      price: ModelPrice('INR', 20),
+    ),
+    ModelInfo(
+      'sarvam-prism',
+      {AiJob.textDecision},
+      name: 'Sarvam Prism',
+      trait: ModelTrait.decides,
+      price: ModelPrice('INR', 4),
+    ),
+    ModelInfo(
+      'saaras:v4',
+      {AiJob.speech},
+      name: 'Saaras v4',
+      trait: ModelTrait.indian,
+      price: ModelPrice('INR', 0.49, unit: PriceUnit.minute),
+      listed: false,
+    ),
+    ModelInfo(
+      'bulbul:v4-flash',
+      {AiJob.voice},
+      name: 'Bulbul v4 Flash',
+      trait: ModelTrait.indian,
+      price: ModelPrice('INR', 2, unit: PriceUnit.thousandCharacters),
+      listed: false,
+    ),
+  ];
+
+  @override
+  Future<List<ModelInfo>> listModels() async {
+    final r = await http.get(modelsPath);
+    return [
+      if (r['data'] case final List<Object?> all)
+        for (final m in all)
+          if (m is Map && m['id'] is String && m['status'] == 'ga') ?_listed(m),
+    ];
+  }
+
+  static ModelInfo? _listed(Map<Object?, Object?> m) {
+    final paths = m['endpoints'];
+    if (paths is! List) return null;
+    final Set<AiJob> jobs;
+    if (paths.contains('/v2/systemone')) {
+      jobs = const {AiJob.textDecision};
+    } else if (paths.contains('/v2/chat/completions')) {
+      jobs = m['supports_image_input'] == true ? imageJobs : textJobs;
+    } else {
+      return null;
+    }
+    final p = m['pricing'], input = p is Map ? p['input'] : null;
+    return ModelInfo(
+      m['id']! as String,
+      jobs,
+      name: m['display_name'] as String?,
+      price: p is Map && input is num && p['currency'] is String
+          ? ModelPrice(
+              p['currency'] as String,
+              input.toDouble(),
+              output: (p['output'] as num?)?.toDouble(),
+            )
+          : null,
+    );
+  }
 
   @override
   Transcriber get transcriber => _SarvamTranscriber(this);

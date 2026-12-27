@@ -281,6 +281,43 @@ Confetti chips in the three sticker colours fall once, in under a second, and co
 - The calendar is a bottom sheet with one month, two round buttons and a swipe for other months, and a ghost pill for today. It opens from a Round Button whose sign is a calendar page with dots for the days. A tap on a day chooses it and closes the sheet. Six rows are always reserved, so that the buttons keep their place
 - A screen reader hears the day and its amount, such as "Friday 25 December, 1,979 of 2,000 kcal"
 
+### Choice Card
+
+**Role:** One of several setups, where each needs a line of explanation. `ChoiceCard`
+
+Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The chosen one is Pure White with a 1px carbon border and the tag "In use". A logo on a 42px circle stands in front where a provider is meant (`VendorLogo`), and the chosen one carries a small check. A tap chooses at once and the message offers undo.
+
+### Engine
+
+**Role:** Who does what: the setup of the AI. Settings, then Engine
+
+The page goes from one tap to every detail, so that nobody has to read all of it:
+
+- **Suggested for your keys.** Choice Cards made from the keys that work: the best mix, the lowest price, one company only, and this phone only. Each says who gets what. A mix that fits none of them stands first as "Your own mix"
+- **Who does what.** One row for each job in the order of a meal, in three groups: understand, decide, tell. A row has the logo, the job, the model and the provider. A job that is off has the phone and says what happens in its place
+- **Your keys.** One row for each provider, then which key to get first
+- **How CaloLens works.** A Paper Card with the small diagram, always the last thing on the page
+
+Without a key only the last two groups and "This phone only" are shown.
+
+### Model List
+
+**Role:** Choosing the model for one job. `ModelScreen`
+
+A page, not a field: a model is never typed, except on a server of the user that has no list. It opens with one sentence about the job. Below it each provider with a key has its name with the logo and its models as Choice Cards without a logo: the name, what it is good at and its list price. "Suggested" and "Free tier" are small tags. Models that this version does not know stand behind an Accordion Row and say that nobody has tried them here. Providers without a key come last, as rows that lead to their setup. A tap chooses, goes back and offers undo.
+
+### Diagram
+
+**Role:** How the app works, drawn instead of told. `HowScreen`, `MealMap`
+
+Flat shapes joined by 2px carbon lines, no arrowheads larger than 7px and no perspective. The colour always says **where** something happens, and a key above the first diagram says so in words:
+
+- Pure White with a carbon border: on this phone
+- Powder Blue: sent to a provider of the user
+- Sticker Yellow: the user decides
+
+Provider logos stand on white circles. Lines draw themselves once in 600ms when a diagram comes into view, and are simply there when the phone asks for less motion. Every diagram has one sentence that says the same for a screen reader. With large text a diagram becomes a list. A step opens in place for its details (`AccordionRow`), and every number in an example comes from the food table and the app's own maths, never typed in.
+
 ### Charts
 
 **Role:** Days and weight at a glance
@@ -343,7 +380,8 @@ Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the conf
 
 - **Nutrients.** Calories are a flame, protein a dumbbell, carbs an ear of grain, fat a drop and fibre a leaf. The same sign everywhere, and never for something else on the same page. Where the three stand in one line, as in the portion sheet, each icon sits on a 26px circle in its confetti colour with a 1px carbon border
 - **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. The sign is only a help to the eye and never changes a number
-- **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In the list of providers each sits on a 42px white circle with a 1px carbon border, and the one in use carries a small check
+- **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In lists each sits on a 42px white circle with a 1px carbon border (`VendorLogo`), and one in use carries a small check
+- **Engine.** Every job of the AI has one sign: the camera, the speech bubble, the ticked list for decisions, the note for a summary, the microphone and the speaker. The circuit stands for the engine itself
 - **Weight.** The scales stand before the weight in Trends, as they do where it is typed in. Charts carry no icons: their bars and lines are the picture
 - **Not too many.** One icon in a row, before the words. No icon on running text, on headings of a section or on choices inside Segments and chips. With large text, and in narrow rows on a phone under 350px (`context.wide`), the icon goes before a word breaks
 

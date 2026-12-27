@@ -7,6 +7,7 @@ import 'state.dart';
 /// The logo of an AI provider, or a server for an own address.
 IconData vendorSign(AiVendor v) => switch (v) {
   AiVendor.sarvam => AppIcons.sarvam,
+  AiVendor.google => AppIcons.google,
   AiVendor.openai => AppIcons.openai,
   AiVendor.anthropic => AppIcons.anthropic,
   AiVendor.custom => AppIcons.server,

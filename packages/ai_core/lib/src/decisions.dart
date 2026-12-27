@@ -138,3 +138,44 @@ List<Decision> parseLlmDecisions(String text, List<Question> questions) {
   }
   return out;
 }
+
+/// A question for a decision model. Sarvam and Google take the same shape.
+Map<String, Object?> typedQuestion(Question q) => switch (q) {
+  ChoiceQuestion(:final options) => {
+    'type': 'choice',
+    'instructions': q.instructions,
+    'criteria': options,
+  },
+  ScoreQuestion(:final levels) => {
+    'type': 'score',
+    'instructions': q.instructions,
+    'criteria': levels,
+  },
+  YesNoQuestion() => {'type': 'noul', 'instructions': q.instructions},
+};
+
+/// Reads the [answers] to [typedQuestion]s. Unusable ones are left out.
+List<Decision> parseTypedDecisions(Object? answers, List<Question> questions) {
+  if (answers is! Map) {
+    throw const AiException(AiErrorKind.badResponse, 'No answers');
+  }
+  final out = <Decision>[];
+  for (final q in questions) {
+    final a = answers[q.id];
+    if (a is! Map) continue;
+    final yes = a['noul'];
+    final d = Decision.tryParse(
+      q,
+      q is! YesNoQuestion
+          ? a['probabilities']
+          : yes is num
+          ? {'yes': yes, 'no': 1 - yes}
+          : null,
+    );
+    if (d != null) out.add(d);
+  }
+  if (out.isEmpty) {
+    throw const AiException(AiErrorKind.badResponse, 'No usable answers');
+  }
+  return out;
+}

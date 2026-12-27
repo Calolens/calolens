@@ -47,7 +47,7 @@ void main() {
       day,
       MealSlot.breakfast,
     );
-    expect(d.sentTo, isNull);
+    expect(d.sentTo, isEmpty);
     // The unknown food comes first.
     expect(d.items.first.food, isNull);
     expect(d.items.any((i) => i.food == null), isTrue);
@@ -99,6 +99,7 @@ void main() {
     });
     final d = await analyser.aiText(
       sarvam(http),
+      sarvam(http),
       'രണ്ട് ഇഡ്ഡലി, മസാല ദോശ',
       day,
       MealSlot.breakfast,
@@ -111,7 +112,7 @@ void main() {
     expect(d.items.last.food!.id, 'recipe:idli');
     expect(d.items.last.doubts, isEmpty);
     expect(d.items.last.origin, Origin.voice);
-    expect(d.sentTo, 'Sarvam AI');
+    expect(d.sentTo, {'Sarvam AI'});
     final runs = await db.select(db.aiRuns).get();
     expect(runs.map((r) => r.kind), containsAll(['text', 'decide']));
     expect(runs.every((r) => r.success), isTrue);
@@ -140,6 +141,7 @@ void main() {
         ],
       });
       final d = await analyser.aiPhoto(
+        sarvam(http),
         sarvam(http),
         ImageInput(Uint8List.fromList([1, 2, 3])),
         day,
@@ -181,6 +183,7 @@ void main() {
     });
     final d = await analyser.aiPhoto(
       sarvam(http),
+      sarvam(http),
       ImageInput(Uint8List(3)),
       day,
       MealSlot.lunch,
@@ -202,6 +205,7 @@ void main() {
       ],
     });
     final d = await analyser.aiPhoto(
+      sarvam(http),
       sarvam(http),
       ImageInput(Uint8List(8)),
       day,
@@ -240,6 +244,7 @@ void main() {
         });
         final d = await analyser.aiText(
           sarvam(http),
+          sarvam(http),
           '2 idli',
           day,
           MealSlot.breakfast,
@@ -271,6 +276,7 @@ void main() {
     });
     final d = await analyser.aiText(
       sarvam(http),
+      sarvam(http),
       'sambar',
       day,
       MealSlot.lunch,
@@ -301,7 +307,13 @@ void main() {
         },
       ],
     });
-    final d = await analyser.aiText(sarvam(http), 'x', day, MealSlot.lunch);
+    final d = await analyser.aiText(
+      sarvam(http),
+      sarvam(http),
+      'x',
+      day,
+      MealSlot.lunch,
+    );
     expect(d.items.single.food, isNull);
     expect(d.items.any((i) => i.food == null), isTrue);
   });

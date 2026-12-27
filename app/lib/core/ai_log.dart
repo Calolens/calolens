@@ -6,26 +6,38 @@ import 'package:uuid/uuid.dart';
 import 'db/database.dart';
 import 'state.dart';
 
-/// Rupees per 1M tokens in and out. Copied from Sarvam's price list in
-/// December 2026, before GST. Used only for the estimate on the privacy
-/// screen.
-const _sarvamTokenPrices = <String, (double, double)>{
-  'gemma4': (35, 90),
-  'sarvam-105b': (10, 25),
-  'sarvam-prism': (4, 0),
-  'clef': (20, 0),
-};
+/// Costs in rupees, from the list prices the app was built with and before tax.
+/// Used only for the estimate on the privacy screen. Null for providers that
+/// charge in another currency.
+ModelPrice? _rupees(AiVendor? v, String model, PriceUnit unit) {
+  final p = v?.model(model)?.price;
+  return p != null && p.currency == 'INR' && p.unit == unit ? p : null;
+}
 
-/// Rs 0.49 per minute of speech and Rs 2 per 1,000 characters read aloud.
-double speechCost(Duration d) => 0.49 * d.inMilliseconds / 60000;
-double voiceCost(int characters) => 2 * characters / 1000;
+double? speechCost(AiVendor v, String model, Duration d) =>
+    switch (_rupees(v, model, PriceUnit.minute)) {
+      final p? => p.input * d.inMilliseconds / 60000,
+      null => null,
+    };
+
+double? voiceCost(AiVendor v, String model, int characters) =>
+    switch (_rupees(v, model, PriceUnit.thousandCharacters)) {
+      final p? => p.input * characters / 1000,
+      null => null,
+    };
 
 double? tokenCost(String providerId, AiUsage u) {
-  final p = providerId == 'sarvam' ? _sarvamTokenPrices[u.model] : null;
+  final p = _rupees(
+    AiVendor.parse(providerId),
+    u.model,
+    PriceUnit.millionTokens,
+  );
   if (p == null || (u.inputTokens == null && u.outputTokens == null)) {
     return null;
   }
-  return ((u.inputTokens ?? 0) * p.$1 + (u.outputTokens ?? 0) * p.$2) / 1e6;
+  return ((u.inputTokens ?? 0) * p.input +
+          (u.outputTokens ?? 0) * (p.output ?? 0)) /
+      1e6;
 }
 
 /// Runs AI calls and records what was sent where. Photos, audio and keys are

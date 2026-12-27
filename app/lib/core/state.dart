@@ -10,9 +10,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'bootstrap.dart';
 import 'db/database.dart';
 import 'diary.dart';
+import 'engine.dart';
 import 'foods.dart';
 import 'secrets.dart';
 import 'settings.dart';
+
+export 'engine.dart';
 
 /// Set once at startup.
 final appDataProvider = Provider<AppData>((_) => throw UnimplementedError());
@@ -129,30 +132,6 @@ final favouritesProvider = StreamProvider.autoDispose<Set<String>>(
   (ref) => ref.watch(foodsProvider).watchFavourites(),
 );
 
-/// Providers the user can pick. IDs are stored, so never rename them.
-enum AiVendor {
-  sarvam('Sarvam AI', 'api.sarvam.ai'),
-  openai('OpenAI', 'api.openai.com'),
-  anthropic('Anthropic', 'api.anthropic.com'),
-  custom('', '');
-
-  const AiVendor(this.label, this.host);
-
-  /// Product name, not translated. Empty for a custom address.
-  final String label;
-  final String host;
-
-  static AiVendor? parse(String? id) =>
-      values.where((v) => v.name == id).firstOrNull;
-
-  Map<AiJob, String> get defaultModels => switch (this) {
-    sarvam => SarvamProvider.defaultModels,
-    openai => OpenAiCompatibleProvider.openAiModels,
-    anthropic => AnthropicProvider.defaultModels,
-    custom => const {},
-  };
-}
-
 /// Raise this when the consent text changes, so users are asked again.
 const consentVersion = 2;
 
@@ -168,6 +147,8 @@ class ProviderSetup {
 
   final AiVendor vendor;
   final bool hasKey;
+
+  /// For a check of the key. The engine says which model does which job.
   final Map<AiJob, String> models;
   final String? baseUrl;
   final bool consented;
@@ -177,6 +158,12 @@ class ProviderSetup {
       (vendor == AiVendor.custom
           ? baseUrl != null && models.isNotEmpty
           : hasKey);
+
+  /// The name of the model on a server of the user.
+  String? get mainModel => models[AiJob.photo];
+
+  /// Shown to the user, for example "Sarvam AI" or the host of a server.
+  String get name => vendor == AiVendor.custom ? host : vendor.label;
 
   /// Where requests go, shown to the user.
   String get host => vendor == AiVendor.custom
@@ -271,10 +258,10 @@ class ProviderSetups extends AsyncNotifier<Map<AiVendor, ProviderSetup>> {
     await (db.delete(
       db.providerConfigs,
     )..where((t) => t.id.equals(vendor.name))).go();
-    if (ref.read(settingsProvider).providerId == vendor.name) {
+    if (ref.read(settingsProvider).engine.vendors.contains(vendor)) {
       await ref
           .read(settingsProvider.notifier)
-          .change((s) => s.copyWith(providerId: () => null));
+          .change((s) => s.copyWith(engine: s.engine.without(vendor)));
     }
     ref.invalidateSelf();
     await future;
@@ -292,6 +279,11 @@ AiProvider buildProvider(
   HttpClientAdapter? adapter,
 }) => switch (s.vendor) {
   AiVendor.sarvam => SarvamProvider(
+    apiKey: apiKey!,
+    models: s.models,
+    adapter: adapter,
+  ),
+  AiVendor.google => GoogleProvider(
     apiKey: apiKey!,
     models: s.models,
     adapter: adapter,
@@ -315,7 +307,7 @@ AiProvider buildProvider(
   ),
 };
 
-/// The provider in use with its setup, or null when the app stays offline.
+/// The provider that does one job, with its setup.
 class ActiveAi {
   const ActiveAi(this.provider, this.setup, this.name);
 
@@ -326,36 +318,74 @@ class ActiveAi {
   final String name;
 }
 
-final activeAiProvider = FutureProvider<ActiveAi?>((ref) async {
-  final vendor = AiVendor.parse(
-    ref.watch(settingsProvider.select((s) => s.providerId)),
-  );
-  if (vendor == null) return null;
-  final setup = (await ref.watch(providerSetupsProvider.future))[vendor]!;
+/// Who does a job now, or null when it stays on this phone.
+final jobAiProvider = FutureProvider.family<ActiveAi?, AiJob>((ref, job) async {
+  final part = ref.watch(settingsProvider.select((s) => s.engine[job]));
+  if (part == null) return null;
+  final setup = (await ref.watch(providerSetupsProvider.future))[part.vendor]!;
   if (!setup.ready) return null;
-  final key = await ref.watch(secretsProvider).read(apiKeyName(vendor.name));
-  if (key == null && vendor != AiVendor.custom) return null;
+  final key = await ref
+      .watch(secretsProvider)
+      .read(apiKeyName(part.vendor.name));
+  if (key == null && part.vendor != AiVendor.custom) return null;
+  final own = ProviderSetup(
+    vendor: setup.vendor,
+    hasKey: setup.hasKey,
+    baseUrl: setup.baseUrl,
+    consented: setup.consented,
+    // Only its own model, so that it cannot do a job of someone else.
+    models: {job: part.model},
+  );
   return ActiveAi(
-    buildProvider(setup, key, adapter: ref.watch(aiHttpAdapterProvider)),
-    setup,
-    vendor == AiVendor.custom ? setup.host : vendor.label,
+    buildProvider(own, key, adapter: ref.watch(aiHttpAdapterProvider)),
+    own,
+    setup.name,
   );
 });
 
-/// The chosen provider while it waits for a new agreement, because the words to
-/// agree to have changed since.
-final agreeAgainProvider = Provider<({String path, String name})?>((ref) {
-  final vendor = AiVendor.parse(
-    ref.watch(settingsProvider.select((s) => s.providerId)),
-  );
-  final setup = ref.watch(providerSetupsProvider).value?[vendor];
-  if (setup == null || setup.consented) return null;
-  if (!setup.hasKey && setup.baseUrl == null) return null;
-  return (
-    path: '/ai/${setup.vendor.name}',
-    name: setup.vendor == AiVendor.custom ? setup.host : setup.vendor.label,
-  );
+/// Everyone who does something now. Empty when the app stays offline.
+final receiversProvider = FutureProvider<List<ProviderSetup>>((ref) async {
+  final setups = await ref.watch(providerSetupsProvider.future);
+  final used = ref.watch(settingsProvider.select((s) => s.engine)).vendors;
+  return [
+    for (final v in AiVendor.values)
+      if (used.contains(v) && setups[v]!.ready) setups[v]!,
+  ];
 });
+
+/// The provider for a job, or for any job, while it waits for a new agreement,
+/// because the words to agree to have changed since.
+final agreeAgainProvider =
+    Provider.family<({String path, String name})?, AiJob?>((ref, job) {
+      final engine = ref.watch(settingsProvider.select((s) => s.engine));
+      final setups = ref.watch(providerSetupsProvider).value;
+      if (setups == null) return null;
+      for (final v in job == null ? engine.vendors : {?engine[job]?.vendor}) {
+        final setup = setups[v]!;
+        if (setup.consented) continue;
+        if (!setup.hasKey && setup.baseUrl == null) continue;
+        return (path: '/ai/${v.name}', name: setup.name);
+      }
+      return null;
+    });
+
+/// The models a provider offers today. Asked for when a picker opens, and kept
+/// until the app closes. A list that did not load gets another try next time.
+final liveModelsProvider = FutureProvider.autoDispose
+    .family<List<ModelInfo>, AiVendor>((ref, vendor) async {
+      final setup = (await ref.watch(providerSetupsProvider.future))[vendor]!;
+      if (!setup.ready) return const [];
+      final key = await ref
+          .watch(secretsProvider)
+          .read(apiKeyName(vendor.name));
+      final models = await buildProvider(
+        setup,
+        key,
+        adapter: ref.watch(aiHttpAdapterProvider),
+      ).listModels();
+      ref.keepAlive();
+      return models;
+    }, retry: (_, _) => null);
 
 /// Cuisine IDs used in the food database.
 const cuisineIds = ['south_indian', 'north_indian'];

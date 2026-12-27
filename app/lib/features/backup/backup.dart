@@ -41,8 +41,9 @@ class RestoreResult {
   final int foods;
 }
 
-/// Settings that belong to this phone and are left out of backups.
-const _localSettings = {'onboarded', 'provider'};
+/// Settings that belong to this phone and are left out of backups. The keys of
+/// the providers stay here too. Before 0.6.0 the engine was called provider.
+const _localSettings = {'onboarded', 'engine', 'provider'};
 
 class BackupService {
   BackupService(this._db);

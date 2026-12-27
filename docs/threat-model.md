@@ -23,7 +23,7 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | A changed or hostile backup file | The file is authenticated, its settings are limited before use, and the restore is one database transaction. A diary in use keeps its own settings |
 | Someone listens on the network | HTTPS only. Cleartext traffic is off, and custom provider addresses must use HTTPS |
 | Photo metadata gives away a place | Every photo is decoded and written again from its pixels before it is sent, so no metadata is left |
-| An AI provider gets more than the user expects | Consent per provider with a list of what is sent. No automatic switch to another provider. Privacy screen with every call |
+| An AI provider gets more than the user expects | Consent per provider with a list of what is sent. No automatic switch to another provider. Privacy screen with every call. When several providers share the jobs, the Engine page shows which job goes to whom, and a provider only gets what its jobs need |
 | Text in a photo or a note gives the AI instructions | The model can only fill a fixed JSON format, which the code checks. It has no tools, and it never supplies nutrients for foods found in the database |
 | A model invents numbers | Code calculates the nutrients. AI estimates for unknown foods are checked against their protein, carbohydrate and fat, labelled, and need the user's approval |
 | The Quick match download is replaced | Fixed revision and SHA-256 check before the file is used |
@@ -32,6 +32,6 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 ## Not covered
 
 - A phone that is rooted, infected or unlocked in someone else's hands. The app has no lock of its own yet.
-- What an AI provider does with data after it receives it. Read its terms.
+- What an AI provider does with data after it receives it. Read its terms. Google may use what is sent with a free key to improve its products, and people may read it.
 - Screenshots and the recent apps view.
 - Certificate pinning. The app trusts the certificates that the phone trusts.

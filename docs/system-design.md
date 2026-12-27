@@ -494,7 +494,7 @@ Sarvam's Indian-language strength is better supported. Sarvam reports 82.5 for P
 | - | - | - | - |
 | OpenAI | Yes | A hosted Decisions API exists; image support **[verify]** | Supported. GPT-4o led one food-photo benchmark. No official policy on users' own keys was found |
 | Anthropic | Yes | Through typed JSON | Supported. Needs a native adapter. Terms on users' own keys **[verify]** |
-| Gemini | Yes | Gemini Decision 1 accepts images; $0.10 per 1M input tokens, with a free tier for prototyping | Best alternative on capability, but its API terms say "not for consumer use". Use it for our own testing until that is clarified |
+| Gemini | Yes | Gemini Decision 2 accepts images, with a free tier | Offered from version 0.6.0, on the user's own key. Its API terms still say "not for consumer use", and free keys may be used for training and read by people. The app says both before the user agrees. **[verify]** with Google before a store release |
 | OpenRouter | Depends on the model | **[verify]** | Optional. It is itself a middleman between the user and the model |
 | Custom address | Any OpenAI-compatible model | Any server that accepts the same typed questions | For people who run models on their own computer |
 
@@ -510,6 +510,8 @@ Sarvam's Indian-language strength is better supported. Sarvam reports 82.5 for P
 
 ### 6.5 Choosing a provider
 
+- From version 0.6.0 every job has its own provider and model (`app/lib/core/engine.dart`). A setup is a map from job to provider and model. A job without one is done by the phone or left out. The suggested setups are made from the keys that work, and prefer one company for both looks at a photo.
+- The models in the picker come from two places: the ones a release was built with (`knownModels` of each provider) and the provider's own list, asked for when the picker opens. Models only on the second are marked as untried.
 - Setup offers "Use Sarvam AI" first, then "Choose another provider", then "Continue offline".
 - If a call fails, the app says why and offers the next option. It does not send the photo to a second provider without asking.
 - Local models are optional downloads with a checksum, Wi-Fi only by default. Gemma 4 E2B is about 2.6 GB.

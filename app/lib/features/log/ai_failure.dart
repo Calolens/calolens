@@ -202,7 +202,7 @@ class AiFailure extends StatelessWidget {
             icon: AppIcons.settings,
             label: l.openAiSettings,
             onTap: () async {
-              await context.push('/ai');
+              await context.push('/engine');
               onSettled();
             },
           ),

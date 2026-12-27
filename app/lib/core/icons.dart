@@ -54,11 +54,16 @@ abstract final class AppIcons {
   static const warning = IconData(0xe4e0, fontFamily: _font);
   static const idea = IconData(0xe2dc, fontFamily: _font);
   static const sparkle = IconData(0xe6a2, fontFamily: _font);
+  static const engine = IconData(0xe9c2, fontFamily: _font);
+  static const decide = IconData(0xeadc, fontFamily: _font);
+  static const table = IconData(0xe1de, fontFamily: _font);
+  static const maths = IconData(0xe538, fontFamily: _font);
+  static const key = IconData(0xe2d6, fontFamily: _font);
+  static const google = IconData(0xe292, fontFamily: _font);
   static const cloud = IconData(0xe1aa, fontFamily: _font);
   static const offline = IconData(0xe4f2, fontFamily: _font);
   static const phone = IconData(0xe1e0, fontFamily: _font);
   static const lock = IconData(0xe308, fontFamily: _font);
-  static const key = IconData(0xe2d6, fontFamily: _font);
   static const shield = IconData(0xe40c, fontFamily: _font);
   static const globe = IconData(0xe288, fontFamily: _font);
   static const eye = IconData(0xe220, fontFamily: _font);

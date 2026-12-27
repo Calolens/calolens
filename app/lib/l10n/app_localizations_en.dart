@@ -352,11 +352,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speakNeedsProvider => 'Needs an AI provider. Tap to choose one.';
 
   @override
-  String speakUnsupported(String provider) {
-    return '$provider cannot listen. Choose a provider that can.';
-  }
-
-  @override
   String get micDenied =>
       'CaloLens may not use the microphone. Allow it in your phone’s settings, or type your meal.';
 
@@ -709,13 +704,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveGoal => 'Save goal';
 
   @override
-  String get aiTitle => 'AI provider';
-
-  @override
-  String get aiIntro =>
-      'AI finds foods in photos and speech. It runs on your own account with a provider you pick. CaloLens has no server and never sees your meals.';
-
-  @override
   String get inUse => 'In use';
 
   @override
@@ -730,13 +718,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customServer => 'Your own server';
 
   @override
-  String get sarvamNote => 'Photos, speech and Indian languages';
+  String get sarvamNote => 'Everything, made for Indian languages';
 
   @override
-  String get openaiNote => 'Photos and speech';
+  String get openaiNote => 'Photos and speech, no reading aloud';
 
   @override
-  String get anthropicNote => 'Photos, no speech';
+  String get anthropicNote => 'Photos and text, no speech';
 
   @override
   String get customNote => 'Any OpenAI-compatible address';
@@ -795,22 +783,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Kept only in this phone’s secure storage. Your provider bills you for use.';
 
   @override
-  String get models => 'Models';
-
-  @override
-  String get modelsHelp => 'Change these only if a model name stops working';
-
-  @override
   String get jobPhoto => 'Photos';
 
   @override
-  String get jobText => 'Text';
+  String get jobText => 'Words';
 
   @override
-  String get jobPhotoDecision => 'Photo decisions';
+  String get jobPhotoDecision => 'Choices from a photo';
 
   @override
-  String get jobTextDecision => 'Text decisions';
+  String get jobTextDecision => 'Choices from words';
 
   @override
   String get jobSummary => 'Summaries';
@@ -833,7 +815,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get httpsNeeded => 'Enter an address that starts with https://';
 
   @override
-  String get modelNeeded => 'Enter a model name.';
+  String get modelNeeded => 'This server gave no list. Enter a model name.';
 
   @override
   String get keyNeeded => 'Enter your API key.';
@@ -872,7 +854,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String errorModel(String provider) {
-    return '$provider does not know the model set in the app. Check the model names.';
+    return '$provider does not know the model set in the app. Choose another one.';
   }
 
   @override
@@ -1275,9 +1257,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiQuestion => 'Who finds your foods?';
-
-  @override
   String get offlineChoice => 'This phone only';
 
   @override
@@ -1289,11 +1268,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String nowInUse(String provider) {
     return '$provider is in use';
-  }
-
-  @override
-  String providerSettings(String provider) {
-    return '$provider settings';
   }
 
   @override
@@ -1324,22 +1298,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hideKey => 'Hide the key';
 
   @override
-  String get modelsNote => 'Already chosen for you';
-
-  @override
   String get modelName => 'Model name';
 
   @override
-  String get modelNameHelp => 'Used for everything except speech';
-
-  @override
-  String get otherModels => 'Other models';
-
-  @override
-  String get otherModelsHelp => 'Only if one job needs its own model';
-
-  @override
-  String get sameModel => 'Same as above';
+  String get modelNameHelp =>
+      'Leave it empty to pick from the list of your server';
 
   @override
   String get checkAndSave => 'Check and save';
@@ -2203,14 +2166,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiSummariesOffline => 'Starts when you choose an AI provider';
+  String get aiSummariesOffline => 'Starts when you choose who writes them';
 
   @override
   String get foodISeeMostNote => 'These dishes come first when you search.';
 
   @override
   String get aiActivityNote =>
-      'Every request, and for Sarvam an estimated cost';
+      'Every request, and for Sarvam AI an estimated cost';
 
   @override
   String get requestsSoFar => 'AI requests in this list';
@@ -2620,4 +2583,518 @@ class AppLocalizationsEn extends AppLocalizations {
   String photoOf(int n, int count) {
     return 'Photo $n of $count';
   }
+
+  @override
+  String get engineTitle => 'Engine';
+
+  @override
+  String get engineQuestion => 'Who does what?';
+
+  @override
+  String get engineIntro =>
+      'CaloLens has no server and no AI of its own. It works on your account with the providers you pick, and every job can go to a different one.';
+
+  @override
+  String get readAgain => 'Read and agree';
+
+  @override
+  String get setupTitle => 'Suggested for your keys';
+
+  @override
+  String get setupBest => 'Best results';
+
+  @override
+  String get setupLow => 'Lowest price';
+
+  @override
+  String get setupOne => 'One company only';
+
+  @override
+  String get setupOneNote => 'Everything goes to the one you choose';
+
+  @override
+  String setupOnly(String provider) {
+    return 'Only $provider';
+  }
+
+  @override
+  String get setupOwn => 'Your own mix';
+
+  @override
+  String setupAll(String provider) {
+    return '$provider: everything.';
+  }
+
+  @override
+  String setupAllBut(String provider, String jobs) {
+    return '$provider: everything except $jobs.';
+  }
+
+  @override
+  String setupPart(String provider, String jobs) {
+    return '$provider: $jobs.';
+  }
+
+  @override
+  String setupRest(String provider) {
+    return '$provider: the rest.';
+  }
+
+  @override
+  String andJoin(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String get jobsTitle => 'Every job';
+
+  @override
+  String get jobsUnderstand => 'Understand the meal';
+
+  @override
+  String get jobsDecide => 'Choose the right food and amount';
+
+  @override
+  String get jobsTell => 'Tell you about it';
+
+  @override
+  String modelBy(String model, String provider) {
+    return '$model, $provider';
+  }
+
+  @override
+  String get keysTitle => 'Your keys';
+
+  @override
+  String get keyReady => 'Key saved';
+
+  @override
+  String get googleNote => 'Photos, speech and reading aloud';
+
+  @override
+  String get googleData =>
+      'Google’s terms say this service is for professional or business use, not for consumers, and for adults only. With a free key, Google may use your photos and words to improve its products, and people may read them. With billing switched on it does not. In the EEA, Switzerland and the UK you need billing. Read the terms before you agree.';
+
+  @override
+  String get readTerms => 'Read the terms';
+
+  @override
+  String get whichKey => 'Which key should I get?';
+
+  @override
+  String get whichKeySarvam =>
+      'One key: Sarvam AI does every job and is made for Indian languages. It is the only provider we have tried with real meals.';
+
+  @override
+  String get whichKeyGoogle =>
+      'One key: Google does every job too and has a free tier. With a free key, Google may use what you send and people may read it.';
+
+  @override
+  String get whichKeyTwo =>
+      'Two keys: Sarvam AI and Google. Google looks at the photos, Sarvam AI does the rest.';
+
+  @override
+  String get whichKeyOthers =>
+      'OpenAI has no reading aloud here, and Anthropic has no speech at all. Both work best beside Sarvam AI or Google.';
+
+  @override
+  String get whichKeyHonest =>
+      'This advice comes from what the providers say about their models and from our own checks of Sarvam AI. We have not compared photos between providers.';
+
+  @override
+  String get howTitle => 'How CaloLens works';
+
+  @override
+  String get howNote => 'From a photo to a number, step by step';
+
+  @override
+  String get jobPhotoAbout =>
+      'Looks at your photo and names every food and its amount.';
+
+  @override
+  String get jobTextAbout =>
+      'Reads what you typed or said and names the foods. It also estimates a food that is not in the food table.';
+
+  @override
+  String get jobPhotoDecisionAbout =>
+      'Looks at the photo again and answers short questions. Which food of the table is it? How much? How much oil? When it is not sure, the app asks you.';
+
+  @override
+  String get jobTextDecisionAbout =>
+      'Reads your words again and answers short questions. Which food of the table is it? How much oil? When it is not sure, the app asks you.';
+
+  @override
+  String get jobSummaryAbout =>
+      'Writes a few sentences about a saved meal, only from numbers you confirmed.';
+
+  @override
+  String get jobSpeechAbout => 'Writes down what you say.';
+
+  @override
+  String get jobVoiceAbout => 'Reads the summary to you.';
+
+  @override
+  String get jobPhotoOff => 'You pick the foods, or Quick match suggests them';
+
+  @override
+  String get jobTextOff => 'Simple rules on this phone find the foods';
+
+  @override
+  String get jobDecisionOff => 'Simple rules choose, and the app asks you more';
+
+  @override
+  String get jobSummaryOff => 'The app writes one plain line';
+
+  @override
+  String get jobSpeechOff => 'You type instead';
+
+  @override
+  String get jobVoiceOff => 'No reading aloud';
+
+  @override
+  String jobIsOff(String job) {
+    return '$job: off';
+  }
+
+  @override
+  String jobNowBy(String job, String model) {
+    return '$job: $model';
+  }
+
+  @override
+  String get withoutAi => 'Without AI';
+
+  @override
+  String get moreProviders => 'More providers';
+
+  @override
+  String get addKey => 'Add your key';
+
+  @override
+  String get addServer => 'Add its address';
+
+  @override
+  String get suggested => 'Suggested';
+
+  @override
+  String get freeTier => 'Free tier';
+
+  @override
+  String get traitStrongest => 'The most able, slower and dearer';
+
+  @override
+  String get traitBalanced => 'A good balance';
+
+  @override
+  String get traitFast => 'Fast, at a low price';
+
+  @override
+  String get traitDecides => 'Made for choices, says how sure it is';
+
+  @override
+  String get traitIndian => 'Made for Indian languages';
+
+  @override
+  String priceTokens(String input, String output) {
+    return '$input in, $output out';
+  }
+
+  @override
+  String priceTokensIn(String input) {
+    return '$input in, answers free';
+  }
+
+  @override
+  String priceMinute(String price) {
+    return '$price a minute';
+  }
+
+  @override
+  String priceCharacters(String price) {
+    return '$price for 1,000 letters';
+  }
+
+  @override
+  String get priceNote =>
+      'List prices from December 2026, before tax. Your provider’s own page has the price of today.';
+
+  @override
+  String get openaiNoVoice =>
+      'OpenAI closes its models for reading aloud on 6 January 2027, so CaloLens does not offer them.';
+
+  @override
+  String cannotDo(String provider) {
+    return '$provider has no model for this.';
+  }
+
+  @override
+  String otherModelsOf(String provider) {
+    return 'More from $provider';
+  }
+
+  @override
+  String modelCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n models',
+      one: '1 model',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherModelsNote =>
+      'On your provider’s list today. Nobody has tried these with CaloLens.';
+
+  @override
+  String get loadingModels => 'Looking up the models of today';
+
+  @override
+  String get listNotLoaded =>
+      'Today’s list did not load. These are the models this version knows.';
+
+  @override
+  String get serverNoList => 'This server gave no list of its models.';
+
+  @override
+  String get modelGone =>
+      'No longer on the provider’s list. Choose another one.';
+
+  @override
+  String get modelNameServer => 'Exactly as your server calls it';
+
+  @override
+  String get useIt => 'Use';
+
+  @override
+  String get pickMainModel => 'Which model?';
+
+  @override
+  String get speakNotSet =>
+      'Nobody turns speech into text yet. Choose who does it.';
+
+  @override
+  String get placePhone => 'On this phone';
+
+  @override
+  String get placeProvider => 'Sent to a provider';
+
+  @override
+  String get placeYou => 'You';
+
+  @override
+  String get mapTable => 'Food table';
+
+  @override
+  String get mapMaths => 'Maths';
+
+  @override
+  String get mapDiary => 'Diary';
+
+  @override
+  String get mapPhoto => 'Photo';
+
+  @override
+  String get mapVoice => 'Voice';
+
+  @override
+  String get mapWordsIn => 'Words';
+
+  @override
+  String mapWords(String providers) {
+    return 'A drawing. You give a photo, your voice or words to the phone. The food table, the maths and the diary are on the phone. It asks $providers for help and gets words back.';
+  }
+
+  @override
+  String get mapWordsOffline =>
+      'A drawing. You give a photo, your voice or words to the phone. The food table, the maths and the diary are on the phone. Nothing leaves it.';
+
+  @override
+  String get mapNote =>
+      'Out go a photo, your voice or words. Back come names, choices and sentences. The phone works out the calories.';
+
+  @override
+  String get mapNoteOffline =>
+      'Nothing leaves the phone now. With a key, a provider would stand below it.';
+
+  @override
+  String get howHeadline => 'AI names the food. The phone counts.';
+
+  @override
+  String get howIntro =>
+      'AI is good at seeing what is on a plate and bad at knowing its calories. So CaloLens asks it for names and choices, and looks the numbers up in a food table.';
+
+  @override
+  String get howSteps => 'One meal, step by step';
+
+  @override
+  String jobIs(String what, String who) {
+    return '$what: $who';
+  }
+
+  @override
+  String get how1 => 'You show the meal';
+
+  @override
+  String get how1Note => 'With a photo, your voice or a few words.';
+
+  @override
+  String get how1Photo =>
+      'The phone makes the photo smaller and takes out the place where it was taken.';
+
+  @override
+  String get how1Voice =>
+      'A recording is at most 30 seconds long and is deleted from the phone right after it was sent.';
+
+  @override
+  String get how1Other =>
+      'Search, a barcode and your recent foods need no AI at all.';
+
+  @override
+  String get how2 => 'The foods get names';
+
+  @override
+  String get how2Note =>
+      'AI looks at the meal and says, for example, “dal tadka, 1 katori”.';
+
+  @override
+  String get how2More =>
+      'It gets the photo or the words, the meal of the day and the cuisines you chose. It answers with names, amounts and how the food was cooked.';
+
+  @override
+  String get how3 => 'The phone looks them up';
+
+  @override
+  String get how3Note =>
+      'In a table of more than 13,000 foods that is part of the app.';
+
+  @override
+  String get how3More =>
+      'Most come from the food data of the US Department of Agriculture. The Indian dishes are our own recipes, worked out from the same data and not yet checked by weighing.';
+
+  @override
+  String get how3Names =>
+      'Dishes are found by their names in several Indian languages too, and without an internet connection.';
+
+  @override
+  String get how3Missing =>
+      'If a food is not in the table, you can ask AI to estimate it. Such a number is always marked as an AI estimate.';
+
+  @override
+  String get how4 => 'The best match is picked';
+
+  @override
+  String get how4Note =>
+      'Is it dal tadka or dal makhani? One katori or two? AI chooses.';
+
+  @override
+  String get how4More =>
+      'It can only choose between foods of the table, amounts and four levels of oil. Together with each choice it says how sure it is.';
+
+  @override
+  String get how4Judge =>
+      'Models made for choices give a real chance. Any other model only guesses how sure it is, so the app then asks you more often.';
+
+  @override
+  String get how5 => 'You answer the rest';
+
+  @override
+  String get how5Note => 'Whatever is not sure becomes a short question.';
+
+  @override
+  String get how5More =>
+      'You can change every food and every amount before you save. Nothing is saved until you do.';
+
+  @override
+  String get how6 => 'The phone does the maths';
+
+  @override
+  String get how6Note => 'The weight times what 100 g of the food has.';
+
+  @override
+  String get how6Hidden =>
+      'You have hidden numbers, so no example is shown here.';
+
+  @override
+  String how6Sum(String portion, String food, String per100, String kcal) {
+    return '$portion of $food, with $per100 kcal in 100 g, makes $kcal kcal.';
+  }
+
+  @override
+  String get how6Oil =>
+      'Oil and ghee change the most and are the hardest to see. The same dal with:';
+
+  @override
+  String get how7 => 'The diary keeps it';
+
+  @override
+  String get how7Note => 'Encrypted, and only on this phone.';
+
+  @override
+  String get how7More =>
+      'There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.';
+
+  @override
+  String get how8 => 'You get a summary';
+
+  @override
+  String get how8Note =>
+      'A few sentences in your language, and a voice to read them.';
+
+  @override
+  String get how8More =>
+      'It gets only the numbers you confirmed. When its text has another number or another language, the app throws it away and writes a plain line itself.';
+
+  @override
+  String get howLeaves => 'What leaves the phone';
+
+  @override
+  String get leavesPhoto => 'A meal photo';
+
+  @override
+  String get leavesVoice => 'Your voice';
+
+  @override
+  String get leavesWords => 'Your words';
+
+  @override
+  String get leavesNumbers => 'A meal’s numbers and your goal, for the summary';
+
+  @override
+  String get leavesNobody => 'stays here';
+
+  @override
+  String get howLimits => 'What it cannot do';
+
+  @override
+  String get howLimit1 =>
+      'A photo does not show oil, sugar or what lies underneath. That is why the app asks.';
+
+  @override
+  String get howLimit2 =>
+      'A home dish is never exactly the one in the table. Weigh a food once and save it as your own to be closer.';
+
+  @override
+  String get howLimit3 =>
+      'AI can name a food wrong and sound sure. Look at the names before you save.';
+
+  @override
+  String sureWords(int share) {
+    return 'Up to $share percent sure, the app asks you. Above that it chooses by itself, and you can still change it.';
+  }
+
+  @override
+  String sureBelow(int share) {
+    return 'Less than $share% sure: you are asked';
+  }
+
+  @override
+  String sureAbove(int share) {
+    return '$share% or more: chosen for you';
+  }
+
+  @override
+  String get priceNoteTokens =>
+      '“In” and “out” are for a million tokens, which are pieces of words or of a photo.';
 }

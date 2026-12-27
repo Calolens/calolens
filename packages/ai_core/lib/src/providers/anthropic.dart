@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import '../decisions.dart';
 import '../errors.dart';
 import '../items.dart';
+import '../models.dart';
 import '../prompts.g.dart';
 import '../provider.dart';
 
@@ -29,6 +30,37 @@ class AnthropicProvider extends AiProvider {
     AiJob.textDecision: 'claude-opus-5-6',
     AiJob.summary: 'claude-opus-5-6',
   };
+
+  static const knownModels = [
+    ModelInfo(
+      'claude-opus-5-6',
+      imageJobs,
+      name: 'Claude Opus 5.6',
+      trait: ModelTrait.balanced,
+      price: ModelPrice('USD', 4, output: 20),
+    ),
+    ModelInfo(
+      'claude-fable-5-2',
+      imageJobs,
+      name: 'Claude Fable 5.2',
+      trait: ModelTrait.strongest,
+      price: ModelPrice('USD', 8, output: 40),
+    ),
+    ModelInfo(
+      'claude-sonnet-5-6',
+      imageJobs,
+      name: 'Claude Sonnet 5.6',
+      trait: ModelTrait.balanced,
+      price: ModelPrice('USD', 2, output: 10),
+    ),
+    ModelInfo(
+      'claude-haiku-5-5',
+      imageJobs,
+      name: 'Claude Haiku 5.5',
+      trait: ModelTrait.fast,
+      price: ModelPrice('USD', 0.1, output: 0.5),
+    ),
+  ];
 
   @override
   String get id => 'anthropic';
@@ -75,7 +107,8 @@ class AnthropicProvider extends AiProvider {
         if (schema != null) 'format': {'type': 'json_schema', 'schema': schema},
       },
       // If a safety check declines a harmless meal, retry on another model.
-      'fallbacks': 'default',
+      // Haiku has none to fall back on.
+      if (!model.contains('haiku')) 'fallbacks': 'default',
     });
     // Always check why the reply ended before reading it.
     switch (r['stop_reason']) {
@@ -178,4 +211,30 @@ class AnthropicProvider extends AiProvider {
 
   @override
   Future<void> checkKey() async => _http.get('models?limit=1');
+
+  @override
+  Future<List<ModelInfo>> listModels() async {
+    final r = await _http.get('models?limit=1000&lifecycle[]=active');
+    return [
+      if (r['data'] case final List<Object?> all)
+        for (final m in all)
+          if (m is Map && m['id'] is String) ?_listed(m),
+    ];
+  }
+
+  /// Every request here sets an effort and a schema, so a model needs both.
+  static ModelInfo? _listed(Map<Object?, Object?> m) {
+    final can = m['capabilities'];
+    bool has(String k) {
+      final c = can is Map ? can[k] : null;
+      return c is Map && c['supported'] == true;
+    }
+
+    if (!has('effort') || !has('structured_outputs')) return null;
+    return ModelInfo(
+      m['id']! as String,
+      has('image_input') ? imageJobs : textJobs,
+      name: m['display_name'] as String?,
+    );
+  }
 }

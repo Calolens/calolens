@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:ai_core/ai_core.dart' show AiJob;
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
@@ -835,7 +836,7 @@ void main() {
   Future<void> startWithAi(WidgetTester t, FakeAi http) async {
     await start(
       t,
-      settings: const AppSettings(onboarded: true, providerId: 'sarvam'),
+      settings: AppSettings(onboarded: true, engine: engineOf(AiVendor.sarvam)),
       http: http,
     );
     await finish(
@@ -1199,19 +1200,21 @@ void main() {
     await settle(t);
 
     final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
-    String? inUse() => c.read(settingsProvider).providerId;
+    String? inUse() =>
+        c.read(settingsProvider).engine.vendors.firstOrNull?.name;
     expect(inUse(), 'sarvam');
-    router.push('/ai').ignore();
+    router.push('/engine').ignore();
     await settle(t);
     await t.tap(find.text('This phone only'));
     await settle(t);
     expect(inUse(), isNull);
     // Its key and consent are saved, so one tap is enough.
-    await t.tap(find.text('Sarvam AI'));
+    await t.tap(find.text('Best results'));
     await settle(t);
     expect(inUse(), 'sarvam');
 
-    await t.tap(find.bySemanticsLabel('Sarvam AI settings'));
+    await see(t, find.text('Key saved'));
+    await t.tap(find.text('Key saved'));
     await settle(t);
     // The message leaves by itself.
     await t.pump(const Duration(seconds: 5));
@@ -1227,6 +1230,165 @@ void main() {
     await settle(t);
     expect(secrets.values[apiKeyName('sarvam')], 'my-key');
     expect(inUse(), 'sarvam');
+    await stop(t);
+  });
+
+  /// Opens a provider page and agrees to everything on it.
+  Future<GoRouter> agree(WidgetTester t, String vendor, String to) async {
+    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
+    router.push('/engine').ignore();
+    router.push('/ai/$vendor').ignore();
+    await settle(t);
+    for (final text in [
+      'I am 18 or older',
+      'I agree to send this data to $to',
+    ]) {
+      await see(t, find.text(text));
+      await t.tap(find.text(text));
+      await settle(t);
+    }
+    return router;
+  }
+
+  testWidgets('each job can go to another model, with undo', (t) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/models': [500, 500],
+      }),
+    );
+    final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
+    EnginePart? photo() => c.read(settingsProvider).engine[AiJob.photo];
+    await finish(
+      t,
+      c
+          .read(providerSetupsProvider.notifier)
+          .save(AiVendor.google, apiKey: 'g', consent: true),
+    );
+    await open(t, '/engine');
+    // One tap takes the suggestion for both keys.
+    expect(find.text('Only Sarvam AI'), findsOneWidget);
+    await t.tap(find.text('Best results'));
+    await settle(t);
+    expect(photo()!.vendor, AiVendor.google);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(photo()!.vendor, AiVendor.sarvam);
+
+    // One tap on a model chooses it and goes back.
+    await see(t, find.text('Photos'));
+    await t.tap(find.text('Photos'));
+    await settle(t);
+    await see(t, find.text('Gemini Neon'));
+    await t.tap(find.text('Gemini Neon'));
+    await settle(t);
+    expect(photo(), const EnginePart(AiVendor.google, 'gemini-4-neon'));
+    expect(find.text('Gemini Neon, Google'), findsOneWidget);
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await settle(t);
+    expect(find.text('Your own mix'), findsOneWidget);
+    await t.tap(find.text('Undo'));
+    await settle(t);
+    expect(photo()!.vendor, AiVendor.sarvam);
+    expect(find.text('Your own mix'), findsNothing);
+
+    // A job can stay on this phone, and the others go on.
+    await open(t, '/engine/photo');
+    await see(t, find.text('This phone only'));
+    await t.tap(find.text('This phone only'));
+    await settle(t);
+    expect(photo(), isNull);
+    expect(await finish(t, c.read(jobAiProvider(AiJob.photo).future)), isNull);
+    expect(
+      await finish(t, c.read(jobAiProvider(AiJob.text).future)),
+      isNotNull,
+    );
+    await stop(t);
+  });
+
+  testWidgets('today\'s list adds models that nobody has tried', (t) async {
+    await startWithAi(
+      t,
+      FakeAi({
+        'v2/models': [
+          {
+            'data': [
+              for (final id in ['gemma4', 'new-eyes'])
+                {
+                  'id': id,
+                  'status': 'ga',
+                  'endpoints': ['/v2/chat/completions'],
+                  'supports_image_input': true,
+                },
+            ],
+          },
+        ],
+      }),
+    );
+    final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
+    await open(t, '/engine/photo');
+    expect(find.text('Gemma 4 31B'), findsOneWidget);
+    // Known, but no longer offered.
+    expect(find.text('GLM 5.3 Flash'), findsNothing);
+    expect(find.text('new-eyes'), findsNothing);
+    await t.tap(find.text('More from Sarvam AI'));
+    await settle(t);
+    await t.tap(find.text('new-eyes').first);
+    await settle(t);
+    expect(
+      c.read(settingsProvider).engine[AiJob.photo],
+      const EnginePart(AiVendor.sarvam, 'new-eyes'),
+    );
+    await stop(t);
+  });
+
+  testWidgets('a server that lists its models is asked, not the person', (
+    t,
+  ) async {
+    await start(
+      t,
+      http: FakeAi({
+        'models': [
+          {
+            'data': [
+              {'id': 'small-model'},
+              {'id': 'big-model'},
+            ],
+          },
+        ],
+      }),
+    );
+    final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
+    await agree(t, 'custom', 'your server');
+    await t.enterText(
+      find.widgetWithText(TextField, 'Server address'),
+      'https://ai.example.org/v1',
+    );
+    await settle(t);
+    await t.tap(find.text('Check server and use'));
+    await settle(t);
+    await t.tap(find.text('big-model'));
+    await settle(t);
+    expect(
+      c.read(settingsProvider).engine[AiJob.text],
+      const EnginePart(AiVendor.custom, 'big-model'),
+    );
+    await stop(t);
+  });
+
+  testWidgets('the explanation shows who gets what', (t) async {
+    await startWithAi(t, FakeAi(const {}));
+    await open(t, '/how');
+    expect(
+      find.bySemanticsLabel(RegExp('It asks Sarvam AI for help')),
+      findsOneWidget,
+    );
+    await see(t, find.text('The phone does the maths'));
+    await t.tap(find.text('The phone does the maths'));
+    await settle(t);
+    // From the food table and the app's own maths.
+    expect(find.textContaining('makes '), findsOneWidget);
+    await see(t, find.text('A meal photo: Sarvam AI'));
     await stop(t);
   });
 
@@ -1252,15 +1414,15 @@ void main() {
     c.invalidate(providerSetupsProvider);
     // Nothing goes out before the person has agreed again.
     expect(await ready(), isFalse);
-    expect(await finish(t, c.read(activeAiProvider.future)), isNull);
+    expect(await finish(t, c.read(jobAiProvider(AiJob.photo).future)), isNull);
 
     // Every page that needs it says why, and leads straight there.
     const waits = 'Sarvam AI waits until you agree once more';
-    for (final page in ['/photo', '/speak', '/ai']) {
+    for (final page in ['/photo', '/speak', '/engine']) {
       await open(t, page);
       await see(t, find.text(waits));
       expect(find.text(waits), findsOneWidget);
-      if (page != '/ai') await t.binding.handlePopRoute();
+      if (page != '/engine') await t.binding.handlePopRoute();
       await settle(t);
     }
     // Going on without AI ends the question, and can be undone.
@@ -1271,7 +1433,10 @@ void main() {
     expect(find.text(waits), findsNothing);
     await t.tap(find.text('Undo'));
     await settle(t);
-    await see(t, find.text(waits));
+    // The question stands at the top again.
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await settle(t);
+    expect(find.text(waits), findsOneWidget);
     await t.binding.handlePopRoute();
     await settle(t);
     await t.tap(find.text('Settings'));
@@ -1306,7 +1471,7 @@ void main() {
     });
     await start(t, http: http);
     final router = GoRouter.of(t.element(find.byType(Scaffold).last));
-    router.push('/ai').ignore();
+    router.push('/engine').ignore();
     await settle(t);
     // The arrow at the end of a row opens it too.
     final row = t.getRect(find.text('Sarvam AI'));
@@ -1360,23 +1525,6 @@ void main() {
     expect(find.textContaining('bills you'), findsNothing);
     await stop(t);
   });
-
-  /// Opens a provider page and agrees to everything on it.
-  Future<GoRouter> agree(WidgetTester t, String vendor, String to) async {
-    final router = GoRouter.of(t.element(find.byType(Scaffold).last));
-    router.push('/ai').ignore();
-    router.push('/ai/$vendor').ignore();
-    await settle(t);
-    for (final text in [
-      'I am 18 or older',
-      'I agree to send this data to $to',
-    ]) {
-      await see(t, find.text(text));
-      await t.tap(find.text(text));
-      await settle(t);
-    }
-    return router;
-  }
 
   testWidgets('a server of my own says which field is wrong', (t) async {
     final http = FakeAi({
@@ -1488,7 +1636,8 @@ void main() {
     router.go('/settings');
     await settle(t);
     final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).last));
-    String? inUse() => c.read(settingsProvider).providerId;
+    String? inUse() =>
+        c.read(settingsProvider).engine.vendors.firstOrNull?.name;
 
     /// Passes a little time, less than a page needs to slide away.
     Future<void> moment() async {
@@ -1510,7 +1659,7 @@ void main() {
     http.gate.complete();
     await settle(t);
     expect(http.calls, 1);
-    expect(router.state.uri.path, '/ai');
+    expect(router.state.uri.path, '/engine');
     expect(secrets.values, isEmpty);
     expect(inUse(), isNull);
     expect(find.text('Setup not saved'), findsOneWidget);
@@ -1532,7 +1681,7 @@ void main() {
     await settle(t);
     await t.pump(const Duration(milliseconds: 200));
     await settle(t);
-    expect(router.state.uri.path, '/ai');
+    expect(router.state.uri.path, '/engine');
     expect(
       find.textContaining('this phone could not save your setup'),
       findsOneWidget,
@@ -1543,7 +1692,7 @@ void main() {
     await leaveWhile('Check key and use');
     await t.pump(const Duration(milliseconds: 600));
     await settle(t);
-    expect(router.state.uri.path, '/ai');
+    expect(router.state.uri.path, '/engine');
     expect(inUse(), 'sarvam');
     expect(find.text('Sarvam AI is ready'), findsOneWidget);
 
@@ -1555,7 +1704,7 @@ void main() {
     await leaveWhile('Remove key and consent');
     await t.pump(const Duration(milliseconds: 600));
     await settle(t);
-    expect(router.state.uri.path, '/ai');
+    expect(router.state.uri.path, '/engine');
     expect(secrets.values, isEmpty);
     await t.tap(find.text('Undo'));
     await t.pump(const Duration(milliseconds: 600));
@@ -1576,7 +1725,7 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     await settle(t);
     expect(t.takeException(), isNull);
-    expect(router.state.uri.path, '/ai');
+    expect(router.state.uri.path, '/engine');
     expect(find.text('Sarvam AI is ready'), findsNothing);
     await stop(t);
   });
@@ -1607,7 +1756,7 @@ void main() {
     await settle(t);
     expect(secrets.values, hasLength(1));
 
-    router.push('/ai').ignore();
+    router.push('/engine').ignore();
     router.push('/ai/sarvam').ignore();
     await settle(t);
     await t.pump(const Duration(seconds: 5));
@@ -1653,7 +1802,7 @@ void main() {
     await start(t);
     secrets.broken = true;
     final router = GoRouter.of(t.element(find.byType(Scaffold).last));
-    for (final page in ['/ai', '/ai/sarvam']) {
+    for (final page in ['/engine', '/ai/sarvam']) {
       router.push(page).ignore();
       await settle(t);
       expect(find.text('Your AI settings did not open.'), findsOneWidget);
@@ -3105,7 +3254,10 @@ void main() {
       '/search',
       '/barcode',
       '/goal',
-      '/ai',
+      '/engine',
+      '/engine/photo',
+      '/engine/voice',
+      '/how',
       '/ai/sarvam',
       '/ai/custom',
       '/privacy',
@@ -3625,7 +3777,10 @@ void main() {
       '/settings',
       '/speak',
       '/goal',
-      '/ai',
+      '/engine',
+      '/engine/photo',
+      '/engine/voice',
+      '/how',
       '/ai/sarvam',
       '/welcome',
       '/photo',
