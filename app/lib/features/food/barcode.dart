@@ -116,11 +116,33 @@ class ProductLookup {
   final _sent = <DateTime>[];
   static const _mostSearches = 8;
 
-  /// Finds products by name. Nothing is kept until one is chosen.
+  /// Fewer products from India than this, and the whole world is asked too.
+  static const _enough = 4;
+
+  /// Finds products by name, those sold in India first. Nothing is kept until
+  /// one is chosen.
   Future<List<OffProductRow>> search(String words) async {
     if (!_ref.read(settingsProvider).barcodeLookup) {
       throw const LookupException(LookupProblem.off);
     }
+    final found = await _search('in', words);
+    if (found.length < _enough) {
+      try {
+        for (final e in (await _search('world', words)).entries) {
+          found.putIfAbsent(e.key, () => e.value);
+        }
+      } on LookupException {
+        if (found.isEmpty) rethrow;
+      }
+    }
+    return found.values.take(12).toList();
+  }
+
+  /// The complete products of one country, by brand, name and calories.
+  Future<Map<String, OffProductRow>> _search(
+    String country,
+    String words,
+  ) async {
     final now = _ref.read(clockProvider)();
     _sent.removeWhere((t) => now.difference(t).inSeconds >= 60);
     if (_sent.length >= _mostSearches) {
@@ -130,7 +152,7 @@ class ProductLookup {
     final Response<Object?> r;
     try {
       r = await _dio.get<Object?>(
-        'https://world.openfoodfacts.org/cgi/search.pl',
+        'https://$country.openfoodfacts.org/cgi/search.pl',
         queryParameters: {
           'search_terms': words,
           'search_simple': 1,
@@ -169,7 +191,7 @@ class ProductLookup {
         // A product without all its values is no use here.
       }
     }
-    return found.values.take(12).toList();
+    return found;
   }
 }
 

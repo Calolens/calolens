@@ -401,7 +401,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     });
   }
 
-  Widget _tile(Food f, {Portion? portion, FatLevel? fat}) {
+  Widget _tile(Food f, {Portion? portion, FatLevel? fat, bool tagged = true}) {
     final had = _chosen[f.id], p = had?.portion ?? portion ?? f.defaultPortion;
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.x4),
@@ -410,6 +410,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         portion: p,
         fat: had?.fat ?? fat,
         chosen: widget.foodOnly ? null : had != null,
+        tagged: tagged,
         onTap: () => _open(f, p, fat),
         onToggle: () => _toggle(f, p, fat),
         onEdit: _isOwn(f) && !widget.foodOnly ? () => _editOwn(f) : null,
@@ -580,7 +581,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           child: Text(l.packagedNone(query), style: context.text.bodyMedium),
         )
       else
-        for (final f in found) _tile(f),
+        for (final f in found) _tile(f, tagged: false),
     ];
   }
 
@@ -958,11 +959,15 @@ class _FoodRow extends ConsumerWidget {
     required this.onTap,
     required this.onToggle,
     required this.onEdit,
+    this.tagged = true,
   });
 
   final Food food;
   final Portion portion;
   final FatLevel? fat;
+
+  /// False below a heading that already names the source.
+  final bool tagged;
 
   /// Null when the row has no plus.
   final bool? chosen;
@@ -980,7 +985,7 @@ class _FoodRow extends ConsumerWidget {
     final tag = switch (food.source) {
       FoodSource.user => l.tagYours,
       FoodSource.aiEstimate => l.sourceAi,
-      FoodSource.off => l.packagedFoods,
+      FoodSource.off => tagged ? l.packagedFoods : null,
       FoodSource.usda || FoodSource.uk || FoodSource.recipe => null,
     };
     return Semantics(

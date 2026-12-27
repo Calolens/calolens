@@ -4144,7 +4144,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'प्रोटीन, कार्ब्स और वसा के अलावा। खाने की कई चीज़ों के लिए इनमें से कुछ का डेटा नहीं है।';
 
   @override
-  String get sugar => 'चीनी';
+  String get sugar => 'शुगर';
 
   @override
   String get satFat => 'संतृप्त वसा';

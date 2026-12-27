@@ -58,6 +58,26 @@ final _namedProvider = FutureProvider.autoDispose.family<Set<String>, String>(
   (ref, q) => ref.watch(foodsProvider).named(q),
 );
 
+/// A food with its names in the form that the search compares.
+class _Named {
+  _Named(this.food, String shown, {required this.hidden})
+    : name = shown.toLowerCase(),
+      label = normalise(shown),
+      _title = normalise(food.title);
+
+  final Food food;
+  final bool hidden;
+  final String name, label, _title;
+
+  bool has(List<String> words) => words.every(
+    (w) =>
+        _title.startsWith(w) ||
+        _title.contains(' $w') ||
+        label.startsWith(w) ||
+        label.contains(' $w'),
+  );
+}
+
 /// Every food there is, to look at, change, hide or add.
 class FoodListScreen extends ConsumerStatefulWidget {
   const FoodListScreen({super.key});
@@ -97,50 +117,75 @@ class _FoodListScreenState extends ConsumerState<FoodListScreen> {
     setState(() => _query = '');
   }
 
-  /// The foods of [_view] with the words of the search, before the filters.
-  List<Food> _found(({List<Food> foods, List<Food> hidden}) all) {
-    final l = context.l;
-    final stars = ref.watch(favouritesProvider).value ?? const <String>{};
-    final typed = normalise(_query).split(' ');
-    return [
-      for (final f in _view == FoodView.hidden ? all.hidden : all.foods)
-        if (switch (_view) {
-              FoodView.all || FoodView.hidden => true,
-              FoodView.yours => isOwnFood(f),
-              FoodView.edited => f.edited,
-              FoodView.favourites => stars.contains(f.id),
-            } &&
-            (_query.isEmpty ||
-                _named.contains(f.id) ||
-                _has(normalise('${f.title} ${l.food(f)}'), typed)))
-          f,
-    ];
+  /// All names are prepared once: there are about 16,000 foods, and the page is
+  /// drawn again with every letter and while the keyboard moves.
+  List<_Named> _index = const [];
+  Object? _indexOf;
+
+  /// Names that more than one food has, such as paneer in two sources.
+  Set<String> _twins = const {};
+
+  List<_Named> _prepared(({List<Food> foods, List<Food> hidden}) all) {
+    final l = context.l, of = (all, l.localeName);
+    if (of != _indexOf) {
+      _indexOf = of;
+      _index = [
+        for (final (foods, hidden) in [(all.foods, false), (all.hidden, true)])
+          for (final f in foods) _Named(f, l.food(f), hidden: hidden),
+      ]..sort((a, b) => a.name.compareTo(b.name));
+      final seen = <String>{};
+      _twins = {
+        for (final n in _index)
+          if (!n.hidden && !seen.add(n.label)) n.label,
+      };
+    }
+    return _index;
   }
 
-  static bool _has(String name, List<String> typed) =>
-      typed.every((w) => name.startsWith(w) || name.contains(' $w'));
+  /// What the list last showed, and from what it was made.
+  ({List<Food> found, List<Food> rows}) _shown = (found: [], rows: []);
+  Object? _shownOf;
 
-  /// The names are worked out once, because comparing asks for them often.
-  List<Food> _sorted(Iterable<Food> foods) {
-    final l = context.l;
-    final sources = ref.read(settingsProvider).foodSources;
-    final typed = normalise(_query);
+  /// The foods of [_view] with the words of the search, before the filters and
+  /// with them.
+  ({List<Food> found, List<Food> rows}) _show(
+    ({List<Food> foods, List<Food> hidden}) all,
+  ) {
+    final stars = ref.watch(favouritesProvider).value ?? const <String>{};
+    final sources = ref.watch(settingsProvider.select((s) => s.foodSources));
+    final index = _prepared(all);
+    final of = (index, _view, _query, _filter, _named, stars, sources);
+    if (of == _shownOf) return _shown;
+    _shownOf = of;
+    final typed = normalise(_query), words = typed.split(' ');
+    final found = [
+      for (final n in index)
+        if (n.hidden == (_view == FoodView.hidden) &&
+            switch (_view) {
+              FoodView.all || FoodView.hidden => true,
+              FoodView.yours => isOwnFood(n.food),
+              FoodView.edited => n.food.edited,
+              FoodView.favourites => stars.contains(n.food.id),
+            } &&
+            (_query.isEmpty || _named.contains(n.food.id) || n.has(words)))
+          n,
+    ];
     final rows = [
-      for (final f in foods)
-        (
-          food: f,
-          name: l.food(f).toLowerCase(),
-          // With a search, names that start with it come first.
-          first: typed.isEmpty || normalise(l.food(f)).startsWith(typed)
-              ? 0
-              : 1,
-          value: switch (_filter.order) {
-            FoodOrder.source => sources.place(f.source).toDouble(),
-            FoodOrder.name => 0.0,
-            FoodOrder.kcal => -f.per100g.kcal,
-            FoodOrder.protein => -f.per100g.protein,
-          },
-        ),
+      for (final (i, n) in found.indexed)
+        if (_filter.lets(n.food))
+          (
+            food: n.food,
+            // They are in the order of their names already.
+            place: i,
+            // With a search, names that start with it come first.
+            first: typed.isEmpty || n.label.startsWith(typed) ? 0 : 1,
+            value: switch (_filter.order) {
+              FoodOrder.source => sources.place(n.food.source).toDouble(),
+              FoodOrder.name => 0.0,
+              FoodOrder.kcal => -n.food.per100g.kcal,
+              FoodOrder.protein => -n.food.per100g.protein,
+            },
+          ),
     ];
     final named = switch (_filter.order) {
       FoodOrder.source || FoodOrder.name => true,
@@ -149,9 +194,12 @@ class _FoodListScreenState extends ConsumerState<FoodListScreen> {
     rows.sort((a, b) {
       if (named && a.first != b.first) return a.first - b.first;
       final v = a.value.compareTo(b.value);
-      return v != 0 ? v : a.name.compareTo(b.name);
+      return v != 0 ? v : a.place - b.place;
     });
-    return [for (final r in rows) r.food];
+    return _shown = (
+      found: [for (final n in found) n.food],
+      rows: [for (final r in rows) r.food],
+    );
   }
 
   Future<void> _add() async {
@@ -190,8 +238,9 @@ class _FoodListScreenState extends ConsumerState<FoodListScreen> {
         waiting = true;
       }
     }
-    final found = all == null ? const <Food>[] : _found(all);
-    final rows = _sorted(found.where(_filter.lets));
+    final (:found, :rows) = all == null
+        ? (found: const <Food>[], rows: const <Food>[])
+        : _show(all);
     return AppPage(
       title: l.allFoods,
       actions: [
@@ -233,7 +282,12 @@ class _FoodListScreenState extends ConsumerState<FoodListScreen> {
                               ),
                             ),
                           )
-                        : _Row(rows[i - 1]),
+                        : _Row(
+                            rows[i - 1],
+                            twin: _twins.contains(
+                              normalise(l.food(rows[i - 1])),
+                            ),
+                          ),
                   ),
           ),
         ],
@@ -349,9 +403,13 @@ class _FoodListScreenState extends ConsumerState<FoodListScreen> {
 }
 
 class _Row extends ConsumerWidget {
-  const _Row(this.food);
+  const _Row(this.food, {required this.twin});
 
   final Food food;
+
+  /// Whether another food has the same name, so that the source tells them
+  /// apart.
+  final bool twin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -369,11 +427,8 @@ class _Row extends ConsumerWidget {
         title: l.food(food),
         note: [
           if (food.edited) l.filterEdited,
-          if (!hide) ...[
-            if (large) l.kcal(fmt(n.kcal)),
-            macros,
-          ] else
-            l.sourceTitle(food.source),
+          if (!hide) ...[if (large) l.kcal(fmt(n.kcal)), macros],
+          if (hide || twin) l.sourceTitle(food.source),
         ].join('\n'),
         trailing: hide || large
             ? null

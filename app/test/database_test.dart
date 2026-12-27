@@ -86,6 +86,28 @@ void main() {
     await app.stop();
   });
 
+  testWidgets('two foods with one name show where they come from', (t) async {
+    final app = App(t);
+    await app.finish(
+      FoodRepository(app.db, app.pack).saveCustom(
+        name: 'Naan',
+        per100g: const Nutrients(kcal: 300, protein: 9, carbs: 50, fat: 7),
+        servings: const [],
+      ),
+    );
+    await app.start();
+    await app.push('/database/foods');
+    await t.enterText(find.byType(TextField), 'naan');
+    await app.settle();
+    expect(find.text('Naan'), findsNWidgets(2));
+    expect(find.textContaining('Indian dishes'), findsOneWidget);
+    expect(find.textContaining('Your foods'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'paratha');
+    await app.settle();
+    expect(find.textContaining('Indian dishes'), findsNothing);
+    await app.stop();
+  });
+
   testWidgets('a hidden food leaves the list and comes back', (t) async {
     final app = App(t);
     await app.start();
@@ -217,8 +239,12 @@ void main() {
       );
       expect(web.asked, isEmpty);
       await app.tapText('Search packaged foods online');
-      expect(web.asked.single.host, 'world.openfoodfacts.org');
-      expect(web.asked.single.queryParameters['search_terms'], 'noodles');
+      // India has too few, so the world was asked too.
+      expect(
+        [for (final u in web.asked) u.host],
+        ['in.openfoodfacts.org', 'world.openfoodfacts.org'],
+      );
+      expect(web.asked.first.queryParameters['search_terms'], 'noodles');
       expect(find.textContaining('Masala noodles'), findsOneWidget);
       expect(find.textContaining('No values'), findsNothing);
       expect(
@@ -229,6 +255,21 @@ void main() {
       await app.tap(find.textContaining('Add to').last);
       final kept = await app.finish(app.db.select(app.db.offProducts).get());
       expect(kept.single.barcode, '8901234567890');
+      await app.stop();
+    });
+
+    testWidgets('ask only India when that is enough', (t) async {
+      final (app, web) = await open(
+        t,
+        () => jsonEncode({
+          'products': [
+            for (var i = 0; i < 4; i++) product('890123456789$i', 'Noodles $i'),
+          ],
+        }),
+      );
+      await app.tapText('Search packaged foods online');
+      expect(web.asked.single.host, 'in.openfoodfacts.org');
+      expect(find.textContaining('Noodles 3'), findsOneWidget);
       await app.stop();
     });
 

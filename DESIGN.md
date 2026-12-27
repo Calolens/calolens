@@ -293,7 +293,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 
 - **Search on top,** as on the search page, and below it one line of chips that scrolls sideways: Filter, All, Yours, Edited, Favourites, Hidden. A chosen filter turns the first chip carbon and says how many are on
 - **Filter sheet.** Kind of food, source and order, as chips. The black pill at the end says how many foods remain, before the sheet closes
-- **Rows.** Picture, name, then the kcal of 100 g and the three macros in small text. Rows are drawn as they come into view. The number of foods stands above the first row
+- **Rows.** Picture, name, then the kcal of 100 g and the three macros in small text. When two foods have the same name, their source stands below. Rows are drawn as they come into view. The number of foods stands above the first row
 - **New food.** A round plus at the end of the title bar
 
 ### Packaged Foods Online
@@ -301,7 +301,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 **Role:** Finding a product that is not on the phone, below the results of the search page
 
 - **One row** after the last result: a globe, "Search packaged foods online", and what it sends in small text. It never searches while someone types
-- **The answer stands in its place** under the heading "Packaged foods", as usual food rows, with a shimmer while it waits. No results and problems are one quiet line, with "Try again" as a ghost pill
+- **The answer stands in its place** under the heading "Packaged foods", as usual food rows without the tag of the source, products sold in India first, with a shimmer while it waits. No results and problems are one quiet line, with "Try again" as a ghost pill
 - A product is kept on the phone once it is used, not before
 
 ### Food Page
