@@ -2892,7 +2892,7 @@ void main() {
     await addLunch(t, 3, 500);
     await finish(
       t,
-      DiaryRepository(db).saveGoal(checkedGoal(kcal: 2000), method: 'manual'),
+      DiaryRepository(db).saveGoal(ownGoal(2000), method: 'manual'),
     );
     ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
         .read(selectedDayProvider.notifier)
@@ -2913,14 +2913,14 @@ void main() {
     await addLunch(t, 0, 1000);
     await addLunch(t, 1, 1000);
     final diary = DiaryRepository(db);
-    await finish(t, diary.saveGoal(checkedGoal(kcal: 4000), method: 'manual'));
+    await finish(t, diary.saveGoal(ownGoal(4000), method: 'manual'));
     await finish(
       t,
       db
           .update(db.goals)
           .write(GoalsCompanion(startDay: Value(dayKey(before)))),
     );
-    await finish(t, diary.saveGoal(checkedGoal(kcal: 1500), method: 'manual'));
+    await finish(t, diary.saveGoal(ownGoal(1500), method: 'manual'));
     await settle(t);
     final date = DateFormat('EEEE d MMMM');
     final old = find.bySemanticsLabel(
@@ -3099,7 +3099,7 @@ void main() {
     }
     await finish(
       t,
-      DiaryRepository(db).saveGoal(checkedGoal(kcal: 2000), method: 'manual'),
+      DiaryRepository(db).saveGoal(ownGoal(2000), method: 'manual'),
     );
     await settle(t);
     // Today is not over, so it is not part of the average.

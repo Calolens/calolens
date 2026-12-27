@@ -63,7 +63,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _shown = (
         day: day,
         meals: meals.requireValue,
-        goal: goalOn(goals.requireValue, day),
+        goal: goals.requireValue.on(day),
         before: mealsBefore.requireValue,
       );
       return null;

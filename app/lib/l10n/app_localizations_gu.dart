@@ -643,32 +643,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get activitySedentary => 'મોટે ભાગે બેઠાડું';
 
   @override
-  String get activityLight => 'અઠવાડિયામાં 1 થી 3 દિવસ હળવી કસરત';
-
-  @override
-  String get activityModerate => 'અઠવાડિયામાં 3 થી 5 દિવસ કસરત';
-
-  @override
-  String get activityActive => 'અઠવાડિયામાં 6 થી 7 દિવસ કસરત';
-
-  @override
-  String get activityVeryActive => 'શારીરિક મહેનતનું કામ અથવા ભારે ટ્રેનિંગ';
-
-  @override
   String get pace => 'મારે શું કરવું છે';
-
-  @override
-  String get paceMaintain => 'મારું વજન જાળવી રાખવું';
-
-  @override
-  String paceLose(String kg) {
-    return 'અઠવાડિયે $kg kg ઘટાડવું';
-  }
-
-  @override
-  String paceGain(String kg) {
-    return 'અઠવાડિયે $kg kg વધારવું';
-  }
 
   @override
   String get goalAdultsOnly =>
@@ -3206,4 +3181,220 @@ class AppLocalizationsGu extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get changeAmount => 'change the amount';
+
+  @override
+  String get activityWalks => 'Some walking or light sport';
+
+  @override
+  String get activityFeet => 'On my feet a lot, or sport most days';
+
+  @override
+  String get activityJob => 'A physical job or hard sport';
+
+  @override
+  String get activityHardest => 'A physical job and hard sport';
+
+  @override
+  String get activityNote => 'Without weight training. That comes next.';
+
+  @override
+  String get weightTraining => 'Weight training';
+
+  @override
+  String get trainingAge => 'How long I have trained';
+
+  @override
+  String get trainingUnder2 => 'Under 2 years';
+
+  @override
+  String get training2to5 => '2 to 5 years';
+
+  @override
+  String get trainingOver5 => 'Over 5 years';
+
+  @override
+  String get aimLoseFat => 'Lose fat';
+
+  @override
+  String get aimBoth => 'Both';
+
+  @override
+  String get aimMuscle => 'Build muscle';
+
+  @override
+  String get aimBothNote =>
+      'The same weight, with less fat and more muscle. This works best for beginners and for people with more body fat.';
+
+  @override
+  String get paceGentle => 'Gentle';
+
+  @override
+  String get paceSteady => 'Steady';
+
+  @override
+  String get paceFast => 'Fast';
+
+  @override
+  String loseAbout(String kg, String percent) {
+    return 'About $kg kg less a week, with $percent% less energy than you probably use.';
+  }
+
+  @override
+  String gainAbout(String kg, String percent) {
+    return 'About $kg kg more a week, with $percent% more energy than you probably use.';
+  }
+
+  @override
+  String get gainFastNote =>
+      'A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.';
+
+  @override
+  String get bodyFat => 'Body fat';
+
+  @override
+  String bodyFatEstimated(String percent) {
+    return 'About $percent%, estimated';
+  }
+
+  @override
+  String bodyFatTape(String percent) {
+    return 'About $percent%, by tape measure';
+  }
+
+  @override
+  String bodyFatOwn(String percent) {
+    return '$percent%, your number';
+  }
+
+  @override
+  String bodyFatDrawn(String percent) {
+    return 'About $percent%, from a drawing';
+  }
+
+  @override
+  String get fromEstimate => 'Estimate';
+
+  @override
+  String get fromTape => 'Tape measure';
+
+  @override
+  String get fromDrawing => 'Drawing';
+
+  @override
+  String get bodyFatWhy =>
+      'The goal uses your weight without fat to work out protein.';
+
+  @override
+  String get bodyFatEstimateNote =>
+      'Worked out from your height, weight, age and sex. The formula was made with Europeans and often comes out too low for Indians. A tape measure is better.';
+
+  @override
+  String get tapeHelp =>
+      'Neck: just below the voice box. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point. Keep the tape flat, but not tight.';
+
+  @override
+  String get tapeWrong =>
+      'These numbers do not fit together. Please measure once more.';
+
+  @override
+  String get bodyFatOwnNote =>
+      'From a scan or a scale. Scales at home can be several points off.';
+
+  @override
+  String get drawingNote =>
+      'Choose the one that looks most like you. This is only a rough guess.';
+
+  @override
+  String bodyDrawing(String percent) {
+    return 'Outline of a body with about $percent% fat';
+  }
+
+  @override
+  String useBodyFat(String percent) {
+    return 'Use $percent%';
+  }
+
+  @override
+  String get waist => 'Waist';
+
+  @override
+  String get neck => 'Neck';
+
+  @override
+  String get hips => 'Hips';
+
+  @override
+  String get unitPercent => 'percent';
+
+  @override
+  String get editMacros => 'Protein, carbs, fat';
+
+  @override
+  String macroPart(String percent, String grams) {
+    return '$percent% of the energy\n$grams g per kg';
+  }
+
+  @override
+  String macroPartShort(String percent) {
+    return '$percent% of the energy';
+  }
+
+  @override
+  String energyStays(String kcal) {
+    return 'The day stays at $kcal kcal. When one amount changes, another gives way.';
+  }
+
+  @override
+  String get backToSuggested => 'Back to suggested';
+
+  @override
+  String get noteProteinLow => 'This is less protein than most adults need.';
+
+  @override
+  String get noteProteinHigh =>
+      'For most people, more protein than this brings nothing extra.';
+
+  @override
+  String get noteFatLow =>
+      'With less than 20% of the energy from fat, the body can miss essential fats and vitamins.';
+
+  @override
+  String get noteFatHigh =>
+      'This much fat leaves less room for carbs, which training and daily life run on.';
+
+  @override
+  String get goalTapMacro => 'Tap an amount to change it.';
+
+  @override
+  String get goalLifterProtein =>
+      'More protein, because you train with weights. Tap an amount to change it.';
+
+  @override
+  String get goalOwnMacros =>
+      'You changed these amounts. Tap one to change it again.';
+
+  @override
+  String get goalAskDoctor =>
+      'With kidney disease or diabetes, ask a doctor before you eat more protein or change your carbs.';
+
+  @override
+  String get warnLean =>
+      'You already have little body fat. Losing more can cost you muscle and health.';
+
+  @override
+  String get moreCarbs => 'More carbs on training days';
+
+  @override
+  String moreCarbsNote(String training, String rest) {
+    return '$training kcal on training days, $rest kcal on the others';
+  }
+
+  @override
+  String get trainingDaysName => 'Training days';
+
+  @override
+  String get unitAWeek => 'a week';
 }

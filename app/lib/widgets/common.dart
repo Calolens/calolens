@@ -434,7 +434,16 @@ class AskBox extends StatelessWidget {
 /// Protein, carbs and fat as three glasses that fill towards the goal. Without
 /// a goal they show how the energy is shared between the three, and say so.
 class MacroRow extends StatelessWidget {
-  const MacroRow(this.n, {super.key, this.goal, this.explains = true});
+  const MacroRow(
+    this.n, {
+    super.key,
+    this.goal,
+    this.explains = true,
+    this.onTap,
+  });
+
+  /// Changes the amounts, where that is possible.
+  final VoidCallback? onTap;
 
   final Nutrients n;
 
@@ -480,27 +489,34 @@ class MacroRow extends StatelessWidget {
             children: [
               for (final (macro, value, target, perGram) in all)
                 Expanded(
-                  child: LevelSticker(
-                    level: target != null && target > 0
-                        ? value / target
-                        : energy <= 0
-                        ? 0
-                        : value * perGram / energy,
-                    color: macro.color,
-                    padding: edge,
-                    children: [
-                      Icon(macro.icon),
-                      const SizedBox(height: Gap.x4),
-                      Text(l.macro(macro), maxLines: 1, style: names),
-                      const SizedBox(height: Gap.x9),
-                      // Room for a longer number on the way to a shorter one.
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: CountTo(value, format: _grams, style: values),
-                      ),
-                      if (target != null)
-                        Text(l.ofGrams(fmt(target)), maxLines: 1, style: goals),
-                    ],
+                  child: _tap(
+                    context,
+                    LevelSticker(
+                      level: target != null && target > 0
+                          ? value / target
+                          : energy <= 0
+                          ? 0
+                          : value * perGram / energy,
+                      color: macro.color,
+                      padding: edge,
+                      children: [
+                        Icon(macro.icon),
+                        const SizedBox(height: Gap.x4),
+                        Text(l.macro(macro), maxLines: 1, style: names),
+                        const SizedBox(height: Gap.x9),
+                        // Room for a longer number on the way to a shorter one.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: CountTo(value, format: _grams, style: values),
+                        ),
+                        if (target != null)
+                          Text(
+                            l.ofGrams(fmt(target)),
+                            maxLines: 1,
+                            style: goals,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
             ],
@@ -519,6 +535,23 @@ class MacroRow extends StatelessWidget {
       ],
     );
   }
+
+  Widget _tap(BuildContext context, Widget glass) => onTap == null
+      ? glass
+      : MergeSemantics(
+          child: Semantics(
+            button: true,
+            onTapHint: context.l.changeAmount,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                Feel.press();
+                onTap!();
+              },
+              child: glass,
+            ),
+          ),
+        );
 
   static String _grams(double v) => '${fmtGrams(v)} g';
 }

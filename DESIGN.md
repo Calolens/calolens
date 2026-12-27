@@ -331,6 +331,42 @@ Flat shapes joined by 2px carbon lines, no arrowheads larger than 7px and no per
 
 Provider logos stand on white circles. Lines draw themselves once in 600ms when a diagram comes into view, and are simply there when the phone asks for less motion. Every diagram has one sentence that says the same for a screen reader. With large text a diagram becomes a list. A step opens in place for its details (`AccordionRow`), and every number in an example comes from the food table and the app's own maths, never typed in.
 
+### Goal
+
+**Role:** Working out a daily goal and changing its parts. `GoalScreen`, `showMacroEditor`, `showBodyFat`
+
+- **The page.** The goal is the display number at the top and changes with every answer below it: about me, body fat, how much I move, weight training, what I want. A line under each choice says in words what it means, such as the kg a week. Nothing changes the goal in force until "Save goal"
+- **Macro editor.** A tap on a glass opens a sheet with protein, carbs and fat, each with a stepper of 5g, its share of the energy and the grams per kg. The energy stays, so carbs give way to protein and fat, and fat gives way to carbs. A bar in the three sticker colours shows the shares, with a 1px carbon line between them. "Back to suggested" undoes every change. An unusual amount gets one sentence with a warning sign, and is never refused
+- **Body fat.** One row with the percentage and where it comes from. Its sheet has four ways, as Segments: the estimate, a tape measure, a number the user knows, and drawings. The estimate says how rough it is
+- **Drawings.** Five plain outlines of a body from the neck to the thighs, one carbon line, white inside, no face, no clothes and no skin. They are the only people in the app. Each has its percentage below it, and the chosen one is a Choice Card
+- **Training days.** A switch gives training days more carbs. Its note has both amounts of energy
+
+### Workout
+
+**Role:** Writing down a workout while doing it, with one hand. `WorkoutScreen`
+
+- **Way in.** The green log pill offers a workout as a quiet row below the ways to log a meal. In the diary a workout is one row below the meals, with its name, the sets and the minutes. Energy burned is never shown and never added to the goal
+- **A set.** One bone row in a white card for its exercise: the number of the set, the weight, the repetitions, and a Plus Toggle that turns into a check. The amounts are filled in from last time. One tap on the check finishes the set and stores it at once. A tap on an amount opens a sheet with steppers of 70px
+- **Rest.** After a set the time since then runs quietly at the bottom, beside the black pill that ends the workout. It never beeps
+- **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
+- **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first
+- **In Trends.** One bar for each muscle, carbon on Plaster, with the recommended range as two thin lines and the number of sets at the end. Progress of an exercise is a line like the one for weight
+
+### Check-in
+
+**Role:** Every two weeks, whether the goal works. A Paper Card in Trends
+
+One sentence with the result as its headline, then the numbers it comes from: the average weight of both weeks, the energy eaten, what the body probably uses. When something should change, the suggestion is a black pill with the new number in it, and "Keep my goal" a ghost pill. It never changes anything by itself, and the message after it offers undo. When something is missing, the card says what, in one line, without any blame. With "Hide numbers" there is no card.
+
+### Guides
+
+**Role:** Short articles about food and training. `GuidesScreen`, `GuideScreen`
+
+- **The list.** One bone row for each guide with its icon, its title and the minutes it takes to read
+- **A guide.** A 35px headline, the most important thing in a Sticker Yellow card, then short sections with a 25px title, text at 18px and at most one flat drawing or table each. Lines of text are never longer than 640px. Numbers of foods come from the food table of the app
+- **Sources.** The studies stand in an Accordion Row at the end, with a link to each. A guide says what is uncertain, and when to ask a doctor
+- **Language.** A guide that is not translated opens in English and says so in one line
+
 ### Charts
 
 **Role:** Days and weight at a glance
@@ -385,7 +421,7 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 

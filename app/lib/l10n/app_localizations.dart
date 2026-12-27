@@ -1079,53 +1079,11 @@ abstract class AppLocalizations {
   /// **'Mostly sitting'**
   String get activitySedentary;
 
-  /// No description provided for @activityLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light exercise 1 to 3 days a week'**
-  String get activityLight;
-
-  /// No description provided for @activityModerate.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise 3 to 5 days a week'**
-  String get activityModerate;
-
-  /// No description provided for @activityActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise 6 to 7 days a week'**
-  String get activityActive;
-
-  /// No description provided for @activityVeryActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Physical job or hard training'**
-  String get activityVeryActive;
-
   /// No description provided for @pace.
   ///
   /// In en, this message translates to:
   /// **'What I want'**
   String get pace;
-
-  /// No description provided for @paceMaintain.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep my weight'**
-  String get paceMaintain;
-
-  /// No description provided for @paceLose.
-  ///
-  /// In en, this message translates to:
-  /// **'Lose {kg} kg a week'**
-  String paceLose(String kg);
-
-  /// No description provided for @paceGain.
-  ///
-  /// In en, this message translates to:
-  /// **'Gain {kg} kg a week'**
-  String paceGain(String kg);
 
   /// No description provided for @goalAdultsOnly.
   ///
@@ -5038,6 +4996,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{id, select, roti{Roti (chapati)} ghee_roti{Roti with ghee} paratha{Plain paratha} aloo_paratha{Aloo paratha} naan{Naan} poori{Poori} jeera_rice{Jeera rice} veg_pulao{Vegetable pulao} chicken_biryani{Chicken biryani} veg_biryani{Vegetable biryani} khichdi{Moong dal khichdi} dal_tadka{Dal tadka} dal_makhani{Dal makhani} rajma{Rajma masala} chole{Chole (chana masala)} kadhi{Kadhi} palak_paneer{Palak paneer} paneer_butter_masala{Paneer butter masala} matar_paneer{Matar paneer} aloo_gobi{Aloo gobi} aloo_sabzi{Aloo sabzi} bhindi_masala{Bhindi masala} baingan_bharta{Baingan bharta} chicken_curry{Chicken curry} butter_chicken{Butter chicken} tandoori_chicken{Tandoori chicken} mutton_curry{Mutton curry} raita{Cucumber raita} chicken_65{Chicken 65} poha{Poha} samosa{Samosa} pakora{Onion pakora} parippu_vada{Parippu vada} dhokla{Dhokla} besan_chilla{Besan chilla} pav_bhaji{Pav bhaji (bhaji only)} masala_omelette{Masala omelette} gulab_jamun{Gulab jamun} kheer{Rice kheer} gajar_halwa{Gajar halwa} sooji_halwa{Sooji halwa} besan_ladoo{Besan ladoo} masala_chai_sugar{Milk tea with sugar} masala_chai_plain{Milk tea without sugar} sweet_lassi{Sweet lassi} buttermilk{Salted buttermilk (chaas)} idli{Idli} dosa{Plain dosa} masala_dosa{Masala dosa} uttapam{Onion uttapam} medu_vada{Medu vada} upma{Rava upma} ven_pongal{Ven pongal} sambar{Sambar} rasam{Rasam} coconut_chutney{Coconut chutney} lemon_rice{Lemon rice} curd_rice{Curd rice} puttu{Puttu} kadala_curry{Kadala curry} appam{Appam} idiyappam{Idiyappam} vegetable_stew{Kerala vegetable stew} avial{Avial} cabbage_thoran{Cabbage thoran} beans_thoran{Green bean thoran} kerala_parotta{Kerala parotta} kerala_fish_curry{Kerala fish curry} fish_fry{Fish fry} beef_ularthiyathu{Kerala beef fry} egg_curry{Egg curry} pazham_pori{Pazham pori} banana_chips{Kerala banana chips} semiya_payasam{Semiya payasam} filter_coffee_sugar{Filter coffee with sugar} filter_coffee_plain{Filter coffee without sugar} other{}}'**
   String dishName(String id);
+
+  /// No description provided for @changeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'change the amount'**
+  String get changeAmount;
+
+  /// No description provided for @activityWalks.
+  ///
+  /// In en, this message translates to:
+  /// **'Some walking or light sport'**
+  String get activityWalks;
+
+  /// No description provided for @activityFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'On my feet a lot, or sport most days'**
+  String get activityFeet;
+
+  /// No description provided for @activityJob.
+  ///
+  /// In en, this message translates to:
+  /// **'A physical job or hard sport'**
+  String get activityJob;
+
+  /// No description provided for @activityHardest.
+  ///
+  /// In en, this message translates to:
+  /// **'A physical job and hard sport'**
+  String get activityHardest;
+
+  /// No description provided for @activityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Without weight training. That comes next.'**
+  String get activityNote;
+
+  /// No description provided for @weightTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight training'**
+  String get weightTraining;
+
+  /// No description provided for @trainingAge.
+  ///
+  /// In en, this message translates to:
+  /// **'How long I have trained'**
+  String get trainingAge;
+
+  /// No description provided for @trainingUnder2.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 2 years'**
+  String get trainingUnder2;
+
+  /// No description provided for @training2to5.
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 5 years'**
+  String get training2to5;
+
+  /// No description provided for @trainingOver5.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 5 years'**
+  String get trainingOver5;
+
+  /// No description provided for @aimLoseFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose fat'**
+  String get aimLoseFat;
+
+  /// No description provided for @aimBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get aimBoth;
+
+  /// No description provided for @aimMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build muscle'**
+  String get aimMuscle;
+
+  /// No description provided for @aimBothNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The same weight, with less fat and more muscle. This works best for beginners and for people with more body fat.'**
+  String get aimBothNote;
+
+  /// No description provided for @paceGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get paceGentle;
+
+  /// No description provided for @paceSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get paceSteady;
+
+  /// No description provided for @paceFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get paceFast;
+
+  /// No description provided for @loseAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {kg} kg less a week, with {percent}% less energy than you probably use.'**
+  String loseAbout(String kg, String percent);
+
+  /// No description provided for @gainAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {kg} kg more a week, with {percent}% more energy than you probably use.'**
+  String gainAbout(String kg, String percent);
+
+  /// No description provided for @gainFastNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.'**
+  String get gainFastNote;
+
+  /// No description provided for @bodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat'**
+  String get bodyFat;
+
+  /// No description provided for @bodyFatEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'About {percent}%, estimated'**
+  String bodyFatEstimated(String percent);
+
+  /// No description provided for @bodyFatTape.
+  ///
+  /// In en, this message translates to:
+  /// **'About {percent}%, by tape measure'**
+  String bodyFatTape(String percent);
+
+  /// No description provided for @bodyFatOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%, your number'**
+  String bodyFatOwn(String percent);
+
+  /// No description provided for @bodyFatDrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'About {percent}%, from a drawing'**
+  String bodyFatDrawn(String percent);
+
+  /// No description provided for @fromEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get fromEstimate;
+
+  /// No description provided for @fromTape.
+  ///
+  /// In en, this message translates to:
+  /// **'Tape measure'**
+  String get fromTape;
+
+  /// No description provided for @fromDrawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing'**
+  String get fromDrawing;
+
+  /// No description provided for @bodyFatWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal uses your weight without fat to work out protein.'**
+  String get bodyFatWhy;
+
+  /// No description provided for @bodyFatEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out from your height, weight, age and sex. The formula was made with Europeans and often comes out too low for Indians. A tape measure is better.'**
+  String get bodyFatEstimateNote;
+
+  /// No description provided for @tapeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck: just below the voice box. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point. Keep the tape flat, but not tight.'**
+  String get tapeHelp;
+
+  /// No description provided for @tapeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers do not fit together. Please measure once more.'**
+  String get tapeWrong;
+
+  /// No description provided for @bodyFatOwnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From a scan or a scale. Scales at home can be several points off.'**
+  String get bodyFatOwnNote;
+
+  /// No description provided for @drawingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the one that looks most like you. This is only a rough guess.'**
+  String get drawingNote;
+
+  /// No description provided for @bodyDrawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline of a body with about {percent}% fat'**
+  String bodyDrawing(String percent);
+
+  /// No description provided for @useBodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {percent}%'**
+  String useBodyFat(String percent);
+
+  /// No description provided for @waist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get waist;
+
+  /// No description provided for @neck.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck'**
+  String get neck;
+
+  /// No description provided for @hips.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips'**
+  String get hips;
+
+  /// No description provided for @unitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'percent'**
+  String get unitPercent;
+
+  /// No description provided for @editMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein, carbs, fat'**
+  String get editMacros;
+
+  /// No description provided for @macroPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the energy\n{grams} g per kg'**
+  String macroPart(String percent, String grams);
+
+  /// No description provided for @macroPartShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the energy'**
+  String macroPartShort(String percent);
+
+  /// No description provided for @energyStays.
+  ///
+  /// In en, this message translates to:
+  /// **'The day stays at {kcal} kcal. When one amount changes, another gives way.'**
+  String energyStays(String kcal);
+
+  /// No description provided for @backToSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to suggested'**
+  String get backToSuggested;
+
+  /// No description provided for @noteProteinLow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is less protein than most adults need.'**
+  String get noteProteinLow;
+
+  /// No description provided for @noteProteinHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'For most people, more protein than this brings nothing extra.'**
+  String get noteProteinHigh;
+
+  /// No description provided for @noteFatLow.
+  ///
+  /// In en, this message translates to:
+  /// **'With less than 20% of the energy from fat, the body can miss essential fats and vitamins.'**
+  String get noteFatLow;
+
+  /// No description provided for @noteFatHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'This much fat leaves less room for carbs, which training and daily life run on.'**
+  String get noteFatHigh;
+
+  /// No description provided for @goalTapMacro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an amount to change it.'**
+  String get goalTapMacro;
+
+  /// No description provided for @goalLifterProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'More protein, because you train with weights. Tap an amount to change it.'**
+  String get goalLifterProtein;
+
+  /// No description provided for @goalOwnMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed these amounts. Tap one to change it again.'**
+  String get goalOwnMacros;
+
+  /// No description provided for @goalAskDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'With kidney disease or diabetes, ask a doctor before you eat more protein or change your carbs.'**
+  String get goalAskDoctor;
+
+  /// No description provided for @warnLean.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have little body fat. Losing more can cost you muscle and health.'**
+  String get warnLean;
+
+  /// No description provided for @moreCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'More carbs on training days'**
+  String get moreCarbs;
+
+  /// No description provided for @moreCarbsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{training} kcal on training days, {rest} kcal on the others'**
+  String moreCarbsNote(String training, String rest);
+
+  /// No description provided for @trainingDaysName.
+  ///
+  /// In en, this message translates to:
+  /// **'Training days'**
+  String get trainingDaysName;
+
+  /// No description provided for @unitAWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'a week'**
+  String get unitAWeek;
 }
 
 class _AppLocalizationsDelegate

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
@@ -16,86 +15,16 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/signed_line.dart';
 import '../../widgets/grow.dart';
+import '../../widgets/number_row.dart';
+import '../../widgets/signed_line.dart';
+import 'body_fat_sheet.dart';
+import 'goal_parts.dart';
+import 'macro_editor.dart';
 
 /// Age, height, sex, activity and aim of the last goal, so that nobody has to
 /// type them again to change one of them. The weight is in the diary.
 const _detailsKey = 'goal_details';
-
-/// What the page asks for: the four numbers as typed, and the choices.
-typedef _Answers = (
-  String age,
-  String height,
-  String weight,
-  String kcal,
-  BodySex,
-  ActivityLevel,
-  GoalPace,
-);
-
-/// A number the user can step or type. Until then an example stands in.
-class _Entry {
-  _Entry({
-    required this.example,
-    required this.min,
-    required this.max,
-    this.step = 1,
-  }) : _last = example {
-    focus.addListener(() {
-      if (focus.hasFocus) {
-        text.selection = TextSelection(
-          baseOffset: 0,
-          extentOffset: text.text.length,
-        );
-      }
-    });
-  }
-
-  final double example, min, max, step;
-
-  final text = TextEditingController();
-  final focus = FocusNode();
-  double _last;
-
-  bool get missing => text.text.isEmpty;
-
-  double? get typed => readNumber(text.text, thousands: max > 1000);
-
-  /// The user's own number, if it can be used.
-  double? get own {
-    final v = typed;
-    return v == null || v < min || v > max ? null : v;
-  }
-
-  /// The number to calculate with. Half a number changes nothing yet.
-  double get value => missing ? example : _last = own ?? _last;
-
-  static String show(double v) =>
-      v == v.roundToDouble() ? '${v.round()}' : '$v';
-
-  void set(double v) => text.text = show(v);
-
-  /// False at the last step, and when a step would go the wrong way.
-  bool canMove({required bool up}) {
-    final v = typed ?? value;
-    return missing || (up ? v < max : v > min);
-  }
-
-  bool move({required bool up}) {
-    if (!canMove(up: up)) return false;
-    final v = typed ?? value;
-    final next = ((up ? (v / step).floor() + 1 : (v / step).ceil() - 1) * step)
-        .clamp(min, max);
-    set(next.toDouble());
-    return true;
-  }
-
-  void dispose() {
-    text.dispose();
-    focus.dispose();
-  }
-}
 
 /// Works out a daily goal, or takes one the user already has. The result is
 /// the big number at the top and changes with every step.
@@ -107,23 +36,39 @@ class GoalScreen extends ConsumerStatefulWidget {
 }
 
 class _GoalScreenState extends ConsumerState<GoalScreen> {
-  final _age = _Entry(example: 30, min: 18, max: 110);
-  final _height = _Entry(example: 165, min: 100, max: 250);
-  final _weight = _Entry(example: 65, min: leastKg, max: mostKg, step: 0.5);
-  final _kcal = _Entry(
+  final _age = NumberEntry(example: 30, min: 18, max: 110);
+  final _height = NumberEntry(example: 165, min: 100, max: 250);
+  final _weight = NumberEntry(
+    example: 65,
+    min: leastKg,
+    max: mostKg,
+    step: 0.5,
+  );
+  final _kcal = NumberEntry(
     example: 2000,
     min: absoluteFloorKcal,
     max: 8000,
     step: 50,
   );
+  final _days = NumberEntry(example: 0, min: 0, max: 7, initial: 0);
   final _hero = GlobalKey(), _page = GlobalKey();
   BodySex _sex = BodySex.unspecified;
   ActivityLevel _activity = ActivityLevel.light;
-  GoalPace _pace = GoalPace.maintain;
+  TrainingAge _trained = TrainingAge.beginner;
+  Aim _aim = Aim.keep;
+  double _change = 0;
+  BodyFatAnswer _fat = (from: BodyFatFrom.estimate, share: null, tape: null);
+
+  /// Protein and fat in grams that the user set. Carbs take the rest.
+  (double, double)? _macros;
+  bool _moreCarbs = false;
   bool _manual = false, _ready = false, _hasGoal = false;
 
   /// The answers as they were stored, to know what the user changed.
-  late _Answers _stored;
+  late String _stored, _storedWeight;
+
+  /// True after a new tape measurement or number for the body fat.
+  bool _measured = false;
 
   /// True once the goal is saved or removed.
   bool _settled = false;
@@ -137,7 +82,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   @override
   void initState() {
     super.initState();
-    for (final e in [_age, _height, _weight, _kcal]) {
+    for (final e in [_age, _height, _weight, _kcal, _days]) {
       e.focus.addListener(() => mounted ? setState(() {}) : null);
     }
     _load();
@@ -150,6 +95,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final row = await (db.select(
       db.settings,
     )..where((t) => t.key.equals(_detailsKey))).getSingleOrNull();
+    final plan =
+        await (db.select(db.routines)
+              ..where((t) => t.active)
+              ..limit(1))
+            .getSingleOrNull();
     if (!mounted) return;
     setState(() {
       _ready = true;
@@ -162,81 +112,175 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         _manual = true;
         _kcal.set(goal.kcal);
       }
-      _stored = _answers;
-      // Undo after leaving opens the page again with what was typed.
-      if (GoRouterState.of(context).extra case (
-        final _Answers typed,
-        final bool manual,
-      )) {
-        _answers = typed;
-        _manual = manual;
+      if (row == null && plan != null) {
+        _days.set(
+          plan.weekdays.toRadixString(2).replaceAll('0', '').length.toDouble(),
+        );
       }
+      _stored = jsonEncode(_answers);
+      _storedWeight = _weight.text.text;
+      // Undo after leaving opens the page again with what was typed.
+      if (GoRouterState.of(context).extra case final String typed) _read(typed);
     });
   }
 
-  _Answers get _answers => (
-    _age.text.text,
-    _height.text.text,
-    _weight.text.text,
-    _kcal.text.text,
-    _sex,
-    _activity,
-    _pace,
-  );
+  /// Everything on the page as it is now, with the numbers as typed.
+  Map<String, Object?> get _answers => {
+    'age': _age.text.text,
+    'height': _height.text.text,
+    'weight': _weight.text.text,
+    'kcal': _kcal.text.text,
+    'manual': _manual,
+    ..._choices,
+  };
 
-  set _answers(_Answers a) {
-    _age.text.text = a.$1;
-    _height.text.text = a.$2;
-    _weight.text.text = a.$3;
-    _kcal.text.text = a.$4;
-    _sex = a.$5;
-    _activity = a.$6;
-    _pace = a.$7;
-  }
+  Map<String, Object?> get _choices => {
+    'sex': _sex.name,
+    'activity': _activity.name,
+    'trainingDays': _trainingDays,
+    'trainingAge': _trained.name,
+    'aim': _aim.name,
+    'change': _change,
+    'bodyFatFrom': _fat.from.name,
+    'bodyFat': _fat.share,
+    'waist': _fat.tape?.waist,
+    'neck': _fat.tape?.neck,
+    'hips': _fat.tape?.hips,
+    'protein': _macros?.$1,
+    'fat': _macros?.$2,
+    'moreCarbs': _moreCarbs,
+  };
+
+  /// The speeds that versions before 0.8.0 stored, in kg a week.
+  static const _oldPaces = {
+    'loseFaster': (Aim.lose, -0.20),
+    'lose': (Aim.lose, -0.20),
+    'loseSlowly': (Aim.lose, -0.10),
+    'gainSlowly': (Aim.gain, 0.10),
+    'gain': (Aim.gain, 0.10),
+  };
 
   /// A restored backup can hold anything, so what cannot be read is left out.
   void _read(String details) {
+    double? number(Object? v) => switch (v) {
+      final num n when n.isFinite => n.toDouble(),
+      _ => null,
+    };
     try {
       final d = jsonDecode(details) as Map<String, Object?>;
-      if (d['age'] case final num v) _age.set(v.toDouble());
-      if (d['height'] case final num v) _height.set(v.toDouble());
+      for (final (e, key) in [
+        (_age, 'age'),
+        (_height, 'height'),
+        (_weight, 'weight'),
+        (_kcal, 'kcal'),
+      ]) {
+        if (d[key] case final String typed) {
+          e.text.text = typed;
+        } else if (number(d[key]) case final v?) {
+          e.set(v);
+        }
+      }
+      if (d['manual'] case final bool v) _manual = v;
       _sex = BodySex.values.asNameMap()[d['sex']] ?? _sex;
       _activity = ActivityLevel.values.asNameMap()[d['activity']] ?? _activity;
-      _pace = GoalPace.values.asNameMap()[d['pace']] ?? _pace;
+      _trained = TrainingAge.values.asNameMap()[d['trainingAge']] ?? _trained;
+      if (number(d['trainingDays']) case final v? when v >= 0 && v <= 7) {
+        _days.set(v.roundToDouble());
+      }
+      if (_oldPaces[d['pace']] case (final aim, final change)) {
+        _aim = aim;
+        _change = change;
+      }
+      _aim = Aim.values.asNameMap()[d['aim']] ?? _aim;
+      _change = number(d['change']) ?? _change;
+      final share = number(d['bodyFat']);
+      final from = BodyFatFrom.values.asNameMap()[d['bodyFatFrom']];
+      final tape = (
+        waist: number(d['waist']),
+        neck: number(d['neck']),
+        hips: number(d['hips']),
+      );
+      if (from != null &&
+          (from == BodyFatFrom.estimate ||
+              share != null && share >= leastBodyFat && share <= mostBodyFat)) {
+        _fat = (
+          from: from,
+          share: from == BodyFatFrom.estimate ? null : share,
+          tape: tape.waist == null ? null : tape,
+        );
+      }
+      _macros = switch ((number(d['protein']), number(d['fat']))) {
+        (final p?, final f?) => (p, f),
+        _ => null,
+      };
+      if (d['moreCarbs'] case final bool v) _moreCarbs = v;
+      _fitChange();
     } on Object {
       // The user sets them again.
     }
   }
 
+  int get _trainingDays => (_days.own ?? 0).round();
+
+  /// The body, with examples for what is missing.
+  BodyFacts get _body => BodyFacts(
+    sex: _sex,
+    weightKg: _weight.value,
+    heightCm: _height.value,
+    age: _age.value.round(),
+    activity: _activity,
+    knownBodyFat: _fat.share,
+    trainingDays: _trainingDays,
+    trainingAge: _trained,
+  );
+
+  /// The body, when the user gave the numbers.
+  BodyFacts? get _known =>
+      [_age, _height, _weight].every((e) => e.own != null) ? _body : null;
+
+  /// How far an aim can go depends on the other answers.
+  void _fitChange() {
+    final all = _body.changes(_aim);
+    if (all.contains(_change)) return;
+    all.sort((a, b) => (a - _change).abs().compareTo((b - _change).abs()));
+    _change = all.first;
+  }
+
   @override
   void dispose() {
-    for (final e in [_age, _height, _weight, _kcal]) {
+    for (final e in [_age, _height, _weight, _kcal, _days]) {
       e.dispose();
     }
     super.dispose();
   }
 
-  List<_Entry> get _needed => _manual ? [_kcal] : [_age, _height, _weight];
+  List<NumberEntry> get _needed => _manual ? [_kcal] : [_age, _height, _weight];
 
   bool get _tooYoung {
     final age = _age.typed;
     return !_manual && age != null && age >= 10 && age < 18;
   }
 
+  Goal get _suggested => _manual
+      ? ownGoal(_kcal.value, body: _known)
+      : suggestGoal(_body, aim: _aim, change: _change);
+
   Goal get _goal {
-    if (_manual) {
-      final kcal = _kcal.value, g = checkedGoal(kcal: kcal);
-      // Exactly the number that was typed, not rounded.
-      return Goal(kcal: kcal, protein: g.protein, carbs: g.carbs, fat: g.fat);
+    final g = _suggested;
+    if (_macros case (final p, final f) when p * 4 + f * 9 <= g.kcal) {
+      return g.withProtein(0).withFat(f).withProtein(p);
     }
-    return suggestGoal(
-      sex: _sex,
-      weightKg: _weight.value,
-      heightCm: _height.value,
-      age: _age.value.round(),
-      activity: _activity,
-      pace: _pace,
-    );
+    return g;
+  }
+
+  /// Energy on training days and on the others, when that can be used.
+  (double, double)? _split(Goal g) {
+    final n = _trainingDays;
+    if (n < 1 || n > 6) return null;
+    final rest = g.forDay(trainingDays: n, training: false).kcal;
+    return rest < floorFor(_sex)
+        ? null
+        : (g.forDay(trainingDays: n, training: true).kcal, rest);
   }
 
   Future<void> _save() async {
@@ -252,16 +296,16 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final l = context.l, g = _goal, manual = _manual;
     final diary = ref.read(diaryProvider), db = ref.read(databaseProvider);
     final now = DateTime.now(), today = dayKey(now);
-    final weight = manual || _weight.text.text == _stored.$3
+    final weight = manual || _weight.text.text == _storedWeight
         ? null
         : _weight.own;
     final details = jsonEncode({
       'age': _age.own,
       'height': _height.own,
-      'sex': _sex.name,
-      'activity': _activity.name,
-      'pace': _pace.name,
+      ..._choices,
     });
+    // Only a new measurement is one for today.
+    final measured = _measured && !manual;
     // What was there before, for undo.
     final goals = await (db.select(
       db.goals,
@@ -272,16 +316,29 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final weights = await (db.select(
       db.bodyMetrics,
     )..where((t) => t.day.equals(today))).get();
+    final measures = await (db.select(
+      db.bodyMeasures,
+    )..where((t) => t.day.equals(today))).get();
+    final days = _moreCarbs && _split(g) != null ? _trainingDays : null;
     await db.transaction(() async {
-      await diary.saveGoal(g, method: manual ? 'manual' : 'mifflin');
+      await diary.saveGoal(
+        g,
+        method: manual ? 'manual' : 'mifflin',
+        trainingDays: days,
+      );
       if (weight != null) await diary.saveWeight(now, weight);
-      if (!manual) {
-        await db
-            .into(db.settings)
-            .insertOnConflictUpdate(
-              SettingRow(key: _detailsKey, value: details),
-            );
+      if (measured) {
+        await diary.saveMeasures(
+          now,
+          waist: _fat.tape?.waist,
+          neck: _fat.tape?.neck,
+          hips: _fat.tape?.hips,
+          bodyFat: _fat.share,
+        );
       }
+      await db
+          .into(db.settings)
+          .insertOnConflictUpdate(SettingRow(key: _detailsKey, value: details));
     });
     Feel.success();
     if (!mounted) return;
@@ -289,7 +346,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       context,
       weight == null
           ? l.goalSaved(fmt(g.kcal))
-          : l.goalSavedWeight(fmt(g.kcal), _Entry.show(weight)),
+          : l.goalSavedWeight(fmt(g.kcal), NumberEntry.show(weight)),
       action: MessageAction(
         label: l.undo,
         onPressed: () => db.batch((b) {
@@ -303,6 +360,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               ..deleteWhere(db.bodyMetrics, (t) => t.day.equals(today))
               ..insertAll(db.bodyMetrics, weights);
           }
+          if (measured) {
+            b
+              ..deleteWhere(db.bodyMeasures, (t) => t.day.equals(today))
+              ..insertAll(db.bodyMeasures, measures);
+          }
         }),
       ),
     );
@@ -311,9 +373,10 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
 
   /// Leaving never asks. The way back is in the message.
   void _left() {
-    if (!_ready || _settled || _answers == _stored) return;
+    if (!_ready || _settled) return;
+    final typed = jsonEncode(_answers);
+    if (typed == _stored) return;
     final l = context.l, router = GoRouter.of(context);
-    final typed = (_answers, _manual);
     // This page is on its way out, maybe in the middle of a build.
     final navigator = Navigator.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -422,14 +485,23 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                       },
                     ),
                     const SizedBox(height: Gap.x31),
-                    _Result(
+                    GoalResult(
                       g,
                       numberKey: _hero,
                       example: example,
                       manual: _manual,
                       tooYoung: _tooYoung,
+                      note: _macros != null
+                          ? l.goalOwnMacros
+                          : _manual && _known == null
+                          ? l.goalSplit
+                          : _body.lifts
+                          ? l.goalLifterProtein
+                          : l.goalTapMacro,
+                      onEdit: _edit,
                     ),
                     if (_manual) ..._ownNumber() else ..._questions(),
+                    ..._trainingDaySwitch(g, example: example),
                     Grow(
                       child: _tooYoung || example || g.warnings.isEmpty
                           ? const SizedBox(width: double.infinity)
@@ -451,6 +523,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                                               l.warnDeficit,
                                             GoalWarning.underweightLoss =>
                                               l.warnUnderweight,
+                                            GoalWarning.leanLoss => l.warnLean,
                                           },
                                         ),
                                     ],
@@ -460,6 +533,8 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                             ),
                     ),
                     const SizedBox(height: Gap.x42),
+                    Text(l.goalAskDoctor, style: context.text.bodySmall),
+                    const SizedBox(height: Gap.x13),
                     Text(l.notMedical, style: context.text.bodySmall),
                     if (_hasGoal) ...[
                       const SizedBox(height: Gap.x26),
@@ -479,12 +554,12 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   }
 
   Widget _number(
-    _Entry e,
+    NumberEntry e,
     String name,
     String unit, {
     IconData? icon,
-    _Entry? next,
-  }) => _NumberRow(
+    NumberEntry? next,
+  }) => NumberRow(
     e,
     icon: icon,
     name: name,
@@ -499,7 +574,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               (_asked || !e.focus.hasFocus)
         ? context.l.typeBetween(fmt(e.min), fmt(e.max))
         : null,
-    onChanged: () => setState(() {}),
+    onChanged: () => setState(_fitChange),
   );
 
   List<Widget> _ownNumber() {
@@ -550,355 +625,131 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         value: _sex,
         onChanged: (s) => setState(() => _sex = s),
       ),
+      const SizedBox(height: Gap.x26),
+      RowTile(
+        icon: AppIcons.bodyFat,
+        title: l.bodyFat,
+        note: bodyFatText(l, _fat.from, _body.bodyFat),
+        onTap: _known == null ? _askNumbers : _askBodyFat,
+      ),
       SectionTitle(l.activity),
-      _ActivityPicker(
+      ActivityPicker(
         _activity,
         onChanged: (a) => setState(() => _activity = a),
       ),
+      SectionTitle(l.weightTraining),
+      _number(_days, l.trainingDaysName, l.unitAWeek, icon: AppIcons.protein),
+      Grow(
+        child: !_body.lifts
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: Gap.x18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Gap.x11,
+                  children: [
+                    Text(l.trainingAge, style: context.text.titleMedium),
+                    Segments<TrainingAge>(
+                      options: [
+                        (TrainingAge.beginner, l.trainingUnder2),
+                        (TrainingAge.intermediate, l.training2to5),
+                        (TrainingAge.advanced, l.trainingOver5),
+                      ],
+                      value: _trained,
+                      onChanged: (a) => setState(() {
+                        _trained = a;
+                        _fitChange();
+                      }),
+                    ),
+                  ],
+                ),
+              ),
+      ),
       SectionTitle(l.pace),
-      _AimPicker(_pace, onChanged: (p) => setState(() => _pace = p)),
+      AimPicker(
+        _body,
+        _aim,
+        _change,
+        onChanged: (a, c) => setState(() {
+          _aim = a;
+          _change = c;
+        }),
+      ),
     ];
   }
-}
 
-/// The goal in one number, and what it is made of.
-class _Result extends StatelessWidget {
-  const _Result(
-    this.goal, {
-    required this.example,
-    required this.manual,
-    required this.tooYoung,
-    required this.numberKey,
-  });
+  /// Body fat is worked out from the numbers above it.
+  void _askNumbers() {
+    setState(() => _asked = true);
+    Feel.stop();
+    _needed.firstWhere((e) => e.own == null).focus.requestFocus();
+  }
 
-  final Goal goal;
-  final Key numberKey;
-  final bool example;
-  final bool manual;
-  final bool tooYoung;
+  Future<void> _askBodyFat() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final body = _body;
+    final answer = await showBodyFat(
+      context,
+      now: _fat,
+      sex: _sex,
+      heightCm: body.heightCm,
+      estimate: estimateBodyFat(
+        sex: _sex,
+        weightKg: body.weightKg,
+        heightCm: body.heightCm,
+        age: body.age,
+      ),
+    );
+    if (answer == null || !mounted) return;
+    setState(() {
+      _fat = answer;
+      _measured =
+          answer.from == BodyFatFrom.tape || answer.from == BodyFatFrom.own;
+      _fitChange();
+    });
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    final small = context.text.bodySmall;
-    if (tooYoung) {
-      return MergeSemantics(
-        key: numberKey,
-        child: Column(
-          children: [
-            Eyebrow(l.forAdults),
-            const SizedBox(height: Gap.x18),
-            const Display('18+'),
-          ],
-        ),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        MergeSemantics(
-          key: numberKey,
-          child: Column(
-            children: [
-              Eyebrow(example ? l.goalExample : l.goalIs),
-              const SizedBox(height: Gap.x18),
-              Display.number(goal.kcal, format: fmt),
-              const SizedBox(height: Gap.x18),
-              Text(
-                example
-                    ? manual
-                          ? l.goalExampleOwn
-                          : l.goalExampleNote
-                    : goal.maintenanceKcal != null
-                    ? l.maintenance(
-                        // The estimate is not finer than this.
-                        fmt((goal.maintenanceKcal! / 10).round() * 10),
-                      )
-                    : l.goalOwnNote,
-                textAlign: TextAlign.center,
-                style: context.text.bodyMedium,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: Gap.x26),
-        MacroRow(
-          Nutrients(
-            kcal: goal.kcal,
-            protein: goal.protein,
-            carbs: goal.carbs,
-            fat: goal.fat,
-          ),
-          explains: false,
-        ),
-        const SizedBox(height: Gap.x9),
-        Text(l.goalSplit, textAlign: TextAlign.center, style: small),
-      ],
+  Future<void> _edit() {
+    final body = _known;
+    return showMacroEditor(
+      context,
+      goal: _goal,
+      suggested: _suggested,
+      weightKg: body?.weightKg,
+      leanKg: body?.leanKg,
+      onChanged: (g) =>
+          setState(() => _macros = g == null ? null : (g.protein, g.fat)),
     );
   }
-}
 
-/// A name, and a number with less and more beside it. A tap on the number
-/// opens the keyboard.
-class _NumberRow extends StatelessWidget {
-  const _NumberRow(
-    this.entry, {
-    required this.name,
-    required this.unit,
-    required this.onChanged,
-    this.icon,
-    this.problem,
-    this.next,
-  });
-
-  final _Entry entry;
-  final IconData? icon;
-  final String name;
-  final String unit;
-  final VoidCallback onChanged;
-  final String? problem;
-  final _Entry? next;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    final style = context.text.headlineSmall;
-    bool step(bool up) {
-      if (!entry.move(up: up)) return false;
-      Feel.step(up: up);
-      onChanged();
-      return true;
-    }
-
-    final label = ExcludeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Gap.x4,
-        children: [
-          Text(name, style: context.text.titleMedium),
-          Text(unit, style: context.text.bodySmall),
-        ],
-      ),
-    );
-    final stepper = Container(
-      decoration: BoxDecoration(
-        color: Hue.plaster,
-        borderRadius: Radii.input,
-        border: Border.all(
-          color: entry.focus.hasFocus ? Hue.carbon : Hue.plaster,
-          width: 1.5,
-        ),
-      ),
-      child: Row(
-        children: [
-          HoldButton(
-            icon: AppIcons.remove,
-            label: l.lessOf(name.toLowerCase()),
-            enabled: entry.canMove(up: false),
-            onStep: () => step(false),
-          ),
-          Expanded(
-            child: Semantics(
-              label: '$name, $unit',
-              child: TextField(
-                controller: entry.text,
-                focusNode: entry.focus,
-                textAlign: TextAlign.center,
-                style: style,
-                keyboardType: TextInputType.numberWithOptions(
-                  decimal: entry.step < 1,
-                ),
-                textInputAction: next == null
-                    ? TextInputAction.done
-                    : TextInputAction.next,
-                onSubmitted: (_) => next?.focus.requestFocus(),
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(
-                    RegExp(entry.step < 1 ? '[0-9.,]' : '[0-9]'),
-                  ),
-                  LengthLimitingTextInputFormatter(5),
-                ],
-                // Room for the line about a problem below the field.
-                scrollPadding: const EdgeInsets.all(Gap.x80),
-                decoration: InputDecoration(
-                  filled: false,
-                  // The cursor would stand in the middle of it.
-                  hintText: entry.focus.hasFocus
-                      ? null
-                      : _Entry.show(entry.example),
-                  hintStyle: style?.copyWith(color: Hue.ash),
-                  contentPadding: const EdgeInsets.symmetric(vertical: Gap.x13),
-                  focusedBorder: InputBorder.none,
-                ),
-                onChanged: (_) => onChanged(),
-              ),
-            ),
-          ),
-          HoldButton(
-            icon: AppIcons.add,
-            label: l.moreOf(name.toLowerCase()),
-            enabled: entry.canMove(up: true),
-            onStep: () => step(true),
-          ),
-        ],
-      ),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (context.largeText) ...[
-          label,
-          const SizedBox(height: Gap.x7),
-          stepper,
-        ] else
-          Row(
-            spacing: Gap.x13,
-            children: [
-              if (icon != null && context.wide) Icon(icon),
-              Expanded(child: label),
-              SizedBox(width: 190, child: stepper),
-            ],
-          ),
-        if (problem != null)
-          Padding(
-            padding: const EdgeInsets.only(top: Gap.x7),
-            child: Semantics(
-              liveRegion: true,
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: SignedLine(
-                  AppIcons.warning,
-                  problem!,
-                  small: true,
-                  fill: false,
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-/// Five bars that grow with the activity. One tap on a bar chooses it.
-class _ActivityPicker extends StatelessWidget {
-  const _ActivityPicker(this.value, {required this.onChanged});
-
-  final ActivityLevel value;
-  final void Function(ActivityLevel) onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    String name(ActivityLevel a) => switch (a) {
-      ActivityLevel.sedentary => l.activitySedentary,
-      ActivityLevel.light => l.activityLight,
-      ActivityLevel.moderate => l.activityModerate,
-      ActivityLevel.active => l.activityActive,
-      ActivityLevel.veryActive => l.activityVeryActive,
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: Gap.x7,
-          children: [
-            for (final a in ActivityLevel.values)
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: a == value,
-                  inMutuallyExclusiveGroup: true,
-                  label: name(a),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      if (a == value) return;
-                      Feel.select();
-                      onChanged(a);
-                    },
-                    child: SizedBox(
-                      height: Gap.x105,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: AnimatedContainer(
-                          duration: Motion.of(context, Motion.quick),
-                          height: Gap.x105 * (a.index + 2) / 6,
-                          decoration: BoxDecoration(
-                            color: a.index <= value.index
-                                ? Hue.carbon
-                                : Hue.white,
-                            borderRadius: Radii.nav,
-                            border: const Border.fromBorderSide(hairline),
-                          ),
-                        ),
-                      ),
+  List<Widget> _trainingDaySwitch(Goal g, {required bool example}) {
+    final split = example || _tooYoung ? null : _split(g);
+    return [
+      Grow(
+        child: split == null
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: Gap.x26),
+                child: MergeSemantics(
+                  child: RowTile(
+                    icon: AppIcons.carbs,
+                    title: context.l.moreCarbs,
+                    note: context.l.moreCarbsNote(fmt(split.$1), fmt(split.$2)),
+                    isButton: false,
+                    onTap: _flipCarbs,
+                    trailing: Switch(
+                      value: _moreCarbs,
+                      onChanged: (_) => _flipCarbs(),
                     ),
                   ),
                 ),
               ),
-          ],
-        ),
-        const SizedBox(height: Gap.x13),
-        ExcludeSemantics(
-          child: Text(name(value), style: context.text.titleMedium),
-        ),
-      ],
-    );
+      ),
+    ];
   }
-}
 
-/// Lose, keep or gain, then how fast.
-class _AimPicker extends StatelessWidget {
-  const _AimPicker(this.value, {required this.onChanged});
-
-  final GoalPace value;
-  final void Function(GoalPace) onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l, way = value.kgPerWeek.sign;
-    String kg(GoalPace p) => '${p.kgPerWeek.abs()}';
-    String name(GoalPace p) => p.kgPerWeek == 0
-        ? l.paceMaintain
-        : p.kgPerWeek < 0
-        ? l.paceLose(kg(p))
-        : l.paceGain(kg(p));
-    final speeds = [
-      for (final p in GoalPace.values)
-        if (way != 0 && p.kgPerWeek.sign == way) p,
-    ]..sort((a, b) => a.kgPerWeek.abs().compareTo(b.kgPerWeek.abs()));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Segments<double>(
-          options: [(-1, l.aimLose), (0, l.aimKeep), (1, l.aimGain)],
-          value: way,
-          onChanged: (w) => onChanged(
-            w < 0
-                ? GoalPace.loseSlowly
-                : w > 0
-                ? GoalPace.gainSlowly
-                : GoalPace.maintain,
-          ),
-        ),
-        Grow(
-          child: speeds.isEmpty
-              ? const SizedBox(width: double.infinity)
-              : Padding(
-                  padding: const EdgeInsets.only(top: Gap.x9),
-                  child: Segments<GoalPace>(
-                    options: [for (final p in speeds) (p, l.kg(kg(p)))],
-                    describe: name,
-                    value: value,
-                    onChanged: onChanged,
-                  ),
-                ),
-        ),
-        const SizedBox(height: Gap.x13),
-        Text(name(value), style: context.text.titleMedium),
-      ],
-    );
+  void _flipCarbs() {
+    Feel.select();
+    setState(() => _moreCarbs = !_moreCarbs);
   }
 }

@@ -394,28 +394,7 @@
   "preferNotToSay": "No answer",
   "activity": "How much I move",
   "activitySedentary": "Mostly sitting",
-  "activityLight": "Light exercise 1 to 3 days a week",
-  "activityModerate": "Exercise 3 to 5 days a week",
-  "activityActive": "Exercise 6 to 7 days a week",
-  "activityVeryActive": "Physical job or hard training",
   "pace": "What I want",
-  "paceMaintain": "Keep my weight",
-  "paceLose": "Lose {kg} kg a week",
-  "@paceLose": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      }
-    }
-  },
-  "paceGain": "Gain {kg} kg a week",
-  "@paceGain": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      }
-    }
-  },
   "goalAdultsOnly": "The calculator is made for adults. If you are under 18, please ask a doctor or dietitian.",
   "perDay": "{kcal} kcal a day",
   "@perDay": {
@@ -2191,5 +2170,160 @@
         "type": "String"
       }
     }
-  }
+  },
+  "changeAmount": "change the amount",
+  "activityWalks": "Some walking or light sport",
+  "activityFeet": "On my feet a lot, or sport most days",
+  "activityJob": "A physical job or hard sport",
+  "activityHardest": "A physical job and hard sport",
+  "activityNote": "Without weight training. That comes next.",
+  "weightTraining": "Weight training",
+  "trainingAge": "How long I have trained",
+  "trainingUnder2": "Under 2 years",
+  "training2to5": "2 to 5 years",
+  "trainingOver5": "Over 5 years",
+  "aimLoseFat": "Lose fat",
+  "aimBoth": "Both",
+  "aimMuscle": "Build muscle",
+  "aimBothNote": "The same weight, with less fat and more muscle. This works best for beginners and for people with more body fat.",
+  "paceGentle": "Gentle",
+  "paceSteady": "Steady",
+  "paceFast": "Fast",
+  "loseAbout": "About {kg} kg less a week, with {percent}% less energy than you probably use.",
+  "@loseAbout": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gainAbout": "About {kg} kg more a week, with {percent}% more energy than you probably use.",
+  "@gainAbout": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gainFastNote": "A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.",
+  "bodyFat": "Body fat",
+  "bodyFatEstimated": "About {percent}%, estimated",
+  "@bodyFatEstimated": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFatTape": "About {percent}%, by tape measure",
+  "@bodyFatTape": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFatOwn": "{percent}%, your number",
+  "@bodyFatOwn": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFatDrawn": "About {percent}%, from a drawing",
+  "@bodyFatDrawn": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "fromEstimate": "Estimate",
+  "fromTape": "Tape measure",
+  "fromDrawing": "Drawing",
+  "bodyFatWhy": "The goal uses your weight without fat to work out protein.",
+  "bodyFatEstimateNote": "Worked out from your height, weight, age and sex. The formula was made with Europeans and often comes out too low for Indians. A tape measure is better.",
+  "tapeHelp": "Neck: just below the voice box. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point. Keep the tape flat, but not tight.",
+  "tapeWrong": "These numbers do not fit together. Please measure once more.",
+  "bodyFatOwnNote": "From a scan or a scale. Scales at home can be several points off.",
+  "drawingNote": "Choose the one that looks most like you. This is only a rough guess.",
+  "bodyDrawing": "Outline of a body with about {percent}% fat",
+  "@bodyDrawing": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "useBodyFat": "Use {percent}%",
+  "@useBodyFat": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "waist": "Waist",
+  "neck": "Neck",
+  "hips": "Hips",
+  "unitPercent": "percent",
+  "editMacros": "Protein, carbs, fat",
+  "macroPart": "{percent}% of the energy\n{grams} g per kg",
+  "@macroPart": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "macroPartShort": "{percent}% of the energy",
+  "@macroPartShort": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "energyStays": "The day stays at {kcal} kcal. When one amount changes, another gives way.",
+  "@energyStays": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "backToSuggested": "Back to suggested",
+  "noteProteinLow": "This is less protein than most adults need.",
+  "noteProteinHigh": "For most people, more protein than this brings nothing extra.",
+  "noteFatLow": "With less than 20% of the energy from fat, the body can miss essential fats and vitamins.",
+  "noteFatHigh": "This much fat leaves less room for carbs, which training and daily life run on.",
+  "goalTapMacro": "Tap an amount to change it.",
+  "goalLifterProtein": "More protein, because you train with weights. Tap an amount to change it.",
+  "goalOwnMacros": "You changed these amounts. Tap one to change it again.",
+  "goalAskDoctor": "With kidney disease or diabetes, ask a doctor before you eat more protein or change your carbs.",
+  "warnLean": "You already have little body fat. Losing more can cost you muscle and health.",
+  "moreCarbs": "More carbs on training days",
+  "moreCarbsNote": "{training} kcal on training days, {rest} kcal on the others",
+  "@moreCarbsNote": {
+    "placeholders": {
+      "training": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingDaysName": "Training days",
+  "unitAWeek": "a week"
 }

@@ -19,6 +19,7 @@ CI runs these for every pull request:
 dart format app/lib app/test packages
 flutter analyze
 (cd packages/food_core && dart test)
+(cd packages/training_core && dart test)
 (cd packages/ai_core && dart test)
 (cd app && flutter test)
 (cd tools/food_db_builder && python3 -m pytest)
@@ -29,7 +30,8 @@ flutter analyze
 | Folder | What |
 | - | - |
 | `app/` | The Flutter app |
-| `packages/food_core/` | Nutrition maths, portions, matching, offline text parser. Plain Dart |
+| `packages/food_core/` | Nutrition maths, goals, portions, matching, offline text parser. Plain Dart |
+| `packages/training_core/` | Exercises, starter plans and training maths. Plain Dart |
 | `packages/ai_core/` | AI providers, reply checks. Plain Dart |
 | `prompts/` | The text sent to AI models. Run `dart run tool/embed_prompts.dart` in `packages/ai_core` after a change |
 | `tools/food_db_builder/` | Builds the food database from USDA data and our recipes |

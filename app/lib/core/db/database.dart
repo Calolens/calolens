@@ -132,6 +132,10 @@ class Goals extends Table {
   RealColumn get carbs => real()();
   RealColumn get fat => real()();
   TextColumn get method => text()();
+
+  /// Days of the week that get more carbs because of training. Null when every
+  /// day has the same goal.
+  IntColumn get trainingDays => integer().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 
   @override
@@ -146,6 +150,102 @@ class BodyMetrics extends Table {
 
   @override
   Set<Column> get primaryKey => {day};
+}
+
+/// Tape measures in cm, and body fat as a share of the weight. Never sent
+/// anywhere.
+@DataClassName('BodyMeasureRow')
+class BodyMeasures extends Table {
+  TextColumn get day => text()();
+  RealColumn get waist => real().nullable()();
+  RealColumn get hips => real().nullable()();
+  RealColumn get neck => real().nullable()();
+  RealColumn get bodyFat => real().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {day};
+}
+
+/// A plan with one or more workouts that take turns.
+@DataClassName('RoutineRow')
+class Routines extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  /// The workouts and their exercises, see `Plan` in `training_core`.
+  TextColumn get sessionsJson => text()();
+
+  /// The days it is meant for, Monday is bit 0.
+  IntColumn get weekdays => integer().withDefault(const Constant(0))();
+
+  /// The one that is followed now.
+  BoolColumn get active => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutRow')
+class Workouts extends Table {
+  TextColumn get id => text()();
+
+  /// The local calendar day, as for meals.
+  TextColumn get day => text()();
+  TextColumn get name => text()();
+  TextColumn get routineId => text().nullable()();
+
+  /// Which workout of the plan it was.
+  IntColumn get session => integer().nullable()();
+  DateTimeColumn get startedAt => dateTime()();
+
+  /// Null while it is going on.
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One set, planned or done. A set is stored the moment it is finished.
+@DataClassName('WorkoutSetRow')
+class WorkoutSets extends Table {
+  TextColumn get id => text()();
+  TextColumn get workoutId =>
+      text().references(Workouts, #id, onDelete: KeyAction.cascade)();
+  TextColumn get exerciseId => text()();
+
+  /// Copied, so that a renamed exercise never rewrites history.
+  TextColumn get exerciseName => text()();
+
+  /// The place of the exercise in the workout, then of the set in it.
+  IntColumn get exercise => integer()();
+  IntColumn get position => integer()();
+  RealColumn get kg => real().nullable()();
+  IntColumn get reps => integer().nullable()();
+  RealColumn get minutes => real().nullable()();
+
+  /// The range of repetitions the plan asks for.
+  IntColumn get low => integer().nullable()();
+  IntColumn get high => integer().nullable()();
+  DateTimeColumn get doneAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('CustomExerciseRow')
+class CustomExercises extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get muscle => text()();
+  TextColumn get kind => text()();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }
 
 @DataClassName('FavouriteRow')
@@ -190,6 +290,11 @@ class ProviderConfigs extends Table {
     Corrections,
     Goals,
     BodyMetrics,
+    BodyMeasures,
+    Routines,
+    Workouts,
+    WorkoutSets,
+    CustomExercises,
     Favourites,
     Settings,
     ProviderConfigs,
@@ -231,8 +336,9 @@ class AppDatabase extends _$AppDatabase {
     );
   }
 
+  /// 2 came with 0.8.0: training, tape measures and carbs by training day.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -245,9 +351,36 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE INDEX entries_food ON meal_entries (food_id)',
       );
+      await _trainingIndexes();
     },
+    // One transaction, so that an update that stops halfway changes nothing.
+    onUpgrade: (m, from, to) => transaction(() async {
+      if (from < 2) {
+        await m.addColumn(goals, goals.trainingDays);
+        for (final t in <TableInfo<Table, dynamic>>[
+          bodyMeasures,
+          routines,
+          workouts,
+          workoutSets,
+          customExercises,
+        ]) {
+          await m.createTable(t);
+        }
+        await _trainingIndexes();
+      }
+    }),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
+
+  Future<void> _trainingIndexes() async {
+    await customStatement('CREATE INDEX workouts_day ON workouts (day)');
+    await customStatement(
+      'CREATE INDEX sets_workout ON workout_sets (workout_id)',
+    );
+    await customStatement(
+      'CREATE INDEX sets_exercise ON workout_sets (exercise_id)',
+    );
+  }
 }
 
 /// The database exists but the stored key cannot open it.

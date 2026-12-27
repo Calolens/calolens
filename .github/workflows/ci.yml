@@ -35,6 +35,8 @@ jobs:
       - run: dart test
         working-directory: packages/food_core
       - run: dart test
+        working-directory: packages/training_core
+      - run: dart test
         working-directory: packages/ai_core
       - run: flutter precache --universal
       - run: flutter test

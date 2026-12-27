@@ -14,6 +14,7 @@ import 'engine.dart';
 import 'foods.dart';
 import 'secrets.dart';
 import 'settings.dart';
+import 'training.dart';
 
 export 'engine.dart';
 
@@ -38,6 +39,10 @@ final foodsProvider = Provider<FoodRepository>(
 );
 final diaryProvider = Provider<DiaryRepository>(
   (ref) => DiaryRepository(ref.watch(databaseProvider)),
+);
+
+final trainingProvider = Provider<TrainingRepository>(
+  (ref) => TrainingRepository(ref.watch(databaseProvider)),
 );
 
 class SettingsNotifier extends Notifier<AppSettings> {

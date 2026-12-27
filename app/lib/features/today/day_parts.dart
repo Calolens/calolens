@@ -1,12 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
@@ -22,19 +20,10 @@ final dayTotalsProvider = StreamProvider.autoDispose
       (ref, span) => ref.watch(diaryProvider).watchTotals(span.$1, span.$2),
     );
 
-/// Every goal so far, the oldest first.
-final goalsProvider = StreamProvider.autoDispose<List<GoalRow>>((ref) {
-  final db = ref.watch(databaseProvider);
-  return (db.select(
-    db.goals,
-  )..orderBy([(t) => OrderingTerm.asc(t.startDay)])).watch();
-});
-
-/// The goal in force on [day]. A day older than the first goal is compared
-/// with the goal of today, as in Trends.
-GoalRow? goalOn(List<GoalRow> goals, DateTime day) =>
-    goals.where((g) => g.startDay.compareTo(dayKey(day)) <= 0).lastOrNull ??
-    goals.lastOrNull;
+/// Every goal so far, and the days with training.
+final goalsProvider = StreamProvider.autoDispose<GoalBook>(
+  (ref) => ref.watch(diaryProvider).watchGoals(),
+);
 
 /// The days from [from] to [to], each built with its part of its own goal. The
 /// part is null for a day without a meal.
@@ -64,7 +53,7 @@ class DaysBuilder extends ConsumerWidget {
         .fold<double>(1, math.max);
     return builder((d) {
       final kcal = logged?[dayKey(d)]?.kcal;
-      final goal = goalOn(goals ?? const [], d)?.kcal;
+      final goal = goals?.on(d)?.kcal;
       final date = DateFormat('EEEE d MMMM', l.localeName).format(d);
       final name = l.day(d) == l.today ? '${l.today}, $date' : date;
       return (
