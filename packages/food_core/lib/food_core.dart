@@ -3,6 +3,7 @@
 /// Everything here is pure Dart with no Flutter or database imports.
 library;
 
+export 'src/checkin.dart';
 export 'src/estimate.dart';
 export 'src/food.dart';
 export 'src/goals.dart';

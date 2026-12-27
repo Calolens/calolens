@@ -55,6 +55,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   BodySex _sex = BodySex.unspecified;
   ActivityLevel _activity = ActivityLevel.light;
   TrainingAge _trained = TrainingAge.beginner;
+
+  /// What the check-ins found, and the activity it was found with.
+  Object? _learned, _learnedFor;
   Aim _aim = Aim.keep;
   double _change = 0;
   BodyFatAnswer _fat = (from: BodyFatFrom.estimate, share: null, tape: null);
@@ -149,6 +152,8 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     'protein': _macros?.$1,
     'fat': _macros?.$2,
     'moreCarbs': _moreCarbs,
+    'learned': _learned,
+    'learnedFor': _learnedFor,
   };
 
   /// The speeds that versions before 0.8.0 stored, in kg a week.
@@ -214,6 +219,8 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         _ => null,
       };
       if (d['moreCarbs'] case final bool v) _moreCarbs = v;
+      _learned = d['learned'];
+      _learnedFor = d['learnedFor'];
       _fitChange();
     } on Object {
       // The user sets them again.
@@ -232,7 +239,15 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     knownBodyFat: _fat.share,
     trainingDays: _trainingDays,
     trainingAge: _trained,
+    learnedKcal: _learnedKcal,
   );
+
+  double get _learnedKcal => GoalDetails.learnedIn({
+    'activity': _activity.name,
+    'trainingDays': _trainingDays,
+    'learned': _learned,
+    'learnedFor': _learnedFor,
+  });
 
   /// The body, when the user gave the numbers.
   BodyFacts? get _known =>
@@ -638,6 +653,21 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       ActivityPicker(
         _activity,
         onChanged: (a) => setState(() => _activity = a),
+      ),
+      Grow(
+        child: _learnedKcal.round() == 0
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: Gap.x13),
+                child: SignedLine(
+                  AppIcons.goal,
+                  l.learnedKcal(
+                    '${_learnedKcal < 0 ? '\u2212' : '+'}'
+                    '${fmt((_learnedKcal.abs() / 10).round() * 10)}',
+                  ),
+                  small: true,
+                ),
+              ),
       ),
       SectionTitle(l.weightTraining),
       _number(_days, l.trainingDaysName, l.unitAWeek, icon: AppIcons.protein),

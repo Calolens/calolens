@@ -18,6 +18,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../log/log_actions.dart';
 import 'charts.dart';
+import 'check_in_card.dart';
 import 'insights.dart';
 import '../../widgets/waiting.dart';
 import '../../widgets/whole_words.dart';
@@ -86,6 +87,9 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
               ),
               SectionTitle(context.l.weight),
               WeightCard(today: today, length: _length),
+              const SizedBox(height: Gap.x13),
+              WaistRow(today: today),
+              CheckInCard(today: today),
             ],
             TrainingCards(today: today, length: _length),
           ],

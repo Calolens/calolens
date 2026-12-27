@@ -22,7 +22,7 @@ import 'insights.dart';
 import '../../widgets/waiting.dart';
 
 /// Every weight, so that the last one is known however old it is.
-final _weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(
+final weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(
   (ref) => ref.watch(diaryProvider).watchWeights(DateTime(2000)),
 );
 
@@ -89,12 +89,12 @@ class _WeightCardState extends ConsumerState<WeightCard> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final loaded = ref.watch(_weightsProvider), all = loaded.value;
+    final loaded = ref.watch(weightsProvider), all = loaded.value;
     if (all == null) {
       return Waiting(
         loaded,
         problem: l.weightFailed,
-        onRetry: () => ref.invalidate(_weightsProvider),
+        onRetry: () => ref.invalidate(weightsProvider),
       );
     }
     final last = all.lastOrNull;

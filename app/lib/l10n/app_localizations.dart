@@ -6028,6 +6028,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add weight'**
   String get weightMissing;
+
+  /// No description provided for @checkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get checkIn;
+
+  /// No description provided for @checkInFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next check-in is on {day}.'**
+  String checkInFrom(String day);
+
+  /// No description provided for @checkInNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Every two weeks CaloLens can check if your goal works. In the last 14 days it needs meals on 10 days (now {days}) and your weight on 4 mornings of each week (now {first} and {second}).'**
+  String checkInNeeds(String days, String first, String second);
+
+  /// No description provided for @checkInKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get checkInKeep;
+
+  /// No description provided for @checkInLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat a little less'**
+  String get checkInLess;
+
+  /// No description provided for @checkInMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat a little more'**
+  String get checkInMore;
+
+  /// No description provided for @checkInMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a little more'**
+  String get checkInMove;
+
+  /// No description provided for @checkInMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'First meet your goal'**
+  String get checkInMeet;
+
+  /// No description provided for @checkInNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last two weeks'**
+  String get checkInNumbers;
+
+  /// No description provided for @checkInDown.
+  ///
+  /// In en, this message translates to:
+  /// **'In a week your average weight went down by {kg} kg.'**
+  String checkInDown(String kg);
+
+  /// No description provided for @checkInUp.
+  ///
+  /// In en, this message translates to:
+  /// **'In a week your average weight went up by {kg} kg.'**
+  String checkInUp(String kg);
+
+  /// No description provided for @checkInSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your average weight stayed the same.'**
+  String get checkInSame;
+
+  /// No description provided for @checkInWaist.
+  ///
+  /// In en, this message translates to:
+  /// **'Your waist is {cm} cm smaller.'**
+  String checkInWaist(String cm);
+
+  /// No description provided for @checkInWhyKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'That fits your goal, so nothing needs to change.'**
+  String get checkInWhyKeep;
+
+  /// No description provided for @checkInWhyStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'You met your goal, but it hardly makes you lighter. Protein stays the same, carbs and fat go down a little.'**
+  String get checkInWhyStuck;
+
+  /// No description provided for @checkInWhyGain.
+  ///
+  /// In en, this message translates to:
+  /// **'That is faster than muscle can grow. Protein stays the same, carbs and fat go down a little.'**
+  String get checkInWhyGain;
+
+  /// No description provided for @checkInWhyKeepLess.
+  ///
+  /// In en, this message translates to:
+  /// **'You want to stay about the same weight. Protein stays the same, carbs and fat go down a little.'**
+  String get checkInWhyKeepLess;
+
+  /// No description provided for @checkInWhyFast.
+  ///
+  /// In en, this message translates to:
+  /// **'That is so fast that you can lose muscle too. A little more food helps to keep it.'**
+  String get checkInWhyFast;
+
+  /// No description provided for @checkInWhySlow.
+  ///
+  /// In en, this message translates to:
+  /// **'That is too slow to build much muscle. A little more food helps.'**
+  String get checkInWhySlow;
+
+  /// No description provided for @checkInWhyMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is already at the lowest safe amount. Try about 2,000 steps more a day, or an easy walk of 30 minutes twice a week.'**
+  String get checkInWhyMove;
+
+  /// No description provided for @checkInWhyMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'You ate {eaten} kcal a day, and your goal is {goal}. Try to get closer to it for two weeks before you change it.'**
+  String checkInWhyMeet(String eaten, String goal);
+
+  /// No description provided for @checkInAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average weight'**
+  String get checkInAverage;
+
+  /// No description provided for @checkInWeights.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} kg, then {after} kg'**
+  String checkInWeights(String before, String after);
+
+  /// No description provided for @checkInEaten.
+  ///
+  /// In en, this message translates to:
+  /// **'You ate a day'**
+  String get checkInEaten;
+
+  /// No description provided for @checkInUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your body uses a day, about'**
+  String get checkInUses;
+
+  /// No description provided for @checkInSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goal to {kcal} kcal'**
+  String checkInSet(String kcal);
+
+  /// No description provided for @checkInStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my goal'**
+  String get checkInStay;
+
+  /// No description provided for @checkInNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on this phone from what you logged. An estimate, not medical advice.'**
+  String get checkInNote;
+
+  /// No description provided for @waistAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your waist'**
+  String get waistAdd;
+
+  /// No description provided for @waistNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured at the navel, in the morning, once or twice a month'**
+  String get waistNote;
+
+  /// No description provided for @waistSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist saved: {cm} cm'**
+  String waistSaved(String cm);
+
+  /// No description provided for @waistOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{cm} cm, {day}'**
+  String waistOn(String cm, String day);
+
+  /// No description provided for @learnedKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {kcal} kcal a day that your check-ins found.'**
+  String learnedKcal(String kcal);
 }
 
 class _AppLocalizationsDelegate

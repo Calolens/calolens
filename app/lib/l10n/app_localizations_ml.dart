@@ -3862,4 +3862,134 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get weightMissing => 'Add weight';
+
+  @override
+  String get checkIn => 'Check-in';
+
+  @override
+  String checkInFrom(String day) {
+    return 'Your next check-in is on $day.';
+  }
+
+  @override
+  String checkInNeeds(String days, String first, String second) {
+    return 'Every two weeks CaloLens can check if your goal works. In the last 14 days it needs meals on 10 days (now $days) and your weight on 4 mornings of each week (now $first and $second).';
+  }
+
+  @override
+  String get checkInKeep => 'Keep going';
+
+  @override
+  String get checkInLess => 'Eat a little less';
+
+  @override
+  String get checkInMore => 'Eat a little more';
+
+  @override
+  String get checkInMove => 'Move a little more';
+
+  @override
+  String get checkInMeet => 'First meet your goal';
+
+  @override
+  String get checkInNumbers => 'Your last two weeks';
+
+  @override
+  String checkInDown(String kg) {
+    return 'In a week your average weight went down by $kg kg.';
+  }
+
+  @override
+  String checkInUp(String kg) {
+    return 'In a week your average weight went up by $kg kg.';
+  }
+
+  @override
+  String get checkInSame => 'Your average weight stayed the same.';
+
+  @override
+  String checkInWaist(String cm) {
+    return 'Your waist is $cm cm smaller.';
+  }
+
+  @override
+  String get checkInWhyKeep =>
+      'That fits your goal, so nothing needs to change.';
+
+  @override
+  String get checkInWhyStuck =>
+      'You met your goal, but it hardly makes you lighter. Protein stays the same, carbs and fat go down a little.';
+
+  @override
+  String get checkInWhyGain =>
+      'That is faster than muscle can grow. Protein stays the same, carbs and fat go down a little.';
+
+  @override
+  String get checkInWhyKeepLess =>
+      'You want to stay about the same weight. Protein stays the same, carbs and fat go down a little.';
+
+  @override
+  String get checkInWhyFast =>
+      'That is so fast that you can lose muscle too. A little more food helps to keep it.';
+
+  @override
+  String get checkInWhySlow =>
+      'That is too slow to build much muscle. A little more food helps.';
+
+  @override
+  String get checkInWhyMove =>
+      'Your goal is already at the lowest safe amount. Try about 2,000 steps more a day, or an easy walk of 30 minutes twice a week.';
+
+  @override
+  String checkInWhyMeet(String eaten, String goal) {
+    return 'You ate $eaten kcal a day, and your goal is $goal. Try to get closer to it for two weeks before you change it.';
+  }
+
+  @override
+  String get checkInAverage => 'Average weight';
+
+  @override
+  String checkInWeights(String before, String after) {
+    return '$before kg, then $after kg';
+  }
+
+  @override
+  String get checkInEaten => 'You ate a day';
+
+  @override
+  String get checkInUses => 'Your body uses a day, about';
+
+  @override
+  String checkInSet(String kcal) {
+    return 'Set goal to $kcal kcal';
+  }
+
+  @override
+  String get checkInStay => 'Keep my goal';
+
+  @override
+  String get checkInNote =>
+      'Worked out on this phone from what you logged. An estimate, not medical advice.';
+
+  @override
+  String get waistAdd => 'Add your waist';
+
+  @override
+  String get waistNote =>
+      'Measured at the navel, in the morning, once or twice a month';
+
+  @override
+  String waistSaved(String cm) {
+    return 'Waist saved: $cm cm';
+  }
+
+  @override
+  String waistOn(String cm, String day) {
+    return '$cm cm, $day';
+  }
+
+  @override
+  String learnedKcal(String kcal) {
+    return 'Includes $kcal kcal a day that your check-ins found.';
+  }
 }

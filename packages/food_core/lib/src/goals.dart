@@ -102,6 +102,23 @@ class Goal {
     return _macros(protein, c, f);
   }
 
+  /// Another amount of energy with the same protein. Carbs and fat share the
+  /// difference, but fat stays at a fifth of the energy or more.
+  Goal withKcal(double other) {
+    final before = kcal - protein * 4, after = other - protein * 4;
+    final f = before <= 0 || after <= 0
+        ? other * 0.2 / 9
+        : math.max(fat * after / before, other * 0.2 / 9);
+    return Goal(
+      kcal: other,
+      protein: 0,
+      carbs: 0,
+      fat: f.roundToDouble(),
+      maintenanceKcal: maintenanceKcal,
+      warnings: warnings,
+    ).withProtein(protein);
+  }
+
   double _rest(double p, double f) =>
       math.max(0, (kcal - p * 4 - f * 9) / 4).roundToDouble();
 
@@ -222,6 +239,7 @@ class BodyFacts {
     this.knownBodyFat,
     this.trainingDays = 0,
     this.trainingAge = TrainingAge.beginner,
+    this.learnedKcal = 0,
   });
 
   final BodySex sex;
@@ -236,6 +254,9 @@ class BodyFacts {
   /// Days of weight training a week. None for people who do not lift.
   final int trainingDays;
   final TrainingAge trainingAge;
+
+  /// How far the check-ins found the body from what the formula says.
+  final double learnedKcal;
 
   bool get lifts => trainingDays > 0;
   double get bmi => weightKg / math.pow(heightCm / 100, 2);
@@ -253,7 +274,8 @@ class BodyFacts {
 
   double get maintenanceKcal =>
       restingKcal(sex: sex, weightKg: weightKg, heightCm: heightCm, age: age) *
-      (activity.factor + trainingDays * trainingFactor);
+          (activity.factor + trainingDays * trainingFactor) +
+      learnedKcal;
 
   /// Women carry about ten points more fat than men who look as lean.
   double get _asMale =>
