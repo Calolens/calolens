@@ -1242,7 +1242,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get example3 => '1 പ്ലേറ്റ് ചിക്കൻ ബിരിയാണി';
 
   @override
-  String get log => 'ചേർക്കുക';
+  String get log => 'ചേർക്കൂ';
 
   @override
   String ofGrams(String grams) {

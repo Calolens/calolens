@@ -135,6 +135,12 @@ class _Choice extends StatelessWidget {
                         Text(
                           name,
                           locale: language?.locale,
+                          // The sign at the end of a name stays there.
+                          textDirection: switch (code) {
+                            null => null,
+                            'ur' || 'ks' => TextDirection.rtl,
+                            _ => TextDirection.ltr,
+                          },
                           // Its own script, with the room that script needs.
                           style: code == null
                               ? context.text.titleMedium

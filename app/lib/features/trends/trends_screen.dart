@@ -436,8 +436,9 @@ class _Facts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Pink means protein, so it is the last colour to be given away.
-    Widget card(int i, {required bool wide}) => _FactCard(
+    Widget card(int i, {required bool wide, double fit = 1}) => _FactCard(
       facts[i],
+      fit: fit,
       color: facts[i].color ?? const [Hue.yellow, Hue.blue, Hue.pink][i],
       wide: wide,
     );
@@ -455,15 +456,26 @@ class _Facts extends StatelessWidget {
       children: [
         if (n.isOdd) card(0, wide: true),
         if (n > 1)
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Gap.x9,
-              children: [
-                for (var i = n % 2; i < n; i++)
-                  Expanded(child: card(i, wide: false)),
-              ],
-            ),
+          LayoutBuilder(
+            builder: (context, box) {
+              // The longest word stays whole, and both keep one size.
+              final fit = sharedFit(
+                context,
+                [for (final f in facts.skip(n % 2)) ...words(f.text)],
+                context.text.titleLarge!,
+                (box.maxWidth - Gap.x9) / 2 - 2 * Gap.x18,
+              );
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Gap.x9,
+                  children: [
+                    for (var i = n % 2; i < n; i++)
+                      Expanded(child: card(i, wide: false, fit: fit)),
+                  ],
+                ),
+              );
+            },
           ),
       ],
     );
@@ -471,18 +483,28 @@ class _Facts extends StatelessWidget {
 }
 
 class _FactCard extends StatelessWidget {
-  const _FactCard(this.fact, {required this.color, required this.wide});
+  const _FactCard(
+    this.fact, {
+    required this.color,
+    required this.wide,
+    required this.fit,
+  });
 
   final _Said fact;
   final Color color;
   final bool wide;
+
+  /// How much smaller the words are to stay whole.
+  final double fit;
 
   @override
   Widget build(BuildContext context) {
     final icon = Icon(fact.icon, size: 24);
     final text = Text(
       fact.text,
-      style: wide ? context.text.headlineSmall : context.text.titleLarge,
+      style: wide
+          ? context.text.headlineSmall
+          : context.text.titleLarge!.apply(fontSizeFactor: fit),
     );
     final tag = Tag(fact.detail);
     return MergeSemantics(
