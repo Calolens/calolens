@@ -37,6 +37,10 @@ LARGE = OUT / "large"
 ASSETS = ROOT / "app" / "assets" / "pictures"
 SMALL_SIZE = 96
 LONGEST = 600
+# The app shows a picture at about 450 pixels. All of them have to stay small,
+# because jsDelivr serves a repository only up to a certain size.
+NEW_LONGEST = 480
+SMALL_ENOUGH = 12_000
 MOST_PACK = 10_000_000
 MOST_LARGE = 500_000
 LICENCES = re.compile(r"(CC0|Public domain|CC BY(-SA)? \d)")
@@ -60,14 +64,14 @@ def dish_ids():
 
 
 def clean(data):
-    """A JPEG of at most LONGEST pixels without camera data. One that is fine
-    already stays as it is, because saving it again would blur it."""
+    """A small JPEG without camera data. One that is small enough already stays
+    as it is, because saving it again would blur it."""
     image = Image.open(io.BytesIO(data))
     if (
         image.format == "JPEG"
-        and max(image.size) <= LONGEST
+        and max(image.size) <= NEW_LONGEST
         and not image.getexif()
-        and len(data) <= 60_000
+        and len(data) <= SMALL_ENOUGH
     ):
         return data
     image = ImageOps.exif_transpose(image)
@@ -75,9 +79,9 @@ def clean(data):
         image = image.convert("RGBA")
         image = Image.alpha_composite(Image.new("RGBA", image.size, "white"), image)
     image = image.convert("RGB")
-    image.thumbnail((LONGEST, LONGEST), Image.LANCZOS)
+    image.thumbnail((NEW_LONGEST, NEW_LONGEST), Image.LANCZOS)
     out = io.BytesIO()
-    image.save(out, "JPEG", quality=80, optimize=True)
+    image.save(out, "JPEG", quality=72, optimize=True, progressive=True)
     return out.getvalue()
 
 

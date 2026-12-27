@@ -23,7 +23,7 @@ flutter analyze
 (cd packages/ai_core && dart test)
 (cd app && flutter test)
 (cd tools/food_db_builder && python3 -m pytest)
-python3 tools/dish_pictures/build.py --check
+python3 tools/pictures/build.py --check
 ```
 
 ## Where things are
@@ -38,8 +38,8 @@ python3 tools/dish_pictures/build.py --check
 | `tools/food_db_builder/` | Builds the food database from USDA and UK data and our recipes |
 | `app/lib/l10n/` | All text of the app, one file for each language |
 | `tools/l10n/` | Builds the names of days and months that Flutter does not have |
-| `pictures/` | Photos of dishes with their makers and licences. The app downloads them from here |
-| `tools/dish_pictures/` | Checks the photos and packs them for the app |
+| `pictures/` | Pictures of foods with their makers and licences. The app downloads them from here |
+| `tools/pictures/` | Adds, checks and packs the pictures |
 | `tools/quick_match/` | Builds the dish vectors for on-device photo suggestions |
 
 ## Recipes
