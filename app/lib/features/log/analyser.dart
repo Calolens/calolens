@@ -240,6 +240,9 @@ class MealAnalyser {
   }
 }
 
+/// The answer when the user said nothing about oil.
+const _unsaid = 'unsaid';
+
 /// A named item with its database candidates.
 class Matched {
   Matched(this.item, this.origin, this.matches);
@@ -288,7 +291,7 @@ class Matched {
         'How much of item ${i + 1}, "${item.name}", is in the photo?',
         [for (final s in portionSteps) '${formatQuantity(s)} ${_askUnit.id}'],
       ),
-    if (_asksFat)
+    if (_asksFat && origin == Origin.photo)
       ScoreQuestion(
         'fat_$i',
         'How much oil, ghee or butter does item ${i + 1}, "${item.name}", '
@@ -299,6 +302,20 @@ class Matched {
           'The usual amount for this dish',
           'A lot, more than usual',
         ],
+      ),
+    // People rarely mention the oil. Asked for a guess, a model says "none" for
+    // dishes that always have some, so it only reports what was said.
+    if (_asksFat && origin != Origin.photo)
+      ChoiceQuestion(
+        'fat_$i',
+        'What did the user say about oil, ghee or butter in item ${i + 1}, '
+            '"${item.name}"? Words about another item do not count.',
+        const {
+          _unsaid: 'Nothing was said about it',
+          'none': 'Without any, or dry',
+          'little': 'Only a little, or less than usual',
+          'lots': 'A lot, or extra',
+        },
       ),
   ];
 
@@ -366,9 +383,15 @@ class Matched {
     FatLevel? fat;
     if (food?.cookedInFat ?? false) {
       final f = answers['fat_$i'];
-      fat = f == null ? FatLevel.normal : FatLevel.values[int.parse(f.top)];
-      if (f == null || !f.calibrated || f.topProbability < trustThreshold) {
-        doubts.add(Doubt.fat);
+      final sure = f != null && f.topProbability >= trustThreshold;
+      if (origin == Origin.photo) {
+        fat = f == null ? FatLevel.normal : FatLevel.values[int.parse(f.top)];
+        if (!sure || !f.calibrated) doubts.add(Doubt.fat);
+      } else {
+        // The usual amount, unless the user clearly said something else.
+        fat = !sure || f.top == _unsaid
+            ? FatLevel.normal
+            : FatLevel.values.byName(f.top);
       }
     }
 

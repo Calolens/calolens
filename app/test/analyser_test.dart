@@ -70,6 +70,68 @@ void main() {
     expect(await db.select(db.aiRuns).get(), isEmpty);
   });
 
+  group('oil in typed and spoken meals', () {
+    Future<DraftItem> sambar(Map<String, Object?> answers) async {
+      final http = FakeAi({
+        'v2/chat/completions': [
+          chat({
+            'items': [item('Sambar', value: 1, unit: 'katori')],
+          }),
+        ],
+        'v2/systemone': [
+          {
+            'answers': {
+              'food_0': choice({'c0': 0.95, 'none': 0.05}),
+              ...answers,
+            },
+          },
+        ],
+      });
+      final d = await analyser.aiText(
+        sarvam(http),
+        sarvam(http),
+        'sambar',
+        day,
+        MealSlot.lunch,
+        spoken: false,
+      );
+      final sent = http.sent('v2/systemone')['questions']! as Map;
+      expect((sent['fat_0'] as Map)['criteria'], contains('unsaid'));
+      return d.items.single;
+    }
+
+    test('is the usual amount when nobody mentioned it', () async {
+      for (final a in [
+        {
+          'fat_0': choice({'unsaid': 0.9, 'none': 0.1}),
+        },
+        // Not sure enough to go against the recipe.
+        {
+          'fat_0': choice({'unsaid': 0.4, 'none': 0.6}),
+        },
+        <String, Object?>{},
+      ]) {
+        final i = await sambar(a);
+        expect(i.fat, FatLevel.normal);
+        expect(i.doubts, isEmpty);
+      }
+    });
+
+    test('follows what the user said', () async {
+      final i = await sambar({
+        'fat_0': choice({'unsaid': 0.05, 'none': 0.95}),
+      });
+      expect(i.fat, FatLevel.none);
+      expect(i.doubts, isEmpty);
+    });
+
+    test('is the usual amount without a provider', () async {
+      final d = await analyser.offlineText('sambar', day, MealSlot.lunch);
+      expect(d.items.single.fat, FatLevel.normal);
+      expect(d.items.single.doubts, isNot(contains(Doubt.fat)));
+    });
+  });
+
   test('a stray letter is not matched to a food', () async {
     final d = await analyser.offlineText('2 idli and f', day, MealSlot.lunch);
     expect(d.items.map((i) => i.food?.id), [null, 'recipe:idli']);
@@ -92,7 +154,7 @@ void main() {
           'answers': {
             'food_0': choice({'c0': 0.95, 'none': 0.05}),
             'food_1': choice({'c0': 0.55, 'c1': 0.45}),
-            'fat_1': choice({'0': 0.0, '1': 0.0, '2': 0.1, '3': 0.9}),
+            'fat_1': choice({'unsaid': 0.1, 'lots': 0.9}),
           },
         },
       ],
