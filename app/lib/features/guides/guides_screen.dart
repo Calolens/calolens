@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/icons.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
@@ -73,7 +74,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         AsyncValue(:final value?) => [
           Semantics(
             header: true,
-            child: Text(id.title(l), style: context.text.displaySmall),
+            child: WholeWords(id.title(l), style: context.text.displaySmall),
           ),
           if (!translated) ...[
             const SizedBox(height: Gap.x9),

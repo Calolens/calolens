@@ -116,7 +116,11 @@ class Guide {
     List<String> cells(String s) =>
         s.split('|').map((c) => c.trim()).toList(growable: false);
     for (final raw in source.split('\n')) {
-      final line = raw.trim();
+      // A number stays on one line with its unit.
+      final line = raw.trim().replaceAllMapped(
+        RegExp(r'(\d) (?=(g|kg|kcal|cm)(\W|$))'),
+        (m) => '${m[1]}\u00a0',
+      );
       if (line.isEmpty) continue;
       final space = line.indexOf(' ');
       final sign = space < 0 ? line : line.substring(0, space);

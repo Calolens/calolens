@@ -205,6 +205,7 @@ class _SameWeight extends StatelessWidget {
     children: [
       ExcludeSemantics(
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Gap.x18,
           children: [
             for (final (i, title) in words.take(2).indexed)
