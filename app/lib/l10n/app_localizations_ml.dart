@@ -2079,7 +2079,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get backupLeavesOut => 'ഫയലിൽ ഇല്ലാത്തത്';
 
   @override
-  String get backupLeavesOutList => 'ഫോട്ടോകൾ\nAPI കീകൾ\nAI ചരിത്രം';
+  String get backupLeavesOutList => 'ഭക്ഷണ ഫോട്ടോകൾ\nAPI കീകൾ\nAI ചരിത്രം';
 
   @override
   String get restoreIntro =>

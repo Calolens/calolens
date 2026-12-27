@@ -2060,7 +2060,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get backupLeavesOut => 'फाइलमध्ये नाही';
 
   @override
-  String get backupLeavesOutList => 'फोटो\nAPI की\nAI चा इतिहास';
+  String get backupLeavesOutList => 'जेवणाचे फोटो\nAPI की\nAI चा इतिहास';
 
   @override
   String get restoreIntro =>

@@ -2059,7 +2059,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get backupLeavesOut => 'ꯌꯥꯎꯗꯕ';
 
   @override
-  String get backupLeavesOutList => 'ꯐꯣꯇꯣ\nAPI ꯀꯤ\nAI ꯍꯤꯁ꯭ꯇꯣꯔꯤ';
+  String get backupLeavesOutList => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ\nAPI ꯀꯤ\nAI ꯍꯤꯁ꯭ꯇꯣꯔꯤ';
 
   @override
   String get restoreIntro =>

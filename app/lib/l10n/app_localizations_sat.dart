@@ -2064,7 +2064,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get backupLeavesOut => 'ᱯᱷᱟᱭᱤᱞ ᱨᱮ ᱵᱟᱹᱱᱩᱜᱼᱟ';
 
   @override
-  String get backupLeavesOutList => 'ᱯᱷᱚᱴᱚ\nAPI ᱪᱟᱹᱵᱤ\nAI ᱱᱟᱜᱟᱢ';
+  String get backupLeavesOutList => 'ᱡᱚᱢ ᱧᱩ ᱯᱷᱚᱴᱚ\nAPI ᱪᱟᱹᱵᱤ\nAI ᱱᱟᱜᱟᱢ';
 
   @override
   String get restoreIntro =>

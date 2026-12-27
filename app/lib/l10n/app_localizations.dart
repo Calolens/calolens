@@ -3320,7 +3320,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupLeavesOutList.
   ///
   /// In en, this message translates to:
-  /// **'Photos\nAPI keys\nAI history'**
+  /// **'Meal photos\nAPI keys\nAI history'**
   String get backupLeavesOutList;
 
   /// No description provided for @restoreIntro.

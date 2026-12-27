@@ -529,7 +529,7 @@
   "backupHolds": "फाइलमा हुने",
   "backupHoldsList": "डायरी र खानेकुरा\nलक्ष्य र तौल\nसेटिङ",
   "backupLeavesOut": "फाइलमा नहुने",
-  "backupLeavesOutList": "फोटो\nAPI कुञ्जी\nAI को इतिहास",
+  "backupLeavesOutList": "खानाका फोटो\nAPI कुञ्जी\nAI को इतिहास",
   "restoreIntro": "ब्याकअपलाई तपाईंको डायरीमा थप्छ। केही पनि मेटिँदैन।",
   "restoreAdds": "थपिने",
   "restoreAddsList": "खाना र खानेकुरा\nलक्ष्य र तौल",

@@ -2068,7 +2068,7 @@ class AppLocalizationsSa extends AppLocalizations {
   String get backupLeavesOut => 'न समाविष्टम्';
 
   @override
-  String get backupLeavesOutList => 'चित्राणि\nAPI-कुञ्चिकाः\nAI-इतिहासः';
+  String get backupLeavesOutList => 'भोजनचित्राणि\nAPI-कुञ्चिकाः\nAI-इतिहासः';
 
   @override
   String get restoreIntro =>

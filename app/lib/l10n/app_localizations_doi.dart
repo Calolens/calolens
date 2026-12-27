@@ -2057,7 +2057,8 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get backupLeavesOut => 'फाइल च नेईं';
 
   @override
-  String get backupLeavesOutList => 'फोटो\nAPI कुंजियां\nAI हिस्ट्री';
+  String get backupLeavesOutList =>
+      'खाने दियां फोटो\nAPI कुंजियां\nAI हिस्ट्री';
 
   @override
   String get restoreIntro =>

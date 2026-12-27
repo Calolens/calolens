@@ -2071,7 +2071,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get backupLeavesOut => 'شٲمِل نہٕ';
 
   @override
-  String get backupLeavesOutList => 'فوٹو\nAPI کُنٛزٕ\nAI ہِسٹری';
+  String get backupLeavesOutList => 'کھیٚنٕکۍ فوٹو\nAPI کُنٛزٕ\nAI ہِسٹری';
 
   @override
   String get restoreIntro =>

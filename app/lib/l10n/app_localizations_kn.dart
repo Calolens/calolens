@@ -2060,7 +2060,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get backupLeavesOut => 'ಫೈಲ್‌ನಲ್ಲಿ ಇಲ್ಲದ್ದು';
 
   @override
-  String get backupLeavesOutList => 'ಫೋಟೋಗಳು\nAPI ಕೀಗಳು\nAI ಇತಿಹಾಸ';
+  String get backupLeavesOutList => 'ಊಟದ ಫೋಟೋಗಳು\nAPI ಕೀಗಳು\nAI ಇತಿಹಾಸ';
 
   @override
   String get restoreIntro =>

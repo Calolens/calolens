@@ -2053,7 +2053,7 @@ class AppLocalizationsKok extends AppLocalizations {
   String get backupLeavesOut => 'फायलींत ना';
 
   @override
-  String get backupLeavesOutList => 'फोटो\nAPI चाव्यो\nAI इतिहास';
+  String get backupLeavesOutList => 'जेवणाचे फोटो\nAPI चाव्यो\nAI इतिहास';
 
   @override
   String get restoreIntro => 'तुमचे डायरींत बॅकअप घालता. कांयच डिलीट जायना.';

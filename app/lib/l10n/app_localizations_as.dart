@@ -2055,7 +2055,7 @@ class AppLocalizationsAs extends AppLocalizations {
   String get backupLeavesOut => 'ফাইলত নাথাকে';
 
   @override
-  String get backupLeavesOutList => 'ফটো\nAPI চাবি\nAI-ৰ ইতিহাস';
+  String get backupLeavesOutList => 'আহাৰৰ ফটো\nAPI চাবি\nAI-ৰ ইতিহাস';
 
   @override
   String get restoreIntro => 'আপোনাৰ ডায়েৰীত এটা বেকআপ যোগ কৰে। একো মচা নহয়।';

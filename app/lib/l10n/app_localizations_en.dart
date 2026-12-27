@@ -2051,7 +2051,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupLeavesOut => 'Left out';
 
   @override
-  String get backupLeavesOutList => 'Photos\nAPI keys\nAI history';
+  String get backupLeavesOutList => 'Meal photos\nAPI keys\nAI history';
 
   @override
   String get restoreIntro => 'Adds a backup to your diary. Nothing is deleted.';

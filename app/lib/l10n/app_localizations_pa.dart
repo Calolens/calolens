@@ -2056,7 +2056,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get backupLeavesOut => 'ਸ਼ਾਮਲ ਨਹੀਂ';
 
   @override
-  String get backupLeavesOutList => 'ਫ਼ੋਟੋਆਂ\nAPI ਕੁੰਜੀਆਂ\nAI ਹਿਸਟਰੀ';
+  String get backupLeavesOutList => 'ਖਾਣੇ ਦੀਆਂ ਫ਼ੋਟੋਆਂ\nAPI ਕੁੰਜੀਆਂ\nAI ਹਿਸਟਰੀ';
 
   @override
   String get restoreIntro =>

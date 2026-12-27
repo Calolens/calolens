@@ -529,7 +529,7 @@
   "backupHolds": "ফাইলে যা থাকে",
   "backupHoldsList": "ডায়েরি ও নিজের খাবার\nলক্ষ্য ও ওজন\nসেটিংস",
   "backupLeavesOut": "যা থাকে না",
-  "backupLeavesOutList": "ছবি\nAPI কী\nAI-এর ইতিহাস",
+  "backupLeavesOutList": "খাবারের ছবি\nAPI কী\nAI-এর ইতিহাস",
   "restoreIntro": "ব্যাকআপটি আপনার ডায়েরিতে যোগ হয়। কিছুই মোছা হয় না।",
   "restoreAdds": "যোগ হয়",
   "restoreAddsList": "বেলার খাবার ও নিজের খাবার\nলক্ষ্য ও ওজন",

@@ -529,7 +529,7 @@
   "backupHolds": "फाइल मे अछि",
   "backupHoldsList": "डायरी आ खेनाइ\nलक्ष्य आ वजन\nसेटिंग",
   "backupLeavesOut": "फाइल मे नहि अछि",
-  "backupLeavesOutList": "फोटो\nAPI कुंजी\nAI केर इतिहास",
+  "backupLeavesOutList": "भोजनक फोटो\nAPI कुंजी\nAI केर इतिहास",
   "restoreIntro": "बैकअप केँ अहाँक डायरी मे जोड़ैत अछि। किछु नहि मेटाओल जाइत अछि।",
   "restoreAdds": "जोड़ैत अछि",
   "restoreAddsList": "भोजन आ खेनाइ\nलक्ष्य आ वजन",

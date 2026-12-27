@@ -2054,7 +2054,7 @@ class AppLocalizationsMai extends AppLocalizations {
   String get backupLeavesOut => 'फाइल मे नहि अछि';
 
   @override
-  String get backupLeavesOutList => 'फोटो\nAPI कुंजी\nAI केर इतिहास';
+  String get backupLeavesOutList => 'भोजनक फोटो\nAPI कुंजी\nAI केर इतिहास';
 
   @override
   String get restoreIntro =>

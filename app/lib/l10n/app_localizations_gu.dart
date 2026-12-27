@@ -2052,7 +2052,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get backupLeavesOut => 'ફાઇલમાં નથી';
 
   @override
-  String get backupLeavesOutList => 'ફોટા\nAPI કી\nAI હિસ્ટ્રી';
+  String get backupLeavesOutList => 'ભોજનના ફોટા\nAPI કી\nAI હિસ્ટ્રી';
 
   @override
   String get restoreIntro =>

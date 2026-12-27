@@ -2086,7 +2086,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get backupLeavesOut => 'ஃபைலில் இல்லாதவை';
 
   @override
-  String get backupLeavesOutList => 'போட்டோக்கள்\nAPI விசைகள்\nAI வரலாறு';
+  String get backupLeavesOutList =>
+      'சாப்பாட்டுப் போட்டோக்கள்\nAPI விசைகள்\nAI வரலாறு';
 
   @override
   String get restoreIntro =>

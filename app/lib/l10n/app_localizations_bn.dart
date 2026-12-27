@@ -2062,7 +2062,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get backupLeavesOut => 'যা থাকে না';
 
   @override
-  String get backupLeavesOutList => 'ছবি\nAPI কী\nAI-এর ইতিহাস';
+  String get backupLeavesOutList => 'খাবারের ছবি\nAPI কী\nAI-এর ইতিহাস';
 
   @override
   String get restoreIntro =>

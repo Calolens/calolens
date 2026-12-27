@@ -2058,7 +2058,7 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get backupLeavesOut => 'फाइलाव गैया';
 
   @override
-  String get backupLeavesOutList => 'फटो\nAPI साबि\nAI जारिमिन';
+  String get backupLeavesOutList => 'जानायनि फटो\nAPI साबि\nAI जारिमिन';
 
   @override
   String get restoreIntro =>

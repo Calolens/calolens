@@ -2064,7 +2064,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get backupLeavesOut => 'ఫైల్‌లో ఉండనివి';
 
   @override
-  String get backupLeavesOutList => 'ఫోటోలు\nAPI కీలు\nAI హిస్టరీ';
+  String get backupLeavesOutList => 'భోజనం ఫోటోలు\nAPI కీలు\nAI హిస్టరీ';
 
   @override
   String get restoreIntro =>

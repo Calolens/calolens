@@ -2066,7 +2066,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get backupLeavesOut => 'ଫାଇଲରେ ନାହିଁ';
 
   @override
-  String get backupLeavesOutList => 'ଫଟୋ\nAPI କୀ\nAI ଇତିହାସ';
+  String get backupLeavesOutList => 'ଭୋଜନର ଫଟୋ\nAPI କୀ\nAI ଇତିହାସ';
 
   @override
   String get restoreIntro =>

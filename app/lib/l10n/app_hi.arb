@@ -529,7 +529,7 @@
   "backupHolds": "फ़ाइल में है",
   "backupHoldsList": "डायरी और खाने की चीज़ें\nलक्ष्य और वज़न\nसेटिंग",
   "backupLeavesOut": "फ़ाइल में नहीं",
-  "backupLeavesOutList": "फ़ोटो\nAPI कुंजियाँ\nAI का इतिहास",
+  "backupLeavesOutList": "भोजन की फ़ोटो\nAPI कुंजियाँ\nAI का इतिहास",
   "restoreIntro": "बैकअप आपकी डायरी में जोड़ दिया जाता है। कुछ भी मिटाया नहीं जाता।",
   "restoreAdds": "जुड़ेगा",
   "restoreAddsList": "भोजन और खाने की चीज़ें\nलक्ष्य और वज़न",

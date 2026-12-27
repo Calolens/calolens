@@ -2059,7 +2059,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backupLeavesOut => 'شامل نہیں';
 
   @override
-  String get backupLeavesOutList => 'تصویریں\nAPI کلیدیں\nAI کی ہسٹری';
+  String get backupLeavesOutList =>
+      'کھانوں کی تصویریں\nAPI کلیدیں\nAI کی ہسٹری';
 
   @override
   String get restoreIntro =>

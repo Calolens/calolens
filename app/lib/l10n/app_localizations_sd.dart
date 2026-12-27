@@ -2058,7 +2058,8 @@ class AppLocalizationsSd extends AppLocalizations {
   String get backupLeavesOut => 'शामिल न आहिनि';
 
   @override
-  String get backupLeavesOutList => 'फ़ोटो\nAPI कुंजियूं\nAI जी हिस्ट्री';
+  String get backupLeavesOutList =>
+      'भोजन जा फ़ोटो\nAPI कुंजियूं\nAI जी हिस्ट्री';
 
   @override
   String get restoreIntro =>

@@ -2057,7 +2057,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get backupLeavesOut => 'फाइलमा नहुने';
 
   @override
-  String get backupLeavesOutList => 'फोटो\nAPI कुञ्जी\nAI को इतिहास';
+  String get backupLeavesOutList => 'खानाका फोटो\nAPI कुञ्जी\nAI को इतिहास';
 
   @override
   String get restoreIntro =>

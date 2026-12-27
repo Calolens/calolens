@@ -1442,7 +1442,7 @@
   "backupHolds": "In the file",
   "backupHoldsList": "Diary and foods\nGoal and weight\nSettings",
   "backupLeavesOut": "Left out",
-  "backupLeavesOutList": "Photos\nAPI keys\nAI history",
+  "backupLeavesOutList": "Meal photos\nAPI keys\nAI history",
   "restoreIntro": "Adds a backup to your diary. Nothing is deleted.",
   "restoreAdds": "Adds",
   "restoreAddsList": "Meals and foods\nGoals and weight",
