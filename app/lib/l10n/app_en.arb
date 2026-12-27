@@ -2761,7 +2761,7 @@
   "checkInStay": "Keep my goal",
   "checkInNote": "Worked out on this phone from what you logged. An estimate, not medical advice.",
   "waistAdd": "Add your waist",
-  "waistNote": "Measured at the navel, in the morning, once or twice a month",
+  "waistNote": "Men at the navel, women at the narrowest point. In the morning, once or twice a month.",
   "waistSaved": "Waist saved: {cm} cm",
   "@waistSaved": {
     "placeholders": {

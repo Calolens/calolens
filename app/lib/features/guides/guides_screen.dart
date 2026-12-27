@@ -136,7 +136,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       ),
       GuidePoint(:final text) => below(
         Gap.x9,
-        SignedLine(AppIcons.check, text),
+        SignedLine(AppIcons.check, text, large: true),
       ),
       GuideWarning(:final text) => below(
         Gap.x18,

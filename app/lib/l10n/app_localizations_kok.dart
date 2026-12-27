@@ -3929,7 +3929,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get waistNote =>
-      'Measured at the navel, in the morning, once or twice a month';
+      'Men at the navel, women at the narrowest point. In the morning, once or twice a month.';
 
   @override
   String waistSaved(String cm) {

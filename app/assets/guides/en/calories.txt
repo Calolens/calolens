@@ -2,14 +2,15 @@
 
 ## Where the energy goes
 Most of it keeps you alive: heart, brain, liver and warmth. Moving comes next, and digestion takes a little. Training itself uses less than most people think.
-CaloLens starts with your height, weight, age and sex, and adds how much you move and train. In a check with 337 adults, the formula was within 10% of the measured value for about eight in ten people. For the others it was further off.
+CaloLens starts with your height, weight, age and sex, and adds how much you move and train. In a check with 337 adults, the formula for the energy used at rest was within 10% for about eight in ten people, and for fewer of those with obesity. What you use by moving is a rougher guess.
 
 ## More, less or the same
 :bars
-:bar Lose fat | 80 | 10 to 20% less
+:bar Lose fat | 80 | 10 to 20% less, 25% with much body fat
 :bar Both | 100 | About what you use
-:bar Build muscle | 115 | 10 to 25% more
+:bar Build muscle | 115 | 5 to 15% more, beginners up to 25%
 Slow is easier to keep up, and it protects your muscle. The app never suggests less than 1,200 kcal a day, or 1,500 for men.
+! Do not eat less to lose weight without a doctor if you are pregnant or breastfeeding, under 18, underweight or ill, have had an eating disorder, or take insulin or diabetes tablets.
 More food does not build muscle without limit. In a small trial with trained people, a larger surplus mostly added fat, although the bench press grew more.
 
 ## Where the calories hide
@@ -30,10 +31,10 @@ People leave things out without wanting to: the oil, the biscuit with tea, the t
 - An honest guess is better than an empty line
 
 ## Your real number
-After two weeks of logging and weighing, the check-in in Trends works out what you really use. It is better than any formula, because it is about you.
+After two weeks of logging and weighing, the check-in in Trends works out what you use from your own diary. It gets better with every check-in, but forgotten food or water in the body can still push it off.
 Do not chase the exact number each day. The average of a week counts.
 
 = A new predictive equation for resting energy expenditure in healthy individuals | Mifflin et al., The American Journal of Clinical Nutrition, 1990 | https://doi.org/10.1093/ajcn/51.2.241 | The formula that CaloLens uses, from 498 healthy adults.
-= Bias and accuracy of resting metabolic rate equations in non-obese and obese adults | Frankenfield, Clinical Nutrition, 2013 | https://doi.org/10.1016/j.clnu.2013.03.022 | 337 adults: within 10% of the measured value in 82%.
+= Bias and accuracy of resting metabolic rate equations in non-obese and obese adults | Frankenfield, Clinical Nutrition, 2013 | https://doi.org/10.1016/j.clnu.2013.03.022 | 337 adults: energy at rest within 10% of the measured value in 82%.
 = Discrepancy between self-reported and actual caloric intake and exercise in obese subjects | Lichtman et al., The New England Journal of Medicine, 1992 | https://doi.org/10.1056/NEJM199212313272701 | Ten people wrote down about half of what they ate. A small and special group.
 = Effect of Small and Large Energy Surpluses on Strength, Muscle, and Skinfold Thickness | Helms et al., Sports Medicine Open, 2023 | https://doi.org/10.1186/s40798-023-00651-y | 17 trained people: gaining faster mainly added fat.

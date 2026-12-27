@@ -238,13 +238,13 @@ class _SameWeight extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: Gap.x7,
                                 ),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    words[const [4, 3, 2][n]],
-                                    style: context.text.bodySmall?.copyWith(
-                                      color: Hue.obsidian,
-                                    ),
+                                child: Text(
+                                  words[const [4, 3, 2][n]],
+                                  textAlign: TextAlign.center,
+                                  // The parts have a fixed height.
+                                  textScaler: TextScaler.noScaling,
+                                  style: context.text.bodySmall?.copyWith(
+                                    color: Hue.obsidian,
                                   ),
                                 ),
                               ),

@@ -6206,7 +6206,7 @@ abstract class AppLocalizations {
   /// No description provided for @waistNote.
   ///
   /// In en, this message translates to:
-  /// **'Measured at the navel, in the morning, once or twice a month'**
+  /// **'Men at the navel, women at the narrowest point. In the morning, once or twice a month.'**
   String get waistNote;
 
   /// No description provided for @waistSaved.

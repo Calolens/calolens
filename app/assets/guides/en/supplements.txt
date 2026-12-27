@@ -1,7 +1,7 @@
 > You need none of them. Food, training and sleep do nearly all of the work. Two things can be useful for some people: protein powder and creatine.
 
 ## Food first
-Supplements sit at the very top, where the least is left to win. If you miss your protein, sleep five hours and train once a week, no powder will change much.
+Supplements come last, because they change the least. If you miss your protein, sleep five hours and train once a week, no powder will change much.
 Indian guidelines advise against protein powders for building muscle and say that food gives enough. Buy one only if you know what it is for.
 
 ## Protein powder
@@ -19,17 +19,18 @@ It is food in dry form, mostly from milk or soya. It is practical when you canno
 It is the best studied supplement for strength. It helps you do a repetition or two more, and with that to build a little more muscle over time.
 :steps Take 3 to 5 g of creatine monohydrate a day | The time of day does not matter | You need no loading phase, it only gets there faster | The scale may show a kilogram or two more at first. That is mostly water, not fat
 A group of sports scientists calls it safe for healthy people. Some of them work with companies that sell it.
-! With kidney disease or if you take medicine every day, ask your doctor before you take creatine or protein powder. Do not take either during pregnancy or under 18 without a doctor.
+! Creatine can change the result of a kidney blood test, so tell your doctor that you take it. With kidney disease or if you take medicine every day, ask your doctor before you take creatine or protein powder. Do not take either during pregnancy or under 18 without a doctor.
 
 ## Coffee
-Caffeine can make a session feel easier. One or two cups of coffee an hour before are plenty for most people. Not in the evening, because sleep is worth more. CaloLens does not recommend caffeine tablets or strong "pre-workout" powders.
+Caffeine can make a session feel easier. One or two cups of coffee an hour before are plenty for most people. Not in the evening, because sleep is worth more. CaloLens does not recommend caffeine tablets or strong “pre-workout” powders.
+! If you are pregnant, or have high blood pressure, an uneven heartbeat or strong anxiety, ask your doctor how much coffee is safe for you.
 
 ## Vitamins
 Do not guess, test. In India many people have too little vitamin B12 or vitamin D, above all vegetarians for B12. A blood test shows it, and a doctor tells you the dose.
 
 ## What you can leave out
-- "Fat burners", at any price
-- Single amino acids such as BCAA, when you eat enough protein
+- “Fat burners”, cheap or expensive
+- Amino acid powders such as BCAA, when you eat enough protein
 - Anything that promises a new body in weeks
 
 ## If you buy something
@@ -38,4 +39,4 @@ Powders are sometimes mixed with other things. Look for an FSSAI licence number,
 = Dietary Guidelines for Indians, 2024 | ICMR, National Institute of Nutrition | https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf | Advises against protein supplements for building muscle. Most people get enough from food.
 = International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation | Kreider et al., Journal of the International Society of Sports Nutrition, 2017 | https://doi.org/10.1186/s12970-017-0173-z | 3 to 5 g a day keeps the stores full, and is called safe for healthy people. Several authors have ties to companies.
 = International society of sports nutrition position stand: caffeine and exercise performance | Guest et al., Journal of the International Society of Sports Nutrition, 2021 | https://doi.org/10.1186/s12970-020-00383-4 | Caffeine often helps performance a little. Very high doses bring side effects.
-= Prevalence of deficiencies of serum vitamin D3 and vitamin B12 among urban and rural population in and around Pune, India | Ghonge et al., Journal of Family Medicine and Primary Care, 2025 | https://doi.org/10.4103/jfmpc.jfmpc_1511_24 | 121 people. Earlier studies found too little of either vitamin in 20 to 80% of people.
+= Prevalence of deficiencies of serum vitamin D3 and vitamin B12 among urban and rural population in and around Pune, India | Ghonge et al., Journal of Family Medicine and Primary Care, 2025 | https://doi.org/10.4103/jfmpc.jfmpc_1511_24 | 121 people: too little B12 in 52% in the city and 65% in the villages, too little vitamin D in 34% and 13%. A small study in one area.

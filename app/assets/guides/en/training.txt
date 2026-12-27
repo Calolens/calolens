@@ -2,7 +2,7 @@
 
 ## Why weights at all
 When you eat less, the body can take energy from fat and from muscle. Hard sets tell it to keep the muscle, and with enough protein it can even build some.
-World health guidelines ask every adult to strengthen the big muscle groups on two or more days a week, next to walking or sport.
+The World Health Organization asks every adult to train the big muscles on two or more days a week, along with walking or sport.
 
 ## How much in a week
 Count hard sets for each muscle. A set of a push-up counts fully for the chest and half for the arms, because they only help.
@@ -30,7 +30,7 @@ CaloLens remembers your last sets and suggests the next small step.
 Push-ups, squats, lunges, rows with a full backpack and hip lifts are enough to begin. In small studies of young adults, push-ups at a matched load gave gains like those of the bench press. When an exercise gets easy, make it slower, use one leg, or put books in the backpack.
 ! Sharp pain is a reason to stop. With heart disease, high blood pressure, an injury or during pregnancy, ask a doctor before you start.
 
-= Dose-response relationship between weekly resistance training volume and increases in muscle mass | Schoenfeld et al., Journal of Sports Sciences, 2017 | https://doi.org/10.1080/02640414.2016.1210197 | Over 15 studies, each extra weekly set went with slightly more growth.
+= Dose-response relationship between weekly resistance training volume and increases in muscle mass | Schoenfeld et al., Journal of Sports Sciences, 2017 | https://doi.org/10.1080/02640414.2016.1210197 | 15 studies: each extra weekly set went with slightly more growth.
 = The Resistance Training Dose Response | Pelland et al., Sports Medicine, 2026 | https://doi.org/10.1007/s40279-025-02344-w | 67 studies: more weekly sets build more muscle, with less and less extra. How often you train hardly matters for size.
 = How many times per week should a muscle be trained to maximize muscle hypertrophy? | Schoenfeld et al., Journal of Sports Sciences, 2019 | https://doi.org/10.1080/02640414.2018.1555906 | 25 studies: no clear difference between fewer and more days when the weekly work is equal. An older review by the same group favoured two days over one.
 = Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training | Schoenfeld et al., Journal of Strength and Conditioning Research, 2017 | https://doi.org/10.1519/JSC.0000000000002200 | 21 studies: light and heavy loads built similar muscle when sets were hard. Heavy loads built more strength.

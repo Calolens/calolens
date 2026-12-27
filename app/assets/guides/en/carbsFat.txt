@@ -10,7 +10,7 @@ On training days CaloLens can give you more carbs, and a little less on the othe
 
 ## What fat is for
 The body needs some fat for hormones and for vitamins A, D, E and K. CaloLens keeps fat between 20 and 35% of your energy.
-Oil and ghee are almost pure fat, so they add up fast. Indian guidelines suggest about 25 to 30 g of cooking oil a day for people who sit most of the day.
+Oil and ghee are almost pure fat, so they add up fast. Indian guidelines set a limit of about 25 to 30 g of cooking oil a day for people who sit most of the day. Count ghee and butter too.
 :foods fat
 :food usda:2710180 | 14 | 1 tablespoon of oil
 :food usda:2707512 | 28 | 1 handful of peanuts
@@ -28,7 +28,7 @@ Fibre keeps you full and helps the gut. In large studies, people who ate 25 to 2
 :food usda:173757 | 164 | 1 cup of cooked chickpeas
 :food recipe:rajma | 150 | 1 katori of rajma
 :food recipe:dal_tadka | 150 | 1 katori of dal
-:food usda:173044 | 100 | 1 large guava
+:food usda:173044 | 100 | 1 medium guava
 :food recipe:roti | 40 | 1 roti
 :food usda:2708408 | 158 | 1 cup of cooked white rice
 
@@ -39,4 +39,4 @@ You do not need to be perfect. If most of your food is simple home food, a jaleb
 
 = Obesity Energetics: Body Weight Regulation and the Effects of Diet Composition | Hall and Guo, Gastroenterology, 2017 | https://doi.org/10.1053/j.gastro.2017.01.052 | 32 studies: with equal energy and protein, low-carb and low-fat diets gave nearly the same fat loss.
 = Carbohydrate quality and human health | Reynolds et al., The Lancet, 2019 | https://doi.org/10.1016/S0140-6736%2818%2931809-9 | Many large studies: the lowest risks were seen with 25 to 29 g of fibre a day. A link, not a proof.
-= Dietary Guidelines for Indians, 2024 | ICMR, National Institute of Nutrition | https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf | Cooking oil 25 to 30 g a day for people who mostly sit. Sugar at most about 25 g a day.
+= Dietary Guidelines for Indians, 2024 | ICMR, National Institute of Nutrition | https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf | At most 25 to 30 g of cooking oil a day for people who mostly sit. Sugar at most about 25 g a day.

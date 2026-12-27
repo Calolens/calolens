@@ -6,8 +6,7 @@ People who train with weights do better with more. In a review of 49 trials the 
 :bars
 :bar Healthy adult | 0.83 | 0.83 g per kg
 :bar Training with weights | 1.6 | about 1.6 g per kg
-:bar Training, lean and losing fat | 1.9 | 1.9 g per kg or more
-For people who lift, CaloLens starts at the upper end, because it counts from your weight without fat. Indian guidelines do not advise that much, and say that over 1.6 g per kg brings no more muscle. If your number feels too high, tap it and choose a lower one. Going from little protein to enough matters most.
+For people who lift, CaloLens starts high: often about 2 g per kg, and up to about 3 g if you are very lean. That is more than most studies found useful, and more than Indian guidelines advise. For most people 1.6 to 2.2 g per kg is enough. Tap your number to lower it. Going from little protein to enough matters most.
 ! With kidney disease, do not eat more protein before you have asked your doctor.
 
 ## Without meat
@@ -17,7 +16,7 @@ For people who lift, CaloLens starts at the upper end, because it counts from yo
 :food recipe:rajma | 150 | 1 katori of rajma
 :food recipe:chole | 150 | 1 katori of chole
 :food recipe:dal_tadka | 150 | 1 katori of dal
-:food usda:2705385 | 244 | 1 cup of milk
+:food usda:2705385 | 244 | 1 large glass of milk
 :food usda:2707512 | 28 | 1 handful of peanuts
 :food usda:2705418 | 100 | 1 small bowl of curd
 :food recipe:roti | 40 | 1 roti
@@ -40,9 +39,9 @@ Dal is short of one part of protein, and rice and wheat are short of another. To
 - Keep roasted chana in your bag in place of biscuits
 
 ## Over the day
-Three to five meals with protein in each are a good plan. Researchers suggest about 0.4 g per kg in a meal: 26 g at 65 kg. That is advice, not a strict rule. The total of the day counts most.
+Spread protein over three to five meals. Researchers suggest about 0.4 g per kg in each of at least four meals: 26 g at 65 kg. With three meals, make each one a little larger. That is advice, not a strict rule. The total of the day counts most.
 
 = Dietary Guidelines for Indians, 2024 | ICMR, National Institute of Nutrition | https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf | 0.83 g per kg for healthy adults. More than about 1.6 g per kg adds no muscle with training. Grain and pulses in a ratio of 3 to 1.
 = Effect of protein supplementation on resistance training-induced gains in muscle mass and strength | Morton et al., British Journal of Sports Medicine, 2018 | https://doi.org/10.1136/bjsports-2017-097608 | 49 trials: the gain levelled off at about 1.6 g per kg. The true number may lie between 1.0 and 2.2.
 = Effect of Dietary Protein on Fat-Free Mass in Energy Restricted, Resistance-Trained Individuals | Refalo et al., Strength and Conditioning Journal, 2025 | https://doi.org/10.1519/SSC.0000000000000888 | 29 studies: more protein went with less loss of lean mass while dieting. The authors call this a first look, not a proof.
-= How much protein can the body use in a single meal for muscle-building? | Schoenfeld and Aragon, Journal of the International Society of Sports Nutrition, 2018 | https://doi.org/10.1186/s12970-018-0215-1 | Advice of the authors: about 0.4 g per kg in each of four meals.
+= How much protein can the body use in a single meal for muscle-building? | Schoenfeld and Aragon, Journal of the International Society of Sports Nutrition, 2018 | https://doi.org/10.1186/s12970-018-0215-1 | Advice of the authors: about 0.4 g per kg in each of at least four meals.

@@ -9,7 +9,7 @@ void main() {
     'assets/food/core.sqlite',
     mode: OpenMode.readOnly,
   );
-  tearDownAll(foods.dispose);
+  tearDownAll(foods.close);
 
   Guide read(String code, GuideId id) => Guide.parse(
     File('assets/guides/$code/${id.name}.txt').readAsStringSync(),
