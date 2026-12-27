@@ -152,7 +152,10 @@ void main() {
       settings: const AppSettings(onboarded: true, hideNumbers: true),
     );
     await a.tapText('Trends');
-    await t.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -3000));
+    await t.drag(
+      find.byType(Scrollable).hitTestable().first,
+      const Offset(0, -3000),
+    );
     await a.settle();
     expect(find.text('Check-in'), findsNothing);
     expect(find.text('Add your waist'), findsNothing);
@@ -164,7 +167,13 @@ void main() {
 Meal mealOf(DateTime day, double kcal) {
   final at = DateTime(day.year, day.month, day.day, 12), id = 'm${dayKey(day)}';
   return Meal(
-    MealRow(id: id, loggedAt: at, day: dayKey(at), slot: 'lunch', updatedAt: at),
+    MealRow(
+      id: id,
+      loggedAt: at,
+      day: dayKey(at),
+      slot: 'lunch',
+      updatedAt: at,
+    ),
     [
       MealEntryRow(
         id: 'e$id',

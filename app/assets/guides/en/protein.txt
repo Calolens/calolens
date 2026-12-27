@@ -1,0 +1,48 @@
+> Put a good source of protein into every meal: dal, curd, paneer, soya, eggs, fish or chicken. Roti and rice alone are not enough when you train.
+
+## How much
+Indian guidelines give 0.83 g for each kilogram of body weight as enough for healthy adults. That is 54 g a day at 65 kg.
+People who train with weights do better with more. In a review of 49 trials the gain in muscle levelled off at about 1.6 g per kg, with a wide margin around that number. When trained people eat less to lose fat, more may help to keep muscle, but the evidence for that is still thin.
+:bars
+:bar Healthy adult | 0.83 | 0.83 g per kg
+:bar Training with weights | 1.6 | about 1.6 g per kg
+:bar Training, lean and losing fat | 1.9 | 1.9 g per kg or more
+For people who lift, CaloLens starts at the upper end, because it counts from your weight without fat. Indian guidelines do not advise that much, and say that over 1.6 g per kg brings no more muscle. If your number feels too high, tap it and choose a lower one. Going from little protein to enough matters most.
+! With kidney disease, do not eat more protein before you have asked your doctor.
+
+## Without meat
+:foods protein
+:food usda:2707451 | 30 | 30 g of dry soya chunks
+:food usda:2705740 | 100 | 100 g of paneer
+:food recipe:rajma | 150 | 1 katori of rajma
+:food recipe:chole | 150 | 1 katori of chole
+:food recipe:dal_tadka | 150 | 1 katori of dal
+:food usda:2705385 | 244 | 1 cup of milk
+:food usda:2707512 | 28 | 1 handful of peanuts
+:food usda:2705418 | 100 | 1 small bowl of curd
+:food recipe:roti | 40 | 1 roti
+
+## With eggs, fish and meat
+:foods protein
+:food usda:2705954 | 120 | 120 g of cooked chicken breast
+:food recipe:chicken_curry | 160 | 1 katori of chicken curry
+:food recipe:kerala_fish_curry | 160 | 1 katori of fish curry
+:food usda:2707154 | 100 | 2 boiled eggs
+
+## Dal and rice belong together
+Dal is short of one part of protein, and rice and wheat are short of another. Together they cover everything. Indian guidelines suggest about three parts of grain to one part of pulses, weighed raw. They do not have to be in the same bite.
+
+## Small changes that add up
+- Make the dal thicker, and take two katoris
+- Swap one of three rotis for paneer, eggs or soya
+- Mix besan into the dough, or have a besan chilla for breakfast
+- End lunch with a bowl of curd
+- Keep roasted chana in your bag in place of biscuits
+
+## Over the day
+Three to five meals with protein in each are a good plan. Researchers suggest about 0.4 g per kg in a meal: 26 g at 65 kg. That is advice, not a strict rule. The total of the day counts most.
+
+= Dietary Guidelines for Indians, 2024 | ICMR, National Institute of Nutrition | https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf | 0.83 g per kg for healthy adults. More than about 1.6 g per kg adds no muscle with training. Grain and pulses in a ratio of 3 to 1.
+= Effect of protein supplementation on resistance training-induced gains in muscle mass and strength | Morton et al., British Journal of Sports Medicine, 2018 | https://doi.org/10.1136/bjsports-2017-097608 | 49 trials: the gain levelled off at about 1.6 g per kg. The true number may lie between 1.0 and 2.2.
+= Effect of Dietary Protein on Fat-Free Mass in Energy Restricted, Resistance-Trained Individuals | Refalo et al., Strength and Conditioning Journal, 2025 | https://doi.org/10.1519/SSC.0000000000000888 | 29 studies: more protein went with less loss of lean mass while dieting. The authors call this a first look, not a proof.
+= How much protein can the body use in a single meal for muscle-building? | Schoenfeld and Aragon, Journal of the International Society of Sports Nutrition, 2018 | https://doi.org/10.1186/s12970-018-0215-1 | Advice of the authors: about 0.4 g per kg in each of four meals.

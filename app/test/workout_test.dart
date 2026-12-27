@@ -27,9 +27,7 @@ void main() {
       training.start(
         name: 'Push',
         day: day,
-        exercises: [
-          PlannedExercise('bench_press', reps.length, 6, high),
-        ],
+        exercises: [PlannedExercise('bench_press', reps.length, 6, high)],
         now: day,
       ),
     );
@@ -37,11 +35,7 @@ void main() {
     for (final (i, s) in w.sets.indexed) {
       await a.finish(
         training.saveSet(
-          s.copyWith(
-            kg: Value(kg),
-            reps: Value(reps[i]),
-            doneAt: Value(day),
-          ),
+          s.copyWith(kg: Value(kg), reps: Value(reps[i]), doneAt: Value(day)),
         ),
       );
     }

@@ -1,0 +1,42 @@
+> Neither carbs nor fat makes you fat by itself. First set calories and protein. Then share the rest between the two in the way you like to eat.
+
+## Does low carb burn more fat?
+Hardly. Researchers compared diets with the same energy and the same protein in 32 studies where all food was provided. Low-fat diets came out slightly ahead, by an amount too small to matter.
+So choose what you can keep up. If you love rice, a plan without rice will not last.
+
+## What carbs are for
+Carbs are the fuel for hard sets and fast movement. Good sources also bring fibre, vitamins and minerals: whole wheat, millets, rice, dal, fruit and vegetables.
+On training days CaloLens can give you more carbs, and a little less on the other days. The week stays the same. You can switch this on in your daily goal.
+
+## What fat is for
+The body needs some fat for hormones and for vitamins A, D, E and K. CaloLens keeps fat between 20 and 35% of your energy.
+Oil and ghee are almost pure fat, so they add up fast. Indian guidelines suggest about 25 to 30 g of cooking oil a day for people who sit most of the day.
+:foods fat
+:food usda:2710180 | 14 | 1 tablespoon of oil
+:food usda:2707512 | 28 | 1 handful of peanuts
+:food recipe:kerala_parotta | 85 | 1 Kerala parotta
+:food recipe:samosa | 80 | 1 samosa
+:food recipe:dal_tadka | 150 | 1 katori of dal tadka
+:food recipe:roti | 40 | 1 roti without ghee
+- Measure oil with a spoon in place of pouring it
+- Change between two or three kinds of oil
+- Nuts, seeds and fish bring fats that are good for you
+
+## Fibre
+Fibre keeps you full and helps the gut. In large studies, people who ate 25 to 29 g a day had fewer heart problems and less diabetes. Add it slowly, and drink enough.
+:foods fibre
+:food usda:173757 | 164 | 1 cup of cooked chickpeas
+:food recipe:rajma | 150 | 1 katori of rajma
+:food recipe:dal_tadka | 150 | 1 katori of dal
+:food usda:173044 | 100 | 1 large guava
+:food recipe:roti | 40 | 1 roti
+:food usda:2708408 | 158 | 1 cup of cooked white rice
+
+## Sugar
+Indian guidelines say that about 25 g of added sugar a day is the most that is good for adults. That is five to six teaspoons, and three cups of sweet tea come close.
+You do not need to be perfect. If most of your food is simple home food, a jalebi at a wedding changes nothing.
+! With diabetes, talk to your doctor before you change your carbs, above all if you take insulin or tablets.
+
+= Obesity Energetics: Body Weight Regulation and the Effects of Diet Composition | Hall and Guo, Gastroenterology, 2017 | https://doi.org/10.1053/j.gastro.2017.01.052 | 32 studies: with equal energy and protein, low-carb and low-fat diets gave nearly the same fat loss.
+= Carbohydrate quality and human health | Reynolds et al., The Lancet, 2019 | https://doi.org/10.1016/S0140-6736%2818%2931809-9 | Many large studies: the lowest risks were seen with 25 to 29 g of fibre a day. A link, not a proof.
+= Dietary Guidelines for Indians, 2024 | ICMR, National Institute of Nutrition | https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf | Cooking oil 25 to 30 g a day for people who mostly sit. Sugar at most about 25 g a day.
