@@ -3571,6 +3571,50 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('a restored backup is told in the language it brings', (t) async {
+    await start(t);
+    final old = memoryDb();
+    final file = await t.runAsync(() async {
+      await SettingsStore(old).save(const AppSettings(appLanguage: 'hi'));
+      // One own food, and one of the database with other numbers.
+      for (final id in ['user:1', 'recipe:idli']) {
+        await old
+            .into(old.customFoods)
+            .insert(
+              CustomFoodRow(
+                id: id,
+                source: 'user',
+                name: 'Ghar ki dal',
+                servingsJson: '[]',
+                archived: false,
+                updatedAt: DateTime(2026, 12, 20),
+                kcal: 120,
+                protein: 6,
+                carbs: 15,
+                fat: 4,
+              ),
+            );
+      }
+      final file = await BackupService(old).create('six ripe mangoes');
+      await old.close();
+      return file;
+    });
+    _pickBackup('calolens-2026-12-20.calolens', file!);
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), 'six ripe mangoes');
+    await t.tap(find.text('Restore it'));
+    await t.pump();
+    final l = lookupAppLocalizations(const Locale('hi'));
+    await _untilShown(t, l.mealsRestored(0));
+    expect(find.text(l.backupUpToDate(1)), findsOneWidget);
+    await stop(t);
+  });
+
   testWidgets('a restore that fails after leaving can be opened again', (
     t,
   ) async {

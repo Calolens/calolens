@@ -36,10 +36,17 @@ bool looksLikeBackup(Uint8List file) => ascii
     .startsWith('CALOLENS-BACKUP-');
 
 class RestoreResult {
-  const RestoreResult({required this.meals, required this.foods});
+  const RestoreResult({
+    required this.meals,
+    required this.foods,
+    required this.ownFoods,
+  });
 
   final int meals;
+
+  /// Own foods, and changes to foods of the database.
   final int foods;
+  final int ownFoods;
 }
 
 /// Settings that belong to this phone and are left out of backups. The keys of
@@ -260,7 +267,11 @@ class BackupService {
                 : InsertMode.insertOrIgnore,
           );
       });
-      return RestoreResult(meals: takeMeals.length, foods: takeFoods.length);
+      return RestoreResult(
+        meals: takeMeals.length,
+        foods: takeFoods.length,
+        ownFoods: takeFoods.where((f) => f.id.startsWith('user:')).length,
+      );
     });
   }
 }
