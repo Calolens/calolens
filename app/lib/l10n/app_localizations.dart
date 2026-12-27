@@ -5594,13 +5594,13 @@ abstract class AppLocalizations {
   /// No description provided for @planName.
   ///
   /// In en, this message translates to:
-  /// **'Name of the plan'**
+  /// **'Name'**
   String get planName;
 
   /// No description provided for @workoutName.
   ///
   /// In en, this message translates to:
-  /// **'Name of the workout'**
+  /// **'Name'**
   String get workoutName;
 
   /// No description provided for @addWorkout.
@@ -5678,7 +5678,7 @@ abstract class AppLocalizations {
   /// No description provided for @kindBody.
   ///
   /// In en, this message translates to:
-  /// **'Repetitions'**
+  /// **'Reps'**
   String get kindBody;
 
   /// No description provided for @kindHold.

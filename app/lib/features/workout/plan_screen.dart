@@ -119,6 +119,14 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     _setExercises(i, list);
   }
 
+  void _toggleDay(int d) {
+    Feel.select();
+    setState(
+      () => _days = _days.contains(d) ? ({..._days}..remove(d)) : {..._days, d},
+    );
+    unawaited(_store());
+  }
+
   void _addSession() {
     Feel.add();
     setState(() {
@@ -212,27 +220,32 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           },
         ),
         SectionTitle(l.trainingDaysName),
-        Row(
-          spacing: Gap.x4,
-          children: [
-            for (var d = 0; d < 7; d++)
-              Expanded(
-                child: _Day(
-                  l.weekday(d),
-                  on: _days.contains(d),
-                  onTap: () {
-                    Feel.select();
-                    setState(
-                      () => _days = _days.contains(d)
-                          ? ({..._days}..remove(d))
-                          : {..._days, d},
-                    );
-                    unawaited(_store());
-                  },
-                ),
-              ),
-          ],
-        ),
+        // Seven do not fit beside each other with large text.
+        for (final row
+            in context.largeText
+                ? const [
+                    [0, 1, 2, 3],
+                    [4, 5, 6],
+                  ]
+                : const [
+                    [0, 1, 2, 3, 4, 5, 6],
+                  ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.x4),
+            child: Row(
+              spacing: Gap.x4,
+              children: [
+                for (final d in row)
+                  Expanded(
+                    child: _Day(
+                      l.weekday(d),
+                      on: _days.contains(d),
+                      onTap: () => _toggleDay(d),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         const SizedBox(height: Gap.x42),
         for (final (i, s) in _sessions.indexed)
           Padding(

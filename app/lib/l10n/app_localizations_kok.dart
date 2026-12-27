@@ -3542,10 +3542,10 @@ class AppLocalizationsKok extends AppLocalizations {
   }
 
   @override
-  String get planName => 'Name of the plan';
+  String get planName => 'Name';
 
   @override
-  String get workoutName => 'Name of the workout';
+  String get workoutName => 'Name';
 
   @override
   String get addWorkout => 'Add a workout';
@@ -3586,7 +3586,7 @@ class AppLocalizationsKok extends AppLocalizations {
   String get kindLoad => 'Weight';
 
   @override
-  String get kindBody => 'Repetitions';
+  String get kindBody => 'Reps';
 
   @override
   String get kindHold => 'Seconds';

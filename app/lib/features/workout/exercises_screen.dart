@@ -80,7 +80,7 @@ class _ExercisesScreenState extends ConsumerState<ExercisesScreen> {
           textInputAction: TextInputAction.search,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
-            hintText: l.searchExercise,
+            hintText: context.largeText ? l.search : l.searchExercise,
             prefixIcon: const Icon(AppIcons.search),
             suffixIcon: typed.isEmpty
                 ? null

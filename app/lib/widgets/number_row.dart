@@ -6,6 +6,7 @@ import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'controls.dart';
+import 'whole_words.dart';
 import 'signed_line.dart';
 
 /// A number the user can step or type. Until then an example stands in.
@@ -111,7 +112,7 @@ class NumberRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: Gap.x4,
         children: [
-          Text(name, style: context.text.titleMedium),
+          WholeWords(name, style: context.text.titleMedium),
           if (unit.isNotEmpty) Text(unit, style: context.text.bodySmall),
         ],
       ),

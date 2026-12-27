@@ -2415,8 +2415,8 @@
       }
     }
   },
-  "planName": "Name of the plan",
-  "workoutName": "Name of the workout",
+  "planName": "Name",
+  "workoutName": "Name",
   "addWorkout": "Add a workout",
   "removeWorkout": "Remove this workout",
   "workoutRemoved": "Workout removed",
@@ -2436,7 +2436,7 @@
   "ownExerciseMuscle": "Which muscle is it for?",
   "ownExerciseKind": "What do you write down?",
   "kindLoad": "Weight",
-  "kindBody": "Repetitions",
+  "kindBody": "Reps",
   "kindHold": "Seconds",
   "kindCardio": "Minutes",
   "muscleChest": "Chest",

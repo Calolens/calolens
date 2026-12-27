@@ -383,6 +383,16 @@ class _SetRow extends StatelessWidget {
   final VoidCallback onToggle;
   final VoidCallback onEdit;
 
+  bool get _asks => exercise.kind == ExerciseKind.load && set.kg == null;
+
+  Widget _part(String text) => Builder(
+    builder: (context) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(text, style: context.text.titleMedium),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l, done = set.doneAt != null;
@@ -417,14 +427,32 @@ class _SetRow extends StatelessWidget {
                             ),
                           ),
                         ),
-                        for (final p in parts)
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: AlignmentDirectional.centerStart,
-                              child: Text(p, style: context.text.titleMedium),
-                            ),
-                          ),
+                        Expanded(
+                          child: context.largeText
+                              ? Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: Gap.x9,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [for (final p in parts) _part(p)],
+                                  ),
+                                )
+                              : Row(
+                                  spacing: Gap.x9,
+                                  children: [
+                                    for (final (i, p) in parts.indexed)
+                                      Expanded(
+                                        // The words that ask for a weight are
+                                        // longer than a weight.
+                                        flex: i == 0 && _asks ? 3 : 2,
+                                        child: _part(p),
+                                      ),
+                                  ],
+                                ),
+                        ),
                       ],
                     ),
                   ),
