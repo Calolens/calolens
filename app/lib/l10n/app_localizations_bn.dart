@@ -4029,7 +4029,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'বিভিন্ন পদের ছবি কারা তুলেছেন';
+  String get pictureCredits => 'ছবিগুলো কারা তুলেছেন';
 
   @override
   String get pictureCreditsIntro =>

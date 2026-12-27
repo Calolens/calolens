@@ -4015,7 +4015,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'Who took the food photos';
+  String get pictureCredits => 'Photo credits';
 
   @override
   String get pictureCreditsIntro =>

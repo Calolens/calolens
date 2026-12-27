@@ -4031,7 +4031,7 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'ਪਕਵਾਨਾਂ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਕਿਸ ਨੇ ਖਿੱਚੀਆਂ';
+  String get pictureCredits => 'ਫ਼ੋਟੋਆਂ ਕਿਸ ਨੇ ਖਿੱਚੀਆਂ';
 
   @override
   String get pictureCreditsIntro =>

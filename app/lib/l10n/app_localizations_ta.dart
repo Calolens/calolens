@@ -4083,7 +4083,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'உணவுப் போட்டோக்களை எடுத்தவர்கள்';
+  String get pictureCredits => 'போட்டோ எடுத்தவர்கள்';
 
   @override
   String get pictureCreditsIntro =>

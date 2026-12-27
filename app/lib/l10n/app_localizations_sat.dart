@@ -4044,7 +4044,7 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ ᱚᱠᱚᱭ ᱠᱚ ᱛᱩᱞ ᱟᱠᱟᱫᱼᱟ';
+  String get pictureCredits => 'ᱯᱷᱚᱴᱚ ᱚᱠᱚᱭ ᱠᱚ ᱛᱩᱞ ᱟᱠᱟᱫᱼᱟ';
 
   @override
   String get pictureCreditsIntro =>

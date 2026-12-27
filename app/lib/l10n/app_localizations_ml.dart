@@ -4069,7 +4069,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'വിഭവങ്ങളുടെ ഫോട്ടോകൾ എടുത്തവർ';
+  String get pictureCredits => 'ഫോട്ടോ എടുത്തവർ';
 
   @override
   String get pictureCreditsIntro =>

@@ -273,7 +273,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Opened.** The portion sheet shows it 80px wide with 17.5px corners at the start of its head. The maker and the licence stand under the name in small text, and a tap on the picture opens their page (`CreditedPicture`)
 - **Without room.** On a phone narrower than 350px and with large text, pictures step aside like the signs, so that names stay readable
 - **Never waiting, never an error.** Small copies are inside the app, and the sharp ones take their place quietly once they are there. No spinner, no empty frame and no message when a download fails
-- **Credits.** "Who took the food photos" in Data and licences lists every picture on the phone
+- **Credits.** "Photo credits" in Data and licences lists every picture on the phone
 - **Which pictures.** One dish, seen from near, on its plate or in its bowl, without people, hands or text. A picture of another dish is worse than the sign
 
 ### Celebration

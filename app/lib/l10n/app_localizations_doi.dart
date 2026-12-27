@@ -4030,7 +4030,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'पकवानें दियां फोटो कुन्न खिच्चियां';
+  String get pictureCredits => 'फोटो कुन्न खिच्चियां';
 
   @override
   String get pictureCreditsIntro =>

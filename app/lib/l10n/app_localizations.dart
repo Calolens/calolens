@@ -6350,7 +6350,7 @@ abstract class AppLocalizations {
   /// No description provided for @pictureCredits.
   ///
   /// In en, this message translates to:
-  /// **'Who took the food photos'**
+  /// **'Photo credits'**
   String get pictureCredits;
 
   /// No description provided for @pictureCreditsIntro.

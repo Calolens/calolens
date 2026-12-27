@@ -10,6 +10,7 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Database key | Random 256-bit key in the platform's secure storage (Android Keystore) |
 | AI provider keys | Secure storage only. Never in the database, logs or backup |
 | Meal photos | In memory while you review. The photo picker's temporary copy is deleted as soon as it is read. Photos of saved meals are kept in private storage, unencrypted, so that you can look back at them. You can switch that off, delete one or delete all. They are not in the backup file |
+| Photos of foods | Downloaded ones in private storage, unencrypted. Those from Wikipedia show which foods somebody opened, at most 200 |
 | Voice recordings | A temporary file, deleted after sending |
 | Backup file | Wherever you save it, encrypted with your passphrase |
 
@@ -24,6 +25,8 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Someone listens on the network | HTTPS only. Cleartext traffic is off, and custom provider addresses must use HTTPS |
 | Photo metadata gives away a place | Every photo is decoded and written again from its pixels before it is sent, so no metadata is left |
 | An AI provider gets more than the user expects | Consent per provider with a list of what is sent. No automatic switch to another provider. Privacy screen with every call. When several providers share the jobs, the Engine page shows which job goes to whom, and a provider only gets what its jobs need |
+| A host of food photos learns what somebody eats | All dishes come in one file. For other foods the name is sent when somebody opens one, and never for foods a person added. One switch turns it off, and it is off while no AI provider is set up |
+| A changed or hostile photo file | It comes over HTTPS from this repository, has a size limit and a checksum, and only JPEG, PNG and WebP are shown. Credits can only open Wikimedia Commons. Someone who controls the repository could still change the photos |
 | Text in a photo or a note gives the AI instructions | The model can only fill a fixed JSON format, which the code checks. It has no tools, and it never supplies nutrients for foods found in the database |
 | A model invents numbers | Code calculates the nutrients. AI estimates for unknown foods are checked against their protein, carbohydrate and fat, labelled, and need the user's approval |
 | The Quick match download is replaced | Fixed revision and SHA-256 check before the file is used |

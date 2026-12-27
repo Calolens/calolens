@@ -121,7 +121,7 @@ class PicturesNotifier extends Notifier<Pictures> {
     try {
       final body = await rootBundle.load('assets/dishes/dishes.bin');
       small = PicturePack.read(
-        await rootBundle.loadString('assets/dishes/index.json'),
+        await rootBundle.loadString('assets/dishes/index.json', cache: false),
         Uint8List.sublistView(body),
       );
     } on Object {

@@ -405,7 +405,7 @@ void main() {
     final app = App(t);
     await app.start();
     await app.push('/sources/pictures');
-    expect(find.text('Who took the food photos'), findsOneWidget);
+    expect(find.text('Photo credits'), findsOneWidget);
     for (var i = 0; i < 50 && find.byType(FoodSign).evaluate().isEmpty; i++) {
       await app.settle();
     }

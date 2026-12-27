@@ -4054,7 +4054,7 @@ class AppLocalizationsKs extends AppLocalizations {
   }
 
   @override
-  String get pictureCredits => 'کھیٚن چیٖزَن ہٕنٛدۍ فوٹو کٔمۍ تُلۍ';
+  String get pictureCredits => 'فوٹو کٔمۍ تُلۍ';
 
   @override
   String get pictureCreditsIntro =>
