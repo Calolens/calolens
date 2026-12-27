@@ -114,6 +114,15 @@ ICONS = {
     "nut": "acorn",
     "sweet": "cookie",
     "burger": "hamburger",
+    "bodyFat": "percent",
+    "body": "person",
+    "steps": "sneaker-move",
+    "timer": "timer",
+    "guides": "books",
+    "plan": "notepad",
+    "sleep": "moon-stars",
+    "pill": "pill",
+    "heart": "heartbeat",
 }
 
 # The same, from the filled weight, for a thing that is switched on.

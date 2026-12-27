@@ -10,6 +10,7 @@ class SignedLine extends StatelessWidget {
     this.text, {
     super.key,
     this.small = false,
+    this.large = false,
     this.fill = true,
     this.size = 18,
   });
@@ -17,6 +18,9 @@ class SignedLine extends StatelessWidget {
   final IconData icon;
   final String text;
   final bool small;
+
+  /// In the size of an article.
+  final bool large;
 
   /// False to take only the width of the text.
   final bool fill;
@@ -28,6 +32,8 @@ class SignedLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = small
         ? context.text.bodySmall!.copyWith(color: Hue.obsidian)
+        : large
+        ? context.text.bodyLarge!
         : context.text.bodyMedium!;
     final line =
         MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;

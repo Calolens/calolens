@@ -6,7 +6,6 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/foods.dart';
 import '../../core/icons.dart';
@@ -18,6 +17,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../log/draft.dart';
+import '../pictures/food_sign.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
 import '../../widgets/pill_label.dart';
@@ -822,19 +822,28 @@ class _Tray extends StatelessWidget {
             ),
     );
     return BottomAction(
-      child: large
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Gap.x4,
-              children: [count, done],
-            )
-          : Row(
-              spacing: Gap.x13,
-              children: [
-                Expanded(child: count),
-                done,
-              ],
-            ),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          double wide(String s) =>
+              textSize(context, s, context.text.titleMedium!).width;
+          // Some languages have long words for both.
+          final needs =
+              wide(l.chosen(items.length)) + Gap.x4 + 18 + Gap.x13 + 80;
+          return large || needs + wide(name) > box.maxWidth
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: Gap.x4,
+                  children: [count, done],
+                )
+              : Row(
+                  spacing: Gap.x13,
+                  children: [
+                    Expanded(child: count),
+                    done,
+                  ],
+                );
+        },
+      ),
     );
   }
 }
@@ -902,7 +911,7 @@ class _FoodRow extends ConsumerWidget {
                   // The name starts where it does in the other rows.
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: Gap.x4),
-                    child: Icon(foodSign(food.name)),
+                    child: FoodSign(id: food.id, name: food.name),
                   ),
                 Expanded(
                   child: Padding(

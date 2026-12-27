@@ -22,7 +22,7 @@ import 'insights.dart';
 import '../../widgets/waiting.dart';
 
 /// Every weight, so that the last one is known however old it is.
-final _weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(
+final weightsProvider = StreamProvider.autoDispose<List<BodyMetricRow>>(
   (ref) => ref.watch(diaryProvider).watchWeights(DateTime(2000)),
 );
 
@@ -89,12 +89,12 @@ class _WeightCardState extends ConsumerState<WeightCard> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    final loaded = ref.watch(_weightsProvider), all = loaded.value;
+    final loaded = ref.watch(weightsProvider), all = loaded.value;
     if (all == null) {
       return Waiting(
         loaded,
         problem: l.weightFailed,
-        onRetry: () => ref.invalidate(_weightsProvider),
+        onRetry: () => ref.invalidate(weightsProvider),
       );
     }
     final last = all.lastOrNull;
@@ -382,9 +382,6 @@ class _EntryState extends State<_Entry> {
       onPressed: _save,
       child: Text(l.save),
     );
-    // The word for Save is long in some languages.
-    final wordy =
-        textSize(context, l.save, context.text.titleMedium!).width > 72;
     final problem = _wrong
         ? ProblemLine(l.weightInvalid(fmt(leastKg), fmt(mostKg)))
         : null;
@@ -407,20 +404,41 @@ class _EntryState extends State<_Entry> {
               ),
             ],
           ),
-        if (context.largeText || wordy) ...[
-          amount,
-          ?problem,
-          save,
-        ] else ...[
-          Row(
-            spacing: Gap.x9,
-            children: [
-              Expanded(child: amount),
-              save,
-            ],
-          ),
-          ?problem,
-        ],
+        LayoutBuilder(
+          builder: (context, box) {
+            double wide(String s) => textSize(context, s, style!).width;
+            final button = textSize(
+              context,
+              l.save,
+              smallPill.textStyle!.resolve({})!,
+            ).width;
+            // A small phone or a long word for Save would cut off the number.
+            final room = box.maxWidth - Gap.x9 - button - 2 * Gap.x18;
+            final needs = widget.start == null
+                ? 0
+                : 2 * (40 + Gap.x4) + wide('888.8') + Gap.x4 + wide('kg') + 4;
+            return context.largeText || wide(l.save) > 72 || room < needs
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.x9,
+                    children: [amount, ?problem, save],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.x9,
+                    children: [
+                      Row(
+                        spacing: Gap.x9,
+                        children: [
+                          Expanded(child: amount),
+                          save,
+                        ],
+                      ),
+                      ?problem,
+                    ],
+                  );
+          },
+        ),
       ],
     );
   }

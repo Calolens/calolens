@@ -9,6 +9,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 - **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Log by voice, text or photo in many of them, and get a summary in 11, which can also be read aloud.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 - **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central.
+- **Goals and training.** A goal calculator with macros you can edit, a workout log, a check-in every two weeks and ten short guides with their studies, in English and Hindi. [How the numbers are worked out](docs/goals-and-training.md).
 - **Works offline.** Search, typed meals, your own foods, scanned products, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
 - **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off. Backup is a file you encrypt with your own passphrase; it does not hold the photos.
 
@@ -44,6 +45,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 - **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
+- **Goals are estimates.** They follow published formulas and studies. No doctor or dietitian has checked them for this app.
 - Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods and scanned products keep the names they came with.
@@ -63,7 +65,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for the checks and the code layout, [docs/re
 
 ## Documents
 
-[System design](docs/system-design.md) · [Design system](DESIGN.md) · [Implementation plan](docs/implementation-plan.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
+[System design](docs/system-design.md) · [Design system](DESIGN.md) · [Implementation plan](docs/implementation-plan.md) · [Goals and training](docs/goals-and-training.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
 
 ## Licences and sources
 
@@ -75,6 +77,7 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - Names of days and months: Flutter and [Unicode CLDR](https://cldr.unicode.org), Unicode License v3
 - Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence. Four food icons from [Lucide](https://lucide.dev): ISC licence
 - The logos of Sarvam AI, Google, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawing for Google is from Phosphor Icons. The last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
+- Photos of dishes: volunteers of [Wikimedia Commons](https://commons.wikimedia.org), each under its own free licence. [All names, licences and links](pictures/credits.json). Made smaller, and some are cut
 - Products by barcode: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan and kept apart from the other data
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

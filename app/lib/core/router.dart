@@ -12,6 +12,8 @@ import '../features/backup/backup_screen.dart';
 import '../features/food/barcode.dart';
 import '../features/food/custom_food_screen.dart';
 import '../features/food/search_screen.dart';
+import '../features/guides/guide.dart';
+import '../features/guides/guides_screen.dart';
 import '../features/goals/goal_screen.dart';
 import '../features/log/draft.dart';
 import '../features/log/log_actions.dart';
@@ -22,9 +24,14 @@ import '../features/log/speak_screen.dart';
 import '../features/photos/photos_screen.dart';
 import '../features/settings/language_screen.dart';
 import '../features/settings/onboarding_screen.dart';
+import '../features/pictures/credits_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
+import '../features/workout/exercises_screen.dart';
+import '../features/workout/plan_screen.dart';
+import '../features/workout/workout_screen.dart';
+import '../features/workout/workouts_screen.dart';
 import '../widgets/common.dart';
 import '../widgets/nav_bar.dart';
 import 'diary.dart';
@@ -113,6 +120,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/photos/:id',
         builder: (_, s) => PhotoScreenOf(s.pathParameters['id']!),
       ),
+      GoRoute(path: '/workouts', builder: (_, _) => const WorkoutsScreen()),
+      GoRoute(
+        path: '/workout/:id',
+        builder: (_, s) => WorkoutScreen(s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/exercises', builder: (_, _) => const ExercisesScreen()),
+      GoRoute(
+        path: '/plan/:id',
+        builder: (_, s) => PlanScreen(s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/guides', builder: (_, _) => const GuidesScreen()),
+      GoRoute(
+        path: '/guides/:id',
+        redirect: (_, s) =>
+            GuideId.parse(s.pathParameters['id']) == null ? '/guides' : null,
+        builder: (_, s) => GuideScreen(GuideId.parse(s.pathParameters['id'])!),
+      ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
       GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),
       GoRoute(path: '/engine', builder: (_, _) => const EngineScreen()),
@@ -133,6 +157,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
       GoRoute(path: '/backup', builder: (_, _) => const BackupScreen()),
       GoRoute(path: '/sources', builder: (_, _) => const SourcesScreen()),
+      GoRoute(
+        path: '/sources/pictures',
+        builder: (_, _) => const PictureCreditsScreen(),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

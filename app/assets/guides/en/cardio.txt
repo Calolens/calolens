@@ -1,0 +1,30 @@
+> Walk more every day. Add easy cardio for your heart. Leave the hardest cardio for when you really want it.
+
+## What cardio is good for
+Cardio trains the heart and lungs and uses energy. It does not have to come before weights, and it does not melt fat from one place.
+The World Health Organization asks adults for 150 to 300 minutes of moderate movement a week, or 75 to 150 minutes when it is hard. A brisk walk counts.
+
+## Steps do most of the work
+People who walk more live longer on average. In a study of over 47,000 adults the benefit grew up to about this many steps a day, and then levelled off:
+:bars
+:bar Under 60 years | 9000 | 8,000 to 10,000 steps
+:bar 60 years and older | 7000 | 6,000 to 8,000 steps
+This shows a link, not a proof. If you walk 3,000 steps now, 5,000 is already a good next goal.
+- Walk for ten minutes after lunch and dinner
+- Get off the bus one stop early
+- Take phone calls on your feet
+
+## Cardio and muscle
+Many people fear that cardio eats muscle. In 43 studies, people who did both built as much muscle as those who only lifted. Explosive strength, as in jumping, can suffer a little, mostly when both are done in one session.
+:steps Weights first, cardio after, when both are on one day | Or put some hours between them | Start with one or two easy sessions of 30 minutes a week | Add only when progress stops
+
+## When to add more
+More cardio is one of two ways to lose fat when the scale stands still. The other is to eat a little less. Do the smallest thing that works, so that you have something left for later.
+
+## Why the app does not add burned calories
+Watches and machines often guess these numbers badly, and your daily goal already counts how much you move and train. If CaloLens added them again, you would eat the same energy twice.
+! If you get chest pain, faint or cannot catch your breath, stop and call 112 or 108 at once. With a heart condition, high blood pressure or frequent dizziness, ask a doctor before hard cardio.
+
+= Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts | Paluch et al., The Lancet Public Health, 2022 | https://doi.org/10.1016/S2468-2667%2821%2900302-9 | 47,471 adults: the risk of death fell up to 8,000 to 10,000 steps a day under 60 years, and 6,000 to 8,000 from 60.
+= Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function | Schumann et al., Sports Medicine, 2022 | https://doi.org/10.1007/s40279-021-01587-7 | 43 studies: cardio did not reduce muscle growth or maximal strength. Explosive strength fell a little.
+= World Health Organization 2020 guidelines on physical activity and sedentary behaviour | Bull et al., British Journal of Sports Medicine, 2020 | https://doi.org/10.1136/bjsports-2020-102955 | 150 to 300 minutes of moderate movement a week for adults.

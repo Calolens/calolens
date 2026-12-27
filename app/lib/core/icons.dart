@@ -112,6 +112,15 @@ abstract final class AppIcons {
   static const nut = IconData(0xeb9a, fontFamily: _font);
   static const sweet = IconData(0xe6ca, fontFamily: _font);
   static const burger = IconData(0xe790, fontFamily: _font);
+  static const bodyFat = IconData(0xe3b6, fontFamily: _font);
+  static const body = IconData(0xe3a8, fontFamily: _font);
+  static const steps = IconData(0xed60, fontFamily: _font);
+  static const timer = IconData(0xe492, fontFamily: _font);
+  static const guides = IconData(0xe758, fontFamily: _font);
+  static const plan = IconData(0xe63e, fontFamily: _font);
+  static const sleep = IconData(0xe58e, fontFamily: _font);
+  static const pill = IconData(0xe700, fontFamily: _font);
+  static const heart = IconData(0xe2ac, fontFamily: _font);
   static const starFull = IconData(0xf000, fontFamily: _font);
   static const sarvam = IconData(0xf100, fontFamily: _font);
   static const openai = IconData(0xf101, fontFamily: _font);

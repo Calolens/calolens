@@ -1,0 +1,27 @@
+> Eat close to what you use, eat enough protein, and train with weights. Then your weight can stay the same while your body changes.
+
+## Two things at once
+Losing fat needs less energy than you use. Building muscle needs hard training, protein and some energy. That sounds like a contradiction, but your body fat is a store of energy. When you train and eat enough protein, the body can pay for new muscle from that store.
+:draw sameWeight | Today | Some months later | Muscle | Fat | Bones, water and the rest | A made-up example: both bodies weigh the same. The scale shows no change, but there is less fat and more muscle.
+
+## Who it works for
+It is easiest when you are new to weights, come back after a long break, or have more body fat. Studies show that it also happens in people who have trained for years, only more slowly.
+In one trial, young men ate very little for four weeks, trained six days a week, and got all their food from the researchers. This is what changed in their lean mass, which is everything but fat:
+:bars
+:bar With 2.4 g of protein per kg | 1.2 | +1.2 kg
+:bar With 1.2 g of protein per kg | 0.1 | +0.1 kg
+Both groups lost fat, and the group with more protein lost more of it. That was a hard month in a study, not a plan to copy at home.
+
+## Which goal should I choose?
+- A lot of fat to lose: choose “Lose fat”. With training and protein you may still build some muscle
+- Normal weight, but soft: choose “Both”. Eat about what you use
+- Lean and thin: choose “Build muscle”, and go slowly
+Stay with one choice for at least two or three months. People who switch every two weeks get neither.
+
+## What does the work
+:steps Train with weights two or more times a week | Meet your protein on most days | Stay near your calories, on average over the week | Sleep at least seven hours | Look at the average weight, the waist and your workouts, not at one morning
+The order matters. No powder and no perfect meal time makes up for the first two.
+! Do not eat less to lose weight without a doctor if you are pregnant or breastfeeding, under 18, underweight or ill, have had an eating disorder, or take insulin or diabetes tablets.
+
+= Body recomposition: Can trained individuals build muscle and lose fat at the same time? | Barakat et al., Strength and Conditioning Journal, 2020 | https://doi.org/10.1519/SSC.0000000000000584 | A review: building muscle while losing fat is not limited to beginners. Training and food are the keys.
+= Higher compared with lower dietary protein during an energy deficit combined with intense exercise | Longland et al., The American Journal of Clinical Nutrition, 2016 | https://doi.org/10.3945/ajcn.115.119339 | 40 young men, four weeks: with more protein they gained more lean mass and lost more fat.

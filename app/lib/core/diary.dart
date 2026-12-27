@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:food_core/food_core.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
+import 'package:training_core/training_core.dart';
 import 'package:uuid/uuid.dart';
 
 import 'db/database.dart';
@@ -229,32 +230,72 @@ class DiaryRepository {
         },
       );
 
-  /// The goal in force on [day]. A day before the first goal is compared with
-  /// the newest one.
-  Stream<GoalRow?> watchGoal(DateTime day) =>
-      (_db.select(_db.goals)
-            ..orderBy([
-              (t) => OrderingTerm.desc(
-                t.startDay.isSmallerOrEqualValue(dayKey(day)),
-              ),
-              (t) => OrderingTerm.desc(t.startDay),
-            ])
-            ..limit(1))
-          .watchSingleOrNull();
+  /// Everything that decides the goal of a day.
+  Stream<GoalBook> watchGoals() => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          _db.goals,
+          _db.routines,
+          _db.workouts,
+          _db.workoutSets,
+          _db.customExercises,
+        },
+      )
+      .watch()
+      .asyncMap((_) => _goals());
 
-  Future<void> saveGoal(Goal g, {required String method}) => _db
-      .into(_db.goals)
-      .insertOnConflictUpdate(
-        GoalRow(
-          startDay: dayKey(DateTime.now()),
-          kcal: g.kcal,
-          protein: g.protein,
-          carbs: g.carbs,
-          fat: g.fat,
-          method: method,
-          updatedAt: DateTime.now(),
-        ),
-      );
+  Future<GoalBook> _goals() async {
+    final goals = await (_db.select(
+      _db.goals,
+    )..orderBy([(t) => OrderingTerm.asc(t.startDay)])).get();
+    if (goals.every((g) => g.trainingDays == null)) return GoalBook(goals);
+    final cardio = [
+      for (final e in exercises)
+        if (e.kind == ExerciseKind.cardio) "'${e.id}'",
+    ].join(',');
+    final trained = await _db
+        .customSelect(
+          'SELECT DISTINCT w.day AS day FROM workouts w '
+          'JOIN workout_sets s ON s.workout_id = w.id '
+          'WHERE s.done_at IS NOT NULL AND s.exercise_id NOT IN ($cardio) '
+          'AND s.exercise_id NOT IN '
+          "(SELECT id FROM custom_exercises WHERE kind = 'cardio')",
+        )
+        .map((r) => r.read<String>('day'))
+        .get();
+    final plan =
+        await (_db.select(_db.routines)
+              ..where((t) => t.active)
+              ..limit(1))
+            .getSingleOrNull();
+    return GoalBook(
+      goals,
+      trained: trained.toSet(),
+      weekdays: plan?.weekdays ?? 0,
+    );
+  }
+
+  /// The goal in force on [day].
+  Stream<GoalRow?> watchGoal(DateTime day) =>
+      watchGoals().map((b) => b.on(day));
+
+  Future<void> saveGoal(Goal g, {required String method, int? trainingDays}) =>
+      _db
+          .into(_db.goals)
+          .insertOnConflictUpdate(
+            GoalRow(
+              startDay: dayKey(DateTime.now()),
+              kcal: g.kcal,
+              protein: g.protein,
+              carbs: g.carbs,
+              fat: g.fat,
+              method: method,
+              trainingDays: trainingDays,
+              updatedAt: DateTime.now(),
+              // An empty value replaces the old one too.
+            ).toCompanion(false),
+          );
 
   Stream<List<BodyMetricRow>> watchWeights(DateTime from) =>
       (_db.select(_db.bodyMetrics)
@@ -274,4 +315,67 @@ class DiaryRepository {
 
   Future<void> deleteWeight(String day) =>
       (_db.delete(_db.bodyMetrics)..where((t) => t.day.equals(day))).go();
+
+  Stream<List<BodyMeasureRow>> watchMeasures(DateTime from) =>
+      (_db.select(_db.bodyMeasures)
+            ..where((t) => t.day.isBiggerOrEqualValue(dayKey(from)))
+            ..orderBy([(t) => OrderingTerm.asc(t.day)]))
+          .watch();
+
+  /// Stores what is given for [day]. The other measures of the day stay.
+  Future<void> saveMeasures(
+    DateTime day, {
+    double? waist,
+    double? hips,
+    double? neck,
+    double? bodyFat,
+  }) {
+    Value<double?> value(double? v) =>
+        v == null ? const Value.absent() : Value(v);
+    final row = BodyMeasuresCompanion(
+      day: Value(dayKey(day)),
+      waist: value(waist),
+      hips: value(hips),
+      neck: value(neck),
+      bodyFat: value(bodyFat),
+      updatedAt: Value(DateTime.now()),
+    );
+    return _db
+        .into(_db.bodyMeasures)
+        .insert(row, onConflict: DoUpdate((_) => row));
+  }
+}
+
+/// Every goal so far, and the days with training.
+class GoalBook {
+  const GoalBook(this.goals, {this.trained = const {}, this.weekdays = 0});
+
+  /// The oldest first.
+  final List<GoalRow> goals;
+
+  /// Days with at least one set, by [dayKey].
+  final Set<String> trained;
+
+  /// The days of the plan that is followed, Monday is bit 0.
+  final int weekdays;
+
+  /// The goal in force on [day]. A day before the first goal is compared with
+  /// the newest one. Days that are over count as training days only when
+  /// something was logged. Today and later the plan decides too.
+  GoalRow? on(DateTime day, {DateTime? now}) {
+    final key = dayKey(day);
+    final g =
+        goals.where((g) => g.startDay.compareTo(key) <= 0).lastOrNull ??
+        goals.lastOrNull;
+    final n = g?.trainingDays;
+    if (g == null || n == null) return g;
+    final over = key.compareTo(dayKey(now ?? DateTime.now())) < 0;
+    final planned = weekdays & (1 << (day.weekday - 1)) != 0;
+    final d = Goal(kcal: g.kcal, protein: g.protein, carbs: g.carbs, fat: g.fat)
+        .forDay(
+          trainingDays: n,
+          training: trained.contains(key) || (!over && planned),
+        );
+    return g.copyWith(kcal: d.kcal, carbs: d.carbs);
+  }
 }

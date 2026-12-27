@@ -647,32 +647,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get activitySedentary => 'ᱡᱟᱹᱥᱛᱤ ᱚᱠᱛᱚ ᱫᱩᱲᱩᱵ ᱛᱮ';
 
   @override
-  String get activityLight => 'ᱦᱟᱯᱛᱟ ᱨᱮ 1 ᱠᱷᱚᱱ 3 ᱢᱟᱦᱟᱸ ᱨᱟᱣᱟᱞ ᱠᱚᱥᱨᱚᱛ';
-
-  @override
-  String get activityModerate => 'ᱦᱟᱯᱛᱟ ᱨᱮ 3 ᱠᱷᱚᱱ 5 ᱢᱟᱦᱟᱸ ᱠᱚᱥᱨᱚᱛ';
-
-  @override
-  String get activityActive => 'ᱦᱟᱯᱛᱟ ᱨᱮ 6 ᱠᱷᱚᱱ 7 ᱢᱟᱦᱟᱸ ᱠᱚᱥᱨᱚᱛ';
-
-  @override
-  String get activityVeryActive => 'ᱠᱷᱟᱴᱟᱣ ᱠᱟᱹᱢᱤ ᱥᱮ ᱠᱮᱴᱮᱡ ᱠᱚᱥᱨᱚᱛ';
-
-  @override
   String get pace => 'ᱪᱮᱫ ᱥᱟᱱᱟᱧ ᱠᱟᱱᱟ';
-
-  @override
-  String get paceMaintain => 'ᱚᱡᱚᱱ ᱥᱚᱢᱟᱱ ᱫᱚᱦᱚ';
-
-  @override
-  String paceLose(String kg) {
-    return 'ᱦᱟᱯᱛᱟ ᱨᱮ $kg kg ᱠᱚᱢ';
-  }
-
-  @override
-  String paceGain(String kg) {
-    return 'ᱦᱟᱯᱛᱟ ᱨᱮ $kg kg ᱵᱟᱹᱲᱛᱤ';
-  }
 
   @override
   String get goalAdultsOnly =>
@@ -3230,4 +3205,852 @@ class AppLocalizationsSat extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get changeAmount => 'ᱯᱚᱨᱤᱢᱟᱬ ᱵᱚᱫᱚᱞ ᱢᱮ';
+
+  @override
+  String get activityWalks => 'ᱛᱷᱚᱲᱟ ᱛᱟᱲᱟᱢ ᱥᱮ ᱨᱟᱣᱟᱞ ᱮᱱᱮᱡ';
+
+  @override
+  String get activityFeet => 'ᱟᱹᱰᱤ ᱚᱠᱛᱚ ᱛᱮᱝᱜᱚ ᱥᱮ ᱛᱟᱲᱟᱢ, ᱥᱮ ᱡᱟᱹᱥᱛᱤ ᱢᱟᱦᱟᱸ ᱮᱱᱮᱡ';
+
+  @override
+  String get activityJob => 'ᱠᱷᱟᱴᱟᱣ ᱠᱟᱹᱢᱤ ᱥᱮ ᱠᱮᱴᱮᱡ ᱮᱱᱮᱡ';
+
+  @override
+  String get activityHardest => 'ᱠᱷᱟᱴᱟᱣ ᱠᱟᱹᱢᱤ ᱟᱨ ᱠᱮᱴᱮᱡ ᱮᱱᱮᱡ';
+
+  @override
+  String get activityNote =>
+      'ᱱᱚᱸᱰᱮ ᱣᱮᱴ ᱴᱨᱮᱱᱤᱝ ᱟᱞᱚᱢ ᱞᱮᱠᱷᱟᱭᱟ᱾ ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱠᱩᱠᱞᱤ ᱛᱟᱭᱚᱢ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
+
+  @override
+  String get weightTraining => 'ᱣᱮᱴ ᱴᱨᱮᱱᱤᱝ';
+
+  @override
+  String get trainingAge => 'ᱛᱤᱱᱟᱹᱜ ᱫᱤᱱ ᱠᱷᱚᱱ ᱤᱧ ᱴᱨᱮᱱᱤᱝ ᱮᱫᱟ';
+
+  @override
+  String get trainingUnder2 => '2 ᱥᱮᱨᱢᱟ ᱠᱷᱚᱱ ᱠᱚᱢ';
+
+  @override
+  String get training2to5 => '2 ᱠᱷᱚᱱ 5 ᱥᱮᱨᱢᱟ';
+
+  @override
+  String get trainingOver5 => '5 ᱥᱮᱨᱢᱟ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ';
+
+  @override
+  String get aimLoseFat => 'ᱤᱛᱤᱞ ᱠᱚᱢ';
+
+  @override
+  String get aimBoth => 'ᱵᱟᱱᱟᱨ';
+
+  @override
+  String get aimMuscle => 'ᱢᱟᱥᱚᱞ ᱦᱟᱨᱟ';
+
+  @override
+  String get aimBothNote =>
+      'ᱚᱡᱚᱱ ᱥᱚᱢᱟᱱ ᱛᱟᱦᱮᱱᱟ, ᱤᱛᱤᱞ ᱠᱚᱢᱚᱜᱼᱟ ᱟᱨ ᱢᱟᱥᱚᱞ ᱦᱟᱨᱟᱜᱼᱟ᱾ ᱱᱟᱶᱟ ᱮᱦᱚᱵ ᱮᱫ ᱦᱚᱲ ᱟᱨ ᱦᱚᱲᱢᱚ ᱨᱮ ᱵᱟᱹᱲᱛᱤ ᱤᱛᱤᱞ ᱢᱮᱱᱟᱜ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱵᱮᱥ ᱠᱟᱹᱢᱤᱭᱟ᱾';
+
+  @override
+  String get paceGentle => 'ᱵᱟᱹᱭ ᱵᱟᱹᱭ';
+
+  @override
+  String get paceSteady => 'ᱛᱟᱞᱟ';
+
+  @override
+  String get paceFast => 'ᱞᱚᱜᱚᱱ';
+
+  @override
+  String loseAbout(String kg, String percent) {
+    return 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱱᱫᱟᱡᱽ $kg kg ᱠᱚᱢ᱾ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢᱟᱜ ᱟᱱᱫᱟᱡᱽ ᱠᱷᱚᱨᱚᱪ ᱠᱷᱚᱱ $percent% ᱠᱚᱢ᱾';
+  }
+
+  @override
+  String gainAbout(String kg, String percent) {
+    return 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱱᱫᱟᱡᱽ $kg kg ᱵᱟᱹᱲᱛᱤ᱾ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢᱟᱜ ᱟᱱᱫᱟᱡᱽ ᱠᱷᱚᱨᱚᱪ ᱠᱷᱚᱱ $percent% ᱵᱟᱹᱲᱛᱤ᱾';
+  }
+
+  @override
+  String get gainFastNote =>
+      'ᱢᱤᱫᱴᱟᱝ ᱦᱩᱰᱤᱧ ᱜᱚᱵᱮᱥᱚᱱᱟ ᱞᱮᱠᱟᱛᱮ, ᱞᱚᱜᱚᱱ ᱚᱡᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱞᱮᱠᱷᱟᱱ ᱡᱟᱹᱥᱛᱤ ᱫᱚ ᱤᱛᱤᱞ ᱜᱮ ᱵᱟᱹᱲᱛᱤ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱟᱭᱢᱟ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱹᱭ ᱵᱟᱹᱭ ᱛᱮ ᱜᱮ ᱟᱸᱴᱟᱣᱚᱜᱼᱟ᱾';
+
+  @override
+  String get bodyFat => 'ᱦᱚᱲᱢᱚ ᱨᱮᱱᱟᱜ ᱤᱛᱤᱞ';
+
+  @override
+  String bodyFatEstimated(String percent) {
+    return 'ᱟᱱᱫᱟᱡᱽ $percent%, ᱮᱯ ᱨᱮᱱᱟᱜ ᱦᱤᱥᱟᱹᱵ ᱛᱮ';
+  }
+
+  @override
+  String bodyFatTape(String percent) {
+    return 'ᱟᱱᱫᱟᱡᱽ $percent%, ᱱᱟᱯ ᱯᱷᱤᱛᱟᱹ ᱛᱮ';
+  }
+
+  @override
+  String bodyFatOwn(String percent) {
+    return '$percent%, ᱟᱢᱟᱜ ᱮᱞ';
+  }
+
+  @override
+  String bodyFatDrawn(String percent) {
+    return 'ᱟᱱᱫᱟᱡᱽ $percent%, ᱪᱷᱚᱵᱤ ᱠᱷᱚᱱ';
+  }
+
+  @override
+  String get fromEstimate => 'ᱟᱱᱫᱟᱡᱽ';
+
+  @override
+  String get fromTape => 'ᱱᱟᱯ ᱯᱷᱤᱛᱟᱹ';
+
+  @override
+  String get fromDrawing => 'ᱪᱷᱚᱵᱤ';
+
+  @override
+  String get bodyFatWhy =>
+      'ᱯᱨᱚᱴᱤᱱ ᱦᱤᱥᱟᱹᱵ ᱞᱟᱹᱜᱤᱫ ᱴᱟᱨᱜᱮᱴ ᱫᱚ ᱤᱛᱤᱞ ᱵᱟᱹᱜᱤ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱚᱡᱚᱱ ᱵᱮᱵᱷᱟᱨᱟᱭ᱾';
+
+  @override
+  String get bodyFatEstimateNote =>
+      'ᱟᱢᱟᱜ ᱩᱥᱩᱞ, ᱚᱡᱚᱱ, ᱩᱢᱮᱨ ᱟᱨ ᱢᱟᱹᱭᱡᱤᱩ/ᱦᱮᱨᱮᱞ ᱠᱷᱚᱱ ᱦᱤᱥᱟᱹᱵ ᱟᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱯᱷᱚᱨᱢᱩᱞᱟ ᱫᱚ ᱤᱣᱩᱨᱚᱯ ᱨᱮᱱ ᱦᱚᱲ ᱠᱚᱣᱟᱜ ᱰᱟᱴᱟ ᱛᱮ ᱛᱮᱭᱟᱨ ᱟᱠᱟᱱᱟ, ᱟᱨ ᱵᱷᱟᱨᱚᱛ ᱨᱮᱱ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱟᱭᱢᱟ ᱫᱷᱟᱣ ᱟᱹᱰᱤ ᱠᱚᱢ ᱩᱫᱩᱜᱟᱭ᱾ ᱱᱟᱯ ᱯᱷᱤᱛᱟᱹ ᱟᱨᱦᱚᱸ ᱵᱮᱥ ᱜᱮᱭᱟ᱾';
+
+  @override
+  String get tapeHelp =>
+      'ᱦᱚᱴᱚᱜ: ᱦᱚᱴᱚᱜ ᱨᱮ ᱨᱟᱠᱟᱵ ᱟᱠᱟᱱ ᱡᱟᱭᱜᱟ (ᱵᱷᱚᱭᱮᱥ ᱵᱚᱠᱥ) ᱨᱮᱱᱟᱜ ᱴᱷᱤᱠ ᱞᱟᱛᱟᱨ ᱨᱮ᱾ ᱰᱟᱸᱰᱟ: ᱦᱮᱨᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱵᱩᱠᱟᱹ ᱨᱮ, ᱢᱟᱹᱭᱡᱤᱩ ᱞᱟᱹᱜᱤᱫ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱱᱟᱱᱦᱟ ᱡᱟᱭᱜᱟ ᱨᱮ᱾ ᱦᱤᱯ: ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱚᱥᱟᱨ ᱡᱟᱭᱜᱟ ᱨᱮ᱾ ᱯᱷᱤᱛᱟᱹ ᱦᱚᱲᱢᱚ ᱨᱮ ᱥᱚᱢᱟᱱ ᱫᱚᱦᱚᱭ ᱢᱮ, ᱢᱮᱱᱠᱷᱟᱱ ᱠᱮᱴᱮᱡ ᱟᱞᱚᱢ ᱚᱨᱟ᱾';
+
+  @override
+  String get tapeWrong =>
+      'ᱱᱚᱣᱟ ᱮᱞ ᱠᱚ ᱵᱟᱝ ᱢᱤᱞᱟᱹᱣᱚᱜ ᱠᱟᱱᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱨᱦᱚᱸ ᱢᱤᱫ ᱫᱷᱟᱣ ᱱᱟᱯ ᱢᱮ᱾';
+
+  @override
+  String get bodyFatOwnNote =>
+      'ᱥᱠᱮᱱ ᱥᱮ ᱚᱡᱚᱱ ᱢᱮᱥᱤᱱ ᱠᱷᱚᱱ᱾ ᱚᱲᱟᱜ ᱨᱮᱱᱟᱜ ᱢᱮᱥᱤᱱ ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱯᱟᱨᱥᱮᱱᱴ ᱯᱚᱭᱮᱱᱴ ᱵᱷᱩᱞ ᱩᱫᱩᱜ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
+
+  @override
+  String get drawingNote =>
+      'ᱚᱠᱟ ᱫᱚ ᱟᱢ ᱥᱟᱶ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱢᱤᱞᱟᱹᱣᱚᱜᱼᱟ, ᱚᱱᱟ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱥᱩᱢᱩᱝ ᱢᱤᱫᱴᱟᱝ ᱟᱞᱜᱟ ᱟᱱᱫᱟᱡᱽ ᱠᱟᱱᱟ᱾';
+
+  @override
+  String bodyDrawing(String percent) {
+    return 'ᱟᱱᱫᱟᱡᱽ $percent% ᱤᱛᱤᱞ ᱢᱮᱱᱟᱜ ᱦᱚᱲᱢᱚ ᱨᱮᱱᱟᱜ ᱪᱷᱚᱵᱤ';
+  }
+
+  @override
+  String useBodyFat(String percent) {
+    return '$percent% ᱵᱮᱵᱷᱟᱨ ᱢᱮ';
+  }
+
+  @override
+  String get waist => 'ᱰᱟᱸᱰᱟ';
+
+  @override
+  String get neck => 'ᱦᱚᱴᱚᱜ';
+
+  @override
+  String get hips => 'ᱦᱤᱯ';
+
+  @override
+  String get unitPercent => 'ᱯᱟᱨᱥᱮᱱᱴ';
+
+  @override
+  String get editMacros => 'ᱯᱨᱚᱴᱤᱱ, ᱠᱟᱨᱵ, ᱤᱛᱤᱞ';
+
+  @override
+  String macroPart(String percent, String grams) {
+    return 'ᱠᱮᱞᱚᱨᱤ ᱨᱮᱱᱟᱜ $percent%\nᱢᱤᱫ kg ᱨᱮ $grams g';
+  }
+
+  @override
+  String macroPartShort(String percent) {
+    return 'ᱠᱮᱞᱚᱨᱤ ᱨᱮᱱᱟᱜ $percent%';
+  }
+
+  @override
+  String energyStays(String kcal) {
+    return 'ᱢᱟᱦᱟᱸ ᱨᱮᱱᱟᱜ ᱴᱟᱨᱜᱮᱴ $kcal kcal ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾ ᱢᱤᱫᱴᱟᱝ ᱯᱚᱨᱤᱢᱟᱬ ᱵᱚᱫᱚᱞ ᱞᱮᱠᱷᱟᱱ, ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱮᱴᱟᱜ ᱢᱤᱫᱴᱟᱝ ᱠᱚᱢ ᱥᱮ ᱵᱟᱹᱲᱛᱤᱜᱼᱟ᱾';
+  }
+
+  @override
+  String get backToSuggested => 'ᱥᱟᱞᱦᱟ ᱯᱚᱨᱤᱢᱟᱬ ᱟᱨᱦᱚᱸ ᱫᱚᱦᱚᱭ ᱢᱮ';
+
+  @override
+  String get noteProteinLow =>
+      'ᱡᱟᱹᱥᱛᱤ ᱦᱟᱨᱟ ᱟᱠᱟᱱ ᱦᱚᱲ ᱛᱤᱱᱟᱹᱜ ᱯᱨᱚᱴᱤᱱ ᱞᱟᱹᱠᱛᱤᱭᱟ, ᱱᱚᱣᱟ ᱫᱚ ᱚᱱᱟ ᱠᱷᱚᱱ ᱠᱚᱢ ᱜᱮᱭᱟ᱾';
+
+  @override
+  String get noteProteinHigh =>
+      'ᱡᱟᱹᱥᱛᱤ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱯᱨᱚᱴᱤᱱ ᱛᱮ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱹᱲᱛᱤ ᱯᱷᱟᱭᱫᱟ ᱵᱟᱝ ᱧᱟᱢᱚᱜᱼᱟ᱾';
+
+  @override
+  String get noteFatLow =>
+      'ᱤᱛᱤᱞ ᱠᱷᱚᱱ ᱧᱟᱢᱚᱜ ᱠᱮᱞᱚᱨᱤ 20% ᱠᱷᱚᱱ ᱠᱚᱢ ᱠᱷᱟᱱ, ᱦᱚᱲᱢᱚ ᱨᱮ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱤᱛᱤᱞ ᱟᱨ ᱵᱷᱤᱴᱟᱢᱤᱱ ᱠᱚᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
+
+  @override
+  String get noteFatHigh =>
+      'ᱱᱩᱱᱟᱹᱜ ᱤᱛᱤᱞ ᱠᱷᱟᱱ ᱠᱟᱨᱵ ᱞᱟᱹᱜᱤᱫ ᱠᱚᱢ ᱡᱟᱭᱜᱟ ᱥᱟᱨᱮᱡᱚᱜᱼᱟ᱾ ᱴᱨᱮᱱᱤᱝ ᱟᱨ ᱫᱤᱱᱟᱹᱢ ᱡᱤᱭᱚᱱ ᱫᱚ ᱠᱟᱨᱵ ᱛᱮ ᱪᱟᱞᱟᱜᱼᱟ᱾';
+
+  @override
+  String get goalTapMacro => 'ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱯᱚᱨᱤᱢᱟᱬ ᱚᱛᱟᱭ ᱢᱮ᱾';
+
+  @override
+  String get goalLifterProtein =>
+      'ᱟᱢ ᱣᱮᱴ ᱴᱨᱮᱱᱤᱝ ᱮᱢ ᱠᱟᱹᱢᱤᱭᱟ, ᱚᱱᱟᱛᱮ ᱯᱨᱚᱴᱤᱱ ᱵᱟᱹᱲᱛᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱯᱚᱨᱤᱢᱟᱬ ᱚᱛᱟᱭ ᱢᱮ᱾';
+
+  @override
+  String get goalOwnMacros =>
+      'ᱱᱚᱣᱟ ᱯᱚᱨᱤᱢᱟᱬ ᱠᱚ ᱟᱢ ᱮᱢ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱫᱟ᱾ ᱟᱨᱦᱚᱸ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱚᱛᱟᱭ ᱢᱮ᱾';
+
+  @override
+  String get goalAskDoctor =>
+      'ᱠᱤᱰᱱᱤ ᱨᱮᱱᱟᱜ ᱨᱚᱜ ᱥᱮ ᱰᱟᱭᱟᱵᱮᱴᱤᱥ ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ, ᱵᱟᱹᱲᱛᱤ ᱯᱨᱚᱴᱤᱱ ᱡᱚᱢ ᱥᱮ ᱠᱟᱨᱵ ᱵᱚᱫᱚᱞ ᱢᱟᱲᱟᱝ ᱰᱟᱠᱴᱚᱨ ᱠᱩᱞᱤᱭᱮ ᱢᱮ᱾';
+
+  @override
+  String get warnLean =>
+      'ᱟᱢᱟᱜ ᱦᱚᱲᱢᱚ ᱨᱮ ᱱᱤᱛᱚᱜ ᱜᱮ ᱤᱛᱤᱞ ᱠᱚᱢ ᱜᱮᱭᱟ᱾ ᱟᱨᱦᱚᱸ ᱠᱚᱢ ᱞᱮᱠᱷᱟᱱ ᱟᱢᱟᱜ ᱢᱟᱥᱚᱞ ᱠᱚᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱟᱨ ᱦᱚᱲᱢᱚ ᱵᱟᱹᱲᱤᱡ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
+
+  @override
+  String get moreCarbs => 'ᱴᱨᱮᱱᱤᱝ ᱢᱟᱦᱟᱸ ᱨᱮ ᱵᱟᱹᱲᱛᱤ ᱠᱟᱨᱵ';
+
+  @override
+  String moreCarbsNote(String training, String rest) {
+    return 'ᱴᱨᱮᱱᱤᱝ ᱢᱟᱦᱟᱸ ᱨᱮ $training kcal, ᱮᱴᱟᱜ ᱢᱟᱦᱟᱸ ᱨᱮ $rest kcal';
+  }
+
+  @override
+  String get trainingDaysName => 'ᱴᱨᱮᱱᱤᱝ ᱢᱟᱦᱟᱸ';
+
+  @override
+  String get unitAWeek => 'ᱦᱟᱯᱛᱟ ᱨᱮ';
+
+  @override
+  String get workout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ';
+
+  @override
+  String workoutGoOn(String name) {
+    return 'ᱪᱟᱞᱟᱣ ᱢᱮ: $name';
+  }
+
+  @override
+  String workoutToday(String name) {
+    return 'ᱛᱮᱦᱮᱧ: $name';
+  }
+
+  @override
+  String setsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ᱥᱮᱴ',
+      one: '$n ᱥᱮᱴ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesShort(String n) {
+    return '$n ᱢᱤᱱᱤᱴ';
+  }
+
+  @override
+  String get workoutRunning => 'ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ';
+
+  @override
+  String get startWorkout => 'ᱮᱦᱚᱵ ᱢᱮ';
+
+  @override
+  String get continueWorkout => 'ᱪᱟᱞᱟᱣ ᱢᱮ';
+
+  @override
+  String get finishWorkout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱪᱟᱵᱟᱭ ᱢᱮ';
+
+  @override
+  String get repeatLast => 'ᱢᱟᱲᱟᱝ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱟᱨᱦᱚᱸ ᱠᱟᱹᱢᱤ ᱢᱮ';
+
+  @override
+  String get emptyWorkout => 'ᱠᱷᱟᱹᱞᱤ ᱣᱟᱨᱠᱟᱣᱩᱴ';
+
+  @override
+  String get emptyWorkoutNote => 'ᱪᱟᱞᱟᱜ ᱡᱚᱠᱷᱮᱡ ᱠᱚᱥᱨᱚᱛ ᱵᱟᱪᱷᱟᱣ ᱢᱮ';
+
+  @override
+  String get nextWorkout => 'ᱟᱢᱟᱜ ᱯᱞᱟᱱ ᱨᱮ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ';
+
+  @override
+  String get otherWorkouts => 'ᱥᱮ ᱮᱴᱟᱜ ᱢᱤᱫᱴᱟᱝ';
+
+  @override
+  String get plans => 'ᱯᱞᱟᱱ ᱠᱚ';
+
+  @override
+  String get plansNote =>
+      'ᱯᱞᱟᱱ ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱚᱛᱟᱭ ᱢᱮ᱾ ᱡᱚᱛᱚ ᱯᱞᱟᱱ ᱟᱢ ᱵᱚᱫᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
+
+  @override
+  String get planFullBody => 'ᱯᱩᱨᱟᱹ ᱦᱚᱲᱢᱚ';
+
+  @override
+  String get planFullBodyNote =>
+      'ᱦᱟᱯᱛᱟ ᱨᱮ 3 ᱢᱟᱦᱟᱸ, ᱡᱤᱢ ᱨᱮ᱾ ᱱᱟᱶᱟ ᱮᱦᱚᱵ ᱮᱫ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱵᱮᱥ ᱮᱦᱚᱵ᱾';
+
+  @override
+  String get planUpperLower => 'ᱪᱮᱛᱟᱱ ᱟᱨ ᱞᱟᱛᱟᱨ ᱦᱚᱲᱢᱚ';
+
+  @override
+  String get planUpperLowerNote =>
+      'ᱦᱟᱯᱛᱟ ᱨᱮ 4 ᱢᱟᱦᱟᱸ, ᱡᱤᱢ ᱨᱮ᱾ ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱪᱟᱸᱫᱚ ᱴᱨᱮᱱᱤᱝ ᱟᱠᱟᱫ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ᱾';
+
+  @override
+  String get planPushPull => 'ᱯᱩᱥ, ᱯᱩᱞ, ᱡᱟᱝᱜᱟ';
+
+  @override
+  String get planPushPullNote =>
+      'ᱦᱟᱯᱛᱟ ᱨᱮ 6 ᱢᱟᱦᱟᱸ, ᱡᱤᱢ ᱨᱮ᱾ ᱴᱨᱮᱱᱤᱝ ᱨᱮᱱᱟᱜ ᱵᱟᱰᱟᱭ ᱟᱨ ᱚᱠᱛᱚ ᱢᱮᱱᱟᱜ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ᱾';
+
+  @override
+  String get planHome => 'ᱚᱲᱟᱜ ᱨᱮ';
+
+  @override
+  String get planHomeNote =>
+      'ᱦᱟᱯᱛᱟ ᱨᱮ 3 ᱢᱟᱦᱟᱸ᱾ ᱟᱢᱟᱜ ᱱᱤᱡᱚᱨ ᱦᱚᱲᱢᱚ, ᱢᱤᱫᱴᱟᱝ ᱵᱮᱠᱯᱮᱠ ᱟᱨ ᱢᱤᱫᱴᱟᱝ ᱪᱮᱭᱟᱨ ᱛᱮ᱾';
+
+  @override
+  String get ownPlan => 'ᱤᱧᱟᱜ ᱱᱤᱡᱚᱨ ᱯᱞᱟᱱ';
+
+  @override
+  String get ownPlanNote => 'ᱡᱚᱛᱚ ᱠᱚᱥᱨᱚᱛ ᱟᱢ ᱜᱮ ᱵᱟᱪᱷᱟᱣ ᱢᱮ';
+
+  @override
+  String get sessionUpper => 'ᱪᱮᱛᱟᱱ ᱦᱚᱲᱢᱚ';
+
+  @override
+  String get sessionLower => 'ᱞᱟᱛᱟᱨ ᱦᱚᱲᱢᱚ';
+
+  @override
+  String get sessionPush => 'ᱯᱩᱥ';
+
+  @override
+  String get sessionPull => 'ᱯᱩᱞ';
+
+  @override
+  String get sessionLegs => 'ᱡᱟᱝᱜᱟ';
+
+  @override
+  String planFollowed(String name) {
+    return 'ᱱᱤᱛᱚᱜ ᱟᱢ ᱱᱚᱣᱟ ᱯᱞᱟᱱ ᱮᱢ ᱵᱮᱵᱷᱟᱨ ᱮᱫᱟ: $name';
+  }
+
+  @override
+  String get planStop => 'ᱯᱞᱟᱱ ᱵᱮᱵᱷᱟᱨ ᱵᱚᱸᱫᱚᱭ ᱢᱮ';
+
+  @override
+  String get planStopped => 'ᱱᱤᱛᱚᱜ ᱟᱢ ᱪᱮᱫ ᱯᱞᱟᱱ ᱦᱚᱸ ᱵᱟᱢ ᱵᱮᱵᱷᱟᱨ ᱮᱫᱟ';
+
+  @override
+  String get planDeleted => 'ᱯᱞᱟᱱ ᱢᱮᱴᱟᱣ ᱮᱱᱟ';
+
+  @override
+  String get deletePlan => 'ᱯᱞᱟᱱ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get copyPlan => 'ᱯᱞᱟᱱ ᱠᱚᱯᱤᱭ ᱢᱮ';
+
+  @override
+  String copyName(String name) {
+    return '$name (ᱠᱚᱯᱤ)';
+  }
+
+  @override
+  String editPlan(String name) {
+    return '$name ᱵᱚᱫᱚᱞ ᱢᱮ';
+  }
+
+  @override
+  String get planName => 'ᱧᱩᱛᱩᱢ';
+
+  @override
+  String get workoutName => 'ᱧᱩᱛᱩᱢ';
+
+  @override
+  String get addWorkout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get removeWorkout => 'ᱱᱚᱣᱟ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱚᱪᱚᱜ ᱢᱮ';
+
+  @override
+  String get workoutRemoved => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱚᱪᱚᱜ ᱮᱱᱟ';
+
+  @override
+  String get addExercise => 'ᱠᱚᱥᱨᱚᱛ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get exercises => 'ᱠᱚᱥᱨᱚᱛ ᱠᱚ';
+
+  @override
+  String get searchExercise => 'ᱠᱚᱥᱨᱚᱛ ᱯᱟᱱᱛᱮᱭ ᱢᱮ';
+
+  @override
+  String get noEquipment => 'ᱵᱮᱜᱚᱨ ᱥᱟᱢᱟᱱ';
+
+  @override
+  String ownExercise(String name) {
+    return '“$name” ᱥᱮᱞᱮᱫ ᱢᱮ';
+  }
+
+  @override
+  String get ownExerciseNote => 'ᱟᱢᱟᱜ ᱱᱤᱡᱚᱨ ᱠᱚᱥᱨᱚᱛ ᱞᱮᱠᱟᱛᱮ';
+
+  @override
+  String get ownExerciseMuscle => 'ᱱᱚᱣᱟ ᱫᱚ ᱚᱠᱟ ᱢᱟᱥᱚᱞ ᱞᱟᱹᱜᱤᱫ?';
+
+  @override
+  String get ownExerciseKind => 'ᱟᱢ ᱪᱮᱫ ᱮᱢ ᱚᱞᱟ?';
+
+  @override
+  String get kindLoad => 'ᱚᱡᱚᱱ';
+
+  @override
+  String get kindBody => 'ᱛᱤᱱᱟᱹᱜ ᱫᱷᱟᱣ';
+
+  @override
+  String get kindHold => 'ᱥᱮᱠᱮᱱᱰ';
+
+  @override
+  String get kindCardio => 'ᱢᱤᱱᱤᱴ';
+
+  @override
+  String get muscleChest => 'ᱠᱚᱲᱟᱢ';
+
+  @override
+  String get muscleBack => 'ᱫᱮᱭᱟ';
+
+  @override
+  String get muscleShoulders => 'ᱛᱟᱨᱮᱱ';
+
+  @override
+  String get muscleBiceps => 'ᱵᱟᱭᱥᱮᱯᱥ';
+
+  @override
+  String get muscleTriceps => 'ᱴᱨᱟᱭᱥᱮᱯᱥ';
+
+  @override
+  String get muscleQuads => 'ᱵᱩᱞᱩ ᱞᱟᱦᱟ ᱥᱮᱡ';
+
+  @override
+  String get muscleHamstrings => 'ᱵᱩᱞᱩ ᱛᱟᱭᱚᱢ ᱥᱮᱡ';
+
+  @override
+  String get muscleGlutes => 'ᱦᱤᱯ';
+
+  @override
+  String get muscleCalves => 'ᱡᱟᱝᱜᱟ ᱛᱟᱭᱚᱢ ᱥᱮᱡ';
+
+  @override
+  String get muscleCore => 'ᱞᱟᱡ-ᱰᱟᱸᱰᱟ';
+
+  @override
+  String get muscleCardio => 'ᱠᱟᱨᱰᱤᱭᱳ';
+
+  @override
+  String muscleAlso(String main, String others) {
+    return '$main, ᱜᱚᱲᱚ ᱮᱢᱚᱜ: $others';
+  }
+
+  @override
+  String repsShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ᱫᱷᱟᱣ',
+      one: '$n ᱫᱷᱟᱣ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String secondsShort(String n) {
+    return '$n ᱥᱮᱠ';
+  }
+
+  @override
+  String extraKg(String kg) {
+    return '+$kg kg';
+  }
+
+  @override
+  String get extraWeight => 'ᱵᱟᱹᱲᱛᱤ ᱚᱡᱚᱱ';
+
+  @override
+  String setNumber(String n) {
+    return 'ᱥᱮᱴ $n';
+  }
+
+  @override
+  String rangeReps(String low, String high) {
+    return '$low ᱠᱷᱚᱱ $high ᱫᱷᱟᱣ';
+  }
+
+  @override
+  String rangeSeconds(String low, String high) {
+    return '$low ᱠᱷᱚᱱ $high ᱥᱮᱠᱮᱱᱰ';
+  }
+
+  @override
+  String rangeMinutes(String low, String high) {
+    return '$low ᱠᱷᱚᱱ $high ᱢᱤᱱᱤᱴ';
+  }
+
+  @override
+  String get heavierNote =>
+      'ᱢᱟᱲᱟᱝ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱨᱮ ᱟᱢ ᱡᱚᱛᱚ ᱥᱮᱴ ᱨᱮ ᱡᱚᱛᱚ ᱫᱷᱟᱣ ᱮᱢ ᱯᱩᱨᱟᱹᱣ ᱠᱮᱫᱟ᱾ ᱛᱮᱦᱮᱧ ᱚᱡᱚᱱ ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱜᱮᱭᱟ᱾';
+
+  @override
+  String sinceLastSet(String time) {
+    return 'ᱢᱟᱲᱟᱝ ᱥᱮᱴ ᱠᱷᱚᱱ $time';
+  }
+
+  @override
+  String get addSet => 'ᱥᱮᱴ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get deleteSet => 'ᱱᱚᱣᱟ ᱥᱮᱴ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get setDeleted => 'ᱥᱮᱴ ᱢᱮᱴᱟᱣ ᱮᱱᱟ';
+
+  @override
+  String exerciseRemoved(String name) {
+    return '$name ᱚᱪᱚᱜ ᱮᱱᱟ';
+  }
+
+  @override
+  String removeExercise(String name) {
+    return '$name ᱚᱪᱚᱜ ᱢᱮ';
+  }
+
+  @override
+  String setDone(String n, String name, String amount) {
+    return '$name, ᱥᱮᱴ $n, $amount';
+  }
+
+  @override
+  String changeSet(String n, String name) {
+    return '$name, ᱥᱮᱴ $n ᱵᱚᱫᱚᱞ ᱢᱮ';
+  }
+
+  @override
+  String workoutSaved(String sets) {
+    return 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ: $sets';
+  }
+
+  @override
+  String get workoutNothing =>
+      'ᱪᱮᱫ ᱥᱮᱴ ᱦᱚᱸ ᱵᱟᱝ ᱦᱩᱭ ᱞᱮᱱᱟ, ᱚᱱᱟᱛᱮ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱞᱮᱱᱟ';
+
+  @override
+  String get workoutDeleted => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱢᱮᱴᱟᱣ ᱮᱱᱟ';
+
+  @override
+  String get deleteWorkout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get workoutNotInGoal =>
+      'ᱴᱨᱮᱱᱤᱝ ᱨᱮ ᱠᱷᱚᱨᱚᱪ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢ ᱡᱚᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱡᱚᱢᱟᱜ ᱨᱮ ᱵᱟᱝ ᱥᱮᱞᱮᱫᱚᱜᱼᱟ᱾ ᱟᱢᱟᱜ ᱫᱤᱱᱟᱹᱢ ᱴᱟᱨᱜᱮᱴ ᱨᱮ ᱟᱢᱟᱜ ᱴᱨᱮᱱᱤᱝ ᱢᱟᱦᱟᱸ ᱞᱟᱹᱜᱤᱫ ᱡᱟᱭᱜᱟ ᱢᱮᱱᱟᱜ ᱜᱮᱭᱟ᱾';
+
+  @override
+  String get workoutCare =>
+      'ᱡᱟᱦᱟᱱ ᱡᱟᱭᱜᱟ ᱦᱟᱥᱩ ᱞᱮᱠᱷᱟᱱ ᱵᱚᱸᱫᱚᱭ ᱢᱮ᱾ ᱨᱩᱣᱟᱹ ᱦᱟᱥᱩ ᱥᱮ ᱜᱷᱟᱣ ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ, ᱥᱮ ᱟᱢᱟᱜ ᱞᱟᱡ ᱨᱮ ᱜᱤᱫᱽᱨᱟᱹ ᱢᱮᱱᱟᱭ ᱠᱷᱟᱱ, ᱮᱦᱚᱵ ᱢᱟᱲᱟᱝ ᱰᱟᱠᱴᱚᱨ ᱠᱩᱞᱤᱭᱮ ᱢᱮ᱾';
+
+  @override
+  String get workoutNoExercises => 'ᱯᱩᱭᱞᱩ ᱠᱚᱥᱨᱚᱛ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get sets => 'ᱥᱮᱴ';
+
+  @override
+  String get least => 'ᱠᱷᱚᱱ';
+
+  @override
+  String get most => 'ᱦᱟᱹᱵᱤᱡ';
+
+  @override
+  String get workoutFailed => 'ᱟᱢᱟᱜ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱠᱚ ᱵᱟᱝ ᱡᱷᱤᱡ ᱞᱮᱱᱟ᱾';
+
+  @override
+  String get workoutGone => 'ᱱᱤᱛᱚᱜ ᱱᱚᱣᱟ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
+
+  @override
+  String aDay(String day, String note) {
+    return '$day, $note';
+  }
+
+  @override
+  String get trainingTitle => 'ᱴᱨᱮᱱᱤᱝ';
+
+  @override
+  String trainingCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ᱣᱟᱨᱠᱟᱣᱩᱴ',
+      one: '$n ᱣᱟᱨᱠᱟᱣᱩᱴ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setsPerWeek => 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱢᱤᱢᱤᱫ ᱢᱟᱥᱚᱞ ᱨᱮᱱᱟᱜ ᱥᱮᱴ';
+
+  @override
+  String setsRangeNote(String low, String high) {
+    return 'ᱵᱟᱨᱭᱟ ᱜᱟᱨ ᱫᱚ $low ᱠᱷᱚᱱ $high ᱥᱮᱴ ᱩᱫᱩᱜᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱵᱮᱥ ᱯᱚᱨᱤᱢᱟᱬ ᱠᱟᱱᱟ᱾ ᱚᱠᱟ ᱢᱟᱥᱚᱞ ᱥᱩᱢᱩᱝ ᱜᱚᱲᱚ ᱮᱢᱟ, ᱚᱱᱟ ᱫᱚ ᱟᱫᱷᱟ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾';
+  }
+
+  @override
+  String muscleSets(String muscle, String sets) {
+    return '$muscle: ᱦᱟᱯᱛᱟ ᱨᱮ $sets ᱥᱮᱴ';
+  }
+
+  @override
+  String get progress => 'ᱞᱟᱦᱟᱱᱛᱤ';
+
+  @override
+  String get progressLoad =>
+      'ᱢᱤᱫ ᱫᱷᱟᱣ ᱨᱟᱠᱟᱵ ᱫᱟᱲᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱚᱡᱚᱱ, ᱟᱱᱫᱟᱡᱽ, kg ᱛᱮ';
+
+  @override
+  String get progressReps => 'ᱢᱤᱫ ᱥᱮᱴ ᱨᱮ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱫᱷᱟᱣ';
+
+  @override
+  String get progressSeconds => 'ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱥᱮᱴ, ᱥᱮᱠᱮᱱᱰ ᱛᱮ';
+
+  @override
+  String get progressMinutes => 'ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱣᱟᱨᱠᱟᱣᱩᱴ, ᱢᱤᱱᱤᱴ ᱛᱮ';
+
+  @override
+  String get progressSoon =>
+      'ᱱᱚᱣᱟ ᱠᱚᱥᱨᱚᱛ ᱥᱟᱶ ᱫᱚᱥᱟᱨ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱛᱟᱭᱚᱢ ᱜᱟᱨ ᱮᱦᱚᱵᱚᱜᱼᱟ᱾';
+
+  @override
+  String get chooseExercise => 'ᱠᱚᱥᱨᱚᱛ';
+
+  @override
+  String progressWords(String n, String low, String high) {
+    return '$n ᱣᱟᱨᱠᱟᱣᱩᱴ, $low ᱠᱷᱚᱱ $high ᱦᱟᱹᱵᱤᱡ';
+  }
+
+  @override
+  String get weightMissing => 'ᱚᱡᱚᱱ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get checkIn => 'ᱴᱟᱨᱜᱮᱴ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ';
+
+  @override
+  String checkInFrom(String day) {
+    return 'ᱟᱢᱟᱜ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ: $day᱾';
+  }
+
+  @override
+  String checkInNeeds(String days, String first, String second) {
+    return 'ᱡᱚᱛᱚ ᱵᱟᱨ ᱦᱟᱯᱛᱟ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ CaloLens ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ, ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱠᱟᱹᱢᱤ ᱮᱫᱟ ᱥᱮ ᱵᱟᱝ᱾ ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱪᱟᱵᱟ ᱟᱠᱟᱱ 14 ᱢᱟᱦᱟᱸ ᱨᱮ 10 ᱢᱟᱦᱟᱸ ᱨᱮᱱᱟᱜ ᱡᱚᱢ ᱧᱩ (ᱱᱤᱛᱚᱜ $days) ᱟᱨ ᱡᱚᱛᱚ ᱦᱟᱯᱛᱟ ᱨᱮ 4 ᱥᱮᱛᱟᱜ ᱨᱮᱱᱟᱜ ᱚᱡᱚᱱ (ᱱᱤᱛᱚᱜ $first ᱟᱨ $second) ᱞᱟᱹᱠᱛᱤᱭᱟ᱾';
+  }
+
+  @override
+  String get checkInKeep => 'ᱱᱚᱝᱠᱟ ᱜᱮ ᱪᱟᱞᱟᱣ ᱢᱮ';
+
+  @override
+  String get checkInLess => 'ᱛᱷᱚᱲᱟ ᱠᱚᱢ ᱡᱚᱢ ᱢᱮ';
+
+  @override
+  String get checkInMore => 'ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱡᱚᱢ ᱢᱮ';
+
+  @override
+  String get checkInMove => 'ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱞᱟᱲᱟᱣᱚᱜ ᱢᱮ';
+
+  @override
+  String get checkInMeet => 'ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱯᱩᱨᱟᱹᱣ ᱢᱮ';
+
+  @override
+  String get checkInNumbers => 'ᱟᱢᱟᱜ ᱪᱟᱵᱟ ᱟᱠᱟᱱ ᱵᱟᱨ ᱦᱟᱯᱛᱟ';
+
+  @override
+  String checkInDown(String kg) {
+    return 'ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ $kg kg ᱠᱚᱢ ᱮᱱᱟ᱾';
+  }
+
+  @override
+  String checkInUp(String kg) {
+    return 'ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ $kg kg ᱵᱟᱹᱲᱛᱤ ᱮᱱᱟ᱾';
+  }
+
+  @override
+  String get checkInSame => 'ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ ᱥᱚᱢᱟᱱ ᱜᱮ ᱛᱟᱦᱮᱸ ᱮᱱᱟ᱾';
+
+  @override
+  String checkInWaist(String cm) {
+    return 'ᱟᱢᱟᱜ ᱰᱟᱸᱰᱟ $cm cm ᱠᱚᱢ ᱮᱱᱟ᱾';
+  }
+
+  @override
+  String get checkInWhyKeep =>
+      'ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱥᱟᱶ ᱢᱤᱞᱟᱹᱣᱚᱜ ᱠᱟᱱᱟ, ᱚᱱᱟᱛᱮ ᱪᱮᱫ ᱦᱚᱸ ᱵᱚᱫᱚᱞ ᱵᱟᱝ ᱞᱟᱹᱠᱛᱤᱭᱟ᱾';
+
+  @override
+  String get checkInWhyStuck =>
+      'ᱟᱢ ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱮᱢ ᱯᱩᱨᱟᱹᱣ ᱠᱮᱫᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱚᱱᱟ ᱛᱮ ᱚᱡᱚᱱ ᱟᱹᱰᱤ ᱛᱷᱚᱲᱟ ᱜᱮ ᱠᱚᱢᱚᱜ ᱠᱟᱱᱟ᱾ ᱯᱨᱚᱴᱤᱱ ᱥᱚᱢᱟᱱ ᱛᱟᱦᱮᱱᱟ, ᱠᱟᱨᱵ ᱟᱨ ᱤᱛᱤᱞ ᱛᱷᱚᱲᱟ ᱠᱚᱢᱚᱜᱼᱟ᱾';
+
+  @override
+  String get checkInWhyGain =>
+      'ᱢᱟᱥᱚᱞ ᱛᱤᱱᱟᱹᱜ ᱞᱚᱜᱚᱱ ᱦᱟᱨᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ, ᱱᱚᱣᱟ ᱫᱚ ᱚᱱᱟ ᱠᱷᱚᱱ ᱞᱚᱜᱚᱱ ᱜᱮᱭᱟ᱾ ᱯᱨᱚᱴᱤᱱ ᱥᱚᱢᱟᱱ ᱛᱟᱦᱮᱱᱟ, ᱠᱟᱨᱵ ᱟᱨ ᱤᱛᱤᱞ ᱛᱷᱚᱲᱟ ᱠᱚᱢᱚᱜᱼᱟ᱾';
+
+  @override
+  String get checkInWhyKeepLess =>
+      'ᱟᱢ ᱚᱡᱚᱱ ᱟᱱᱫᱟᱡᱽ ᱥᱚᱢᱟᱱ ᱫᱚᱦᱚ ᱮᱢ ᱢᱮᱱᱮᱫᱟ᱾ ᱯᱨᱚᱴᱤᱱ ᱥᱚᱢᱟᱱ ᱛᱟᱦᱮᱱᱟ, ᱠᱟᱨᱵ ᱟᱨ ᱤᱛᱤᱞ ᱛᱷᱚᱲᱟ ᱠᱚᱢᱚᱜᱼᱟ᱾';
+
+  @override
+  String get checkInWhyFast =>
+      'ᱱᱚᱣᱟ ᱫᱚ ᱱᱩᱱᱟᱹᱜ ᱞᱚᱜᱚᱱ ᱜᱮᱭᱟ, ᱟᱢᱟᱜ ᱢᱟᱥᱚᱞ ᱦᱚᱸ ᱠᱚᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱡᱚᱢᱟᱜ ᱢᱟᱥᱚᱞ ᱫᱚᱦᱚ ᱨᱮ ᱜᱚᱲᱚᱭᱟ᱾';
+
+  @override
+  String get checkInWhySlow =>
+      'ᱟᱭᱢᱟ ᱢᱟᱥᱚᱞ ᱦᱟᱨᱟ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱫᱚ ᱟᱹᱰᱤ ᱵᱟᱹᱭ ᱜᱮᱭᱟ᱾ ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱡᱚᱢᱟᱜ ᱜᱚᱲᱚᱭᱟ᱾';
+
+  @override
+  String get checkInWhyMove =>
+      'ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱱᱤᱛᱚᱜ ᱜᱮ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱠᱚᱢ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱯᱚᱨᱤᱢᱟᱬ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱫᱤᱱᱟᱹᱢ ᱟᱱᱫᱟᱡᱽ 2,000 ᱥᱴᱮᱯ ᱵᱟᱹᱲᱛᱤ ᱛᱟᱲᱟᱢ ᱵᱤᱰᱟᱹᱣ ᱢᱮ, ᱥᱮ ᱦᱟᱯᱛᱟ ᱨᱮ ᱵᱟᱨ ᱫᱷᱟᱣ 30 ᱢᱤᱱᱤᱴ ᱟᱞᱜᱟ ᱛᱮ ᱛᱟᱲᱟᱢ ᱢᱮ᱾';
+
+  @override
+  String checkInWhyMeet(String eaten, String goal) {
+    return 'ᱟᱢ ᱫᱤᱱᱟᱹᱢ $eaten kcal ᱮᱢ ᱡᱚᱢ ᱠᱮᱫᱟ, ᱟᱨ ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱫᱚ $goal᱾ ᱴᱟᱨᱜᱮᱴ ᱵᱚᱫᱚᱞ ᱢᱟᱲᱟᱝ ᱵᱟᱨ ᱦᱟᱯᱛᱟ ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱟᱨᱦᱚᱸ ᱥᱩᱨ ᱨᱮ ᱛᱟᱦᱮᱸ ᱵᱤᱰᱟᱹᱣ ᱢᱮ᱾';
+  }
+
+  @override
+  String get checkInAverage => 'ᱜᱚᱲ ᱚᱡᱚᱱ';
+
+  @override
+  String checkInWeights(String before, String after) {
+    return '$before kg, ᱚᱱᱟ ᱛᱟᱭᱚᱢ $after kg';
+  }
+
+  @override
+  String get checkInEaten => 'ᱟᱢ ᱫᱤᱱᱟᱹᱢ ᱮᱢ ᱡᱚᱢ ᱠᱮᱫᱟ';
+
+  @override
+  String get checkInUses => 'ᱟᱢᱟᱜ ᱦᱚᱲᱢᱚ ᱫᱤᱱᱟᱹᱢ ᱠᱷᱚᱨᱚᱪᱟ, ᱟᱱᱫᱟᱡᱽ';
+
+  @override
+  String checkInSet(String kcal) {
+    return 'ᱴᱟᱨᱜᱮᱴ $kcal kcal ᱫᱚᱦᱚᱭ ᱢᱮ';
+  }
+
+  @override
+  String get checkInStay => 'ᱴᱟᱨᱜᱮᱴ ᱥᱚᱢᱟᱱ ᱫᱚᱦᱚ';
+
+  @override
+  String get checkInNote =>
+      'ᱟᱢ ᱪᱮᱫ ᱮᱢ ᱚᱞ ᱟᱠᱟᱫᱟ, ᱚᱱᱟ ᱠᱷᱚᱱ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱦᱤᱥᱟᱹᱵ ᱟᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱟᱱᱫᱟᱡᱽ ᱠᱟᱱᱟ, ᱰᱟᱠᱴᱚᱨᱤ ᱥᱟᱞᱦᱟ ᱫᱚ ᱵᱟᱝ᱾';
+
+  @override
+  String get waistAdd => 'ᱟᱢᱟᱜ ᱰᱟᱸᱰᱟ ᱱᱟᱯ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get waistNote =>
+      'ᱦᱮᱨᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱵᱩᱠᱟᱹ ᱨᱮ, ᱢᱟᱹᱭᱡᱤᱩ ᱞᱟᱹᱜᱤᱫ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱱᱟᱱᱦᱟ ᱡᱟᱭᱜᱟ ᱨᱮ᱾ ᱥᱮᱛᱟᱜ ᱨᱮ, ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱢᱤᱫ ᱥᱮ ᱵᱟᱨ ᱫᱷᱟᱣ᱾';
+
+  @override
+  String waistSaved(String cm) {
+    return 'ᱰᱟᱸᱰᱟ ᱱᱟᱯ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ: $cm cm';
+  }
+
+  @override
+  String waistOn(String cm, String day) {
+    return '$cm cm, $day';
+  }
+
+  @override
+  String learnedKcal(String kcal) {
+    return 'ᱱᱚᱣᱟ ᱨᱮ ᱫᱤᱱᱟᱹᱢ $kcal kcal ᱢᱮᱱᱟᱜᱼᱟ, ᱚᱠᱟ ᱫᱚ ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱨᱮ ᱧᱟᱢ ᱟᱠᱟᱱᱟ᱾';
+  }
+
+  @override
+  String get guides => 'ᱜᱟᱭᱤᱰ ᱠᱚ';
+
+  @override
+  String get guide => 'ᱜᱟᱭᱤᱰ';
+
+  @override
+  String get guidesIntro =>
+      'ᱡᱚᱢ ᱟᱨ ᱴᱨᱮᱱᱤᱝ ᱵᱟᱵᱚᱛ ᱠᱷᱟᱴᱚ ᱚᱞ, ᱚᱱᱟ ᱠᱚ ᱨᱮᱱᱟᱜ ᱢᱩᱞ ᱜᱚᱵᱮᱥᱚᱱᱟ ᱥᱟᱶ᱾';
+
+  @override
+  String get guidesInEnglish =>
+      'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱜᱟᱭᱤᱰ ᱫᱚ ᱥᱩᱢᱩᱝ ᱤᱝᱨᱟᱡᱤ ᱟᱨ ᱦᱤᱱᱫᱤ ᱛᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
+
+  @override
+  String guideMinutes(String n) {
+    return 'ᱯᱟᱲᱦᱟᱣ $n ᱢᱤᱱᱤᱴ';
+  }
+
+  @override
+  String get guideStudies => 'ᱱᱚᱣᱟ ᱨᱮᱱᱟᱜ ᱢᱩᱞ ᱜᱚᱵᱮᱥᱚᱱᱟ';
+
+  @override
+  String get guideNext => 'ᱛᱟᱭᱚᱢ';
+
+  @override
+  String get guideBoth => 'ᱤᱛᱤᱞ ᱠᱚᱢ ᱟᱨ ᱢᱟᱥᱚᱞ ᱦᱟᱨᱟ';
+
+  @override
+  String get guideCalories => 'ᱠᱮᱞᱚᱨᱤ ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ';
+
+  @override
+  String get guideProtein => 'ᱵᱷᱟᱨᱚᱛ ᱨᱮᱱᱟᱜ ᱡᱚᱢᱟᱜ ᱠᱷᱚᱱ ᱯᱨᱚᱴᱤᱱ';
+
+  @override
+  String get guideCarbsFat => 'ᱠᱟᱨᱵ ᱟᱨ ᱤᱛᱤᱞ';
+
+  @override
+  String get guideAround => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱢᱟᱲᱟᱝ ᱟᱨ ᱛᱟᱭᱚᱢ ᱡᱚᱢ';
+
+  @override
+  String get guideTraining => 'ᱪᱮᱫ ᱞᱮᱠᱟ ᱴᱨᱮᱱᱤᱝ ᱦᱩᱭᱩᱜᱼᱟ';
+
+  @override
+  String get guideCardio => 'ᱠᱟᱨᱰᱤᱭᱳ ᱟᱨ ᱥᱴᱮᱯ';
+
+  @override
+  String get guideSleep => 'ᱡᱟᱹᱯᱤᱫ ᱟᱨ ᱥᱴᱨᱮᱥ';
+
+  @override
+  String get guideSupplements => 'ᱥᱟᱯᱞᱤᱢᱮᱱᱴ';
+
+  @override
+  String get guideProgress => 'ᱞᱟᱦᱟᱱᱛᱤ ᱱᱟᱯ';
+
+  @override
+  String get guidesNote => 'ᱡᱚᱢ, ᱴᱨᱮᱱᱤᱝ, ᱡᱟᱹᱯᱤᱫ ᱟᱨ ᱮᱴᱟᱜ';
+
+  @override
+  String get foodPictures => 'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ ᱰᱟᱣᱱᱞᱳᱰ ᱢᱮ';
+
+  @override
+  String get foodPicturesNote =>
+      'ᱡᱚᱛᱚ ᱤᱥᱤᱱ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ GitHub ᱠᱷᱚᱱ ᱢᱤᱫ ᱥᱟᱶᱛᱮ ᱦᱤᱡᱩᱜᱼᱟ᱾ ᱟᱢ ᱮᱴᱟᱜ ᱡᱚᱢᱟᱜ ᱮᱢ ᱡᱷᱤᱡ ᱠᱷᱟᱱ ᱥᱩᱢᱩᱝ ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ Wikipedia ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜᱼᱟ᱾';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'ᱯᱷᱚᱴᱚ: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'ᱯᱷᱚᱴᱚ ᱚᱠᱚᱭ ᱠᱚ ᱛᱩᱞ ᱟᱠᱟᱫᱼᱟ';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ᱱᱚᱣᱟ ᱯᱷᱚᱴᱚ ᱫᱚ Wikimedia Commons ᱨᱮᱱ ᱵᱷᱚᱞᱮᱱᱴᱤᱭᱟᱨ ᱠᱚᱣᱟᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱠᱚ ᱦᱩᱰᱤᱧ ᱟᱠᱟᱱᱟ ᱟᱨ ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱜᱮᱫ ᱟᱠᱟᱱᱟ᱾ ᱞᱟᱭᱥᱮᱱᱥ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱚᱛᱟᱭ ᱢᱮ᱾';
+
+  @override
+  String get leavesFood =>
+      'ᱟᱢ ᱡᱷᱤᱡ ᱮᱫ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ, ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ ᱞᱟᱹᱜᱤᱫ';
 }

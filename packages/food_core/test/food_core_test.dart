@@ -223,64 +223,6 @@ void main() {
     });
   });
 
-  group('goals', () {
-    Goal goal(double kg, GoalPace pace, {BodySex sex = BodySex.female}) =>
-        suggestGoal(
-          sex: sex,
-          weightKg: kg,
-          heightCm: 160,
-          age: 30,
-          activity: ActivityLevel.sedentary,
-          pace: pace,
-        );
-
-    test('uses Mifflin-St Jeor', () {
-      expect(
-        restingKcal(sex: BodySex.male, weightKg: 70, heightCm: 175, age: 30),
-        closeTo(1648.75, 1e-9),
-      );
-    });
-
-    test('never goes under the floor and says when it was raised', () {
-      final g = goal(50, GoalPace.loseFaster);
-      expect(g.kcal, 1200);
-      expect(g.warnings, contains(GoalWarning.raisedToFloor));
-      expect(goal(50, GoalPace.lose, sex: BodySex.male).kcal, 1500);
-      expect(checkedGoal(kcal: 300).kcal, 1200);
-    });
-
-    test('warns about large deficits and underweight loss', () {
-      expect(
-        goal(95, GoalPace.loseFaster).warnings,
-        contains(GoalWarning.largeDeficit),
-      );
-      expect(
-        goal(42, GoalPace.loseSlowly).warnings,
-        contains(GoalWarning.underweightLoss),
-      );
-      expect(goal(60, GoalPace.maintain).warnings, isEmpty);
-    });
-
-    test('macros add up to the energy target', () {
-      final g = goal(70, GoalPace.maintain);
-      expect(g.protein * 4 + g.carbs * 4 + g.fat * 9, closeTo(g.kcal, 15));
-    });
-
-    test('refuses to calculate for children', () {
-      expect(
-        () => suggestGoal(
-          sex: BodySex.male,
-          weightKg: 40,
-          heightCm: 150,
-          age: 13,
-          activity: ActivityLevel.light,
-          pace: GoalPace.lose,
-        ),
-        throwsArgumentError,
-      );
-    });
-  });
-
   test('ranges widen with less certain portions', () {
     final widths = [
       for (final b in PortionBasis.values)

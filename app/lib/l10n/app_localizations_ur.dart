@@ -644,32 +644,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get activitySedentary => 'زیادہ تر بیٹھے رہنا';
 
   @override
-  String get activityLight => 'ہفتے میں 1 سے 3 دن ہلکی ورزش';
-
-  @override
-  String get activityModerate => 'ہفتے میں 3 سے 5 دن ورزش';
-
-  @override
-  String get activityActive => 'ہفتے میں 6 سے 7 دن ورزش';
-
-  @override
-  String get activityVeryActive => 'جسمانی محنت کا کام یا سخت ٹریننگ';
-
-  @override
   String get pace => 'مجھے کیا چاہیے';
-
-  @override
-  String get paceMaintain => 'اپنا وزن برقرار رکھنا';
-
-  @override
-  String paceLose(String kg) {
-    return 'ہر ہفتے ⁦$kg kg⁩ کم کرنا';
-  }
-
-  @override
-  String paceGain(String kg) {
-    return 'ہر ہفتے ⁦$kg kg⁩ بڑھانا';
-  }
 
   @override
   String get goalAdultsOnly =>
@@ -3220,4 +3195,849 @@ class AppLocalizationsUr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get changeAmount => 'مقدار بدلیں';
+
+  @override
+  String get activityWalks => 'تھوڑا پیدل چلنا یا ہلکا کھیل کود';
+
+  @override
+  String get activityFeet =>
+      'کافی دیر کھڑے رہنا یا چلنا، یا زیادہ تر دن کھیل کود';
+
+  @override
+  String get activityJob => 'جسمانی محنت کا کام یا سخت کھیل کود';
+
+  @override
+  String get activityHardest => 'جسمانی محنت کا کام اور سخت کھیل کود';
+
+  @override
+  String get activityNote => 'اس میں ویٹ ٹریننگ نہ گنیں۔ اس کا سوال آگے ہے۔';
+
+  @override
+  String get weightTraining => 'ویٹ ٹریننگ';
+
+  @override
+  String get trainingAge => 'میری ٹریننگ کو کتنا عرصہ ہوا';
+
+  @override
+  String get trainingUnder2 => '2 سال سے کم';
+
+  @override
+  String get training2to5 => '2 سے 5 سال';
+
+  @override
+  String get trainingOver5 => '5 سال سے زیادہ';
+
+  @override
+  String get aimLoseFat => 'چربی کم کرنا';
+
+  @override
+  String get aimBoth => 'دونوں';
+
+  @override
+  String get aimMuscle => 'پٹھے بنانا';
+
+  @override
+  String get aimBothNote =>
+      'وزن وہی، لیکن چربی کم اور پٹھے زیادہ۔ یہ ان لوگوں کے لیے سب سے اچھا کام کرتا ہے جو ابھی شروعات کر رہے ہیں یا جن کے جسم میں چربی زیادہ ہے۔';
+
+  @override
+  String get paceGentle => 'دھیمی';
+
+  @override
+  String get paceSteady => 'درمیانی';
+
+  @override
+  String get paceFast => 'تیز';
+
+  @override
+  String loseAbout(String kg, String percent) {
+    return 'ہر ہفتے تقریباً ⁦$kg kg⁩ کم، اس سے $percent% کم توانائی کے ساتھ جتنی آپ کا جسم غالباً استعمال کرتا ہے۔';
+  }
+
+  @override
+  String gainAbout(String kg, String percent) {
+    return 'ہر ہفتے تقریباً ⁦$kg kg⁩ زیادہ، اس سے $percent% زیادہ توانائی کے ساتھ جتنی آپ کا جسم غالباً استعمال کرتا ہے۔';
+  }
+
+  @override
+  String get gainFastNote =>
+      'ایک چھوٹی تحقیق سے اشارہ ملتا ہے کہ زیادہ تیزی سے وزن بڑھانے پر زیادہ تر چربی ہی بڑھتی ہے۔ بہت سے لوگوں کے لیے دھیمی رفتار کافی ہے۔';
+
+  @override
+  String get bodyFat => 'جسم کی چربی';
+
+  @override
+  String bodyFatEstimated(String percent) {
+    return 'تقریباً $percent%، اندازے سے';
+  }
+
+  @override
+  String bodyFatTape(String percent) {
+    return 'تقریباً $percent%، انچ ٹیپ سے';
+  }
+
+  @override
+  String bodyFatOwn(String percent) {
+    return '$percent%، آپ کا نمبر';
+  }
+
+  @override
+  String bodyFatDrawn(String percent) {
+    return 'تقریباً $percent%، خاکے سے';
+  }
+
+  @override
+  String get fromEstimate => 'اندازہ';
+
+  @override
+  String get fromTape => 'انچ ٹیپ';
+
+  @override
+  String get fromDrawing => 'خاکہ';
+
+  @override
+  String get bodyFatWhy =>
+      'ہدف میں پروٹین کا حساب آپ کے اس وزن سے لگایا جاتا ہے جس میں چربی شامل نہیں ہوتی۔';
+
+  @override
+  String get bodyFatEstimateNote =>
+      'حساب آپ کے قد، وزن، عمر اور جنس سے لگایا گیا۔ یہ فارمولا یورپی لوگوں کے ڈیٹا سے بنا تھا اور ہندوستانیوں کے لیے اکثر بہت کم بتاتا ہے۔ انچ ٹیپ بہتر ہے۔';
+
+  @override
+  String get tapeHelp =>
+      'گردن: نرخرے (گلے کے ابھار) کے ٹھیک نیچے۔ کمر: مرد ناف پر ناپیں، عورتیں سب سے پتلی جگہ پر۔ کولہے: سب سے چوڑی جگہ پر۔ ٹیپ کو سیدھا اور ہموار رکھیں، لیکن کسیں نہیں۔';
+
+  @override
+  String get tapeWrong =>
+      'یہ نمبر آپس میں میل نہیں کھاتے۔ براہِ کرم ایک بار اور ناپیں۔';
+
+  @override
+  String get bodyFatOwnNote =>
+      'کسی اسکین یا وزن کی مشین سے۔ گھر کی مشینوں میں کئی فیصد پوائنٹ کا فرق ہو سکتا ہے۔';
+
+  @override
+  String get drawingNote =>
+      'وہ خاکہ چنیں جو آپ سے سب سے زیادہ ملتا ہو۔ یہ صرف ایک موٹا سا اندازہ ہے۔';
+
+  @override
+  String bodyDrawing(String percent) {
+    return 'تقریباً $percent% چربی والے جسم کا خاکہ';
+  }
+
+  @override
+  String useBodyFat(String percent) {
+    return '$percent% استعمال کریں';
+  }
+
+  @override
+  String get waist => 'کمر';
+
+  @override
+  String get neck => 'گردن';
+
+  @override
+  String get hips => 'کولہے';
+
+  @override
+  String get unitPercent => 'فیصد';
+
+  @override
+  String get editMacros => 'پروٹین، کاربس، چکنائی';
+
+  @override
+  String macroPart(String percent, String grams) {
+    return 'توانائی کا $percent%\n⁦$grams g⁩ فی kg';
+  }
+
+  @override
+  String macroPartShort(String percent) {
+    return 'توانائی کا $percent%';
+  }
+
+  @override
+  String energyStays(String kcal) {
+    return 'دن کا کل ⁦$kcal kcal⁩ ہی رہتا ہے۔ ایک مقدار بدلنے پر دوسری اس کے حساب سے بدل جاتی ہے۔';
+  }
+
+  @override
+  String get backToSuggested => 'تجویز پر واپس جائیں';
+
+  @override
+  String get noteProteinLow => 'یہ پروٹین زیادہ تر بالغوں کی ضرورت سے کم ہے۔';
+
+  @override
+  String get noteProteinHigh =>
+      'زیادہ تر لوگوں کو اس سے زیادہ پروٹین سے کوئی اضافی فائدہ نہیں ہوتا۔';
+
+  @override
+  String get noteFatLow =>
+      'جب 20% سے کم توانائی چکنائی سے ملے تو جسم میں ضروری چکنائیوں اور وٹامنز کی کمی ہو سکتی ہے۔';
+
+  @override
+  String get noteFatHigh =>
+      'اتنی چکنائی سے کاربس کے لیے کم گنجائش بچتی ہے، جبکہ ٹریننگ اور روزمرہ کے کام کاربس ہی سے چلتے ہیں۔';
+
+  @override
+  String get goalTapMacro => 'کسی مقدار کو بدلنے کے لیے اس پر ٹیپ کریں۔';
+
+  @override
+  String get goalLifterProtein =>
+      'پروٹین زیادہ ہے، کیونکہ آپ ویٹ ٹریننگ کرتے ہیں۔ کسی مقدار کو بدلنے کے لیے اس پر ٹیپ کریں۔';
+
+  @override
+  String get goalOwnMacros =>
+      'یہ مقداریں آپ نے بدلی ہیں۔ کسی کو دوبارہ بدلنے کے لیے اس پر ٹیپ کریں۔';
+
+  @override
+  String get goalAskDoctor =>
+      'اگر آپ کو گردوں کی بیماری یا ذیابیطس (شوگر) ہے تو زیادہ پروٹین کھانے یا کاربس بدلنے سے پہلے ڈاکٹر سے پوچھیں۔';
+
+  @override
+  String get warnLean =>
+      'آپ کے جسم میں چربی پہلے ہی کم ہے۔ اسے مزید گھٹانے سے پٹھوں اور صحت کا نقصان ہو سکتا ہے۔';
+
+  @override
+  String get moreCarbs => 'ٹریننگ کے دن زیادہ کاربس';
+
+  @override
+  String moreCarbsNote(String training, String rest) {
+    return 'ٹریننگ کے دن ⁦$training kcal⁩، باقی دن ⁦$rest kcal⁩';
+  }
+
+  @override
+  String get trainingDaysName => 'ٹریننگ کے دن';
+
+  @override
+  String get unitAWeek => 'ہفتے میں';
+
+  @override
+  String get workout => 'ورک آؤٹ';
+
+  @override
+  String workoutGoOn(String name) {
+    return 'جاری رکھیں: $name';
+  }
+
+  @override
+  String workoutToday(String name) {
+    return 'آج: $name';
+  }
+
+  @override
+  String setsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n سیٹ',
+      one: '$n سیٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesShort(String n) {
+    return '$n منٹ';
+  }
+
+  @override
+  String get workoutRunning => 'جاری ہے';
+
+  @override
+  String get startWorkout => 'شروع کریں';
+
+  @override
+  String get continueWorkout => 'جاری رکھیں';
+
+  @override
+  String get finishWorkout => 'ورک آؤٹ مکمل کریں';
+
+  @override
+  String get repeatLast => 'پچھلا ورک آؤٹ دہرائیں';
+
+  @override
+  String get emptyWorkout => 'خالی ورک آؤٹ';
+
+  @override
+  String get emptyWorkoutNote => 'ورزشیں ساتھ ساتھ چنتے جائیں';
+
+  @override
+  String get nextWorkout => 'آپ کے پلان میں اگلا';
+
+  @override
+  String get otherWorkouts => 'یا کوئی اور';
+
+  @override
+  String get plans => 'پلان';
+
+  @override
+  String get plansNote =>
+      'کسی پلان پر چلنے کے لیے اس پر ٹیپ کریں۔ آپ ہر پلان کو بدل سکتے ہیں۔';
+
+  @override
+  String get planFullBody => 'فل باڈی';
+
+  @override
+  String get planFullBodyNote =>
+      'ہفتے میں 3 دن، جم میں۔ نئے لوگوں کے لیے اچھی شروعات۔';
+
+  @override
+  String get planUpperLower => 'اپر اور لوئر باڈی';
+
+  @override
+  String get planUpperLowerNote =>
+      'ہفتے میں 4 دن، جم میں۔ ان کے لیے جو چند مہینے ٹریننگ کر چکے ہیں۔';
+
+  @override
+  String get planPushPull => 'پش، پل، لیگز';
+
+  @override
+  String get planPushPullNote =>
+      'ہفتے میں 6 دن، جم میں۔ ان کے لیے جن کے پاس تجربہ اور وقت ہے۔';
+
+  @override
+  String get planHome => 'گھر پر';
+
+  @override
+  String get planHomeNote =>
+      'ہفتے میں 3 دن، بس اپنا جسم، ایک بیک پیک اور ایک کرسی۔';
+
+  @override
+  String get ownPlan => 'میرا اپنا پلان';
+
+  @override
+  String get ownPlanNote => 'ہر ورزش خود چنیں';
+
+  @override
+  String get sessionUpper => 'اپر باڈی';
+
+  @override
+  String get sessionLower => 'لوئر باڈی';
+
+  @override
+  String get sessionPush => 'پش ڈے';
+
+  @override
+  String get sessionPull => 'پل ڈے';
+
+  @override
+  String get sessionLegs => 'لیگ ڈے';
+
+  @override
+  String planFollowed(String name) {
+    return 'اب آپ کا پلان: $name';
+  }
+
+  @override
+  String get planStop => 'یہ پلان چھوڑیں';
+
+  @override
+  String get planStopped => 'اب آپ کسی پلان پر نہیں ہیں';
+
+  @override
+  String get planDeleted => 'پلان حذف ہو گیا';
+
+  @override
+  String get deletePlan => 'پلان حذف کریں';
+
+  @override
+  String get copyPlan => 'پلان کاپی کریں';
+
+  @override
+  String copyName(String name) {
+    return '$name (کاپی)';
+  }
+
+  @override
+  String editPlan(String name) {
+    return '$name میں ترمیم کریں';
+  }
+
+  @override
+  String get planName => 'نام';
+
+  @override
+  String get workoutName => 'نام';
+
+  @override
+  String get addWorkout => 'ورک آؤٹ شامل کریں';
+
+  @override
+  String get removeWorkout => 'یہ ورک آؤٹ ہٹائیں';
+
+  @override
+  String get workoutRemoved => 'ورک آؤٹ ہٹا دیا گیا';
+
+  @override
+  String get addExercise => 'ورزش شامل کریں';
+
+  @override
+  String get exercises => 'ورزشیں';
+
+  @override
+  String get searchExercise => 'ورزشیں تلاش کریں';
+
+  @override
+  String get noEquipment => 'بغیر سامان کے';
+
+  @override
+  String ownExercise(String name) {
+    return '“$name” شامل کریں';
+  }
+
+  @override
+  String get ownExerciseNote => 'آپ کی اپنی ورزش کے طور پر';
+
+  @override
+  String get ownExerciseMuscle => 'یہ کس پٹھے کے لیے ہے؟';
+
+  @override
+  String get ownExerciseKind => 'آپ اس میں کیا لکھیں گے؟';
+
+  @override
+  String get kindLoad => 'وزن';
+
+  @override
+  String get kindBody => 'کتنی بار';
+
+  @override
+  String get kindHold => 'سیکنڈ';
+
+  @override
+  String get kindCardio => 'منٹ';
+
+  @override
+  String get muscleChest => 'سینہ';
+
+  @override
+  String get muscleBack => 'پیٹھ';
+
+  @override
+  String get muscleShoulders => 'کندھے';
+
+  @override
+  String get muscleBiceps => 'بائی سیپس';
+
+  @override
+  String get muscleTriceps => 'ٹرائی سیپس';
+
+  @override
+  String get muscleQuads => 'ران کا اگلا حصہ';
+
+  @override
+  String get muscleHamstrings => 'ران کا پچھلا حصہ';
+
+  @override
+  String get muscleGlutes => 'کولہے';
+
+  @override
+  String get muscleCalves => 'پنڈلیاں';
+
+  @override
+  String get muscleCore => 'پیٹ اور کمر';
+
+  @override
+  String get muscleCardio => 'کارڈیو';
+
+  @override
+  String muscleAlso(String main, String others) {
+    return '$main، ان کی مدد سے: $others';
+  }
+
+  @override
+  String repsShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n بار',
+      one: '$n بار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String secondsShort(String n) {
+    return '$n سیکنڈ';
+  }
+
+  @override
+  String extraKg(String kg) {
+    return '⁦+$kg kg⁩';
+  }
+
+  @override
+  String get extraWeight => 'اضافی وزن';
+
+  @override
+  String setNumber(String n) {
+    return 'سیٹ $n';
+  }
+
+  @override
+  String rangeReps(String low, String high) {
+    return '$low سے $high بار';
+  }
+
+  @override
+  String rangeSeconds(String low, String high) {
+    return '$low سے $high سیکنڈ';
+  }
+
+  @override
+  String rangeMinutes(String low, String high) {
+    return '$low سے $high منٹ';
+  }
+
+  @override
+  String get heavierNote =>
+      'پچھلی بار آپ نے ہر سیٹ پورا کیا، جتنی بار کرنا تھا اتنی بار۔ آج وزن تھوڑا زیادہ ہے۔';
+
+  @override
+  String sinceLastSet(String time) {
+    return 'پچھلے سیٹ کے بعد سے $time';
+  }
+
+  @override
+  String get addSet => 'سیٹ شامل کریں';
+
+  @override
+  String get deleteSet => 'یہ سیٹ حذف کریں';
+
+  @override
+  String get setDeleted => 'سیٹ حذف ہو گیا';
+
+  @override
+  String exerciseRemoved(String name) {
+    return '$name کو ہٹا دیا گیا';
+  }
+
+  @override
+  String removeExercise(String name) {
+    return '$name ہٹائیں';
+  }
+
+  @override
+  String setDone(String n, String name, String amount) {
+    return '$name کا سیٹ $n، $amount';
+  }
+
+  @override
+  String changeSet(String n, String name) {
+    return '$name کا سیٹ $n بدلیں';
+  }
+
+  @override
+  String workoutSaved(String sets) {
+    return 'ورک آؤٹ محفوظ ہو گیا: $sets';
+  }
+
+  @override
+  String get workoutNothing =>
+      'کوئی سیٹ نہیں ہوا، اس لیے کچھ محفوظ نہیں کیا گیا';
+
+  @override
+  String get workoutDeleted => 'ورک آؤٹ حذف ہو گیا';
+
+  @override
+  String get deleteWorkout => 'ورک آؤٹ حذف کریں';
+
+  @override
+  String get workoutNotInGoal =>
+      'ٹریننگ میں خرچ ہوئی توانائی آپ کے کھانے کی مقدار میں نہیں جوڑی جاتی۔ آپ کے ٹریننگ کے دن روزانہ کے ہدف کے حساب میں گنے جاتے ہیں۔';
+
+  @override
+  String get workoutCare =>
+      'کہیں درد ہو تو رک جائیں۔ اگر آپ کو کوئی بیماری یا چوٹ ہے، یا آپ حاملہ ہیں، تو شروع کرنے سے پہلے ڈاکٹر سے پوچھیں۔';
+
+  @override
+  String get workoutNoExercises => 'پہلی ورزش شامل کریں';
+
+  @override
+  String get sets => 'سیٹ';
+
+  @override
+  String get least => 'کم از کم';
+
+  @override
+  String get most => 'زیادہ سے زیادہ';
+
+  @override
+  String get workoutFailed => 'آپ کے ورک آؤٹ لوڈ نہیں ہوئے۔';
+
+  @override
+  String get workoutGone => 'یہ ورک آؤٹ اب یہاں نہیں ہے۔';
+
+  @override
+  String aDay(String day, String note) {
+    return '$day، $note';
+  }
+
+  @override
+  String get trainingTitle => 'ٹریننگ';
+
+  @override
+  String trainingCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ورک آؤٹ',
+      one: '$n ورک آؤٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setsPerWeek => 'ہفتے میں ہر پٹھے کے سیٹ';
+
+  @override
+  String setsRangeNote(String low, String high) {
+    return 'دونوں لائنیں $low سے $high سیٹ کی حد دکھاتی ہیں، جو آپ کے لیے اچھی مقدار ہے۔ جو پٹھا صرف مدد کرتا ہے، اس کے سیٹ آدھے گنے جاتے ہیں۔';
+  }
+
+  @override
+  String muscleSets(String muscle, String sets) {
+    return '$muscle: ہفتے میں $sets سیٹ';
+  }
+
+  @override
+  String get progress => 'پیش رفت';
+
+  @override
+  String get progressLoad =>
+      'ایک بار میں اٹھ سکنے والا سب سے زیادہ وزن، اندازہ، kg میں';
+
+  @override
+  String get progressReps => 'ایک سیٹ میں سب سے زیادہ کتنی بار';
+
+  @override
+  String get progressSeconds => 'سب سے لمبا سیٹ، سیکنڈ میں';
+
+  @override
+  String get progressMinutes => 'سب سے لمبا سیشن، منٹ میں';
+
+  @override
+  String get progressSoon =>
+      'اس ورزش والے دوسرے ورک آؤٹ کے بعد لائن شروع ہوگی۔';
+
+  @override
+  String get chooseExercise => 'ورزش';
+
+  @override
+  String progressWords(String n, String low, String high) {
+    return '$n ورک آؤٹ، $low سے $high تک';
+  }
+
+  @override
+  String get weightMissing => 'وزن لکھیں';
+
+  @override
+  String get checkIn => 'پیش رفت کا جائزہ';
+
+  @override
+  String checkInFrom(String day) {
+    return 'آپ کی پیش رفت کے اگلے جائزے کا دن: $day۔';
+  }
+
+  @override
+  String checkInNeeds(String days, String first, String second) {
+    return 'ہر دو ہفتے بعد CaloLens چیک کر سکتا ہے کہ آپ کا ہدف کام کر رہا ہے یا نہیں۔ اس کے لیے پچھلے 14 دنوں میں سے 10 دن کے کھانے (ابھی $days) اور ہر ہفتے 4 صبحوں کا آپ کا وزن (ابھی $first اور $second) درج ہونا چاہیے۔';
+  }
+
+  @override
+  String get checkInKeep => 'ایسے ہی جاری رکھیں';
+
+  @override
+  String get checkInLess => 'تھوڑا کم کھائیں';
+
+  @override
+  String get checkInMore => 'تھوڑا زیادہ کھائیں';
+
+  @override
+  String get checkInMove => 'تھوڑا اور چلیں پھریں';
+
+  @override
+  String get checkInMeet => 'پہلے ہدف کے قریب آئیں';
+
+  @override
+  String get checkInNumbers => 'آپ کے پچھلے دو ہفتے';
+
+  @override
+  String checkInDown(String kg) {
+    return 'ایک ہفتے میں آپ کا اوسط وزن ⁦$kg kg⁩ کم ہوا۔';
+  }
+
+  @override
+  String checkInUp(String kg) {
+    return 'ایک ہفتے میں آپ کا اوسط وزن ⁦$kg kg⁩ بڑھا۔';
+  }
+
+  @override
+  String get checkInSame => 'آپ کا اوسط وزن اتنا ہی رہا۔';
+
+  @override
+  String checkInWaist(String cm) {
+    return 'آپ کی کمر ⁦$cm cm⁩ کم ہوئی ہے۔';
+  }
+
+  @override
+  String get checkInWhyKeep =>
+      'یہ آپ کے ہدف کے مطابق ہے، اس لیے کچھ بدلنے کی ضرورت نہیں۔';
+
+  @override
+  String get checkInWhyStuck =>
+      'آپ نے اپنا ہدف پورا کیا، لیکن اس سے وزن نہ ہونے کے برابر گھٹ رہا ہے۔ پروٹین اتنا ہی رہے گا، کاربس اور چکنائی تھوڑے کم ہوں گے۔';
+
+  @override
+  String get checkInWhyGain =>
+      'پٹھے جتنی تیزی سے بڑھ سکتے ہیں، یہ اس سے زیادہ تیز ہے۔ پروٹین اتنا ہی رہے گا، کاربس اور چکنائی تھوڑے کم ہوں گے۔';
+
+  @override
+  String get checkInWhyKeepLess =>
+      'آپ اپنا وزن تقریباً اتنا ہی رکھنا چاہتے ہیں۔ پروٹین اتنا ہی رہے گا، کاربس اور چکنائی تھوڑے کم ہوں گے۔';
+
+  @override
+  String get checkInWhyFast =>
+      'یہ اتنی تیزی سے ہو رہا ہے کہ پٹھے بھی گھٹ سکتے ہیں۔ تھوڑا زیادہ کھانا انہیں برقرار رکھنے میں مدد کرتا ہے۔';
+
+  @override
+  String get checkInWhySlow =>
+      'زیادہ پٹھے بنانے کے لیے یہ رفتار بہت دھیمی ہے۔ تھوڑا زیادہ کھانے سے مدد ملتی ہے۔';
+
+  @override
+  String get checkInWhyMove =>
+      'آپ کا ہدف پہلے ہی سب سے کم محفوظ مقدار پر ہے۔ روزانہ تقریباً 2,000 قدم زیادہ چل کر دیکھیں، یا ہفتے میں دو بار 30 منٹ کی آسان چہل قدمی کریں۔';
+
+  @override
+  String checkInWhyMeet(String eaten, String goal) {
+    return 'آپ نے روزانہ ⁦$eaten kcal⁩ کھائیں، اور آپ کا ہدف $goal ہے۔ ہدف بدلنے سے پہلے دو ہفتے اس کے اور قریب آنے کی کوشش کریں۔';
+  }
+
+  @override
+  String get checkInAverage => 'اوسط وزن';
+
+  @override
+  String checkInWeights(String before, String after) {
+    return '⁦$before kg⁩، پھر ⁦$after kg⁩';
+  }
+
+  @override
+  String get checkInEaten => 'آپ نے روزانہ کھائیں';
+
+  @override
+  String get checkInUses => 'آپ کے جسم کا روزانہ استعمال، تقریباً';
+
+  @override
+  String checkInSet(String kcal) {
+    return 'ہدف ⁦$kcal kcal⁩ کریں';
+  }
+
+  @override
+  String get checkInStay => 'میرا ہدف یہی رکھیں';
+
+  @override
+  String get checkInNote =>
+      'جو آپ نے درج کیا، اس سے اسی فون پر حساب لگایا گیا۔ یہ ایک اندازہ ہے، طبی مشورہ نہیں۔';
+
+  @override
+  String get waistAdd => 'اپنی کمر کا ناپ شامل کریں';
+
+  @override
+  String get waistNote =>
+      'مرد ناف پر، عورتیں سب سے پتلی جگہ پر۔ صبح کے وقت، مہینے میں ایک یا دو بار۔';
+
+  @override
+  String waistSaved(String cm) {
+    return 'کمر کا ناپ محفوظ ہو گیا: ⁦$cm cm⁩';
+  }
+
+  @override
+  String waistOn(String cm, String day) {
+    return '⁦$cm cm⁩، $day';
+  }
+
+  @override
+  String learnedKcal(String kcal) {
+    return 'اس میں روزانہ کی وہ ⁦$kcal kcal⁩ شامل ہیں جو آپ کی پیش رفت کے جائزوں سے معلوم ہوئیں۔';
+  }
+
+  @override
+  String get guides => 'گائیڈز';
+
+  @override
+  String get guide => 'گائیڈ';
+
+  @override
+  String get guidesIntro =>
+      'کھانے اور ٹریننگ کے بارے میں مختصر مضامین، ان تحقیقات کے ساتھ جن پر وہ مبنی ہیں۔';
+
+  @override
+  String get guidesInEnglish => 'گائیڈز ابھی صرف انگریزی اور ہندی میں ہیں۔';
+
+  @override
+  String guideMinutes(String n) {
+    return 'پڑھنے میں $n منٹ';
+  }
+
+  @override
+  String get guideStudies => 'اس کے پیچھے کی تحقیقات';
+
+  @override
+  String get guideNext => 'اگلا';
+
+  @override
+  String get guideBoth => 'چربی گھٹائیں اور پٹھے بنائیں';
+
+  @override
+  String get guideCalories => 'کیلوریز کیسے کام کرتی ہیں';
+
+  @override
+  String get guideProtein => 'ہندوستانی کھانے سے پروٹین';
+
+  @override
+  String get guideCarbsFat => 'کاربس اور چکنائی';
+
+  @override
+  String get guideAround => 'ورک آؤٹ کے آس پاس کا کھانا';
+
+  @override
+  String get guideTraining => 'ٹریننگ کیسے کریں';
+
+  @override
+  String get guideCardio => 'کارڈیو اور قدم';
+
+  @override
+  String get guideSleep => 'نیند اور ذہنی دباؤ';
+
+  @override
+  String get guideSupplements => 'سپلیمنٹس';
+
+  @override
+  String get guideProgress => 'پیش رفت کو ناپنا';
+
+  @override
+  String get guidesNote => 'کھانا، ٹریننگ، نیند اور بہت کچھ';
+
+  @override
+  String get foodPictures => 'ڈشوں کی تصویریں ڈاؤن لوڈ کریں';
+
+  @override
+  String get foodPicturesNote =>
+      'سب ڈشوں کی تصویریں GitHub سے ایک ساتھ آتی ہیں۔ آپ کوئی اور کھانا کھولیں تو صرف اس کا نام Wikipedia کو جاتا ہے۔';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'تصویر: $author، $licence';
+  }
+
+  @override
+  String get pictureCredits => 'ڈشوں کی تصویریں کس نے لیں';
+
+  @override
+  String get pictureCreditsIntro =>
+      'یہ تصویریں Wikimedia Commons کے رضاکاروں کی ہیں۔ انہیں چھوٹا کیا گیا ہے اور کچھ کو کاٹا گیا ہے۔ لائسنس دیکھنے کے لیے کسی ایک پر ٹیپ کریں۔';
+
+  @override
+  String get leavesFood => 'آپ جو کھانا کھولیں اس کا نام، اس کی تصویر کے لیے';
 }

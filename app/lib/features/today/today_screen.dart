@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/signs.dart';
 import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
@@ -24,6 +23,8 @@ import '../food/portion_sheet.dart';
 import '../log/draft.dart';
 import '../log/log_actions.dart';
 import '../photos/meal_photo.dart';
+import '../pictures/food_sign.dart';
+import '../workout/workout_rows.dart';
 import '../../widgets/waiting.dart';
 import 'calendar.dart';
 import 'day_parts.dart';
@@ -63,7 +64,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _shown = (
         day: day,
         meals: meals.requireValue,
-        goal: goalOn(goals.requireValue, day),
+        goal: goals.requireValue.on(day),
         before: mealsBefore.requireValue,
       );
       return null;
@@ -208,6 +209,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             key: ValueKey((s.day, slot)),
           ),
         ),
+      WorkoutRows(s.day, roomy: photos),
     ];
   }
 }
@@ -553,7 +555,7 @@ class _FoodLine extends StatelessWidget {
       child: Row(
         spacing: Gap.x13,
         children: [
-          if (context.wide) Icon(foodSign(e.foodName)),
+          if (context.wide) FoodSign(id: e.foodId, name: e.foodName),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

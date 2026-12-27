@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:drift/drift.dart';
+import 'package:meta/meta.dart';
 
 import '../../core/db/database.dart';
 
@@ -68,22 +69,34 @@ class BackupService {
       'foods': await all(_db.customFoods),
       'goals': await all(_db.goals),
       'weights': await all(_db.bodyMetrics),
+      'measures': await all(_db.bodyMeasures),
+      'plans': await all(_db.routines),
+      'workouts': await all(_db.workouts),
+      'sets': await all(_db.workoutSets),
+      'exercises': await all(_db.customExercises),
       'favourites': await all(_db.favourites),
       'settings': [
         for (final s in await all(_db.settings))
           if (!_localSettings.contains(s['key'])) s,
       ],
     };
+    return seal(data, passphrase);
+  }
+
+  /// Locks [data] with [passphrase].
+  @visibleForTesting
+  Future<Uint8List> seal(Map<String, Object?> data, String passphrase) async {
     final json = jsonEncode(data);
     return _sealInBackground(json, passphrase);
   }
 
-  /// True for a diary without meals, foods, goals and weights.
+  /// True for a diary without meals, foods, goals, weights and training.
   Future<bool> isNew() => _db
       .customSelect(
         'SELECT EXISTS (SELECT 1 FROM meals UNION ALL SELECT 1 FROM '
         'custom_foods UNION ALL SELECT 1 FROM goals UNION ALL SELECT 1 FROM '
-        'body_metrics) AS used',
+        'body_metrics UNION ALL SELECT 1 FROM body_measures UNION ALL '
+        'SELECT 1 FROM workouts UNION ALL SELECT 1 FROM routines) AS used',
       )
       .map((r) => !r.read<bool>('used'))
       .getSingle();
@@ -99,6 +112,11 @@ class BackupService {
     final List<CustomFoodRow> foods;
     final List<GoalRow> goals;
     final List<BodyMetricRow> weights;
+    final List<BodyMeasureRow> measures;
+    final List<RoutineRow> plans;
+    final List<WorkoutRow> workouts;
+    final List<WorkoutSetRow> sets;
+    final List<CustomExerciseRow> exercises;
     final List<FavouriteRow> favourites;
     final List<SettingRow> settings;
     try {
@@ -116,6 +134,14 @@ class BackupService {
       goals = read('goals', GoalRow.fromJson);
       weights = read('weights', BodyMetricRow.fromJson);
       favourites = read('favourites', FavouriteRow.fromJson);
+      // Backups of versions before 0.8.0 have none of these.
+      List<T> readNew<T>(String k, T Function(Map<String, Object?>) f) =>
+          data.containsKey(k) ? read(k, f) : [];
+      measures = readNew('measures', BodyMeasureRow.fromJson);
+      plans = readNew('plans', RoutineRow.fromJson);
+      workouts = readNew('workouts', WorkoutRow.fromJson);
+      sets = readNew('sets', WorkoutSetRow.fromJson);
+      exercises = readNew('exercises', CustomExerciseRow.fromJson);
       settings = read('settings', SettingRow.fromJson);
     } on BackupException {
       rethrow;
@@ -153,8 +179,40 @@ class BackupService {
           _db.mealEntries,
         )..where((t) => t.mealId.equals(m.id))).go();
       }
+      final myWorkouts = {
+        for (final w in await _db.select(_db.workouts).get()) w.id: w.updatedAt,
+      };
+      final takeWorkouts = {
+        for (final w in workouts)
+          if (myWorkouts[w.id]?.isBefore(w.updatedAt) ?? true) w.id: w,
+      };
+      for (final id in takeWorkouts.keys) {
+        await (_db.delete(_db.workouts)..where((t) => t.id.equals(id))).go();
+      }
+      final follows = (await _db.select(_db.routines).get()).any(
+        (r) => r.active,
+      );
       await _db.batch((b) {
         b
+          ..insertAll(_db.workouts, takeWorkouts.values)
+          ..insertAll(_db.workoutSets, [
+            for (final s in sets)
+              if (takeWorkouts.containsKey(s.workoutId)) s,
+          ])
+          // Only one plan is followed, and the one of this phone stays.
+          ..insertAll(_db.routines, [
+            for (final p in plans) p.copyWith(active: p.active && !follows),
+          ], mode: InsertMode.insertOrIgnore)
+          ..insertAll(
+            _db.customExercises,
+            exercises,
+            mode: InsertMode.insertOrIgnore,
+          )
+          ..insertAll(
+            _db.bodyMeasures,
+            measures,
+            mode: InsertMode.insertOrIgnore,
+          )
           ..insertAll(_db.mealEntries, [
             for (final e in entries)
               if (takeMeals.containsKey(e.mealId)) e,

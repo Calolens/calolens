@@ -1,0 +1,41 @@
+> Train each muscle about twice a week, make the sets hard, and do a little more over time. That matters more than the perfect plan.
+
+## Why weights at all
+When you eat less, the body can take energy from fat and from muscle. Hard sets tell it to keep the muscle, and with enough protein it can even build some.
+The World Health Organization asks every adult to train the big muscles on two or more days a week, along with walking or sport.
+
+## How much in a week
+Count hard sets for each muscle. A set of a push-up counts fully for the chest and half for the arms, because they only help.
+On average more sets bring more growth, but each extra set brings less than the one before. A good place to start:
+:bars
+:bar Under two years of training | 9 | 6 to 12 sets for each muscle
+:bar After that | 15 | 10 to 20 sets
+Trends shows your sets beside the range that fits you. These ranges are a rule of thumb, not a law. Fewer sets still work, only more slowly.
+
+## How often
+Spread the sets so that you can do them well. Two days a week for each muscle suits most people. With the same number of sets in a week, more days alone do not seem to build more muscle.
+
+## How heavy
+Light and heavy weights can build about the same muscle, as long as the set is hard. Heavy weights build more strength. For most exercises 6 to 15 repetitions are practical.
+Stop when you could do only one to three more with good form. Going on until nothing moves brings little or nothing extra, and it makes the next set worse.
+
+## A session, step by step
+:steps Warm up with one or two easy sets of the first exercise | Start with the big exercises: squat, press, row | Rest two to three minutes after big exercises, one to two after small ones | Write down each set with one tap | Stop when you are done, not when you are destroyed
+
+## A little more each time
+Muscles grow when the work grows. When you reach the highest number of repetitions in every set, add a little weight next time. No heavier weight at hand? One or two more repetitions work about as well.
+CaloLens remembers your last sets and suggests the next small step.
+
+## No gym
+Push-ups, squats, lunges, rows with a full backpack and hip lifts are enough to begin. In small studies of young adults, push-ups at a matched load gave gains like those of the bench press. When an exercise gets easy, make it slower, use one leg, or put books in the backpack.
+! Sharp pain is a reason to stop. With heart disease, high blood pressure, an injury or during pregnancy, ask a doctor before you start.
+
+= Dose-response relationship between weekly resistance training volume and increases in muscle mass | Schoenfeld et al., Journal of Sports Sciences, 2017 | https://doi.org/10.1080/02640414.2016.1210197 | 15 studies: each extra weekly set went with slightly more growth.
+= The Resistance Training Dose Response | Pelland et al., Sports Medicine, 2026 | https://doi.org/10.1007/s40279-025-02344-w | 67 studies: more weekly sets build more muscle, with less and less extra. How often you train hardly matters for size.
+= How many times per week should a muscle be trained to maximize muscle hypertrophy? | Schoenfeld et al., Journal of Sports Sciences, 2019 | https://doi.org/10.1080/02640414.2018.1555906 | 25 studies: no clear difference between fewer and more days when the weekly work is equal. An older review by the same group favoured two days over one.
+= Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training | Schoenfeld et al., Journal of Strength and Conditioning Research, 2017 | https://doi.org/10.1519/JSC.0000000000002200 | 21 studies: light and heavy loads built similar muscle when sets were hard. Heavy loads built more strength.
+= Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy | Refalo et al., Sports Medicine, 2023 | https://doi.org/10.1007/s40279-022-01784-y | 15 studies: training to complete failure showed no clear advantage.
+= Give it a rest: inter-set rest interval duration and muscle hypertrophy | Singer et al., Frontiers in Sports and Active Living, 2024 | https://doi.org/10.3389/fspor.2024.1429789 | Nine studies: resting longer than a minute may help a little. The evidence is weak.
+= Progressive overload without progressing load? | Plotkin et al., PeerJ, 2022 | https://doi.org/10.7717/peerj.14142 | 43 people: adding repetitions worked about as well as adding weight.
+= Low-load bench press and push-up induce similar muscle hypertrophy and strength gain | Kikuchi and Nakazato, Journal of Exercise Science and Fitness, 2017 | https://doi.org/10.1016/j.jesf.2017.06.003 | 18 young men: similar gains in eight weeks.
+= World Health Organization 2020 guidelines on physical activity and sedentary behaviour | Bull et al., British Journal of Sports Medicine, 2020 | https://doi.org/10.1136/bjsports-2020-102955 | Muscle strengthening on two or more days a week for all adults.

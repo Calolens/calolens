@@ -1,0 +1,31 @@
+> Eat a normal meal one to three hours before you train, and have protein in the next meal after it. The day as a whole counts more than the clock.
+
+## Is there a magic half hour?
+For years people heard that muscle is lost without a shake right after training. A review of 23 studies found otherwise: once the protein of the whole day was counted, the timing no longer made a clear difference.
+So there is no reason to rush. If your last meal was many hours ago, eat soon after. If you had lunch two hours before, dinner is early enough.
+
+## Before
+The aim is energy without a heavy stomach. The closer to training, the smaller and lighter the meal:
+:steps Two to three hours before: a normal meal, such as rice, dal and curd | One hour before: something small, such as a banana with curd or two idlis | Less than half an hour: a fruit, or nothing at all
+Fat and a lot of fibre stay long in the stomach. Keep the parotta and the big salad for after.
+Do extra carbs make you stronger? For a session of normal length, mostly not. In a review of 49 studies they helped in some long sessions and after a night without food.
+
+## In the morning on an empty stomach
+That is fine for many healthy people. As far as we know, it does not make you lose more fat. If you feel weak or dizzy, eat half a banana first.
+
+## After
+A normal Indian meal has everything you need:
+:foods protein
+:food usda:2705954 | 120 | 120 g of cooked chicken breast
+:food usda:2705740 | 100 | 100 g of paneer
+:food recipe:egg_curry | 160 | 1 katori of egg curry
+:food recipe:rajma | 150 | 1 katori of rajma
+:food usda:2705418 | 170 | 1 bowl of curd
+Add rice or roti, and vegetables.
+
+## Drinking
+Drink when you are thirsty, and more on hot days. Water is enough for a session of an hour. After heavy sweating, salted buttermilk or lemon water with a pinch of salt also gives back some salt.
+! If you take insulin or diabetes tablets, do not train on an empty stomach before you have asked your doctor. Training can lower your blood sugar for hours. Keep sugar or glucose with you. If you shake, sweat or feel confused, stop and take it.
+
+= The effect of protein timing on muscle strength and hypertrophy: a meta-analysis | Schoenfeld, Aragon and Krieger, Journal of the International Society of Sports Nutrition, 2013 | https://doi.org/10.1186/1550-2783-10-53 | 23 studies: the total protein mattered, the timing did not clearly matter.
+= The Effect of Carbohydrate Intake on Strength and Resistance Training Performance: A Systematic Review | Henselmans et al., Nutrients, 2022 | https://doi.org/10.3390/nu14040856 | 49 studies: more carbs did not improve most strength sessions. They helped in some long or fasted ones.

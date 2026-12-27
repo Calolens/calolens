@@ -155,7 +155,7 @@ Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline b
 
 **Role:** The ways to log a meal. `WayButton`
 
-Sticker cards or soft pastel circles (yellow, pink, blue), each with one thin line icon in black and a short label. Cards stand two by two. On a phone with less than 670px between its system bars they become one row of 55px circles with the name below at 13px, so that the foods to add again stay in view. With large text the circles stand two by two.
+Sticker cards or soft pastel circles (yellow, pink, blue), each with one thin line icon in black and a short label. Cards stand two by two. On a phone with less than 760px between its system bars they become one row of 55px circles with the name below at 13px, so that the foods to add again and the workout row below them stay in view. The workout row has one line: the workout that runs, the next one of the plan, or "Workout". With large text the circles stand two by two.
 
 ### Phone Frame
 
@@ -265,6 +265,17 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Nothing yet.** Three paper cards in the confetti colours, and the one step that is missing: take a photo, or switch keeping them on
 - **Private.** The page says that the photos are only on this phone and not in the backup. With "Hide numbers" no calories are shown
 
+### Pictures of Foods
+
+**Role:** Knowing a dish again at a glance
+
+- **In a list.** A food with a picture shows it before its name, 42px with 9px corners and a 1px border. A food without one keeps the sign of its kind, in the middle of the same width, so that the names stay in line. The same in the diary, the search, the review and the log sheet (`FoodSign`)
+- **Opened.** The portion sheet shows it 80px wide with 17.5px corners at the start of its head. The maker and the licence stand under the name in small text, and a tap on the picture opens their page (`CreditedPicture`)
+- **Without room.** On a phone narrower than 350px and with large text, pictures step aside like the signs, so that names stay readable
+- **Never waiting, never an error.** Small copies are inside the app, and the sharp ones take their place quietly once they are there. No spinner, no empty frame and no message when a download fails
+- **Credits.** "Photo credits" in Data and licences lists every picture on the phone
+- **Which pictures.** One dish, seen from near, on its plate or in its bowl, without people, hands or text. A picture of another dish is worse than the sign
+
 ### Celebration
 
 **Role:** The moment after a meal is saved
@@ -331,6 +342,43 @@ Flat shapes joined by 2px carbon lines, no arrowheads larger than 7px and no per
 
 Provider logos stand on white circles. Lines draw themselves once in 600ms when a diagram comes into view, and are simply there when the phone asks for less motion. Every diagram has one sentence that says the same for a screen reader. With large text a diagram becomes a list. A step opens in place for its details (`AccordionRow`), and every number in an example comes from the food table and the app's own maths, never typed in.
 
+### Goal
+
+**Role:** Working out a daily goal and changing its parts. `GoalScreen`, `showMacroEditor`, `showBodyFat`
+
+- **The page.** The goal is the display number at the top and changes with every answer below it: about me, body fat, how much I move, weight training, what I want. A line under each choice says in words what it means, such as the kg a week. Nothing changes the goal in force until "Save goal"
+- **Macro editor.** A tap on a glass opens a sheet with protein, carbs and fat, each with a stepper of 5g, its share of the energy and the grams per kg. The energy stays, so carbs give way to protein and fat, and fat gives way to carbs. A bar in the three sticker colours shows the shares, with a 1px carbon line between them. "Back to suggested" undoes every change. An unusual amount gets one sentence with a warning sign, and is never refused
+- **Body fat.** One row with the percentage and where it comes from. Its sheet has four ways, as Segments: the estimate, a tape measure, a number the user knows, and drawings. The estimate says how rough it is
+- **Drawings.** Five plain outlines of a body from the neck to the thighs, one carbon line, white inside, no face, no clothes and no skin. They are the only people in the app. Each has its percentage below it, and the chosen one is a Choice Card
+- **Training days.** A switch gives training days more carbs. Its note has both amounts of energy
+
+### Workout
+
+**Role:** Writing down a workout while doing it, with one hand. `WorkoutScreen`
+
+- **Way in.** The green log pill offers a workout as a quiet row below the ways to log a meal. In the diary a workout is one row below the meals, with its name, the sets and the minutes. Energy burned is never shown and never added to the goal
+- **A set.** One bone row in a white card for its exercise: the number of the set, the weight, the repetitions, and a Plus Toggle that turns into a check. The amounts are filled in from last time. One tap on the check finishes the set and stores it at once. A tap on an amount opens a sheet with steppers. The first time there is no weight, so the check asks for it
+- **Rest.** After a set the time since then runs quietly at the bottom, beside the black pill that ends the workout. It never beeps
+- **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
+- **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first
+- **In Trends.** One bar for each muscle, carbon on Plaster, with the recommended range as two thin lines and the number of sets at the end. Progress of an exercise is a line like the one for weight
+
+### Check-in
+
+**Role:** Every two weeks, whether the goal works. A Paper Card in Trends
+
+One sentence with the result as its headline, then the numbers it comes from: the average weight of both weeks, the energy eaten, what the body probably uses. When something should change, the suggestion is a black pill with the new number in it, and "Keep my goal" a ghost pill. It never changes anything by itself, and the message after it offers undo. When something is missing, the card says what, in one line, without any blame. With "Hide numbers" there is no card.
+
+### Guides
+
+**Role:** Short articles about food and training. `GuidesScreen`, `GuideScreen`
+
+- **The way in.** One bone card in Trends, below what the food adds up to and above the weight. It also shows without any meals and when numbers are hidden. Settings does not list the guides
+- **The list.** One bone row for each guide with its icon, its title and the minutes it takes to read
+- **A guide.** A 35px headline, the most important thing in a Sticker Yellow card, then short sections with a 25px title, text at 18px and at most one flat drawing or table each. Lines of text are never longer than 640px. Numbers of foods come from the food table of the app
+- **Sources.** The studies stand in an Accordion Row at the end, with a link to each. A guide says what is uncertain, and when to ask a doctor
+- **Language.** A guide that is not translated opens in English and says so in one line
+
 ### Charts
 
 **Role:** Days and weight at a glance
@@ -385,14 +433,14 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people. The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Dishes have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 
 Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. An icon helps to find a word again at a glance. It always stands beside that word, never in its place, except in a Round Button, and a screen reader hears only the word.
 
 - **Nutrients.** Calories are a flame, protein a dumbbell, carbs an ear of grain, fat a drop and fibre a leaf. The same sign everywhere, and never for something else on the same page. Where the three stand in one line, as in the portion sheet, each icon sits on a 26px circle in its confetti colour with a 1px carbon border
-- **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. The sign is only a help to the eye and never changes a number
+- **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. A picture of the food takes its place where there is one. The sign is only a help to the eye and never changes a number
 - **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In lists each sits on a 42px white circle with a 1px carbon border (`VendorLogo`), and one in use carries a small check
 - **Engine.** Every job of the AI has one sign: the camera, the speech bubble, the ticked list for decisions, the note for a summary, the microphone and the speaker. The circuit stands for the engine itself
 - **Weight.** The scales stand before the weight in Trends, as they do where it is typed in. Charts carry no icons: their bars and lines are the picture

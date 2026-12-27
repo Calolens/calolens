@@ -1079,53 +1079,11 @@ abstract class AppLocalizations {
   /// **'Mostly sitting'**
   String get activitySedentary;
 
-  /// No description provided for @activityLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light exercise 1 to 3 days a week'**
-  String get activityLight;
-
-  /// No description provided for @activityModerate.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise 3 to 5 days a week'**
-  String get activityModerate;
-
-  /// No description provided for @activityActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise 6 to 7 days a week'**
-  String get activityActive;
-
-  /// No description provided for @activityVeryActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Physical job or hard training'**
-  String get activityVeryActive;
-
   /// No description provided for @pace.
   ///
   /// In en, this message translates to:
   /// **'What I want'**
   String get pace;
-
-  /// No description provided for @paceMaintain.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep my weight'**
-  String get paceMaintain;
-
-  /// No description provided for @paceLose.
-  ///
-  /// In en, this message translates to:
-  /// **'Lose {kg} kg a week'**
-  String paceLose(String kg);
-
-  /// No description provided for @paceGain.
-  ///
-  /// In en, this message translates to:
-  /// **'Gain {kg} kg a week'**
-  String paceGain(String kg);
 
   /// No description provided for @goalAdultsOnly.
   ///
@@ -5038,6 +4996,1374 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{id, select, roti{Roti (chapati)} ghee_roti{Roti with ghee} paratha{Plain paratha} aloo_paratha{Aloo paratha} naan{Naan} poori{Poori} jeera_rice{Jeera rice} veg_pulao{Vegetable pulao} chicken_biryani{Chicken biryani} veg_biryani{Vegetable biryani} khichdi{Moong dal khichdi} dal_tadka{Dal tadka} dal_makhani{Dal makhani} rajma{Rajma masala} chole{Chole (chana masala)} kadhi{Kadhi} palak_paneer{Palak paneer} paneer_butter_masala{Paneer butter masala} matar_paneer{Matar paneer} aloo_gobi{Aloo gobi} aloo_sabzi{Aloo sabzi} bhindi_masala{Bhindi masala} baingan_bharta{Baingan bharta} chicken_curry{Chicken curry} butter_chicken{Butter chicken} tandoori_chicken{Tandoori chicken} mutton_curry{Mutton curry} raita{Cucumber raita} chicken_65{Chicken 65} poha{Poha} samosa{Samosa} pakora{Onion pakora} parippu_vada{Parippu vada} dhokla{Dhokla} besan_chilla{Besan chilla} pav_bhaji{Pav bhaji (bhaji only)} masala_omelette{Masala omelette} gulab_jamun{Gulab jamun} kheer{Rice kheer} gajar_halwa{Gajar halwa} sooji_halwa{Sooji halwa} besan_ladoo{Besan ladoo} masala_chai_sugar{Milk tea with sugar} masala_chai_plain{Milk tea without sugar} sweet_lassi{Sweet lassi} buttermilk{Salted buttermilk (chaas)} idli{Idli} dosa{Plain dosa} masala_dosa{Masala dosa} uttapam{Onion uttapam} medu_vada{Medu vada} upma{Rava upma} ven_pongal{Ven pongal} sambar{Sambar} rasam{Rasam} coconut_chutney{Coconut chutney} lemon_rice{Lemon rice} curd_rice{Curd rice} puttu{Puttu} kadala_curry{Kadala curry} appam{Appam} idiyappam{Idiyappam} vegetable_stew{Kerala vegetable stew} avial{Avial} cabbage_thoran{Cabbage thoran} beans_thoran{Green bean thoran} kerala_parotta{Kerala parotta} kerala_fish_curry{Kerala fish curry} fish_fry{Fish fry} beef_ularthiyathu{Kerala beef fry} egg_curry{Egg curry} pazham_pori{Pazham pori} banana_chips{Kerala banana chips} semiya_payasam{Semiya payasam} filter_coffee_sugar{Filter coffee with sugar} filter_coffee_plain{Filter coffee without sugar} other{}}'**
   String dishName(String id);
+
+  /// No description provided for @changeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'change the amount'**
+  String get changeAmount;
+
+  /// No description provided for @activityWalks.
+  ///
+  /// In en, this message translates to:
+  /// **'Some walking or light sport'**
+  String get activityWalks;
+
+  /// No description provided for @activityFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'On my feet a lot, or sport most days'**
+  String get activityFeet;
+
+  /// No description provided for @activityJob.
+  ///
+  /// In en, this message translates to:
+  /// **'A physical job or hard sport'**
+  String get activityJob;
+
+  /// No description provided for @activityHardest.
+  ///
+  /// In en, this message translates to:
+  /// **'A physical job and hard sport'**
+  String get activityHardest;
+
+  /// No description provided for @activityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Without weight training. That comes next.'**
+  String get activityNote;
+
+  /// No description provided for @weightTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight training'**
+  String get weightTraining;
+
+  /// No description provided for @trainingAge.
+  ///
+  /// In en, this message translates to:
+  /// **'How long I have trained'**
+  String get trainingAge;
+
+  /// No description provided for @trainingUnder2.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 2 years'**
+  String get trainingUnder2;
+
+  /// No description provided for @training2to5.
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 5 years'**
+  String get training2to5;
+
+  /// No description provided for @trainingOver5.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 5 years'**
+  String get trainingOver5;
+
+  /// No description provided for @aimLoseFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose fat'**
+  String get aimLoseFat;
+
+  /// No description provided for @aimBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get aimBoth;
+
+  /// No description provided for @aimMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build muscle'**
+  String get aimMuscle;
+
+  /// No description provided for @aimBothNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The same weight, with less fat and more muscle. This works best for beginners and for people with more body fat.'**
+  String get aimBothNote;
+
+  /// No description provided for @paceGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get paceGentle;
+
+  /// No description provided for @paceSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get paceSteady;
+
+  /// No description provided for @paceFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get paceFast;
+
+  /// No description provided for @loseAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {kg} kg less a week, with {percent}% less energy than you probably use.'**
+  String loseAbout(String kg, String percent);
+
+  /// No description provided for @gainAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {kg} kg more a week, with {percent}% more energy than you probably use.'**
+  String gainAbout(String kg, String percent);
+
+  /// No description provided for @gainFastNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.'**
+  String get gainFastNote;
+
+  /// No description provided for @bodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat'**
+  String get bodyFat;
+
+  /// No description provided for @bodyFatEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'About {percent}%, estimated'**
+  String bodyFatEstimated(String percent);
+
+  /// No description provided for @bodyFatTape.
+  ///
+  /// In en, this message translates to:
+  /// **'About {percent}%, by tape measure'**
+  String bodyFatTape(String percent);
+
+  /// No description provided for @bodyFatOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%, your number'**
+  String bodyFatOwn(String percent);
+
+  /// No description provided for @bodyFatDrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'About {percent}%, from a drawing'**
+  String bodyFatDrawn(String percent);
+
+  /// No description provided for @fromEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get fromEstimate;
+
+  /// No description provided for @fromTape.
+  ///
+  /// In en, this message translates to:
+  /// **'Tape measure'**
+  String get fromTape;
+
+  /// No description provided for @fromDrawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing'**
+  String get fromDrawing;
+
+  /// No description provided for @bodyFatWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The goal uses your weight without fat to work out protein.'**
+  String get bodyFatWhy;
+
+  /// No description provided for @bodyFatEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out from your height, weight, age and sex. The formula was made with Europeans and often comes out too low for Indians. A tape measure is better.'**
+  String get bodyFatEstimateNote;
+
+  /// No description provided for @tapeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck: just below the voice box. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point. Keep the tape flat, but not tight.'**
+  String get tapeHelp;
+
+  /// No description provided for @tapeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers do not fit together. Please measure once more.'**
+  String get tapeWrong;
+
+  /// No description provided for @bodyFatOwnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From a scan or a scale. Scales at home can be several points off.'**
+  String get bodyFatOwnNote;
+
+  /// No description provided for @drawingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the one that looks most like you. This is only a rough guess.'**
+  String get drawingNote;
+
+  /// No description provided for @bodyDrawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline of a body with about {percent}% fat'**
+  String bodyDrawing(String percent);
+
+  /// No description provided for @useBodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {percent}%'**
+  String useBodyFat(String percent);
+
+  /// No description provided for @waist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get waist;
+
+  /// No description provided for @neck.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck'**
+  String get neck;
+
+  /// No description provided for @hips.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips'**
+  String get hips;
+
+  /// No description provided for @unitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'percent'**
+  String get unitPercent;
+
+  /// No description provided for @editMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein, carbs, fat'**
+  String get editMacros;
+
+  /// No description provided for @macroPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the energy\n{grams} g per kg'**
+  String macroPart(String percent, String grams);
+
+  /// No description provided for @macroPartShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the energy'**
+  String macroPartShort(String percent);
+
+  /// No description provided for @energyStays.
+  ///
+  /// In en, this message translates to:
+  /// **'The day stays at {kcal} kcal. When one amount changes, another gives way.'**
+  String energyStays(String kcal);
+
+  /// No description provided for @backToSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to suggested'**
+  String get backToSuggested;
+
+  /// No description provided for @noteProteinLow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is less protein than most adults need.'**
+  String get noteProteinLow;
+
+  /// No description provided for @noteProteinHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'For most people, more protein than this brings nothing extra.'**
+  String get noteProteinHigh;
+
+  /// No description provided for @noteFatLow.
+  ///
+  /// In en, this message translates to:
+  /// **'With less than 20% of the energy from fat, the body can miss essential fats and vitamins.'**
+  String get noteFatLow;
+
+  /// No description provided for @noteFatHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'This much fat leaves less room for carbs, which training and daily life run on.'**
+  String get noteFatHigh;
+
+  /// No description provided for @goalTapMacro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an amount to change it.'**
+  String get goalTapMacro;
+
+  /// No description provided for @goalLifterProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'More protein, because you train with weights. Tap an amount to change it.'**
+  String get goalLifterProtein;
+
+  /// No description provided for @goalOwnMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed these amounts. Tap one to change it again.'**
+  String get goalOwnMacros;
+
+  /// No description provided for @goalAskDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'With kidney disease or diabetes, ask a doctor before you eat more protein or change your carbs.'**
+  String get goalAskDoctor;
+
+  /// No description provided for @warnLean.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have little body fat. Losing more can cost you muscle and health.'**
+  String get warnLean;
+
+  /// No description provided for @moreCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'More carbs on training days'**
+  String get moreCarbs;
+
+  /// No description provided for @moreCarbsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{training} kcal on training days, {rest} kcal on the others'**
+  String moreCarbsNote(String training, String rest);
+
+  /// No description provided for @trainingDaysName.
+  ///
+  /// In en, this message translates to:
+  /// **'Training days'**
+  String get trainingDaysName;
+
+  /// No description provided for @unitAWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'a week'**
+  String get unitAWeek;
+
+  /// No description provided for @workout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get workout;
+
+  /// No description provided for @workoutGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on: {name}'**
+  String workoutGoOn(String name);
+
+  /// No description provided for @workoutToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {name}'**
+  String workoutToday(String name);
+
+  /// No description provided for @setsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 set} other{{n} sets}}'**
+  String setsCount(int n);
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String minutesShort(String n);
+
+  /// No description provided for @workoutRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get workoutRunning;
+
+  /// No description provided for @startWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startWorkout;
+
+  /// No description provided for @continueWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get continueWorkout;
+
+  /// No description provided for @finishWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get finishWorkout;
+
+  /// No description provided for @repeatLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the last one'**
+  String get repeatLast;
+
+  /// No description provided for @emptyWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty workout'**
+  String get emptyWorkout;
+
+  /// No description provided for @emptyWorkoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose exercises as you go'**
+  String get emptyWorkoutNote;
+
+  /// No description provided for @nextWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Next in your plan'**
+  String get nextWorkout;
+
+  /// No description provided for @otherWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Or another one'**
+  String get otherWorkouts;
+
+  /// No description provided for @plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plans;
+
+  /// No description provided for @plansNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a plan to follow it. You can change each one.'**
+  String get plansNote;
+
+  /// No description provided for @planFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full body'**
+  String get planFullBody;
+
+  /// No description provided for @planFullBodyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days a week, in a gym. A good start for beginners.'**
+  String get planFullBodyNote;
+
+  /// No description provided for @planUpperLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper and lower body'**
+  String get planUpperLower;
+
+  /// No description provided for @planUpperLowerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'4 days a week, in a gym. For people who have trained for some months.'**
+  String get planUpperLowerNote;
+
+  /// No description provided for @planPushPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, pull, legs'**
+  String get planPushPull;
+
+  /// No description provided for @planPushPullNote.
+  ///
+  /// In en, this message translates to:
+  /// **'6 days a week, in a gym. For people with experience and time.'**
+  String get planPushPullNote;
+
+  /// No description provided for @planHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At home'**
+  String get planHome;
+
+  /// No description provided for @planHomeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days a week, with your own body, a backpack and a chair.'**
+  String get planHomeNote;
+
+  /// No description provided for @ownPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'My own plan'**
+  String get ownPlan;
+
+  /// No description provided for @ownPlanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose every exercise yourself'**
+  String get ownPlanNote;
+
+  /// No description provided for @sessionUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper body'**
+  String get sessionUpper;
+
+  /// No description provided for @sessionLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower body'**
+  String get sessionLower;
+
+  /// No description provided for @sessionPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push'**
+  String get sessionPush;
+
+  /// No description provided for @sessionPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull'**
+  String get sessionPull;
+
+  /// No description provided for @sessionLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs'**
+  String get sessionLegs;
+
+  /// No description provided for @planFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You now follow: {name}'**
+  String planFollowed(String name);
+
+  /// No description provided for @planStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop following'**
+  String get planStop;
+
+  /// No description provided for @planStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'You follow no plan now'**
+  String get planStopped;
+
+  /// No description provided for @planDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan deleted'**
+  String get planDeleted;
+
+  /// No description provided for @deletePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get deletePlan;
+
+  /// No description provided for @copyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy plan'**
+  String get copyPlan;
+
+  /// No description provided for @copyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String copyName(String name);
+
+  /// No description provided for @editPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name}'**
+  String editPlan(String name);
+
+  /// No description provided for @planName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get planName;
+
+  /// No description provided for @workoutName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get workoutName;
+
+  /// No description provided for @addWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a workout'**
+  String get addWorkout;
+
+  /// No description provided for @removeWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this workout'**
+  String get removeWorkout;
+
+  /// No description provided for @workoutRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout removed'**
+  String get workoutRemoved;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an exercise'**
+  String get addExercise;
+
+  /// No description provided for @exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get exercises;
+
+  /// No description provided for @searchExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Search exercises'**
+  String get searchExercise;
+
+  /// No description provided for @noEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment'**
+  String get noEquipment;
+
+  /// No description provided for @ownExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{name}”'**
+  String ownExercise(String name);
+
+  /// No description provided for @ownExerciseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'As your own exercise'**
+  String get ownExerciseNote;
+
+  /// No description provided for @ownExerciseMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which muscle is it for?'**
+  String get ownExerciseMuscle;
+
+  /// No description provided for @ownExerciseKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you write down?'**
+  String get ownExerciseKind;
+
+  /// No description provided for @kindLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get kindLoad;
+
+  /// No description provided for @kindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get kindBody;
+
+  /// No description provided for @kindHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get kindHold;
+
+  /// No description provided for @kindCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get kindCardio;
+
+  /// No description provided for @muscleChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get muscleChest;
+
+  /// No description provided for @muscleBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get muscleBack;
+
+  /// No description provided for @muscleShoulders.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulders'**
+  String get muscleShoulders;
+
+  /// No description provided for @muscleBiceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps'**
+  String get muscleBiceps;
+
+  /// No description provided for @muscleTriceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps'**
+  String get muscleTriceps;
+
+  /// No description provided for @muscleQuads.
+  ///
+  /// In en, this message translates to:
+  /// **'Front of thighs'**
+  String get muscleQuads;
+
+  /// No description provided for @muscleHamstrings.
+  ///
+  /// In en, this message translates to:
+  /// **'Back of thighs'**
+  String get muscleHamstrings;
+
+  /// No description provided for @muscleGlutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Glutes'**
+  String get muscleGlutes;
+
+  /// No description provided for @muscleCalves.
+  ///
+  /// In en, this message translates to:
+  /// **'Calves'**
+  String get muscleCalves;
+
+  /// No description provided for @muscleCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core'**
+  String get muscleCore;
+
+  /// No description provided for @muscleCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio'**
+  String get muscleCardio;
+
+  /// No description provided for @muscleAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'{main}, helped by {others}'**
+  String muscleAlso(String main, String others);
+
+  /// No description provided for @repsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 rep} other{{n} reps}}'**
+  String repsShort(int n);
+
+  /// No description provided for @secondsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String secondsShort(String n);
+
+  /// No description provided for @extraKg.
+  ///
+  /// In en, this message translates to:
+  /// **'+{kg} kg'**
+  String extraKg(String kg);
+
+  /// No description provided for @extraWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra weight'**
+  String get extraWeight;
+
+  /// No description provided for @setNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n}'**
+  String setNumber(String n);
+
+  /// No description provided for @rangeReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} repetitions'**
+  String rangeReps(String low, String high);
+
+  /// No description provided for @rangeSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} seconds'**
+  String rangeSeconds(String low, String high);
+
+  /// No description provided for @rangeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} minutes'**
+  String rangeMinutes(String low, String high);
+
+  /// No description provided for @heavierNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time you did all the repetitions in every set. Today it is a little heavier.'**
+  String get heavierNote;
+
+  /// No description provided for @sinceLastSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} since the last set'**
+  String sinceLastSet(String time);
+
+  /// No description provided for @addSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a set'**
+  String get addSet;
+
+  /// No description provided for @deleteSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this set'**
+  String get deleteSet;
+
+  /// No description provided for @setDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Set deleted'**
+  String get setDeleted;
+
+  /// No description provided for @exerciseRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String exerciseRemoved(String name);
+
+  /// No description provided for @removeExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeExercise(String name);
+
+  /// No description provided for @setDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n} of {name}, {amount}'**
+  String setDone(String n, String name, String amount);
+
+  /// No description provided for @changeSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Change set {n} of {name}'**
+  String changeSet(String n, String name);
+
+  /// No description provided for @workoutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout saved: {sets}'**
+  String workoutSaved(String sets);
+
+  /// No description provided for @workoutNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No set was done, so nothing was saved'**
+  String get workoutNothing;
+
+  /// No description provided for @workoutDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout deleted'**
+  String get workoutDeleted;
+
+  /// No description provided for @deleteWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete workout'**
+  String get deleteWorkout;
+
+  /// No description provided for @workoutNotInGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy from training is not added to the food you can eat. Your daily goal has a place for your training days.'**
+  String get workoutNotInGoal;
+
+  /// No description provided for @workoutCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop when something hurts. With an illness, an injury or during pregnancy, ask a doctor before you start.'**
+  String get workoutCare;
+
+  /// No description provided for @workoutNoExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first exercise'**
+  String get workoutNoExercises;
+
+  /// No description provided for @sets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get sets;
+
+  /// No description provided for @least.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get least;
+
+  /// No description provided for @most.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get most;
+
+  /// No description provided for @workoutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workouts did not load.'**
+  String get workoutFailed;
+
+  /// No description provided for @workoutGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout is not there any more.'**
+  String get workoutGone;
+
+  /// No description provided for @aDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {note}'**
+  String aDay(String day, String note);
+
+  /// No description provided for @trainingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get trainingTitle;
+
+  /// No description provided for @trainingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 workout} other{{n} workouts}}'**
+  String trainingCount(int n);
+
+  /// No description provided for @setsPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per muscle in a week'**
+  String get setsPerWeek;
+
+  /// No description provided for @setsRangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The two lines mark {low} to {high} sets, a good amount for you. A muscle that only helps counts half.'**
+  String setsRangeNote(String low, String high);
+
+  /// No description provided for @muscleSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle}: {sets} sets a week'**
+  String muscleSets(String muscle, String sets);
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @progressLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated best single lift, in kg'**
+  String get progressLoad;
+
+  /// No description provided for @progressReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Most repetitions in a set'**
+  String get progressReps;
+
+  /// No description provided for @progressSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest set, in seconds'**
+  String get progressSeconds;
+
+  /// No description provided for @progressMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest session, in minutes'**
+  String get progressMinutes;
+
+  /// No description provided for @progressSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The line starts after a second workout with this exercise.'**
+  String get progressSoon;
+
+  /// No description provided for @chooseExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get chooseExercise;
+
+  /// No description provided for @progressWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} workouts, from {low} to {high}'**
+  String progressWords(String n, String low, String high);
+
+  /// No description provided for @weightMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add weight'**
+  String get weightMissing;
+
+  /// No description provided for @checkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get checkIn;
+
+  /// No description provided for @checkInFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next check-in is on {day}.'**
+  String checkInFrom(String day);
+
+  /// No description provided for @checkInNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Every two weeks CaloLens can check if your goal works. In the last 14 days it needs meals on 10 days (now {days}) and your weight on 4 mornings of each week (now {first} and {second}).'**
+  String checkInNeeds(String days, String first, String second);
+
+  /// No description provided for @checkInKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get checkInKeep;
+
+  /// No description provided for @checkInLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat a little less'**
+  String get checkInLess;
+
+  /// No description provided for @checkInMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat a little more'**
+  String get checkInMore;
+
+  /// No description provided for @checkInMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a little more'**
+  String get checkInMove;
+
+  /// No description provided for @checkInMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'First meet your goal'**
+  String get checkInMeet;
+
+  /// No description provided for @checkInNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last two weeks'**
+  String get checkInNumbers;
+
+  /// No description provided for @checkInDown.
+  ///
+  /// In en, this message translates to:
+  /// **'In a week your average weight went down by {kg} kg.'**
+  String checkInDown(String kg);
+
+  /// No description provided for @checkInUp.
+  ///
+  /// In en, this message translates to:
+  /// **'In a week your average weight went up by {kg} kg.'**
+  String checkInUp(String kg);
+
+  /// No description provided for @checkInSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your average weight stayed the same.'**
+  String get checkInSame;
+
+  /// No description provided for @checkInWaist.
+  ///
+  /// In en, this message translates to:
+  /// **'Your waist is {cm} cm smaller.'**
+  String checkInWaist(String cm);
+
+  /// No description provided for @checkInWhyKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'That fits your goal, so nothing needs to change.'**
+  String get checkInWhyKeep;
+
+  /// No description provided for @checkInWhyStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'You met your goal, but it hardly makes you lighter. Protein stays the same, carbs and fat go down a little.'**
+  String get checkInWhyStuck;
+
+  /// No description provided for @checkInWhyGain.
+  ///
+  /// In en, this message translates to:
+  /// **'That is faster than muscle can grow. Protein stays the same, carbs and fat go down a little.'**
+  String get checkInWhyGain;
+
+  /// No description provided for @checkInWhyKeepLess.
+  ///
+  /// In en, this message translates to:
+  /// **'You want to stay about the same weight. Protein stays the same, carbs and fat go down a little.'**
+  String get checkInWhyKeepLess;
+
+  /// No description provided for @checkInWhyFast.
+  ///
+  /// In en, this message translates to:
+  /// **'That is so fast that you can lose muscle too. A little more food helps to keep it.'**
+  String get checkInWhyFast;
+
+  /// No description provided for @checkInWhySlow.
+  ///
+  /// In en, this message translates to:
+  /// **'That is too slow to build much muscle. A little more food helps.'**
+  String get checkInWhySlow;
+
+  /// No description provided for @checkInWhyMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is already at the lowest safe amount. Try about 2,000 steps more a day, or an easy walk of 30 minutes twice a week.'**
+  String get checkInWhyMove;
+
+  /// No description provided for @checkInWhyMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'You ate {eaten} kcal a day, and your goal is {goal}. Try to get closer to it for two weeks before you change it.'**
+  String checkInWhyMeet(String eaten, String goal);
+
+  /// No description provided for @checkInAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average weight'**
+  String get checkInAverage;
+
+  /// No description provided for @checkInWeights.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} kg, then {after} kg'**
+  String checkInWeights(String before, String after);
+
+  /// No description provided for @checkInEaten.
+  ///
+  /// In en, this message translates to:
+  /// **'You ate a day'**
+  String get checkInEaten;
+
+  /// No description provided for @checkInUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your body uses a day, about'**
+  String get checkInUses;
+
+  /// No description provided for @checkInSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goal to {kcal} kcal'**
+  String checkInSet(String kcal);
+
+  /// No description provided for @checkInStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my goal'**
+  String get checkInStay;
+
+  /// No description provided for @checkInNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on this phone from what you logged. An estimate, not medical advice.'**
+  String get checkInNote;
+
+  /// No description provided for @waistAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your waist'**
+  String get waistAdd;
+
+  /// No description provided for @waistNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Men at the navel, women at the narrowest point. In the morning, once or twice a month.'**
+  String get waistNote;
+
+  /// No description provided for @waistSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist saved: {cm} cm'**
+  String waistSaved(String cm);
+
+  /// No description provided for @waistOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{cm} cm, {day}'**
+  String waistOn(String cm, String day);
+
+  /// No description provided for @learnedKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {kcal} kcal a day that your check-ins found.'**
+  String learnedKcal(String kcal);
+
+  /// No description provided for @guides.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides'**
+  String get guides;
+
+  /// No description provided for @guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get guide;
+
+  /// No description provided for @guidesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Short reads about eating and training, with the studies behind them.'**
+  String get guidesIntro;
+
+  /// No description provided for @guidesInEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'The guides are only in English and Hindi for now.'**
+  String get guidesInEnglish;
+
+  /// No description provided for @guideMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min to read'**
+  String guideMinutes(String n);
+
+  /// No description provided for @guideStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'The studies behind this'**
+  String get guideStudies;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose fat and build muscle'**
+  String get guideBoth;
+
+  /// No description provided for @guideCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'How calories work'**
+  String get guideCalories;
+
+  /// No description provided for @guideProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein from Indian food'**
+  String get guideProtein;
+
+  /// No description provided for @guideCarbsFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs and fat'**
+  String get guideCarbsFat;
+
+  /// No description provided for @guideAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating around a workout'**
+  String get guideAround;
+
+  /// No description provided for @guideTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'How to train'**
+  String get guideTraining;
+
+  /// No description provided for @guideCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio and steps'**
+  String get guideCardio;
+
+  /// No description provided for @guideSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep and stress'**
+  String get guideSleep;
+
+  /// No description provided for @guideSupplements.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplements'**
+  String get guideSupplements;
+
+  /// No description provided for @guideProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring progress'**
+  String get guideProgress;
+
+  /// No description provided for @guidesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating, training, sleep and more'**
+  String get guidesNote;
+
+  /// No description provided for @foodPictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Download food photos'**
+  String get foodPictures;
+
+  /// No description provided for @foodPicturesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All dishes together from GitHub. For another food that you open, only its name goes to Wikipedia.'**
+  String get foodPicturesNote;
+
+  /// No description provided for @pictureBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {author}, {licence}'**
+  String pictureBy(String author, String licence);
+
+  /// No description provided for @pictureCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo credits'**
+  String get pictureCredits;
+
+  /// No description provided for @pictureCreditsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.'**
+  String get pictureCreditsIntro;
+
+  /// No description provided for @leavesFood.
+  ///
+  /// In en, this message translates to:
+  /// **'The name of a food you open, for its photo'**
+  String get leavesFood;
 }
 
 class _AppLocalizationsDelegate

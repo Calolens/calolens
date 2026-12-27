@@ -19,9 +19,11 @@ CI runs these for every pull request:
 dart format app/lib app/test packages
 flutter analyze
 (cd packages/food_core && dart test)
+(cd packages/training_core && dart test)
 (cd packages/ai_core && dart test)
 (cd app && flutter test)
 (cd tools/food_db_builder && python3 -m pytest)
+python3 tools/dish_pictures/build.py --check
 ```
 
 ## Where things are
@@ -29,12 +31,15 @@ flutter analyze
 | Folder | What |
 | - | - |
 | `app/` | The Flutter app |
-| `packages/food_core/` | Nutrition maths, portions, matching, offline text parser. Plain Dart |
+| `packages/food_core/` | Nutrition maths, goals, portions, matching, offline text parser. Plain Dart |
+| `packages/training_core/` | Exercises, starter plans and training maths. Plain Dart |
 | `packages/ai_core/` | AI providers, reply checks. Plain Dart |
 | `prompts/` | The text sent to AI models. Run `dart run tool/embed_prompts.dart` in `packages/ai_core` after a change |
 | `tools/food_db_builder/` | Builds the food database from USDA data and our recipes |
 | `app/lib/l10n/` | All text of the app, one file for each language |
 | `tools/l10n/` | Builds the names of days and months that Flutter does not have |
+| `pictures/` | Photos of dishes with their makers and licences. The app downloads them from here |
+| `tools/dish_pictures/` | Checks the photos and packs them for the app |
 | `tools/quick_match/` | Builds the dish vectors for on-device photo suggestions |
 
 ## Recipes

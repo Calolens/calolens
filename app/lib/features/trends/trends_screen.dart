@@ -13,14 +13,18 @@ import '../../core/icons.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../guides/guide.dart';
+import '../guides/guide_link.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../log/log_actions.dart';
 import 'charts.dart';
+import 'check_in_card.dart';
 import 'insights.dart';
 import '../../widgets/waiting.dart';
 import '../../widgets/whole_words.dart';
+import 'training_card.dart';
 import 'weight_card.dart';
 
 /// Twice the longest period, so that another period needs no loading and each
@@ -77,15 +81,29 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             const SizedBox(height: Gap.x31),
             if (hide)
               ..._without(ref.watch(_mealsProvider(today)), today)
-            else ...[
+            else
               ..._with(
                 ref.watch(_totalsProvider(today)),
                 ref.watch(goalProvider(today)),
                 today,
               ),
+            const SizedBox(height: Gap.x42),
+            RowTile(
+              icon: AppIcons.guides,
+              title: context.l.guides,
+              note: context.l.guidesNote,
+              onTap: () => context.push('/guides'),
+            ),
+            if (!hide) ...[
               SectionTitle(context.l.weight),
               WeightCard(today: today, length: _length),
+              const SizedBox(height: Gap.x13),
+              WaistRow(today: today),
+              CheckInCard(today: today),
+              const SizedBox(height: Gap.x13),
+              const GuideLink(GuideId.progress),
             ],
+            TrainingCards(today: today, length: _length),
           ],
         ),
       ),

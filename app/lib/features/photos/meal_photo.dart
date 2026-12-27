@@ -6,6 +6,25 @@ import '../../core/icons.dart';
 import '../../core/state.dart';
 import '../../core/theme.dart';
 
+/// The thin border around every photo.
+class PhotoFrame extends StatelessWidget {
+  const PhotoFrame({required this.radius, required this.child, super.key});
+
+  final BorderRadius radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(color: Hue.plaster, borderRadius: radius),
+    foregroundDecoration: BoxDecoration(
+      borderRadius: radius,
+      border: const Border.fromBorderSide(hairline),
+    ),
+    child: child,
+  );
+}
+
 /// The photo kept with a meal, in a thin border. It fills the space it gets,
 /// or shows all of the photo when it is [whole].
 /// [instead] is shown when the file is gone.
@@ -40,15 +59,8 @@ class MealPhoto extends ConsumerWidget {
       cacheWidth: width == null
           ? null
           : (width * 2 * MediaQuery.devicePixelRatioOf(context)).round(),
-      frameBuilder: (_, image, _, _) => Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(color: Hue.plaster, borderRadius: radius),
-        foregroundDecoration: BoxDecoration(
-          borderRadius: radius,
-          border: const Border.fromBorderSide(hairline),
-        ),
-        child: image,
-      ),
+      frameBuilder: (_, image, _, _) =>
+          PhotoFrame(radius: radius, child: image),
       errorBuilder: (_, _, _) =>
           instead ??
           Container(
