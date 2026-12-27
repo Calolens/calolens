@@ -35,6 +35,7 @@ final foodsProvider = Provider<FoodRepository>(
   (ref) => FoodRepository(
     ref.watch(databaseProvider),
     ref.watch(appDataProvider).pack,
+    sources: ref.watch(settingsProvider.select((s) => s.foodSources)),
   ),
 );
 final diaryProvider = Provider<DiaryRepository>(

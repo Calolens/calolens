@@ -27,19 +27,9 @@ import '../../widgets/whole_words.dart';
 final _resultsProvider = FutureProvider.autoDispose
     .family<List<FoodMatch>, String>((ref, q) async {
       ref.watch(ownFoodsChangedProvider);
-      final list = await ref
+      return ref
           .watch(foodsProvider)
           .search(q, cuisines: ref.watch(settingsProvider).cuisines);
-      String name(FoodMatch m) => m.food.title.toLowerCase();
-      final dishes = {
-        for (final m in list)
-          if (m.food.source == FoodSource.recipe) name(m),
-      };
-      // The same dish twice would be a choice between two unknown numbers.
-      return [
-        for (final m in list)
-          if (m.food.source != FoodSource.usda || !dishes.contains(name(m))) m,
-      ];
     });
 
 /// Favourites and recent foods, each with the amount used last time.
@@ -882,7 +872,7 @@ class _FoodRow extends ConsumerWidget {
       FoodSource.user => l.tagYours,
       FoodSource.aiEstimate => l.sourceAi,
       FoodSource.off => l.tagScanned,
-      FoodSource.usda || FoodSource.recipe => null,
+      FoodSource.usda || FoodSource.uk || FoodSource.recipe => null,
     };
     return Semantics(
       button: true,

@@ -102,6 +102,7 @@
   "fatLots": "A lot",
   "fatQuestion": "How much oil, ghee or butter?",
   "sourceUsda": "USDA",
+  "sourceUk": "UK food data",
   "sourceRecipe": "Our recipe, an estimate",
   "sourceOff": "Open Food Facts",
   "sourceUser": "Your food",

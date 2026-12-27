@@ -51,7 +51,8 @@ class BackupService {
 
   final AppDatabase _db;
 
-  /// Everything except API keys, AI history, photos and cached products.
+  /// Everything except API keys, AI history, photos of meals and cached
+  /// products.
   Future<Uint8List> create(String passphrase) async {
     Future<List<Map<String, Object?>>> all<T extends Table, D>(
       TableInfo<T, D> t,
@@ -67,6 +68,15 @@ class BackupService {
       ],
       'entries': await all(_db.mealEntries),
       'foods': await all(_db.customFoods),
+      'pictures': [
+        for (final p in await _db.select(_db.foodPictures).get())
+          {
+            'foodId': p.foodId,
+            'photo': p.photo == null ? null : base64Encode(p.photo!),
+            'picture': p.picture,
+            'updatedAt': p.updatedAt.millisecondsSinceEpoch,
+          },
+      ],
       'goals': await all(_db.goals),
       'weights': await all(_db.bodyMetrics),
       'measures': await all(_db.bodyMeasures),
@@ -110,6 +120,7 @@ class BackupService {
     final List<MealRow> meals;
     final List<MealEntryRow> entries;
     final List<CustomFoodRow> foods;
+    final List<FoodPictureRow> pictures;
     final List<GoalRow> goals;
     final List<BodyMetricRow> weights;
     final List<BodyMeasureRow> measures;
@@ -142,6 +153,7 @@ class BackupService {
       workouts = readNew('workouts', WorkoutRow.fromJson);
       sets = readNew('sets', WorkoutSetRow.fromJson);
       exercises = readNew('exercises', CustomExerciseRow.fromJson);
+      pictures = readNew('pictures', _picture);
       settings = read('settings', SettingRow.fromJson);
     } on BackupException {
       rethrow;
@@ -156,6 +168,10 @@ class BackupService {
       final myFoods = {
         for (final f in await _db.select(_db.customFoods).get())
           f.id: f.updatedAt,
+      };
+      final myPictures = {
+        for (final p in await _db.select(_db.foodPictures).get())
+          p.foodId: p.updatedAt,
       };
       final takeMeals = {
         for (final m in meals)
@@ -222,6 +238,10 @@ class BackupService {
             takeFoods,
             mode: InsertMode.insertOrReplace,
           )
+          ..insertAll(_db.foodPictures, [
+            for (final p in pictures)
+              if (myPictures[p.foodId]?.isBefore(p.updatedAt) ?? true) p,
+          ], mode: InsertMode.insertOrReplace)
           ..insertAll(_db.goals, goals, mode: InsertMode.insertOrIgnore)
           ..insertAll(_db.bodyMetrics, weights, mode: InsertMode.insertOrIgnore)
           ..insertAll(
@@ -244,6 +264,16 @@ class BackupService {
     });
   }
 }
+
+FoodPictureRow _picture(Map<String, Object?> m) => FoodPictureRow(
+  foodId: m['foodId']! as String,
+  photo: switch (m['photo']) {
+    null => null,
+    final photo => base64Decode(photo as String),
+  },
+  picture: m['picture'] as String?,
+  updatedAt: DateTime.fromMillisecondsSinceEpoch(m['updatedAt']! as int),
+);
 
 // Key stretching is slow on purpose, so it runs off the UI thread. These are
 // top-level because a closure in the service would try to send the database.

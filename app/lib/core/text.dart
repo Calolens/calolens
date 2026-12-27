@@ -108,6 +108,7 @@ extension Labels on AppLocalizations {
 
   String source(FoodSource s) => switch (s) {
     FoodSource.usda => sourceUsda,
+    FoodSource.uk => sourceUk,
     FoodSource.recipe => sourceRecipe,
     FoodSource.off => sourceOff,
     FoodSource.user => sourceUser,

@@ -180,6 +180,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'UK food data';
+
+  @override
   String get sourceRecipe => 'আমাদের রেসিপি থেকে অনুমান';
 
   @override

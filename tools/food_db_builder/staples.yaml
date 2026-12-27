@@ -1,5 +1,6 @@
-# Everyday names for common USDA foods, so that "dahi" or "പാൽ" finds the
-# plain food first. Key: exact USDA description. The build stops if one is
+# Everyday names for common foods, so that "dahi" or "പാൽ" finds the
+# plain food first. Key: exact name in
+# the USDA or the UK list. The build stops if one is
 # missing. Do not add a name here that one of our recipes already uses.
 "Rice, white, cooked, no added fat":
   en: [rice, white rice, plain rice, cooked rice, steamed rice, boiled rice, chawal, choru, sadam]
@@ -189,3 +190,51 @@
   en: [green tea]
 "Coffee, brewed":
   en: [black coffee, plain coffee]
+"Mushrooms, raw":
+  en: [mushroom, mushrooms]
+"Fish, tuna, NFS":
+  en: [tuna, tuna fish]
+"Fish, salmon, grilled":
+  en: [salmon, salmon fish]
+"Fish, sardines, canned":
+  en: [canned sardines]
+"Quinoa, cooked":
+  en: [quinoa]
+"Soybean curd":
+  en: [tofu]
+"Textured vegetable protein, dry":
+  en: [soya chunks, soy chunks, soya nuggets, meal maker]
+"Cake, sponge":
+  en: [cake, plain cake]
+"Corn, fresh, cooked, no added fat":
+  en: [corn, sweet corn, sweetcorn, corn on the cob, bhutta]
+"Peas, boiled in unsalted water":
+  en: [peas, green peas, matar]
+"Strawberries, raw":
+  en: [strawberry, strawberries]
+"Coconut, flesh only, fresh":
+  en: [coconut, fresh coconut, nariyal]
+"Bread, white, toasted":
+  en: [toast, bread toast]
+"Pasta, cooked":
+  en: [pasta, spaghetti, macaroni]
+"Pancakes, NFS":
+  en: [pancake, pancakes]
+"Chocolate, milk":
+  en: [chocolate, milk chocolate]
+"Mayonnaise, regular":
+  en: [mayonnaise, mayo]
+"Salad, green":
+  en: [salad, green salad]
+"Sugar, brown":
+  en: [jaggery, gur, brown sugar]
+"Jellabi, homemade":
+  en: [jalebi, jilebi, jellabi]
+"Chickpea flour (besan)":
+  en: [besan, gram flour, kadalai maavu]
+"Flour, wheat, wholemeal":
+  en: [wheat flour, atta, whole wheat flour]
+"Flour, wheat, white, plain, soft":
+  en: [maida, white flour, plain flour]
+"Semolina, raw":
+  en: [semolina, sooji, suji, rava]

@@ -180,6 +180,9 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'UK food data';
+
+  @override
   String get sourceRecipe => 'साढ़ी रेसिपी, इक अंदाजा';
 
   @override

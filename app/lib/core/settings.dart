@@ -1,10 +1,28 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:food_core/food_core.dart';
 import 'package:meta/meta.dart';
 
 import 'db/database.dart';
 import 'engine.dart';
+import 'food_sources.dart';
+
+/// The nutrients that people can choose to see. The data of many foods lacks
+/// some of them.
+enum Extra {
+  fiber,
+  sugar,
+  satFat,
+  sodium;
+
+  double? of(Nutrients n) => switch (this) {
+    fiber => n.fiber,
+    sugar => n.sugar,
+    satFat => n.satFat,
+    sodium => n.sodiumMg,
+  };
+}
 
 /// Preferences. None of these are secret.
 @immutable
@@ -17,6 +35,8 @@ class AppSettings {
     this.aiSummaries = true,
     this.barcodeLookup = true,
     this.foodPictures = true,
+    this.foodSources = const FoodSources(),
+    this.nutrients = const {Extra.fiber},
     this.appLanguage,
     this.language,
     this.cuisines = const {},
@@ -32,6 +52,11 @@ class AppSettings {
       aiSummaries: flag('ai_summaries', true),
       barcodeLookup: flag('barcode_lookup', true),
       foodPictures: flag('food_pictures', true),
+      foodSources: FoodSources.parse(m['food_sources']),
+      nutrients: {
+        for (final e in Extra.values)
+          if ((m['nutrients'] ?? 'fiber').split(',').contains(e.name)) e,
+      },
       appLanguage: _said(m['app_language']),
       // Before 0.7.0 English was stored without anyone choosing it.
       language: m['app_language'] == null && m['language'] == 'en-IN'
@@ -61,6 +86,10 @@ class AppSettings {
   /// Whether pictures of foods may be downloaded. The small ones in the app are
   /// shown either way.
   final bool foodPictures;
+  final FoodSources foodSources;
+
+  /// What foods and meals show besides protein, carbs and fat.
+  final Set<Extra> nutrients;
 
   /// The code of an app language. Null to follow the phone.
   final String? appLanguage;
@@ -77,6 +106,8 @@ class AppSettings {
     'ai_summaries': aiSummaries ? '1' : '0',
     'barcode_lookup': barcodeLookup ? '1' : '0',
     'food_pictures': foodPictures ? '1' : '0',
+    'food_sources': '$foodSources',
+    'nutrients': [for (final e in nutrients) e.name].join(','),
     'app_language': appLanguage ?? '',
     'language': language ?? '',
     'cuisines': cuisines.join(','),
@@ -90,6 +121,8 @@ class AppSettings {
     bool? aiSummaries,
     bool? barcodeLookup,
     bool? foodPictures,
+    FoodSources? foodSources,
+    Set<Extra>? nutrients,
     String? language,
     Set<String>? cuisines,
   }) => AppSettings(
@@ -100,6 +133,8 @@ class AppSettings {
     aiSummaries: aiSummaries ?? this.aiSummaries,
     barcodeLookup: barcodeLookup ?? this.barcodeLookup,
     foodPictures: foodPictures ?? this.foodPictures,
+    foodSources: foodSources ?? this.foodSources,
+    nutrients: nutrients ?? this.nutrients,
     appLanguage: appLanguage,
     language: language ?? this.language,
     cuisines: cuisines ?? this.cuisines,

@@ -329,6 +329,12 @@ abstract class AppLocalizations {
   /// **'USDA'**
   String get sourceUsda;
 
+  /// No description provided for @sourceUk.
+  ///
+  /// In en, this message translates to:
+  /// **'UK food data'**
+  String get sourceUk;
+
   /// No description provided for @sourceRecipe.
   ///
   /// In en, this message translates to:

@@ -11,6 +11,7 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:food_core/food_core.dart' show FoodKind;
 import 'package:image/image.dart' as img;
 
 /// All but 19.5 MB arrive, then the phone is full.
@@ -166,5 +167,17 @@ void main() {
       expect((state() as QuickMatchAbsent).problem, isNull);
       expect(dir.listSync(), isEmpty);
     });
+  });
+
+  test('the kind in the database is the one the app works out', () async {
+    final pack = PackDatabase.open(File('assets/food/core.sqlite'));
+    addTearDown(pack.close);
+    final rows = await pack.customSelect('SELECT name, kind FROM foods').get();
+    final wrong = [
+      for (final r in rows)
+        if (FoodKind.of(r.read<String>('name')).name != r.read<String>('kind'))
+          r.data,
+    ];
+    expect(wrong, isEmpty, reason: 'Build the food database again.');
   });
 }

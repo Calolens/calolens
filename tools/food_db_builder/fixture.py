@@ -15,7 +15,8 @@ import build
 
 
 def main(out):
-    names = [i["usda"] for i in yaml.safe_load((build.HERE / "ingredients.yaml").read_text(encoding="utf-8")).values()]
+    ingredients = yaml.safe_load((build.HERE / "ingredients.yaml").read_text(encoding="utf-8")).values()
+    names = [i["usda"] for i in ingredients if "usda" in i]
     foods = []
     for n, name in enumerate(dict.fromkeys(names), 1):
         r = zlib.crc32(name.encode())
@@ -27,9 +28,20 @@ def main(out):
             "description": name,
             "foodNutrients": [{"nutrient": {"number": k}, "amount": v} for k, v in values.items()],
         })
+    uk = [
+        {
+            "id": f"uk:0-{n}", "source": "uk", "dataset": "CoFID", "name": name, "cuisine": None,
+            "added_fat": None, "servings": [], "aliases": [],
+            "kcal": 150, "protein": 10, "carbs": 5, "fat": 10, "fiber": 1, "sugar": None, "sat_fat": 4,
+            "sodium_mg": 20,
+        }
+        for n, name in enumerate([i["uk"] for i in ingredients if "uk" in i] + ["Cucumber, raw, flesh and skin"], 1)
+    ]
     with tempfile.TemporaryDirectory() as d:
         (pathlib.Path(d) / "a.json").write_text(json.dumps({"SRLegacyFoods": foods}))
-        build.build(d, out, version="FIXTURE")
+        same = pathlib.Path(d) / "same.yaml"
+        same.write_text('"Cucumber, with peel, raw": "Cucumber, raw, flesh and skin"')
+        build.build(d, out, uk=uk, staples_file="none", same_file=same, links_file="none", version="FIXTURE")
 
 
 if __name__ == "__main__":

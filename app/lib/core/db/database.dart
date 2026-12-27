@@ -17,7 +17,8 @@ mixin NutrientColumns on Table {
   RealColumn get sodiumMg => real().nullable()();
 }
 
-/// Foods the user typed in, and AI estimates the user accepted.
+/// Foods the user typed in, and AI estimates the user accepted. Also changed
+/// and hidden foods of the food database, under the ID they have there.
 @DataClassName('CustomFoodRow')
 class CustomFoods extends Table with NutrientColumns {
   TextColumn get id => text()();
@@ -25,11 +26,29 @@ class CustomFoods extends Table with NutrientColumns {
   TextColumn get name => text()();
   TextColumn get brand => text().nullable()();
   TextColumn get servingsJson => text().withDefault(const Constant('[]'))();
+
+  /// Hidden from every list and search.
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get updatedAt => dateTime()();
 
+  /// A `FoodKind`. Null to go by the name.
+  TextColumn get kind => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
+}
+
+/// The picture someone chose for a food: a photo of their own, one of the
+/// pictures of the app, or neither to show only the sign.
+@DataClassName('FoodPictureRow')
+class FoodPictures extends Table {
+  TextColumn get foodId => text()();
+  BlobColumn get photo => blob().nullable()();
+  TextColumn get picture => text().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {foodId};
 }
 
 /// Cached Open Food Facts products. Kept apart from every other food because
@@ -283,6 +302,7 @@ class ProviderConfigs extends Table {
 @DriftDatabase(
   tables: [
     CustomFoods,
+    FoodPictures,
     OffProducts,
     Meals,
     MealEntries,
@@ -337,8 +357,9 @@ class AppDatabase extends _$AppDatabase {
   }
 
   /// 2 came with 0.8.0: training, tape measures and carbs by training day.
+  /// 3 came with 0.9.0: kinds and pictures of foods.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -367,6 +388,10 @@ class AppDatabase extends _$AppDatabase {
           await m.createTable(t);
         }
         await _trainingIndexes();
+      }
+      if (from < 3) {
+        await m.addColumn(customFoods, customFoods.kind);
+        await m.createTable(foodPictures);
       }
     }),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
@@ -418,6 +443,7 @@ extension CustomFoodToDomain on CustomFoodRow {
     name: name,
     brand: brand,
     servings: servings,
+    ownKind: FoodKind.values.where((k) => k.name == kind).firstOrNull,
     per100g: Nutrients(
       kcal: kcal,
       protein: protein,

@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 
 import build  # noqa: E402
+import uk  # noqa: E402
 from text import fold_spelling, normalise  # noqa: E402
 
 
@@ -34,7 +35,7 @@ def world(tmp_path):
     (tmp_path / "usda").mkdir()
     (tmp_path / "recipes").mkdir()
 
-    def go(foods=(GRAIN, OIL), dish=None):
+    def go(foods=(GRAIN, OIL), dish=None, others=()):
         dish = {
             "id": "x", "name": "Test dish", "ingredients": {"grain": 100, "oil": 10}, "cooked": 300,
             "servings": {"katori": 150}, "aliases": {"ml": ["ഇഡ്ഡലി"], "hi": ["सांभर"], "en": ["sambhar"]},
@@ -50,6 +51,10 @@ def world(tmp_path):
             tmp_path / "recipes",
             tmp_path / "i.yaml",
             tmp_path / "staples.yaml",
+            tmp_path / "same.yaml",
+            tmp_path / "links.json",
+            uk=others,
+            kinds=lambda names: ["other" for _ in names],
         )
         return sqlite3.connect(out)
 
@@ -197,3 +202,103 @@ def test_staples_get_names_and_reject_mistakes(tmp_path):
         file.write_text(bad)
         with pytest.raises(build.BuildError):
             build.add_staples(file, [food("Milk, whole")], [dish])
+
+
+def uk_book(path, *foods):
+    from openpyxl import Workbook
+
+    book = Workbook()
+    book.remove(book.active)
+    for sheet, columns in uk.SHEETS.items():
+        table = book.create_sheet(sheet)
+        table.append(["Food Code", "Food Name", *columns])
+        table.append([None, None, *["CODE"] * len(columns)])
+        for code, name, values in foods:
+            table.append([code, name, *(values.get(c) for c in columns.values())])
+    book.save(path)
+    return uk.load_uk(path)
+
+
+PLAIN = {"kcal": "100", "protein": "5.0", "carbs": 10, "fat": "Tr", "starch": "N", "sugar": "N"}
+
+
+def test_uk_traces_are_zero_and_unknown_values_stay_unknown(tmp_path):
+    [food] = uk_book(tmp_path / "uk.xlsx", ("12-1", "Test  food", {**PLAIN, "fiber": "N", "sodium_mg": "(20)"}))
+    assert (food["id"], food["name"], food["fat"]) == ("uk:12-1", "Test food", 0)
+    assert food["fiber"] is None and food["sugar"] is None and food["sat_fat"] is None
+    assert food["sodium_mg"] == 20
+
+
+def test_uk_foods_without_the_main_values_or_with_bones_are_left_out(tmp_path):
+    foods = uk_book(
+        tmp_path / "uk.xlsx",
+        ("1-1", "No carbs known", {**PLAIN, "carbs": "N"}),
+        ("1-2", "Trout, weighed with bones", PLAIN),
+        ("1-3", "Yogurt, infant", PLAIN),
+        ("1-4", "Good", PLAIN),
+    )
+    assert [f["name"] for f in foods] == ["Good"]
+
+
+@pytest.mark.parametrize(
+    "values, carbs, sugar",
+    [
+        # White sugar, boiled rice, honey and milk.
+        ({"carbs": 105, "starch": 0, "sugar": 105}, 100, 100),
+        ({"carbs": 31.1, "starch": 31.1, "sugar": 0}, 28.27, 0),
+        ({"carbs": 76.4, "starch": 0, "sugar": 76.4, "glucose": 34.6, "fructose": 41.8}, 76.4, 76.4),
+        ({"carbs": 4.6, "starch": 0, "sugar": 4.6}, 4.38, 4.38),
+        ({"carbs": 21, "starch": None, "sugar": None}, 20, None),
+    ],
+)
+def test_uk_carbs_become_grams(values, carbs, sugar):
+    got = uk.by_weight({"starch": None, "sugar": None, **values})
+    assert got[0] == pytest.approx(carbs, abs=0.01)
+    assert got[1] == (sugar if sugar is None else pytest.approx(sugar, abs=0.01))
+
+
+def british(name, **extra):
+    return {
+        "id": f"uk:{name}", "source": "uk", "dataset": "CoFID", "name": name, "cuisine": None, "added_fat": None,
+        "servings": [], "aliases": [], "kcal": 350, "protein": 8, "carbs": 70, "fat": 1, "fiber": None,
+        "sugar": None, "sat_fat": None, "sodium_mg": None, **extra,
+    }
+
+
+def test_the_same_food_in_two_lists_is_joined(world, tmp_path):
+    (tmp_path / "staples.yaml").write_text("'Test grain': {hi: [अनाज]}")
+    (tmp_path / "same.yaml").write_text("'Test grain': Grain")
+    portion = {"foodPortions": [{"portionDescription": "1 cup", "gramWeight": 90}]}
+    db = world(foods=[{**GRAIN, **portion}, OIL], others=[british("Grain"), british("Other")])
+    rows = db.execute("SELECT id, same, servings FROM foods ORDER BY id").fetchall()
+    cup = '[{"unit":"cup","grams":90.0}]'
+    assert rows[1:] == [("uk:Grain", "usda:1", cup), ("uk:Other", None, "[]"), ("usda:1", "usda:1", cup), ("usda:2", None, "[]")]
+    # Both are found under the everyday name.
+    found = db.execute("SELECT count(*) FROM words WHERE words MATCH 'अनाज'").fetchone()
+    assert found == (2,)
+
+
+def test_a_wrong_pair_stops_the_build(world, tmp_path):
+    (tmp_path / "same.yaml").write_text("'Test grain': Nothing")
+    with pytest.raises(build.BuildError, match="no food 'Nothing'"):
+        world(others=[british("Grain")])
+
+
+def test_recipes_can_use_uk_foods(world, tmp_path):
+    with pytest.raises(build.BuildError, match="no UK food 'Cheese'"):
+        build.compile_recipe(
+            {"id": "x", "cooked": 100, "ingredients": {"c": 100}}, "test", {"c": {"uk": "Cheese"}}, {}
+        )
+
+
+def test_foods_are_linked_to_pictures(world, tmp_path):
+    (tmp_path / "links.json").write_text('{"grain": {"is": ["usda:1"], "near": ["recipe:x"]}}')
+    rows = world().execute("SELECT id, picture, near FROM foods ORDER BY id").fetchall()
+    assert rows == [("recipe:x", "grain", 1), ("usda:1", "grain", 0), ("usda:2", None, 0)]
+
+
+def test_the_shipped_database_is_up_to_date_with_the_pairs():
+    db = sqlite3.connect(HERE.parents[2] / "app/assets/food/core.sqlite")
+    pairs = yaml.safe_load((HERE.parent / "same.yaml").read_text())
+    joined = db.execute("SELECT same, count(*), count(DISTINCT source) FROM foods WHERE same NOT NULL GROUP BY same").fetchall()
+    assert len(joined) == len(pairs) and all(row[1:] == (2, 2) for row in joined)

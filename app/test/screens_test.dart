@@ -2213,11 +2213,11 @@ void main() {
     ]) {
       final all = await finish(t, FoodRepository(db, pack).search(query));
       final same = all.where((m) => m.food.name.toLowerCase() == query);
-      expect(same, hasLength(2));
+      expect(same, hasLength(1));
       await t.enterText(find.byType(TextField), query);
       // The other foods stay, and the count agrees with the list.
       final count = find.bySemanticsLabel(
-        RegExp('^${all.length - 1} foods? for “$query”'),
+        RegExp('^${all.length} foods? for “$query”'),
       );
       // The real foods take longer than the few of the other tests.
       for (var i = 0; i < 100 && count.evaluate().isEmpty; i++) {

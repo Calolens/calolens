@@ -85,7 +85,7 @@ void main() {
     await DiaryRepository(db).saveMeasures(DateTime(2025, 12, 26), waist: 84);
     await DiaryRepository(db)
         .saveGoal(ownGoal(2000), method: 'manual', trainingDays: 3);
-    expect(raw.select('PRAGMA user_version').single.values.single, 2);
+    expect(raw.select('PRAGMA user_version').single.values.single, 3);
   });
 
   test('an updated diary has the same tables as a new one', () async {
@@ -95,7 +95,8 @@ void main() {
         'ORDER BY name',
       ))
         // The added column comes last in one and further up in the other.
-        if (r['name'] != 'goals') '${r['name']}: ${r['sql']}',
+        if (r['name'] != 'goals' && r['name'] != 'custom_foods')
+          '${r['name']}: ${r['sql']}',
     ];
     final old = sqlite.sqlite3.openInMemory();
     _fillOld(old);
@@ -107,10 +108,37 @@ void main() {
     }
     expect(schema(old), schema(fresh));
     Set<Object?> columns(sqlite.Database d) => {
-      for (final r in d.select('PRAGMA table_info(goals)'))
-        '${r['name']} ${r['type']} ${r['notnull']}',
+      for (final t in ['goals', 'custom_foods'])
+        for (final r in d.select('PRAGMA table_info($t)'))
+          '$t ${r['name']} ${r['type']} ${r['notnull']}',
     };
     expect(columns(old), columns(fresh));
+  });
+
+  test('the diary of 0.8.0 keeps its own foods', () async {
+    final raw = sqlite.sqlite3.openInMemory();
+    final now = AppDatabase(
+      NativeDatabase.opened(raw, closeUnderlyingOnClose: false),
+    );
+    await now.select(now.meals).get();
+    await now.close();
+    raw
+      ..execute('ALTER TABLE custom_foods DROP COLUMN kind')
+      ..execute('DROP TABLE food_pictures')
+      ..execute(
+        'INSERT INTO custom_foods (kcal, protein, carbs, fat, id, source, '
+        "name, updated_at) VALUES (250, 9, 40, 6, 'user:1', 'user', "
+        "'Amma''s dosa', 1766640000)",
+      )
+      ..execute('PRAGMA user_version = 2');
+    final db = AppDatabase(NativeDatabase.opened(raw)), pack = fixturePack();
+    addTearDown(db.close);
+    addTearDown(pack.close);
+    final foods = FoodRepository(db, pack);
+    expect((await foods.byId('user:1'))!.name, "Amma's dosa");
+    expect((await foods.search('amma')).first.food.id, 'user:1');
+    await foods.setPicture('user:1', picture: 'dosa');
+    expect((await foods.watchPictures().first)['user:1']!.picture, 'dosa');
   });
 
   test('an encrypted diary is updated in its file and stays locked', () async {

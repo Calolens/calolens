@@ -180,6 +180,9 @@ class AppLocalizationsSat extends AppLocalizations {
   String get sourceUsda => 'USDA';
 
   @override
+  String get sourceUk => 'UK food data';
+
+  @override
   String get sourceRecipe => 'ᱟᱞᱮᱭᱟᱜ ᱨᱮᱥᱤᱯᱤ, ᱟᱱᱫᱟᱡᱽ ᱠᱟᱱᱟ';
 
   @override
