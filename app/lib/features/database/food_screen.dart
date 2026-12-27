@@ -294,10 +294,14 @@ class _Numbers extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CountTo(
-          n.kcal,
-          format: (v) => l.kcal(fmt(v)),
-          style: context.text.displaySmall,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: CountTo(
+            n.kcal,
+            format: (v) => l.kcal(fmt(v)),
+            style: context.text.displaySmall,
+          ),
         ),
         const SizedBox(height: Gap.x18),
         MacroRow(n, explains: false),

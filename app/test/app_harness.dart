@@ -8,6 +8,7 @@ import 'package:calolens/features/pictures/pictures.dart';
 import 'package:calolens/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,6 +27,9 @@ class App {
 
   /// Offline unless a test says otherwise.
   var web = FakeWeb();
+
+  /// Other parts that a test puts in place of the real ones.
+  List<Override> more = const [];
 
   /// The default test font is much wider than real text.
   static Future<void> loadFont() async {
@@ -71,6 +75,7 @@ class App {
           ),
           secretsProvider.overrideWithValue(MemorySecrets()),
           pictureHttpProvider.overrideWithValue(web.dio),
+          ...more,
           if (clock != null) clockProvider.overrideWithValue(clock),
         ],
         child: const CaloLensApp(),
@@ -119,7 +124,13 @@ class App {
     await t.scrollUntilVisible(
       f,
       150,
-      scrollable: find.byType(Scrollable).hitTestable().first,
+      // Not a text field, which scrolls sideways.
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .hitTestable()
+          .first,
     );
     await settle();
   }

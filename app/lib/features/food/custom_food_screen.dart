@@ -13,6 +13,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/grow.dart';
+import '../database/all_foods.dart' show isOwnFood;
 import 'picture_choice.dart';
 
 /// Names the last of the user's own foods that was saved, deleted or brought
@@ -133,9 +134,12 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   /// Whether the user said which measure is usual.
   late bool _hasMeasure = _serving != null;
 
+  /// A food of the database, whose numbers are there for 100 g.
+  late final _listed = _food != null && !isOwnFood(_food);
+
   /// Whether the numbers are for one [_unit] and not for 100 g.
-  late bool _perOne = _parse(_grams) != null;
-  late bool _macrosOpen = _estimate;
+  late bool _perOne = !_listed && _parse(_grams) != null;
+  late bool _macrosOpen = _estimate || _listed;
   bool _moreOpen = false;
   bool _kindOpen = false;
 
@@ -165,11 +169,8 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   static String? _capital(String? s) =>
       s == null || s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
-  static String? _plain(double? v) => v == null
-      ? null
-      : v == v.roundToDouble()
-      ? '${v.round()}'
-      : v.toStringAsFixed(1);
+  static String? _plain(double? v) =>
+      v?.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
 
   /// A comma can be a decimal point, as in 71,4. In kcal and in a weight it
   /// can also stand for thousands, as in 1,200.
@@ -841,8 +842,15 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                           icon: AppIcons.fibre,
                           fill: Hue.white,
                           focus: _fiberFocus,
-                          next: _sugarFocus,
+                          next: _satFatFocus,
                         ),
+                      ),
+                      _field(
+                        _satFat,
+                        l.satFat,
+                        fill: Hue.white,
+                        focus: _satFatFocus,
+                        next: _sugarFocus,
                       ),
                       _pair(
                         _field(
@@ -850,22 +858,15 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                           l.sugar,
                           fill: Hue.white,
                           focus: _sugarFocus,
-                          next: _satFatFocus,
-                        ),
-                        _field(
-                          _satFat,
-                          l.satFat,
-                          fill: Hue.white,
-                          focus: _satFatFocus,
                           next: _sodiumFocus,
                         ),
-                      ),
-                      _field(
-                        _sodium,
-                        l.sodium,
-                        fill: Hue.white,
-                        focus: _sodiumFocus,
-                        unit: 'mg',
+                        _field(
+                          _sodium,
+                          l.sodium,
+                          fill: Hue.white,
+                          focus: _sodiumFocus,
+                          unit: 'mg',
+                        ),
                       ),
                     ],
                   ),

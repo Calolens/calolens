@@ -4360,9 +4360,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchPictures => 'Search pictures';
 
   @override
-  String get moreNutrients => 'Sugar, saturated fat, sodium';
-
-  @override
   String get searchPackaged => 'Search packaged foods online';
 
   @override

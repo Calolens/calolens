@@ -2153,7 +2153,7 @@ void main() {
     );
     final router = GoRouter.of(t.element(find.byType(Scaffold).last));
     for (final id in [plain, part]) {
-      router.push('/food/${Uri.encodeComponent(id)}').ignore();
+      router.push('/food/${Uri.encodeComponent(id)}/edit').ignore();
       await settle(t);
       expect(find.text('Edit food'), findsOneWidget);
       expect(find.textContaining('These add up to'), findsNothing);
@@ -2161,7 +2161,7 @@ void main() {
       await settle(t);
     }
     // Three zeros that were typed are no reason to offer 0 kcal.
-    router.push('/food/${Uri.encodeComponent(plain)}').ignore();
+    router.push('/food/${Uri.encodeComponent(plain)}/edit').ignore();
     await settle(t);
     await t.tap(find.text('Protein, carbs and fat'));
     await settle(t);
@@ -2258,6 +2258,8 @@ void main() {
 
     // The wrong field opens when its part of the form is closed.
     await t.enterText(find.byType(TextField).at(2), '480');
+    await t.ensureVisible(find.text('Protein, carbs and fat'));
+    await settle(t);
     await t.tap(find.text('Protein, carbs and fat'));
     await settle(t);
     await t.enterText(find.byType(TextField).at(3), '71,4');
@@ -2664,12 +2666,14 @@ void main() {
 
   testWidgets('a food that is gone has a way back', (t) async {
     await start(t);
-    GoRouter.of(t.element(find.byType(NavBar))).push('/food/user:gone');
-    await settle(t);
-    expect(find.text('Edit food'), findsOneWidget);
-    await t.tap(find.text('Go back'));
-    await settle(t);
-    expect(find.byType(NavBar), findsOneWidget);
+    for (final page in ['/food/user:gone', '/food/user:gone/edit']) {
+      GoRouter.of(t.element(find.byType(NavBar))).push(page);
+      await settle(t);
+      expect(find.byType(NavBar), findsNothing);
+      await t.tap(find.text('Go back'));
+      await settle(t);
+      expect(find.byType(NavBar), findsOneWidget);
+    }
     await stop(t);
   });
 

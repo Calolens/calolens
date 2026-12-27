@@ -966,10 +966,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepPhotosNote => 'Only on this phone. You can delete each one.';
 
   @override
-  String get barcodeLookup => 'Look up barcodes online';
+  String get barcodeLookup => 'Look up packaged foods online';
 
   @override
-  String get barcodeLookupNote => 'Sends the barcode number to Open Food Facts';
+  String get barcodeLookupNote =>
+      'Sends the barcode number, or the word you search for, to Open Food Facts';
 
   @override
   String get dataTitle => 'Data';
@@ -1045,7 +1046,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offBody =>
-      'Scanned products come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.';
+      'Packaged foods come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.';
 
   @override
   String get rangesTitle => 'About the calorie ranges';
@@ -4342,9 +4343,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchPictures => 'Search pictures';
-
-  @override
-  String get moreNutrients => 'Sugar, saturated fat, sodium';
 
   @override
   String get searchPackaged => 'Search packaged foods online';

@@ -215,7 +215,7 @@ class _SourceRow extends StatelessWidget {
       children: [
         Text(title, style: context.text.titleMedium),
         Text(
-          l.list([if (count case final n?) l.foodsCounted(n), ?note]),
+          [?note, if (count case final n?) l.foodsCounted(n)].join('\n'),
           style: context.text.bodySmall,
         ),
         if (large && movable) arrows,

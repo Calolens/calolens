@@ -1628,13 +1628,13 @@ abstract class AppLocalizations {
   /// No description provided for @barcodeLookup.
   ///
   /// In en, this message translates to:
-  /// **'Look up barcodes online'**
+  /// **'Look up packaged foods online'**
   String get barcodeLookup;
 
   /// No description provided for @barcodeLookupNote.
   ///
   /// In en, this message translates to:
-  /// **'Sends the barcode number to Open Food Facts'**
+  /// **'Sends the barcode number, or the word you search for, to Open Food Facts'**
   String get barcodeLookupNote;
 
   /// No description provided for @dataTitle.
@@ -1760,7 +1760,7 @@ abstract class AppLocalizations {
   /// No description provided for @offBody.
   ///
   /// In en, this message translates to:
-  /// **'Scanned products come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.'**
+  /// **'Packaged foods come from Open Food Facts and its volunteers, under the Open Database License (ODbL). They are stored apart from other foods.'**
   String get offBody;
 
   /// No description provided for @rangesTitle.
@@ -6886,12 +6886,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search pictures'**
   String get searchPictures;
-
-  /// No description provided for @moreNutrients.
-  ///
-  /// In en, this message translates to:
-  /// **'Sugar, saturated fat, sodium'**
-  String get moreNutrients;
 
   /// No description provided for @searchPackaged.
   ///

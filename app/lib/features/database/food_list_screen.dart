@@ -247,7 +247,11 @@ class _FoodListScreenState extends ConsumerState<FoodListScreen> {
     onChanged: _typed,
     style: context.text.bodyLarge?.copyWith(height: 1.25),
     decoration: InputDecoration(
-      hintText: context.l.searchHint,
+      hint: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(context.l.searchHint),
+      ),
       contentPadding: const EdgeInsets.symmetric(vertical: Gap.x18),
       prefixIcon: const Icon(AppIcons.search),
       suffixIcon: ListenableBuilder(

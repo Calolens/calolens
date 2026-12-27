@@ -25,7 +25,15 @@ import '../log/draft.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
 
-enum LookupProblem { invalid, notFound, incomplete, offline, unavailable, off }
+enum LookupProblem {
+  invalid,
+  notFound,
+  incomplete,
+  offline,
+  unavailable,
+  busy,
+  off,
+}
 
 class LookupException implements Exception {
   const LookupException(this.problem, {this.name});
@@ -43,7 +51,7 @@ bool isBarcode(String code) => RegExp(r'^\d{8,14}$').hasMatch(code);
 String labelFoodId(String barcode) => 'user:code-$barcode';
 
 /// Looks up packaged food in the phone's cache, then in Open Food Facts.
-/// Only the barcode number is sent.
+/// Only the barcode number or the search word is sent.
 class ProductLookup {
   ProductLookup(this._ref, {Dio? dio})
     : _dio =
@@ -102,6 +110,66 @@ class ProductLookup {
     final row = parseProduct(barcode, data['product'] as Map<Object?, Object?>);
     await foods.saveProduct(row);
     return row.toFood();
+  }
+
+  /// When the latest searches were sent. Open Food Facts allows ten a minute.
+  final _sent = <DateTime>[];
+  static const _mostSearches = 8;
+
+  /// Finds products by name. Nothing is kept until one is chosen.
+  Future<List<OffProductRow>> search(String words) async {
+    if (!_ref.read(settingsProvider).barcodeLookup) {
+      throw const LookupException(LookupProblem.off);
+    }
+    final now = _ref.read(clockProvider)();
+    _sent.removeWhere((t) => now.difference(t).inSeconds >= 60);
+    if (_sent.length >= _mostSearches) {
+      throw const LookupException(LookupProblem.busy);
+    }
+    _sent.add(now);
+    final Response<Object?> r;
+    try {
+      r = await _dio.get<Object?>(
+        'https://world.openfoodfacts.org/cgi/search.pl',
+        queryParameters: {
+          'search_terms': words,
+          'search_simple': 1,
+          'action': 'process',
+          'json': 1,
+          'page_size': 24,
+          // The ones that most people scanned come first.
+          'sort_by': 'unique_scans_n',
+          'fields': 'code,$_fields',
+        },
+      );
+    } on DioException catch (e) {
+      throw LookupException(switch (e.response?.statusCode) {
+        429 || 503 => LookupProblem.busy,
+        null => LookupProblem.offline,
+        _ => LookupProblem.unavailable,
+      });
+    }
+    // When it is overloaded it answers with a web page.
+    final data = r.data;
+    if (data is! Map || data['products'] is! List) {
+      throw const LookupException(LookupProblem.busy);
+    }
+    final found = <String, OffProductRow>{};
+    for (final p in (data['products'] as List).whereType<Map>()) {
+      final code = '${p['code'] ?? ''}';
+      if (!isBarcode(code)) continue;
+      try {
+        final row = parseProduct(code, p);
+        // The same product often has several barcodes.
+        found.putIfAbsent(
+          '${row.brand}|${row.name}|${row.kcal.round()}'.toLowerCase(),
+          () => row,
+        );
+      } on LookupException {
+        // A product without all its values is no use here.
+      }
+    }
+    return found.values.take(12).toList();
   }
 }
 
@@ -505,7 +573,7 @@ class _BarcodeScreenState extends ConsumerState<BarcodeScreen> {
         text: l.again(_tries, l.barcodeOffline),
         steps: [again, own],
       ),
-      LookupProblem.unavailable => ProblemCard(
+      LookupProblem.unavailable || LookupProblem.busy => ProblemCard(
         title: l.failedOther,
         text: l.again(_tries, l.barcodeUnavailable),
         steps: [again, own],
