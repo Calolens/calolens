@@ -44,7 +44,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 - **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
-- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. The camera, the microphone and real phones still need testing.
+- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods and scanned products keep the names they came with.
 - Built to run on iOS too, but not yet built or tested there.
