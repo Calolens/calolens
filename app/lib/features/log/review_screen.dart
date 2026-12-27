@@ -26,6 +26,7 @@ import '../../widgets/swipe_away.dart';
 import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import '../food/search_screen.dart';
+import '../pictures/food_sign.dart';
 import 'draft.dart';
 import 'review_questions.dart';
 import '../../widgets/pill_label.dart';
@@ -568,7 +569,7 @@ class _FoodRow extends StatelessWidget {
               child: Row(
                 spacing: Gap.x11,
                 children: [
-                  if (context.wide) Icon(foodSign(food.name)),
+                  if (context.wide) FoodSign(id: food.id, name: food.name),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

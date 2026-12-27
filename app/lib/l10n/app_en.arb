@@ -2812,5 +2812,21 @@
   "guideSleep": "Sleep and stress",
   "guideSupplements": "Supplements",
   "guideProgress": "Measuring progress",
-  "guidesNote": "Eating, training, sleep and more"
+  "guidesNote": "Eating, training, sleep and more",
+  "foodPictures": "Download food photos",
+  "foodPicturesNote": "All dishes together from GitHub. For another food that you open, only its name goes to Wikipedia.",
+  "pictureBy": "Photo: {author}, {licence}",
+  "@pictureBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "pictureCredits": "Who took the food photos",
+  "pictureCreditsIntro": "The photos come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.",
+  "leavesFood": "The name of a food you open, for its photo"
 }

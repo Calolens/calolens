@@ -4005,4 +4005,26 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get guidesNote => 'खान-पान, ट्रेनिंग, नीन आ आओर बहुत किछु';
+
+  @override
+  String get foodPictures => 'खेनाइक फोटो डाउनलोड करू';
+
+  @override
+  String get foodPicturesNote =>
+      'सभ व्यंजनक फोटो GitHub सँ एक संग अबैत अछि। अहाँ कोनो दोसर खेनाइ खोलब तँ मात्र ओकर नाम Wikipedia लग जाइत अछि।';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फोटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'खेनाइक फोटो के लेलनि';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ई फोटो Wikimedia Commons केर स्वयंसेवक सभक अछि। एहि सभ केँ छोट कएल गेल अछि आ किछु केँ काटल गेल अछि। लाइसेंस देखबाक लेल कोनो एक पर टैप करू।';
+
+  @override
+  String get leavesFood => 'अहाँ जे खेनाइ खोलब ओकर नाम, ओकर फोटो लेल';
 }

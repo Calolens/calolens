@@ -4040,4 +4040,27 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get guidesNote => 'کھیٚن، ٹریننگ، نیٚنٛدٕر تہٕ بیٚیہِ وارِیاہ';
+
+  @override
+  String get foodPictures => 'کھیٚن چیٖزَن ہٕنٛدۍ فوٹو ڈاونلوڈ کٔرِو';
+
+  @override
+  String get foodPicturesNote =>
+      'سارِنٕے پَکوانَن ہٕنٛدۍ فوٹو چھِ GitHub پؠٹھہٕ اَکی سٲتی یِوان۔ اَگَر تُہۍ بیٚیہِ کانٛہہ کھیٚن چیٖز کھولِو، صِرف چھُ تَمیُک ناو Wikipedia کُن گَژھان۔';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'فوٹو: $author، $licence';
+  }
+
+  @override
+  String get pictureCredits => 'کھیٚن چیٖزَن ہٕنٛدۍ فوٹو کٔمۍ تُلۍ';
+
+  @override
+  String get pictureCreditsIntro =>
+      'یِم فوٹو چھِ Wikimedia Commons کین رَضاکارَن ہٕنٛدۍ۔ یِم آیہِ لۆکٕٹۍ کَرنہٕ تہٕ کینٛہہ آیہِ ژَٹنہٕ۔ لایسَنس وُچھنہٕ خٲطرٕ اَکھ دَبٲوِو۔';
+
+  @override
+  String get leavesFood =>
+      'تُہۍ یُس کھیٚن چیٖز کھولِو تَمیُک ناو، تَمہِ کِس فوٹوہَس خٲطرٕ';
 }

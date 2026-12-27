@@ -3307,6 +3307,7 @@ void main() {
       '/privacy',
       '/backup',
       '/sources',
+      '/sources/pictures',
       '/food/new',
       '/welcome',
     ]) {

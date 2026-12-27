@@ -4026,4 +4026,26 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get guidesNote => 'ఆహారం, ట్రైనింగ్, నిద్ర, ఇంకా ఎన్నో';
+
+  @override
+  String get foodPictures => 'ఆహారం ఫోటోలను డౌన్‌లోడ్ చేయండి';
+
+  @override
+  String get foodPicturesNote =>
+      'అన్ని వంటకాల ఫోటోలు GitHub నుండి ఒకేసారి వస్తాయి. మీరు వేరే ఆహారాన్ని తెరిస్తే, దాని పేరు మాత్రమే Wikipedia కి వెళ్తుంది.';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'ఫోటో: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'ఆహారం ఫోటోలు తీసినవారు';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ఈ ఫోటోలు Wikimedia Commons లోని స్వచ్ఛంద సేవకులవి. వాటిని చిన్నవిగా చేశాం, కొన్నింటిని కత్తిరించాం. లైసెన్స్ చూడటానికి ఒకదాన్ని నొక్కండి.';
+
+  @override
+  String get leavesFood => 'మీరు తెరిచే ఆహారం పేరు, దాని ఫోటో కోసం';
 }

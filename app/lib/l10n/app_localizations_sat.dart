@@ -4030,4 +4030,27 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get guidesNote => 'ᱡᱚᱢ, ᱴᱨᱮᱱᱤᱝ, ᱡᱟᱹᱯᱤᱫ ᱟᱨ ᱮᱴᱟᱜ';
+
+  @override
+  String get foodPictures => 'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ ᱰᱟᱣᱱᱞᱳᱰ ᱢᱮ';
+
+  @override
+  String get foodPicturesNote =>
+      'ᱡᱚᱛᱚ ᱤᱥᱤᱱ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ GitHub ᱠᱷᱚᱱ ᱢᱤᱫ ᱥᱟᱶᱛᱮ ᱦᱤᱡᱩᱜᱼᱟ᱾ ᱟᱢ ᱮᱴᱟᱜ ᱡᱚᱢᱟᱜ ᱮᱢ ᱡᱷᱤᱡ ᱠᱷᱟᱱ ᱥᱩᱢᱩᱝ ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ Wikipedia ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜᱼᱟ᱾';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'ᱯᱷᱚᱴᱚ: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ ᱚᱠᱚᱭ ᱠᱚ ᱛᱩᱞ ᱟᱠᱟᱫᱼᱟ';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ᱱᱚᱣᱟ ᱯᱷᱚᱴᱚ ᱫᱚ Wikimedia Commons ᱨᱮᱱ ᱵᱷᱚᱞᱮᱱᱴᱤᱭᱟᱨ ᱠᱚᱣᱟᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱠᱚ ᱦᱩᱰᱤᱧ ᱟᱠᱟᱱᱟ ᱟᱨ ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱜᱮᱫ ᱟᱠᱟᱱᱟ᱾ ᱞᱟᱭᱥᱮᱱᱥ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱚᱛᱟᱭ ᱢᱮ᱾';
+
+  @override
+  String get leavesFood =>
+      'ᱟᱢ ᱡᱷᱤᱡ ᱮᱫ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ, ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ ᱞᱟᱹᱜᱤᱫ';
 }

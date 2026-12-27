@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
+import 'package:calolens/features/pictures/pictures.dart';
 import 'package:calolens/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,9 @@ class App {
   final WidgetTester t;
   final db = memoryDb();
   final pack = fixturePack();
+
+  /// Offline unless a test says otherwise.
+  var web = FakeWeb();
 
   /// The default test font is much wider than real text.
   static Future<void> loadFont() async {
@@ -63,6 +67,7 @@ class App {
             ),
           ),
           secretsProvider.overrideWithValue(MemorySecrets()),
+          pictureHttpProvider.overrideWithValue(web.dio),
           if (clock != null) clockProvider.overrideWithValue(clock),
         ],
         child: const CaloLensApp(),

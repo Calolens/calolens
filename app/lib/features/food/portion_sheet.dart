@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/icons.dart';
 import '../../core/motion.dart';
+import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
@@ -17,6 +18,8 @@ import '../../widgets/signed_line.dart';
 import '../../widgets/whole_words.dart';
 import '../../widgets/pill_label.dart';
 import '../log/analyser.dart' show formatQuantity;
+import '../pictures/food_sign.dart';
+import '../pictures/pictures.dart';
 
 /// Asks how much of [food] was eaten. Returns null when dismissed.
 ///
@@ -147,6 +150,12 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
       math.max(1, (minPortionGrams / one * 4).ceil()) / 4,
       (maxPortionGrams / one * 4).floor() / 4,
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(ref.read(picturesProvider.notifier).look(widget.food));
   }
 
   void _set(double q) => setState(() {
@@ -348,10 +357,19 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
     final l = context.l, food = widget.food;
     final favourites = ref.watch(favouritesProvider).value ?? const <String>{};
     final starred = favourites.contains(food.id);
+    final picture = ref.watch(picturesProvider.select((p) => p.of(food.id)));
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: Gap.x9,
       children: [
+        if (picture != null && context.wide)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: Gap.x4),
+            child: CreditedPicture(
+              picture,
+              instead: Center(child: Icon(foodSign(food.name))),
+            ),
+          ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -365,6 +383,14 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                 ),
               ),
               Text(l.source(food.source), style: context.text.bodySmall),
+              // The button beside it says this to a screen reader.
+              if (picture != null && context.wide)
+                ExcludeSemantics(
+                  child: Text(
+                    l.pictureBy(picture.author, picture.licence),
+                    style: context.text.bodySmall,
+                  ),
+                ),
             ],
           ),
         ),

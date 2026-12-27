@@ -25,6 +25,7 @@ import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import '../food/portion_sheet.dart';
 import '../food/search_screen.dart';
+import '../pictures/food_sign.dart';
 import '../quick_match/quick_match.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
@@ -418,7 +419,9 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                   child: Appear(
                     index: i,
                     child: RowTile(
-                      icon: context.wide ? foodSign(f.name) : null,
+                      leading: context.wide
+                          ? FoodSign(id: f.id, name: f.name)
+                          : null,
                       title: l.food(f),
                       onTap: () => _choose(f),
                     ),

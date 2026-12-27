@@ -24,6 +24,7 @@ import '../features/log/speak_screen.dart';
 import '../features/photos/photos_screen.dart';
 import '../features/settings/language_screen.dart';
 import '../features/settings/onboarding_screen.dart';
+import '../features/pictures/credits_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
@@ -156,6 +157,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
       GoRoute(path: '/backup', builder: (_, _) => const BackupScreen()),
       GoRoute(path: '/sources', builder: (_, _) => const SourcesScreen()),
+      GoRoute(
+        path: '/sources/pictures',
+        builder: (_, _) => const PictureCreditsScreen(),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

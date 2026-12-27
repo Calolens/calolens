@@ -55,6 +55,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/food/
+    - assets/dishes/
     - assets/quick_match/
     - assets/guides/en/
     - assets/guides/hi/

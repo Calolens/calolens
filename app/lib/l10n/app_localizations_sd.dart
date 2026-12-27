@@ -4017,4 +4017,27 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get guidesNote => 'खाइणु, ट्रेनिंग, निंड ऐं ॿियो बि घणो कुझु';
+
+  @override
+  String get foodPictures => 'खाधे जा फ़ोटो डाउनलोड करियो';
+
+  @override
+  String get foodPicturesNote =>
+      'सभिनी डिशुनि जा फ़ोटो GitHub तां गडु अचनि था। तव्हां को ॿियो खाधो खोलियो त सिर्फ़ उन जो नालो Wikipedia ॾांहुं वञे थो।';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फ़ोटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'खाधे जा फ़ोटो कंहिं कढिया';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ही फ़ोटो Wikimedia Commons जे स्वयंसेवकनि जा आहिनि। इन्हनि खे नंढो कयो वियो आहे ऐं के कटिया विया आहिनि। लाइसेंस ॾिसण लाइ हिक ते टैप करियो।';
+
+  @override
+  String get leavesFood =>
+      'तव्हां जेको खाधो खोलियो उन जो नालो, उन जे फ़ोटो लाइ';
 }

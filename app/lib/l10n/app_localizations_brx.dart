@@ -4017,4 +4017,26 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get guidesNote => 'जानाय, ट्रेनिं, उन्दुनाय आरो गुबुन';
+
+  @override
+  String get foodPictures => 'आदारनि फटो डाउनलड खालामदो';
+
+  @override
+  String get foodPicturesNote =>
+      'गासै संनाय आदारनि फटोआ GitHub निफ्राय लोगोसे फैयो। नोंथाङा गुबुन आदारखौ खेवोब्ला बेनि मुंआल’ Wikipedia आव थाङो।';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'आदारनि फटोखौ सोर लाखो';
+
+  @override
+  String get pictureCreditsIntro =>
+      'बे फटोफोरा Wikimedia Commons नि गावनि गोसोजों मावग्रा सुबुंफोरनि। बेफोरखौ उन्दै खालामनाय जादों आरो खायसेखौ हाखावनाय जादों। लाइसेन्स नायनो थाखाय मोनसेखौ नारसिनदो।';
+
+  @override
+  String get leavesFood => 'नोंथाङा खेवनाय आदारनि मुं, बेनि फटोनि थाखाय';
 }

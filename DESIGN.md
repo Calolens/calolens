@@ -265,6 +265,17 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Nothing yet.** Three paper cards in the confetti colours, and the one step that is missing: take a photo, or switch keeping them on
 - **Private.** The page says that the photos are only on this phone and not in the backup. With "Hide numbers" no calories are shown
 
+### Pictures of Foods
+
+**Role:** Knowing a dish again at a glance
+
+- **In a list.** A food with a picture shows it before its name, 42px with 9px corners and a 1px border. A food without one keeps the sign of its kind, in the middle of the same width, so that the names stay in line. The same in the diary, the search, the review and the log sheet (`FoodSign`)
+- **Opened.** The portion sheet shows it 80px wide with 17.5px corners at the start of its head. The maker and the licence stand under the name in small text, and a tap on the picture opens their page (`CreditedPicture`)
+- **Without room.** On a phone narrower than 350px and with large text, pictures step aside like the signs, so that names stay readable
+- **Never waiting, never an error.** Small copies are inside the app, and the sharp ones take their place quietly once they are there. No spinner, no empty frame and no message when a download fails
+- **Credits.** "Who took the food photos" in Data and licences lists every picture on the phone
+- **Which pictures.** One dish, seen from near, on its plate or in its bowl, without people, hands or text. A picture of another dish is worse than the sign
+
 ### Celebration
 
 **Role:** The moment after a meal is saved
@@ -422,14 +433,14 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. No stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Dishes have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 
 Icons are line-based with a 1 to 1.5px stroke, black unless they sit in the confetti palette. They come from the app's own icon font, `AppIcons`; `tools/icons/build.py` adds one. An icon helps to find a word again at a glance. It always stands beside that word, never in its place, except in a Round Button, and a screen reader hears only the word.
 
 - **Nutrients.** Calories are a flame, protein a dumbbell, carbs an ear of grain, fat a drop and fibre a leaf. The same sign everywhere, and never for something else on the same page. Where the three stand in one line, as in the portion sheet, each icon sits on a 26px circle in its confetti colour with a 1px carbon border
-- **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. The sign is only a help to the eye and never changes a number
+- **Foods.** `foodSign` gives a food the sign of its kind: flatbread, bread, rice and grain, curry, meat, fish, egg, dairy, vegetable, fruit, nut, sweet, snack, fast food, hot drink, drink or fat. The kind is worked out from the English name (`FoodKind`). When that says nothing, the food gets the fork and knife. A picture of the food takes its place where there is one. The sign is only a help to the eye and never changes a number
 - **Providers.** `vendorSign` gives the logo of an AI provider, a server stands for an own address and a phone for this phone. Logos are one colour, black, at the size of the other icons, and appear only where the provider is named. In lists each sits on a 42px white circle with a 1px carbon border (`VendorLogo`), and one in use carries a small check
 - **Engine.** Every job of the AI has one sign: the camera, the speech bubble, the ticked list for decisions, the note for a summary, the microphone and the speaker. The circuit stands for the engine itself
 - **Weight.** The scales stand before the weight in Trends, as they do where it is typed in. Charts carry no icons: their bars and lines are the picture

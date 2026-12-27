@@ -1030,5 +1030,11 @@
   "guideSleep": "টোপনি আৰু মানসিক চাপ",
   "guideSupplements": "ছাপ্লিমেণ্ট",
   "guideProgress": "অগ্ৰগতি জোখা",
-  "guidesNote": "খোৱা-বোৱা, ট্ৰেইনিং, টোপনি আৰু বহুতো"
+  "guidesNote": "খোৱা-বোৱা, ট্ৰেইনিং, টোপনি আৰু বহুতো",
+  "foodPictures": "খাদ্যৰ ফটো ডাউনল’ড কৰক",
+  "foodPicturesNote": "সকলো ব্যঞ্জনৰ ফটো GitHub-ৰ পৰা একেলগে আহে। আপুনি আন খাদ্য খুলিলে কেৱল তাৰ নামটো Wikipedia-লৈ যায়।",
+  "pictureBy": "ফটো: {author}, {licence}",
+  "pictureCredits": "খাদ্যৰ ফটো কোনে তুলিছে",
+  "pictureCreditsIntro": "এই ফটোবোৰ Wikimedia Commons-ৰ স্বেচ্ছাসেৱকসকলৰ। সেইবোৰ সৰু কৰা হৈছে আৰু কিছুমান কটা হৈছে। লাইচেন্স চাবলৈ এখন টিপক।",
+  "leavesFood": "আপুনি খোলা খাদ্যৰ নাম, তাৰ ফটোৰ বাবে"
 }

@@ -6328,6 +6328,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Eating, training, sleep and more'**
   String get guidesNote;
+
+  /// No description provided for @foodPictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Download food photos'**
+  String get foodPictures;
+
+  /// No description provided for @foodPicturesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All dishes together from GitHub. For another food that you open, only its name goes to Wikipedia.'**
+  String get foodPicturesNote;
+
+  /// No description provided for @pictureBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {author}, {licence}'**
+  String pictureBy(String author, String licence);
+
+  /// No description provided for @pictureCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Who took the food photos'**
+  String get pictureCredits;
+
+  /// No description provided for @pictureCreditsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.'**
+  String get pictureCreditsIntro;
+
+  /// No description provided for @leavesFood.
+  ///
+  /// In en, this message translates to:
+  /// **'The name of a food you open, for its photo'**
+  String get leavesFood;
 }
 
 class _AppLocalizationsDelegate

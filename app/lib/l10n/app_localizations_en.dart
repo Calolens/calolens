@@ -4001,4 +4001,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidesNote => 'Eating, training, sleep and more';
+
+  @override
+  String get foodPictures => 'Download food photos';
+
+  @override
+  String get foodPicturesNote =>
+      'All dishes together from GitHub. For another food that you open, only its name goes to Wikipedia.';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'Photo: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'Who took the food photos';
+
+  @override
+  String get pictureCreditsIntro =>
+      'The photos come from volunteers on Wikimedia Commons. They are made smaller, and some are cut. Tap one to see its licence.';
+
+  @override
+  String get leavesFood => 'The name of a food you open, for its photo';
 }

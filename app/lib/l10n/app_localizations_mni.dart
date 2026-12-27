@@ -4013,4 +4013,26 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get guidesNote => 'ꯆꯥꯕ, ꯇ꯭ꯔꯦꯅꯤꯡ, ꯇꯨꯝꯕ ꯑꯃꯁꯨꯡ ꯑꯇꯩ';
+
+  @override
+  String get foodPictures => 'ꯆꯤꯟꯖꯥꯛꯀꯤ ꯐꯣꯇꯣ ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯕ';
+
+  @override
+  String get foodPicturesNote =>
+      'ꯊꯣꯡꯂꯕ ꯆꯤꯟꯖꯥꯛ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯐꯣꯇꯣ GitHub ꯇꯒꯤ ꯄꯨꯟꯅ ꯂꯥꯛꯏ꯫ ꯑꯗꯣꯝꯅ ꯑꯇꯣꯞꯄ ꯆꯤꯟꯖꯥꯛ ꯑꯃ ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯃꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯈꯛꯇꯃꯛ Wikipedia ꯗ ꯆꯠꯂꯤ꯫';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'ꯐꯣꯇꯣ: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'ꯆꯤꯟꯖꯥꯛꯀꯤ ꯐꯣꯇꯣ ꯀꯅꯥꯅ ꯂꯧꯈꯤꯕꯅꯣ';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ꯐꯣꯇꯣ ꯑꯁꯤ Wikimedia Commons ꯀꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯒꯤꯅꯤ꯫ ꯃꯈꯣꯢꯕꯨ ꯑꯄꯤꯛꯄ ꯑꯣꯢꯍꯟꯂꯦ, ꯈꯔꯗꯤ ꯀꯛꯂꯦ꯫ ꯂꯥꯏꯁꯦꯟꯁ ꯌꯦꯡꯅꯕ ꯑꯃ ꯅꯝꯕꯤꯌꯨ꯫';
+
+  @override
+  String get leavesFood => 'ꯑꯗꯣꯝꯅ ꯍꯥꯡꯗꯣꯛꯂꯤꯕ ꯆꯤꯟꯖꯥꯛꯀꯤ ꯃꯃꯤꯡ, ꯃꯗꯨꯒꯤ ꯐꯣꯇꯣꯒꯤꯗꯃꯛ';
 }

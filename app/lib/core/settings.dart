@@ -16,6 +16,7 @@ class AppSettings {
     this.keepPhotos = true,
     this.aiSummaries = true,
     this.barcodeLookup = true,
+    this.foodPictures = true,
     this.appLanguage,
     this.language,
     this.cuisines = const {},
@@ -30,6 +31,7 @@ class AppSettings {
       keepPhotos: flag('save_photos', true),
       aiSummaries: flag('ai_summaries', true),
       barcodeLookup: flag('barcode_lookup', true),
+      foodPictures: flag('food_pictures', true),
       appLanguage: _said(m['app_language']),
       // Before 0.7.0 English was stored without anyone choosing it.
       language: m['app_language'] == null && m['language'] == 'en-IN'
@@ -56,6 +58,10 @@ class AppSettings {
   final bool aiSummaries;
   final bool barcodeLookup;
 
+  /// Whether pictures of foods may be downloaded. The small ones in the app are
+  /// shown either way.
+  final bool foodPictures;
+
   /// The code of an app language. Null to follow the phone.
   final String? appLanguage;
 
@@ -70,6 +76,7 @@ class AppSettings {
     'save_photos': keepPhotos ? '1' : '0',
     'ai_summaries': aiSummaries ? '1' : '0',
     'barcode_lookup': barcodeLookup ? '1' : '0',
+    'food_pictures': foodPictures ? '1' : '0',
     'app_language': appLanguage ?? '',
     'language': language ?? '',
     'cuisines': cuisines.join(','),
@@ -82,6 +89,7 @@ class AppSettings {
     bool? keepPhotos,
     bool? aiSummaries,
     bool? barcodeLookup,
+    bool? foodPictures,
     String? language,
     Set<String>? cuisines,
   }) => AppSettings(
@@ -91,6 +99,7 @@ class AppSettings {
     keepPhotos: keepPhotos ?? this.keepPhotos,
     aiSummaries: aiSummaries ?? this.aiSummaries,
     barcodeLookup: barcodeLookup ?? this.barcodeLookup,
+    foodPictures: foodPictures ?? this.foodPictures,
     appLanguage: appLanguage,
     language: language ?? this.language,
     cuisines: cuisines ?? this.cuisines,

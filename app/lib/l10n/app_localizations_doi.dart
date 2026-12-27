@@ -4016,4 +4016,27 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get guidesNote => 'खाना-पीना, ट्रेनिंग, नींदर ते होर मता किश';
+
+  @override
+  String get foodPictures => 'खाने दियें चीजें दियां फोटो डाउनलोड करो';
+
+  @override
+  String get foodPicturesNote =>
+      'सारे पकवानें दियां फोटो GitHub थमां इक्कै बारी औंदियां न। तुस खाने दी कोई होर चीज खोह्‌लो तां सिर्फ उसदा नां Wikipedia गी जंदा ऐ।';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फोटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'पकवानें दियां फोटो कुन्न खिच्चियां';
+
+  @override
+  String get pictureCreditsIntro =>
+      'एह् फोटो Wikimedia Commons दे स्वयंसेवकें दियां न। इनेंगी निक्का कीता गेदा ऐ ते किश गी कट्टेआ गेदा ऐ। लाइसेंस दिक्खने आस्तै इक पर टैप करो।';
+
+  @override
+  String get leavesFood =>
+      'तुस खाने दी जेह्‌ड़ी चीज खोह्‌लो उसदा नां, उसदी फोटो आस्तै';
 }

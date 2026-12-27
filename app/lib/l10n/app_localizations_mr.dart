@@ -4015,4 +4015,26 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get guidesNote => 'खाणे, ट्रेनिंग, झोप आणि आणखी बरेच काही';
+
+  @override
+  String get foodPictures => 'पदार्थांचे फोटो डाउनलोड करा';
+
+  @override
+  String get foodPicturesNote =>
+      'सर्व डिशचे फोटो GitHub वरून एकत्र येतात. तुम्ही दुसरा पदार्थ उघडल्यास फक्त त्याचे नाव Wikipedia कडे जाते.';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फोटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'पदार्थांचे फोटो कोणी काढले';
+
+  @override
+  String get pictureCreditsIntro =>
+      'हे फोटो Wikimedia Commons वरील स्वयंसेवकांचे आहेत. ते लहान केले आहेत आणि काही कापले आहेत. परवाना पाहण्यासाठी एका फोटोवर टॅप करा.';
+
+  @override
+  String get leavesFood => 'तुम्ही उघडता त्या पदार्थाचे नाव, त्याच्या फोटोसाठी';
 }

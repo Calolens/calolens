@@ -194,6 +194,13 @@ class SettingsScreen extends ConsumerWidget {
                 value: s.barcodeLookup,
                 set: (s, v) => s.copyWith(barcodeLookup: v),
               ),
+              toggle(
+                AppIcons.bowl,
+                l.foodPictures,
+                l.foodPicturesNote,
+                value: s.foodPictures,
+                set: (s, v) => s.copyWith(foodPictures: v),
+              ),
               link(
                 AppIcons.receipt,
                 l.aiActivity,
@@ -564,6 +571,14 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
               ),
             ),
           ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.x7),
+          child: RowTile(
+            icon: large ? null : AppIcons.photo,
+            title: l.pictureCredits,
+            onTap: () => context.push('/sources/pictures'),
+          ),
+        ),
         RowTile(
           icon: large ? null : AppIcons.receipt,
           title: l.softwareLicences,

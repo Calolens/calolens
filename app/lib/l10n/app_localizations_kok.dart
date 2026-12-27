@@ -4002,4 +4002,26 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get guidesNote => 'खाण, ट्रेनिंग, न्हीद आनी आनीक जायतें';
+
+  @override
+  String get foodPictures => 'खाणांचे फोटो डाउनलोड करात';
+
+  @override
+  String get foodPicturesNote =>
+      'सगळ्या पदार्थांचे फोटो GitHub कडल्यान एकठांय येतात. तुमी दुसरें खाण उगडल्यार फकत ताचें नांव Wikipedia कडेन वता.';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फोटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'खाणांचे फोटो कोणें काडल्यात';
+
+  @override
+  String get pictureCreditsIntro =>
+      'हे फोटो Wikimedia Commons वयल्या स्वयंसेवकांचे. ते ल्हान केल्यात आनी कांय कापल्यात. परवानो पळोवपाक एका फोटोचेर टॅप करात.';
+
+  @override
+  String get leavesFood => 'तुमी उगडटात त्या खाणाचें नांव, ताच्या फोटो खातीर';
 }

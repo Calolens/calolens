@@ -15,6 +15,7 @@ import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
 import '../log/analyser.dart';
+import '../pictures/pictures.dart';
 import 'engine_text.dart';
 import 'meal_map.dart';
 
@@ -197,6 +198,15 @@ class _HowScreenState extends ConsumerState<HowScreen> {
                     final n => l.names(n),
                   }),
                 ),
+              SignedLine(
+                AppIcons.bowl,
+                l.jobIs(
+                  l.leavesFood,
+                  ref.watch(namesToWikipediaProvider).value ?? false
+                      ? 'Wikipedia'
+                      : l.leavesNobody,
+                ),
+              ),
               SignedLine(AppIcons.lock, l.neverSends),
             ],
           ),

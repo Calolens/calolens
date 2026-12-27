@@ -4030,4 +4030,26 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get guidesNote => 'भोजनं, व्यायामः, निद्रा, अन्यत् च';
+
+  @override
+  String get foodPictures => 'खाद्यचित्राणि अवतारयतु';
+
+  @override
+  String get foodPicturesNote =>
+      'सर्वेषां व्यञ्जनानां चित्राणि GitHub इत्यतः युगपत् आगच्छन्ति। यदि भवान् अन्यत् खाद्यम् उद्घाटयति तर्हि तस्य नाम एव Wikipedia इत्यत्र गच्छति।';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'चित्रम्: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'खाद्यचित्राणि कैः गृहीतानि';
+
+  @override
+  String get pictureCreditsIntro =>
+      'एतानि चित्राणि Wikimedia Commons इत्यस्य स्वयंसेवकानां सन्ति। तानि लघूकृतानि, कानिचित् कर्तितानि च। अनुज्ञापत्रं द्रष्टुम् एकं स्पृशतु।';
+
+  @override
+  String get leavesFood => 'भवता उद्घाटितस्य खाद्यस्य नाम, तस्य चित्राय';
 }

@@ -4025,4 +4025,26 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get guidesNote => 'ಆಹಾರ, ಟ್ರೈನಿಂಗ್, ನಿದ್ರೆ ಮತ್ತು ಇನ್ನಷ್ಟು';
+
+  @override
+  String get foodPictures => 'ಆಹಾರದ ಫೋಟೋಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ';
+
+  @override
+  String get foodPicturesNote =>
+      'ಎಲ್ಲಾ ಖಾದ್ಯಗಳ ಫೋಟೋಗಳು GitHub ನಿಂದ ಒಟ್ಟಿಗೆ ಬರುತ್ತವೆ. ನೀವು ಬೇರೆ ಆಹಾರವನ್ನು ತೆರೆದರೆ, ಅದರ ಹೆಸರು ಮಾತ್ರ Wikipedia ಗೆ ಹೋಗುತ್ತದೆ.';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'ಫೋಟೋ: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'ಆಹಾರದ ಫೋಟೋಗಳನ್ನು ತೆಗೆದವರು';
+
+  @override
+  String get pictureCreditsIntro =>
+      'ಈ ಫೋಟೋಗಳು Wikimedia Commons ಸ್ವಯಂಸೇವಕರವು. ಅವುಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಲಾಗಿದೆ, ಕೆಲವನ್ನು ಕತ್ತರಿಸಲಾಗಿದೆ. ಪರವಾನಗಿ ನೋಡಲು ಒಂದರ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.';
+
+  @override
+  String get leavesFood => 'ನೀವು ತೆರೆಯುವ ಆಹಾರದ ಹೆಸರು, ಅದರ ಫೋಟೋಗಾಗಿ';
 }

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/foods.dart';
 import '../../core/icons.dart';
@@ -17,6 +16,7 @@ import '../../widgets/whole_words.dart';
 import '../workout/workout_rows.dart';
 import 'draft.dart';
 import '../../widgets/grow.dart';
+import '../pictures/food_sign.dart';
 
 /// The ways to log a meal. Names are also route names.
 enum LogWay { speak, photo, search, barcode }
@@ -246,7 +246,9 @@ class _AddAgain extends ConsumerWidget {
                   Padding(
                     padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
                     child: RowTile(
-                      icon: context.wide ? foodSign(r.food.name) : null,
+                      leading: context.wide
+                          ? FoodSign(id: r.food.id, name: r.food.name)
+                          : null,
                       title: l.food(r.food),
                       note: l.portion(
                         r.portion.quantity,

@@ -4007,4 +4007,26 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get guidesNote => 'खानपान, ट्रेनिङ, निद्रा र अरू धेरै कुरा';
+
+  @override
+  String get foodPictures => 'खानेकुराका फोटो डाउनलोड गर्नुहोस्';
+
+  @override
+  String get foodPicturesNote =>
+      'सबै परिकारका फोटो GitHub बाट एकैचोटि आउँछन्। तपाईंले अर्को खानेकुरा खोल्नुभयो भने त्यसको नाम मात्र Wikipedia मा जान्छ।';
+
+  @override
+  String pictureBy(String author, String licence) {
+    return 'फोटो: $author, $licence';
+  }
+
+  @override
+  String get pictureCredits => 'खानेकुराका फोटो कसले खिचे';
+
+  @override
+  String get pictureCreditsIntro =>
+      'यी फोटो Wikimedia Commons का स्वयंसेवकहरूका हुन्। यिनलाई सानो पारिएको छ र केहीलाई काटिएको छ। लाइसेन्स हेर्न एउटामा ट्याप गर्नुहोस्।';
+
+  @override
+  String get leavesFood => 'तपाईंले खोल्ने खानेकुराको नाम, त्यसको फोटोका लागि';
 }

@@ -251,6 +251,7 @@ flowchart TB
     Sarvam[Sarvam API: first suggestion]
     Others[OpenAI, Anthropic, Gemini, custom address]
     OFF[Open Food Facts: barcode only]
+    PIC[GitHub and Wikipedia: pictures of foods]
     Files[Public file host: models and food packs]
   end
   Input ==> Mode
@@ -663,6 +664,7 @@ Crash reporting, if added at all, is opt-in and self-hostable.
 | Meal photos | App-private storage; deleted after logging by default | Only when sent to a cloud AI provider the user selected, after EXIF stripping |
 | Voice recordings | Deleted after transcription | Only when sent to the chosen speech provider |
 | API keys | Keychain or Keystore | Only to that provider's own endpoint |
+| Pictures of dishes | On the device | Downloaded all at once from this repository, so the host does not learn which dish is needed. For other foods that the user opens, only the name of the food goes to Wikipedia, and not even that while no AI provider is set up. One switch in Settings turns both off |
 | Barcode numbers | On the device | Sent to Open Food Facts for lookup (disclosed in onboarding; can be turned off) |
 | Health data | HealthKit or Health Connect | Not sent to us; synced on the device only |
 
