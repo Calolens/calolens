@@ -13,6 +13,8 @@ import '../../core/icons.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../guides/guide.dart';
+import '../guides/guide_link.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -90,6 +92,8 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
               const SizedBox(height: Gap.x13),
               WaistRow(today: today),
               CheckInCard(today: today),
+              const SizedBox(height: Gap.x13),
+              const GuideLink(GuideId.progress),
             ],
             TrainingCards(today: today, length: _length),
           ],

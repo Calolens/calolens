@@ -56,6 +56,8 @@ flutter:
   assets:
     - assets/food/
     - assets/quick_match/
+    - assets/guides/en/
+    - assets/guides/hi/
     - assets/fonts/OFL.txt
     - assets/fonts/icons-licence.txt
     - assets/fonts/lobe-icons-licence.txt

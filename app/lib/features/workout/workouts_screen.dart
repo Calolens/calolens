@@ -9,6 +9,8 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/training.dart';
+import '../guides/guide.dart';
+import '../guides/guide_link.dart';
 import '../../widgets/choice_card.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
@@ -270,7 +272,9 @@ class WorkoutsScreen extends ConsumerWidget {
               if (context.mounted) await context.push('/plan/$id');
             },
           ),
-          const SizedBox(height: Gap.x31),
+          const SizedBox(height: Gap.x26),
+          const GuideLink(GuideId.training),
+          const SizedBox(height: Gap.x26),
           Text(l.workoutCare, style: context.text.bodySmall),
           const SizedBox(height: Gap.x13),
           Text(l.workoutNotInGoal, style: context.text.bodySmall),

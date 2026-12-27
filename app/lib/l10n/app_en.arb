@@ -2788,5 +2788,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "guides": "Guides",
+  "guide": "Guide",
+  "guidesIntro": "Short reads about eating and training, with the studies behind them.",
+  "guidesInEnglish": "The guides are only in English and Hindi for now.",
+  "guideMinutes": "{n} min to read",
+  "@guideMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "guideStudies": "The studies behind this",
+  "guideNext": "Next",
+  "guideBoth": "Lose fat and build muscle",
+  "guideCalories": "How calories work",
+  "guideProtein": "Protein from Indian food",
+  "guideCarbsFat": "Carbs and fat",
+  "guideAround": "Eating around a workout",
+  "guideTraining": "How to train",
+  "guideCardio": "Cardio and steps",
+  "guideSleep": "Sleep and stress",
+  "guideSupplements": "Supplements",
+  "guideProgress": "Measuring progress",
+  "guidesNote": "Eating, training, sleep and more"
 }

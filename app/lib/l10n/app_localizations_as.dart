@@ -3948,4 +3948,62 @@ class AppLocalizationsAs extends AppLocalizations {
   String learnedKcal(String kcal) {
     return 'Includes $kcal kcal a day that your check-ins found.';
   }
+
+  @override
+  String get guides => 'Guides';
+
+  @override
+  String get guide => 'Guide';
+
+  @override
+  String get guidesIntro =>
+      'Short reads about eating and training, with the studies behind them.';
+
+  @override
+  String get guidesInEnglish =>
+      'The guides are only in English and Hindi for now.';
+
+  @override
+  String guideMinutes(String n) {
+    return '$n min to read';
+  }
+
+  @override
+  String get guideStudies => 'The studies behind this';
+
+  @override
+  String get guideNext => 'Next';
+
+  @override
+  String get guideBoth => 'Lose fat and build muscle';
+
+  @override
+  String get guideCalories => 'How calories work';
+
+  @override
+  String get guideProtein => 'Protein from Indian food';
+
+  @override
+  String get guideCarbsFat => 'Carbs and fat';
+
+  @override
+  String get guideAround => 'Eating around a workout';
+
+  @override
+  String get guideTraining => 'How to train';
+
+  @override
+  String get guideCardio => 'Cardio and steps';
+
+  @override
+  String get guideSleep => 'Sleep and stress';
+
+  @override
+  String get guideSupplements => 'Supplements';
+
+  @override
+  String get guideProgress => 'Measuring progress';
+
+  @override
+  String get guidesNote => 'Eating, training, sleep and more';
 }

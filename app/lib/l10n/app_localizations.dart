@@ -6226,6 +6226,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Includes {kcal} kcal a day that your check-ins found.'**
   String learnedKcal(String kcal);
+
+  /// No description provided for @guides.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides'**
+  String get guides;
+
+  /// No description provided for @guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get guide;
+
+  /// No description provided for @guidesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Short reads about eating and training, with the studies behind them.'**
+  String get guidesIntro;
+
+  /// No description provided for @guidesInEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'The guides are only in English and Hindi for now.'**
+  String get guidesInEnglish;
+
+  /// No description provided for @guideMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min to read'**
+  String guideMinutes(String n);
+
+  /// No description provided for @guideStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'The studies behind this'**
+  String get guideStudies;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// No description provided for @guideBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose fat and build muscle'**
+  String get guideBoth;
+
+  /// No description provided for @guideCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'How calories work'**
+  String get guideCalories;
+
+  /// No description provided for @guideProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein from Indian food'**
+  String get guideProtein;
+
+  /// No description provided for @guideCarbsFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs and fat'**
+  String get guideCarbsFat;
+
+  /// No description provided for @guideAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating around a workout'**
+  String get guideAround;
+
+  /// No description provided for @guideTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'How to train'**
+  String get guideTraining;
+
+  /// No description provided for @guideCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio and steps'**
+  String get guideCardio;
+
+  /// No description provided for @guideSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep and stress'**
+  String get guideSleep;
+
+  /// No description provided for @guideSupplements.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplements'**
+  String get guideSupplements;
+
+  /// No description provided for @guideProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring progress'**
+  String get guideProgress;
+
+  /// No description provided for @guidesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating, training, sleep and more'**
+  String get guidesNote;
 }
 
 class _AppLocalizationsDelegate

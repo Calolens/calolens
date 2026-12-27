@@ -12,6 +12,8 @@ import '../features/backup/backup_screen.dart';
 import '../features/food/barcode.dart';
 import '../features/food/custom_food_screen.dart';
 import '../features/food/search_screen.dart';
+import '../features/guides/guide.dart';
+import '../features/guides/guides_screen.dart';
 import '../features/goals/goal_screen.dart';
 import '../features/log/draft.dart';
 import '../features/log/log_actions.dart';
@@ -126,6 +128,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/plan/:id',
         builder: (_, s) => PlanScreen(s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/guides', builder: (_, _) => const GuidesScreen()),
+      GoRoute(
+        path: '/guides/:id',
+        redirect: (_, s) =>
+            GuideId.parse(s.pathParameters['id']) == null ? '/guides' : null,
+        builder: (_, s) => GuideScreen(GuideId.parse(s.pathParameters['id'])!),
       ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
       GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),

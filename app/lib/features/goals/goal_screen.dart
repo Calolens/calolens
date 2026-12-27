@@ -13,6 +13,8 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../guides/guide.dart';
+import '../guides/guide_link.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/grow.dart';
@@ -549,7 +551,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                               ),
                             ),
                     ),
-                    const SizedBox(height: Gap.x42),
+                    const SizedBox(height: Gap.x26),
+                    const GuideLink(GuideId.calories),
+                    const SizedBox(height: Gap.x7),
+                    const GuideLink(GuideId.protein),
+                    const SizedBox(height: Gap.x26),
                     Text(l.goalAskDoctor, style: context.text.bodySmall),
                     const SizedBox(height: Gap.x13),
                     Text(l.notMedical, style: context.text.bodySmall),
