@@ -194,13 +194,6 @@ class SettingsScreen extends ConsumerWidget {
                 value: s.barcodeLookup,
                 set: (s, v) => s.copyWith(barcodeLookup: v),
               ),
-              toggle(
-                AppIcons.bowl,
-                l.foodPictures,
-                l.foodPicturesNote,
-                value: s.foodPictures,
-                set: (s, v) => s.copyWith(foodPictures: v),
-              ),
               link(
                 AppIcons.receipt,
                 l.aiActivity,
@@ -210,6 +203,12 @@ class SettingsScreen extends ConsumerWidget {
             ]),
             SectionTitle(l.dataTitle),
             _Rows([
+              link(
+                AppIcons.table,
+                l.foodDatabase,
+                '/database',
+                l.foodDatabaseNote,
+              ),
               link(AppIcons.lock, l.backupTitle, '/backup', l.backupNote),
               link(AppIcons.book, l.sourcesTitle, '/sources'),
             ]),
@@ -553,6 +552,7 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
           (AppIcons.tune, l.rangesTitle, l.rangesBody),
           (AppIcons.bowl, l.recipesTitle, l.recipesBody),
           (AppIcons.book, 'USDA FoodData Central', l.usdaBody),
+          (AppIcons.book, 'CoFID 2021', l.ukBody),
           (AppIcons.barcode, 'Open Food Facts', l.offBody),
           (AppIcons.phone, l.quickMatch, l.quickMatchSource),
         ].indexed)

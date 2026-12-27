@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:calolens/core/bootstrap.dart';
+import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/pictures/pictures.dart';
@@ -15,11 +16,13 @@ import 'support.dart';
 
 /// The whole app with an empty diary, for tests of its pages.
 class App {
-  App(this.t);
+  App(this.t, {PackDatabase? foods}) : pack = foods ?? fixturePack();
 
   final WidgetTester t;
   final db = memoryDb();
-  final pack = fixturePack();
+
+  /// A few foods, unless a test needs the real list.
+  final PackDatabase pack;
 
   /// Offline unless a test says otherwise.
   var web = FakeWeb();

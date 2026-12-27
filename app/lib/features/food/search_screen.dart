@@ -323,7 +323,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   void _editOwn(Food f) =>
-      context.push('/food/${Uri.encodeComponent(f.id)}').ignore();
+      context.push('/food/${Uri.encodeComponent(f.id)}/edit').ignore();
 
   /// Keeps what was chosen in step with a food that was changed, deleted or
   /// brought back.

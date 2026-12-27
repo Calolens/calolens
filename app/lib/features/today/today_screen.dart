@@ -193,6 +193,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           total,
           goal: goal == null ? null : (goal.protein, goal.carbs, goal.fat),
         ),
+        ExtrasLine(total),
         const SizedBox(height: Gap.x42),
       ] else
         const SizedBox(height: Gap.x18),

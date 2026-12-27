@@ -45,6 +45,20 @@ class ChosenPicture {
 /// Entries and meals as they were before [FoodRepository.updateMeals].
 typedef OldMeals = ({List<MealEntryRow> entries, List<MealRow> meals});
 
+/// The picture and the kind of every food of the food database.
+Future<Map<String, ({String? picture, bool similar, FoodKind? kind})>>
+foodLooks(PackDatabase pack) async => {
+  for (final r
+      in await pack
+          .customSelect('SELECT id, picture, near, kind FROM foods')
+          .get())
+    r.read<String>('id'): (
+      picture: r.readNullable<String>('picture'),
+      similar: r.read<int>('near') == 1,
+      kind: FoodRepository._kinds[r.read<String>('kind')],
+    ),
+};
+
 /// Finds foods in the bundled database, the user's own foods and scanned
 /// products. Everything here works offline.
 class FoodRepository {
@@ -398,6 +412,7 @@ class FoodRepository {
           servingsJson: jsonEncode([for (final s in f.servings) s.toJson()]),
           archived: true,
           updatedAt: DateTime.now(),
+          kind: f.ownKind?.name,
           kcal: f.per100g.kcal,
           protein: f.per100g.protein,
           carbs: f.per100g.carbs,
@@ -538,6 +553,20 @@ class FoodRepository {
           ),
       },
     );
+  }
+
+  /// The kinds people chose, by food.
+  Stream<Map<String, FoodKind>> watchKinds() {
+    final t = _db.customFoods;
+    return (_db.selectOnly(t)
+          ..addColumns([t.id, t.kind])
+          ..where(t.kind.isNotNull()))
+        .watch()
+        .map(
+          (rows) => {
+            for (final r in rows) r.read(t.id)!: ?_kinds[r.read(t.kind)],
+          },
+        );
   }
 
   Future<Uint8List?> ownPhoto(String foodId) async =>

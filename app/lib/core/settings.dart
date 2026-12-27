@@ -35,6 +35,7 @@ class AppSettings {
     this.aiSummaries = true,
     this.barcodeLookup = true,
     this.foodPictures = true,
+    this.allPictures = false,
     this.foodSources = const FoodSources(),
     this.nutrients = const {Extra.fiber},
     this.appLanguage,
@@ -52,6 +53,7 @@ class AppSettings {
       aiSummaries: flag('ai_summaries', true),
       barcodeLookup: flag('barcode_lookup', true),
       foodPictures: flag('food_pictures', true),
+      allPictures: flag('all_pictures', false),
       foodSources: FoodSources.parse(m['food_sources']),
       nutrients: {
         for (final e in Extra.values)
@@ -86,6 +88,9 @@ class AppSettings {
   /// Whether pictures of foods may be downloaded. The small ones in the app are
   /// shown either way.
   final bool foodPictures;
+
+  /// Whether all large pictures are kept on the phone, and new ones too.
+  final bool allPictures;
   final FoodSources foodSources;
 
   /// What foods and meals show besides protein, carbs and fat.
@@ -106,6 +111,7 @@ class AppSettings {
     'ai_summaries': aiSummaries ? '1' : '0',
     'barcode_lookup': barcodeLookup ? '1' : '0',
     'food_pictures': foodPictures ? '1' : '0',
+    'all_pictures': allPictures ? '1' : '0',
     'food_sources': '$foodSources',
     'nutrients': [for (final e in nutrients) e.name].join(','),
     'app_language': appLanguage ?? '',
@@ -121,6 +127,7 @@ class AppSettings {
     bool? aiSummaries,
     bool? barcodeLookup,
     bool? foodPictures,
+    bool? allPictures,
     FoodSources? foodSources,
     Set<Extra>? nutrients,
     String? language,
@@ -133,6 +140,7 @@ class AppSettings {
     aiSummaries: aiSummaries ?? this.aiSummaries,
     barcodeLookup: barcodeLookup ?? this.barcodeLookup,
     foodPictures: foodPictures ?? this.foodPictures,
+    allPictures: allPictures ?? this.allPictures,
     foodSources: foodSources ?? this.foodSources,
     nutrients: nutrients ?? this.nutrients,
     appLanguage: appLanguage,

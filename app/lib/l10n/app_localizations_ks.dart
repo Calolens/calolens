@@ -4066,4 +4066,342 @@ class AppLocalizationsKs extends AppLocalizations {
   @override
   String get leavesFood =>
       'تُہۍ یُس کھیٚن چیٖز کھولِو تَمیُک ناو، تَمہِ کِس فوٹوہَس خٲطرٕ';
+
+  @override
+  String get foodDatabase => 'Food database';
+
+  @override
+  String get foodDatabaseNote => 'Every food, its numbers and its picture';
+
+  @override
+  String get allFoods => 'All foods';
+
+  @override
+  String foodCount(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown foods',
+      one: '1 food',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodSources => 'Sources';
+
+  @override
+  String get foodSourcesNote =>
+      'When two sources have the same food, the search shows the one that stands higher. Meals you logged stay as they are.';
+
+  @override
+  String get yourFoods => 'Your foods';
+
+  @override
+  String get yourFoodsNote => 'Always on, always first';
+
+  @override
+  String get indianDishes => 'Indian dishes';
+
+  @override
+  String get packagedFoods => 'Packaged foods';
+
+  @override
+  String get sourceUsdaLong => 'USDA food data';
+
+  @override
+  String moveUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String moveDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String get pictures => 'Pictures';
+
+  @override
+  String get picturesAll => 'Keep all pictures on this phone';
+
+  @override
+  String picturesAllNote(String mb) {
+    return '$mb MB, best over Wi-Fi. New ones follow by themselves.';
+  }
+
+  @override
+  String picturesComing(String here, String total) {
+    return '$here of $total are here';
+  }
+
+  @override
+  String picturesHere(String total, String mb) {
+    return 'All $total are here, $mb MB';
+  }
+
+  @override
+  String get picturesStopped =>
+      'It stopped. Check your connection, then try again.';
+
+  @override
+  String get picturesLook => 'Look for new pictures';
+
+  @override
+  String get picturesFresh => 'New pictures are here';
+
+  @override
+  String get picturesSame => 'You have the newest pictures';
+
+  @override
+  String get picturesFailed =>
+      'The pictures did not load. Check your connection.';
+
+  @override
+  String get picturesDelete => 'Delete large pictures';
+
+  @override
+  String get picturesDeleted => 'Large pictures deleted';
+
+  @override
+  String get nutrientsShown => 'Nutrients to show';
+
+  @override
+  String get nutrientsShownNote =>
+      'Besides protein, carbs and fat. Many foods have no data for some of these.';
+
+  @override
+  String get sugar => 'Sugar';
+
+  @override
+  String get satFat => 'Saturated fat';
+
+  @override
+  String get sodium => 'Sodium';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterEdited => 'Edited';
+
+  @override
+  String get filterHidden => 'Hidden';
+
+  @override
+  String filtersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filters',
+      one: '1 filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterClear => 'Clear filters';
+
+  @override
+  String filterShow(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $shown foods',
+      one: 'Show 1 food',
+      zero: 'No foods',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodKind => 'Kind of food';
+
+  @override
+  String get foodSource => 'Source';
+
+  @override
+  String get foodOrder => 'Order';
+
+  @override
+  String get orderName => 'Name';
+
+  @override
+  String get orderKcal => 'Most calories';
+
+  @override
+  String get orderProtein => 'Most protein';
+
+  @override
+  String get kindFlatbread => 'Roti and dosa';
+
+  @override
+  String get kindBread => 'Bread';
+
+  @override
+  String get kindGrain => 'Rice and grains';
+
+  @override
+  String get kindCurry => 'Dal and curry';
+
+  @override
+  String get kindMeat => 'Meat';
+
+  @override
+  String get kindFish => 'Fish';
+
+  @override
+  String get kindEgg => 'Egg';
+
+  @override
+  String get kindDairy => 'Milk and curd';
+
+  @override
+  String get kindVegetable => 'Vegetables';
+
+  @override
+  String get kindFruit => 'Fruit';
+
+  @override
+  String get kindNut => 'Nuts and seeds';
+
+  @override
+  String get kindSweet => 'Sweets';
+
+  @override
+  String get kindSnack => 'Snacks';
+
+  @override
+  String get kindFastFood => 'Fast food';
+
+  @override
+  String get kindHotDrink => 'Tea and coffee';
+
+  @override
+  String get kindDrink => 'Cold drinks';
+
+  @override
+  String get kindFat => 'Oil and ghee';
+
+  @override
+  String get kindOther => 'Other';
+
+  @override
+  String get noFoodsHere => 'Nothing here';
+
+  @override
+  String get noFoodsYours => 'Foods you add yourself stand here.';
+
+  @override
+  String get noFoodsEdited =>
+      'Open any food and tap Edit to change its numbers, name or picture.';
+
+  @override
+  String get noFoodsFavourites => 'Tap the star of a food to find it here.';
+
+  @override
+  String get noFoodsHidden =>
+      'Foods you hide leave every list and search, and wait here.';
+
+  @override
+  String get noFoodsFilter =>
+      'No food fits. Try fewer filters or another word.';
+
+  @override
+  String get noData => 'No data';
+
+  @override
+  String get hideFood => 'Hide';
+
+  @override
+  String get unhideFood => 'Show again';
+
+  @override
+  String get foodHidden => 'Hidden. Logged meals stay.';
+
+  @override
+  String get foodShown => 'The food is back';
+
+  @override
+  String get addToMeal => 'Add to a meal';
+
+  @override
+  String get backToOriginal => 'Back to the original';
+
+  @override
+  String get originalBack => 'The original is back';
+
+  @override
+  String get similarFood => 'A similar food';
+
+  @override
+  String updateOldMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count old meals have other numbers.',
+      one: '1 old meal has other numbers.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updateOldMealsYes => 'Update';
+
+  @override
+  String oldMealsUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals updated',
+      one: '1 meal updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picture => 'Picture';
+
+  @override
+  String get pictureTake => 'Take a photo';
+
+  @override
+  String get pictureChoose => 'Choose from the app';
+
+  @override
+  String get pictureNone => 'No picture';
+
+  @override
+  String get pictureUsual => 'The usual picture';
+
+  @override
+  String get pictureYours => 'Your photo';
+
+  @override
+  String get searchPictures => 'Search pictures';
+
+  @override
+  String get moreNutrients => 'Sugar, saturated fat, sodium';
+
+  @override
+  String get searchPackaged => 'Search packaged foods online';
+
+  @override
+  String get searchPackagedNote => 'Sends only this word to Open Food Facts';
+
+  @override
+  String packagedNone(String query) {
+    return 'Open Food Facts has no complete product for “$query”.';
+  }
+
+  @override
+  String get packagedBusy =>
+      'Open Food Facts gets too many searches now. Try again in a minute.';
+
+  @override
+  String get ukBody =>
+      'Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it.';
 }

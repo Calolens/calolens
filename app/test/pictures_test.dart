@@ -6,15 +6,14 @@ import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
+import 'package:calolens/features/pictures/food_image.dart';
 import 'package:calolens/features/pictures/food_sign.dart';
 import 'package:calolens/features/pictures/picture_pack.dart';
 import 'package:calolens/features/pictures/pictures.dart';
-import 'package:calolens/features/pictures/wikipedia.dart';
 import 'package:crypto/crypto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:food_core/food_core.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
 import 'app_harness.dart';
@@ -22,86 +21,64 @@ import 'support.dart';
 
 const _page = 'https://commons.wikimedia.org/wiki/File:Idli.jpg';
 
-String _index(List<int> body, {String page = _page}) => jsonEncode({
-  'format': 1,
+String _sha(List<int> b) => '${sha256.convert(b)}';
+String _file(List<int> large) => '${_sha(large).substring(0, 16)}.jpg';
+
+/// An index in which every key has the same small picture and one of [large].
+String _index(
+  List<int> body,
+  Map<String, List<int>> large, {
+  String page = _page,
+}) => jsonEncode({
+  'format': 2,
   'size': body.length,
-  'sha256': '${sha256.convert(body)}',
+  'sha256': _sha(body),
+  'file': 'small-1.bin',
   'pictures': {
-    'idli': {
-      'at': 0,
-      'length': body.length,
-      'author': 'Asha',
-      'licence': 'CC BY 4.0',
-      'page': page,
-    },
+    for (final e in large.entries)
+      e.key: {
+        'name': 'Idli',
+        'at': 0,
+        'length': body.length,
+        'file': _file(e.value),
+        'size': e.value.length,
+        'author': 'Asha',
+        'licence': 'CC BY 4.0',
+        'page': page,
+      },
   },
 });
 
-/// Our folder on GitHub with one picture in it.
-FakeWeb _github(Uint8List body, {String? index}) => FakeWeb(
-  (a) => switch (a.pathSegments.last) {
-    'index.json' => index ?? _index(body),
-    'dishes.bin' => body,
-    _ => 404,
-  },
-);
-
-/// Wikipedia with one article, and its picture.
-FakeWeb _wikipedia({
-  String title = 'Banana',
-  String about = 'Elongated, edible fruit',
+/// The folder with the pictures. [down] are hosts that do not answer.
+FakeWeb _folder(
+  Uint8List body,
+  Map<String, Uint8List> large, {
+  String? index,
+  Set<String> down = const {},
 }) => FakeWeb((a) {
-  if (a.host == 'raw.githubusercontent.com') return 404;
-  if (a.host == 'en.wikipedia.org') {
-    return jsonEncode({
-      'query': {
-        'pages': {
-          '1': {
-            'index': 1,
-            'title': title,
-            'description': about,
-            'pageimage': 'Bananas.jpg',
-          },
-        },
-      },
-    });
+  if (down.contains(a.host)) return 503;
+  final name = a.pathSegments.last;
+  if (name == 'index.json') return index ?? _index(body, large);
+  if (name == 'small-1.bin') return body;
+  for (final l in large.values) {
+    if (name == _file(l)) return l;
   }
-  if (a.host == 'commons.wikimedia.org') {
-    return jsonEncode({
-      'query': {
-        'pages': {
-          '2': {
-            'imageinfo': [
-              {
-                'thumburl': 'https://upload.wikimedia.org/330px-Bananas.jpg',
-                'descriptionurl':
-                    'https://commons.wikimedia.org/wiki/File:Bananas.jpg',
-                'extmetadata': {
-                  'Artist': {'value': '<a href="x">Ravi &amp; Co</a>'},
-                  'LicenseShortName': {'value': 'CC BY-SA 4.0'},
-                },
-              },
-            ],
-          },
-        },
-      },
-    });
-  }
-  return File('../pictures/dishes/idli.jpg').readAsBytesSync();
+  return 404;
 });
 
-Food _food(String id, String name, FoodSource source) => Food(
-  id: id,
-  source: source,
-  name: name,
-  per100g: const Nutrients(kcal: 90, protein: 1, carbs: 20, fat: 0),
-);
+Iterable<String> _asked(FakeWeb web) =>
+    web.asked.map((a) => a.pathSegments.last);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(App.loadFont);
 
-  final body = File('../pictures/dishes/idli.jpg').readAsBytesSync();
+  final jpegs = [
+    for (final f in Directory('../pictures/v2/large').listSync().take(12))
+      (f as File).readAsBytesSync(),
+  ];
+  final body = jpegs[0];
+  final two = {'idli': jpegs[1], 'banana': jpegs[2]};
   late Directory dir;
   late AppDatabase db;
 
@@ -146,42 +123,51 @@ void main() {
     return c;
   }
 
+  PicturesNotifier notifier(ProviderContainer c) =>
+      c.read(picturesProvider.notifier);
+  Pictures state(ProviderContainer c) => c.read(picturesProvider);
+
   group('the files of the repository', () {
-    for (final (name, folder) in [
-      ('small', 'assets/dishes'),
-      ('sharp', '../pictures/v1'),
+    for (final (where, folder, index) in [
+      ('in the app', 'assets/pictures', 'small.json'),
+      ('to download', '../pictures/v2', 'index.json'),
     ]) {
-      test('the $name pack is whole, and each picture has its maker', () {
-        final index = File('$folder/index.json').readAsStringSync();
-        final body = File('$folder/dishes.bin').readAsBytesSync();
-        expect(PicturePack.matches(index, body), isTrue);
-        final pack = PicturePack.read(index, body)!;
-        expect(pack.all.length, greaterThanOrEqualTo(73));
-        for (final e in pack.all) {
-          expect(isPicture(e.value.bytes), isTrue, reason: e.key);
-          expect(e.value.author, isNotEmpty, reason: e.key);
-          expect(e.value.licence, isNotEmpty, reason: e.key);
+      test('the pack $where is whole, and each picture has its maker', () {
+        final text = File('$folder/$index').readAsStringSync();
+        final body = File('$folder/${PicturePack.describe(text)!.file}')
+            .readAsBytesSync();
+        expect(PicturePack.matches(text, body), isTrue);
+        final pack = PicturePack.read(text, body)!;
+        final listed = (jsonDecode(text) as Map)['pictures'] as Map;
+        expect(pack.pictures.keys, listed.keys);
+        expect(pack.pictures.length, greaterThanOrEqualTo(73));
+        for (final p in pack.pictures.values) {
+          expect(p.small.sublist(0, 2), [0xff, 0xd8], reason: p.key);
+          expect(p.author, isNotEmpty, reason: p.key);
+          expect(p.licence, isNotEmpty, reason: p.key);
+          final large = File('../pictures/v2/large/${p.file}');
+          expect(p.isLarge(large.readAsBytesSync()), isTrue, reason: p.key);
         }
       });
     }
 
-    test('every picture belongs to a dish of the food list', () {
+    test('every picture that a food asks for is there', () {
       final foods = sqlite.sqlite3.open(
         'assets/food/core.sqlite',
         mode: sqlite.OpenMode.readOnly,
       );
       addTearDown(foods.close);
-      final ids = {
+      final wanted = {
         for (final r in foods.select(
-          "SELECT id FROM foods WHERE source = 'recipe'",
+          'SELECT DISTINCT picture FROM foods WHERE picture IS NOT NULL',
         ))
-          r['id'] as String,
+          r['picture'] as String,
       };
-      final pack = PicturePack.read(
-        File('assets/dishes/index.json').readAsStringSync(),
-        File('assets/dishes/dishes.bin').readAsBytesSync(),
-      )!;
-      expect(ids, containsAll(pack.all.map((e) => e.key)));
+      final index = jsonDecode(
+        File('../pictures/v2/index.json').readAsStringSync(),
+      ) as Map;
+      expect(wanted, isNotEmpty);
+      expect((index['pictures'] as Map).keys, containsAll(wanted));
     });
   });
 
@@ -189,202 +175,248 @@ void main() {
     test('damaged, short and foreign files are refused', () {
       expect(PicturePack.describe('no json'), isNull);
       expect(PicturePack.describe('[]'), isNull);
-      expect(PicturePack.describe('{"format":2}'), isNull);
-      final changed = Uint8List.fromList(body)..[50] ^= 1;
-      expect(PicturePack.matches(_index(body), changed), isFalse);
+      expect(PicturePack.describe('{"format":1}'), isNull);
+      final index = _index(body, two);
       expect(
-        PicturePack.read(_index(body), Uint8List.sublistView(body, 1)),
+        PicturePack.describe(index.replaceAll('small-1.bin', '../x.bin')),
         isNull,
       );
+      final changed = Uint8List.fromList(body)..[50] ^= 1;
+      expect(PicturePack.matches(index, changed), isFalse);
+      expect(PicturePack.read(index, Uint8List.sublistView(body, 1)), isNull);
     });
 
     test('a credit only opens Wikimedia Commons', () {
       final pack = PicturePack.read(
-        _index(body, page: 'https://example.com/'),
+        _index(body, two, page: 'https://example.com/'),
         body,
       )!;
-      expect(pack.all, isEmpty);
+      expect(pack.pictures, isEmpty);
       expect(creditPage('http://commons.wikimedia.org/x'), isNull);
       expect(creditPage(_page), isNotNull);
     });
   });
 
-  group('downloading', () {
-    test('all dishes come at once, and only once', () async {
-      final web = _github(body);
+  group('the small pictures', () {
+    test('come together, and only once', () async {
+      final web = _folder(body, two);
       var c = await start(web);
-      expect(c.read(picturesProvider).of('recipe:idli')!.author, 'Asha');
-      expect(web.asked, hasLength(2));
+      expect(state(c)['banana']!.author, 'Asha');
+      expect(_asked(web), ['index.json', 'small-1.bin']);
+      expect(web.asked.first.host, 'cdn.jsdelivr.net');
 
       // The next start needs no internet.
       final offline = FakeWeb();
       c = await start(offline);
-      expect(c.read(picturesProvider).sharp!['recipe:idli']!.author, 'Asha');
+      expect(state(c).fetched!.pictures['banana']!.author, 'Asha');
       expect(offline.asked, isEmpty);
     });
 
-    test('offline, the small pictures of the app are shown', () async {
+    test('come from GitHub when the first address is down', () async {
+      final web = _folder(body, two, down: {'cdn.jsdelivr.net'});
+      final c = await start(web);
+      expect(state(c)['banana'], isNotNull);
+      expect(web.asked.last.host, 'raw.githubusercontent.com');
+    });
+
+    test('offline, those inside the app are shown', () async {
       final c = await start(FakeWeb());
-      final all = c.read(picturesProvider);
-      expect(all.sharp, isNull);
-      expect(all.of('recipe:masala_dosa'), isNotNull);
-      expect(all.of('usda:1'), isNull);
+      expect(state(c).fetched, isNull);
+      expect(state(c)['masala_dosa'], isNotNull);
+      expect(state(c)['banana'], isNull);
+      expect(await notifier(c).update(now: true), PictureNews.failed);
     });
 
     test('a damaged download is not kept', () async {
-      final c = await start(_github(body, index: _index([1, 2, 3])));
-      expect(c.read(picturesProvider).sharp, isNull);
-      expect(File('${dir.path}/pictures/index.json').existsSync(), isFalse);
-      expect(c.read(picturesProvider).of('recipe:idli'), isNotNull);
+      final c = await start(_folder(body, two, index: _index([1, 2, 3], two)));
+      expect(state(c).fetched, isNull);
+      expect(File('${dir.path}/pictures/small.json').existsSync(), isFalse);
+      expect(state(c)['idli'], isNotNull);
     });
 
-    test('after a week only the index is asked for, and new pictures replace '
-        'the old', () async {
-      await start(_github(body));
+    test('are looked at again after a week, or when asked', () async {
+      await start(_folder(body, two));
       final later = DateTime.now().add(const Duration(days: 8));
-      final same = _github(body);
-      await start(same, now: later);
-      expect(same.asked, hasLength(1));
+      final same = _folder(body, two);
+      var c = await start(same, now: later);
+      expect(_asked(same), ['index.json']);
+      expect(await notifier(c).update(now: true), PictureNews.same);
 
-      final other = File('../pictures/dishes/dosa.jpg').readAsBytesSync();
-      final fresh = _github(other);
-      final c = await start(fresh, now: later.add(const Duration(days: 8)));
-      expect(fresh.asked, hasLength(2));
-      expect(c.read(picturesProvider).of('recipe:idli')!.bytes, other);
+      final fresh = _folder(jpegs[3], two);
+      c = await start(fresh, now: later);
+      expect(fresh.asked, isEmpty);
+      expect(await notifier(c).update(now: true), PictureNews.fresh);
+      expect(state(c)['idli']!.small, jpegs[3]);
     });
 
     test('nothing is sent while the switch is off, until it is on', () async {
-      final web = _github(body);
+      final web = _folder(body, two);
       final c = await start(
         web,
         settings: const AppSettings(foodPictures: false),
       );
-      await c
-          .read(picturesProvider.notifier)
-          .look(_food('usda:1', 'Bananas, raw', FoodSource.usda));
+      expect(await notifier(c).large(state(c)['idli']!), isNull);
+      await notifier(c).getAll();
       expect(web.asked, isEmpty);
-      expect(c.read(picturesProvider).of('recipe:idli'), isNotNull);
 
       await c
           .read(settingsProvider.notifier)
           .change((s) => s.copyWith(foodPictures: true));
-      await c.read(picturesProvider.notifier).update();
-      expect(web.asked, hasLength(2));
+      await notifier(c).update();
+      expect(_asked(web), ['index.json', 'small-1.bin']);
+    });
+
+    test('the files of version 0.8.0 are cleaned up', () async {
+      final old = Directory('${dir.path}/pictures/found')
+        ..createSync(recursive: true);
+      File('${old.path}/x').writeAsBytesSync([1]);
+      File('${dir.path}/pictures/dishes.bin').writeAsBytesSync([1]);
+      await start(FakeWeb());
+      expect(Directory('${dir.path}/pictures').listSync(), isEmpty);
     });
   });
 
-  group('Wikipedia', () {
-    final banana = _food('usda:1', 'Bananas, raw', FoodSource.usda);
-
-    test('a food without a picture gets one, which is kept', () async {
-      var c = await start(_wikipedia());
-      await c.read(picturesProvider.notifier).look(banana);
-      final found = c.read(picturesProvider).of('usda:1')!;
-      expect(found.author, 'Ravi & Co');
-      expect(found.licence, 'CC BY-SA 4.0');
+  group('a large picture', () {
+    test('comes when its food is opened, and stays', () async {
+      final web = _folder(body, two);
+      var c = await start(web);
+      expect(await notifier(c).large(state(c)['banana']!), two['banana']);
+      expect(web.asked, hasLength(3));
 
       final offline = FakeWeb();
       c = await start(offline);
-      expect(c.read(picturesProvider).of('usda:1')!.author, 'Ravi & Co');
-      await c.read(picturesProvider.notifier).look(banana);
-      expect(offline.asked.where((a) => a.host.contains('wiki')), isEmpty);
+      expect(await notifier(c).large(state(c)['banana']!), two['banana']);
+      expect(await notifier(c).large(state(c)['idli']!), isNull);
     });
 
-    test('only the name goes out, without an amount or a meal', () async {
-      final web = _wikipedia();
-      final c = await start(web);
-      await c.read(picturesProvider.notifier).look(banana);
-      final search = web.asked.firstWhere((a) => a.host == 'en.wikipedia.org');
-      expect(search.queryParameters['titles'], 'bananas');
-    });
-
-    test('no name goes out while the phone works by itself', () async {
-      final web = _wikipedia();
+    test('is not asked for while the phone works by itself', () async {
+      final web = _folder(body, two);
       final c = await start(web, alone: true);
-      await c.read(picturesProvider.notifier).look(banana);
-      expect(web.asked.where((a) => a.host.contains('wiki')), isEmpty);
-      expect(await c.read(namesToWikipediaProvider.future), isFalse);
+      expect(await notifier(c).large(state(c)['banana']!), isNull);
+      expect(web.asked, hasLength(2));
+      expect(await c.read(singlePicturesProvider.future), isFalse);
     });
 
-    test('own foods, products and estimates are never looked up', () async {
-      final web = _wikipedia();
+    test('no address has the name or the ID of a food in it', () async {
+      final web = _folder(body, two);
       final c = await start(web);
-      for (final source in [
-        FoodSource.user,
-        FoodSource.off,
-        FoodSource.aiEstimate,
-      ]) {
-        await c
-            .read(picturesProvider.notifier)
-            .look(_food('$source', 'Banana', source));
-      }
-      // Our own picture is there already.
-      await c
-          .read(picturesProvider.notifier)
-          .look(_food('recipe:idli', 'Idli', FoodSource.recipe));
-      expect(web.asked.where((a) => a.host.contains('wiki')), isEmpty);
-    });
-
-    test('no picture that fits is remembered, a failure is not', () async {
-      final bird = _wikipedia(title: 'Banana', about: 'Species of bird');
-      var c = await start(bird);
-      await c.read(picturesProvider.notifier).look(banana);
-      expect(c.read(picturesProvider).of('usda:1'), isNull);
-      final again = _wikipedia();
-      c = await start(again);
-      await c.read(picturesProvider.notifier).look(banana);
-      expect(again.asked.where((a) => a.host.contains('wiki')), isEmpty);
-
-      final apple = _food('usda:2', 'Banana', FoodSource.usda);
-      c = await start(FakeWeb());
-      await c.read(picturesProvider.notifier).look(apple);
-      c = await start(_wikipedia());
-      await c.read(picturesProvider.notifier).look(apple);
-      expect(c.read(picturesProvider).of('usda:2'), isNotNull);
-    });
-
-    test('what is looked for', () {
-      for (final (food, words) in [
-        ('Bananas, raw', 'bananas'),
-        ('Cheese, cheddar', 'cheddar cheese'),
-        ('Nuts, almonds', 'almonds'),
-        ('Beans, kidney, red, cooked', 'kidney beans'),
-        ('Yogurt (plain), whole milk', 'yogurt'),
-        ('Fish, raw', ''),
-        ('Potatoes, french fried', ''),
-        ('Tea, bubble', ''),
-        ('Muffin, English', ''),
-        ('Fast foods, nachos', ''),
-        ('Bagels, plain, toasted', 'bagels'),
-        ('Tomatoes, sun-dried', ''),
-        ('', ''),
-      ]) {
-        expect(searchWords(food), words, reason: food);
+      await notifier(c).large(state(c)['banana']!);
+      for (final a in web.asked) {
+        expect('$a', isNot(contains('banana')));
+        expect(a.query, isEmpty);
       }
     });
 
-    test('which article fits', () {
-      bool ok(String food, String title, String about) =>
-          fits(food, searchWords(food), title, about);
-      expect(ok('Bananas, raw', 'Banana', 'Edible fruit'), isTrue);
-      expect(ok('Tomatoes, raw', 'Tomato', 'Edible berry'), isTrue);
-      expect(ok('Nuts, almonds', 'Almond', 'Species of nut'), isTrue);
-      expect(ok('Cheese, cheddar', 'Cheddar cheese', 'A cheese'), isTrue);
-      expect(ok('Cheese, cheddar', 'Cheddar', 'Hard cheese'), isTrue);
-      expect(ok('Cheese, cheddar', 'Cheddar', 'Village in England'), isFalse);
-      expect(ok('Flour, sorghum', 'Sorghum', 'Species of grain'), isFalse);
-      expect(ok('Wendys', 'Wendys', 'Fast food chain'), isFalse);
-      expect(ok('White rice, cooked', 'Rice', 'Cereal grain'), isFalse);
-      expect(ok('Chicken, roasted', 'Chicken', 'Domesticated bird'), isFalse);
-      expect(ok('Bananas, raw', 'Banana bread', 'Type of bread'), isFalse);
-      expect(ok('Butter, salted', 'Peanut butter', 'Food spread'), isFalse);
+    test('is asked for again when the file is damaged', () async {
+      var c = await start(_folder(body, two));
+      final banana = state(c)['banana']!;
+      await notifier(c).large(banana);
+      File('${dir.path}/pictures/large/${banana.file}')
+          .writeAsBytesSync([1, 2]);
+      c = await start(_folder(body, two));
+      expect(await notifier(c).large(state(c)['banana']!), two['banana']);
     });
+  });
+
+  group('all large pictures', () {
+    final many = {for (var i = 1; i < 12; i++) 'food$i': jpegs[i]};
+
+    test('come when asked for, each once, and can go again', () async {
+      final web = _folder(body, {...many, 'again': jpegs[1]});
+      final c = await start(web);
+      expect(state(c).large.total, 11);
+      expect(state(c).large.here, 0);
+      await notifier(c).getAll();
+      final l = state(c).large;
+      expect((l.here, l.bytesLeft, state(c).failed), (11, 0, false));
+      expect(web.asked, hasLength(13));
+
+      await notifier(c).deleteLarge();
+      expect(state(c).large.here, 0);
+      expect(Directory('${dir.path}/pictures/large').existsSync(), isFalse);
+      expect(state(c)['food3'], isNotNull);
+    });
+
+    test('go on after a stop, by themselves at the next start', () async {
+      var c = await start(
+        _folder(body, many, down: const {}),
+        settings: const AppSettings(allPictures: true),
+      );
+      notifier(c).stop();
+      await notifier(c).getAll();
+      c.dispose();
+
+      final web = _folder(body, many);
+      c = await start(web, settings: const AppSettings(allPictures: true));
+      await notifier(c).getAll();
+      expect(state(c).large.here, 11);
+    });
+
+    test('say so when nothing comes any more', () async {
+      final c = await start(_folder(body, many));
+      final gone = many.values.map(_file).toSet();
+      final broken = await start(
+        FakeWeb((a) => gone.contains(a.pathSegments.last) ? 404 : 500),
+      );
+      await notifier(broken).getAll();
+      expect(state(broken).failed, isTrue);
+      expect(state(broken).running, isFalse);
+      expect(state(c).failed, isFalse);
+    });
+
+    test('new ones follow, and replaced ones are deleted', () async {
+      const all = AppSettings(allPictures: true);
+      var c = await start(_folder(body, two), settings: all);
+      await notifier(c).getAll();
+      expect(state(c).large.here, 2);
+
+      final next = {'idli': jpegs[1], 'banana': jpegs[5]};
+      c = await start(_folder(jpegs[3], next), settings: all);
+      await notifier(c).update(now: true);
+      await notifier(c).getAll();
+      expect(state(c).large.here, 2);
+      expect(Directory('${dir.path}/pictures/large').listSync().length, 2);
+    });
+  });
+
+  group('which picture a food has', () {
+    test(
+      'an own photo, then a chosen one, then none, then the usual',
+      () async {
+        final c = await start(FakeWeb());
+        final foods = c.read(foodsProvider);
+        const id = 'recipe:idli';
+        final sub = c.listen(foodImageProvider(id), (_, _) {});
+        addTearDown(sub.close);
+        Future<FoodImage> look() async {
+          for (var i = 0; i < 20; i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 5));
+          }
+          return c.read(foodImageProvider(id));
+        }
+
+        await foods.setPicture(id, photo: body);
+        expect((await look()).own, body);
+        await foods.setPicture(id, picture: 'samosa');
+        var now = await look();
+        expect((now.own, now.picture?.key), (null, 'samosa'));
+        await foods.setPicture(id);
+        now = await look();
+        expect((now.own, now.picture), (null, null));
+        await foods.clearPicture(id);
+        // The food list of the tests knows no pictures.
+        expect((await look()).own, isNull);
+      },
+    );
   });
 
   testWidgets('a dish shows its picture in the list and in its sheet, with '
       'its maker', (t) async {
     final semantics = t.ensureSemantics();
-    final app = App(t);
+    final app = App(
+      t,
+      foods: PackDatabase.open(File('assets/food/core.sqlite')),
+    );
     await app.start();
     await app.push('/search');
     await t.enterText(find.byType(TextField), 'idli');
@@ -406,10 +438,14 @@ void main() {
     await app.start();
     await app.push('/sources/pictures');
     expect(find.text('Photo credits'), findsOneWidget);
-    for (var i = 0; i < 50 && find.byType(FoodSign).evaluate().isEmpty; i++) {
+    for (
+      var i = 0;
+      i < 50 && find.byType(PictureOfFood).evaluate().isEmpty;
+      i++
+    ) {
       await app.settle();
     }
-    await app.see(find.text('Idli'));
+    await t.scrollUntilVisible(find.text('Idli'), 400);
     expect(find.textContaining('Soumya dey'), findsWidgets);
     await app.stop();
   });

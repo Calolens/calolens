@@ -267,14 +267,43 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 
 ### Pictures of Foods
 
-**Role:** Knowing a dish again at a glance
+**Role:** Knowing a food again at a glance
 
-- **In a list.** A food with a picture shows it before its name, 42px with 9px corners and a 1px border. A food without one keeps the sign of its kind, in the middle of the same width, so that the names stay in line. The same in the diary, the search, the review and the log sheet (`FoodSign`)
-- **Opened.** The portion sheet shows it 80px wide with 17.5px corners at the start of its head. The maker and the licence stand under the name in small text, and a tap on the picture opens their page (`CreditedPicture`)
+- **In a list.** A food shows its picture before its name, 42px with 9px corners and a 1px border. A food without one shows the sign of its kind, in the middle of the same width, so that the names stay in line. The same in the diary, the search, the review, the log sheet and the food list (`FoodSign`)
+- **Opened.** The portion sheet shows it 80px wide with 17.5px corners at the start of its head, the food page 149px wide above the name. The maker and the licence stand below in small text, and a tap on the picture opens their page (`CreditedPicture`)
+- **Whose picture.** A photo the user took comes first, then the picture they chose, then the one of the app. "No picture" shows the sign
+- **Shared.** Many foods share one picture: all beef steaks show the same steak. When it shows something close and not the food itself, the food page says "A similar food"
 - **Without room.** On a phone narrower than 350px and with large text, pictures step aside like the signs, so that names stay readable
-- **Never waiting, never an error.** Small copies are inside the app, and the sharp ones take their place quietly once they are there. No spinner, no empty frame and no message when a download fails
-- **Credits.** "Photo credits" in Data and licences lists every picture on the phone
-- **Which pictures.** One dish, seen from near, on its plate or in its bowl, without people, hands or text. A picture of another dish is worse than the sign
+- **Never waiting, never an error.** The small version is there at once and the large one takes its place quietly. No spinner, no empty frame and no message when a download fails. Only "Download all" on the Food database page shows how far it is, because the user asked for it there
+- **Credits.** "Photo credits" in Data and licences lists every picture
+- **Which pictures.** One food, seen from near, without people, hands or text. A picture of another dish is worse than the sign
+
+### Food Database
+
+**Role:** Where the food data comes from, and every food there is. A page behind one row in Settings
+
+- **First the foods.** A blue sticker with the number of foods and a few of their pictures opens the list. The number is the largest thing on the page
+- **Sources.** One bone row for each source: its name, its number of foods, and a switch. Two bare round arrows move it up or down. Own foods come first and have no switch, because they can never be missing. A line below says what the order does
+- **Pictures.** The switch for downloading, then "Download all" with its size, then what is on the phone. While it runs, the row shows how many are there and turns into Stop
+- **Nutrients.** Chips for fibre, sugar, saturated fat and sodium. Protein, carbs and fat always show
+
+### Food List
+
+**Role:** Finding one of thousands of foods, and what the user changed
+
+- **Search on top,** as on the search page, and below it one line of chips that scrolls sideways: Filter, All, Yours, Edited, Favourites, Hidden. A chosen filter turns the first chip carbon and says how many are on
+- **Filter sheet.** Kind of food, source and order, as chips. The black pill at the end says how many foods remain, before the sheet closes
+- **Rows.** Picture, name, then the kcal of 100 g and the three macros in small text. Rows are drawn as they come into view. The number of foods stands above the first row
+- **New food.** A round plus at the end of the title bar
+
+### Food Page
+
+**Role:** Everything about one food, and the way to change it
+
+- **Head.** Picture, name at 32px, source, and the tags "Edited" or "Hidden"
+- **Numbers.** A choice between 100 g and the usual measure, the kcal large, the three macros and the chosen nutrients. A value the data does not have shows "No data", never 0
+- **Actions.** "Edit" is the black pill at the bottom. Above it, as ghost pills: "Add to a meal", "Hide" or "Show again", and for a changed food "Back to the original". The star stands in the title bar
+- **After a change** a message offers to work out old meals with this food again. Nothing old changes by itself. Undo brings everything back
 
 ### Celebration
 
@@ -433,7 +462,7 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Dishes have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Foods have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 

@@ -1,0 +1,367 @@
+{
+ "aloo_gobi": {
+  "is": [
+   "recipe:aloo_gobi"
+  ]
+ },
+ "aloo_paratha": {
+  "is": [
+   "recipe:aloo_paratha"
+  ]
+ },
+ "aloo_sabzi": {
+  "is": [
+   "recipe:aloo_sabzi"
+  ]
+ },
+ "appam": {
+  "is": [
+   "recipe:appam"
+  ]
+ },
+ "avial": {
+  "is": [
+   "recipe:avial"
+  ]
+ },
+ "baingan_bharta": {
+  "is": [
+   "recipe:baingan_bharta"
+  ]
+ },
+ "banana_chips": {
+  "is": [
+   "recipe:banana_chips"
+  ]
+ },
+ "beans_thoran": {
+  "is": [
+   "recipe:beans_thoran"
+  ]
+ },
+ "beef_ularthiyathu": {
+  "is": [
+   "recipe:beef_ularthiyathu"
+  ]
+ },
+ "besan_ladoo": {
+  "is": [
+   "recipe:besan_ladoo"
+  ]
+ },
+ "bhindi_masala": {
+  "is": [
+   "recipe:bhindi_masala"
+  ]
+ },
+ "butter_chicken": {
+  "is": [
+   "recipe:butter_chicken"
+  ]
+ },
+ "buttermilk": {
+  "is": [
+   "recipe:buttermilk"
+  ]
+ },
+ "cabbage_thoran": {
+  "is": [
+   "recipe:cabbage_thoran"
+  ]
+ },
+ "chicken_65": {
+  "is": [
+   "recipe:chicken_65"
+  ]
+ },
+ "chicken_biryani": {
+  "is": [
+   "recipe:chicken_biryani"
+  ]
+ },
+ "chicken_curry": {
+  "is": [
+   "recipe:chicken_curry"
+  ]
+ },
+ "chole": {
+  "is": [
+   "recipe:chole"
+  ]
+ },
+ "coconut_chutney": {
+  "is": [
+   "recipe:coconut_chutney"
+  ]
+ },
+ "curd_rice": {
+  "is": [
+   "recipe:curd_rice"
+  ]
+ },
+ "dal_makhani": {
+  "is": [
+   "recipe:dal_makhani"
+  ]
+ },
+ "dal_tadka": {
+  "is": [
+   "recipe:dal_tadka"
+  ]
+ },
+ "dhokla": {
+  "is": [
+   "recipe:dhokla"
+  ]
+ },
+ "dosa": {
+  "is": [
+   "recipe:dosa"
+  ]
+ },
+ "egg_curry": {
+  "is": [
+   "recipe:egg_curry"
+  ]
+ },
+ "filter_coffee_plain": {
+  "is": [
+   "recipe:filter_coffee_plain"
+  ]
+ },
+ "filter_coffee_sugar": {
+  "is": [
+   "recipe:filter_coffee_sugar"
+  ]
+ },
+ "fish_fry": {
+  "is": [
+   "recipe:fish_fry"
+  ]
+ },
+ "gajar_halwa": {
+  "is": [
+   "recipe:gajar_halwa"
+  ]
+ },
+ "ghee_roti": {
+  "is": [
+   "recipe:ghee_roti"
+  ]
+ },
+ "gulab_jamun": {
+  "is": [
+   "recipe:gulab_jamun"
+  ]
+ },
+ "idiyappam": {
+  "is": [
+   "recipe:idiyappam"
+  ]
+ },
+ "idli": {
+  "is": [
+   "recipe:idli"
+  ]
+ },
+ "jeera_rice": {
+  "is": [
+   "recipe:jeera_rice"
+  ]
+ },
+ "kadala_curry": {
+  "is": [
+   "recipe:kadala_curry"
+  ]
+ },
+ "kadhi": {
+  "is": [
+   "recipe:kadhi"
+  ]
+ },
+ "kerala_fish_curry": {
+  "is": [
+   "recipe:kerala_fish_curry"
+  ]
+ },
+ "kerala_parotta": {
+  "is": [
+   "recipe:kerala_parotta"
+  ]
+ },
+ "kheer": {
+  "is": [
+   "recipe:kheer"
+  ]
+ },
+ "khichdi": {
+  "is": [
+   "recipe:khichdi"
+  ]
+ },
+ "lemon_rice": {
+  "is": [
+   "recipe:lemon_rice"
+  ]
+ },
+ "masala_chai_plain": {
+  "is": [
+   "recipe:masala_chai_plain"
+  ]
+ },
+ "masala_chai_sugar": {
+  "is": [
+   "recipe:masala_chai_sugar"
+  ]
+ },
+ "masala_dosa": {
+  "is": [
+   "recipe:masala_dosa"
+  ]
+ },
+ "masala_omelette": {
+  "is": [
+   "recipe:masala_omelette"
+  ]
+ },
+ "matar_paneer": {
+  "is": [
+   "recipe:matar_paneer"
+  ]
+ },
+ "medu_vada": {
+  "is": [
+   "recipe:medu_vada"
+  ]
+ },
+ "mutton_curry": {
+  "is": [
+   "recipe:mutton_curry"
+  ]
+ },
+ "naan": {
+  "is": [
+   "recipe:naan"
+  ]
+ },
+ "pakora": {
+  "is": [
+   "recipe:pakora"
+  ]
+ },
+ "palak_paneer": {
+  "is": [
+   "recipe:palak_paneer"
+  ]
+ },
+ "paneer_butter_masala": {
+  "is": [
+   "recipe:paneer_butter_masala"
+  ]
+ },
+ "paratha": {
+  "is": [
+   "recipe:paratha"
+  ]
+ },
+ "parippu_vada": {
+  "is": [
+   "recipe:parippu_vada"
+  ]
+ },
+ "pav_bhaji": {
+  "is": [
+   "recipe:pav_bhaji"
+  ]
+ },
+ "pazham_pori": {
+  "is": [
+   "recipe:pazham_pori"
+  ]
+ },
+ "poha": {
+  "is": [
+   "recipe:poha"
+  ]
+ },
+ "poori": {
+  "is": [
+   "recipe:poori"
+  ]
+ },
+ "puttu": {
+  "is": [
+   "recipe:puttu"
+  ]
+ },
+ "raita": {
+  "is": [
+   "recipe:raita"
+  ]
+ },
+ "rajma": {
+  "is": [
+   "recipe:rajma"
+  ]
+ },
+ "rasam": {
+  "is": [
+   "recipe:rasam"
+  ]
+ },
+ "roti": {
+  "is": [
+   "recipe:roti"
+  ]
+ },
+ "sambar": {
+  "is": [
+   "recipe:sambar"
+  ]
+ },
+ "samosa": {
+  "is": [
+   "recipe:samosa"
+  ]
+ },
+ "sooji_halwa": {
+  "is": [
+   "recipe:sooji_halwa"
+  ]
+ },
+ "sweet_lassi": {
+  "is": [
+   "recipe:sweet_lassi"
+  ]
+ },
+ "tandoori_chicken": {
+  "is": [
+   "recipe:tandoori_chicken"
+  ]
+ },
+ "upma": {
+  "is": [
+   "recipe:upma"
+  ]
+ },
+ "uttapam": {
+  "is": [
+   "recipe:uttapam"
+  ]
+ },
+ "veg_biryani": {
+  "is": [
+   "recipe:veg_biryani"
+  ]
+ },
+ "veg_pulao": {
+  "is": [
+   "recipe:veg_pulao"
+  ]
+ },
+ "ven_pongal": {
+  "is": [
+   "recipe:ven_pongal"
+  ]
+ }
+}

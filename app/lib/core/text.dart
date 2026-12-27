@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import 'db/database.dart';
 import 'diary.dart';
 import 'icons.dart';
+import 'settings.dart';
 import 'theme.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
@@ -25,6 +26,8 @@ String fmt(double v) => _whole.format(v);
 
 /// One decimal below 10, whole numbers above.
 String fmtGrams(double v) => v < 10 ? _tenth.format(v) : _whole.format(v);
+
+final _english = lookupAppLocalizations(const Locale('en'));
 
 extension Labels on AppLocalizations {
   bool get _rightToLeft => localeName == 'ur' || localeName == 'ks';
@@ -55,8 +58,9 @@ extension Labels on AppLocalizations {
 
   String _named(String id, String name) {
     if (!id.startsWith('recipe:')) return name;
-    final dish = dishName(id.substring(7));
-    return dish.isEmpty ? name : dish;
+    final dish = id.substring(7);
+    // A dish that the user gave another name keeps that one.
+    return _english.dishName(dish) == name ? dishName(dish) : name;
   }
 
   String slot(MealSlot s) => switch (s) {
@@ -114,6 +118,49 @@ extension Labels on AppLocalizations {
     FoodSource.user => sourceUser,
     FoodSource.aiEstimate => sourceAi,
   };
+
+  /// The same as a heading, where the foods stand below it.
+  String sourceTitle(FoodSource s) => switch (s) {
+    FoodSource.usda => sourceUsdaLong,
+    FoodSource.uk => sourceUk,
+    FoodSource.recipe => indianDishes,
+    FoodSource.off => packagedFoods,
+    FoodSource.user || FoodSource.aiEstimate => yourFoods,
+  };
+
+  String foodKindName(FoodKind k) => switch (k) {
+    FoodKind.flatbread => kindFlatbread,
+    FoodKind.bread => kindBread,
+    FoodKind.grain => kindGrain,
+    FoodKind.curry => kindCurry,
+    FoodKind.meat => kindMeat,
+    FoodKind.fish => kindFish,
+    FoodKind.egg => kindEgg,
+    FoodKind.dairy => kindDairy,
+    FoodKind.vegetable => kindVegetable,
+    FoodKind.fruit => kindFruit,
+    FoodKind.nut => kindNut,
+    FoodKind.sweet => kindSweet,
+    FoodKind.snack => kindSnack,
+    FoodKind.fastFood => kindFastFood,
+    FoodKind.hotDrink => kindHotDrink,
+    FoodKind.drink => kindDrink,
+    FoodKind.fat => kindFat,
+    FoodKind.other => kindOther,
+  };
+
+  String extra(Extra e) => switch (e) {
+    Extra.fiber => fiber,
+    Extra.sugar => sugar,
+    Extra.satFat => satFat,
+    Extra.sodium => sodium,
+  };
+
+  /// "1.2 g", or "340 mg" for sodium.
+  String extraAmount(Extra e, double v) =>
+      e == Extra.sodium ? measure(fmt(v), 'mg') : measure(fmtGrams(v), 'g');
+
+  String foodsCounted(int n) => foodCount(n, fmt(n.toDouble()));
 
   String aiError(Object e, String provider) =>
       switch (AiException.from(e).kind) {
