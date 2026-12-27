@@ -274,7 +274,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Whose picture.** A photo the user took comes first, then the picture they chose, then the one of the app. "No picture" shows the sign
 - **Shared.** Many foods share one picture: all beef steaks show the same steak. When it shows something close and not the food itself, the food page says "A similar food"
 - **Without room.** On a phone narrower than 350px and with large text, pictures step aside like the signs, so that names stay readable
-- **Never waiting, never an error.** The small version is there at once and the large one takes its place quietly. No spinner, no empty frame and no message when a download fails. Only "Download all" on the Food database page shows how far it is, because the user asked for it there
+- **Never waiting, never an error.** The small version is there at once and the large one takes its place quietly. No spinner, no empty frame and no message when a download fails. Only "Keep all pictures on this phone" on the Food database page shows how far it is, because the user asked for it there
 - **Credits.** "Photo credits" in Data and licences lists every picture
 - **Which pictures.** One food, seen from near, without people, hands or text. A picture of another dish is worse than the sign
 
@@ -284,7 +284,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 
 - **First the foods.** A blue sticker with the number of foods and a few of their pictures opens the list. The number is the largest thing on the page
 - **Sources.** One bone row for each source: its name, its number of foods, and a switch. Two bare round arrows move it up or down. Own foods come first and have no switch, because they can never be missing. A line below says what the order does
-- **Pictures.** The switch for downloading, then "Download all" with its size, then what is on the phone. While it runs, the row shows how many are there and turns into Stop
+- **Pictures.** The switch for downloading, then the switch "Keep all pictures on this phone" with the size of what is missing. While it runs, its text counts the pictures, with a thin carbon bar below. Then two small ghost pills: look for new ones, and delete the large ones
 - **Nutrients.** Chips for fibre, sugar, saturated fat and sodium. Protein, carbs and fat always show
 
 ### Food List
@@ -295,6 +295,14 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Filter sheet.** Kind of food, source and order, as chips. The black pill at the end says how many foods remain, before the sheet closes
 - **Rows.** Picture, name, then the kcal of 100 g and the three macros in small text. Rows are drawn as they come into view. The number of foods stands above the first row
 - **New food.** A round plus at the end of the title bar
+
+### Packaged Foods Online
+
+**Role:** Finding a product that is not on the phone, below the results of the search page
+
+- **One row** after the last result: a globe, "Search packaged foods online", and what it sends in small text. It never searches while someone types
+- **The answer stands in its place** under the heading "Packaged foods", as usual food rows, with a shimmer while it waits. No results and problems are one quiet line, with "Try again" as a ghost pill
+- A product is kept on the phone once it is used, not before
 
 ### Food Page
 
