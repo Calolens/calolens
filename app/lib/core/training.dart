@@ -143,6 +143,21 @@ class TrainingRepository {
     return key;
   });
 
+  /// Changes a plan, followed or not.
+  Future<void> updatePlan(
+    String id, {
+    required String name,
+    required List<Session> sessions,
+    required Iterable<int> weekdays,
+  }) => (_db.update(_db.routines)..where((t) => t.id.equals(id))).write(
+    RoutinesCompanion(
+      name: Value(name.trim()),
+      sessionsJson: Value(sessionsToJson(sessions)),
+      weekdays: Value(weekdaysToBits(weekdays)),
+      updatedAt: Value(DateTime.now()),
+    ),
+  );
+
   /// Follows the plan [id], or none.
   Future<void> follow(String? id) => _db.transaction(() async {
     await _db

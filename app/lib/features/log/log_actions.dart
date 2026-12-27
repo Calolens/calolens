@@ -13,6 +13,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
+import '../workout/workout_rows.dart';
 import 'draft.dart';
 import '../../widgets/grow.dart';
 
@@ -55,12 +56,18 @@ Future<void> showLogActions(
         const SizedBox(height: Gap.x18),
         _Ways(onChoose: (w) => Navigator.pop(sheet, w)),
         _AddAgain(onPick: (r) => Navigator.pop(sheet, r)),
+        const SizedBox(height: Gap.x18),
+        WorkoutWay(onChoose: (path) => Navigator.pop(sheet, path)),
       ],
     ),
   );
   if (picked == null || !context.mounted) return;
   // The screens that follow log to the chosen day.
   if (!fromDiary) ref.read(selectedDayProvider.notifier).today();
+  if (picked is String) {
+    await context.push<void>(picked);
+    return;
+  }
   if (picked is LogWay) return startLog(context, ref, to, picked);
   final r = picked as RecentFood;
   await _saveNow(context, ref, to, [

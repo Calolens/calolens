@@ -25,6 +25,10 @@ import '../features/settings/onboarding_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
+import '../features/workout/exercises_screen.dart';
+import '../features/workout/plan_screen.dart';
+import '../features/workout/workout_screen.dart';
+import '../features/workout/workouts_screen.dart';
 import '../widgets/common.dart';
 import '../widgets/nav_bar.dart';
 import 'diary.dart';
@@ -112,6 +116,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/photos/:id',
         builder: (_, s) => PhotoScreenOf(s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/workouts', builder: (_, _) => const WorkoutsScreen()),
+      GoRoute(
+        path: '/workout/:id',
+        builder: (_, s) => WorkoutScreen(s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/exercises', builder: (_, _) => const ExercisesScreen()),
+      GoRoute(
+        path: '/plan/:id',
+        builder: (_, s) => PlanScreen(s.pathParameters['id']!),
       ),
       GoRoute(path: '/goal', builder: (_, _) => const GoalScreen()),
       GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),

@@ -112,7 +112,7 @@ class NumberRow extends StatelessWidget {
         spacing: Gap.x4,
         children: [
           Text(name, style: context.text.titleMedium),
-          Text(unit, style: context.text.bodySmall),
+          if (unit.isNotEmpty) Text(unit, style: context.text.bodySmall),
         ],
       ),
     );
@@ -135,7 +135,7 @@ class NumberRow extends StatelessWidget {
           ),
           Expanded(
             child: Semantics(
-              label: '$name, $unit',
+              label: unit.isEmpty ? name : '$name, $unit',
               child: TextField(
                 controller: entry.text,
                 focusNode: entry.focus,

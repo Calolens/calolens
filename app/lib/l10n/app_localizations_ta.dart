@@ -3457,4 +3457,423 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get unitAWeek => 'a week';
+
+  @override
+  String get workout => 'Workout';
+
+  @override
+  String get workoutNote => 'Sets, weights and minutes';
+
+  @override
+  String workoutGoOn(String name) {
+    return 'Go on: $name';
+  }
+
+  @override
+  String workoutToday(String name) {
+    return 'Today: $name';
+  }
+
+  @override
+  String setsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sets',
+      one: '1 set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minutesShort(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get workoutRunning => 'In progress';
+
+  @override
+  String get startWorkout => 'Start';
+
+  @override
+  String get continueWorkout => 'Go on';
+
+  @override
+  String get finishWorkout => 'Finish workout';
+
+  @override
+  String get repeatLast => 'Repeat the last one';
+
+  @override
+  String get emptyWorkout => 'Empty workout';
+
+  @override
+  String get emptyWorkoutNote => 'Choose exercises as you go';
+
+  @override
+  String get nextWorkout => 'Next in your plan';
+
+  @override
+  String get otherWorkouts => 'Or another one';
+
+  @override
+  String get plans => 'Plans';
+
+  @override
+  String get plansNote => 'Tap a plan to follow it. You can change each one.';
+
+  @override
+  String get planFullBody => 'Full body';
+
+  @override
+  String get planFullBodyNote =>
+      '3 days a week, in a gym. A good start for beginners.';
+
+  @override
+  String get planUpperLower => 'Upper and lower body';
+
+  @override
+  String get planUpperLowerNote =>
+      '4 days a week, in a gym. For people who have trained for some months.';
+
+  @override
+  String get planPushPull => 'Push, pull, legs';
+
+  @override
+  String get planPushPullNote =>
+      '6 days a week, in a gym. For people with experience and time.';
+
+  @override
+  String get planHome => 'At home';
+
+  @override
+  String get planHomeNote =>
+      '3 days a week, with your own body, a backpack and a chair.';
+
+  @override
+  String get ownPlan => 'My own plan';
+
+  @override
+  String get ownPlanNote => 'Choose every exercise yourself';
+
+  @override
+  String get sessionUpper => 'Upper body';
+
+  @override
+  String get sessionLower => 'Lower body';
+
+  @override
+  String get sessionPush => 'Push';
+
+  @override
+  String get sessionPull => 'Pull';
+
+  @override
+  String get sessionLegs => 'Legs';
+
+  @override
+  String planFollowed(String name) {
+    return 'You now follow: $name';
+  }
+
+  @override
+  String get planStop => 'Stop following';
+
+  @override
+  String get planStopped => 'You follow no plan now';
+
+  @override
+  String get planDeleted => 'Plan deleted';
+
+  @override
+  String get deletePlan => 'Delete plan';
+
+  @override
+  String get copyPlan => 'Copy plan';
+
+  @override
+  String copyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String editPlan(String name) {
+    return 'Change $name';
+  }
+
+  @override
+  String get planName => 'Name of the plan';
+
+  @override
+  String get workoutName => 'Name of the workout';
+
+  @override
+  String get addWorkout => 'Add a workout';
+
+  @override
+  String get removeWorkout => 'Remove this workout';
+
+  @override
+  String get workoutRemoved => 'Workout removed';
+
+  @override
+  String get addExercise => 'Add an exercise';
+
+  @override
+  String get exercises => 'Exercises';
+
+  @override
+  String get searchExercise => 'Search exercises';
+
+  @override
+  String get noEquipment => 'No equipment';
+
+  @override
+  String ownExercise(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String get ownExerciseNote => 'As your own exercise';
+
+  @override
+  String get ownExerciseMuscle => 'Which muscle is it for?';
+
+  @override
+  String get ownExerciseKind => 'What do you write down?';
+
+  @override
+  String get kindLoad => 'Weight';
+
+  @override
+  String get kindBody => 'Repetitions';
+
+  @override
+  String get kindHold => 'Seconds';
+
+  @override
+  String get kindCardio => 'Minutes';
+
+  @override
+  String get muscleChest => 'Chest';
+
+  @override
+  String get muscleBack => 'Back';
+
+  @override
+  String get muscleShoulders => 'Shoulders';
+
+  @override
+  String get muscleBiceps => 'Biceps';
+
+  @override
+  String get muscleTriceps => 'Triceps';
+
+  @override
+  String get muscleQuads => 'Front of thighs';
+
+  @override
+  String get muscleHamstrings => 'Back of thighs';
+
+  @override
+  String get muscleGlutes => 'Glutes';
+
+  @override
+  String get muscleCalves => 'Calves';
+
+  @override
+  String get muscleCore => 'Core';
+
+  @override
+  String get muscleCardio => 'Cardio';
+
+  @override
+  String muscleAlso(String main, String others) {
+    return '$main, helped by $others';
+  }
+
+  @override
+  String repsShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reps',
+      one: '1 rep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String secondsShort(String n) {
+    return '$n s';
+  }
+
+  @override
+  String extraKg(String kg) {
+    return '+$kg kg';
+  }
+
+  @override
+  String get extraWeight => 'Extra weight';
+
+  @override
+  String setNumber(String n) {
+    return 'Set $n';
+  }
+
+  @override
+  String rangeReps(String low, String high) {
+    return '$low to $high repetitions';
+  }
+
+  @override
+  String rangeSeconds(String low, String high) {
+    return '$low to $high seconds';
+  }
+
+  @override
+  String rangeMinutes(String low, String high) {
+    return '$low to $high minutes';
+  }
+
+  @override
+  String get heavierNote =>
+      'Last time you did all the repetitions in every set. Today it is a little heavier.';
+
+  @override
+  String sinceLastSet(String time) {
+    return '$time since the last set';
+  }
+
+  @override
+  String get addSet => 'Add a set';
+
+  @override
+  String get deleteSet => 'Delete this set';
+
+  @override
+  String get setDeleted => 'Set deleted';
+
+  @override
+  String exerciseRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String removeExercise(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String setDone(String n, String name, String amount) {
+    return 'Set $n of $name, $amount';
+  }
+
+  @override
+  String changeSet(String n, String name) {
+    return 'Change set $n of $name';
+  }
+
+  @override
+  String workoutSaved(String sets) {
+    return 'Workout saved: $sets';
+  }
+
+  @override
+  String get workoutNothing => 'No set was done, so nothing was saved';
+
+  @override
+  String get workoutDeleted => 'Workout deleted';
+
+  @override
+  String get deleteWorkout => 'Delete workout';
+
+  @override
+  String get workoutNotInGoal =>
+      'Energy from training is not added to the food you can eat. Your daily goal has a place for your training days.';
+
+  @override
+  String get workoutCare =>
+      'Stop when something hurts. With an illness, an injury or during pregnancy, ask a doctor before you start.';
+
+  @override
+  String get workoutNoExercises => 'Add the first exercise';
+
+  @override
+  String get sets => 'Sets';
+
+  @override
+  String get least => 'From';
+
+  @override
+  String get most => 'To';
+
+  @override
+  String get workoutFailed => 'Your workouts did not load.';
+
+  @override
+  String get workoutGone => 'This workout is not there any more.';
+
+  @override
+  String aDay(String day, String note) {
+    return '$day, $note';
+  }
+
+  @override
+  String get trainingTitle => 'Training';
+
+  @override
+  String trainingCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n workouts',
+      one: '1 workout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setsPerWeek => 'Sets per muscle in a week';
+
+  @override
+  String setsRangeNote(String low, String high) {
+    return 'The two lines mark $low to $high sets, a good amount for you. A muscle that only helps counts half.';
+  }
+
+  @override
+  String muscleSets(String muscle, String sets) {
+    return '$muscle: $sets sets a week';
+  }
+
+  @override
+  String get progress => 'Progress';
+
+  @override
+  String get progressLoad => 'Estimated best single lift, in kg';
+
+  @override
+  String get progressReps => 'Most repetitions in a set';
+
+  @override
+  String get progressSeconds => 'Longest set, in seconds';
+
+  @override
+  String get progressMinutes => 'Longest session, in minutes';
+
+  @override
+  String get progressSoon =>
+      'The line starts after a second workout with this exercise.';
+
+  @override
+  String get chooseExercise => 'Exercise';
+
+  @override
+  String progressWords(String n, String low, String high) {
+    return '$n workouts, from $low to $high';
+  }
+
+  @override
+  String get weightMissing => 'Add weight';
 }

@@ -24,6 +24,7 @@ import '../food/portion_sheet.dart';
 import '../log/draft.dart';
 import '../log/log_actions.dart';
 import '../photos/meal_photo.dart';
+import '../workout/workout_rows.dart';
 import '../../widgets/waiting.dart';
 import 'calendar.dart';
 import 'day_parts.dart';
@@ -208,6 +209,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             key: ValueKey((s.day, slot)),
           ),
         ),
+      WorkoutRows(s.day, roomy: photos),
     ];
   }
 }

@@ -2325,5 +2325,343 @@
     }
   },
   "trainingDaysName": "Training days",
-  "unitAWeek": "a week"
+  "unitAWeek": "a week",
+  "workout": "Workout",
+  "workoutNote": "Sets, weights and minutes",
+  "workoutGoOn": "Go on: {name}",
+  "@workoutGoOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutToday": "Today: {name}",
+  "@workoutToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setsCount": "{n, plural, =1{1 set} other{{n} sets}}",
+  "@setsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{n} min",
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutRunning": "In progress",
+  "startWorkout": "Start",
+  "continueWorkout": "Go on",
+  "finishWorkout": "Finish workout",
+  "repeatLast": "Repeat the last one",
+  "emptyWorkout": "Empty workout",
+  "emptyWorkoutNote": "Choose exercises as you go",
+  "nextWorkout": "Next in your plan",
+  "otherWorkouts": "Or another one",
+  "plans": "Plans",
+  "plansNote": "Tap a plan to follow it. You can change each one.",
+  "planFullBody": "Full body",
+  "planFullBodyNote": "3 days a week, in a gym. A good start for beginners.",
+  "planUpperLower": "Upper and lower body",
+  "planUpperLowerNote": "4 days a week, in a gym. For people who have trained for some months.",
+  "planPushPull": "Push, pull, legs",
+  "planPushPullNote": "6 days a week, in a gym. For people with experience and time.",
+  "planHome": "At home",
+  "planHomeNote": "3 days a week, with your own body, a backpack and a chair.",
+  "ownPlan": "My own plan",
+  "ownPlanNote": "Choose every exercise yourself",
+  "sessionUpper": "Upper body",
+  "sessionLower": "Lower body",
+  "sessionPush": "Push",
+  "sessionPull": "Pull",
+  "sessionLegs": "Legs",
+  "planFollowed": "You now follow: {name}",
+  "@planFollowed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planStop": "Stop following",
+  "planStopped": "You follow no plan now",
+  "planDeleted": "Plan deleted",
+  "deletePlan": "Delete plan",
+  "copyPlan": "Copy plan",
+  "copyName": "{name} (copy)",
+  "@copyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editPlan": "Change {name}",
+  "@editPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planName": "Name of the plan",
+  "workoutName": "Name of the workout",
+  "addWorkout": "Add a workout",
+  "removeWorkout": "Remove this workout",
+  "workoutRemoved": "Workout removed",
+  "addExercise": "Add an exercise",
+  "exercises": "Exercises",
+  "searchExercise": "Search exercises",
+  "noEquipment": "No equipment",
+  "ownExercise": "Add “{name}”",
+  "@ownExercise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ownExerciseNote": "As your own exercise",
+  "ownExerciseMuscle": "Which muscle is it for?",
+  "ownExerciseKind": "What do you write down?",
+  "kindLoad": "Weight",
+  "kindBody": "Repetitions",
+  "kindHold": "Seconds",
+  "kindCardio": "Minutes",
+  "muscleChest": "Chest",
+  "muscleBack": "Back",
+  "muscleShoulders": "Shoulders",
+  "muscleBiceps": "Biceps",
+  "muscleTriceps": "Triceps",
+  "muscleQuads": "Front of thighs",
+  "muscleHamstrings": "Back of thighs",
+  "muscleGlutes": "Glutes",
+  "muscleCalves": "Calves",
+  "muscleCore": "Core",
+  "muscleCardio": "Cardio",
+  "muscleAlso": "{main}, helped by {others}",
+  "@muscleAlso": {
+    "placeholders": {
+      "main": {
+        "type": "String"
+      },
+      "others": {
+        "type": "String"
+      }
+    }
+  },
+  "repsShort": "{n, plural, =1{1 rep} other{{n} reps}}",
+  "@repsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsShort": "{n} s",
+  "@secondsShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "extraKg": "+{kg} kg",
+  "@extraKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWeight": "Extra weight",
+  "setNumber": "Set {n}",
+  "@setNumber": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeReps": "{low} to {high} repetitions",
+  "@rangeReps": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeSeconds": "{low} to {high} seconds",
+  "@rangeSeconds": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeMinutes": "{low} to {high} minutes",
+  "@rangeMinutes": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "heavierNote": "Last time you did all the repetitions in every set. Today it is a little heavier.",
+  "sinceLastSet": "{time} since the last set",
+  "@sinceLastSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "addSet": "Add a set",
+  "deleteSet": "Delete this set",
+  "setDeleted": "Set deleted",
+  "exerciseRemoved": "{name} removed",
+  "@exerciseRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeExercise": "Remove {name}",
+  "@removeExercise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setDone": "Set {n} of {name}, {amount}",
+  "@setDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSet": "Change set {n} of {name}",
+  "@changeSet": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutSaved": "Workout saved: {sets}",
+  "@workoutSaved": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutNothing": "No set was done, so nothing was saved",
+  "workoutDeleted": "Workout deleted",
+  "deleteWorkout": "Delete workout",
+  "workoutNotInGoal": "Energy from training is not added to the food you can eat. Your daily goal has a place for your training days.",
+  "workoutCare": "Stop when something hurts. With an illness, an injury or during pregnancy, ask a doctor before you start.",
+  "workoutNoExercises": "Add the first exercise",
+  "sets": "Sets",
+  "least": "From",
+  "most": "To",
+  "workoutFailed": "Your workouts did not load.",
+  "workoutGone": "This workout is not there any more.",
+  "aDay": "{day}, {note}",
+  "@aDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingTitle": "Training",
+  "trainingCount": "{n, plural, =1{1 workout} other{{n} workouts}}",
+  "@trainingCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setsPerWeek": "Sets per muscle in a week",
+  "setsRangeNote": "The two lines mark {low} to {high} sets, a good amount for you. A muscle that only helps counts half.",
+  "@setsRangeNote": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "muscleSets": "{muscle}: {sets} sets a week",
+  "@muscleSets": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "progress": "Progress",
+  "progressLoad": "Estimated best single lift, in kg",
+  "progressReps": "Most repetitions in a set",
+  "progressSeconds": "Longest set, in seconds",
+  "progressMinutes": "Longest session, in minutes",
+  "progressSoon": "The line starts after a second workout with this exercise.",
+  "chooseExercise": "Exercise",
+  "progressWords": "{n} workouts, from {low} to {high}",
+  "@progressWords": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "weightMissing": "Add weight"
 }

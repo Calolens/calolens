@@ -346,7 +346,7 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 **Role:** Writing down a workout while doing it, with one hand. `WorkoutScreen`
 
 - **Way in.** The green log pill offers a workout as a quiet row below the ways to log a meal. In the diary a workout is one row below the meals, with its name, the sets and the minutes. Energy burned is never shown and never added to the goal
-- **A set.** One bone row in a white card for its exercise: the number of the set, the weight, the repetitions, and a Plus Toggle that turns into a check. The amounts are filled in from last time. One tap on the check finishes the set and stores it at once. A tap on an amount opens a sheet with steppers of 70px
+- **A set.** One bone row in a white card for its exercise: the number of the set, the weight, the repetitions, and a Plus Toggle that turns into a check. The amounts are filled in from last time. One tap on the check finishes the set and stores it at once. A tap on an amount opens a sheet with steppers. The first time there is no weight, so the check asks for it
 - **Rest.** After a set the time since then runs quietly at the bottom, beside the black pill that ends the workout. It never beeps
 - **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
 - **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first

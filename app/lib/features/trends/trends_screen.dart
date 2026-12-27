@@ -21,6 +21,7 @@ import 'charts.dart';
 import 'insights.dart';
 import '../../widgets/waiting.dart';
 import '../../widgets/whole_words.dart';
+import 'training_card.dart';
 import 'weight_card.dart';
 
 /// Twice the longest period, so that another period needs no loading and each
@@ -86,6 +87,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
               SectionTitle(context.l.weight),
               WeightCard(today: today, length: _length),
             ],
+            TrainingCards(today: today, length: _length),
           ],
         ),
       ),

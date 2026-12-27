@@ -19,12 +19,12 @@ import '../../widgets/grow.dart';
 import '../../widgets/number_row.dart';
 import '../../widgets/signed_line.dart';
 import 'body_fat_sheet.dart';
+import 'goal_details.dart';
 import 'goal_parts.dart';
 import 'macro_editor.dart';
 
 /// Age, height, sex, activity and aim of the last goal, so that nobody has to
 /// type them again to change one of them. The weight is in the diary.
-const _detailsKey = 'goal_details';
 
 /// Works out a daily goal, or takes one the user already has. The result is
 /// the big number at the top and changes with every step.
@@ -94,7 +94,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final weights = await diary.watchWeights(DateTime(2000)).first;
     final row = await (db.select(
       db.settings,
-    )..where((t) => t.key.equals(_detailsKey))).getSingleOrNull();
+    )..where((t) => t.key.equals(goalDetailsKey))).getSingleOrNull();
     final plan =
         await (db.select(db.routines)
               ..where((t) => t.active)
@@ -312,7 +312,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     )..where((t) => t.startDay.equals(today))).get();
     final settings = await (db.select(
       db.settings,
-    )..where((t) => t.key.equals(_detailsKey))).get();
+    )..where((t) => t.key.equals(goalDetailsKey))).get();
     final weights = await (db.select(
       db.bodyMetrics,
     )..where((t) => t.day.equals(today))).get();
@@ -338,7 +338,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       }
       await db
           .into(db.settings)
-          .insertOnConflictUpdate(SettingRow(key: _detailsKey, value: details));
+          .insertOnConflictUpdate(
+            SettingRow(key: goalDetailsKey, value: details),
+          );
     });
     Feel.success();
     if (!mounted) return;
@@ -353,7 +355,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
           b
             ..deleteWhere(db.goals, (t) => t.startDay.equals(today))
             ..insertAll(db.goals, goals)
-            ..deleteWhere(db.settings, (t) => t.key.equals(_detailsKey))
+            ..deleteWhere(db.settings, (t) => t.key.equals(goalDetailsKey))
             ..insertAll(db.settings, settings);
           if (weight != null) {
             b
@@ -399,13 +401,13 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final l = context.l, db = ref.read(databaseProvider);
     final goals = await db.select(db.goals).get();
     final details = db.select(db.settings)
-      ..where((t) => t.key.equals(_detailsKey));
+      ..where((t) => t.key.equals(goalDetailsKey));
     final kept = await details.get();
     await db.transaction(() async {
       await db.delete(db.goals).go();
       await (db.delete(
         db.settings,
-      )..where((t) => t.key.equals(_detailsKey))).go();
+      )..where((t) => t.key.equals(goalDetailsKey))).go();
     });
     Feel.gone();
     if (!mounted) return;
