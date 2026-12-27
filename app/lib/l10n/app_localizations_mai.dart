@@ -3405,9 +3405,6 @@ class AppLocalizationsMai extends AppLocalizations {
   String get workout => 'वर्कआउट';
 
   @override
-  String get workoutNote => 'सेट, वजन आ मिनट';
-
-  @override
   String workoutGoOn(String name) {
     return 'आगू बढ़ाउ: $name';
   }

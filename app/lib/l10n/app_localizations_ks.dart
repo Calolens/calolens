@@ -3438,9 +3438,6 @@ class AppLocalizationsKs extends AppLocalizations {
   String get workout => 'ورک آوٹ';
 
   @override
-  String get workoutNote => 'سیٚٹ، وَزَن تہٕ مِنَٹ';
-
-  @override
   String workoutGoOn(String name) {
     return 'جٲری تھٲوِو: $name';
   }

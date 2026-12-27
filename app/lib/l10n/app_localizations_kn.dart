@@ -3424,9 +3424,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get workout => 'ವರ್ಕೌಟ್';
 
   @override
-  String get workoutNote => 'ಸೆಟ್, ತೂಕ ಮತ್ತು ನಿಮಿಷ';
-
-  @override
   String workoutGoOn(String name) {
     return 'ಮುಂದುವರಿಸಿ: $name';
   }

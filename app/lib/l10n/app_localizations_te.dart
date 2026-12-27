@@ -3426,9 +3426,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get workout => 'వర్కౌట్';
 
   @override
-  String get workoutNote => 'సెట్లు, బరువులు, నిమిషాలు';
-
-  @override
   String workoutGoOn(String name) {
     return 'కొనసాగించండి: $name';
   }

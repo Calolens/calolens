@@ -377,8 +377,9 @@ void main() {
     await t.tap(find.text('Find foods'));
     await settle(t);
     expect(find.text('Check your meal'), findsOneWidget);
-    // The button says how many answers are still a guess.
-    await t.tap(find.text('Save meal, 2\u00a0to\u00a0check'));
+    // The button says how many answers are still a guess. The usual oil in the
+    // sambar is not one of them.
+    await t.tap(find.text('Save meal, 1\u00a0to\u00a0check'));
     await settle(t);
     expect(find.text('Meal saved'), findsOneWidget);
     final entries = await finish(t, db.select(db.mealEntries).get());
@@ -417,7 +418,7 @@ void main() {
     await start(t, textScale: 1.6, size: const Size(320, 640));
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/speak');
     await settle(t);
-    await t.enterText(find.byType(TextField).first, '2 idli and sambar');
+    await t.enterText(find.byType(TextField).first, 'idli and sambar');
     await settle(t);
     await see(t, find.text('Find foods'));
     await t.tap(find.text('Find foods'));
@@ -436,9 +437,11 @@ void main() {
     await see(t, find.text('1½'));
     await t.tap(find.text('1½'));
     await settle(t);
-    await see(t, find.text('A lot'));
+    expect(find.text('Please check'), findsWidgets);
+    await see(t, find.text('How much was it?'));
     await usable();
-    await t.tap(find.text('A lot'));
+    await see(t, find.text('1½'));
+    await t.tap(find.text('1½'));
     await settle(t);
     expect(find.text('Please check'), findsNothing);
 
@@ -450,7 +453,7 @@ void main() {
     await t.tap(find.text('Undo'));
     await settle(t);
     expect(find.text('Check your meal'), findsOneWidget);
-    expect(find.textContaining('oil or ghee: a lot'), findsOneWidget);
+    expect(find.textContaining('1½'), findsNWidgets(2));
 
     // The row opens the sheet, and a removed food can come back.
     await see(t, find.text('Sambar'));
@@ -471,8 +474,9 @@ void main() {
     expect(find.text('Meal saved'), findsOneWidget);
     await usable();
     final entries = await finish(t, db.select(db.mealEntries).get());
-    expect(entries.map((e) => e.quantity), [2, 1.5]);
-    expect(entries.last.fatLevel, FatLevel.lots.name);
+    expect(entries.map((e) => e.quantity), [1.5, 1.5]);
+    // What was not said about oil counts as the usual amount.
+    expect(entries.last.fatLevel, FatLevel.normal.name);
     semantics.dispose();
 
     // The meal can be taken back from the message on the Diary.
@@ -2819,11 +2823,11 @@ void main() {
       bottom: 24,
     );
     for (final (size, foods) in [
-      (const Size(320, 640), 2),
+      (const Size(320, 640), 1),
       (const Size(360, 760), 2),
-      (const Size(360, 800), 2),
-      (const Size(412, 915), 3),
-      (const Size(430, 980), 4),
+      (const Size(360, 800), 3),
+      (const Size(412, 915), 2),
+      (const Size(430, 980), 3),
     ]) {
       await start(t, size: size);
       await addFoods(t, ['aloo_sabzi', 'appam', 'avial', 'baingan_bharta']);
@@ -2835,11 +2839,12 @@ void main() {
       await openLog(t);
       final sheet = find.byType(BottomSheet);
       final rows = find.descendant(of: sheet, matching: find.byType(RowTile));
-      expect(rows, findsNWidgets(foods), reason: '$size');
+      // One of the rows starts a workout.
+      expect(rows, findsNWidgets(foods + 1), reason: '$size');
       expect(
         t.getRect(rows.last).bottom,
         lessThanOrEqualTo(size.height - 24),
-        reason: '$size',
+        reason: '$size ${t.getRect(rows.last)}',
       );
       await stop(t);
     }

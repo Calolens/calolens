@@ -3402,9 +3402,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workout => 'Workout';
 
   @override
-  String get workoutNote => 'Sets, weights and minutes';
-
-  @override
   String workoutGoOn(String name) {
     return 'Go on: $name';
   }

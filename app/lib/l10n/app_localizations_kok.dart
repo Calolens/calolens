@@ -3402,9 +3402,6 @@ class AppLocalizationsKok extends AppLocalizations {
   String get workout => 'वर्कआउट';
 
   @override
-  String get workoutNote => 'सेट, वजन आनी मिनटां';
-
-  @override
   String workoutGoOn(String name) {
     return 'फुडें चालू दवरात: $name';
   }

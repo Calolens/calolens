@@ -3428,9 +3428,6 @@ class AppLocalizationsSat extends AppLocalizations {
   String get workout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ';
 
   @override
-  String get workoutNote => 'ᱥᱮᱴ, ᱚᱡᱚᱱ ᱟᱨ ᱢᱤᱱᱤᱴ';
-
-  @override
   String workoutGoOn(String name) {
     return 'ᱪᱟᱞᱟᱣ ᱢᱮ: $name';
   }
@@ -3469,7 +3466,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get finishWorkout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱪᱟᱵᱟᱭ ᱢᱮ';
 
   @override
-  String get repeatLast => 'ᱢᱟᱲᱟᱝ ᱨᱮᱱᱟᱜ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱟᱨᱦᱚᱸ ᱢᱮ';
+  String get repeatLast => 'ᱢᱟᱲᱟᱝ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱟᱨᱦᱚᱸ ᱠᱟᱹᱢᱤ ᱢᱮ';
 
   @override
   String get emptyWorkout => 'ᱠᱷᱟᱹᱞᱤ ᱣᱟᱨᱠᱟᱣᱩᱴ';
@@ -3522,7 +3519,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get ownPlan => 'ᱤᱧᱟᱜ ᱱᱤᱡᱚᱨ ᱯᱞᱟᱱ';
 
   @override
-  String get ownPlanNote => 'ᱡᱚᱛᱚ ᱠᱚᱥᱨᱚᱛ ᱟᱢ ᱟᱡ ᱛᱮ ᱵᱟᱪᱷᱟᱣ ᱢᱮ';
+  String get ownPlanNote => 'ᱡᱚᱛᱚ ᱠᱚᱥᱨᱚᱛ ᱟᱢ ᱜᱮ ᱵᱟᱪᱷᱟᱣ ᱢᱮ';
 
   @override
   String get sessionUpper => 'ᱪᱮᱛᱟᱱ ᱦᱚᱲᱢᱚ';
@@ -3644,13 +3641,13 @@ class AppLocalizationsSat extends AppLocalizations {
   String get muscleHamstrings => 'ᱵᱩᱞᱩ ᱛᱟᱭᱚᱢ ᱥᱮᱡ';
 
   @override
-  String get muscleGlutes => 'ᱜᱞᱩᱴ';
+  String get muscleGlutes => 'ᱦᱤᱯ';
 
   @override
-  String get muscleCalves => 'ᱠᱟᱯᱷ';
+  String get muscleCalves => 'ᱡᱟᱝᱜᱟ ᱛᱟᱭᱚᱢ ᱥᱮᱡ';
 
   @override
-  String get muscleCore => 'ᱠᱚᱨ';
+  String get muscleCore => 'ᱞᱟᱡ-ᱰᱟᱸᱰᱟ';
 
   @override
   String get muscleCardio => 'ᱠᱟᱨᱰᱤᱭᱳ';
@@ -3872,7 +3869,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get checkInMove => 'ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱞᱟᱲᱟᱣᱚᱜ ᱢᱮ';
 
   @override
-  String get checkInMeet => 'ᱢᱟᱲᱟᱝ ᱴᱟᱨᱜᱮᱴ ᱯᱩᱨᱟᱹᱣ ᱢᱮ';
+  String get checkInMeet => 'ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱯᱩᱨᱟᱹᱣ ᱢᱮ';
 
   @override
   String get checkInNumbers => 'ᱟᱢᱟᱜ ᱪᱟᱵᱟ ᱟᱠᱟᱱ ᱵᱟᱨ ᱦᱟᱯᱛᱟ';
@@ -3948,7 +3945,7 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get checkInStay => 'ᱤᱧᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱥᱚᱢᱟᱱ ᱫᱚᱦᱚᱭ ᱢᱮ';
+  String get checkInStay => 'ᱴᱟᱨᱜᱮᱴ ᱥᱚᱢᱟᱱ ᱫᱚᱦᱚ';
 
   @override
   String get checkInNote =>

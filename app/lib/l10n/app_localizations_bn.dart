@@ -3415,9 +3415,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get workout => 'ওয়ার্কআউট';
 
   @override
-  String get workoutNote => 'সেট, ওজন ও মিনিট';
-
-  @override
   String workoutGoOn(String name) {
     return 'চালিয়ে যান: $name';
   }

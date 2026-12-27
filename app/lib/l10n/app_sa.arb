@@ -869,7 +869,6 @@
   "trainingDaysName": "व्यायामदिनानि",
   "unitAWeek": "प्रतिसप्ताहम्",
   "workout": "व्यायामः",
-  "workoutNote": "सेट्, भाराः, निमेषाः च",
   "workoutGoOn": "अनुवर्तयतु: {name}",
   "workoutToday": "अद्य: {name}",
   "setsCount": "{n, plural, =1{{n} सेट्} other{{n} सेट्}}",

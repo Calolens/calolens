@@ -5357,12 +5357,6 @@ abstract class AppLocalizations {
   /// **'Workout'**
   String get workout;
 
-  /// No description provided for @workoutNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Sets, weights and minutes'**
-  String get workoutNote;
-
   /// No description provided for @workoutGoOn.
   ///
   /// In en, this message translates to:

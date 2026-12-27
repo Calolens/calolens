@@ -2327,7 +2327,6 @@
   "trainingDaysName": "Training days",
   "unitAWeek": "a week",
   "workout": "Workout",
-  "workoutNote": "Sets, weights and minutes",
   "workoutGoOn": "Go on: {name}",
   "@workoutGoOn": {
     "placeholders": {

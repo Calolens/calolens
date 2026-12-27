@@ -11,6 +11,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/whole_words.dart';
 import 'workout_text.dart';
 
 /// Chooses an exercise. One tap gives it back.
@@ -75,22 +76,34 @@ class _ExercisesScreenState extends ConsumerState<ExercisesScreen> {
     return AppPage(
       title: l.exercises,
       children: [
-        TextField(
-          controller: _field,
-          textInputAction: TextInputAction.search,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(
-            hintText: context.largeText ? l.search : l.searchExercise,
-            prefixIcon: const Icon(AppIcons.search),
-            suffixIcon: typed.isEmpty
-                ? null
-                : CircleButton(
-                    icon: AppIcons.close,
-                    label: l.clear,
-                    bare: true,
-                    onTap: () => setState(_field.clear),
-                  ),
-          ),
+        LayoutBuilder(
+          builder: (context, box) {
+            // Beside the icon and the edges of the field.
+            final fits =
+                textSize(
+                  context,
+                  l.searchExercise,
+                  context.text.bodyLarge!,
+                ).width <
+                box.maxWidth - Gap.x80;
+            return TextField(
+              controller: _field,
+              textInputAction: TextInputAction.search,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: fits ? l.searchExercise : l.search,
+                prefixIcon: const Icon(AppIcons.search),
+                suffixIcon: typed.isEmpty
+                    ? null
+                    : CircleButton(
+                        icon: AppIcons.close,
+                        label: l.clear,
+                        bare: true,
+                        onTap: () => setState(_field.clear),
+                      ),
+              ),
+            );
+          },
         ),
         const SizedBox(height: Gap.x13),
         Wrap(

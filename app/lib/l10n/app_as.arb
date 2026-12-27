@@ -869,7 +869,6 @@
   "trainingDaysName": "ট্ৰেইনিঙৰ দিন",
   "unitAWeek": "সপ্তাহত",
   "workout": "ৱৰ্কআউট",
-  "workoutNote": "ছেট, ওজন আৰু মিনিট",
   "workoutGoOn": "আগবাঢ়ক: {name}",
   "workoutToday": "আজি: {name}",
   "setsCount": "{n, plural, =1{{n} টা ছেট} other{{n} টা ছেট}}",

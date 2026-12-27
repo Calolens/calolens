@@ -63,8 +63,7 @@ void main() {
     // Closing the app in the middle loses nothing.
     await a.show(const AppSettings(onboarded: true));
     await a.tapText('Log');
-    expect(find.textContaining('Go on:'), findsOneWidget);
-    await a.tapText('Workout');
+    await a.tap(find.textContaining('Go on:'));
     await a.tapText('Finish workout');
     expect(find.text('Workout saved: 2 sets'), findsOneWidget);
     final rows = await a.finish(a.db.select(a.db.workoutSets).get());

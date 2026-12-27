@@ -60,7 +60,7 @@ class FoodTable extends ConsumerWidget {
                   ? '…'
                   : table.value == FoodValue.kcal
                   ? l.kcal(fmt(of(n)))
-                  : '${fmt(of(n))} g',
+                  : l.measure(fmt(of(n)), 'g'),
               share: n == null ? 0 : of(n) / most,
               color: switch (table.value) {
                 FoodValue.protein => Macro.protein.color,

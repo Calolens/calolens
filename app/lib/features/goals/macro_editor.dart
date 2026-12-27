@@ -162,7 +162,10 @@ class _EditorState extends State<_Editor> {
         Text(
           kg == null
               ? l.macroPartShort(share)
-              : l.macroPart(share, (v / kg).toStringAsFixed(1)),
+              : l
+                    .macroPart(share, (v / kg).toStringAsFixed(1))
+                    // The number never loses its "g" to the next line.
+                    .replaceAll(' g', '\u00a0g'),
           style: context.text.bodySmall,
         ),
       ],
@@ -183,7 +186,10 @@ class _EditorState extends State<_Editor> {
           Expanded(
             child: Center(
               child: FittedBox(
-                child: Text('${fmt(v)} g', style: context.text.titleLarge),
+                child: Text(
+                  l.measure(fmt(v), 'g'),
+                  style: context.text.titleLarge,
+                ),
               ),
             ),
           ),

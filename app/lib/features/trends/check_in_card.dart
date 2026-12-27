@@ -176,10 +176,10 @@ final _eatenProvider = StreamProvider.autoDispose
     );
 
 /// Null while it loads, and for people without a goal or a weight.
-final _checkInProvider = Provider.autoDispose.family<_Loaded?, DateTime>((
-  ref,
-  today,
-) {
+///
+/// Not a provider of its own: one that watches others keeps the app busy for
+/// ever when one of them fails.
+_Loaded? _load(WidgetRef ref, DateTime today) {
   final book = ref.watch(goalsProvider).value;
   final weights = ref.watch(weightsProvider).value;
   final eaten = ref.watch(_eatenProvider(today)).value;
@@ -241,7 +241,7 @@ final _checkInProvider = Provider.autoDispose.family<_Loaded?, DateTime>((
     waist: waist,
     from: from.isAfter(today) ? from : null,
   );
-});
+}
 
 /// Every two weeks: whether the goal works, and what to change if not. It
 /// never changes anything by itself.
@@ -324,7 +324,7 @@ class CheckInCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, s = ref.watch(_checkInProvider(today));
+    final l = context.l, s = _load(ref, today);
     if (s == null) return const SizedBox.shrink();
     final c = s.check, from = s.from;
     return Column(

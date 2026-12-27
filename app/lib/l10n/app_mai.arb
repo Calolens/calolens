@@ -869,7 +869,6 @@
   "trainingDaysName": "ट्रेनिंगक दिन",
   "unitAWeek": "सप्ताह मे",
   "workout": "वर्कआउट",
-  "workoutNote": "सेट, वजन आ मिनट",
   "workoutGoOn": "आगू बढ़ाउ: {name}",
   "workoutToday": "आइ: {name}",
   "setsCount": "{n, plural, =1{{n} सेट} other{{n} सेट}}",

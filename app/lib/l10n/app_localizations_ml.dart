@@ -3453,9 +3453,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get workout => 'വർക്കൗട്ട്';
 
   @override
-  String get workoutNote => 'സെറ്റ്, ഭാരം, മിനിറ്റ്';
-
-  @override
   String workoutGoOn(String name) {
     return 'തുടരുക: $name';
   }

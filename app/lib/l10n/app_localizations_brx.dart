@@ -3417,9 +3417,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get workout => 'वर्कआउट';
 
   @override
-  String get workoutNote => 'सेट, गिलिरथि आरो मिनिट';
-
-  @override
   String workoutGoOn(String name) {
     return 'सिगाङाव थांदो: $name';
   }
@@ -3633,13 +3630,13 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get muscleHamstrings => 'फेन्दानि उन';
 
   @override
-  String get muscleGlutes => 'ग्लुट';
+  String get muscleGlutes => 'हिप';
 
   @override
-  String get muscleCalves => 'काफ';
+  String get muscleCalves => 'आथिंनि उन';
 
   @override
-  String get muscleCore => 'कोर';
+  String get muscleCore => 'उदै-जानजि';
 
   @override
   String get muscleCardio => 'कार्डिओ';
@@ -3851,10 +3848,10 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get checkInKeep => 'बेबायदिनो थांदो';
 
   @override
-  String get checkInLess => 'एसे खम जादो';
+  String get checkInLess => 'एसे खम आदार जादो';
 
   @override
-  String get checkInMore => 'एसे बांसिन जादो';
+  String get checkInMore => 'एसे बांसिन आदार जादो';
 
   @override
   String get checkInMove => 'एसे बांसिन देहा सालायदो';

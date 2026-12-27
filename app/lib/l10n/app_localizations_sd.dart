@@ -3416,9 +3416,6 @@ class AppLocalizationsSd extends AppLocalizations {
   String get workout => 'वर्कआउट';
 
   @override
-  String get workoutNote => 'सेट, वज़नु ऐं मिंट';
-
-  @override
   String workoutGoOn(String name) {
     return 'अॻिते हलायो: $name';
   }

@@ -3422,9 +3422,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get workout => 'ୱାର୍କଆଉଟ୍';
 
   @override
-  String get workoutNote => 'ସେଟ୍, ଓଜନ ଓ ମିନିଟ୍';
-
-  @override
   String workoutGoOn(String name) {
     return 'ଜାରି ରଖନ୍ତୁ: $name';
   }

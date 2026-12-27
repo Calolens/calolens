@@ -3416,9 +3416,6 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get workout => 'वर्कआउट';
 
   @override
-  String get workoutNote => 'सैट, भार ते मिंट';
-
-  @override
   String workoutGoOn(String name) {
     return 'जारी रक्खो: $name';
   }

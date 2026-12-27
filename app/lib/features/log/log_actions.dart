@@ -13,6 +13,7 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/whole_words.dart';
 import '../workout/workout_rows.dart';
 import 'draft.dart';
 import '../../widgets/grow.dart';
@@ -84,7 +85,7 @@ double _roomOf(BuildContext context) {
 }
 
 bool _round(BuildContext context) =>
-    context.largeText || _roomOf(context) < 670;
+    context.largeText || _roomOf(context) < 760;
 
 /// The four ways: cards, and circles on a small phone, where cards would push
 /// the foods below the edge.
@@ -167,10 +168,14 @@ class WayButton extends StatelessWidget {
                   ),
                   child: Icon(icon, size: 26),
                 ),
-                Text(
-                  label,
+                DefaultTextStyle.merge(
                   textAlign: TextAlign.center,
-                  style: context.text.bodySmall?.copyWith(color: Hue.obsidian),
+                  child: WholeWords(
+                    label,
+                    style: context.text.bodySmall?.copyWith(
+                      color: Hue.obsidian,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -221,11 +226,12 @@ class _AddAgain extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
-    // As many as fit without scrolling.
-    final rows = switch (_roomOf(context) - (_round(context) ? 0 : 160)) {
+    // As many as fit without scrolling, with the workout below them.
+    final rows = switch (_roomOf(context) - (_round(context) ? 73 : 233)) {
       > 740 => 4,
       > 660 => 3,
-      _ => 2,
+      > 560 => 2,
+      _ => 1,
     };
     // The sheet grows when the foods arrive, in place of a jump.
     return Grow(

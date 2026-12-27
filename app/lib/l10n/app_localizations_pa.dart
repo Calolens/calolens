@@ -3415,9 +3415,6 @@ class AppLocalizationsPa extends AppLocalizations {
   String get workout => 'ਵਰਕਆਊਟ';
 
   @override
-  String get workoutNote => 'ਸੈੱਟ, ਭਾਰ ਅਤੇ ਮਿੰਟ';
-
-  @override
   String workoutGoOn(String name) {
     return 'ਜਾਰੀ ਰੱਖੋ: $name';
   }

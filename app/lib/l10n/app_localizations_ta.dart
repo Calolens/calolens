@@ -3465,9 +3465,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get workout => 'ஒர்க்அவுட்';
 
   @override
-  String get workoutNote => 'செட், எடை, நிமிடங்கள்';
-
-  @override
   String workoutGoOn(String name) {
     return 'தொடர்: $name';
   }

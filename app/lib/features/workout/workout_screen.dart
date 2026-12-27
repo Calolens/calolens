@@ -440,16 +440,23 @@ class _SetRow extends StatelessWidget {
                                     children: [for (final p in parts) _part(p)],
                                   ),
                                 )
+                              : _asks
+                              // The words that ask for a weight are longer
+                              // than a weight, in some languages much longer.
+                              ? Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: Gap.x9,
+                                  ),
+                                  child: Wrap(
+                                    spacing: Gap.x18,
+                                    children: [for (final p in parts) _part(p)],
+                                  ),
+                                )
                               : Row(
                                   spacing: Gap.x9,
                                   children: [
-                                    for (final (i, p) in parts.indexed)
-                                      Expanded(
-                                        // The words that ask for a weight are
-                                        // longer than a weight.
-                                        flex: i == 0 && _asks ? 3 : 2,
-                                        child: _part(p),
-                                      ),
+                                    for (final p in parts)
+                                      Expanded(child: _part(p)),
                                   ],
                                 ),
                         ),

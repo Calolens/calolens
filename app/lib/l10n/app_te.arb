@@ -869,7 +869,6 @@
   "trainingDaysName": "ట్రైనింగ్ రోజులు",
   "unitAWeek": "వారానికి",
   "workout": "వర్కౌట్",
-  "workoutNote": "సెట్లు, బరువులు, నిమిషాలు",
   "workoutGoOn": "కొనసాగించండి: {name}",
   "workoutToday": "ఈరోజు: {name}",
   "setsCount": "{n, plural, =1{{n} సెట్} other{{n} సెట్లు}}",

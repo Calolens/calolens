@@ -3191,235 +3191,234 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String get changeAmount => 'change the amount';
+  String get changeAmount => 'ꯆꯥꯡ ꯍꯣꯡꯗꯣꯛꯄꯤꯌꯨ';
 
   @override
-  String get activityWalks => 'Some walking or light sport';
+  String get activityWalks => 'ꯈꯔ ꯆꯠꯄ ꯅꯠꯇ꯭ꯔꯒ ꯑꯌꯥꯡꯕ ꯁꯥꯟꯅ ꯈꯣꯠꯅꯕ';
 
   @override
-  String get activityFeet => 'On my feet a lot, or sport most days';
+  String get activityFeet =>
+      'ꯃꯇꯝ ꯌꯥꯝꯅ ꯂꯦꯞꯄ ꯆꯠꯄ, ꯅꯠꯇ꯭ꯔꯒ ꯅꯨꯃꯤꯠ ꯑꯌꯥꯝꯕꯗ ꯁꯥꯟꯅ ꯈꯣꯠꯅꯕ';
 
   @override
-  String get activityJob => 'A physical job or hard sport';
+  String get activityJob => 'ꯍꯛꯆꯥꯡꯅ ꯁꯨꯕ ꯊꯕꯛ ꯅꯠꯇ꯭ꯔꯒ ꯑꯀꯟꯕ ꯁꯥꯟꯅ ꯈꯣꯠꯅꯕ';
 
   @override
-  String get activityHardest => 'A physical job and hard sport';
+  String get activityHardest => 'ꯍꯛꯆꯥꯡꯅ ꯁꯨꯕ ꯊꯕꯛ ꯑꯃꯁꯨꯡ ꯑꯀꯟꯕ ꯁꯥꯟꯅ ꯈꯣꯠꯅꯕ';
 
   @override
-  String get activityNote => 'Without weight training. That comes next.';
+  String get activityNote => 'ꯋꯦꯏꯠ ꯇ꯭ꯔꯦꯅꯤꯡ ꯌꯥꯎꯗꯦ꯫ ꯃꯗꯨꯒꯤ ꯋꯥꯍꯪ ꯃꯊꯪꯗ ꯂꯥꯛꯀꯅꯤ꯫';
 
   @override
-  String get weightTraining => 'Weight training';
+  String get weightTraining => 'ꯋꯦꯏꯠ ꯇ꯭ꯔꯦꯅꯤꯡ';
 
   @override
-  String get trainingAge => 'How long I have trained';
+  String get trainingAge => 'ꯑꯩꯅ ꯇ꯭ꯔꯦꯅꯤꯡ ꯇꯧꯔꯛꯄ ꯃꯇꯝ';
 
   @override
-  String get trainingUnder2 => 'Under 2 years';
+  String get trainingUnder2 => 'ꯆꯍꯤ 2 ꯒꯤ ꯃꯈꯥ';
 
   @override
-  String get training2to5 => '2 to 5 years';
+  String get training2to5 => 'ꯆꯍꯤ 2 ꯗꯒꯤ 5';
 
   @override
-  String get trainingOver5 => 'Over 5 years';
+  String get trainingOver5 => 'ꯆꯍꯤ 5 ꯒꯤ ꯃꯊꯛ';
 
   @override
-  String get aimLoseFat => 'Lose fat';
+  String get aimLoseFat => 'ꯐꯦꯠ ꯍꯟꯊꯕ';
 
   @override
-  String get aimBoth => 'Both';
+  String get aimBoth => 'ꯑꯅꯤꯃꯛ';
 
   @override
-  String get aimMuscle => 'Build muscle';
+  String get aimMuscle => 'ꯃꯁꯜ ꯍꯦꯟꯒꯠꯄ';
 
   @override
   String get aimBothNote =>
-      'The same weight, with less fat and more muscle. This works best for beginners and for people with more body fat.';
+      'ꯑꯔꯨꯝꯕ ꯃꯥꯟꯅꯅ ꯂꯩꯒꯅꯤ, ꯑꯗꯨꯕꯨ ꯐꯦꯠ ꯍꯟꯊꯒꯅꯤ ꯑꯃꯁꯨꯡ ꯃꯁꯜ ꯍꯦꯟꯒꯠꯀꯅꯤ꯫ ꯃꯁꯤ ꯑꯅꯧꯕ ꯍꯧꯔꯛꯄ ꯃꯤꯑꯣꯢꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯍꯛꯆꯥꯡꯗ ꯐꯦꯠ ꯍꯦꯟꯅ ꯌꯥꯎꯕ ꯃꯤꯑꯣꯢꯁꯤꯡꯒꯤꯗꯃꯛ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯐꯩ꯫';
 
   @override
-  String get paceGentle => 'Gentle';
+  String get paceGentle => 'ꯇꯞꯅ';
 
   @override
-  String get paceSteady => 'Steady';
+  String get paceSteady => 'ꯃꯌꯥꯢ';
 
   @override
-  String get paceFast => 'Fast';
+  String get paceFast => 'ꯊꯨꯅ';
 
   @override
   String loseAbout(String kg, String percent) {
-    return 'About $kg kg less a week, with $percent% less energy than you probably use.';
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ $kg kg ꯍꯟꯊꯒꯅꯤ꯫ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯤꯖꯤꯟꯅꯔꯝꯒꯗꯕ ꯆꯥꯡꯗꯒꯤ $percent% ꯍꯟꯊꯢ꯫';
   }
 
   @override
   String gainAbout(String kg, String percent) {
-    return 'About $kg kg more a week, with $percent% more energy than you probably use.';
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ $kg kg ꯍꯦꯟꯒꯠꯀꯅꯤ꯫ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯤꯖꯤꯟꯅꯔꯝꯒꯗꯕ ꯆꯥꯡꯗꯒꯤ $percent% ꯍꯦꯜꯂꯤ꯫';
   }
 
   @override
   String get gainFastNote =>
-      'A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.';
+      'ꯑꯄꯤꯛꯄ ꯁ꯭ꯇꯗꯤ ꯑꯃꯅ ꯇꯥꯛꯂꯤ ꯃꯗꯨꯗꯤ ꯊꯨꯅ ꯑꯔꯨꯝꯕ ꯍꯦꯟꯒꯠꯂꯕꯗꯤ ꯑꯌꯥꯝꯕ ꯁꯔꯨꯛꯇꯤ ꯐꯦꯠ ꯍꯦꯟꯒꯠꯄ ꯌꯥꯢ꯫ ꯃꯤꯑꯣꯢ ꯀꯌꯥꯒꯤꯗꯃꯛ ꯇꯞꯅ ꯇꯧꯕꯅ ꯃꯔꯥꯡ ꯀꯥꯢ꯫';
 
   @override
-  String get bodyFat => 'Body fat';
+  String get bodyFat => 'ꯍꯛꯆꯥꯡꯒꯤ ꯐꯦꯠ';
 
   @override
   String bodyFatEstimated(String percent) {
-    return 'About $percent%, estimated';
+    return 'ꯆꯥꯎꯔꯥꯛꯅ $percent%, ꯍꯤꯁꯥꯕꯇꯒꯤ';
   }
 
   @override
   String bodyFatTape(String percent) {
-    return 'About $percent%, by tape measure';
+    return 'ꯆꯥꯎꯔꯥꯛꯅ $percent%, ꯃꯦꯖꯥꯔꯤꯡ ꯇꯦꯞꯇꯒꯤ';
   }
 
   @override
   String bodyFatOwn(String percent) {
-    return '$percent%, your number';
+    return '$percent%, ꯑꯗꯣꯝꯒꯤ ꯃꯁꯤꯡ';
   }
 
   @override
   String bodyFatDrawn(String percent) {
-    return 'About $percent%, from a drawing';
+    return 'ꯆꯥꯎꯔꯥꯛꯅ $percent%, ꯗ꯭ꯔꯣꯏꯡꯗꯒꯤ';
   }
 
   @override
-  String get fromEstimate => 'Estimate';
+  String get fromEstimate => 'ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡ';
 
   @override
-  String get fromTape => 'Tape measure';
+  String get fromTape => 'ꯃꯦꯖꯥꯔꯤꯡ ꯇꯦꯞ';
 
   @override
-  String get fromDrawing => 'Drawing';
+  String get fromDrawing => 'ꯗ꯭ꯔꯣꯏꯡ';
 
   @override
   String get bodyFatWhy =>
-      'The goal uses your weight without fat to work out protein.';
+      'ꯄ꯭ꯔꯣꯇꯤꯟ ꯍꯤꯁꯥꯕ ꯇꯧꯅꯕ ꯄꯥꯟꯗꯝ ꯑꯁꯤꯅ ꯐꯦꯠ ꯌꯥꯎꯗꯕ ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕ ꯁꯤꯖꯤꯟꯅꯩ꯫';
 
   @override
   String get bodyFatEstimateNote =>
-      'Worked out from your height, weight, age and sex. The formula was made with Europeans and often comes out too low for Indians. A tape measure is better.';
+      'ꯑꯗꯣꯝꯒꯤ ꯑꯋꯥꯡꯕ, ꯑꯔꯨꯝꯕ, ꯆꯍꯤ ꯑꯃꯁꯨꯡ ꯖꯦꯟꯗꯔꯗꯒꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯔꯦ꯫ ꯐꯣꯔꯃꯨꯂꯥ ꯑꯁꯤ ꯌꯨꯔꯣꯄꯀꯤ ꯃꯤꯑꯣꯢꯁꯤꯡꯒꯤ ꯗꯦꯇꯥꯗꯒꯤ ꯁꯦꯝꯕꯅꯤ, ꯑꯗꯨꯒ ꯏꯟꯗꯤꯌꯥꯒꯤ ꯃꯤꯑꯣꯢꯁꯤꯡꯗ ꯇꯣꯢꯅ ꯌꯥꯝꯅ ꯅꯦꯝꯅ ꯎꯠꯂꯤ꯫ ꯃꯦꯖꯥꯔꯤꯡ ꯇꯦꯞ ꯍꯦꯟꯅ ꯐꯩ꯫';
 
   @override
   String get tapeHelp =>
-      'Neck: just below the voice box. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point. Keep the tape flat, but not tight.';
+      'ꯉꯛꯁꯝ: ꯈꯧꯔꯤꯒꯤ ꯑꯋꯥꯡꯕ ꯃꯐꯝ (ꯚꯣꯏꯁ ꯕꯣꯛꯁ) ꯑꯗꯨꯒꯤ ꯃꯈꯥ ꯅꯛꯅꯅ꯫ ꯈ꯭ꯋꯥꯡ: ꯅꯨꯄꯥꯒꯤꯗꯃꯛ ꯈꯣꯢꯗꯧꯗ, ꯅꯨꯄꯤꯒꯤꯗꯃꯛ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯈꯨꯕ ꯃꯐꯝꯗ꯫ ꯍꯤꯞ: ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯄꯥꯛꯄ ꯃꯐꯝꯗ꯫ ꯇꯦꯞ ꯑꯗꯨ ꯍꯛꯆꯥꯡꯗ ꯇꯦꯝꯅ ꯊꯝꯕꯤꯌꯨ, ꯑꯗꯨꯕꯨ ꯆꯦꯠꯅ ꯆꯤꯡꯕꯤꯒꯅꯨ꯫';
 
   @override
   String get tapeWrong =>
-      'These numbers do not fit together. Please measure once more.';
+      'ꯃꯁꯤꯡꯁꯤꯡ ꯑꯁꯤ ꯑꯃꯒ ꯑꯃꯒ ꯆꯨꯅꯗꯦ꯫ ꯆꯥꯅꯕꯤꯗꯨꯅ ꯑꯃꯨꯛ ꯍꯟꯅ ꯆꯥꯡ ꯌꯦꯡꯕꯤꯌꯨ꯫';
 
   @override
   String get bodyFatOwnNote =>
-      'From a scan or a scale. Scales at home can be several points off.';
+      'ꯁ꯭ꯀꯦꯟ ꯅꯠꯇ꯭ꯔꯒ ꯑꯔꯨꯝꯕ ꯌꯦꯡꯕ ꯃꯦꯁꯤꯟꯗꯒꯤ꯫ ꯌꯨꯝꯒꯤ ꯃꯦꯁꯤꯟꯅ ꯄꯔꯁꯦꯟꯠ ꯄꯣꯏꯟꯠ ꯈꯔ ꯂꯥꯟꯅ ꯎꯠꯄ ꯌꯥꯢ꯫';
 
   @override
   String get drawingNote =>
-      'Choose the one that looks most like you. This is only a rough guess.';
+      'ꯑꯗꯣꯝꯒ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯃꯥꯟꯅꯕ ꯑꯗꯨ ꯈꯟꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡ ꯈꯛꯇꯅꯤ꯫';
 
   @override
   String bodyDrawing(String percent) {
-    return 'Outline of a body with about $percent% fat';
+    return 'ꯐꯦꯠ ꯆꯥꯎꯔꯥꯛꯅ $percent% ꯌꯥꯎꯕ ꯍꯛꯆꯥꯡꯒꯤ ꯗ꯭ꯔꯣꯏꯡ';
   }
 
   @override
   String useBodyFat(String percent) {
-    return 'Use $percent%';
+    return '$percent% ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ';
   }
 
   @override
-  String get waist => 'Waist';
+  String get waist => 'ꯈ꯭ꯋꯥꯡ';
 
   @override
-  String get neck => 'Neck';
+  String get neck => 'ꯉꯛꯁꯝ';
 
   @override
-  String get hips => 'Hips';
+  String get hips => 'ꯍꯤꯞ';
 
   @override
-  String get unitPercent => 'percent';
+  String get unitPercent => 'ꯄꯔꯁꯦꯟꯠ';
 
   @override
-  String get editMacros => 'Protein, carbs, fat';
+  String get editMacros => 'ꯄ꯭ꯔꯣꯇꯤꯟ, ꯀꯥꯔꯕ, ꯐꯦꯠ';
 
   @override
   String macroPart(String percent, String grams) {
-    return '$percent% of the energy\n$grams g per kg';
+    return 'ꯑꯦꯅꯔꯖꯤꯒꯤ $percent%\nkg ꯈꯨꯗꯤꯡꯗ $grams g';
   }
 
   @override
   String macroPartShort(String percent) {
-    return '$percent% of the energy';
+    return 'ꯑꯦꯅꯔꯖꯤꯒꯤ $percent%';
   }
 
   @override
   String energyStays(String kcal) {
-    return 'The day stays at $kcal kcal. When one amount changes, another gives way.';
+    return 'ꯅꯨꯃꯤꯠ ꯑꯗꯨꯒꯤ ꯄꯥꯟꯗꯝ $kcal kcal ꯑꯣꯢꯅ ꯂꯩꯒꯅꯤ꯫ ꯆꯥꯡ ꯑꯃ ꯍꯣꯡꯂꯕꯗꯤ, ꯃꯗꯨꯒ ꯆꯨꯅꯅꯕ ꯑꯇꯣꯞꯄ ꯑꯃꯅ ꯍꯣꯡꯒꯅꯤ꯫';
   }
 
   @override
-  String get backToSuggested => 'Back to suggested';
+  String get backToSuggested => 'ꯇꯥꯛꯄ ꯆꯥꯡꯗ ꯍꯟꯕꯤꯌꯨ';
 
   @override
-  String get noteProteinLow => 'This is less protein than most adults need.';
+  String get noteProteinLow =>
+      'ꯃꯁꯤ ꯆꯍꯤ ꯁꯨꯔꯕ ꯃꯤꯑꯣꯢ ꯑꯌꯥꯝꯕꯅ ꯃꯊꯧ ꯇꯥꯕ ꯄ꯭ꯔꯣꯇꯤꯟꯒꯤ ꯆꯥꯡꯗꯒꯤ ꯍꯟꯊꯢ꯫';
 
   @override
   String get noteProteinHigh =>
-      'For most people, more protein than this brings nothing extra.';
+      'ꯃꯤꯑꯣꯢ ꯑꯌꯥꯝꯕꯒꯤꯗꯃꯛ, ꯃꯁꯤꯗꯒꯤ ꯍꯦꯟꯅ ꯌꯥꯝꯕ ꯄ꯭ꯔꯣꯇꯤꯟꯅ ꯑꯍꯦꯟꯕ ꯀꯥꯟꯅꯕ ꯀꯔꯤꯃꯠꯇ ꯄꯤꯗꯦ꯫';
 
   @override
   String get noteFatLow =>
-      'With less than 20% of the energy from fat, the body can miss essential fats and vitamins.';
+      'ꯐꯦꯠꯇꯒꯤ ꯂꯥꯛꯄ ꯑꯦꯅꯔꯖꯤ 20% ꯗꯒꯤ ꯍꯟꯊꯔꯕꯗꯤ, ꯍꯛꯆꯥꯡꯅ ꯇꯉꯥꯢꯐꯗꯕ ꯐꯦꯠ ꯑꯃꯁꯨꯡ ꯚꯤꯇꯥꯃꯤꯟꯁꯤꯡ ꯐꯪꯗꯕ ꯌꯥꯢ꯫';
 
   @override
   String get noteFatHigh =>
-      'This much fat leaves less room for carbs, which training and daily life run on.';
+      'ꯐꯦꯠ ꯑꯁꯨꯛ ꯌꯥꯝꯂꯕꯗꯤ ꯀꯥꯔꯕꯀꯤꯗꯃꯛ ꯃꯐꯝ ꯌꯥꯝꯗꯅ ꯂꯦꯝꯃꯤ꯫ ꯇ꯭ꯔꯦꯅꯤꯡ ꯑꯃꯁꯨꯡ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯄꯨꯟꯁꯤ ꯀꯥꯔꯕꯅ ꯆꯂꯥꯢ꯫';
 
   @override
-  String get goalTapMacro => 'Tap an amount to change it.';
+  String get goalTapMacro => 'ꯍꯣꯡꯗꯣꯛꯅꯕ ꯆꯥꯡ ꯑꯃ ꯅꯝꯕꯤꯌꯨ꯫';
 
   @override
   String get goalLifterProtein =>
-      'More protein, because you train with weights. Tap an amount to change it.';
+      'ꯑꯗꯣꯝꯅ ꯋꯦꯏꯠ ꯇ꯭ꯔꯦꯅꯤꯡ ꯇꯧꯢ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯄ꯭ꯔꯣꯇꯤꯟ ꯍꯦꯟꯅ ꯌꯥꯎꯏ꯫ ꯍꯣꯡꯗꯣꯛꯅꯕ ꯆꯥꯡ ꯑꯃ ꯅꯝꯕꯤꯌꯨ꯫';
 
   @override
   String get goalOwnMacros =>
-      'You changed these amounts. Tap one to change it again.';
+      'ꯆꯥꯡꯁꯤꯡ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯍꯣꯡꯗꯣꯛꯂꯦ꯫ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯡꯗꯣꯛꯅꯕ ꯑꯃ ꯅꯝꯕꯤꯌꯨ꯫';
 
   @override
   String get goalAskDoctor =>
-      'With kidney disease or diabetes, ask a doctor before you eat more protein or change your carbs.';
+      'ꯀꯤꯗꯅꯤꯒꯤ ꯂꯥꯌꯅꯥ ꯅꯠꯇ꯭ꯔꯒ ꯗꯥꯌꯥꯕꯦꯇꯤꯁ ꯂꯩꯔꯕꯗꯤ, ꯄ꯭ꯔꯣꯇꯤꯟ ꯍꯦꯟꯅ ꯆꯥꯗ꯭ꯔꯤꯉꯩꯗ ꯅꯠꯇ꯭ꯔꯒ ꯀꯥꯔꯕ ꯍꯣꯡꯗꯣꯛꯇ꯭ꯔꯤꯉꯩꯗ ꯗꯣꯛꯇꯔ ꯑꯃꯗ ꯍꯪꯕꯤꯌꯨ꯫';
 
   @override
   String get warnLean =>
-      'You already have little body fat. Losing more can cost you muscle and health.';
+      'ꯑꯗꯣꯝꯒꯤ ꯍꯛꯆꯥꯡꯗ ꯐꯦꯠ ꯍꯥꯟꯅꯗꯒꯤ ꯌꯥꯝꯗꯦ꯫ ꯍꯦꯟꯅ ꯍꯟꯊꯔꯕꯗꯤ ꯑꯗꯣꯝꯒꯤ ꯃꯁꯜ ꯍꯟꯊꯕ ꯑꯃꯁꯨꯡ ꯍꯛꯁꯦꯜ ꯁꯣꯛꯄ ꯌꯥꯢ꯫';
 
   @override
-  String get moreCarbs => 'More carbs on training days';
+  String get moreCarbs => 'ꯇ꯭ꯔꯦꯅꯤꯡ ꯅꯨꯃꯤꯠꯇ ꯀꯥꯔꯕ ꯍꯦꯟꯅ';
 
   @override
   String moreCarbsNote(String training, String rest) {
-    return '$training kcal on training days, $rest kcal on the others';
+    return 'ꯇ꯭ꯔꯦꯅꯤꯡ ꯅꯨꯃꯤꯠꯇ $training kcal, ꯑꯇꯩ ꯅꯨꯃꯤꯠꯇ $rest kcal';
   }
 
   @override
-  String get trainingDaysName => 'Training days';
+  String get trainingDaysName => 'ꯇ꯭ꯔꯦꯅꯤꯡ ꯅꯨꯃꯤꯠ';
 
   @override
-  String get unitAWeek => 'a week';
+  String get unitAWeek => 'ꯆꯌꯣꯜ ꯑꯃꯗ';
 
   @override
-  String get workout => 'Workout';
-
-  @override
-  String get workoutNote => 'Sets, weights and minutes';
+  String get workout => 'ꯋꯔꯀꯑꯥꯎꯠ';
 
   @override
   String workoutGoOn(String name) {
-    return 'Go on: $name';
+    return 'ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ: $name';
   }
 
   @override
   String workoutToday(String name) {
-    return 'Today: $name';
+    return 'ꯉꯁꯤ: $name';
   }
 
   @override
@@ -3427,218 +3426,219 @@ class AppLocalizationsMni extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n sets',
-      one: '1 set',
+      other: '$n ꯁꯦꯠ',
+      one: '$n ꯁꯦꯠ',
     );
     return '$_temp0';
   }
 
   @override
   String minutesShort(String n) {
-    return '$n min';
+    return '$n ꯃꯤꯅꯤꯠ';
   }
 
   @override
-  String get workoutRunning => 'In progress';
+  String get workoutRunning => 'ꯆꯠꯊꯔꯤ';
 
   @override
-  String get startWorkout => 'Start';
+  String get startWorkout => 'ꯍꯧꯕꯤꯌꯨ';
 
   @override
-  String get continueWorkout => 'Go on';
+  String get continueWorkout => 'ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ';
 
   @override
-  String get finishWorkout => 'Finish workout';
+  String get finishWorkout => 'ꯋꯔꯀꯑꯥꯎꯠ ꯂꯣꯢꯁꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get repeatLast => 'Repeat the last one';
+  String get repeatLast => 'ꯍꯧꯈꯤꯕ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get emptyWorkout => 'Empty workout';
+  String get emptyWorkout => 'ꯑꯍꯥꯡꯕ ꯋꯔꯀꯑꯥꯎꯠ';
 
   @override
-  String get emptyWorkoutNote => 'Choose exercises as you go';
+  String get emptyWorkoutNote => 'ꯇꯧꯔꯤꯉꯩꯗ ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯈꯟꯕꯤꯌꯨ';
 
   @override
-  String get nextWorkout => 'Next in your plan';
+  String get nextWorkout => 'ꯑꯗꯣꯝꯒꯤ ꯄ꯭ꯂꯥꯟꯗ ꯃꯊꯪꯒꯤ';
 
   @override
-  String get otherWorkouts => 'Or another one';
+  String get otherWorkouts => 'ꯅꯠꯇ꯭ꯔꯒ ꯑꯇꯣꯞꯄ ꯑꯃ';
 
   @override
-  String get plans => 'Plans';
+  String get plans => 'ꯄ꯭ꯂꯥꯟꯁꯤꯡ';
 
   @override
-  String get plansNote => 'Tap a plan to follow it. You can change each one.';
+  String get plansNote =>
+      'ꯄ꯭ꯂꯥꯟ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯅꯕ ꯃꯗꯨ ꯅꯝꯕꯤꯌꯨ꯫ ꯄ꯭ꯂꯥꯟ ꯈꯨꯗꯤꯡꯃꯛ ꯑꯗꯣꯝꯅ ꯍꯣꯡꯗꯣꯛꯄ ꯌꯥꯢ꯫';
 
   @override
-  String get planFullBody => 'Full body';
+  String get planFullBody => 'ꯍꯛꯆꯥꯡ ꯄꯨꯝꯕ';
 
   @override
   String get planFullBodyNote =>
-      '3 days a week, in a gym. A good start for beginners.';
+      'ꯆꯌꯣꯜ ꯑꯃꯗ ꯅꯨꯃꯤꯠ 3, ꯖꯤꯝꯗ꯫ ꯑꯅꯧꯕ ꯍꯧꯔꯛꯄ ꯃꯤꯑꯣꯢꯁꯤꯡꯒꯤꯗꯃꯛ ꯑꯐꯕ ꯑꯍꯧꯕꯅꯤ꯫';
 
   @override
-  String get planUpperLower => 'Upper and lower body';
+  String get planUpperLower => 'ꯍꯛꯆꯥꯡ ꯃꯊꯛ ꯑꯃꯁꯨꯡ ꯃꯈꯥ';
 
   @override
   String get planUpperLowerNote =>
-      '4 days a week, in a gym. For people who have trained for some months.';
+      'ꯆꯌꯣꯜ ꯑꯃꯗ ꯅꯨꯃꯤꯠ 4, ꯖꯤꯝꯗ꯫ ꯊꯥ ꯈꯔ ꯇ꯭ꯔꯦꯅꯤꯡ ꯇꯧꯔꯕ ꯃꯤꯑꯣꯢꯁꯤꯡꯒꯤꯗꯃꯛꯅꯤ꯫';
 
   @override
-  String get planPushPull => 'Push, pull, legs';
+  String get planPushPull => 'ꯄꯨꯁ, ꯄꯨꯜ, ꯈꯣꯡ';
 
   @override
   String get planPushPullNote =>
-      '6 days a week, in a gym. For people with experience and time.';
+      'ꯆꯌꯣꯜ ꯑꯃꯗ ꯅꯨꯃꯤꯠ 6, ꯖꯤꯝꯗ꯫ ꯑꯦꯛꯁꯄꯤꯔꯤꯌꯦꯟꯁ ꯑꯃꯁꯨꯡ ꯃꯇꯝ ꯂꯩꯕ ꯃꯤꯑꯣꯢꯁꯤꯡꯒꯤꯗꯃꯛꯅꯤ꯫';
 
   @override
-  String get planHome => 'At home';
+  String get planHome => 'ꯌꯨꯝꯗ';
 
   @override
   String get planHomeNote =>
-      '3 days a week, with your own body, a backpack and a chair.';
+      'ꯆꯌꯣꯜ ꯑꯃꯗ ꯅꯨꯃꯤꯠ 3, ꯑꯗꯣꯝ ꯃꯁꯥꯒꯤ ꯍꯛꯆꯥꯡ, ꯕꯦꯀꯄꯦꯛ ꯑꯃ ꯑꯃꯁꯨꯡ ꯆꯧꯀꯤ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯗꯨꯅ꯫';
 
   @override
-  String get ownPlan => 'My own plan';
+  String get ownPlan => 'ꯑꯩ ꯃꯁꯥꯒꯤ ꯄ꯭ꯂꯥꯟ';
 
   @override
-  String get ownPlanNote => 'Choose every exercise yourself';
+  String get ownPlanNote => 'ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯈꯨꯗꯤꯡꯃꯛ ꯑꯗꯣꯝ ꯃꯁꯥꯅ ꯈꯟꯕꯤꯌꯨ';
 
   @override
-  String get sessionUpper => 'Upper body';
+  String get sessionUpper => 'ꯍꯛꯆꯥꯡ ꯃꯊꯛ';
 
   @override
-  String get sessionLower => 'Lower body';
+  String get sessionLower => 'ꯍꯛꯆꯥꯡ ꯃꯈꯥ';
 
   @override
-  String get sessionPush => 'Push';
+  String get sessionPush => 'ꯄꯨꯁ';
 
   @override
-  String get sessionPull => 'Pull';
+  String get sessionPull => 'ꯄꯨꯜ';
 
   @override
-  String get sessionLegs => 'Legs';
+  String get sessionLegs => 'ꯈꯣꯡ';
 
   @override
   String planFollowed(String name) {
-    return 'You now follow: $name';
+    return 'ꯑꯗꯣꯝꯅ ꯍꯧꯖꯤꯛ ꯁꯤꯖꯤꯟꯅꯔꯤꯕ ꯄ꯭ꯂꯥꯟ: $name';
   }
 
   @override
-  String get planStop => 'Stop following';
+  String get planStop => 'ꯄ꯭ꯂꯥꯟ ꯁꯤꯖꯤꯟꯅꯕ ꯂꯦꯞꯄꯤꯌꯨ';
 
   @override
-  String get planStopped => 'You follow no plan now';
+  String get planStopped => 'ꯑꯗꯣꯝꯅ ꯍꯧꯖꯤꯛ ꯄ꯭ꯂꯥꯟ ꯑꯃꯠꯇ ꯁꯤꯖꯤꯟꯅꯗꯦ';
 
   @override
-  String get planDeleted => 'Plan deleted';
+  String get planDeleted => 'ꯄ꯭ꯂꯥꯟ ꯗꯤꯂꯤꯠ ꯇꯧꯔꯦ';
 
   @override
-  String get deletePlan => 'Delete plan';
+  String get deletePlan => 'ꯄ꯭ꯂꯥꯟ ꯗꯤꯂꯤꯠ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get copyPlan => 'Copy plan';
+  String get copyPlan => 'ꯄ꯭ꯂꯥꯟ ꯀꯣꯄꯤ ꯇꯧꯕꯤꯌꯨ';
 
   @override
   String copyName(String name) {
-    return '$name (copy)';
+    return '$name (ꯀꯣꯄꯤ)';
   }
 
   @override
   String editPlan(String name) {
-    return 'Change $name';
+    return '$name ꯍꯣꯡꯗꯣꯛꯄꯤꯌꯨ';
   }
 
   @override
-  String get planName => 'Name';
+  String get planName => 'ꯃꯃꯤꯡ';
 
   @override
-  String get workoutName => 'Name';
+  String get workoutName => 'ꯃꯃꯤꯡ';
 
   @override
-  String get addWorkout => 'Add a workout';
+  String get addWorkout => 'ꯋꯔꯀꯑꯥꯎꯠ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get removeWorkout => 'Remove this workout';
+  String get removeWorkout => 'ꯋꯔꯀꯑꯥꯎꯠ ꯑꯁꯤ ꯂꯧꯊꯣꯛꯄꯤꯌꯨ';
 
   @override
-  String get workoutRemoved => 'Workout removed';
+  String get workoutRemoved => 'ꯋꯔꯀꯑꯥꯎꯠ ꯂꯧꯊꯣꯛꯂꯦ';
 
   @override
-  String get addExercise => 'Add an exercise';
+  String get addExercise => 'ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get exercises => 'Exercises';
+  String get exercises => 'ꯑꯦꯛꯁꯔꯁꯥꯏꯖꯁꯤꯡ';
 
   @override
-  String get searchExercise => 'Search exercises';
+  String get searchExercise => 'ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯊꯤꯕꯤꯌꯨ';
 
   @override
-  String get noEquipment => 'No equipment';
+  String get noEquipment => 'ꯄꯣꯠꯂꯝ ꯌꯥꯎꯗꯕ';
 
   @override
   String ownExercise(String name) {
-    return 'Add “$name”';
+    return '“$name” ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
   }
 
   @override
-  String get ownExerciseNote => 'As your own exercise';
+  String get ownExerciseNote => 'ꯑꯗꯣꯝ ꯃꯁꯥꯒꯤ ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯑꯣꯢꯅ';
 
   @override
-  String get ownExerciseMuscle => 'Which muscle is it for?';
+  String get ownExerciseMuscle => 'ꯃꯁꯤ ꯀꯔꯝꯕ ꯃꯁꯜꯒꯤꯗꯃꯛꯅꯣ?';
 
   @override
-  String get ownExerciseKind => 'What do you write down?';
+  String get ownExerciseKind => 'ꯑꯗꯣꯝꯅ ꯀꯔꯤ ꯏꯒꯅꯤ?';
 
   @override
-  String get kindLoad => 'Weight';
+  String get kindLoad => 'ꯑꯔꯨꯝꯕ';
 
   @override
-  String get kindBody => 'Reps';
+  String get kindBody => 'ꯀꯌꯥꯔꯛ';
 
   @override
-  String get kindHold => 'Seconds';
+  String get kindHold => 'ꯁꯦꯀꯦꯟꯗ';
 
   @override
-  String get kindCardio => 'Minutes';
+  String get kindCardio => 'ꯃꯤꯅꯤꯠ';
 
   @override
-  String get muscleChest => 'Chest';
+  String get muscleChest => 'ꯊꯕꯥꯛ';
 
   @override
-  String get muscleBack => 'Back';
+  String get muscleBack => 'ꯅꯝꯒꯟ';
 
   @override
-  String get muscleShoulders => 'Shoulders';
+  String get muscleShoulders => 'ꯂꯦꯡꯕꯥꯟ';
 
   @override
-  String get muscleBiceps => 'Biceps';
+  String get muscleBiceps => 'ꯕꯥꯏꯁꯦꯞꯁ';
 
   @override
-  String get muscleTriceps => 'Triceps';
+  String get muscleTriceps => 'ꯇ꯭ꯔꯥꯏꯁꯦꯞꯁ';
 
   @override
-  String get muscleQuads => 'Front of thighs';
+  String get muscleQuads => 'ꯐꯩꯒꯟ ꯃꯃꯥꯡ';
 
   @override
-  String get muscleHamstrings => 'Back of thighs';
+  String get muscleHamstrings => 'ꯐꯩꯒꯟ ꯃꯇꯨꯡ';
 
   @override
-  String get muscleGlutes => 'Glutes';
+  String get muscleGlutes => 'ꯍꯤꯞ';
 
   @override
-  String get muscleCalves => 'Calves';
+  String get muscleCalves => 'ꯈꯨꯕꯣꯝ';
 
   @override
-  String get muscleCore => 'Core';
+  String get muscleCore => 'ꯄꯨꯛ-ꯈ꯭ꯋꯥꯡ';
 
   @override
-  String get muscleCardio => 'Cardio';
+  String get muscleCardio => 'ꯀꯥꯔꯗꯤꯑꯣ';
 
   @override
   String muscleAlso(String main, String others) {
-    return '$main, helped by $others';
+    return '$main, ꯃꯇꯦꯡ ꯄꯥꯡꯕ: $others';
   }
 
   @override
@@ -3646,15 +3646,15 @@ class AppLocalizationsMni extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n reps',
-      one: '1 rep',
+      other: '$n ꯔꯛ',
+      one: '$n ꯔꯛ',
     );
     return '$_temp0';
   }
 
   @override
   String secondsShort(String n) {
-    return '$n s';
+    return '$n ꯁꯦꯛ';
   }
 
   @override
@@ -3663,105 +3663,105 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String get extraWeight => 'Extra weight';
+  String get extraWeight => 'ꯑꯍꯦꯟꯕ ꯑꯔꯨꯝꯕ';
 
   @override
   String setNumber(String n) {
-    return 'Set $n';
+    return 'ꯁꯦꯠ $n';
   }
 
   @override
   String rangeReps(String low, String high) {
-    return '$low to $high repetitions';
+    return '$low ꯗꯒꯤ $high ꯔꯛ';
   }
 
   @override
   String rangeSeconds(String low, String high) {
-    return '$low to $high seconds';
+    return 'ꯁꯦꯀꯦꯟꯗ $low ꯗꯒꯤ $high';
   }
 
   @override
   String rangeMinutes(String low, String high) {
-    return '$low to $high minutes';
+    return 'ꯃꯤꯅꯤꯠ $low ꯗꯒꯤ $high';
   }
 
   @override
   String get heavierNote =>
-      'Last time you did all the repetitions in every set. Today it is a little heavier.';
+      'ꯍꯧꯈꯤꯕ ꯋꯔꯀꯑꯥꯎꯠꯇ ꯑꯗꯣꯝꯅ ꯁꯦꯠ ꯈꯨꯗꯤꯡꯃꯛꯇ ꯀꯌꯥꯔꯛ ꯇꯧꯒꯗꯕ ꯑꯗꯨ ꯃꯄꯨꯡ ꯐꯥꯅ ꯇꯧꯔꯦ꯫ ꯉꯁꯤ ꯑꯔꯨꯝꯕ ꯈꯔ ꯍꯦꯜꯂꯤ꯫';
 
   @override
   String sinceLastSet(String time) {
-    return '$time since the last set';
+    return 'ꯍꯧꯈꯤꯕ ꯁꯦꯠꯇꯒꯤ $time';
   }
 
   @override
-  String get addSet => 'Add a set';
+  String get addSet => 'ꯁꯦꯠ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get deleteSet => 'Delete this set';
+  String get deleteSet => 'ꯁꯦꯠ ꯑꯁꯤ ꯗꯤꯂꯤꯠ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get setDeleted => 'Set deleted';
+  String get setDeleted => 'ꯁꯦꯠ ꯗꯤꯂꯤꯠ ꯇꯧꯔꯦ';
 
   @override
   String exerciseRemoved(String name) {
-    return '$name removed';
+    return '$name ꯂꯧꯊꯣꯛꯂꯦ';
   }
 
   @override
   String removeExercise(String name) {
-    return 'Remove $name';
+    return '$name ꯂꯧꯊꯣꯛꯄꯤꯌꯨ';
   }
 
   @override
   String setDone(String n, String name, String amount) {
-    return 'Set $n of $name, $amount';
+    return '$name, ꯁꯦꯠ $n, $amount';
   }
 
   @override
   String changeSet(String n, String name) {
-    return 'Change set $n of $name';
+    return '$name, ꯁꯦꯠ $n ꯍꯣꯡꯗꯣꯛꯄꯤꯌꯨ';
   }
 
   @override
   String workoutSaved(String sets) {
-    return 'Workout saved: $sets';
+    return 'ꯋꯔꯀꯑꯥꯎꯠ ꯁꯦꯚ ꯇꯧꯔꯦ: $sets';
   }
 
   @override
-  String get workoutNothing => 'No set was done, so nothing was saved';
+  String get workoutNothing => 'ꯁꯦꯠ ꯑꯃꯠꯇ ꯇꯧꯈꯤꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯀꯔꯤꯃꯠꯇ ꯁꯦꯚ ꯇꯧꯈꯤꯗꯦ';
 
   @override
-  String get workoutDeleted => 'Workout deleted';
+  String get workoutDeleted => 'ꯋꯔꯀꯑꯥꯎꯠ ꯗꯤꯂꯤꯠ ꯇꯧꯔꯦ';
 
   @override
-  String get deleteWorkout => 'Delete workout';
+  String get deleteWorkout => 'ꯋꯔꯀꯑꯥꯎꯠ ꯗꯤꯂꯤꯠ ꯇꯧꯕꯤꯌꯨ';
 
   @override
   String get workoutNotInGoal =>
-      'Energy from training is not added to the food you can eat. Your daily goal has a place for your training days.';
+      'ꯇ꯭ꯔꯦꯅꯤꯡꯗ ꯁꯤꯖꯤꯟꯅꯕ ꯑꯦꯅꯔꯖꯤ ꯑꯗꯨ ꯑꯗꯣꯝꯅ ꯆꯥꯕ ꯌꯥꯕ ꯆꯤꯟꯖꯥꯛꯇ ꯍꯥꯞꯆꯤꯟꯗꯦ꯫ ꯑꯗꯣꯝꯒꯤ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯄꯥꯟꯗꯝꯗ ꯇ꯭ꯔꯦꯅꯤꯡ ꯅꯨꯃꯤꯠꯀꯤꯗꯃꯛ ꯃꯐꯝ ꯍꯥꯟꯅꯗꯒꯤ ꯂꯩ꯫';
 
   @override
   String get workoutCare =>
-      'Stop when something hurts. With an illness, an injury or during pregnancy, ask a doctor before you start.';
+      'ꯍꯛꯆꯥꯡꯒꯤ ꯃꯐꯝ ꯑꯃꯗ ꯅꯥꯔꯛꯂꯕꯗꯤ ꯂꯦꯞꯄꯤꯌꯨ꯫ ꯂꯥꯌꯅꯥ ꯂꯩꯔꯕꯗꯤ, ꯁꯣꯛꯂꯕꯗꯤ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤꯔꯣꯟꯂꯕꯗꯤ, ꯍꯧꯗ꯭ꯔꯤꯉꯩꯗ ꯗꯣꯛꯇꯔ ꯑꯃꯗ ꯍꯪꯕꯤꯌꯨ꯫';
 
   @override
-  String get workoutNoExercises => 'Add the first exercise';
+  String get workoutNoExercises => 'ꯑꯍꯥꯟꯕ ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get sets => 'Sets';
+  String get sets => 'ꯁꯦꯠ';
 
   @override
-  String get least => 'From';
+  String get least => 'ꯗꯒꯤ';
 
   @override
-  String get most => 'To';
+  String get most => 'ꯐꯥꯎꯕ';
 
   @override
-  String get workoutFailed => 'Your workouts did not load.';
+  String get workoutFailed => 'ꯑꯗꯣꯝꯒꯤ ꯋꯔꯀꯑꯥꯎꯠꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯕ ꯉꯝꯈꯤꯗꯦ꯫';
 
   @override
-  String get workoutGone => 'This workout is not there any more.';
+  String get workoutGone => 'ꯋꯔꯀꯑꯥꯎꯠ ꯑꯁꯤ ꯂꯩꯇ꯭ꯔꯦ꯫';
 
   @override
   String aDay(String day, String note) {
@@ -3769,180 +3769,181 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String get trainingTitle => 'Training';
+  String get trainingTitle => 'ꯇ꯭ꯔꯦꯅꯤꯡ';
 
   @override
   String trainingCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n workouts',
-      one: '1 workout',
+      other: '$n ꯋꯔꯀꯑꯥꯎꯠ',
+      one: '$n ꯋꯔꯀꯑꯥꯎꯠ',
     );
     return '$_temp0';
   }
 
   @override
-  String get setsPerWeek => 'Sets per muscle in a week';
+  String get setsPerWeek => 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯃꯁꯜ ꯈꯨꯗꯤꯡꯒꯤ ꯁꯦꯠ';
 
   @override
   String setsRangeNote(String low, String high) {
-    return 'The two lines mark $low to $high sets, a good amount for you. A muscle that only helps counts half.';
+    return 'ꯂꯥꯏꯟ ꯑꯅꯤ ꯑꯁꯤꯅ ꯁꯦꯠ $low ꯗꯒꯤ $high ꯐꯥꯎꯕ ꯎꯠꯂꯤ, ꯃꯁꯤ ꯑꯗꯣꯝꯒꯤꯗꯃꯛ ꯑꯐꯕ ꯆꯥꯡꯅꯤ꯫ ꯃꯇꯦꯡ ꯄꯥꯡꯕ ꯈꯛꯇ ꯇꯧꯕ ꯃꯁꯜꯗꯤ ꯇꯪꯈꯥꯢ ꯑꯣꯢꯅ ꯃꯁꯤꯡ ꯊꯤꯢ꯫';
   }
 
   @override
   String muscleSets(String muscle, String sets) {
-    return '$muscle: $sets sets a week';
+    return '$muscle: ꯆꯌꯣꯜ ꯑꯃꯗ $sets ꯁꯦꯠ';
   }
 
   @override
-  String get progress => 'Progress';
+  String get progress => 'ꯄ꯭ꯔꯣꯒ꯭ꯔꯦꯁ';
 
   @override
-  String get progressLoad => 'Estimated best single lift, in kg';
+  String get progressLoad =>
+      'ꯑꯃꯨꯛꯇꯪ ꯊꯥꯡꯒꯠꯄ ꯉꯝꯕ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯕ ꯑꯔꯨꯝꯕ, ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡ, kg ꯗ';
 
   @override
-  String get progressReps => 'Most repetitions in a set';
+  String get progressReps => 'ꯁꯦꯠ ꯑꯃꯗ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯅ ꯀꯌꯥꯔꯛ ꯇꯧꯈꯤꯕꯒꯦ';
 
   @override
-  String get progressSeconds => 'Longest set, in seconds';
+  String get progressSeconds => 'ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯁꯥꯡꯕ ꯁꯦꯠ, ꯁꯦꯀꯦꯟꯗꯗ';
 
   @override
-  String get progressMinutes => 'Longest session, in minutes';
+  String get progressMinutes => 'ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯁꯥꯡꯕ ꯋꯔꯀꯑꯥꯎꯠ, ꯃꯤꯅꯤꯠꯇ';
 
   @override
   String get progressSoon =>
-      'The line starts after a second workout with this exercise.';
+      'ꯑꯦꯛꯁꯔꯁꯥꯏꯖ ꯑꯁꯤ ꯌꯥꯎꯕ ꯑꯅꯤꯁꯨꯕ ꯋꯔꯀꯑꯥꯎꯠꯀꯤ ꯃꯇꯨꯡꯗ ꯂꯥꯏꯟ ꯑꯁꯤ ꯍꯧꯒꯅꯤ꯫';
 
   @override
-  String get chooseExercise => 'Exercise';
+  String get chooseExercise => 'ꯑꯦꯛꯁꯔꯁꯥꯏꯖ';
 
   @override
   String progressWords(String n, String low, String high) {
-    return '$n workouts, from $low to $high';
+    return '$n ꯋꯔꯀꯑꯥꯎꯠ, $low ꯗꯒꯤ $high ꯐꯥꯎꯕ';
   }
 
   @override
-  String get weightMissing => 'Add weight';
+  String get weightMissing => 'ꯑꯔꯨꯝꯕ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get checkIn => 'Check-in';
+  String get checkIn => 'ꯄꯥꯟꯗꯝ ꯌꯦꯡꯁꯤꯟꯕ';
 
   @override
   String checkInFrom(String day) {
-    return 'Your next check-in is on $day.';
+    return 'ꯑꯗꯣꯝꯒꯤ ꯃꯊꯪꯒꯤ ꯄꯥꯟꯗꯝ ꯌꯦꯡꯁꯤꯟꯕ: $day꯫';
   }
 
   @override
   String checkInNeeds(String days, String first, String second) {
-    return 'Every two weeks CaloLens can check if your goal works. In the last 14 days it needs meals on 10 days (now $days) and your weight on 4 mornings of each week (now $first and $second).';
+    return 'ꯆꯌꯣꯜ ꯑꯅꯤ ꯈꯨꯗꯤꯡꯒꯤ ꯑꯃꯨꯛ CaloLens ꯅ ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ ꯑꯁꯤ ꯃꯥꯏ ꯄꯥꯛꯂꯤꯕ꯭ꯔꯥ ꯌꯦꯡꯁꯤꯟꯕ ꯉꯝꯃꯤ꯫ ꯃꯁꯤꯒꯤꯗꯃꯛ ꯍꯧꯈꯤꯕ ꯅꯨꯃꯤꯠ 14 ꯒꯤ ꯃꯅꯨꯡꯗ ꯅꯨꯃꯤꯠ 10 ꯒꯤ ꯆꯥꯛ (ꯍꯧꯖꯤꯛ $days) ꯑꯃꯁꯨꯡ ꯆꯌꯣꯜ ꯈꯨꯗꯤꯡꯒꯤ ꯑꯌꯨꯛ 4 ꯒꯤ ꯑꯔꯨꯝꯕ (ꯍꯧꯖꯤꯛ $first ꯑꯃꯁꯨꯡ $second) ꯃꯊꯧ ꯇꯥꯢ꯫';
   }
 
   @override
-  String get checkInKeep => 'Keep going';
+  String get checkInKeep => 'ꯑꯁꯨꯝꯅ ꯃꯈꯥ ꯆꯠꯊꯕꯤꯌꯨ';
 
   @override
-  String get checkInLess => 'Eat a little less';
+  String get checkInLess => 'ꯈꯔ ꯍꯟꯊꯅ ꯆꯥꯕꯤꯌꯨ';
 
   @override
-  String get checkInMore => 'Eat a little more';
+  String get checkInMore => 'ꯈꯔ ꯍꯦꯟꯅ ꯆꯥꯕꯤꯌꯨ';
 
   @override
-  String get checkInMove => 'Move a little more';
+  String get checkInMove => 'ꯍꯛꯆꯥꯡ ꯈꯔ ꯍꯦꯟꯅ ꯂꯦꯡꯍꯟꯕꯤꯌꯨ';
 
   @override
-  String get checkInMeet => 'First meet your goal';
+  String get checkInMeet => 'ꯍꯥꯟꯅ ꯄꯥꯟꯗꯝ ꯌꯧꯍꯟꯕꯤꯌꯨ';
 
   @override
-  String get checkInNumbers => 'Your last two weeks';
+  String get checkInNumbers => 'ꯑꯗꯣꯝꯒꯤ ꯍꯧꯈꯤꯕ ꯆꯌꯣꯜ ꯑꯅꯤ';
 
   @override
   String checkInDown(String kg) {
-    return 'In a week your average weight went down by $kg kg.';
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ $kg kg ꯍꯟꯊꯔꯦ꯫';
   }
 
   @override
   String checkInUp(String kg) {
-    return 'In a week your average weight went up by $kg kg.';
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ $kg kg ꯍꯦꯟꯒꯠꯂꯦ꯫';
   }
 
   @override
-  String get checkInSame => 'Your average weight stayed the same.';
+  String get checkInSame => 'ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ ꯃꯥꯟꯅꯅ ꯂꯩ꯫';
 
   @override
   String checkInWaist(String cm) {
-    return 'Your waist is $cm cm smaller.';
+    return 'ꯑꯗꯣꯝꯒꯤ ꯈ꯭ꯋꯥꯡ $cm cm ꯍꯟꯊꯔꯦ꯫';
   }
 
   @override
   String get checkInWhyKeep =>
-      'That fits your goal, so nothing needs to change.';
+      'ꯃꯁꯤ ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝꯒ ꯆꯨꯅꯩ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯀꯔꯤꯃꯠꯇ ꯍꯣꯡꯗꯣꯛꯄ ꯃꯊꯧ ꯇꯥꯗꯦ꯫';
 
   @override
   String get checkInWhyStuck =>
-      'You met your goal, but it hardly makes you lighter. Protein stays the same, carbs and fat go down a little.';
+      'ꯑꯗꯣꯝꯅ ꯄꯥꯟꯗꯝ ꯌꯧꯔꯦ, ꯑꯗꯨꯕꯨ ꯃꯗꯨꯅ ꯑꯔꯨꯝꯕ ꯌꯥꯝꯅ ꯈꯔꯇꯪ ꯍꯟꯊꯍꯜꯂꯤ꯫ ꯄ꯭ꯔꯣꯇꯤꯟ ꯃꯥꯟꯅꯅ ꯂꯩꯒꯅꯤ, ꯀꯥꯔꯕ ꯑꯃꯁꯨꯡ ꯐꯦꯠ ꯈꯔ ꯍꯟꯊꯒꯅꯤ꯫';
 
   @override
   String get checkInWhyGain =>
-      'That is faster than muscle can grow. Protein stays the same, carbs and fat go down a little.';
+      'ꯃꯁꯤ ꯃꯁꯜ ꯍꯦꯟꯒꯠꯄ ꯉꯝꯕꯗꯒꯤ ꯍꯦꯟꯅ ꯊꯨꯢ꯫ ꯄ꯭ꯔꯣꯇꯤꯟ ꯃꯥꯟꯅꯅ ꯂꯩꯒꯅꯤ, ꯀꯥꯔꯕ ꯑꯃꯁꯨꯡ ꯐꯦꯠ ꯈꯔ ꯍꯟꯊꯒꯅꯤ꯫';
 
   @override
   String get checkInWhyKeepLess =>
-      'You want to stay about the same weight. Protein stays the same, carbs and fat go down a little.';
+      'ꯑꯗꯣꯝꯅ ꯑꯔꯨꯝꯕ ꯆꯥꯎꯔꯥꯛꯅ ꯃꯥꯟꯅꯅ ꯊꯝꯅꯤꯡꯏ꯫ ꯄ꯭ꯔꯣꯇꯤꯟ ꯃꯥꯟꯅꯅ ꯂꯩꯒꯅꯤ, ꯀꯥꯔꯕ ꯑꯃꯁꯨꯡ ꯐꯦꯠ ꯈꯔ ꯍꯟꯊꯒꯅꯤ꯫';
 
   @override
   String get checkInWhyFast =>
-      'That is so fast that you can lose muscle too. A little more food helps to keep it.';
+      'ꯃꯁꯤ ꯌꯥꯝꯅ ꯊꯨꯢ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯑꯗꯣꯝꯒꯤ ꯃꯁꯜꯁꯨ ꯍꯟꯊꯕ ꯌꯥꯢ꯫ ꯈꯔ ꯍꯦꯟꯅ ꯆꯥꯕꯅ ꯃꯁꯜ ꯊꯝꯕꯗ ꯃꯇꯦꯡ ꯄꯥꯡꯏ꯫';
 
   @override
   String get checkInWhySlow =>
-      'That is too slow to build much muscle. A little more food helps.';
+      'ꯃꯁꯜ ꯌꯥꯝꯅ ꯍꯦꯟꯒꯠꯅꯕ ꯃꯁꯤ ꯌꯥꯝꯅ ꯇꯞꯄꯤ꯫ ꯈꯔ ꯍꯦꯟꯅ ꯆꯥꯕꯅ ꯃꯇꯦꯡ ꯄꯥꯡꯏ꯫';
 
   @override
   String get checkInWhyMove =>
-      'Your goal is already at the lowest safe amount. Try about 2,000 steps more a day, or an easy walk of 30 minutes twice a week.';
+      'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ ꯍꯥꯟꯅꯗꯒꯤ ꯁꯦꯐ ꯑꯣꯢꯕ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯅꯦꯝꯕ ꯆꯥꯡꯗ ꯂꯩ꯫ ꯅꯨꯃꯤꯠ ꯑꯃꯗ ꯁ꯭ꯇꯦꯞ ꯆꯥꯎꯔꯥꯛꯅ 2,000 ꯍꯦꯟꯅ ꯆꯠꯄ ꯍꯣꯠꯅꯕꯤꯌꯨ, ꯅꯠꯇ꯭ꯔꯒ ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯅꯤꯔꯛ ꯃꯤꯅꯤꯠ 30 ꯂꯥꯏꯅ ꯆꯠꯄꯤꯌꯨ꯫';
 
   @override
   String checkInWhyMeet(String eaten, String goal) {
-    return 'You ate $eaten kcal a day, and your goal is $goal. Try to get closer to it for two weeks before you change it.';
+    return 'ꯑꯗꯣꯝꯅ ꯅꯨꯃꯤꯠ ꯑꯃꯗ $eaten kcal ꯆꯥꯔꯦ, ꯑꯃꯁꯨꯡ ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ $goal ꯅꯤ꯫ ꯄꯥꯟꯗꯝ ꯍꯣꯡꯗꯣꯛꯇ꯭ꯔꯤꯉꯩꯗ ꯆꯌꯣꯜ ꯑꯅꯤ ꯃꯗꯨꯒ ꯍꯦꯟꯅ ꯅꯛꯅꯕ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫';
   }
 
   @override
-  String get checkInAverage => 'Average weight';
+  String get checkInAverage => 'ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ';
 
   @override
   String checkInWeights(String before, String after) {
-    return '$before kg, then $after kg';
+    return '$before kg, ꯃꯇꯨꯡꯗ $after kg';
   }
 
   @override
-  String get checkInEaten => 'You ate a day';
+  String get checkInEaten => 'ꯅꯨꯃꯤꯠ ꯑꯃꯗ ꯑꯗꯣꯝꯅ ꯆꯥꯈꯤꯕ';
 
   @override
-  String get checkInUses => 'Your body uses a day, about';
+  String get checkInUses => 'ꯑꯗꯣꯝꯒꯤ ꯍꯛꯆꯥꯡꯅ ꯅꯨꯃꯤꯠ ꯑꯃꯗ ꯁꯤꯖꯤꯟꯅꯕ, ꯆꯥꯎꯔꯥꯛꯅ';
 
   @override
   String checkInSet(String kcal) {
-    return 'Set goal to $kcal kcal';
+    return 'ꯄꯥꯟꯗꯝ $kcal kcal ꯊꯝꯕꯤꯌꯨ';
   }
 
   @override
-  String get checkInStay => 'Keep my goal';
+  String get checkInStay => 'ꯄꯥꯟꯗꯝ ꯃꯥꯟꯅꯅ ꯊꯝꯕ';
 
   @override
   String get checkInNote =>
-      'Worked out on this phone from what you logged. An estimate, not medical advice.';
+      'ꯑꯗꯣꯝꯅ ꯏꯁꯤꯟꯈ꯭ꯔꯕꯗꯒꯤ ꯐꯣꯟ ꯑꯁꯤꯗ ꯍꯤꯁꯥꯕ ꯇꯧꯔꯦ꯫ ꯃꯁꯤ ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡꯅꯤ, ꯂꯥꯌꯦꯡꯒꯤ ꯄꯥꯎꯇꯥꯛ ꯅꯠꯇꯦ꯫';
 
   @override
-  String get waistAdd => 'Add your waist';
+  String get waistAdd => 'ꯑꯗꯣꯝꯒꯤ ꯈ꯭ꯋꯥꯡꯒꯤ ꯆꯥꯡ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
   String get waistNote =>
-      'Men at the navel, women at the narrowest point. In the morning, once or twice a month.';
+      'ꯅꯨꯄꯥꯒꯤꯗꯃꯛ ꯈꯣꯢꯗꯧꯗ, ꯅꯨꯄꯤꯒꯤꯗꯃꯛ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯈꯨꯕ ꯃꯐꯝꯗ꯫ ꯑꯌꯨꯛꯇ, ꯊꯥ ꯑꯃꯗ ꯑꯃꯨꯛ ꯅꯠꯇ꯭ꯔꯒ ꯑꯅꯤꯔꯛ꯫';
 
   @override
   String waistSaved(String cm) {
-    return 'Waist saved: $cm cm';
+    return 'ꯈ꯭ꯋꯥꯡꯒꯤ ꯆꯥꯡ ꯁꯦꯚ ꯇꯧꯔꯦ: $cm cm';
   }
 
   @override
@@ -3952,64 +3953,64 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String learnedKcal(String kcal) {
-    return 'Includes $kcal kcal a day that your check-ins found.';
+    return 'ꯃꯁꯤꯗ ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ ꯌꯦꯡꯁꯤꯟꯕꯗ ꯐꯪꯈꯤꯕ ꯅꯨꯃꯤꯠ ꯑꯃꯒꯤ $kcal kcal ꯌꯥꯎꯏ꯫';
   }
 
   @override
-  String get guides => 'Guides';
+  String get guides => 'ꯒꯥꯏꯗꯁꯤꯡ';
 
   @override
-  String get guide => 'Guide';
+  String get guide => 'ꯒꯥꯏꯗ';
 
   @override
   String get guidesIntro =>
-      'Short reads about eating and training, with the studies behind them.';
+      'ꯆꯥꯕ ꯑꯃꯁꯨꯡ ꯇ꯭ꯔꯦꯅꯤꯡꯒꯤ ꯃꯔꯃꯗ ꯑꯇꯦꯟꯕ ꯋꯥꯔꯦꯡꯁꯤꯡ, ꯃꯈꯣꯢꯒꯤ ꯌꯨꯝꯐꯝ ꯑꯣꯢꯕ ꯁ꯭ꯇꯗꯤꯁꯤꯡꯒ ꯂꯣꯌꯅꯅ꯫';
 
   @override
   String get guidesInEnglish =>
-      'The guides are only in English and Hindi for now.';
+      'ꯒꯥꯏꯗꯁꯤꯡ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯗ ꯏꯪꯂꯤꯁ ꯑꯃꯁꯨꯡ ꯍꯤꯟꯗꯤ ꯈꯛꯇꯗ ꯂꯩ꯫';
 
   @override
   String guideMinutes(String n) {
-    return '$n min to read';
+    return 'ꯄꯥꯅꯕ ꯃꯤꯅꯤꯠ $n';
   }
 
   @override
-  String get guideStudies => 'The studies behind this';
+  String get guideStudies => 'ꯃꯁꯤꯒꯤ ꯌꯨꯝꯐꯝ ꯑꯣꯢꯕ ꯁ꯭ꯇꯗꯤꯁꯤꯡ';
 
   @override
-  String get guideNext => 'Next';
+  String get guideNext => 'ꯃꯊꯪ';
 
   @override
-  String get guideBoth => 'Lose fat and build muscle';
+  String get guideBoth => 'ꯐꯦꯠ ꯍꯟꯊꯕ ꯑꯃꯁꯨꯡ ꯃꯁꯜ ꯍꯦꯟꯒꯠꯄ';
 
   @override
-  String get guideCalories => 'How calories work';
+  String get guideCalories => 'ꯀꯦꯂꯣꯔꯤꯅ ꯀꯔꯝꯅ ꯊꯕꯛ ꯇꯧꯕꯒꯦ';
 
   @override
-  String get guideProtein => 'Protein from Indian food';
+  String get guideProtein => 'ꯏꯟꯗꯤꯌꯥꯒꯤ ꯆꯤꯟꯖꯥꯛꯇꯒꯤ ꯄ꯭ꯔꯣꯇꯤꯟ';
 
   @override
-  String get guideCarbsFat => 'Carbs and fat';
+  String get guideCarbsFat => 'ꯀꯥꯔꯕ ꯑꯃꯁꯨꯡ ꯐꯦꯠ';
 
   @override
-  String get guideAround => 'Eating around a workout';
+  String get guideAround => 'ꯋꯔꯀꯑꯥꯎꯠꯀꯤ ꯃꯃꯥꯡ ꯑꯃꯁꯨꯡ ꯃꯇꯨꯡꯗ ꯆꯥꯕ';
 
   @override
-  String get guideTraining => 'How to train';
+  String get guideTraining => 'ꯀꯔꯝꯅ ꯇ꯭ꯔꯦꯅꯤꯡ ꯇꯧꯒꯗꯒꯦ';
 
   @override
-  String get guideCardio => 'Cardio and steps';
+  String get guideCardio => 'ꯀꯥꯔꯗꯤꯑꯣ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇꯦꯞ';
 
   @override
-  String get guideSleep => 'Sleep and stress';
+  String get guideSleep => 'ꯇꯨꯝꯕ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇ꯭ꯔꯦꯁ';
 
   @override
-  String get guideSupplements => 'Supplements';
+  String get guideSupplements => 'ꯁꯞꯂꯤꯃꯦꯟꯠ';
 
   @override
-  String get guideProgress => 'Measuring progress';
+  String get guideProgress => 'ꯄ꯭ꯔꯣꯒ꯭ꯔꯦꯁ ꯌꯦꯡꯕ';
 
   @override
-  String get guidesNote => 'Eating, training, sleep and more';
+  String get guidesNote => 'ꯆꯥꯕ, ꯇ꯭ꯔꯦꯅꯤꯡ, ꯇꯨꯝꯕ ꯑꯃꯁꯨꯡ ꯑꯇꯩ';
 }

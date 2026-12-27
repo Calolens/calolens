@@ -3429,9 +3429,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get workout => 'व्यायामः';
 
   @override
-  String get workoutNote => 'सेट्, भाराः, निमेषाः च';
-
-  @override
   String workoutGoOn(String name) {
     return 'अनुवर्तयतु: $name';
   }

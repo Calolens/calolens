@@ -11,6 +11,7 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/training.dart';
+import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/number_row.dart';
@@ -220,32 +221,47 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           },
         ),
         SectionTitle(l.trainingDaysName),
-        // Seven do not fit beside each other with large text.
-        for (final row
-            in context.largeText
-                ? const [
-                    [0, 1, 2, 3],
-                    [4, 5, 6],
-                  ]
-                : const [
-                    [0, 1, 2, 3, 4, 5, 6],
-                  ])
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.x4),
-            child: Row(
-              spacing: Gap.x4,
+        LayoutBuilder(
+          builder: (context, box) {
+            // Seven long names, or large text, need two rows.
+            final cell = (box.maxWidth - 6 * Gap.x4) / 7 - 2 * Gap.x4;
+            final fit = sharedFit(
+              context,
+              [for (var d = 0; d < 7; d++) l.weekday(d)],
+              context.text.labelMedium!,
+              cell,
+            );
+            return Column(
               children: [
-                for (final d in row)
-                  Expanded(
-                    child: _Day(
-                      l.weekday(d),
-                      on: _days.contains(d),
-                      onTap: () => _toggleDay(d),
+                for (final row
+                    in fit < 0.75
+                        ? const [
+                            [0, 1, 2, 3],
+                            [4, 5, 6],
+                          ]
+                        : const [
+                            [0, 1, 2, 3, 4, 5, 6],
+                          ])
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: Gap.x4),
+                    child: Row(
+                      spacing: Gap.x4,
+                      children: [
+                        for (final d in row)
+                          Expanded(
+                            child: _Day(
+                              l.weekday(d),
+                              on: _days.contains(d),
+                              onTap: () => _toggleDay(d),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
               ],
-            ),
-          ),
+            );
+          },
+        ),
         const SizedBox(height: Gap.x42),
         for (final (i, s) in _sessions.indexed)
           Padding(

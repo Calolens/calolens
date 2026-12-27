@@ -3417,9 +3417,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get workout => 'ورک آؤٹ';
 
   @override
-  String get workoutNote => 'سیٹ، وزن اور منٹ';
-
-  @override
   String workoutGoOn(String name) {
     return 'جاری رکھیں: $name';
   }

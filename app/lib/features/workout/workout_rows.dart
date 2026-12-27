@@ -93,12 +93,12 @@ class WorkoutWay extends ConsumerWidget {
     final next = ref.watch(nextWorkoutProvider).value;
     return RowTile(
       icon: AppIcons.protein,
-      title: l.workout,
-      note: running != null
+      // One line, so that the foods above it keep their place.
+      title: running != null
           ? l.workoutGoOn(running.row.name)
           : next != null
           ? next.$1.sessions[next.$2].name
-          : l.workoutNote,
+          : l.workout,
       onTap: () => onChoose(
         running == null ? '/workouts' : '/workout/${running.row.id}',
       ),

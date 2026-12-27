@@ -3406,9 +3406,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get workout => 'वर्कआउट';
 
   @override
-  String get workoutNote => 'सेट, तौल र मिनेट';
-
-  @override
   String workoutGoOn(String name) {
     return 'जारी राख्नुहोस्: $name';
   }
