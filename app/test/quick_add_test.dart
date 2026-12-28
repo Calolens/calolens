@@ -4,6 +4,8 @@ import 'package:calolens/core/settings.dart';
 import 'package:calolens/features/food/search_screen.dart';
 import 'package:calolens/features/log/photo_screen.dart';
 import 'package:calolens/features/log/quick_add.dart';
+import 'package:calolens/l10n/app_localizations.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -247,6 +249,25 @@ void main() {
     }
     expect(t.takeException(), isNull);
     await a.stop();
+  });
+
+  testWidgets('tall letters and long names fit between the lines', (t) async {
+    for (final language in ['ur', 'ta', 'ml']) {
+      final a = App(t);
+      await history(a);
+      await a.start(
+        settings: AppSettings(onboarded: true, appLanguage: language),
+        size: const Size(320, 640),
+        clock: () => now,
+      );
+      final g = await hold(a, t);
+      await g.up();
+      expect(t.takeException(), isNull, reason: language);
+      final speak = lookupAppLocalizations(Locale(language)).logSpeak;
+      final text = t.renderObject<RenderParagraph>(find.text(speak));
+      expect(text.didExceedMaxLines, isFalse, reason: language);
+      await a.stop();
+    }
   });
 
   testWidgets('a screen reader has the ways as actions of the button', (

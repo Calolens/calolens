@@ -47,9 +47,9 @@ class FakeNotices implements Notices {
   Future<bool> exact() async => isExact;
 
   @override
-  Future<bool> askExact() async {
+  Future<void> askExact() async {
     askedExact++;
-    return isExact = answers;
+    isExact = answers;
   }
 
   @override

@@ -33,6 +33,10 @@ class MainActivity : FlutterActivity() {
                         openSettings()
                         result.success(null)
                     }
+                    "allowExactTimes" -> {
+                        allowExactTimes()
+                        result.success(null)
+                    }
                     "feel" -> result.success(touch.play(call.arguments()!!))
                     else -> result.notImplemented()
                 }
@@ -49,6 +53,23 @@ class MainActivity : FlutterActivity() {
             startActivity(page)
         } catch (e: ActivityNotFoundException) {
             startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
+    }
+
+    /**
+     * Opens the page where this app may be allowed to show a message at an
+     * exact second. A phone without that page has the app's own page.
+     */
+    private fun allowExactTimes() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val page = Intent(
+            Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+            Uri.fromParts("package", packageName, null),
+        )
+        try {
+            startActivity(page)
+        } catch (e: ActivityNotFoundException) {
+            openSettings()
         }
     }
 

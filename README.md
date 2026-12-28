@@ -136,7 +136,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods, UK foods and packaged products keep the names they came with.
 - Built to run on iOS too, but not yet built or tested there.
-- **Reminders depend on the phone.** Android may show one some minutes late, and some makers hold them back to save battery. The Notifications page has a test button and says what to do. We have not tried this on a real phone over several days.
+- **Reminders depend on the phone.** Android may wait up to an hour while the phone lies unused, and some makers hold reminders back to save battery. The Notifications page has a test button and says what to do. We have not tried this on a real phone over several days.
 - Not included yet: app lock, health app sync.
 
 ## Build

@@ -3243,7 +3243,7 @@
   "remindTestTitle": "This is a test",
   "remindTestBody": "Your reminders will look like this.",
   "remindMissing": "No reminder came?",
-  "remindMissingBody": "Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.",
+  "remindMissingBody": "Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come up to an hour late.",
   "noticeMealBody": "What did you have? Say it, or take a photo.",
   "noticeWorkout": "Workout day",
   "noticeWorkoutBody": "Next: {name}",

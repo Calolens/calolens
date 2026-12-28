@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/phone_settings.dart';
 import '../../core/reminders.dart';
 
 /// One message for the phone to show, with its words.
@@ -87,7 +88,9 @@ abstract class Notices {
 
   /// Whether a message may come at an exact second.
   Future<bool> exact();
-  Future<bool> askExact();
+
+  /// Opens the page of the phone where that is allowed.
+  Future<void> askExact();
 
   /// Puts [all] in place of everything that was planned.
   Future<void> plan(List<Notice> all);
@@ -153,14 +156,15 @@ class PhoneNotices implements Notices {
       ? true
       : await _android!.canScheduleExactNotifications() ?? false;
 
+  /// The package has a way of its own, but on a phone without that page it
+  /// ends the whole app.
   @override
-  Future<bool> askExact() async => _android == null
-      ? true
-      : await _android!.requestExactAlarmsPermission() ?? false;
+  Future<void> askExact() => askExactTimes();
 
   @override
   Future<void> plan(List<Notice> all) async {
     await _plugin.cancelAllPendingNotifications();
+    var exactly = all.isNotEmpty && await exact();
     for (final n in all) {
       // The moment is fixed, so the zone it is written in does not matter.
       final at = tz.TZDateTime.from(n.at!, tz.UTC);
@@ -173,16 +177,19 @@ class PhoneNotices implements Notices {
         notificationDetails: _details(n),
         androidScheduleMode: mode,
       );
-      if (n.kind != ReminderKind.rest) {
-        // Some minutes later is fine, and is easier on the battery.
-        await set(AndroidScheduleMode.inexactAllowWhileIdle);
-        continue;
+      if (exactly) {
+        try {
+          await set(AndroidScheduleMode.exactAllowWhileIdle);
+          continue;
+        } on PlatformException {
+          // The permission was taken back in between.
+          exactly = false;
+        }
       }
-      try {
-        await set(AndroidScheduleMode.exactAllowWhileIdle);
-      } on PlatformException {
-        // The permission was taken back in between. A signal that comes too
-        // late would only disturb the next set.
+      // Android may then wait up to an hour while the phone lies unused. A
+      // rest that is over so late would only disturb the next set.
+      if (n.kind != ReminderKind.rest) {
+        await set(AndroidScheduleMode.inexactAllowWhileIdle);
       }
     }
   }

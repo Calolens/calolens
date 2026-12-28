@@ -378,26 +378,39 @@ class _Line extends StatelessWidget {
                     borderRadius: Radii.tag,
                     border: const Border.fromBorderSide(hairline),
                   ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        choice.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.text.titleMedium?.copyWith(color: ink),
-                      ),
-                      if (choice.note case final note?)
-                        Text(
-                          note,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.text.bodySmall?.copyWith(
-                            color: on ? Hue.white : null,
-                          ),
+                  // The lines keep their distance, so tall letters and large
+                  // text become a little smaller where they do not fit.
+                  child: LayoutBuilder(
+                    builder: (_, room) => FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: room.maxWidth),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              choice.name,
+                              maxLines: choice.note == null ? 2 : 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.end,
+                              style: context.text.titleMedium?.copyWith(
+                                color: ink,
+                              ),
+                            ),
+                            if (choice.note case final note?)
+                              Text(
+                                note,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.text.bodySmall?.copyWith(
+                                  color: on ? Hue.white : null,
+                                ),
+                              ),
+                          ],
                         ),
-                    ],
+                      ),
+                    ),
                   ),
                 ),
               ),

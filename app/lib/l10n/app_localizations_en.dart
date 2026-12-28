@@ -4795,7 +4795,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindMissingBody =>
-      'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.';
+      'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come up to an hour late.';
 
   @override
   String get noticeMealBody => 'What did you have? Say it, or take a photo.';

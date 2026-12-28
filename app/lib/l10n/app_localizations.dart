@@ -7640,7 +7640,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindMissingBody.
   ///
   /// In en, this message translates to:
-  /// **'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.'**
+  /// **'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come up to an hour late.'**
   String get remindMissingBody;
 
   /// No description provided for @noticeMealBody.

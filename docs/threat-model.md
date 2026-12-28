@@ -41,7 +41,7 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Permission | Why | When it is asked |
 | - | - | - |
 | Notifications | To show a reminder | With the first switch on the Notifications page or in the onboarding (Android 13 and later) |
-| Alarms & reminders | The end of a rest at the exact second with the screen off | Only with the switch for the rest (Android 14 and later) |
+| Alarms & reminders | The end of a rest at the exact second with the screen off. Once allowed, the other reminders come on time too | Only with the switch for the rest (Android 14 and later) |
 | Start after a restart | Android forgets planned reminders when the phone restarts | Android does not ask |
 
 Reminders need no internet, and nothing about them leaves the phone.
