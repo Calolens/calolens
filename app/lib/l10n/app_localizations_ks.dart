@@ -2928,7 +2928,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'پیکٹُک غِذٲیی ٹیبَل چھُ فونَسٕے پؠٹھ پَرنہٕ یِوان۔ مَحفوٗظ کَرنہٕ بْرونٛہہ چھِو تۄہۍ نَمبَر فوٹوہَس سۭتۍ مِلٲوِتھ وُچھان۔';
+      'پیکٹُک غِذٲیی ٹیبَل چھُ فونَسٕے پؠٹھ پَرنہٕ یِوان۔ محفوٗظ کَرنہٕ برٛونٛہہ چھِوٕ تُہۍ نَمبَر فوٹوہَس سۭتۍ مِلٲوِتھ وُچھان۔';
 
   @override
   String get how2 => 'کھیٚن چیٖزَن چھُ ناو میلان';
@@ -4447,15 +4447,15 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get scanNotFound =>
-      'Open Food Facts منٛز چھُ نہٕ یہِ بارکوڈ وُنہِ۔ کیمرٕ غِذٲیی ٹیبَلَس کُن کٔرِو۔ پَتہٕ روزِ یہِ کھیٚن تُہٕنٛزِ فِہرِستِ منٛز تہٕ بیٚیہِ ہیٚکِو اِستِعمال کٔرِتھ۔';
+      'Open Food Facts منٛز چھُ نہٕ یہِ بارکوڈ وُنہِ۔ کیمرٕ غِذٲیی ٹیبَلَس کُن کٔرِو۔ پَتہٕ روزِ یہِ کھیٚن چیٖز تُہُنٛد، بیٚیہِ اِستِعمال کَرنہٕ خٲطرٕ۔';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts منٛز چھُ یہِ چیٖز، مَگر اَمیٖکۍ غِذٲیی نَمبَر چھِ نہٕ یا چھِ غَلَط۔ کیمرٕ پیکٹہٕ کِس غِذٲیی ٹیبَلَس کُن کٔرِو۔';
+      'Open Food Facts منٛز چھُ یہِ پروڈَکٹ، مگر اَمٕکۍ غِذٲیی نَمبَر چھِ نہٕ یا چھِ غَلَط۔ کیمرٕ پیکٹہٕ کِس غِذٲیی ٹیبَلَس کُن کٔرِو۔';
 
   @override
   String get scanTableOffline =>
-      'یا کٔرِو کیمرٕ غِذٲیی ٹیبَلَس کُن۔ یہِ چھُ اِنٹَرنیٹَس وَرٲے تہِ چَلان۔';
+      'یا کٔرِو کیمرٕ غِذٲیی ٹیبَلَس کُن۔ یہِ چھُ اِنٹرنیٹ وَرٲے تہِ چَلان۔';
 
   @override
   String get scanType => 'نَمبَر لیکھِو';
@@ -4465,7 +4465,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get scanUnclearTip =>
-      'فون تھٲوِو نَزدیٖک تہٕ سیوٚد، چَمَک نِشہِ دوٗر۔';
+      'فون تھٲوِو نَزدیٖکھ تہٕ سیوٚد، چَمَک نِشہِ دوٗر۔';
 
   @override
   String scanMissing(String names) {
@@ -4477,7 +4477,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'فوٹوہَس منٛز گَژھِ پوٗرٕ ٹیبَل آسُن، اَنگریٖزی منٛز تہٕ صاف۔';
+      'فوٹوہَس منٛز گَژھِ پوٗرٕ ٹیبَل آسُن، اَنٛگریٖزی منٛز تہٕ صاف۔';
 
   @override
   String scanReadWith(String provider) {
@@ -4499,7 +4499,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get scanAgain => 'بیٚیہِ سکین کٔرِو';
 
   @override
-  String get scanTableOpen => 'نَمبَر وُچھنہٕ خٲطرٕ ٹیپ کٔرِو۔';
+  String get scanTableOpen => 'نَمبَر وُچھنہٕ خٲطرٕ دَبٲوِو۔';
 
   @override
   String get scanPrivacy =>
@@ -4522,14 +4522,14 @@ class AppLocalizationsKs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'فوٹوہَس سۭتۍ وُچھِو مِلٲوِتھ۔ $count نَمبَر چھِ جانٛچٕنۍ۔',
-      one: 'فوٹوہَس سۭتۍ وُچھِو مِلٲوِتھ۔ 1 نَمبَر چھُ جانٛچُن۔',
+      other: 'فوٹوہَس سۭتۍ وُچھِو مِلٲوِتھ۔ $count نَمبَر چھِ وُچھٕنۍ۔',
+      one: 'فوٹوہَس سۭتۍ وُچھِو مِلٲوِتھ۔ 1 نَمبَر چھُ وُچھُن۔',
     );
     return '$_temp0';
   }
 
   @override
-  String get labelCheck => 'جانٛچ کٔرِو';
+  String get labelCheck => 'وُچھِو';
 
   @override
   String get labelNotRead => 'آو نہٕ پَرنہٕ۔ لیکھِو۔';
@@ -4538,9 +4538,9 @@ class AppLocalizationsKs extends AppLocalizations {
   String get hundredMl => '⁦100 ml⁩';
 
   @override
-  String get frontPhoto => 'بْرونٛہہ کُن فوٹو';
+  String get frontPhoto => 'برٛونٛہمہِ طَرفُک فوٹو';
 
   @override
   String get frontNoName =>
-      'ناو ہیوٚک نہٕ پَرنہٕ یِتھ۔ یہِ فوٹو چھُ وۄنۍ اَمہِ کھیٚنٕچ تَصویٖر۔';
+      'ناو ہیۆک نہٕ پَرنہٕ یِتھ۔ یہِ فوٹو چھُ وۄنۍ اَمہِ کھیٚن چیٖزٕچ تَصویٖر۔';
 }

@@ -2899,7 +2899,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'पाकिटा वयलो पोशण तक्तो फोनाचेरूच वाचतात. सेव्ह करचे पयलीं तुमी आंकडे फोटो कडेन ताळून पळयतात.';
+      'पॅकेटा वयलो पोशण तक्तो फोनाचेरच वाचतात. सेव्ह करचे आदीं तुमी आंकडे फोटो कडेन ताळून पळयतात.';
 
   @override
   String get how2 => 'खाणांक नांवां मेळटात';
@@ -4384,7 +4384,7 @@ class AppLocalizationsKok extends AppLocalizations {
   String get logScan => 'स्कॅन';
 
   @override
-  String get scanTitle => 'पाकीट स्कॅन करात';
+  String get scanTitle => 'पॅकेट स्कॅन करात';
 
   @override
   String get scanPoint => 'बारकोड वा पोशण तक्तो';
@@ -4399,22 +4399,22 @@ class AppLocalizationsKok extends AppLocalizations {
   String get scanReadingPhoto => 'फोटो वाचता';
 
   @override
-  String get scanReadTable => 'ताच्या बदला तक्तो वाचात';
+  String get scanReadTable => 'ताचे बदला तक्तो वाचात';
 
   @override
   String get scanNowTable => 'आतां पोशण तक्तो';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts चेर हो बारकोड अजून ना. कॅमेरा पोशण तक्त्याचेर धरात. मागीर हें खाण तुमच्या वळेरेंत उरतलें आनी परत वापरूंक मेळटलें.';
+      'Open Food Facts कडेन हो बारकोड अजून ना. कॅमेरा पोशण तक्त्याचेर धरात. मागीर हें खाण तुमच्या वळेरींत उरतलें आनी परत वापरूंक मेळटलें.';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts चेर हें उत्पादन आसा, पूण ताचे पोशणाचे आंकडे नात वा चुकीचे आसात. कॅमेरा पाकिटा वयल्या पोशण तक्त्याचेर धरात.';
+      'Open Food Facts कडेन हें उत्पादन आसा, पूण ताचे पोशणाचे आंकडे नात वा चुकीचे आसात. कॅमेरा पॅकेटा वयल्या पोशण तक्त्याचेर धरात.';
 
   @override
   String get scanTableOffline =>
-      'वा कॅमेरा पोशण तक्त्याचेर धरात. हें इंटरनेट नासतना चलता.';
+      'वा कॅमेरा पोशण तक्त्याचेर धरात. हें इंटरनॅट नासतना चलता.';
 
   @override
   String get scanType => 'आंकडे टायप करात';
@@ -4423,7 +4423,7 @@ class AppLocalizationsKok extends AppLocalizations {
   String get scanUnclear => 'तक्तो वाचप कठीण जाता';
 
   @override
-  String get scanUnclearTip => 'फोन लागीं आनी सारको धरात, चकचकी पसून पयस.';
+  String get scanUnclearTip => 'फोन लागीं आनी सरळ धरात, चमक पडना अशें.';
 
   @override
   String scanMissing(String names) {
@@ -4435,7 +4435,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'फोटोंत पुराय तक्तो आसूंक जाय, इंग्लिशींत आनी स्पश्ट.';
+      'फोटोंत पुराय तक्तो आसूंक जाय, इंग्लीश भाशेंत आनी स्पश्ट.';
 
   @override
   String scanReadWith(String provider) {
@@ -4461,7 +4461,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get scanPrivacy =>
-      'तक्ते ह्याच फोनाचेर वाचतात. फकत बारकोडाचो नंबर धाडटात, Open Food Facts कडेन. ताची म्हायती स्वयंसेवक दितात, देखून ती लेबला कडेन ताळून पळयात.';
+      'तक्ते ह्याच फोनाचेर वाचतात. फकत बारकोडाचो नंबर Open Food Facts कडेन धाडटात. ताची म्हायती स्वयंसेवक दितात, देखून ती लेबला कडेन ताळून पळयात.';
 
   @override
   String get scanRowNote => 'पोशण तक्त्या वयल्यान हो फॉर्म भरता';
@@ -4499,6 +4499,5 @@ class AppLocalizationsKok extends AppLocalizations {
   String get frontPhoto => 'फुडल्या वटेनचो फोटो';
 
   @override
-  String get frontNoName =>
-      'नांव वाचूंक जालें ना. हो फोटो आतां ह्या खाणाचें चित्र.';
+  String get frontNoName => 'नांव वाचूंक जालें ना. आतां हो ह्या खाणाचो फोटो.';
 }

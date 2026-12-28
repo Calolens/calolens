@@ -1085,7 +1085,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get textSource =>
-      'ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯁꯤꯡ PaddlePaddle ꯒꯤ PP-OCRv6 ꯅ ꯄꯥꯏ, Apache 2.0 ꯂꯥꯏꯁꯦꯟꯁꯀꯤ ꯃꯈꯥꯗ꯫ CaloLens ꯅ ꯃꯁꯤ ꯐꯣꯟꯒꯤꯗꯃꯛ ꯑꯣꯟꯊꯣꯛꯄꯅꯤ꯫';
+      'ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯁꯤꯡ PaddlePaddle ꯒꯤ PP-OCRv6 ꯅ ꯄꯥꯢ, Apache 2.0 ꯂꯥꯏꯁꯦꯟꯁꯀꯤ ꯃꯈꯥꯗ꯫ CaloLens ꯅ ꯃꯁꯤ ꯐꯣꯟꯒꯤꯗꯃꯛ ꯑꯣꯟꯊꯣꯛꯄꯅꯤ꯫';
 
   @override
   String get quickMatchSource =>
@@ -2908,7 +2908,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'ꯄꯦꯀꯦꯠꯀꯤ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜ ꯐꯣꯟꯗꯃꯛꯇ ꯄꯥꯏ꯫ ꯁꯦꯚ ꯇꯧꯗ꯭ꯔꯤꯉꯩꯗ ꯅꯍꯥꯛꯅ ꯃꯁꯤꯡꯁꯤꯡ ꯐꯣꯇꯣꯒ ꯆꯥꯡꯗꯝꯅꯩ꯫';
+      'ꯄꯦꯀꯦꯠꯀꯤ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜ ꯐꯣꯟꯗꯃꯛꯇ ꯄꯥꯢ꯫ ꯁꯦꯚ ꯇꯧꯗ꯭ꯔꯤꯉꯩꯗ ꯑꯗꯣꯝꯅ ꯃꯁꯤꯡꯁꯤꯡ ꯐꯣꯇꯣꯒ ꯆꯥꯡꯗꯝꯅꯩ꯫';
 
   @override
   String get how2 => 'ꯆꯤꯟꯖꯥꯛꯁꯤꯡꯅ ꯃꯃꯤꯡ ꯐꯪꯉꯤ';
@@ -4412,31 +4412,31 @@ class AppLocalizationsMni extends AppLocalizations {
   String get scanReadingPhoto => 'ꯐꯣꯇꯣ ꯄꯥꯔꯤ';
 
   @override
-  String get scanReadTable => 'ꯃꯁꯤꯒꯤ ꯃꯍꯨꯠꯇ ꯇꯦꯕꯜ ꯄꯥꯕꯤꯌꯨ';
+  String get scanReadTable => 'ꯃꯗꯨꯒꯤ ꯃꯍꯨꯠꯇ ꯇꯦꯕꯜ ꯄꯥꯕꯤꯌꯨ';
 
   @override
   String get scanNowTable => 'ꯍꯧꯖꯤꯛ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜ';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts ꯇ ꯕꯥꯔꯀꯣꯗ ꯑꯁꯤ ꯍꯧꯖꯤꯛꯁꯨ ꯌꯥꯎꯗ꯭ꯔꯤ꯫ ꯀꯦꯃꯦꯔꯥ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯕꯤꯌꯨ꯫ ꯃꯇꯨꯡꯗ ꯆꯤꯟꯖꯥꯛ ꯑꯁꯤ ꯅꯍꯥꯛꯀꯤ ꯂꯤꯁ꯭ꯠꯇ ꯂꯩꯒꯅꯤ, ꯑꯃꯨꯛ ꯍꯟꯅ ꯁꯤꯖꯤꯟꯅꯕ ꯌꯥꯒꯅꯤ꯫';
+      'Open Food Facts ꯇ ꯕꯥꯔꯀꯣꯗ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯂꯩꯇ꯭ꯔꯤ꯫ ꯀꯦꯃꯦꯔꯥ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯕꯤꯌꯨ, ꯑꯗꯨꯗꯤ ꯆꯤꯟꯖꯥꯛ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯑꯃꯨꯛ ꯍꯟꯅ ꯁꯤꯖꯤꯟꯅꯕ ꯌꯥꯒꯅꯤ꯫';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts ꯇ ꯄꯣꯠ ꯑꯁꯤ ꯌꯥꯎꯏ, ꯑꯗꯨꯕꯨ ꯃꯁꯤꯒꯤ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟꯒꯤ ꯃꯁꯤꯡꯁꯤꯡ ꯌꯥꯎꯗꯦ ꯅꯠꯇ꯭ꯔꯒ ꯂꯥꯜꯂꯤ꯫ ꯀꯦꯃꯦꯔꯥ ꯄꯦꯀꯦꯠꯀꯤ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯕꯤꯌꯨ꯫';
+      'Open Food Facts ꯇ ꯄ꯭ꯔꯣꯗꯛꯠ ꯑꯁꯤ ꯂꯩ, ꯑꯗꯨꯕꯨ ꯃꯁꯤꯒꯤ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟꯒꯤ ꯃꯁꯤꯡꯁꯤꯡ ꯌꯥꯎꯗꯦ ꯅꯠꯇ꯭ꯔꯒ ꯆꯨꯝꯗꯦ꯫ ꯀꯦꯃꯦꯔꯥ ꯄꯦꯀꯦꯠꯀꯤ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯕꯤꯌꯨ꯫';
 
   @override
   String get scanTableOffline =>
-      'ꯅꯠꯇ꯭ꯔꯒ ꯀꯦꯃꯦꯔꯥ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯌꯥꯎꯗꯅꯁꯨ ꯆꯠꯂꯤ꯫';
+      'ꯅꯠꯇ꯭ꯔꯒ ꯀꯦꯃꯦꯔꯥ ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯌꯥꯎꯗꯅꯁꯨ ꯁꯤꯖꯤꯟꯅꯕ ꯌꯥꯢ꯫';
 
   @override
   String get scanType => 'ꯃꯁꯤꯡꯁꯤꯡ ꯇꯥꯏꯞ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get scanUnclear => 'ꯇꯦꯕꯜ ꯄꯥꯕ ꯂꯨꯏ';
+  String get scanUnclear => 'ꯇꯦꯕꯜ ꯄꯥꯕ ꯂꯨꯢ';
 
   @override
-  String get scanUnclearTip => 'ꯐꯣꯟ ꯅꯛꯅ ꯑꯃꯁꯨꯡ ꯆꯨꯝꯅ ꯄꯥꯌꯕꯤꯌꯨ, ꯂꯥꯡꯕꯗꯒꯤ ꯂꯥꯞꯅ꯫';
+  String get scanUnclearTip => 'ꯐꯣꯟ ꯅꯛꯅ ꯑꯃꯁꯨꯡ ꯆꯨꯝꯅ ꯄꯥꯢꯕꯤꯌꯨ, ꯃꯉꯥꯜ ꯂꯥꯡꯕꯗꯒꯤ ꯂꯥꯞꯅ꯫';
 
   @override
   String scanMissing(String names) {
@@ -4470,14 +4470,14 @@ class AppLocalizationsMni extends AppLocalizations {
   String get scanAgain => 'ꯑꯃꯨꯛ ꯍꯟꯅ ꯁ꯭ꯀꯦꯟ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get scanTableOpen => 'ꯃꯁꯤꯡꯁꯤꯡ ꯌꯦꯡꯁꯤꯟꯅꯕ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ꯫';
+  String get scanTableOpen => 'ꯃꯁꯤꯡꯁꯤꯡ ꯌꯦꯡꯁꯤꯟꯅꯕ ꯅꯝꯕꯤꯌꯨ꯫';
 
   @override
   String get scanPrivacy =>
-      'ꯇꯦꯕꯜꯁꯤꯡ ꯐꯣꯟ ꯑꯁꯤꯗ ꯄꯥꯏ꯫ ꯕꯥꯔꯀꯣꯗꯀꯤ ꯃꯁꯤꯡ ꯈꯛꯇ Open Food Facts ꯇ ꯊꯥꯢ꯫ ꯃꯁꯤꯒꯤ ꯗꯦꯇꯥ ꯑꯁꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯅ ꯄꯤꯕꯅꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯂꯦꯕꯦꯜꯒ ꯆꯥꯡꯗꯝꯅꯗꯨꯅ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ꯫';
+      'ꯇꯦꯕꯜꯁꯤꯡ ꯐꯣꯟ ꯑꯁꯤꯗ ꯄꯥꯢ꯫ ꯕꯥꯔꯀꯣꯗꯀꯤ ꯃꯁꯤꯡ ꯈꯛꯇ Open Food Facts ꯇ ꯊꯥꯢ꯫ ꯃꯁꯤꯒꯤ ꯗꯦꯇꯥ ꯑꯁꯤ ꯚꯣꯂꯟꯇꯤꯌꯔꯁꯤꯡꯅ ꯄꯤꯕꯅꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯂꯦꯕꯦꯜꯒ ꯆꯥꯡꯗꯝꯅꯗꯨꯅ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ꯫';
 
   @override
-  String get scanRowNote => 'ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗꯒꯤ ꯐꯣꯔꯝ ꯑꯁꯤ ꯃꯦꯟꯁꯤꯟꯂꯤ';
+  String get scanRowNote => 'ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜꯗꯒꯤ ꯐꯣꯔꯝ ꯑꯁꯤ ꯃꯦꯟꯁꯤꯜꯂꯤ';
 
   @override
   String get labelPhoto => 'ꯅ꯭ꯌꯨꯇ꯭ꯔꯤꯁꯟ ꯇꯦꯕꯜ';
@@ -4503,14 +4503,15 @@ class AppLocalizationsMni extends AppLocalizations {
   String get labelCheck => 'ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ';
 
   @override
-  String get labelNotRead => 'ꯄꯥꯕ ꯉꯃꯗꯦ꯫ ꯇꯥꯏꯞ ꯇꯧꯕꯤꯌꯨ꯫';
+  String get labelNotRead => 'ꯄꯥꯕ ꯉꯝꯈꯤꯗꯦ꯫ ꯇꯥꯏꯞ ꯇꯧꯕꯤꯌꯨ꯫';
 
   @override
   String get hundredMl => '100 ml';
 
   @override
-  String get frontPhoto => 'ꯃꯃꯥꯡꯒꯤ ꯐꯣꯇꯣ';
+  String get frontPhoto => 'ꯄꯦꯀꯦꯠꯀꯤ ꯃꯃꯥꯡ ꯃꯥꯏꯀꯩꯒꯤ ꯐꯣꯇꯣ';
 
   @override
-  String get frontNoName => 'ꯃꯃꯤꯡ ꯄꯥꯕ ꯉꯃꯗꯦ꯫ ꯐꯣꯇꯣ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯆꯤꯟꯖꯥꯛ ꯑꯁꯤꯒꯤ ꯂꯥꯏꯅꯤ꯫';
+  String get frontNoName =>
+      'ꯃꯃꯤꯡ ꯄꯥꯕ ꯉꯝꯈꯤꯗꯦ꯫ ꯐꯣꯇꯣ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯆꯤꯟꯖꯥꯛ ꯑꯁꯤꯒꯤ ꯐꯣꯇꯣ ꯑꯣꯢꯔꯦ꯫';
 }

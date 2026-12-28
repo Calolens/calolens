@@ -2917,7 +2917,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'ପ୍ୟାକେଟର ପୁଷ୍ଟି ତାଲିକା ଫୋନରେ ହିଁ ପଢ଼ାଯାଏ। ସେଭ୍ କରିବା ପୂର୍ବରୁ ଆପଣ ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଫଟୋ ସହ ମିଳାନ୍ତି।';
+      'ପ୍ୟାକେଟର ପୁଷ୍ଟି ତାଲିକା ଫୋନରେ ହିଁ ପଢ଼ାଯାଏ। ସେଭ୍ କରିବା ପୂର୍ବରୁ ଆପଣ ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତି।';
 
   @override
   String get how2 => 'ଖାଦ୍ୟଗୁଡ଼ିକ ନାମ ପାଆନ୍ତି';
@@ -4420,31 +4420,32 @@ class AppLocalizationsOr extends AppLocalizations {
   String get scanReadingPhoto => 'ଫଟୋ ପଢ଼ାଯାଉଛି';
 
   @override
-  String get scanReadTable => 'ଏହା ବଦଳରେ ତାଲିକା ପଢ଼ନ୍ତୁ';
+  String get scanReadTable => 'ତା’ ବଦଳରେ ତାଲିକା ପଢ଼ନ୍ତୁ';
 
   @override
   String get scanNowTable => 'ଏବେ ପୁଷ୍ଟି ତାଲିକା';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts ରେ ଏହି ବାରକୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ। କ୍ୟାମେରାରେ ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ। ତା’ପରେ ଏହି ଖାଦ୍ୟ ଆପଣଙ୍କ ତାଲିକାରେ ରହିବ ଏବଂ ପୁଣି ବ୍ୟବହାର କରିପାରିବେ।';
+      'Open Food Facts ରେ ଏହି ବାରକୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ। କ୍ୟାମେରାରେ ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ। ତା’ପରେ ଏହା ଆପଣଙ୍କ ନିଜ ଖାଦ୍ୟ ଭାବେ ରହିବ, ଏବଂ ଆପଣ ଏହାକୁ ପୁଣି ବ୍ୟବହାର କରିପାରିବେ।';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts ରେ ଏହି ଜିନିଷ ଅଛି, କିନ୍ତୁ ଏହାର ପୁଷ୍ଟି ସଂଖ୍ୟା ନାହିଁ କିମ୍ବା ଭୁଲ୍ ଅଛି। କ୍ୟାମେରାରେ ପ୍ୟାକେଟର ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ।';
+      'Open Food Facts ରେ ଏହି ପ୍ରଡକ୍ଟ ଅଛି, କିନ୍ତୁ ଏହାର ପୁଷ୍ଟି ସଂଖ୍ୟାଗୁଡ଼ିକ ନାହିଁ କିମ୍ବା ଭୁଲ ଅଛି। କ୍ୟାମେରାରେ ପ୍ୟାକେଟର ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ।';
 
   @override
   String get scanTableOffline =>
       'କିମ୍ବା କ୍ୟାମେରାରେ ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ। ଏହା ଇଣ୍ଟରନେଟ୍ ବିନା ଚାଲେ।';
 
   @override
-  String get scanType => 'ସଂଖ୍ୟା ଲେଖନ୍ତୁ';
+  String get scanType => 'ପୁଷ୍ଟି ସଂଖ୍ୟା ଲେଖନ୍ତୁ';
 
   @override
   String get scanUnclear => 'ତାଲିକା ପଢ଼ିବା କଷ୍ଟକର';
 
   @override
-  String get scanUnclearTip => 'ଫୋନ୍ ପାଖରେ ଓ ସିଧା ଧରନ୍ତୁ, ଚମକ ଠାରୁ ଦୂରରେ।';
+  String get scanUnclearTip =>
+      'ଫୋନ୍ ପାଖରେ ଓ ସିଧା ଧରନ୍ତୁ, ଯେପରି ଆଲୁଅ ଚମକିବ ନାହିଁ।';
 
   @override
   String scanMissing(String names) {
@@ -4456,7 +4457,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'ଫଟୋରେ ପୂରା ତାଲିକା ରହିବା ଦରକାର, ଇଂରାଜୀରେ ଓ ସ୍ପଷ୍ଟ ଭାବେ।';
+      'ଫଟୋରେ ପୂରା ତାଲିକା ରହିବା ଦରକାର। ଲେଖା ଇଂରାଜୀରେ ଓ ସ୍ପଷ୍ଟ ହୋଇଥିବା ଦରକାର।';
 
   @override
   String scanReadWith(String provider) {
@@ -4494,15 +4495,15 @@ class AppLocalizationsOr extends AppLocalizations {
   String get labelPhotoOpen => 'ପୁଷ୍ଟି ତାଲିକାର ଫଟୋ, ଖୋଲନ୍ତୁ';
 
   @override
-  String get labelCompare => 'ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଫଟୋ ସହ ମିଳାନ୍ତୁ।';
+  String get labelCompare => 'ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତୁ।';
 
   @override
   String labelDoubts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ଫଟୋ ସହ ମିଳାନ୍ତୁ। $countଟି ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବା ଦରକାର।',
-      one: 'ଫଟୋ ସହ ମିଳାନ୍ତୁ। 1ଟି ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବା ଦରକାର।',
+      other: 'ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତୁ। $countଟି ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବା ଦରକାର।',
+      one: 'ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତୁ। 1ଟି ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବା ଦରକାର।',
     );
     return '$_temp0';
   }
@@ -4511,7 +4512,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get labelCheck => 'ଯାଞ୍ଚ କରନ୍ତୁ';
 
   @override
-  String get labelNotRead => 'ପଢ଼ି ହେଲା ନାହିଁ। ଲେଖନ୍ତୁ।';
+  String get labelNotRead => 'ପଢ଼ିହେଲା ନାହିଁ। ଲେଖନ୍ତୁ।';
 
   @override
   String get hundredMl => '100 ml';
@@ -4521,5 +4522,5 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get frontNoName =>
-      'ନାମ ପଢ଼ି ହେଲା ନାହିଁ। ଏହି ଫଟୋ ଏବେ ଏହି ଖାଦ୍ୟର ଚିତ୍ର।';
+      'ନାମ ପଢ଼ିହେଲା ନାହିଁ। କିନ୍ତୁ ଏହି ଫଟୋ ଏବେ ଖାଦ୍ୟର ଫଟୋ ଭାବେ ରହିବ।';
 }

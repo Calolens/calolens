@@ -2906,7 +2906,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'पैकेट दी पोशण सूची फोनै पर गै पढ़ी जंदी ऐ। सेव करने शा पैह्‌लें तुस नंबरें गी फोटो कन्नै मलांदे ओ।';
+      'पैकेट दी पोशण सूची फोनै पर गै पढ़ी जंदी ऐ। सेव करने कोला पैह्‌लें तुस नंबरें गी फोटो कन्नै मलाइयै दिखदे ओ।';
 
   @override
   String get how2 => 'चीजें गी नां मिलदे न';
@@ -4421,7 +4421,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get scanNotFound =>
-      'Open Food Facts च एह बारकोड अजें नेईं ऐ। कैमरा पोशण सूची पासै करो। फ्ही एह खाना तुंʼदी सूची च रौह्‌ग ते परतियै कम्म औग।';
+      'Open Food Facts च एह बारकोड अजें नेईं ऐ। कैमरा पोशण सूची पासै करो। फ्ही एह चीज तुंदियें चीजें च रौह्‌ग ते परतियै कम्म औग।';
 
   @override
   String get scanNoValues =>
@@ -4429,7 +4429,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get scanTableOffline =>
-      'जां कैमरा पोशण सूची पासै करो। एह इंटरनेट दे बगैर बी चलदा ऐ।';
+      'जां कैमरा पोशण सूची पासै करो। एह बिना इंटरनेट दे बी चलदा ऐ।';
 
   @override
   String get scanType => 'नंबर टाइप करो';
@@ -4438,7 +4438,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get scanUnclear => 'सूची पढ़नी औखी ऐ';
 
   @override
-  String get scanUnclearTip => 'फोन कोल ते सिद्धा रक्खो, चमक थमां बचाइयै।';
+  String get scanUnclearTip => 'फोन नेड़ै ते सिद्धा रक्खो, चमक थमां बचाइयै।';
 
   @override
   String scanMissing(String names) {
@@ -4463,7 +4463,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   }
 
   @override
-  String get scanTableRead => 'सूची पढ़ी लेती गेई';
+  String get scanTableRead => 'सूची पढ़ी लैती गेई';
 
   @override
   String get scanNumber => 'जां बारकोड टाइप करो';
@@ -4476,7 +4476,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get scanPrivacy =>
-      'सूचियां इस्सै फोनै पर पढ़ियां जंदियां न। सिर्फ बारकोड दा नंबर भेजेआ जंदा ऐ, Open Food Facts गी। इसदी जानकारी वालंटियर दिंदे न, इस करी इसी लेबल कन्नै मलाइयै जांचो।';
+      'सूचियां इस्सै फोनै पर पढ़ियां जंदियां न। सिर्फ बारकोड दा नंबर Open Food Facts गी भेजेआ जंदा ऐ। उसदी जानकारी वालंटियर दिंदे न, इस करी इसी लेबल कन्नै मलाइयै जांचो।';
 
   @override
   String get scanRowNote => 'पोशण सूची थमां एह फार्म भरदा ऐ';
@@ -4488,15 +4488,15 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get labelPhotoOpen => 'पोशण सूची दी फोटो, खोह्‌लो';
 
   @override
-  String get labelCompare => 'नंबरें गी फोटो कन्नै मलाओ।';
+  String get labelCompare => 'नंबरें गी फोटो कन्नै मलाइयै दिक्खो।';
 
   @override
   String labelDoubts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'फोटो कन्नै मलाओ। $count नंबर जांचने न।',
-      one: 'फोटो कन्नै मलाओ। 1 नंबर जांचना ऐ।',
+      other: 'फोटो कन्नै मलाइयै दिक्खो। $count नंबर जांचने न।',
+      one: 'फोटो कन्नै मलाइयै दिक्खो। 1 नंबर जांचना ऐ।',
     );
     return '$_temp0';
   }
@@ -4511,9 +4511,9 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get hundredMl => '100 ml';
 
   @override
-  String get frontPhoto => 'सामनै दी फोटो';
+  String get frontPhoto => 'पैकेट दे सामनै आह्‌ले पासे दी फोटो';
 
   @override
   String get frontNoName =>
-      'नांऽ पढ़ेआ नेईं जाई सकेआ। एह फोटो हून इस खाने दी तस्वीर ऐ।';
+      'नां पढ़ेआ नेईं जाई सकेआ। एह फोटो हून इस चीजा दी फोटो ऐ।';
 }

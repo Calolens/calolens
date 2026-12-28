@@ -2940,7 +2940,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'പാക്കറ്റിലെ പോഷക പട്ടിക വായിക്കുന്നത് ഫോണിൽ തന്നെയാണ്. സേവ് ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങൾ സംഖ്യകൾ ഫോട്ടോയുമായി ഒത്തുനോക്കുന്നു.';
+      'പാക്കറ്റിലെ പോഷക പട്ടിക വായിക്കുന്നത് ഫോണിൽ തന്നെയാണ്. സേവ് ചെയ്യുന്നതിന് മുൻപ് നിങ്ങൾ സംഖ്യകൾ ഫോട്ടോയുമായി ഒത്തുനോക്കും.';
 
   @override
   String get how2 => 'വിഭവങ്ങൾക്ക് പേര് കിട്ടുന്നു';
@@ -4462,24 +4462,25 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get scanNotFound =>
-      'Open Food Facts എന്നതിൽ ഈ ബാർകോഡ് ഇതുവരെ ഇല്ല. പോഷക പട്ടികയ്ക്ക് നേരെ പിടിക്കൂ. പിന്നെ ഈ ഭക്ഷണം നിങ്ങളുടെ ലിസ്റ്റിൽ ഉണ്ടാകും, വീണ്ടും ഉപയോഗിക്കാം.';
+      'Open Food Facts ഡാറ്റാബേസിൽ ഈ ബാർകോഡ് ഇതുവരെ ചേർത്തിട്ടില്ല. ക്യാമറ പോഷക പട്ടികയ്ക്ക് നേരെ പിടിക്കൂ. പിന്നീട് ഈ വിഭവം നിങ്ങളുടെ ലിസ്റ്റിൽ ഉണ്ടാകും, വീണ്ടും ഉപയോഗിക്കാം.';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts എന്നതിൽ ഈ ഉൽപ്പന്നം ഉണ്ട്, പക്ഷേ അതിന്റെ പോഷക വിവരങ്ങൾ ഇല്ല, അല്ലെങ്കിൽ തെറ്റാണ്. പാക്കറ്റിലെ പോഷക പട്ടികയ്ക്ക് നേരെ പിടിക്കൂ.';
+      'Open Food Facts ഡാറ്റാബേസിൽ ഈ ഉൽപന്നം ഉണ്ട്, പക്ഷേ അതിന്റെ പോഷക വിവരങ്ങൾ ഇല്ല, അല്ലെങ്കിൽ തെറ്റാണ്. ക്യാമറ പാക്കറ്റിലെ പോഷക പട്ടികയ്ക്ക് നേരെ പിടിക്കൂ.';
 
   @override
   String get scanTableOffline =>
-      'അല്ലെങ്കിൽ പോഷക പട്ടികയ്ക്ക് നേരെ പിടിക്കൂ. ഇത് ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.';
+      'അല്ലെങ്കിൽ ക്യാമറ പോഷക പട്ടികയ്ക്ക് നേരെ പിടിക്കൂ. ഇത് ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും.';
 
   @override
-  String get scanType => 'അളവുകൾ ടൈപ്പ് ചെയ്യുക';
+  String get scanType => 'സംഖ്യകൾ ടൈപ്പ് ചെയ്യുക';
 
   @override
   String get scanUnclear => 'പട്ടിക വായിക്കാൻ പ്രയാസമാണ്';
 
   @override
-  String get scanUnclearTip => 'ഫോൺ അടുത്ത്, നേരെ, തിളക്കം തട്ടാതെ പിടിക്കൂ.';
+  String get scanUnclearTip =>
+      'ഫോൺ അടുത്ത്, നേരെ പിടിക്കൂ. പാക്കറ്റിൽ വെളിച്ചം തട്ടി തിളങ്ങാതെ നോക്കൂ.';
 
   @override
   String scanMissing(String names) {
@@ -4491,7 +4492,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'പട്ടിക മുഴുവനും ഇംഗ്ലീഷിൽ, വ്യക്തമായി ഫോട്ടോയിൽ ഉണ്ടാകണം.';
+      'പട്ടിക മുഴുവനും ഫോട്ടോയിൽ വ്യക്തമായി കാണണം, അത് ഇംഗ്ലീഷിൽ ആയിരിക്കുകയും വേണം.';
 
   @override
   String scanReadWith(String provider) {
@@ -4520,7 +4521,7 @@ class AppLocalizationsMl extends AppLocalizations {
       'പട്ടികകൾ വായിക്കുന്നത് ഈ ഫോണിൽ തന്നെയാണ്. ബാർകോഡ് നമ്പർ മാത്രമാണ് അയയ്ക്കുന്നത്, Open Food Facts എന്നതിലേക്ക്. അവിടത്തെ വിവരങ്ങൾ സന്നദ്ധപ്രവർത്തകർ നൽകുന്നതാണ്, അതിനാൽ ലേബലുമായി ഒത്തുനോക്കൂ.';
 
   @override
-  String get scanRowNote => 'പോഷക പട്ടികയിൽ നിന്ന് ഈ ഫോം പൂരിപ്പിക്കുന്നു';
+  String get scanRowNote => 'പോഷക പട്ടികയിൽ നിന്ന് ഈ ഫോം പൂരിപ്പിക്കും';
 
   @override
   String get labelPhoto => 'പോഷക പട്ടിക';
@@ -4556,5 +4557,5 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get frontNoName =>
-      'പേര് വായിക്കാനായില്ല. ഈ ഫോട്ടോ ഇപ്പോൾ ഈ ഭക്ഷണത്തിന്റെ ചിത്രമാണ്.';
+      'പേര് വായിക്കാനായില്ല. ഈ ഫോട്ടോ ഇപ്പോൾ ഈ വിഭവത്തിന്റെ ചിത്രമാണ്.';
 }

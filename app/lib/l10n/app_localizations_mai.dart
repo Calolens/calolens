@@ -4408,7 +4408,7 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get scanNotFound =>
-      'Open Food Facts मे ई बारकोड एखन नहि अछि। कैमरा पोषण तालिका दिस करू। तखन ई खेनाइ अहाँक सूची मे रहत आ फेर काज आओत।';
+      'Open Food Facts मे ई बारकोड एखन धरि नहि अछि। कैमरा पोषण तालिका दिस करू। तखन ई खेनाइ अहाँक सूची मे रहत आ फेर काज आओत।';
 
   @override
   String get scanNoValues =>
@@ -4416,16 +4416,16 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get scanTableOffline =>
-      'वा कैमरा पोषण तालिका दिस करू। ई इंटरनेट बिना सेहो चलैत अछि।';
+      'वा कैमरा पोषण तालिका दिस करू। ई बिना इंटरनेट सेहो चलैत अछि।';
 
   @override
-  String get scanType => 'संख्या टाइप करू';
+  String get scanType => 'पोषणक संख्या टाइप करू';
 
   @override
   String get scanUnclear => 'तालिका पढ़ब कठिन अछि';
 
   @override
-  String get scanUnclearTip => 'फोन लग आ सोझ राखू, चमक सँ बचा कऽ।';
+  String get scanUnclearTip => 'फोन लग मे आ सोझ राखू, चमक सँ बचा कऽ।';
 
   @override
   String scanMissing(String names) {
@@ -4437,7 +4437,7 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'फोटो मे पूरा तालिका रहबाक चाही, अंग्रेजी मे आ साफ।';
+      'फोटो मे पूरा तालिका रहबाक चाही। लिखल बात अंग्रेजी मे आ साफ होएबाक चाही।';
 
   @override
   String scanReadWith(String provider) {
@@ -4459,7 +4459,7 @@ class AppLocalizationsMai extends AppLocalizations {
   String get scanAgain => 'फेर स्कैन करू';
 
   @override
-  String get scanTableOpen => 'संख्या जाँचबाक लेल टैप करू।';
+  String get scanTableOpen => 'संख्या जाँचबा लेल टैप करू।';
 
   @override
   String get scanPrivacy =>
@@ -4498,9 +4498,9 @@ class AppLocalizationsMai extends AppLocalizations {
   String get hundredMl => '100 ml';
 
   @override
-  String get frontPhoto => 'आगूक फोटो';
+  String get frontPhoto => 'आगूक भागक फोटो';
 
   @override
   String get frontNoName =>
-      'नाम पढ़ल नहि जा सकल। ई फोटो आब एहि खेनाइक चित्र अछि।';
+      'नाम पढ़ल नहि जा सकल। मुदा ई फोटो आब एहि खेनाइक फोटोक रूप मे रहत।';
 }

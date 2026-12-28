@@ -2917,7 +2917,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'ప్యాకెట్ మీద ఉన్న పోషకాల పట్టికను ఫోన్‌లోనే చదువుతాం. సేవ్ చేసే ముందు మీరు సంఖ్యలను ఫోటోతో సరిపోల్చుతారు.';
+      'ప్యాకెట్ మీద ఉన్న పోషకాల పట్టికను ఫోన్‌లోనే చదువుతాం. సేవ్ చేసే ముందు మీరు సంఖ్యలను ఫోటోతో పోల్చి చూస్తారు.';
 
   @override
   String get how2 => 'ఆహారాలకు పేర్లు వస్తాయి';
@@ -4419,13 +4419,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get scanPointTable => 'కెమెరాను పోషకాల పట్టిక వైపు చూపండి';
 
   @override
-  String get scanReading => 'పట్టిక చదువుతోంది, ఫోన్‌ను కదపకండి';
+  String get scanReading => 'పట్టికను చదువుతున్నాం, ఫోన్‌ను కదపకండి';
 
   @override
-  String get scanReadingPhoto => 'ఫోటో చదువుతోంది';
+  String get scanReadingPhoto => 'ఫోటోను చదువుతున్నాం';
 
   @override
-  String get scanReadTable => 'బదులుగా పట్టిక చదవండి';
+  String get scanReadTable => 'బదులుగా పట్టికను స్కాన్ చేయండి';
 
   @override
   String get scanNowTable => 'ఇప్పుడు పోషకాల పట్టిక';
@@ -4436,11 +4436,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get scanNoValues =>
-      'Open Food Facts లో ఈ ఉత్పత్తి ఉంది, కానీ దాని పోషక విలువలు లేవు లేదా తప్పుగా ఉన్నాయి. కెమెరాను ప్యాకెట్ మీద ఉన్న పోషకాల పట్టిక వైపు చూపండి.';
+      'Open Food Facts లో ఈ ప్రొడక్ట్ ఉంది, కానీ దాని పోషక విలువలు లేవు లేదా తప్పుగా ఉన్నాయి. కెమెరాను ప్యాకెట్ మీద ఉన్న పోషకాల పట్టిక వైపు చూపండి.';
 
   @override
   String get scanTableOffline =>
-      'లేదా కెమెరాను పోషకాల పట్టిక వైపు చూపండి. ఇది ఇంటర్నెట్ లేకుండా పనిచేస్తుంది.';
+      'లేదా కెమెరాను పోషకాల పట్టిక వైపు చూపండి. ఇది ఇంటర్నెట్ లేకపోయినా పని చేస్తుంది.';
 
   @override
   String get scanType => 'విలువలు టైప్ చేయండి';
@@ -4450,7 +4450,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get scanUnclearTip =>
-      'ఫోన్‌ను దగ్గరగా, నిటారుగా, మెరుపు పడకుండా పట్టుకోండి.';
+      'ఫోన్‌ను దగ్గరగా, తిన్నగా పట్టుకోండి. ప్యాకెట్ మీద వెలుగు మెరవకుండా చూడండి.';
 
   @override
   String scanMissing(String names) {
@@ -4462,7 +4462,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'ఫోటోలో మొత్తం పట్టిక ఇంగ్లీష్‌లో, స్పష్టంగా ఉండాలి.';
+      'పట్టిక మొత్తం ఫోటోలో స్పష్టంగా కనిపించాలి, ఇంగ్లీష్‌లో ఉండాలి.';
 
   @override
   String scanReadWith(String provider) {
@@ -4526,5 +4526,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get frontPhoto => 'ముందు వైపు ఫోటో';
 
   @override
-  String get frontNoName => 'పేరు చదవలేకపోయాం. ఈ ఫోటో ఇప్పుడు ఈ ఆహారం చిత్రం.';
+  String get frontNoName =>
+      'పేరు చదవలేకపోయాం. ఇప్పుడు ఈ ఆహారానికి ఈ ఫోటోనే చిత్రం.';
 }

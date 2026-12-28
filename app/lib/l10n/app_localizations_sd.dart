@@ -2907,7 +2907,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'पैकेट जी पोषण टेबल फ़ोन ते ई पढ़ी वञे थी। सेव करण खां अॻु तव्हां अंगनि खे फ़ोटो सां मिलायो था।';
+      'पैकेट जी पोषण टेबल फ़ोन ते ई पढ़ी वञे थी। सेव करण खां अॻु तव्हां अंगनि खे फ़ोटो सां मिलाए ॾिसो था।';
 
   @override
   String get how2 => 'खाधे खे नाला मिलनि था';
@@ -4411,7 +4411,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get scanPointTable => 'कैमरा पोषण टेबल ॾांहुं करियो';
 
   @override
-  String get scanReading => 'टेबल पढ़ी पेई वञे, फ़ोन न चोरियो';
+  String get scanReading => 'टेबल पढ़ी पेई वञे, फ़ोन न लोॾियो';
 
   @override
   String get scanReadingPhoto => 'फ़ोटो पढ़ियो पियो वञे';
@@ -4428,7 +4428,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get scanNoValues =>
-      'Open Food Facts में हीअ शइ आहे, पर उन जा पोषण जा अंग मौजूद न आहिनि या ग़लत आहिनि। कैमरा पैकेट जी पोषण टेबल ॾांहुं करियो।';
+      'Open Food Facts में हीउ प्रोडक्ट आहे, पर उन जा पोषण जा अंग मौजूद न आहिनि या ग़लत आहिनि। कैमरा पैकेट जी पोषण टेबल ॾांहुं करियो।';
 
   @override
   String get scanTableOffline =>
@@ -4438,7 +4438,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get scanType => 'अंग टाइप करियो';
 
   @override
-  String get scanUnclear => 'टेबल पढ़णु डुखियो आहे';
+  String get scanUnclear => 'टेबल पढ़णु ॾुखियो आहे';
 
   @override
   String get scanUnclearTip => 'फ़ोन वेझो ऐं सिधो रखो, चमक खां बचाए।';
@@ -4475,11 +4475,11 @@ class AppLocalizationsSd extends AppLocalizations {
   String get scanAgain => 'वरी स्कैन करियो';
 
   @override
-  String get scanTableOpen => 'अंग जाचण लाइ टैप करियो।';
+  String get scanTableOpen => 'अंग जांचण लाइ टैप करियो।';
 
   @override
   String get scanPrivacy =>
-      'टेबलूं हिन फ़ोन ते ई पढ़ियूं वञनि थियूं। सिर्फ़ बारकोड नंबर मोकिलियो वञे थो, Open Food Facts खे। उन जो डेटा स्वयंसेवकनि खां अचे थो, इनकरे लेबल सां मिलाए ॾिसो।';
+      'टेबलूं हिन फ़ोन ते ई पढ़ियूं वञनि थियूं। सिर्फ़ बारकोड नंबर Open Food Facts खे मोकिलियो वञे थो। उन जो डेटा स्वयंसेवकनि खां अचे थो, इनकरे लेबल सां मिलाए ॾिसो।';
 
   @override
   String get scanRowNote => 'पोषण टेबल मां हीउ फ़ॉर्म भरे थो';
@@ -4498,25 +4498,25 @@ class AppLocalizationsSd extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'फ़ोटो सां मिलाए ॾिसो। $count अंग जाचिणा आहिनि।',
-      one: 'फ़ोटो सां मिलाए ॾिसो। 1 अंगु जाचिणो आहे।',
+      other: 'फ़ोटो सां मिलाए ॾिसो। $count अंग जांचिणा आहिनि।',
+      one: 'फ़ोटो सां मिलाए ॾिसो। 1 अंगु जांचिणो आहे।',
     );
     return '$_temp0';
   }
 
   @override
-  String get labelCheck => 'जाचियो';
+  String get labelCheck => 'जांचियो';
 
   @override
-  String get labelNotRead => 'पढ़ी न सघियो। टाइप करियो।';
+  String get labelNotRead => 'पढ़िजी न सघियो। टाइप करियो।';
 
   @override
   String get hundredMl => '100 ml';
 
   @override
-  String get frontPhoto => 'साम्हूं वारो फ़ोटो';
+  String get frontPhoto => 'अॻिएं पासे जो फ़ोटो';
 
   @override
   String get frontNoName =>
-      'नालो पढ़ी न सघियो। हीउ फ़ोटो हाणे हिन खाधे जी तस्वीर आहे।';
+      'नालो पढ़िजी न सघियो। हाणे हिन खाधे जो फ़ोटो इहो ई आहे।';
 }

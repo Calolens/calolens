@@ -4405,22 +4405,22 @@ class AppLocalizationsAs extends AppLocalizations {
   String get scanReadingPhoto => 'ফটো পঢ়ি আছে';
 
   @override
-  String get scanReadTable => 'ইয়াৰ সলনি তালিকা পঢ়ক';
+  String get scanReadTable => 'তাৰ সলনি তালিকা পঢ়ক';
 
   @override
   String get scanNowTable => 'এতিয়া পুষ্টিৰ তালিকা';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts-ত এই বাৰক’ড এতিয়াও নাই। পুষ্টিৰ তালিকাৰ ফালে ধৰক। তেতিয়া এই খাদ্য আপোনাৰ তালিকাত থাকিব আৰু আকৌ ব্যৱহাৰ কৰিব পাৰিব।';
+      'Open Food Facts-ত এই বাৰক’ড এতিয়াও নাই। পুষ্টিৰ তালিকাৰ ফালে ধৰক। তেতিয়া এই খাদ্যটো আপোনাৰ নিজৰ খাদ্য হিচাপে থাকিব আৰু আকৌ ব্যৱহাৰ কৰিব পাৰিব।';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts-ত এই সামগ্ৰী আছে, কিন্তু ইয়াৰ পুষ্টিৰ মান নাই বা ভুল। পেকেটৰ পুষ্টিৰ তালিকাৰ ফালে ধৰক।';
+      'Open Food Facts-ত এই সামগ্ৰীটো আছে, কিন্তু ইয়াৰ পুষ্টিৰ মানবোৰ নাই বা ভুল। পেকেটৰ পুষ্টিৰ তালিকাৰ ফালে ধৰক।';
 
   @override
   String get scanTableOffline =>
-      'নাইবা পুষ্টিৰ তালিকাৰ ফালে ধৰক। ই ইণ্টাৰনেট নোহোৱাকৈ চলে।';
+      'নাইবা পুষ্টিৰ তালিকাৰ ফালে ধৰক। এইটো ইণ্টাৰনেট নোহোৱাকৈও চলে।';
 
   @override
   String get scanType => 'মানবোৰ লিখি দিয়ক';
@@ -4430,7 +4430,7 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get scanUnclearTip =>
-      'ফোনটো ওচৰত আৰু পোনকৈ ধৰক, চিকমিকনিৰ পৰা আঁতৰাই।';
+      'ফোনটো ওচৰত আৰু পোনকৈ ধৰক, যাতে পোহৰ জিলিকি নপৰে।';
 
   @override
   String scanMissing(String names) {
@@ -4442,16 +4442,16 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'ফটোত গোটেই তালিকাখন থাকিব লাগিব, ইংৰাজীত আৰু স্পষ্টকৈ।';
+      'ফটোত গোটেই তালিকাখন থাকিব লাগিব। লিখাবোৰ ইংৰাজীত আৰু স্পষ্ট হ’ব লাগিব।';
 
   @override
   String scanReadWith(String provider) {
-    return '$provider-ৰ হতুৱাই পঢ়াওক';
+    return '$provider সেৱাৰ হতুৱাই পঢ়াওক';
   }
 
   @override
   String scanAsking(String provider) {
-    return '$provider-এ তালিকা পঢ়ি আছে';
+    return '$provider সেৱাই তালিকা পঢ়ি আছে';
   }
 
   @override
@@ -4464,14 +4464,14 @@ class AppLocalizationsAs extends AppLocalizations {
   String get scanAgain => 'আকৌ স্কেন কৰক';
 
   @override
-  String get scanTableOpen => 'সংখ্যাবোৰ পৰীক্ষা কৰিবলৈ টেপ কৰক।';
+  String get scanTableOpen => 'সংখ্যাবোৰ পৰীক্ষা কৰিবলৈ টিপক।';
 
   @override
   String get scanPrivacy =>
       'তালিকা এই ফোনতে পঢ়া হয়। কেৱল বাৰক’ড নম্বৰটোহে পঠিওৱা হয়, Open Food Facts-লৈ। ইয়াৰ তথ্য স্বেচ্ছাসেৱকসকলে দিয়ে, সেয়ে লেবেলৰ লগত মিলাই চাওক।';
 
   @override
-  String get scanRowNote => 'পুষ্টিৰ তালিকাৰ পৰা এই ফৰ্ম ভৰায়';
+  String get scanRowNote => 'পুষ্টিৰ তালিকাৰ পৰা এই ফৰ্ম পূৰণ কৰে';
 
   @override
   String get labelPhoto => 'পুষ্টিৰ তালিকা';
@@ -4507,5 +4507,5 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get frontNoName =>
-      'নাম পঢ়িব পৰা নগ’ল। এই ফটোখন এতিয়া এই খাদ্যৰ ছবি।';
+      'নাম পঢ়িব পৰা নগ’ল। কিন্তু ফটোখন এতিয়া এই খাদ্যটোৰ ফটো হিচাপে থাকিব।';
 }

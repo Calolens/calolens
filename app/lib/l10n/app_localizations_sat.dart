@@ -2919,7 +2919,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'ᱯᱮᱠᱮᱴ ᱨᱮᱱᱟᱜ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱯᱟᱲᱦᱟᱣᱚᱜᱼᱟ᱾ ᱥᱮᱵᱽ ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱢ ᱮᱞ ᱠᱚ ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱮᱢ ᱛᱩᱞᱟᱹᱭᱟ᱾';
+      'ᱯᱮᱠᱮᱴ ᱨᱮᱱᱟᱜ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱯᱟᱲᱦᱟᱣᱚᱜᱼᱟ᱾ ᱥᱟᱧᱪᱟᱣ ᱢᱟᱲᱟᱝ ᱟᱢ ᱮᱞ ᱠᱚ ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱮᱢ ᱛᱩᱞᱟᱹᱭᱟ᱾';
 
   @override
   String get how2 => 'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ ᱧᱟᱢᱚᱜᱼᱟ';
@@ -4430,14 +4430,14 @@ class AppLocalizationsSat extends AppLocalizations {
   String get scanReadingPhoto => 'ᱯᱷᱚᱴᱚ ᱯᱟᱲᱦᱟᱣᱚᱜ ᱠᱟᱱᱟ';
 
   @override
-  String get scanReadTable => 'ᱚᱱᱟ ᱵᱚᱫᱚᱞ ᱛᱮ ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱢᱮ';
+  String get scanReadTable => 'ᱚᱱᱟ ᱵᱚᱫᱚᱞ ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱢᱮ';
 
   @override
   String get scanNowTable => 'ᱱᱤᱛᱚᱜ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts ᱨᱮ ᱱᱚᱣᱟ ᱵᱟᱨᱠᱳᱰ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱤᱱᱟᱹ ᱛᱟᱭᱚᱢ ᱱᱚᱣᱟ ᱡᱚᱢᱟᱜ ᱟᱢᱟᱜ ᱛᱟᱹᱞᱠᱟᱹ ᱨᱮ ᱛᱟᱦᱮᱱᱟ, ᱟᱨᱦᱚᱸ ᱵᱮᱵᱷᱟᱨ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
+      'Open Food Facts ᱨᱮ ᱱᱚᱣᱟ ᱵᱟᱨᱠᱳᱰ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱚᱱᱟ ᱛᱟᱭᱚᱢ ᱟᱢ ᱱᱚᱣᱟ ᱡᱚᱢᱟᱜ ᱟᱨᱦᱚᱸ ᱵᱮᱵᱷᱟᱨ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
 
   @override
   String get scanNoValues =>
@@ -4445,13 +4445,13 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get scanTableOffline =>
-      'ᱥᱮ ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱵᱮᱜᱚᱨ ᱦᱚᱸ ᱪᱟᱞᱟᱣᱚᱜᱼᱟ᱾';
+      'ᱥᱮ ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱵᱮᱜᱚᱨ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱛᱮ ᱦᱚᱸ ᱠᱟᱹᱢᱤᱭᱟ᱾';
 
   @override
   String get scanType => 'ᱮᱞ ᱠᱚ ᱴᱟᱭᱤᱯ ᱢᱮ';
 
   @override
-  String get scanUnclear => 'ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱟᱱᱟᱴ ᱜᱮᱭᱟ';
+  String get scanUnclear => 'ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱢᱩᱥᱠᱤᱞ ᱜᱮᱭᱟ';
 
   @override
   String get scanUnclearTip =>
@@ -4467,7 +4467,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'ᱯᱷᱚᱴᱚ ᱨᱮ ᱜᱚᱴᱟ ᱛᱟᱹᱞᱠᱟᱹ ᱛᱟᱦᱮᱱ ᱞᱟᱹᱠᱛᱤ, ᱤᱝᱞᱤᱥ ᱛᱮ ᱟᱨ ᱯᱷᱟᱨᱪᱟ᱾';
+      'ᱯᱷᱚᱴᱚ ᱨᱮ ᱜᱚᱴᱟ ᱛᱟᱹᱞᱠᱟᱹ ᱛᱟᱦᱮᱱ ᱞᱟᱹᱠᱛᱤ, ᱤᱝᱨᱟᱡᱤ ᱛᱮ ᱟᱨ ᱯᱷᱟᱨᱪᱟ᱾';
 
   @override
   String scanReadWith(String provider) {
@@ -4476,7 +4476,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String scanAsking(String provider) {
-    return '$provider ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱮᱫᱟ';
+    return '$provider ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱮᱫᱟᱭ';
   }
 
   @override
@@ -4489,7 +4489,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get scanAgain => 'ᱟᱨᱦᱚᱸ ᱥᱠᱮᱱ ᱢᱮ';
 
   @override
-  String get scanTableOpen => 'ᱮᱞ ᱠᱚ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ ᱴᱮᱯ ᱢᱮ᱾';
+  String get scanTableOpen => 'ᱮᱞ ᱠᱚ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾';
 
   @override
   String get scanPrivacy =>
@@ -4512,14 +4512,14 @@ class AppLocalizationsSat extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾ $count ᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ᱾',
-      one: 'ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾ 1 ᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ᱾',
+      other: 'ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾ $count ᱮᱞ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ᱾',
+      one: 'ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾ 1 ᱮᱞ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ᱾',
     );
     return '$_temp0';
   }
 
   @override
-  String get labelCheck => 'ᱵᱤᱰᱟᱹᱣ ᱢᱮ';
+  String get labelCheck => 'ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱢᱮ';
 
   @override
   String get labelNotRead => 'ᱵᱟᱝ ᱯᱟᱲᱦᱟᱣ ᱞᱮᱱᱟ᱾ ᱴᱟᱭᱤᱯ ᱢᱮ᱾';

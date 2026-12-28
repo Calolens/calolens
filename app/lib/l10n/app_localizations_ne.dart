@@ -2904,7 +2904,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'प्याकेटको पोषण तालिका फोनमै पढिन्छ। सेभ गर्नुअघि तपाईं अङ्कहरू फोटोसँग भिडाएर हेर्नुहुन्छ।';
+      'प्याकेटको पोषण तालिका फोनमै पढिन्छ। सेभ गर्नुअघि तपाईं संख्याहरू फोटोसँग भिडाएर हेर्नुहुन्छ।';
 
   @override
   String get how2 => 'खानेकुराले नाम पाउँछन्';
@@ -4412,7 +4412,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get scanNotFound =>
-      'Open Food Facts मा यो बारकोड अझै छैन। क्यामेरा पोषण तालिकातिर राख्नुहोस्। त्यसपछि यो खाना तपाईंको सूचीमा रहन्छ र फेरि प्रयोग गर्न सकिन्छ।';
+      'Open Food Facts मा यो बारकोड अझै छैन। क्यामेरा पोषण तालिकातिर राख्नुहोस्। त्यसपछि यो खानेकुरा तपाईंको सूचीमा रहन्छ र फेरि प्रयोग गर्न सकिन्छ।';
 
   @override
   String get scanNoValues =>
@@ -4423,14 +4423,14 @@ class AppLocalizationsNe extends AppLocalizations {
       'वा क्यामेरा पोषण तालिकातिर राख्नुहोस्। यो इन्टरनेटबिना पनि चल्छ।';
 
   @override
-  String get scanType => 'विवरण टाइप गर्नुहोस्';
+  String get scanType => 'पोषण विवरण टाइप गर्नुहोस्';
 
   @override
   String get scanUnclear => 'तालिका पढ्न गाह्रो भयो';
 
   @override
   String get scanUnclearTip =>
-      'फोन नजिक र सीधा राख्नुहोस्, टल्किने ठाउँबाट जोगाएर।';
+      'फोन नजिक र सीधा राख्नुहोस्, उज्यालो नटल्किने गरी।';
 
   @override
   String scanMissing(String names) {
@@ -4442,11 +4442,11 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'फोटोमा पूरै तालिका हुनुपर्छ, अङ्ग्रेजीमा र स्पष्ट।';
+      'फोटोमा पूरै तालिका आउनुपर्छ। लेखाइ अङ्ग्रेजीमा र स्पष्ट हुनुपर्छ।';
 
   @override
   String scanReadWith(String provider) {
-    return '$provider बाट पढाउनुहोस्';
+    return '$provider लाई पढ्न दिनुहोस्';
   }
 
   @override
@@ -4464,7 +4464,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get scanAgain => 'फेरि स्क्यान गर्नुहोस्';
 
   @override
-  String get scanTableOpen => 'अङ्क जाँच्न ट्याप गर्नुहोस्।';
+  String get scanTableOpen => 'संख्या जाँच्न ट्याप गर्नुहोस्।';
 
   @override
   String get scanPrivacy =>
@@ -4480,15 +4480,15 @@ class AppLocalizationsNe extends AppLocalizations {
   String get labelPhotoOpen => 'पोषण तालिकाको फोटो, खोल्नुहोस्';
 
   @override
-  String get labelCompare => 'अङ्कहरू फोटोसँग भिडाएर हेर्नुहोस्।';
+  String get labelCompare => 'संख्याहरू फोटोसँग भिडाएर हेर्नुहोस्।';
 
   @override
   String labelDoubts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'फोटोसँग भिडाउनुहोस्। $count अङ्क जाँच्नुपर्छ।',
-      one: 'फोटोसँग भिडाउनुहोस्। 1 अङ्क जाँच्नुपर्छ।',
+      other: 'फोटोसँग भिडाएर हेर्नुहोस्। $count वटा संख्या जाँच्नुपर्छ।',
+      one: 'फोटोसँग भिडाएर हेर्नुहोस्। 1 वटा संख्या जाँच्नुपर्छ।',
     );
     return '$_temp0';
   }
@@ -4506,5 +4506,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get frontPhoto => 'अगाडिको फोटो';
 
   @override
-  String get frontNoName => 'नाम पढ्न सकिएन। यो फोटो अब यस खानाको तस्बिर हो।';
+  String get frontNoName =>
+      'नाम पढ्न सकिएन। तर यो फोटो अब यस खानेकुराको फोटोका रूपमा रहन्छ।';
 }

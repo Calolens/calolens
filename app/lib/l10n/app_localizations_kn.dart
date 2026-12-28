@@ -2913,7 +2913,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get how1Scan =>
-      'ಪ್ಯಾಕೆಟ್ ಮೇಲಿನ ಪೋಷಕಾಂಶ ಪಟ್ಟಿಯನ್ನು ಫೋನ್‌ನಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ. ಸೇವ್ ಮಾಡುವ ಮೊದಲು ನೀವು ಸಂಖ್ಯೆಗಳನ್ನು ಫೋಟೋ ಜೊತೆ ಹೋಲಿಸುತ್ತೀರಿ.';
+      'ಪ್ಯಾಕೆಟ್ ಮೇಲಿನ ಪೋಷಕಾಂಶ ಪಟ್ಟಿಯನ್ನು ಫೋನ್‌ನಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ. ಉಳಿಸುವ ಮೊದಲು ನೀವು ಸಂಖ್ಯೆಗಳನ್ನು ಫೋಟೋ ಜೊತೆ ಹೋಲಿಸುತ್ತೀರಿ.';
 
   @override
   String get how2 => 'ಆಹಾರಗಳಿಗೆ ಹೆಸರು ಸಿಗುತ್ತದೆ';
@@ -4415,7 +4415,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get scanPoint => 'ಬಾರ್‌ಕೋಡ್ ಅಥವಾ ಪೋಷಕಾಂಶ ಪಟ್ಟಿ';
 
   @override
-  String get scanPointTable => 'ಪೋಷಕಾಂಶ ಪಟ್ಟಿ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ';
+  String get scanPointTable => 'ಪೋಷಕಾಂಶ ಪಟ್ಟಿಯ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ';
 
   @override
   String get scanReading => 'ಪಟ್ಟಿ ಓದಲಾಗುತ್ತಿದೆ, ಫೋನ್ ಅಲುಗಾಡಿಸಬೇಡಿ';
@@ -4424,22 +4424,22 @@ class AppLocalizationsKn extends AppLocalizations {
   String get scanReadingPhoto => 'ಫೋಟೋ ಓದಲಾಗುತ್ತಿದೆ';
 
   @override
-  String get scanReadTable => 'ಬದಲಿಗೆ ಪಟ್ಟಿಯನ್ನು ಓದಿ';
+  String get scanReadTable => 'ಬದಲಿಗೆ ಪಟ್ಟಿಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ';
 
   @override
   String get scanNowTable => 'ಈಗ ಪೋಷಕಾಂಶ ಪಟ್ಟಿ';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts ನಲ್ಲಿ ಈ ಬಾರ್‌ಕೋಡ್ ಇನ್ನೂ ಇಲ್ಲ. ಪೋಷಕಾಂಶ ಪಟ್ಟಿ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ. ನಂತರ ಈ ಆಹಾರ ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿ ಇರುತ್ತದೆ, ಮತ್ತೆ ಬಳಸಬಹುದು.';
+      'Open Food Facts ನಲ್ಲಿ ಈ ಬಾರ್‌ಕೋಡ್ ಇನ್ನೂ ಇಲ್ಲ. ಕ್ಯಾಮೆರಾವನ್ನು ಪೋಷಕಾಂಶ ಪಟ್ಟಿಯ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ. ನಂತರ ಈ ಆಹಾರ ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿ ಇರುತ್ತದೆ, ಮತ್ತೆ ಬಳಸಬಹುದು.';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts ನಲ್ಲಿ ಈ ಉತ್ಪನ್ನ ಇದೆ, ಆದರೆ ಅದರ ಪೋಷಕಾಂಶ ಮೌಲ್ಯಗಳು ಇಲ್ಲ ಅಥವಾ ತಪ್ಪಾಗಿವೆ. ಪ್ಯಾಕೆಟ್ ಮೇಲಿನ ಪೋಷಕಾಂಶ ಪಟ್ಟಿ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ.';
+      'Open Food Facts ನಲ್ಲಿ ಈ ಉತ್ಪನ್ನ ಇದೆ, ಆದರೆ ಅದರ ಪೋಷಕಾಂಶ ಮೌಲ್ಯಗಳು ಇಲ್ಲ ಅಥವಾ ತಪ್ಪಾಗಿವೆ. ಕ್ಯಾಮೆರಾವನ್ನು ಪ್ಯಾಕೆಟ್ ಮೇಲಿನ ಪೋಷಕಾಂಶ ಪಟ್ಟಿಯ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ.';
 
   @override
   String get scanTableOffline =>
-      'ಅಥವಾ ಪೋಷಕಾಂಶ ಪಟ್ಟಿ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ. ಇದು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.';
+      'ಅಥವಾ ಕ್ಯಾಮೆರಾವನ್ನು ಪೋಷಕಾಂಶ ಪಟ್ಟಿಯ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ. ಇದು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.';
 
   @override
   String get scanType => 'ಮೌಲ್ಯಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ';
@@ -4449,7 +4449,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get scanUnclearTip =>
-      'ಫೋನ್ ಅನ್ನು ಹತ್ತಿರ, ನೇರವಾಗಿ, ಹೊಳಪು ಬೀಳದಂತೆ ಹಿಡಿಯಿರಿ.';
+      'ಫೋನ್ ಅನ್ನು ಹತ್ತಿರ, ನೇರವಾಗಿ ಹಿಡಿಯಿರಿ. ಪ್ಯಾಕೆಟ್ ಮೇಲೆ ಬೆಳಕು ಹೊಳೆಯದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.';
 
   @override
   String scanMissing(String names) {
@@ -4461,7 +4461,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'ಫೋಟೋದಲ್ಲಿ ಇಡೀ ಪಟ್ಟಿ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ, ಸ್ಪಷ್ಟವಾಗಿ ಇರಬೇಕು.';
+      'ಇಡೀ ಪಟ್ಟಿ ಫೋಟೋದಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಬೇಕು, ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಇರಬೇಕು.';
 
   @override
   String scanReadWith(String provider) {
@@ -4474,7 +4474,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get scanTableRead => 'ಪಟ್ಟಿ ಓದಲಾಯಿತು';
+  String get scanTableRead => 'ಪಟ್ಟಿಯನ್ನು ಓದಲಾಗಿದೆ';
 
   @override
   String get scanNumber => 'ಅಥವಾ ಬಾರ್‌ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ';
@@ -4516,7 +4516,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get labelCheck => 'ಪರಿಶೀಲಿಸಿ';
 
   @override
-  String get labelNotRead => 'ಓದಲಾಗಲಿಲ್ಲ. ಟೈಪ್ ಮಾಡಿ.';
+  String get labelNotRead => 'ಓದಲು ಆಗಲಿಲ್ಲ. ಟೈಪ್ ಮಾಡಿ.';
 
   @override
   String get hundredMl => '100 ml';
@@ -4526,5 +4526,5 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get frontNoName =>
-      'ಹೆಸರನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಈ ಫೋಟೋ ಈಗ ಈ ಆಹಾರದ ಚಿತ್ರವಾಗಿದೆ.';
+      'ಹೆಸರನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ. ಈ ಫೋಟೋ ಈಗ ಈ ಆಹಾರದ ಚಿತ್ರವಾಗಿದೆ.';
 }

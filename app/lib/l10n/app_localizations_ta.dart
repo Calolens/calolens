@@ -4470,22 +4470,22 @@ class AppLocalizationsTa extends AppLocalizations {
   String get scanReadingPhoto => 'போட்டோ படிக்கப்படுகிறது';
 
   @override
-  String get scanReadTable => 'பதிலாக அட்டவணையைப் படி';
+  String get scanReadTable => 'அதற்குப் பதிலாக அட்டவணையைப் படி';
 
   @override
   String get scanNowTable => 'இப்போது ஊட்டச்சத்து அட்டவணை';
 
   @override
   String get scanNotFound =>
-      'Open Food Facts தளத்தில் இந்தப் பார்கோடு இன்னும் இல்லை. ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள். பிறகு இந்த உணவு உங்கள் பட்டியலில் இருக்கும், மீண்டும் பயன்படுத்தலாம்.';
+      'Open Food Facts தளத்தில் இந்தப் பார்கோடு இன்னும் இல்லை. போனை ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள். பிறகு இந்த உணவு உங்கள் பட்டியலில் இருக்கும், மீண்டும் பயன்படுத்தலாம்.';
 
   @override
   String get scanNoValues =>
-      'Open Food Facts தளத்தில் இந்தப் பொருள் உள்ளது, ஆனால் அதன் ஊட்டச்சத்து மதிப்புகள் இல்லை அல்லது தவறாக உள்ளன. பாக்கெட்டில் உள்ள ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள்.';
+      'Open Food Facts தளத்தில் இந்தப் பொருள் உள்ளது, ஆனால் அதன் ஊட்டச்சத்து மதிப்புகள் இல்லை அல்லது தவறாக உள்ளன. போனைப் பாக்கெட்டில் உள்ள ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள்.';
 
   @override
   String get scanTableOffline =>
-      'அல்லது ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள். இது இன்டர்நெட் இல்லாமலும் இயங்கும்.';
+      'அல்லது போனை ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள். இது இணையம் இல்லாமலும் வேலை செய்யும்.';
 
   @override
   String get scanType => 'மதிப்புகளை டைப் செய்';
@@ -4495,7 +4495,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get scanUnclearTip =>
-      'போனை அருகில், நேராக, பளபளப்பு படாமல் பிடியுங்கள்.';
+      'போனை அருகில், நேராகப் பிடியுங்கள். பாக்கெட் பளபளக்காமல் பார்த்துக்கொள்ளுங்கள்.';
 
   @override
   String scanMissing(String names) {
@@ -4507,7 +4507,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get scanNoTableTip =>
-      'முழு அட்டவணையும் ஆங்கிலத்தில், தெளிவாகப் போட்டோவில் இருக்க வேண்டும்.';
+      'அட்டவணை முழுவதும் போட்டோவில் தெளிவாகத் தெரிய வேண்டும், ஆங்கிலத்திலும் இருக்க வேண்டும்.';
 
   @override
   String scanReadWith(String provider) {
@@ -4543,7 +4543,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get labelPhoto => 'ஊட்டச்சத்து அட்டவணை';
 
   @override
-  String get labelPhotoOpen => 'ஊட்டச்சத்து அட்டவணையின் போட்டோ, திற';
+  String get labelPhotoOpen => 'ஊட்டச்சத்து அட்டவணையின் போட்டோ, அதைத் திற';
 
   @override
   String get labelCompare => 'எண்களைப் போட்டோவுடன் ஒப்பிடுங்கள்.';
