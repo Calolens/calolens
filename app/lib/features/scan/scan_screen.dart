@@ -17,6 +17,7 @@ import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
+import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
@@ -261,7 +262,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   }) async {
     final table = _best?.table ?? _photo;
     final picture = table == null ? null : await pictureOf(table);
-    if (!mounted || leftPage(this)) return;
+    if (!mounted) return;
+    setState(() => _work = null);
+    if (leftPage(this)) return;
     Feel.found();
     await _open(
       _seed(label: reading, tablePhoto: picture, name: name, brand: brand),
@@ -438,7 +441,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
         requestFullMetadata: false,
       );
       if (file == null) return;
-      bytes = await file.readAsBytes();
+      bytes = await takePhoto(file);
     } on Object {
       return _tell(_Trouble.gallery);
     }
@@ -482,9 +485,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     _looks.clear();
     if (look != null && look.reading.values.length > 1) _looks.add(look);
     if (look?.reading.isTable ?? false) {
-      await _tableRead(look!.reading);
-      if (mounted) setState(() => _work = null);
-      return;
+      return _tableRead(look!.reading);
     }
     // Only a barcode was on it, and its card says what comes next.
     if (_looks.isEmpty && _problem != null) {
@@ -528,7 +529,6 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       if (_looks.isNotEmpty) reading = reading.against(_together());
       if (_looks.isEmpty) _photo ??= photo;
       await _tableRead(reading, name: label.product, brand: label.brand);
-      if (mounted) setState(() => _work = null);
     } on Object catch (e) {
       if (!mounted) return;
       Feel.stop();

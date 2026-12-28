@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -14,6 +16,15 @@ Future<void> clearTemporaryFiles({Duration? olderThan}) async {
     await clearFolder(await getTemporaryDirectory(), olderThan: olderThan);
   } on Exception {
     // The next start tries again.
+  }
+}
+
+/// Reads a photo that was just picked and deletes the copies of the picker.
+Future<Uint8List> takePhoto(XFile picked) async {
+  try {
+    return await picked.readAsBytes();
+  } finally {
+    await clearTemporaryFiles();
   }
 }
 

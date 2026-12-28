@@ -514,6 +514,7 @@ void main() {
       await app.settle();
       await t.tap(find.text('Save food'));
       await until(t, find.byType(BottomSheet));
+      expect(find.text('Reading the photo'), findsNothing);
       expect((await own(t)).single.id, labelFoodId(_code));
       await app.stop();
     });

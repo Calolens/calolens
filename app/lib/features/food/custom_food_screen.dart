@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
+import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/whole_words.dart';
@@ -377,7 +378,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         requestFullMetadata: false,
       );
       if (file == null) return;
-      bytes = await file.readAsBytes();
+      bytes = await takePhoto(file);
     } on Object catch (e) {
       return tell(
         e is PlatformException && e.code == 'camera_access_denied'

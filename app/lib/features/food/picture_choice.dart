@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/signs.dart';
+import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
@@ -108,7 +109,7 @@ class PictureField extends ConsumerWidget {
         requestFullMetadata: false,
       );
       if (file == null) return;
-      final photo = await prepareFoodPhoto(await file.readAsBytes());
+      final photo = await prepareFoodPhoto(await takePhoto(file));
       photo == null
           ? tell(l.photoUnreadable)
           : onChoice(PictureChoice(photo: photo));
