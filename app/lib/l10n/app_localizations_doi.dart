@@ -270,9 +270,6 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get logSearch => 'तुप्पो';
 
   @override
-  String get logBarcode => 'बारकोड';
-
-  @override
   String added(String food) {
     return '$food गी जोड़ी दित्ता';
   }
@@ -551,25 +548,11 @@ class AppLocalizationsDoi extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'बारकोड स्कैन करो';
-
-  @override
-  String get barcodeNumber => 'जां नंबर टाइप करो';
-
-  @override
   String get lookUp => 'तुप्पो';
 
   @override
   String get barcodeInvalid =>
       'खाने दी चीजा दे बारकोड च 8 थमां 14 अंक होंदे न।';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts च एह अजें नेईं ऐ। इसदे लेबल थमां नंबर भरो, फ्ही एह तुंदी चीज ऐ ते तुस इसी परतियै बरती सकदे ओ।';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts च एह चीज है, पर इसदे पोशण दे नंबर जां ते है नेईं जां गलत न।';
 
   @override
   String get barcodeOffline =>
@@ -582,13 +565,6 @@ class AppLocalizationsDoi extends AppLocalizations {
   @override
   String get barcodeOff =>
       'एह चीज तुंदे फोनै पर सेव नेईं ऐ। इसी तुप्पने पर सिर्फ बारकोड दा नंबर Open Food Facts गी भेजेआ जंदा ऐ।';
-
-  @override
-  String get barcodePrivacy =>
-      'सिर्फ बारकोड दा नंबर भेजेआ जंदा ऐ, Open Food Facts गी। इसदी जानकारी वालंटियर दिंदे न, इस करी इसी लेबल कन्नै मलाइयै जांचो।';
-
-  @override
-  String get addFromLabel => 'लेबल थमां जोड़ो';
 
   @override
   String lastDays(int count) {
@@ -1107,6 +1083,10 @@ class AppLocalizationsDoi extends AppLocalizations {
       'फटाफट पन्छान इस फोनै पर नेईं चली। इसदी बजाए खाने दी चीज तुप्पो।';
 
   @override
+  String get textSource =>
+      'पोशण सूचियां PaddlePaddle दे PP-OCRv6 कन्नै पढ़ियां जंदियां न, Apache 2.0 लाइसेंस दे तैह्‌त। CaloLens ने इसी फोनें आस्तै बदलेआ ऐ।';
+
+  @override
   String get quickMatchSource =>
       'फोटो दे सुझाव Google दे SigLIP 2 थमां औंदे न, जिसी litert-community ने फोनें आस्तै बदलेआ ऐ, Apache 2.0 लाइसेंस दे तैह्‌त।';
 
@@ -1419,9 +1399,6 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get cameraClosed => 'कैमरा नेईं खुल्लेआ';
 
   @override
-  String get pointAtBarcode => 'कैमरा बारकोड पासै करो';
-
-  @override
   String get lookingUp => 'तुप्पा दे आं';
 
   @override
@@ -1445,12 +1422,6 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 थमां 14 अंक';
-
-  @override
-  String get barcodeNotFoundTitle => 'नेईं लब्भा';
-
-  @override
-  String get barcodeNoValues => 'पोशण दे नंबर नेईं न';
 
   @override
   String get barcodeOffTitle => 'आनलाइन तुप्पना बंद ऐ';
@@ -2490,10 +2461,6 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get mealChanged => 'खाना बदली दित्ता';
 
   @override
-  String get barcodeStays =>
-      'इस्सै फोनै पर तुप्पेआ जंदा ऐ। किश बी भेजेआ नेईं जंदा।';
-
-  @override
   String get micLeftTitle => 'रिकार्डिंग रुकी गेई';
 
   @override
@@ -2936,6 +2903,10 @@ class AppLocalizationsDoi extends AppLocalizations {
   @override
   String get how1Other =>
       'तुप्पने, बारकोड ते हाल दियें चीजें आस्तै AI दी कोई लोड़ नेईं।';
+
+  @override
+  String get how1Scan =>
+      'पैकेट दी पोशण सूची फोनै पर गै पढ़ी जंदी ऐ। सेव करने कोला पैह्‌लें तुस नंबरें गी फोटो कन्नै मलाइयै दिखदे ओ।';
 
   @override
   String get how2 => 'चीजें गी नां मिलदे न';
@@ -4423,4 +4394,126 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get tipsInEnglish => 'सुझाऽ अजें सिर्फ अंगरेजी ते हिंदी च न।';
+
+  @override
+  String get logScan => 'स्कैन';
+
+  @override
+  String get scanTitle => 'पैकेट स्कैन करो';
+
+  @override
+  String get scanPoint => 'बारकोड जां पोशण सूची';
+
+  @override
+  String get scanPointTable => 'कैमरा पोशण सूची पासै करो';
+
+  @override
+  String get scanReading => 'सूची पढ़ी जा करदी ऐ, फोन नेईं ल्हाओ';
+
+  @override
+  String get scanReadingPhoto => 'फोटो पढ़ी जा करदी ऐ';
+
+  @override
+  String get scanReadTable => 'इसदे बदलै सूची पढ़ो';
+
+  @override
+  String get scanNowTable => 'हून पोशण सूची';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts च एह बारकोड अजें नेईं ऐ। कैमरा पोशण सूची पासै करो। फ्ही एह चीज तुंदियें चीजें च रौह्‌ग ते परतियै कम्म औग।';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts च एह चीज ऐ, पर इसदे पोशण दे नंबर हैन नेईं जां गलत न। कैमरा पैकेट दी पोशण सूची पासै करो।';
+
+  @override
+  String get scanTableOffline =>
+      'जां कैमरा पोशण सूची पासै करो। एह बिना इंटरनेट दे बी चलदा ऐ।';
+
+  @override
+  String get scanType => 'नंबर टाइप करो';
+
+  @override
+  String get scanUnclear => 'सूची पढ़नी औखी ऐ';
+
+  @override
+  String get scanUnclearTip => 'फोन नेड़ै ते सिद्धा रक्खो, चमक थमां बचाइयै।';
+
+  @override
+  String scanMissing(String names) {
+    return 'नेईं लब्भा: $names।';
+  }
+
+  @override
+  String get scanNoTable => 'पोशण सूची नेईं लब्भी';
+
+  @override
+  String get scanNoTableTip =>
+      'फोटो च पूरी सूची होनी चाहिदी, अंगरेजी च ते साफ।';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider थमां पढ़ाओ';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider सूची पढ़ा करदा ऐ';
+  }
+
+  @override
+  String get scanTableRead => 'सूची पढ़ी लैती गेई';
+
+  @override
+  String get scanNumber => 'जां बारकोड टाइप करो';
+
+  @override
+  String get scanAgain => 'परतियै स्कैन करो';
+
+  @override
+  String get scanTableOpen => 'नंबर जांचने आस्तै टैप करो।';
+
+  @override
+  String get scanPrivacy =>
+      'सूचियां इस्सै फोनै पर पढ़ियां जंदियां न। सिर्फ बारकोड दा नंबर Open Food Facts गी भेजेआ जंदा ऐ। उसदी जानकारी वालंटियर दिंदे न, इस करी इसी लेबल कन्नै मलाइयै जांचो।';
+
+  @override
+  String get scanRowNote => 'पोशण सूची थमां एह फार्म भरदा ऐ';
+
+  @override
+  String get labelPhoto => 'पोशण सूची';
+
+  @override
+  String get labelPhotoOpen => 'पोशण सूची दी फोटो, खोह्‌लो';
+
+  @override
+  String get labelCompare => 'नंबरें गी फोटो कन्नै मलाइयै दिक्खो।';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'फोटो कन्नै मलाइयै दिक्खो। $count नंबर जांचने न।',
+      one: 'फोटो कन्नै मलाइयै दिक्खो। 1 नंबर जांचना ऐ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'जांचो';
+
+  @override
+  String get labelNotRead => 'पढ़ेआ नेईं गेआ। टाइप करो।';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'पैकेट दे सामनै आह्‌ले पासे दी फोटो';
+
+  @override
+  String get frontNoName =>
+      'नां पढ़ेआ नेईं जाई सकेआ। एह फोटो हून इस चीजा दी फोटो ऐ।';
 }

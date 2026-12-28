@@ -64,7 +64,7 @@ v0.1.0 and v0.2.0 were signed with temporary keys that were not kept. Moving fro
 - Fresh install, "Continue offline", search, log a meal, restart: the meal is still there.
 - Text, photo and voice with a real key, then the same without internet.
 - Aeroplane mode: search and Quick match still work.
-- Barcode: a product, the same product again without internet, and an unknown code.
+- Scan: a product by its barcode, the same product again without internet, an unknown code and then its nutrition table, a table in aeroplane mode, and a table from the gallery.
 - Backup, uninstall, install, restore.
 - On a real phone: camera, microphone, read aloud, large text and TalkBack.
 

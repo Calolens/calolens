@@ -245,7 +245,27 @@ Cotton Pink card with a warning sign level with the first line, one sentence tha
 
 **Role:** The two ways that watch or listen
 
-A photo and a barcode are framed by four thin carbon corners on a white card with 17.5px corners. Over live video the carbon lines have a white outer edge, so that they show on a dark package too. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+A photo and a packet are framed by four thin carbon corners on a white card with 17.5px corners. Over live video the carbon lines have a white outer edge, so that they show on a dark package too. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+
+### Scan
+
+**Role:** Getting a packaged food into the diary or the food database. One camera for the barcode and for the nutrition table
+
+- **One camera.** The page finds out by itself what it sees, and nobody chooses first. A white tag at the bottom of the video says what it looks for or does: "Barcode or nutrition table", "Reading the table", "Looking it up". Below the camera stand two quiet ways: a photo from the gallery as a ghost pill, and the field for a barcode
+- **The barcode wins.** A product that is found opens its amount at once. Below it a ghost pill offers to read the table instead
+- **Not found is not the end.** The card is blue, not pink, because nothing failed: it says "Now the nutrition table", and the camera stays open above it at its full height. The same when the values are missing, there is no internet, or looking up is off. Those keep their own best step
+- **Hard to read.** A Problem Card after a few seconds of trying, never a silent wait. It names what is missing. Steps: try again, type it, and, when a provider for photos is set up, "Read with" its name. The photo goes to a provider only after that tap, and the line below the steps says so
+- **A table that was read and left** does not open again by itself. A row says that it is there
+
+### Checking a Table
+
+**Role:** Comparing what was read with the packet, before it is saved. The New Food form, already filled in
+
+- **The photo of the table** stands on top, as wide as the page and at most 260px high, on Bone with 17.5px corners and a 1px border. A tap opens it large, where two fingers zoom. It is thrown away afterwards
+- **The numbers come first,** the name and the picture after them, because they are compared with the photo
+- **The doubt mark.** A number that may be wrong has a Sticker Yellow field, a warning sign and the words "Check" below it. One that was not found is empty and says "Not read. Type it." Typing takes the mark away. A line above the numbers says how many there are. Without any, it still asks for one look
+- **Front of the packet.** A round camera button beside the name. Its photo becomes the picture of the food, and its largest words the name, when none is there yet
+- **One tap saves.** The black pill is always on, also with marks. Saving never happens by itself
 
 ### Start
 
@@ -294,7 +314,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Search on top,** as on the search page, and below it one line of chips that scrolls sideways: Filter, All, Yours, Edited, Favourites, Hidden. A chosen filter turns the first chip carbon and says how many are on
 - **Filter sheet.** Kind of food, source and order, as chips. The black pill at the end says how many foods remain, before the sheet closes
 - **Rows.** Picture, name, then the kcal of 100 g and the three macros in small text. When two foods have the same name, their source stands below. Rows are drawn as they come into view. The number of foods stands above the first row
-- **New food.** A round plus at the end of the title bar
+- **New food.** A round plus at the end of the title bar. Its form starts with the row "Scan a packet", which fills it in and logs nothing
 
 ### Packaged Foods Online
 
@@ -510,7 +530,7 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | `add`, `takeOut` | A food goes into the meal, or out before it is saved | A click; a low tick |
 | `armed` | A swipe has gone far enough to delete | A firm click |
 | `listen`, `heard` | The microphone starts; it stops | Low then high; high then low |
-| `found` | The foods of a photo or of speech, a barcode | Two quick high ticks |
+| `found` | The foods of a photo or of speech, a barcode, a nutrition table | Two quick high ticks |
 | `success` | Something is saved | Low, then a full click |
 | `gone`, `back` | Deleted; undone | A slide down; a slide up |
 | `stop` | Something failed, or a field needs attention | A click and a low knock |
@@ -531,7 +551,7 @@ A page has one message. It opens with the eyebrow, the display number or headlin
 The look is loud, the behaviour is calm.
 
 - **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
-- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and barcode are two taps away. Never ask for something the app can work out, such as the meal of the day
+- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Never ask for something the app can work out, such as the meal of the day
 - **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet

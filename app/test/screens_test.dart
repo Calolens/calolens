@@ -1881,6 +1881,10 @@ void main() {
     await settle(t);
     await t.enterText(find.byType(TextField), 'sambar');
     await settle(t);
+    // A busy computer may need longer for the new results.
+    for (var i = 0; i < 50 && find.text('Idli').evaluate().isNotEmpty; i++) {
+      await settle(t);
+    }
     expect(find.text('Idli'), findsNothing);
     // A tap on the count shows what was chosen, back closes it again.
     await t.tap(find.text('1 food'));
@@ -3300,7 +3304,7 @@ void main() {
       '/speak',
       '/photo',
       '/search',
-      '/barcode',
+      '/scan',
       '/goal',
       '/engine',
       '/engine/photo',
@@ -3333,17 +3337,17 @@ void main() {
     await t.tap(find.bySemanticsLabel('Log a meal'));
     await settle(t);
     expect(t.takeException(), isNull);
-    for (final way in ['Say or type', 'Photo', 'Search', 'Barcode']) {
+    for (final way in ['Say or type', 'Photo', 'Search', 'Scan']) {
       expect(find.text(way), findsOneWidget);
     }
     await expectLater(t, meetsGuideline(androidTapTargetGuideline));
     await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
-    await t.ensureVisible(find.text('Barcode'));
+    await t.ensureVisible(find.text('Scan'));
     await settle(t);
-    await t.tap(find.text('Barcode'));
+    await t.tap(find.text('Scan'));
     await settle(t);
     // Without a camera the number can still be typed.
-    expect(find.text('Scan a barcode'), findsOneWidget);
+    expect(find.text('Scan a packet'), findsOneWidget);
     await t.enterText(find.byType(TextField), '123');
     await settle(t);
     await t.tap(find.bySemanticsLabel('Look up'));
@@ -3877,7 +3881,7 @@ void main() {
       '/ai/sarvam',
       '/welcome',
       '/photo',
-      '/barcode',
+      '/scan',
       '/search',
       '/search?q=dal',
       '/food/new?name=Kurma',

@@ -12,7 +12,7 @@ import 'settings.dart';
 import 'theme.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.10.0';
+const appVersion = '0.11.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);

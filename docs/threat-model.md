@@ -29,6 +29,7 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Open Food Facts learns what somebody eats | It gets a barcode, or a word after a tap on the search button. Nothing is sent while typing. One switch turns both off |
 | A changed or hostile photo file | It comes over HTTPS from this repository, has a size limit and a checksum, and only JPEG, PNG and WebP are shown. Credits can only open Wikimedia Commons. Someone who controls the repository could still change the photos |
 | Text in a photo or a note gives the AI instructions | The model can only fill a fixed JSON format, which the code checks. It has no tools, and it never supplies nutrients for foods found in the database |
+| A nutrition table is misread, or its text gives the AI instructions | Numbers are only filled into a form beside the photo, the doubtful ones are marked, and the user saves them. A provider reads a table only after a tap and can only fill a fixed JSON format, which the same checks go through |
 | A model invents numbers | Code calculates the nutrients. AI estimates for unknown foods are checked against their protein, carbohydrate and fat, labelled, and need the user's approval |
 | The Quick match download is replaced | Fixed revision and SHA-256 check before the file is used |
 | A signing key or API key is committed | Keys are kept outside the repository and `.gitignore` covers the usual file names |

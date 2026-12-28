@@ -36,6 +36,7 @@ python3 tools/pictures/build.py --check
 | `packages/ai_core/` | AI providers, reply checks. Plain Dart |
 | `prompts/` | The text sent to AI models. Run `dart run tool/embed_prompts.dart` in `packages/ai_core` after a change |
 | `tools/food_db_builder/` | Builds the food database from USDA and UK data and our recipes |
+| `tools/text_reader/` | Converts the model that reads nutrition tables |
 | `app/lib/l10n/` | All text of the app, one file for each language |
 | `tools/l10n/` | Builds the names of days and months that Flutter does not have |
 | `pictures/` | Pictures of foods with their makers and licences. The app downloads them from here |

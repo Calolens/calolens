@@ -102,6 +102,11 @@ abstract interface class NutrientEstimator {
   Future<AiResult<NutrientEstimate>> estimate(String food);
 }
 
+/// Copies the nutrition table of a packet when the phone could not read it.
+abstract interface class LabelCopier {
+  Future<AiResult<PrintedLabel>> copyLabel(ImageInput image);
+}
+
 abstract interface class Transcriber {
   Future<AiResult<String>> transcribe(AudioInput audio);
 }
@@ -116,7 +121,12 @@ enum AiJob { photo, text, photoDecision, textDecision, summary, speech, voice }
 
 /// A configured provider. Optional jobs are null when it cannot do them.
 abstract class AiProvider
-    implements MealNamer, DecisionModel, Summariser, NutrientEstimator {
+    implements
+        MealNamer,
+        DecisionModel,
+        Summariser,
+        NutrientEstimator,
+        LabelCopier {
   String get id;
 
   Transcriber? get transcriber => null;

@@ -14,6 +14,7 @@ import 'package:calolens/features/log/draft.dart';
 import 'package:calolens/l10n/app_localizations.dart';
 import 'package:calolens/main.dart';
 import 'package:calolens/widgets/controls.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -166,8 +167,11 @@ void main() {
       WidgetTester t,
       AppSettings settings, {
       List<Locale> phone = const [Locale('en', 'IN')],
+      Size size = const Size(360, 760),
+      double textScale = 1,
     }) async {
-      t.view.physicalSize = const Size(360, 760);
+      t.view.physicalSize = size;
+      t.platformDispatcher.textScaleFactorTestValue = textScale;
       t.view.devicePixelRatio = 1;
       t.platformDispatcher.localesTestValue = phone;
       addTearDown(t.view.reset);
@@ -243,6 +247,36 @@ void main() {
       final tamil = lookupAppLocalizations(const Locale('ta'));
       expect(find.text(tamil.diary), findsWidgets);
       expect(app.read(summaryLanguageProvider), 'ta-IN');
+      await stop(t);
+    });
+
+    testWidgets('large Tamil filters of the exercises are not cut off', (
+      t,
+    ) async {
+      await start(
+        t,
+        const AppSettings(onboarded: true, appLanguage: 'ta'),
+        size: const Size(320, 640),
+        textScale: 1.6,
+      );
+      await open(t, '/exercises');
+      final cut = [
+        for (final e
+            in find
+                .descendant(
+                  of: find.byType(ChoiceChip),
+                  matching: find.byType(RichText),
+                )
+                .evaluate())
+          if (e.renderObject! case final RenderParagraph p
+              when p.didExceedMaxLines ||
+                  !p.softWrap &&
+                      p.getMaxIntrinsicWidth(double.infinity) >
+                          p.size.width + 0.5)
+            p.text.toPlainText(),
+      ];
+      expect(find.byType(ChoiceChip), findsWidgets);
+      expect(cut, isEmpty);
       await stop(t);
     });
 

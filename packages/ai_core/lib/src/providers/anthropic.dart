@@ -199,6 +199,18 @@ class AnthropicProvider extends AiProvider {
   );
 
   @override
+  Future<AiResult<PrintedLabel>> copyLabel(ImageInput image) => askTwice(
+    () => _ask(
+      job: AiJob.photo,
+      system: readLabelPrompt,
+      user: 'Copy the nutrition table in this photo.',
+      image: image,
+      schema: labelSchema,
+    ),
+    parsePrintedLabel,
+  );
+
+  @override
   Future<AiResult<NutrientEstimate>> estimate(String food) => askTwice(
     () => _ask(
       job: AiJob.text,

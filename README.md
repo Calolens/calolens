@@ -10,6 +10,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 - **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central and 2,600 from the UK. Almost all have a picture.
 - **Your food database.** Look through every food, filter the list, correct any number, name or picture, add your own foods, and choose which sources the search uses.
+- **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet, and you compare the numbers with the photo before you save the food as your own.
 - **Goals and training.** A goal calculator with macros you can edit, a workout log with a moving figure and tips for each of its 74 exercises, a check-in every two weeks and ten short guides with their studies, in English and Hindi. [How the numbers are worked out](docs/goals-and-training.md).
 - **Works offline.** Search, typed meals, your own foods, products you used before, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
 - **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off. Backup is a file you encrypt with your own passphrase; it holds the pictures you chose for foods, but not the meal photos.
@@ -46,6 +47,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 - **Recipes are drafts.** They are calculated from ingredients, not weighed by us. Oil and portion size change the result a lot, which is why the app asks about them and shows a range.
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
+- **Nutrition tables are read in English only**, and digits can be misread. In a test with 45 new labels, 89% of the values were right and 2% were wrong without a mark. That was with product photos on a computer, not with a phone in a shop.
 - **Goals are estimates.** They follow published formulas and studies. No doctor or dietitian has checked them for this app.
 - Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
@@ -81,5 +83,6 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - The logos of Sarvam AI, Google, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawing for Google is from Phosphor Icons. The last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
 - Pictures of foods: volunteers of [Wikimedia Commons](https://commons.wikimedia.org), each under its own free licence. [All names, licences and links](pictures/catalog.json). Made smaller, and some are cut
 - Packaged foods: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan a barcode or tap to search, and kept apart from the other data
+- [PP-OCRv6 tiny](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx) by PaddlePaddle for reading nutrition tables: Apache 2.0. Converted for phones and cut to the characters on packets with `tools/text_reader/convert.py`
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
 - Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0

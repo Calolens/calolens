@@ -559,11 +559,17 @@ Build steps:
 - **Do not** search as you type against the Open Food Facts API. Its search limit is 10 per minute. Search locally, and call OFF only for a barcode or after a tap on "Search packaged foods online", at most 8 times a minute.
 - Recent, favourite and "same as yesterday" meals cover most real logging.
 
-### 7.3 Barcode flow
+### 7.3 Scanning a packet
+
+One page and one camera for the barcode and the nutrition table.
 
 1. Scan with a ZXing-based scanner in every build (section 13.1).
 2. Look in the local cache, then call the OFF product API with a proper User-Agent.
-3. If the product is missing: offer manual entry and, later, a guided "contribute to Open Food Facts" flow (this needs user consent and an OFF account; phase 5).
+3. If the product or its values are missing, the camera stays open for the nutrition table. The food is linked to the barcode, so the next scan finds it.
+4. The table is read on the device. PP-OCRv6 tiny on LiteRT finds the lines and reads them (`app/lib/features/scan`). Plain Dart in `packages/food_core/lib/src/label.dart` finds the rows and the "per 100 g" column, converts serving, kJ and salt, and marks what does not fit together. Several camera pictures are compared.
+5. The food form opens with the numbers beside the photo. Nothing is saved before the user checks it. The photo of the table is then deleted.
+6. If the table cannot be read, the user can send that photo to their own provider with one tap. It may only copy what is printed, and the same checks and the same form follow. It never happens without the tap.
+7. Later: a guided "contribute to Open Food Facts" flow (this needs user consent and an OFF account; phase 5).
 
 ## 8. Local data model
 
@@ -668,6 +674,7 @@ Crash reporting, if added at all, is opt-in and self-hostable.
 | Pictures of foods | On the device | Small versions of all pictures are downloaded in one file from this repository, through jsDelivr or GitHub, so the host does not learn which one is needed. A large one is loaded when the user opens a food, which tells the host its picture. That does not happen while no AI provider is set up. With "Keep all pictures on this phone" every large one comes at once. One switch turns all of it off. Names of foods are never sent |
 | Pictures the user chose for a food | Encrypted SQLite on the device | Only in the encrypted backup file |
 | Barcode numbers and searches for packaged food | On the device | Sent to Open Food Facts: a barcode for its lookup, a word only after a tap on the search button (one switch turns both off) |
+| Photos of nutrition tables and packet fronts | Read on the device. The table photo is deleted after the check; the front photo stays only as the picture of the food | Only when the user taps "Read with ..." for a table |
 | Health data | HealthKit or Health Connect | Not sent to us; synced on the device only |
 
 ### 11.2 Consent and transparency

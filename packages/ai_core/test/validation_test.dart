@@ -65,6 +65,61 @@ Here you go:
     }
   });
 
+  group('parsePrintedLabel', () {
+    String json(String more) =>
+        '{"seen":"Per 100 g","readable":true,"basis":"per_100g",'
+        '"serving_g":null,"kcal":539,"protein_g":6.8,"carbs_g":53.7,'
+        '"sugar_g":null,"fat_g":33$more}';
+
+    test('copies what is printed and leaves out the rest', () {
+      final l = parsePrintedLabel(
+        json(',"sodium_mg":820,"product":" Aloo  Bhujia ","brand":"null"'),
+      );
+      expect(l.kcal, 539);
+      expect(l.sugar, isNull);
+      expect(l.sodiumMg, 820);
+      expect(l.product, 'Aloo Bhujia');
+      expect(l.brand, isNull);
+      expect(l.perServing, isFalse);
+    });
+
+    test('knows kilojoules, salt, servings and drinks', () {
+      final l = parsePrintedLabel(
+        '{"readable":true,"basis":"per_serving","serving_g":30,"kj":2092,'
+        '"protein_g":3,"fat_g":7,"salt_g":1.5}',
+      );
+      expect(l.kcal, closeTo(500, 0.1));
+      expect(l.sodiumMg, 600);
+      expect(l.perServing, isTrue);
+      expect(l.servingGrams, 30);
+      expect(parsePrintedLabel(json(',"basis":"per_100ml"')).liquid, isTrue);
+    });
+
+    test('drops impossible numbers', () {
+      final l = parsePrintedLabel(json(',"sodium_mg":-4,"fiber_g":99999'));
+      expect(l.sodiumMg, isNull);
+      expect(l.fiber, isNull);
+    });
+
+    for (final none in [
+      '{"readable":false,"kcal":539,"protein_g":6.8,"fat_g":33}',
+      '{"readable":true,"kcal":539}',
+    ]) {
+      test('finds no table in $none', () {
+        expect(
+          () => parsePrintedLabel(none),
+          throwsA(
+            isA<AiException>().having(
+              (e) => e.kind,
+              'kind',
+              AiErrorKind.notFood,
+            ),
+          ),
+        );
+      });
+    }
+  });
+
   group('parseEstimate', () {
     String json(num kcal, num p, num c, num f, {bool known = true}) =>
         '{"known":$known,"kcal":$kcal,"protein_g":$p,"carbs_g":$c,'

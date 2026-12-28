@@ -2,19 +2,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
+import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
+import '../../widgets/surfaces.dart';
 import '../../widgets/grow.dart';
 import '../database/all_foods.dart' show isOwnFood;
+import '../log/photo_prep.dart';
+import '../scan/label_reader.dart';
 import 'picture_choice.dart';
 
 /// Names the last of the user's own foods that was saved, deleted or brought
@@ -43,6 +48,7 @@ typedef _Left = ({
   bool typed,
   FoodKind? kind,
   PictureChoice? picture,
+  Map<int, _Mark> marks,
 });
 
 /// Values to start the form with, for example from an AI estimate.
@@ -54,6 +60,10 @@ class FoodSeed {
     this.servingGrams,
     this.source = FoodSource.user,
     this.onLate,
+    this.brand,
+    this.weight,
+    this.label,
+    this.tablePhoto,
   }) : _left = null;
 
   FoodSeed._again(FoodSeed? first, _Left this._left)
@@ -62,15 +72,29 @@ class FoodSeed {
       per100g = first?.per100g,
       servingGrams = first?.servingGrams,
       source = first?.source ?? FoodSource.user,
-      onLate = first?.onLate;
+      onLate = first?.onLate,
+      brand = first?.brand,
+      weight = first?.weight,
+      label = first?.label,
+      tablePhoto = first?.tablePhoto;
 
   /// Where to keep the food, for one that has to be found again by its
   /// barcode.
   final String? id;
   final String? name;
   final Nutrients? per100g;
+
+  /// Starts the form with the numbers of one serving of this weight.
   final double? servingGrams;
   final FoodSource source;
+  final String? brand;
+
+  /// The usual weight, while the form starts with the numbers for 100 g.
+  final double? weight;
+
+  /// What was read from the packet, to compare with [tablePhoto].
+  final LabelReading? label;
+  final Uint8List? tablePhoto;
 
   /// Takes the food when the form was left, brought back with undo and then
   /// saved. The page that opened it has stopped waiting by then.
@@ -92,19 +116,31 @@ class CustomFoodScreen extends ConsumerStatefulWidget {
   ConsumerState<CustomFoodScreen> createState() => _CustomFoodScreenState();
 }
 
+/// Why a number of a label stands out.
+enum _Mark { check, missing }
+
 /// Something wrong with the numbers.
 enum _Clash { kcalTooHigh, macrosTooHeavy, macrosDiffer }
 
 class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   late final _food = widget.food ?? widget.seed?._left?.food;
-  late final Nutrients? _start = _food?.per100g ?? widget.seed?.per100g;
+
+  /// What the form was filled with, also later by a scan.
+  late FoodSeed? _seed = widget.seed;
+  LabelReading? get _label => _seed?.label;
+  Nutrients? get _start => _food?.per100g ?? _seed?.per100g;
+
+  /// The numbers of the label that need a look, or were not found.
+  final _marks = <TextEditingController, _Mark>{};
   late final _serving = _food?.servings.firstOrNull;
   late final _name = TextEditingController(
     text: _food?.name ?? _capital(widget.seed?.name),
   );
-  late final _brand = TextEditingController(text: _food?.brand);
+  late final _brand = TextEditingController(
+    text: _food?.brand ?? widget.seed?.brand,
+  );
   late final _grams = TextEditingController(
-    text: _plain(_serving?.grams ?? widget.seed?.servingGrams),
+    text: _plain(_serving?.grams ?? _weightOf(widget.seed)),
   );
   final _kcal = TextEditingController();
   final _protein = TextEditingController();
@@ -139,8 +175,12 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   late final _listed = _food != null && !isOwnFood(_food);
 
   /// Whether the numbers are for one [_unit] and not for 100 g.
-  late bool _perOne = !_listed && _parse(_grams) != null;
-  late bool _macrosOpen = _estimate || _listed;
+  late bool _perOne =
+      !_listed &&
+      (_food != null
+          ? _parse(_grams) != null
+          : _seed?.servingGrams != null || (_label?.perServing ?? false));
+  late bool _macrosOpen = _estimate || _listed || _label != null;
   bool _moreOpen = false;
   bool _kindOpen = false;
 
@@ -164,14 +204,17 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   bool _tried = false;
   bool _saving = false;
 
-  bool get _estimate => widget.seed?.source == FoodSource.aiEstimate;
+  bool get _estimate => _seed?.source == FoodSource.aiEstimate;
 
   /// Names from speech or a photo come in small letters.
   static String? _capital(String? s) =>
       s == null || s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
-  static String? _plain(double? v) =>
-      v?.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
+  static String? _plain(double? v, [int digits = 1]) =>
+      v?.toStringAsFixed(digits).replaceFirst(RegExp(r'\.?0+$'), '');
+
+  static double? _weightOf(FoodSeed? s) =>
+      s?.servingGrams ?? s?.weight ?? s?.label?.servingGrams;
 
   /// A comma can be a decimal point, as in 71,4. In kcal and in a weight it
   /// can also stand for thousands, as in 1,200.
@@ -189,7 +232,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   void initState() {
     super.initState();
     final left = widget.seed?._left;
-    if (left == null) return _fill();
+    if (left == null) {
+      _fill();
+      return _mark();
+    }
     for (final (i, c) in _texts.indexed) {
       c.text = left.texts[i];
     }
@@ -201,6 +247,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     _typed = left.typed;
     _kind = left.kind;
     _picture = left.picture;
+    _marks.addAll({
+      for (final MapEntry(:key, :value) in left.marks.entries)
+        _texts[key]: value,
+    });
     _changed = true;
   }
 
@@ -231,6 +281,15 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
 
   /// Shows the numbers the form started with for the chosen amount.
   void _fill() {
+    if (_label case final label?) {
+      final part = _perOne && !label.perServing ? _weight / 100 : 1;
+      for (final (c, f) in _printed) {
+        final v = label[f];
+        // Compared with the packet, so with all its digits.
+        c.text = v == null ? '' : _plain(v * part, 2)!;
+      }
+      return;
+    }
     final n = _start?.scale(_perOne ? _weight / 100 : 1);
     if (n == null) return;
     // A nutrient that was left empty is saved as 0. It stays empty here.
@@ -246,6 +305,113 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       (_sodium, n.sodiumMg?.roundToDouble()),
     ]) {
       c.text = _plain(v) ?? '';
+    }
+  }
+
+  late final _printed = [
+    (_kcal, LabelField.kcal),
+    (_protein, LabelField.protein),
+    (_carbs, LabelField.carbs),
+    (_fat, LabelField.fat),
+    (_fiber, LabelField.fiber),
+    (_sugar, LabelField.sugar),
+    (_satFat, LabelField.satFat),
+    (_sodium, LabelField.sodium),
+  ];
+
+  void _mark() {
+    _marks.clear();
+    final label = _label;
+    if (label == null) return;
+    for (final (c, f) in _printed) {
+      final v = label.values[f];
+      if (v == null) {
+        if (LabelReading.main.contains(f)) _marks[c] = _Mark.missing;
+      } else if (v.doubtful) {
+        _marks[c] = _Mark.check;
+      }
+    }
+    if (label.perServing && label.servingGrams == null) {
+      _marks[_grams] = _Mark.missing;
+    }
+  }
+
+  /// Fills the form from a packet. What was typed before stays, apart from
+  /// the numbers.
+  Future<void> _scan() async {
+    FocusScope.of(context).unfocus();
+    final seed = await context.push<FoodSeed>('/scan?fill=1');
+    if (seed == null || !mounted) return;
+    setState(() {
+      _seed = seed;
+      if (_name.text.trim().isEmpty) _name.text = _capital(seed.name) ?? '';
+      if (_brand.text.trim().isEmpty) _brand.text = seed.brand ?? '';
+      if (seed.label != null || seed.per100g != null) {
+        _grams.text = _plain(_weightOf(seed)) ?? '';
+        _perOne = seed.label?.perServing ?? false;
+        _macrosOpen = true;
+        _typed = false;
+        _fill();
+      }
+      _mark();
+      _changed = true;
+    });
+  }
+
+  bool _naming = false;
+
+  /// The front of the packet: its picture, and its name when there is none.
+  Future<void> _front() async {
+    FocusScope.of(context).unfocus();
+    final l = context.l, reader = ref.read(labelReaderProvider);
+    void tell(String text) {
+      Feel.stop();
+      if (mounted) showMessage(context, text);
+    }
+
+    final Uint8List bytes;
+    try {
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.camera,
+        maxWidth: 2048,
+        maxHeight: 2048,
+        requestFullMetadata: false,
+      );
+      if (file == null) return;
+      bytes = await takePhoto(file);
+    } on Object catch (e) {
+      return tell(
+        e is PlatformException && e.code == 'camera_access_denied'
+            ? l.cameraDenied
+            : l.cameraClosed,
+      );
+    }
+    if (!mounted) return;
+    setState(() => _naming = true);
+    final photo = await prepareFoodPhoto(bytes);
+    String? name;
+    if (_name.text.trim().isEmpty) {
+      try {
+        final pixels = await pixelsOf(bytes);
+        if (pixels != null) name = suggestName(await reader.readText(pixels));
+      } on Object {
+        // The name can be typed.
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _naming = false;
+      if (photo == null) return;
+      _picture = PictureChoice(photo: photo);
+      _changed = true;
+      if (name != null && _name.text.trim().isEmpty) _name.text = name;
+    });
+    if (photo == null) return tell(l.photoUnreadable);
+    if (_name.text.trim().isEmpty) {
+      tell(l.frontNoName);
+      _nameFocus.requestFocus();
+    } else {
+      Feel.found();
     }
   }
 
@@ -389,7 +555,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     final typedName = _name.text.trim();
     final sameMeasure = _unit == _serving?.unit && _grams.text == _shownGrams;
     final saved = await foods.saveCustom(
-      id: _food?.id ?? widget.seed?.id,
+      id: _food?.id ?? _seed?.id,
       name: food != null && typedName == _shownName ? food.name : typedName,
       brand: _brand.text,
       per100g: n,
@@ -403,7 +569,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
           if (s.unit != _unit) s,
       ],
       kind: _kind ?? food?.ownKind,
-      source: _food?.source ?? widget.seed?.source ?? FoodSource.user,
+      source: _food?.source ?? _seed?.source ?? FoodSource.user,
     );
     if (_picture case final chosen?) {
       chosen.usual ||
@@ -449,7 +615,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     if (!_changed || _saving) return;
     if (_texts.every((c) => c.text.trim().isEmpty)) return;
     final router = GoRouter.of(context), l = context.l, isNew = _food == null;
-    final seed = FoodSeed._again(widget.seed, (
+    final seed = FoodSeed._again(_seed, (
       food: _food,
       texts: [for (final c in _texts) c.text],
       unit: _unit,
@@ -460,6 +626,10 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       typed: _typed,
       kind: _kind,
       picture: _picture,
+      marks: {
+        for (final MapEntry(:key, :value) in _marks.entries)
+          _texts.indexOf(key): value,
+      },
     ));
     // This page is on its way out, maybe in the middle of a build.
     final navigator = Navigator.of(context);
@@ -520,6 +690,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       onEditingComplete: next?.requestFocus ?? FocusScope.of(context).unfocus,
       onChanged: (t) {
         if (number) _typed = true;
+        _marks.remove(c);
         _edited();
       },
       style: context.text.bodyLarge?.copyWith(height: 1.25),
@@ -542,18 +713,27 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                 child: Icon(icon, size: 21),
               ),
         prefixIconConstraints: const BoxConstraints(),
-        fillColor: fill,
+        fillColor: _marks.containsKey(c) ? Hue.ask : fill,
         hintText: hint,
         // The usual weight can be read without a tap on the field.
-        floatingLabelBehavior: hint == null
+        floatingLabelBehavior: hint == null && _marks[c] == null
             ? null
             : FloatingLabelBehavior.always,
         suffixText: number ? unit : null,
-        helperText: helper,
+        helper: switch (_marks[c]) {
+          final mark? when problem == null => _markLine(mark),
+          _ => helper == null ? null : Text(helper),
+        },
         error: problem == null ? null : _problem(problem),
       ),
     );
   }
+
+  Widget _markLine(_Mark mark) => SignedLine(
+    AppIcons.warning,
+    mark == _Mark.check ? context.l.labelCheck : context.l.labelNotRead,
+    small: true,
+  );
 
   /// A problem under a field, with a sign so that it is not only text.
   Widget _problem(String text) => ProblemLine(text, small: true);
@@ -632,7 +812,11 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
           child: TextField(
             controller: _kcal,
             focusNode: _kcalFocus,
-            autofocus: _food == null && !_estimate && _name.text.isNotEmpty,
+            autofocus:
+                _food == null &&
+                !_estimate &&
+                _label == null &&
+                _name.text.isNotEmpty,
             style: context.text.displaySmall,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: _perOne || _macrosOpen
@@ -645,6 +829,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                 : _kcalFocus.unfocus,
             onChanged: (_) {
               _typed = true;
+              _marks.remove(_kcal);
               _edited();
             },
             inputFormatters: [
@@ -652,6 +837,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
               LengthLimitingTextInputFormatter(6),
             ],
             decoration: InputDecoration(
+              fillColor: _marks.containsKey(_kcal) ? Hue.ask : null,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: Gap.x26,
                 vertical: Gap.x18,
@@ -666,7 +852,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                   ? below(
                       Text(l.energyWorkedOut, style: context.text.bodySmall),
                     )
-                  : null,
+                  : _marks[_kcal] == null
+                  ? null
+                  : below(_markLine(_marks[_kcal]!)),
               error: missing
                   ? below(
                       _problem(_isWrong(_kcal) ? l.notANumber : l.kcalNeeded),
@@ -723,10 +911,200 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     );
   }
 
+  /// Its picture and its name.
+  List<Widget> _who() {
+    final l = context.l, food = _food;
+    return [
+      PictureField(
+        food: food,
+        kind: _kindNow,
+        choice: _picture,
+        onChoice: (p) => setState(() {
+          _picture = p;
+          _changed = true;
+        }),
+      ),
+      const SizedBox(height: Gap.x18),
+      _nameRow(
+        _field(
+          _name,
+          l.foodName,
+          number: false,
+          length: 80,
+          capitals: TextCapitalization.sentences,
+          autofocus: food == null && _label == null && _name.text.isEmpty,
+          focus: _nameFocus,
+          next: _kcalFocus,
+          error: _tried && _name.text.trim().isEmpty ? l.nameNeeded : null,
+        ),
+      ),
+    ];
+  }
+
+  /// Beside a table that was read stands the camera for the front.
+  Widget _nameRow(Widget field) => _label == null
+      ? field
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Gap.x9,
+          children: [
+            Expanded(child: field),
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.x7),
+              child: _naming
+                  ? const SizedBox.square(
+                      dimension: 48,
+                      child: Padding(
+                        padding: EdgeInsets.all(Gap.x13),
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : CircleButton(
+                      icon: AppIcons.camera,
+                      label: context.l.frontPhoto,
+                      onTap: _front,
+                    ),
+            ),
+          ],
+        );
+
+  /// The energy, protein, carbs, fat and the rest.
+  List<Widget> _numbers(_Clash? clash) {
+    final l = context.l;
+    final macros = [_protein, _carbs, _fat].any((c) => (_parse(c) ?? 0) > 0);
+    return [
+      Semantics(
+        header: true,
+        child: Eyebrow(l.energyIn, align: TextAlign.start),
+      ),
+      const SizedBox(height: Gap.x11),
+      Segments<bool>(
+        options: [
+          (false, _label?.liquid ?? false ? l.hundredMl : l.hundredGrams),
+          (true, l.oneOf(_one)),
+        ],
+        value: _perOne,
+        onChanged: _setPerOne,
+      ),
+      _Fold(
+        open: _perOne,
+        child: Padding(
+          padding: const EdgeInsets.only(top: Gap.x9),
+          child: _measures(),
+        ),
+      ),
+      const SizedBox(height: Gap.x9),
+      KeyedSubtree(key: _energyKey, child: _energyField()),
+      if (clash == _Clash.kcalTooHigh) _clashBox(clash!),
+      _Fold(
+        open: _perOne,
+        child: Padding(
+          padding: const EdgeInsets.only(top: Gap.x9),
+          child: _weightField(),
+        ),
+      ),
+      const SizedBox(height: Gap.x26),
+      AccordionRow(
+        roomy: true,
+        title: l.macros,
+        note: macros
+            ? l.goalMacros(
+                fmtGrams(_parse(_protein) ?? 0),
+                fmtGrams(_parse(_carbs) ?? 0),
+                fmtGrams(_parse(_fat) ?? 0),
+              )
+            : l.optional,
+        open: _macrosOpen,
+        onToggle: () => setState(() => _macrosOpen = !_macrosOpen),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final side = _fitInPairs(box.maxWidth, [
+              l.protein,
+              l.carbs,
+              l.fatName,
+              l.fiber,
+              l.sugar,
+              l.sodium,
+            ]);
+            return Column(
+              spacing: Gap.x9,
+              children: [
+                _pair(
+                  side,
+                  _field(
+                    _protein,
+                    l.protein,
+                    icon: AppIcons.protein,
+                    fill: Hue.white,
+                    focus: _proteinFocus,
+                    next: _carbsFocus,
+                  ),
+                  _field(
+                    _carbs,
+                    l.carbs,
+                    icon: AppIcons.carbs,
+                    fill: Hue.white,
+                    focus: _carbsFocus,
+                    next: _fatFocus,
+                  ),
+                ),
+                _pair(
+                  side,
+                  _field(
+                    _fat,
+                    l.fatName,
+                    icon: AppIcons.fat,
+                    fill: Hue.white,
+                    focus: _fatFocus,
+                    next: _fiberFocus,
+                  ),
+                  _field(
+                    _fiber,
+                    l.fiber,
+                    icon: AppIcons.fibre,
+                    fill: Hue.white,
+                    focus: _fiberFocus,
+                    next: _satFatFocus,
+                  ),
+                ),
+                _field(
+                  _satFat,
+                  l.satFat,
+                  fill: Hue.white,
+                  focus: _satFatFocus,
+                  next: _sugarFocus,
+                ),
+                _pair(
+                  side,
+                  _field(
+                    _sugar,
+                    l.sugar,
+                    fill: Hue.white,
+                    focus: _sugarFocus,
+                    next: _sodiumFocus,
+                  ),
+                  _field(
+                    _sodium,
+                    l.sodium,
+                    fill: Hue.white,
+                    focus: _sodiumFocus,
+                    unit: 'mg',
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      if (clash != null && clash != _Clash.kcalTooHigh) _clashBox(clash),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final l = context.l, food = _food, clash = _clash;
-    final macros = [_protein, _carbs, _fat].any((c) => (_parse(c) ?? 0) > 0);
+    final l = context.l, food = _food, clash = _clash, label = _label;
+    // Kept as long as the page, for the front of a packet.
+    if (label != null) ref.watch(labelReaderProvider);
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _leave();
@@ -754,152 +1132,38 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                   AskBox(child: Text(l.aiEstimateNote)),
                   const SizedBox(height: Gap.x18),
                 ],
-                PictureField(
-                  food: food,
-                  kind: _kindNow,
-                  choice: _picture,
-                  onChoice: (p) => setState(() {
-                    _picture = p;
-                    _changed = true;
-                  }),
-                ),
-                const SizedBox(height: Gap.x18),
-                _field(
-                  _name,
-                  l.foodName,
-                  number: false,
-                  length: 80,
-                  capitals: TextCapitalization.sentences,
-                  autofocus: food == null && _name.text.isEmpty,
-                  focus: _nameFocus,
-                  next: _kcalFocus,
-                  error: _tried && _name.text.trim().isEmpty
-                      ? l.nameNeeded
-                      : null,
-                ),
-                const SizedBox(height: Gap.x26),
-                Semantics(
-                  header: true,
-                  child: Eyebrow(l.energyIn, align: TextAlign.start),
-                ),
-                const SizedBox(height: Gap.x11),
-                Segments<bool>(
-                  options: [(false, l.hundredGrams), (true, l.oneOf(_one))],
-                  value: _perOne,
-                  onChanged: _setPerOne,
-                ),
-                _Fold(
-                  open: _perOne,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: Gap.x9),
-                    child: _measures(),
+                if (label != null) ...[
+                  if (_seed?.tablePhoto case final photo?) ...[
+                    TablePhoto(photo),
+                    const SizedBox(height: Gap.x13),
+                  ],
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      _marks.isEmpty
+                          ? l.labelCompare
+                          : l.labelDoubts(_marks.length),
+                      style: context.text.titleSmall,
+                    ),
                   ),
-                ),
-                const SizedBox(height: Gap.x9),
-                KeyedSubtree(key: _energyKey, child: _energyField()),
-                if (clash == _Clash.kcalTooHigh) _clashBox(clash!),
-                _Fold(
-                  open: _perOne,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: Gap.x9),
-                    child: _weightField(),
-                  ),
-                ),
-                const SizedBox(height: Gap.x26),
-                AccordionRow(
-                  roomy: true,
-                  title: l.macros,
-                  note: macros
-                      ? l.goalMacros(
-                          fmtGrams(_parse(_protein) ?? 0),
-                          fmtGrams(_parse(_carbs) ?? 0),
-                          fmtGrams(_parse(_fat) ?? 0),
-                        )
-                      : l.optional,
-                  open: _macrosOpen,
-                  onToggle: () => setState(() => _macrosOpen = !_macrosOpen),
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      final side = _fitInPairs(box.maxWidth, [
-                        l.protein,
-                        l.carbs,
-                        l.fatName,
-                        l.fiber,
-                        l.sugar,
-                        l.sodium,
-                      ]);
-                      return Column(
-                        spacing: Gap.x9,
-                        children: [
-                          _pair(
-                            side,
-                            _field(
-                              _protein,
-                              l.protein,
-                              icon: AppIcons.protein,
-                              fill: Hue.white,
-                              focus: _proteinFocus,
-                              next: _carbsFocus,
-                            ),
-                            _field(
-                              _carbs,
-                              l.carbs,
-                              icon: AppIcons.carbs,
-                              fill: Hue.white,
-                              focus: _carbsFocus,
-                              next: _fatFocus,
-                            ),
-                          ),
-                          _pair(
-                            side,
-                            _field(
-                              _fat,
-                              l.fatName,
-                              icon: AppIcons.fat,
-                              fill: Hue.white,
-                              focus: _fatFocus,
-                              next: _fiberFocus,
-                            ),
-                            _field(
-                              _fiber,
-                              l.fiber,
-                              icon: AppIcons.fibre,
-                              fill: Hue.white,
-                              focus: _fiberFocus,
-                              next: _satFatFocus,
-                            ),
-                          ),
-                          _field(
-                            _satFat,
-                            l.satFat,
-                            fill: Hue.white,
-                            focus: _satFatFocus,
-                            next: _sugarFocus,
-                          ),
-                          _pair(
-                            side,
-                            _field(
-                              _sugar,
-                              l.sugar,
-                              fill: Hue.white,
-                              focus: _sugarFocus,
-                              next: _sodiumFocus,
-                            ),
-                            _field(
-                              _sodium,
-                              l.sodium,
-                              fill: Hue.white,
-                              focus: _sodiumFocus,
-                              unit: 'mg',
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-                if (clash != null && clash != _Clash.kcalTooHigh)
-                  _clashBox(clash),
+                  const SizedBox(height: Gap.x18),
+                  ..._numbers(clash),
+                  const SizedBox(height: Gap.x26),
+                  ..._who(),
+                ] else ...[
+                  if (food == null && !_estimate && _seed?.id == null) ...[
+                    RowTile(
+                      icon: context.largeText ? null : AppIcons.barcode,
+                      title: l.scanTitle,
+                      note: l.scanRowNote,
+                      onTap: _scan,
+                    ),
+                    const SizedBox(height: Gap.x18),
+                  ],
+                  ..._who(),
+                  const SizedBox(height: Gap.x26),
+                  ..._numbers(clash),
+                ],
                 const SizedBox(height: Gap.x7),
                 AccordionRow(
                   roomy: true,
@@ -983,5 +1247,57 @@ class _Fold extends StatelessWidget {
     duration: Motion.quick,
     clip: Clip.none,
     child: open ? child : const SizedBox(width: double.infinity),
+  );
+}
+
+/// The photo of the nutrition table, which opens large with a tap.
+class TablePhoto extends StatelessWidget {
+  const TablePhoto(this.photo, {super.key});
+
+  final Uint8List photo;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: context.l.labelPhotoOpen,
+    child: Pressable(
+      borderRadius: Radii.card,
+      color: Hue.bone,
+      onTap: () => Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => _LargePhoto(photo))),
+      child: Container(
+        constraints: const BoxConstraints(maxHeight: 260),
+        width: double.infinity,
+        clipBehavior: Clip.antiAlias,
+        decoration: const BoxDecoration(borderRadius: Radii.card),
+        foregroundDecoration: const BoxDecoration(
+          borderRadius: Radii.card,
+          border: Border.fromBorderSide(hairline),
+        ),
+        child: Image.memory(
+          photo,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+          excludeFromSemantics: true,
+        ),
+      ),
+    ),
+  );
+}
+
+class _LargePhoto extends StatelessWidget {
+  const _LargePhoto(this.photo);
+
+  final Uint8List photo;
+
+  @override
+  Widget build(BuildContext context) => AppPage(
+    title: context.l.labelPhoto,
+    body: InteractiveViewer(
+      maxScale: 6,
+      child: Center(
+        child: Image.memory(photo, semanticLabel: context.l.labelPhoto),
+      ),
+    ),
   );
 }

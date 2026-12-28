@@ -497,6 +497,7 @@ class _RunRow extends StatelessWidget {
     final l = context.l, large = context.largeText;
     final (icon, kind) = switch (run.kind) {
       'photo' => (AppIcons.photo, l.kindPhoto),
+      'label' => (AppIcons.table, l.labelPhoto),
       'text' => (AppIcons.keyboard, l.kindText),
       'decide' => (AppIcons.tune, l.kindDecide),
       'summary' => (AppIcons.notes, l.kindSummary),
@@ -555,6 +556,7 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen> {
           (AppIcons.book, 'CoFID 2021', l.ukBody),
           (AppIcons.barcode, 'Open Food Facts', l.offBody),
           (AppIcons.phone, l.quickMatch, l.quickMatchSource),
+          (AppIcons.table, l.scanTitle, l.textSource),
         ].indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x7),

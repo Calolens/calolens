@@ -270,9 +270,6 @@ class AppLocalizationsSat extends AppLocalizations {
   String get logSearch => 'ᱯᱟᱱᱛᱮᱭ ᱢᱮ';
 
   @override
-  String get logBarcode => 'ᱵᱟᱨᱠᱳᱰ';
-
-  @override
   String added(String food) {
     return '$food ᱥᱮᱞᱮᱫ ᱮᱱᱟ';
   }
@@ -554,25 +551,11 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'ᱵᱟᱨᱠᱳᱰ ᱥᱠᱮᱱ ᱢᱮ';
-
-  @override
-  String get barcodeNumber => 'ᱥᱮ ᱴᱟᱭᱤᱯ ᱢᱮ';
-
-  @override
   String get lookUp => 'ᱯᱟᱱᱛᱮᱭ ᱢᱮ';
 
   @override
   String get barcodeInvalid =>
       'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱵᱟᱨᱠᱳᱰ ᱨᱮ 8 ᱠᱷᱚᱱ 14 ᱜᱚᱴᱟᱝ ᱮᱞ ᱛᱟᱦᱮᱱᱟ᱾';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts ᱨᱮ ᱱᱚᱣᱟ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱞᱮᱵᱮᱞ ᱠᱷᱚᱱ ᱮᱞ ᱠᱚ ᱚᱞ ᱢᱮ, ᱚᱱᱟ ᱛᱟᱭᱚᱢ ᱟᱢ ᱱᱚᱣᱟ ᱟᱨᱦᱚᱸ ᱵᱮᱵᱷᱟᱨ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts ᱨᱮ ᱱᱚᱣᱟ ᱡᱤᱱᱤᱥ ᱢᱮᱱᱟᱜᱼᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱯᱩᱥᱴᱤ ᱨᱮᱱᱟᱜ ᱮᱞ ᱠᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱥᱮ ᱵᱷᱩᱞ ᱜᱮᱭᱟ᱾';
 
   @override
   String get barcodeOffline =>
@@ -585,13 +568,6 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get barcodeOff =>
       'ᱱᱚᱣᱟ ᱡᱤᱱᱤᱥ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱯᱟᱱᱛᱮ ᱞᱮᱠᱷᱟᱱ ᱥᱩᱢᱩᱝ ᱵᱟᱨᱠᱳᱰ ᱮᱞ Open Food Facts ᱴᱷᱮᱱ ᱠᱩᱞᱚᱜᱼᱟ᱾';
-
-  @override
-  String get barcodePrivacy =>
-      'ᱥᱩᱢᱩᱝ ᱵᱟᱨᱠᱳᱰ ᱮᱞ Open Food Facts ᱴᱷᱮᱱ ᱠᱩᱞᱚᱜᱼᱟ᱾ ᱚᱸᱰᱮ ᱨᱮᱱᱟᱜ ᱰᱟᱴᱟ ᱵᱷᱚᱞᱮᱱᱴᱤᱭᱟᱨ ᱠᱚ ᱮᱢᱟ, ᱚᱱᱟᱛᱮ ᱞᱮᱵᱮᱞ ᱥᱟᱶ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱢᱮ᱾';
-
-  @override
-  String get addFromLabel => 'ᱞᱮᱵᱮᱞ ᱠᱷᱚᱱ ᱥᱮᱞᱮᱫ ᱢᱮ';
 
   @override
   String lastDays(int count) {
@@ -1113,6 +1089,10 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱞᱚᱜᱚᱱ ᱧᱟᱢ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱵᱟᱝ ᱠᱟᱹᱢᱤ ᱞᱮᱫᱟ᱾ ᱚᱱᱟ ᱵᱚᱫᱚᱞ ᱡᱚᱢᱟᱜ ᱯᱟᱱᱛᱮᱭ ᱢᱮ᱾';
 
   @override
+  String get textSource =>
+      'ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱠᱚ PaddlePaddle ᱨᱮᱱᱟᱜ PP-OCRv6 ᱛᱮ ᱯᱟᱲᱦᱟᱣᱚᱜᱼᱟ, Apache 2.0 ᱞᱟᱭᱥᱮᱱᱥ ᱞᱟᱛᱟᱨ ᱨᱮ᱾ CaloLens ᱫᱚ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱫᱟᱭ᱾';
+
+  @override
   String get quickMatchSource =>
       'ᱯᱷᱚᱴᱚ ᱠᱷᱚᱱ ᱡᱚᱢᱟᱜ ᱩᱫᱩᱜ ᱞᱟᱹᱜᱤᱫ Google ᱨᱮᱱᱟᱜ SigLIP 2 ᱵᱮᱵᱷᱟᱨᱚᱜᱼᱟ᱾ ᱚᱱᱟ ᱫᱚ litert-community ᱯᱷᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱫᱟ, Apache 2.0 ᱞᱟᱭᱥᱮᱱᱥ ᱞᱟᱛᱟᱨ ᱨᱮ᱾';
 
@@ -1425,9 +1405,6 @@ class AppLocalizationsSat extends AppLocalizations {
   String get cameraClosed => 'ᱠᱮᱢᱨᱟ ᱵᱟᱝ ᱡᱷᱤᱡ ᱞᱮᱱᱟ';
 
   @override
-  String get pointAtBarcode => 'ᱠᱮᱢᱨᱟ ᱵᱟᱨᱠᱳᱰ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ';
-
-  @override
   String get lookingUp => 'ᱯᱟᱱᱛᱮᱜ ᱠᱟᱱᱟ';
 
   @override
@@ -1451,12 +1428,6 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 ᱠᱷᱚᱱ 14 ᱜᱚᱴᱟᱝ ᱮᱞ';
-
-  @override
-  String get barcodeNotFoundTitle => 'ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ';
-
-  @override
-  String get barcodeNoValues => 'ᱮᱞ ᱠᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ';
 
   @override
   String get barcodeOffTitle => 'ᱚᱱᱞᱟᱭᱤᱱ ᱯᱟᱱᱛᱮ ᱵᱚᱸᱫᱚ ᱢᱮᱱᱟᱜᱼᱟ';
@@ -2500,9 +2471,6 @@ class AppLocalizationsSat extends AppLocalizations {
   String get mealChanged => 'ᱡᱚᱢ ᱧᱩ ᱵᱚᱫᱚᱞ ᱮᱱᱟ';
 
   @override
-  String get barcodeStays => 'ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱯᱟᱱᱛᱮᱜᱼᱟ᱾ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱠᱩᱞᱚᱜᱼᱟ᱾';
-
-  @override
   String get micLeftTitle => 'ᱨᱮᱠᱚᱨᱰᱤᱝ ᱵᱚᱸᱫᱚ ᱮᱱᱟ';
 
   @override
@@ -2948,6 +2916,10 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get how1Other =>
       'ᱯᱟᱱᱛᱮ, ᱵᱟᱨᱠᱳᱰ ᱟᱨ ᱱᱮᱛᱟᱨ ᱡᱚᱢ ᱟᱠᱟᱱ ᱡᱚᱢᱟᱜ ᱞᱟᱹᱜᱤᱫ AI ᱵᱟᱝ ᱜᱮ ᱞᱟᱹᱠᱛᱤᱭᱟ᱾';
+
+  @override
+  String get how1Scan =>
+      'ᱯᱮᱠᱮᱴ ᱨᱮᱱᱟᱜ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱯᱟᱲᱦᱟᱣᱚᱜᱼᱟ᱾ ᱥᱟᱧᱪᱟᱣ ᱢᱟᱲᱟᱝ ᱟᱢ ᱮᱞ ᱠᱚ ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱮᱢ ᱛᱩᱞᱟᱹᱭᱟ᱾';
 
   @override
   String get how2 => 'ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ ᱧᱟᱢᱚᱜᱼᱟ';
@@ -4438,4 +4410,127 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get tipsInEnglish =>
       'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱥᱩᱡᱷᱟᱹᱣ ᱫᱚ ᱥᱩᱢᱩᱝ ᱤᱝᱨᱟᱡᱤ ᱟᱨ ᱦᱤᱱᱫᱤ ᱛᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
+
+  @override
+  String get logScan => 'ᱥᱠᱮᱱ';
+
+  @override
+  String get scanTitle => 'ᱯᱮᱠᱮᱴ ᱥᱠᱮᱱ ᱢᱮ';
+
+  @override
+  String get scanPoint => 'ᱵᱟᱨᱠᱳᱰ ᱥᱮ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ';
+
+  @override
+  String get scanPointTable => 'ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ';
+
+  @override
+  String get scanReading => 'ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣᱚᱜ ᱠᱟᱱᱟ, ᱯᱷᱚᱱ ᱟᱞᱚᱢ ᱞᱟᱲᱟᱣᱟ';
+
+  @override
+  String get scanReadingPhoto => 'ᱯᱷᱚᱴᱚ ᱯᱟᱲᱦᱟᱣᱚᱜ ᱠᱟᱱᱟ';
+
+  @override
+  String get scanReadTable => 'ᱚᱱᱟ ᱵᱚᱫᱚᱞ ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱢᱮ';
+
+  @override
+  String get scanNowTable => 'ᱱᱤᱛᱚᱜ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts ᱨᱮ ᱱᱚᱣᱟ ᱵᱟᱨᱠᱳᱰ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱚᱱᱟ ᱛᱟᱭᱚᱢ ᱟᱢ ᱱᱚᱣᱟ ᱡᱚᱢᱟᱜ ᱟᱨᱦᱚᱸ ᱵᱮᱵᱷᱟᱨ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts ᱨᱮ ᱱᱚᱣᱟ ᱡᱤᱱᱤᱥ ᱢᱮᱱᱟᱜᱼᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱯᱩᱥᱴᱤ ᱮᱞ ᱠᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱥᱮ ᱵᱷᱩᱞ ᱜᱮᱭᱟ᱾ ᱠᱮᱢᱨᱟ ᱯᱮᱠᱮᱴ ᱨᱮᱱᱟᱜ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾';
+
+  @override
+  String get scanTableOffline =>
+      'ᱥᱮ ᱠᱮᱢᱨᱟ ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱥᱮᱡ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱵᱮᱜᱚᱨ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱛᱮ ᱦᱚᱸ ᱠᱟᱹᱢᱤᱭᱟ᱾';
+
+  @override
+  String get scanType => 'ᱮᱞ ᱠᱚ ᱴᱟᱭᱤᱯ ᱢᱮ';
+
+  @override
+  String get scanUnclear => 'ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱢᱩᱥᱠᱤᱞ ᱜᱮᱭᱟ';
+
+  @override
+  String get scanUnclearTip =>
+      'ᱯᱷᱚᱱ ᱥᱩᱨ ᱨᱮ ᱟᱨ ᱥᱚᱡᱷᱮ ᱥᱟᱵ ᱢᱮ, ᱡᱷᱚᱞᱠᱟᱣ ᱠᱷᱚᱱ ᱵᱟᱧᱪᱟᱣ ᱠᱟᱛᱮ᱾';
+
+  @override
+  String scanMissing(String names) {
+    return 'ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ: $names᱾';
+  }
+
+  @override
+  String get scanNoTable => 'ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ';
+
+  @override
+  String get scanNoTableTip =>
+      'ᱯᱷᱚᱴᱚ ᱨᱮ ᱜᱚᱴᱟ ᱛᱟᱹᱞᱠᱟᱹ ᱛᱟᱦᱮᱱ ᱞᱟᱹᱠᱛᱤ, ᱤᱝᱨᱟᱡᱤ ᱛᱮ ᱟᱨ ᱯᱷᱟᱨᱪᱟ᱾';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider ᱛᱮ ᱯᱟᱲᱦᱟᱣ ᱦᱚᱪᱚᱭ ᱢᱮ';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱮᱫᱟᱭ';
+  }
+
+  @override
+  String get scanTableRead => 'ᱛᱟᱹᱞᱠᱟᱹ ᱯᱟᱲᱦᱟᱣ ᱮᱱᱟ';
+
+  @override
+  String get scanNumber => 'ᱥᱮ ᱵᱟᱨᱠᱳᱰ ᱴᱟᱭᱤᱯ ᱢᱮ';
+
+  @override
+  String get scanAgain => 'ᱟᱨᱦᱚᱸ ᱥᱠᱮᱱ ᱢᱮ';
+
+  @override
+  String get scanTableOpen => 'ᱮᱞ ᱠᱚ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾';
+
+  @override
+  String get scanPrivacy =>
+      'ᱛᱟᱹᱞᱠᱟᱹ ᱠᱚ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱯᱟᱲᱦᱟᱣᱚᱜᱼᱟ᱾ ᱥᱩᱢᱩᱝ ᱵᱟᱨᱠᱳᱰ ᱮᱞ Open Food Facts ᱴᱷᱮᱱ ᱠᱩᱞᱚᱜᱼᱟ᱾ ᱚᱸᱰᱮ ᱨᱮᱱᱟᱜ ᱰᱟᱴᱟ ᱵᱷᱚᱞᱮᱱᱴᱤᱭᱟᱨ ᱠᱚ ᱮᱢᱟ, ᱚᱱᱟᱛᱮ ᱞᱮᱵᱮᱞ ᱥᱟᱶ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱢᱮ᱾';
+
+  @override
+  String get scanRowNote => 'ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱠᱷᱚᱱ ᱱᱚᱣᱟ ᱯᱷᱚᱨᱢ ᱯᱮᱨᱮᱡᱟᱭ';
+
+  @override
+  String get labelPhoto => 'ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ';
+
+  @override
+  String get labelPhotoOpen => 'ᱯᱩᱥᱴᱤ ᱛᱟᱹᱞᱠᱟᱹ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ, ᱡᱷᱤᱡ ᱢᱮ';
+
+  @override
+  String get labelCompare => 'ᱮᱞ ᱠᱚ ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾ $count ᱮᱞ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ᱾',
+      one: 'ᱯᱷᱚᱴᱚ ᱥᱟᱶ ᱛᱩᱞᱟᱹ ᱢᱮ᱾ 1 ᱮᱞ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ᱾',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ ᱢᱮ';
+
+  @override
+  String get labelNotRead => 'ᱵᱟᱝ ᱯᱟᱲᱦᱟᱣ ᱞᱮᱱᱟ᱾ ᱴᱟᱭᱤᱯ ᱢᱮ᱾';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'ᱥᱟᱢᱟᱝ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱴᱚ';
+
+  @override
+  String get frontNoName =>
+      'ᱧᱩᱛᱩᱢ ᱵᱟᱝ ᱯᱟᱲᱦᱟᱣ ᱞᱮᱱᱟ᱾ ᱱᱚᱣᱟ ᱯᱷᱚᱴᱚ ᱫᱚ ᱱᱤᱛᱚᱜ ᱱᱚᱣᱟ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱠᱟᱱᱟ᱾';
 }

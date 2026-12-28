@@ -270,9 +270,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get logSearch => 'ଖୋଜନ୍ତୁ';
 
   @override
-  String get logBarcode => 'ବାରକୋଡ୍';
-
-  @override
   String added(String food) {
     return '$food ଯୋଗ ହେଲା';
   }
@@ -554,24 +551,10 @@ class AppLocalizationsOr extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'ବାରକୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ';
-
-  @override
-  String get barcodeNumber => 'କିମ୍ବା ଏଠାରେ ଲେଖନ୍ତୁ';
-
-  @override
   String get lookUp => 'ଖୋଜନ୍ତୁ';
 
   @override
   String get barcodeInvalid => 'ଖାଦ୍ୟର ବାରକୋଡରେ 8 ରୁ 14ଟି ଅଙ୍କ ଥାଏ।';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts ରେ ଏହା ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ। ଲେବଲରୁ ସଂଖ୍ୟାଗୁଡ଼ିକ ଦେଖି ଲେଖନ୍ତୁ, ତା’ପରେ ଆପଣ ଏହାକୁ ପୁଣି ବ୍ୟବହାର କରିପାରିବେ।';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts ରେ ଏହି ପ୍ରଡକ୍ଟ ଅଛି, କିନ୍ତୁ ଏହାର ପୁଷ୍ଟି ସଂଖ୍ୟାଗୁଡ଼ିକ ନାହିଁ କିମ୍ବା ଭୁଲ ଅଛି।';
 
   @override
   String get barcodeOffline =>
@@ -584,13 +567,6 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String get barcodeOff =>
       'ଏହି ପ୍ରଡକ୍ଟ ଆପଣଙ୍କ ଫୋନରେ ସେଭ୍ ନାହିଁ। ଏହାକୁ ଖୋଜିଲେ କେବଳ ବାରକୋଡ୍ ନମ୍ବର Open Food Facts ପାଖକୁ ପଠାଯାଏ।';
-
-  @override
-  String get barcodePrivacy =>
-      'କେବଳ ବାରକୋଡ୍ ନମ୍ବର ପଠାଯାଏ, Open Food Facts ପାଖକୁ। ଏହାର ତଥ୍ୟ ସ୍ୱେଚ୍ଛାସେବୀମାନେ ଦିଅନ୍ତି, ତେଣୁ ଲେବଲ୍ ସହ ମିଳାଇ ଦେଖନ୍ତୁ।';
-
-  @override
-  String get addFromLabel => 'ଲେବଲରୁ ଯୋଗ କରନ୍ତୁ';
 
   @override
   String lastDays(int count) {
@@ -1113,6 +1089,10 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଶୀଘ୍ର ଚିହ୍ନଟ ଏହି ଫୋନରେ କାମ କଲା ନାହିଁ। ତା’ ବଦଳରେ ଖାଦ୍ୟଟି ଖୋଜନ୍ତୁ।';
 
   @override
+  String get textSource =>
+      'ପୁଷ୍ଟି ତାଲିକା PaddlePaddle ର PP-OCRv6 ଦ୍ୱାରା ପଢ଼ାଯାଏ, Apache 2.0 ଲାଇସେନ୍ସ ଅଧୀନରେ। CaloLens ଏହାକୁ ଫୋନ୍ ପାଇଁ ରୂପାନ୍ତର କରିଛି।';
+
+  @override
   String get quickMatchSource =>
       'ଫଟୋରୁ ସମ୍ଭାବ୍ୟ ବ୍ୟଞ୍ଜନ ଦେଖାଇବା ପାଇଁ Google ର SigLIP 2 ବ୍ୟବହାର ହୁଏ, ଯାହାକୁ litert-community ଫୋନ୍ ପାଇଁ ରୂପାନ୍ତର କରିଛି, Apache 2.0 ଲାଇସେନ୍ସ ଅଧୀନରେ।';
 
@@ -1425,9 +1405,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get cameraClosed => 'କ୍ୟାମେରା ଖୋଲିଲା ନାହିଁ';
 
   @override
-  String get pointAtBarcode => 'କ୍ୟାମେରାରେ ବାରକୋଡ୍ ଦେଖାନ୍ତୁ';
-
-  @override
   String get lookingUp => 'ଖୋଜାଯାଉଛି';
 
   @override
@@ -1451,12 +1428,6 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 ରୁ 14ଟି ଅଙ୍କ';
-
-  @override
-  String get barcodeNotFoundTitle => 'ମିଳିଲା ନାହିଁ';
-
-  @override
-  String get barcodeNoValues => 'ପୁଷ୍ଟି ସଂଖ୍ୟା ନାହିଁ';
 
   @override
   String get barcodeOffTitle => 'ଅନଲାଇନ୍ ଖୋଜିବା ବନ୍ଦ ଅଛି';
@@ -2499,9 +2470,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get mealChanged => 'ଭୋଜନ ବଦଳାଗଲା';
 
   @override
-  String get barcodeStays => 'ଏହି ଫୋନରେ ହିଁ ଖୋଜାଯାଏ। କିଛି ପଠାଯାଏ ନାହିଁ।';
-
-  @override
   String get micLeftTitle => 'ରେକର୍ଡିଂ ବନ୍ଦ ହୋଇଗଲା';
 
   @override
@@ -2946,6 +2914,10 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String get how1Other =>
       'ଖୋଜିବା, ବାରକୋଡ୍ ଓ ଆପଣଙ୍କ ସାମ୍ପ୍ରତିକ ଖାଦ୍ୟ ପାଇଁ AI ଆଦୌ ଦରକାର ନାହିଁ।';
+
+  @override
+  String get how1Scan =>
+      'ପ୍ୟାକେଟର ପୁଷ୍ଟି ତାଲିକା ଫୋନରେ ହିଁ ପଢ଼ାଯାଏ। ସେଭ୍ କରିବା ପୂର୍ବରୁ ଆପଣ ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତି।';
 
   @override
   String get how2 => 'ଖାଦ୍ୟଗୁଡ଼ିକ ନାମ ପାଆନ୍ତି';
@@ -4428,4 +4400,127 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get tipsInEnglish => 'ପରାମର୍ଶ ଏବେ କେବଳ ଇଂରାଜୀ ଓ ହିନ୍ଦୀରେ ଅଛି।';
+
+  @override
+  String get logScan => 'ସ୍କାନ୍';
+
+  @override
+  String get scanTitle => 'ପ୍ୟାକେଟ୍ ସ୍କାନ୍ କରନ୍ତୁ';
+
+  @override
+  String get scanPoint => 'ବାରକୋଡ୍ କିମ୍ବା ପୁଷ୍ଟି ତାଲିକା';
+
+  @override
+  String get scanPointTable => 'କ୍ୟାମେରାରେ ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ';
+
+  @override
+  String get scanReading => 'ତାଲିକା ପଢ଼ାଯାଉଛି, ଫୋନ୍ ସ୍ଥିର ରଖନ୍ତୁ';
+
+  @override
+  String get scanReadingPhoto => 'ଫଟୋ ପଢ଼ାଯାଉଛି';
+
+  @override
+  String get scanReadTable => 'ତା’ ବଦଳରେ ତାଲିକା ପଢ଼ନ୍ତୁ';
+
+  @override
+  String get scanNowTable => 'ଏବେ ପୁଷ୍ଟି ତାଲିକା';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts ରେ ଏହି ବାରକୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ। କ୍ୟାମେରାରେ ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ। ତା’ପରେ ଏହା ଆପଣଙ୍କ ନିଜ ଖାଦ୍ୟ ଭାବେ ରହିବ, ଏବଂ ଆପଣ ଏହାକୁ ପୁଣି ବ୍ୟବହାର କରିପାରିବେ।';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts ରେ ଏହି ପ୍ରଡକ୍ଟ ଅଛି, କିନ୍ତୁ ଏହାର ପୁଷ୍ଟି ସଂଖ୍ୟାଗୁଡ଼ିକ ନାହିଁ କିମ୍ବା ଭୁଲ ଅଛି। କ୍ୟାମେରାରେ ପ୍ୟାକେଟର ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ।';
+
+  @override
+  String get scanTableOffline =>
+      'କିମ୍ବା କ୍ୟାମେରାରେ ପୁଷ୍ଟି ତାଲିକା ଦେଖାନ୍ତୁ। ଏହା ଇଣ୍ଟରନେଟ୍ ବିନା ଚାଲେ।';
+
+  @override
+  String get scanType => 'ପୁଷ୍ଟି ସଂଖ୍ୟା ଲେଖନ୍ତୁ';
+
+  @override
+  String get scanUnclear => 'ତାଲିକା ପଢ଼ିବା କଷ୍ଟକର';
+
+  @override
+  String get scanUnclearTip =>
+      'ଫୋନ୍ ପାଖରେ ଓ ସିଧା ଧରନ୍ତୁ, ଯେପରି ଆଲୁଅ ଚମକିବ ନାହିଁ।';
+
+  @override
+  String scanMissing(String names) {
+    return 'ମିଳିଲା ନାହିଁ: $names।';
+  }
+
+  @override
+  String get scanNoTable => 'ପୁଷ୍ଟି ତାଲିକା ମିଳିଲା ନାହିଁ';
+
+  @override
+  String get scanNoTableTip =>
+      'ଫଟୋରେ ପୂରା ତାଲିକା ରହିବା ଦରକାର। ଲେଖା ଇଂରାଜୀରେ ଓ ସ୍ପଷ୍ଟ ହୋଇଥିବା ଦରକାର।';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider ଦ୍ୱାରା ପଢ଼ାନ୍ତୁ';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider ତାଲିକା ପଢ଼ୁଛି';
+  }
+
+  @override
+  String get scanTableRead => 'ତାଲିକା ପଢ଼ାଗଲା';
+
+  @override
+  String get scanNumber => 'କିମ୍ବା ବାରକୋଡ୍ ଲେଖନ୍ତୁ';
+
+  @override
+  String get scanAgain => 'ପୁଣି ସ୍କାନ୍ କରନ୍ତୁ';
+
+  @override
+  String get scanTableOpen => 'ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।';
+
+  @override
+  String get scanPrivacy =>
+      'ତାଲିକା ଏହି ଫୋନରେ ହିଁ ପଢ଼ାଯାଏ। କେବଳ ବାରକୋଡ୍ ନମ୍ବର ପଠାଯାଏ, Open Food Facts ପାଖକୁ। ଏହାର ତଥ୍ୟ ସ୍ୱେଚ୍ଛାସେବୀମାନେ ଦିଅନ୍ତି, ତେଣୁ ଲେବଲ୍ ସହ ମିଳାଇ ଦେଖନ୍ତୁ।';
+
+  @override
+  String get scanRowNote => 'ପୁଷ୍ଟି ତାଲିକାରୁ ଏହି ଫର୍ମ ପୂରଣ କରେ';
+
+  @override
+  String get labelPhoto => 'ପୁଷ୍ଟି ତାଲିକା';
+
+  @override
+  String get labelPhotoOpen => 'ପୁଷ୍ଟି ତାଲିକାର ଫଟୋ, ଖୋଲନ୍ତୁ';
+
+  @override
+  String get labelCompare => 'ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତୁ।';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତୁ। $countଟି ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବା ଦରକାର।',
+      one: 'ଫଟୋ ସହ ମିଳାଇ ଦେଖନ୍ତୁ। 1ଟି ସଂଖ୍ୟା ଯାଞ୍ଚ କରିବା ଦରକାର।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'ଯାଞ୍ଚ କରନ୍ତୁ';
+
+  @override
+  String get labelNotRead => 'ପଢ଼ିହେଲା ନାହିଁ। ଲେଖନ୍ତୁ।';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'ସାମନା ପଟର ଫଟୋ';
+
+  @override
+  String get frontNoName =>
+      'ନାମ ପଢ଼ିହେଲା ନାହିଁ। କିନ୍ତୁ ଏହି ଫଟୋ ଏବେ ଖାଦ୍ୟର ଫଟୋ ଭାବେ ରହିବ।';
 }

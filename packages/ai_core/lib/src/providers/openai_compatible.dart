@@ -339,6 +339,20 @@ class OpenAiCompatibleProvider extends AiProvider {
   );
 
   @override
+  Future<AiResult<PrintedLabel>> copyLabel(ImageInput image) => askTwice(
+    () => chat(
+      job: AiJob.photo,
+      system:
+          '$readLabelPrompt\nReply with one JSON object with the keys '
+          '${(labelSchema['required']! as List<String>).join(', ')}.',
+      user: 'Copy the nutrition table in this photo.',
+      image: image,
+      schema: ('printed_label', labelSchema),
+    ),
+    parsePrintedLabel,
+  );
+
+  @override
   Future<AiResult<NutrientEstimate>> estimate(String food) => askTwice(
     () => chat(
       job: AiJob.text,
