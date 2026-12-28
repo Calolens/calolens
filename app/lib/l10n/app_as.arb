@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "কেৱল এই শব্দটোহে Open Food Facts-লৈ পঠিয়ায়",
   "packagedNone": "Open Food Facts-ত “{query}” নামৰ সম্পূৰ্ণ তথ্য থকা কোনো সামগ্ৰী নাই।",
   "packagedBusy": "Open Food Facts-ত এতিয়া বহুত বেছি সন্ধান হৈ আছে। এক মিনিট পিছত আকৌ চেষ্টা কৰক।",
-  "ukBody": "বহুতো খাদ্যৰ তথ্য যুক্তৰাজ্য চৰকাৰে প্ৰকাশ কৰা McCance and Widdowson’s Composition of Foods-ৰ পৰা অহা। ইয়াত Open Government Licence v3.0 লাইচেন্সৰ অধীনত দিয়া চৰকাৰী খণ্ডৰ তথ্য আছে। যুক্তৰাজ্যই এই এপটোক অনুমোদন নজনায়। ইয়াৰ শৰ্কৰাৰ হিচাপত আঁহ ধৰা নাই, USDA-ৰ হিচাপত ধৰা আছে।"
+  "ukBody": "বহুতো খাদ্যৰ তথ্য যুক্তৰাজ্য চৰকাৰে প্ৰকাশ কৰা McCance and Widdowson’s Composition of Foods-ৰ পৰা অহা। ইয়াত Open Government Licence v3.0 লাইচেন্সৰ অধীনত দিয়া চৰকাৰী খণ্ডৰ তথ্য আছে। যুক্তৰাজ্যই এই এপটোক অনুমোদন নজনায়। ইয়াৰ শৰ্কৰাৰ হিচাপত আঁহ ধৰা নাই, USDA-ৰ হিচাপত ধৰা আছে।",
+  "howToDo": "{name} কেনেকৈ কৰিব",
+  "figureOf": "{name}ৰ ছবি। {muscles}।",
+  "worksMost": "আটাইতকৈ বেছি কাম",
+  "helps": "সহায়",
+  "youNeed": "কি লাগিব",
+  "gearDumbbell": "ডাম্বেল",
+  "gearBarbell": "বাৰবেল",
+  "gearMachine": "মেচিন বা কেবল",
+  "stopFigure": "ছবিৰ লৰচৰ বন্ধ কৰক",
+  "playFigure": "ছবিৰ লৰচৰ দেখুৱাওক",
+  "figureStart": "আৰম্ভণি",
+  "figureEnd": "শেষ",
+  "tipsUnchecked": "ছবি আৰু পৰামৰ্শবোৰ CaloLens-এ বনাইছে। এতিয়ালৈ কোনো প্ৰশিক্ষকে এইবোৰ পৰীক্ষা কৰা নাই।",
+  "tipsInEnglish": "পৰামৰ্শবোৰ এতিয়ালৈ কেৱল ইংৰাজী আৰু হিন্দীত আছে।"
 }

@@ -4376,4 +4376,51 @@ class AppLocalizationsDoi extends AppLocalizations {
   @override
   String get ukBody =>
       'मतियां चीजां McCance and Widdowson’s Composition of Foods थमां औंदियां न, जिसी ब्रिटेन दी सरकार ने छापेआ ऐ। इस च सार्वजनिक खेत्तर दी जानकारी ऐ, जिसदा लाइसेंस Open Government Licence v3.0 दे तैह्‌त दित्ता गेदा ऐ। ब्रिटेन इस ऐप दी सफारश नेईं करदा। इसदे कार्ब्स च फाइबर शामल नेईं ऐ, USDA दे कार्ब्स च शामल ऐ।';
+
+  @override
+  String howToDo(String name) {
+    return '$name किʼयां करना';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name दी तस्वीर। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'सारें शा मता कम्म';
+
+  @override
+  String get helps => 'मदद';
+
+  @override
+  String get youNeed => 'केह् चाहिदा';
+
+  @override
+  String get gearDumbbell => 'डंबल';
+
+  @override
+  String get gearBarbell => 'बारबेल';
+
+  @override
+  String get gearMachine => 'मशीन जां केबल';
+
+  @override
+  String get stopFigure => 'हरकत रोको';
+
+  @override
+  String get playFigure => 'हरकत दस्सो';
+
+  @override
+  String get figureStart => 'शुरूआत';
+
+  @override
+  String get figureEnd => 'अंत';
+
+  @override
+  String get tipsUnchecked =>
+      'तस्वीर ते सुझाऽ CaloLens ने बनाए न। अजें कुसै ट्रेनर ने इंदी जांच नेईं कीती ऐ।';
+
+  @override
+  String get tipsInEnglish => 'सुझाऽ अजें सिर्फ अंगरेजी ते हिंदी च न।';
 }

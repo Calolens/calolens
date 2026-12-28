@@ -12,6 +12,8 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
+import 'figure/exercise_sheet.dart';
+import 'figure/figure.dart';
 import 'workout_text.dart';
 
 /// Chooses an exercise. One tap gives it back.
@@ -51,9 +53,14 @@ class _ExercisesScreenState extends ConsumerState<ExercisesScreen> {
     if (mounted) context.pop(x);
   }
 
+  Future<void> _show(Exercise e) async {
+    if (await showExercise(context, e, add: true) && mounted) context.pop(e);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l, all = ref.watch(exercisesProvider).value ?? exercises;
+    Widget figure(Exercise e) => ExerciseFigure(e, onTap: () => _show(e));
     final typed = _field.text.trim();
     final words = _plain(typed).split(' ').where((w) => w.isNotEmpty);
     final shown = [
@@ -125,6 +132,8 @@ class _ExercisesScreenState extends ConsumerState<ExercisesScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x7),
             child: RowTile(
+              leading: context.largeText ? null : figure(e),
+              above: context.largeText ? figure(e) : null,
               title: e.name,
               note: l.muscles(e),
               trailing: const PlusMark(Mark.plus),

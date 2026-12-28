@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "केवल ई शब्द Open Food Facts लग पठबैत अछि",
   "packagedNone": "Open Food Facts मे “{query}” लेल पूरा जानकारी वला कोनो सामान नहि अछि।",
   "packagedBusy": "Open Food Facts पर एखन बहुत बेसी खोज भऽ रहल अछि। एक मिनट बाद फेर कोशिश करू।",
-  "ukBody": "बहुत रास खेनाइक डेटा McCance and Widdowson’s Composition of Foods सँ अछि, जकरा यूके केर सरकार प्रकाशित कएलक अछि। एहि मे सार्वजनिक क्षेत्रक जानकारी अछि, जकर लाइसेंस Open Government Licence v3.0 केर अधीन देल गेल अछि। यूके एहि ऐपक समर्थन नहि करैत अछि। एकर कार्ब मे फाइबर शामिल नहि अछि, USDA केर कार्ब मे शामिल अछि।"
+  "ukBody": "बहुत रास खेनाइक डेटा McCance and Widdowson’s Composition of Foods सँ अछि, जकरा यूके केर सरकार प्रकाशित कएलक अछि। एहि मे सार्वजनिक क्षेत्रक जानकारी अछि, जकर लाइसेंस Open Government Licence v3.0 केर अधीन देल गेल अछि। यूके एहि ऐपक समर्थन नहि करैत अछि। एकर कार्ब मे फाइबर शामिल नहि अछि, USDA केर कार्ब मे शामिल अछि।",
+  "howToDo": "{name} कोना करी",
+  "figureOf": "{name} केर चित्र। {muscles}।",
+  "worksMost": "सभ सँ बेसी काज",
+  "helps": "मदति",
+  "youNeed": "की चाही",
+  "gearDumbbell": "डंबल",
+  "gearBarbell": "बारबेल",
+  "gearMachine": "मशीन वा केबल",
+  "stopFigure": "हरकत रोकू",
+  "playFigure": "हरकत देखाऊ",
+  "figureStart": "शुरुआत",
+  "figureEnd": "अंत",
+  "tipsUnchecked": "चित्र आ सुझाव CaloLens बनौने अछि। एखन धरि कोनो ट्रेनर एकरा नहि जाँचने छथि।",
+  "tipsInEnglish": "सुझाव एखन केवल अंग्रेजी आ हिंदी मे अछि।"
 }

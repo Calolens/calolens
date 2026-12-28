@@ -4378,4 +4378,52 @@ class AppLocalizationsSd extends AppLocalizations {
   @override
   String get ukBody =>
       'घणे खाधे जो डेटा McCance and Widdowson’s Composition of Foods मां अचे थो, जेको यूके जी सरकार शाया कयो आहे। उन में पब्लिक सेक्टर जी ॼाण शामिल आहे, जेका Open Government Licence v3.0 हेठि लाइसेंस थियल आहे। यूके हिन ऐप जी ताईद नथो करे। हिन डेटा जे कार्ब में फ़ाइबर शामिल न आहे, USDA जे कार्ब में शामिल आहे।';
+
+  @override
+  String howToDo(String name) {
+    return '$name कीअं करिजे';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name जी तस्वीर। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'सभ खां वधीक कमु';
+
+  @override
+  String get helps => 'मदद';
+
+  @override
+  String get youNeed => 'छा घुरिजे';
+
+  @override
+  String get gearDumbbell => 'डंबल';
+
+  @override
+  String get gearBarbell => 'बारबेल';
+
+  @override
+  String get gearMachine => 'मशीन या केबल';
+
+  @override
+  String get stopFigure => 'हरकत रोकियो';
+
+  @override
+  String get playFigure => 'हरकत ॾेखारियो';
+
+  @override
+  String get figureStart => 'शुरूआत';
+
+  @override
+  String get figureEnd => 'अंतु';
+
+  @override
+  String get tipsUnchecked =>
+      'तस्वीर ऐं सलाहूं CaloLens ठाहियूं आहिनि। अञा कंहिं बि ट्रेनर इन्हनि जी जाच न कई आहे।';
+
+  @override
+  String get tipsInEnglish =>
+      'सलाहूं हाणे सिर्फ़ अंग्रेज़ीअ ऐं हिंदीअ में आहिनि।';
 }

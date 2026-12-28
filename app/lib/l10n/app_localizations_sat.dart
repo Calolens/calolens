@@ -4390,4 +4390,52 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get ukBody =>
       'ᱟᱹᱰᱤ ᱜᱟᱱ ᱡᱚᱢᱟᱜ ᱫᱚ McCance and Widdowson’s Composition of Foods ᱠᱷᱚᱱ ᱧᱟᱢ ᱟᱠᱟᱱᱟ, ᱚᱱᱟ ᱫᱚ ᱵᱨᱤᱴᱮᱱ ᱥᱚᱨᱠᱟᱨ ᱪᱷᱟᱯᱟ ᱟᱠᱟᱫᱟᱭ᱾ ᱚᱱᱟ ᱨᱮ Open Government Licence v3.0 ᱞᱟᱛᱟᱨ ᱨᱮ ᱞᱟᱭᱥᱮᱱᱥ ᱮᱢ ᱟᱠᱟᱱ ᱯᱟᱵᱞᱤᱠ ᱥᱮᱠᱴᱚᱨ ᱨᱮᱱᱟᱜ ᱛᱚᱛᱷᱚ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱨᱤᱴᱮᱱ ᱱᱚᱣᱟ ᱮᱯ ᱨᱮᱱᱟᱜ ᱥᱚᱢᱚᱨᱛᱷᱚᱱ ᱵᱟᱭ ᱮᱢᱟ᱾ ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱠᱟᱨᱵ ᱨᱮ ᱯᱷᱟᱭᱵᱟᱨ ᱵᱟᱝ ᱞᱮᱠᱷᱟ ᱟᱠᱟᱱᱟ, USDA ᱨᱮᱱᱟᱜ ᱠᱟᱨᱵ ᱨᱮ ᱞᱮᱠᱷᱟ ᱟᱠᱟᱱᱟ᱾';
+
+  @override
+  String howToDo(String name) {
+    return '$name ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱚᱨᱟᱣᱟ';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name ᱨᱮᱭᱟᱜ ᱪᱤᱛᱟᱹᱨ᱾ $muscles᱾';
+  }
+
+  @override
+  String get worksMost => 'ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱠᱟᱹᱢᱤ';
+
+  @override
+  String get helps => 'ᱜᱚᱲᱚ';
+
+  @override
+  String get youNeed => 'ᱪᱮᱫ ᱞᱟᱹᱠᱛᱤ';
+
+  @override
+  String get gearDumbbell => 'ᱰᱟᱢᱵᱮᱞ';
+
+  @override
+  String get gearBarbell => 'ᱵᱟᱨᱵᱮᱞ';
+
+  @override
+  String get gearMachine => 'ᱢᱮᱥᱤᱱ ᱥᱮ ᱠᱮᱵᱚᱞ';
+
+  @override
+  String get stopFigure => 'ᱞᱟᱲᱟᱣ ᱵᱚᱸᱫᱚᱭ ᱢᱮ';
+
+  @override
+  String get playFigure => 'ᱞᱟᱲᱟᱣ ᱩᱫᱩᱜ ᱢᱮ';
+
+  @override
+  String get figureStart => 'ᱮᱦᱚᱵ';
+
+  @override
+  String get figureEnd => 'ᱢᱩᱪᱟᱹᱫ';
+
+  @override
+  String get tipsUnchecked =>
+      'ᱪᱤᱛᱟᱹᱨ ᱟᱨ ᱥᱩᱡᱷᱟᱹᱣ ᱫᱚ CaloLens ᱵᱮᱱᱟᱣ ᱟᱠᱟᱫᱼᱟ᱾ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱭ ᱴᱨᱮᱱᱟᱨ ᱦᱚᱸ ᱵᱟᱭ ᱧᱮᱞ ᱵᱤᱲᱟᱹᱣ ᱟᱠᱟᱫᱼᱟ᱾';
+
+  @override
+  String get tipsInEnglish =>
+      'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱥᱩᱡᱷᱟᱹᱣ ᱫᱚ ᱥᱩᱢᱩᱝ ᱤᱝᱨᱟᱡᱤ ᱟᱨ ᱦᱤᱱᱫᱤ ᱛᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
 }

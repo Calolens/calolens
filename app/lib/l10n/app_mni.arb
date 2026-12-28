@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "ꯋꯥꯍꯩ ꯑꯁꯤ ꯈꯛꯇ Open Food Facts ꯇ ꯊꯥꯢ",
   "packagedNone": "Open Food Facts ꯇ “{query}” ꯒꯤꯗꯃꯛ ꯗꯦꯇꯥ ꯃꯄꯨꯡ ꯐꯥꯕ ꯄ꯭ꯔꯣꯗꯛꯠ ꯂꯩꯇꯦ꯫",
   "packagedBusy": "ꯍꯧꯖꯤꯛ Open Food Facts ꯇ ꯊꯤꯕ ꯌꯥꯝꯅ ꯌꯥꯝꯂꯦ꯫ ꯃꯤꯅꯤꯠ ꯑꯃꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫",
-  "ukBody": "ꯆꯤꯟꯖꯥꯛ ꯀꯌꯥ ꯑꯃꯒꯤ ꯗꯦꯇꯥ UK ꯁꯔꯀꯥꯔꯅ ꯐꯣꯡꯕ McCance and Widdowson’s Composition of Foods ꯇꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯁꯤꯗ Open Government Licence v3.0 ꯒꯤ ꯃꯈꯥꯗ ꯂꯥꯏꯁꯦꯟꯁ ꯄꯤꯔꯕ ꯄꯕ꯭ꯂꯤꯛ ꯁꯦꯛꯇꯔꯒꯤ ꯏꯟꯐꯣꯔꯃꯦꯁꯟ ꯌꯥꯎꯏ꯫ UK ꯅ ꯑꯦꯞ ꯑꯁꯤꯕꯨ ꯁꯧꯒꯠꯇꯦ꯫ ꯃꯁꯤꯒꯤ ꯀꯥꯔꯕꯗ ꯐꯥꯏꯕꯔ ꯌꯥꯎꯗꯦ, USDA ꯒꯤ ꯀꯥꯔꯕꯗꯗꯤ ꯌꯥꯎꯏ꯫"
+  "ukBody": "ꯆꯤꯟꯖꯥꯛ ꯀꯌꯥ ꯑꯃꯒꯤ ꯗꯦꯇꯥ UK ꯁꯔꯀꯥꯔꯅ ꯐꯣꯡꯕ McCance and Widdowson’s Composition of Foods ꯇꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯁꯤꯗ Open Government Licence v3.0 ꯒꯤ ꯃꯈꯥꯗ ꯂꯥꯏꯁꯦꯟꯁ ꯄꯤꯔꯕ ꯄꯕ꯭ꯂꯤꯛ ꯁꯦꯛꯇꯔꯒꯤ ꯏꯟꯐꯣꯔꯃꯦꯁꯟ ꯌꯥꯎꯏ꯫ UK ꯅ ꯑꯦꯞ ꯑꯁꯤꯕꯨ ꯁꯧꯒꯠꯇꯦ꯫ ꯃꯁꯤꯒꯤ ꯀꯥꯔꯕꯗ ꯐꯥꯏꯕꯔ ꯌꯥꯎꯗꯦ, USDA ꯒꯤ ꯀꯥꯔꯕꯗꯗꯤ ꯌꯥꯎꯏ꯫",
+  "howToDo": "{name} ꯀꯔꯝꯅ ꯇꯧꯒꯗꯒꯦ",
+  "figureOf": "{name} ꯒꯤ ꯂꯥꯏꯌꯦꯛ꯫ {muscles}꯫",
+  "worksMost": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯅ ꯊꯕꯛ ꯇꯧꯕ",
+  "helps": "ꯃꯇꯦꯡ",
+  "youNeed": "ꯀꯔꯤ ꯃꯊꯧ ꯇꯥꯕꯒꯦ",
+  "gearDumbbell": "ꯗꯝꯕꯦꯜ",
+  "gearBarbell": "ꯕꯥꯔꯕꯦꯜ",
+  "gearMachine": "ꯃꯦꯁꯤꯟ ꯅꯠꯇ꯭ꯔꯒ ꯀꯦꯕꯜ",
+  "stopFigure": "ꯂꯦꯡꯕ ꯂꯦꯞꯍꯟꯕꯤꯌꯨ",
+  "playFigure": "ꯂꯦꯡꯕ ꯎꯠꯄꯤꯌꯨ",
+  "figureStart": "ꯍꯧꯕ",
+  "figureEnd": "ꯂꯣꯏꯕ",
+  "tipsUnchecked": "ꯂꯥꯏꯌꯦꯛ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯄꯥꯎꯇꯥꯛꯁꯤꯡ ꯑꯁꯤ CaloLens ꯅ ꯁꯦꯝꯕꯅꯤ꯫ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯗ ꯇ꯭ꯔꯦꯅꯔ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯠꯇꯅ ꯌꯦꯡꯁꯤꯟꯗ꯭ꯔꯤ꯫",
+  "tipsInEnglish": "ꯄꯥꯎꯇꯥꯛꯁꯤꯡ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯗ ꯏꯪꯂꯤꯁ ꯑꯃꯁꯨꯡ ꯍꯤꯟꯗꯤ ꯈꯛꯇꯗ ꯂꯩ꯫"
 }

@@ -17,6 +17,8 @@ import '../../widgets/controls.dart';
 import '../../widgets/number_row.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
+import 'figure/exercise_sheet.dart';
+import 'figure/figure.dart';
 import 'workout_text.dart';
 
 /// Changes a plan. Every change is stored at once.
@@ -209,6 +211,11 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final all = {
       for (final x in ref.watch(exercisesProvider).value ?? exercises) x.id: x,
     };
+    Widget figure(Exercise e) => ExerciseFigure(
+      e,
+      color: Hue.bone,
+      onTap: () => showExercise(context, e),
+    );
     return AppPage(
       title: _title,
       children: [
@@ -284,6 +291,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                     if (all[e.id] case final x?)
                       RowTile(
                         color: Hue.white,
+                        leading: context.largeText ? null : figure(x),
+                        above: context.largeText ? figure(x) : null,
                         title: x.name,
                         note: l.list([
                           l.setsCount(e.sets),

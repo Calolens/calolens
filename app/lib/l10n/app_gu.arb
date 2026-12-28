@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "ફક્ત આ શબ્દ Open Food Facts ને મોકલાય છે",
   "packagedNone": "Open Food Facts પાસે “{query}” માટે પૂરી માહિતીવાળી કોઈ પ્રોડક્ટ નથી.",
   "packagedBusy": "Open Food Facts પર અત્યારે વધુ પડતી શોધ થઈ રહી છે. એક મિનિટ પછી ફરી પ્રયાસ કરો.",
-  "ukBody": "ઘણા ખોરાકનો ડેટા McCance and Widdowson’s Composition of Foods માંથી આવે છે, જે યુકેની સરકારે પ્રકાશિત કર્યું છે. એમાં જાહેર ક્ષેત્રની (પબ્લિક સેક્ટરની) માહિતી છે, જેનું લાઇસન્સ Open Government Licence v3.0 હેઠળ છે. યુકે આ એપનું સમર્થન કરતું નથી. આ ડેટાના કાર્બ્સમાં ફાઇબર ગણાતું નથી, USDA ના કાર્બ્સમાં ગણાય છે."
+  "ukBody": "ઘણા ખોરાકનો ડેટા McCance and Widdowson’s Composition of Foods માંથી આવે છે, જે યુકેની સરકારે પ્રકાશિત કર્યું છે. એમાં જાહેર ક્ષેત્રની (પબ્લિક સેક્ટરની) માહિતી છે, જેનું લાઇસન્સ Open Government Licence v3.0 હેઠળ છે. યુકે આ એપનું સમર્થન કરતું નથી. આ ડેટાના કાર્બ્સમાં ફાઇબર ગણાતું નથી, USDA ના કાર્બ્સમાં ગણાય છે.",
+  "howToDo": "{name} કેવી રીતે કરવું",
+  "figureOf": "{name} નું ચિત્ર. {muscles}.",
+  "worksMost": "સૌથી વધુ કામ",
+  "helps": "મદદ",
+  "youNeed": "શું જોઈએ",
+  "gearDumbbell": "ડમ્બેલ",
+  "gearBarbell": "બારબેલ",
+  "gearMachine": "મશીન કે કેબલ",
+  "stopFigure": "હલનચલન રોકો",
+  "playFigure": "હલનચલન બતાવો",
+  "figureStart": "શરૂઆત",
+  "figureEnd": "અંત",
+  "tipsUnchecked": "ચિત્ર અને સૂચનો CaloLens એ બનાવ્યાં છે. હજી કોઈ ટ્રેનરે તે તપાસ્યાં નથી.",
+  "tipsInEnglish": "સૂચનો હમણાં ફક્ત અંગ્રેજી અને હિન્દીમાં છે."
 }

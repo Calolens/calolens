@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "फकत हें उतर Open Food Facts कडेन धाडटा",
   "packagedNone": "Open Food Facts कडेन “{query}” खातीर पुराय म्हायती आशिल्लें उत्पादन ना.",
   "packagedBusy": "Open Food Facts कडेन आतां खूब चड सोद येतात. एका मिनटान परत यत्न करात.",
-  "ukBody": "खूब खाणां McCance and Widdowson’s Composition of Foods हातूंतल्यान येतात, जें यूके सरकारान उजवाडायलां. तातूंत Open Government Licence v3.0 परवान्या सकयल दिल्ली सार्वजनीक क्षेत्राची म्हायती आसा. यूके ह्या ॲपाक पाठिंबो दिना. ताच्या कार्ब्सांत फायबर धरिना, USDA च्या कार्ब्सांत तो धरतात."
+  "ukBody": "खूब खाणां McCance and Widdowson’s Composition of Foods हातूंतल्यान येतात, जें यूके सरकारान उजवाडायलां. तातूंत Open Government Licence v3.0 परवान्या सकयल दिल्ली सार्वजनीक क्षेत्राची म्हायती आसा. यूके ह्या ॲपाक पाठिंबो दिना. ताच्या कार्ब्सांत फायबर धरिना, USDA च्या कार्ब्सांत तो धरतात.",
+  "howToDo": "{name} कशें करचें",
+  "figureOf": "{name} चें चित्र. {muscles}.",
+  "worksMost": "सगळ्यांत चड काम",
+  "helps": "मजत",
+  "youNeed": "कितें जाय",
+  "gearDumbbell": "डंबेल",
+  "gearBarbell": "बारबेल",
+  "gearMachine": "मशीन वा केबल",
+  "stopFigure": "हालचाल थांबयात",
+  "playFigure": "हालचाल दाखयात",
+  "figureStart": "सुरवात",
+  "figureEnd": "शेवट",
+  "tipsUnchecked": "चित्र आनी सुचोवण्यो CaloLens न तयार केल्यात. अजून खंयच्याच प्रशिक्षकान तांची तपासणी करूंक ना.",
+  "tipsInEnglish": "सुचोवण्यो सद्या फकत इंग्लीश आनी हिंदींत आसात."
 }

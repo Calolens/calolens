@@ -4389,4 +4389,52 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String get ukBody =>
       'बहूनि खाद्यानि McCance and Widdowson’s Composition of Foods इत्यतः आगच्छन्ति, यत् UK-सर्वकारेण प्रकाशितम्। तस्मिन् Open Government Licence v3.0 इति अनुज्ञापत्रस्य अधीना सार्वजनिकक्षेत्रस्य सूचना अस्ति। UK-देशः एतम् अनुप्रयोगं न अनुमोदयति। तस्य कार्बोहाइड्रेटे खाद्यतन्तुः न गण्यते, USDA इत्यस्य कार्बोहाइड्रेटे तु गण्यते।';
+
+  @override
+  String howToDo(String name) {
+    return '$name कथं कर्तव्यम्';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name इत्यस्य चित्रम्। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'अधिकतमं कार्यम्';
+
+  @override
+  String get helps => 'साहाय्यम्';
+
+  @override
+  String get youNeed => 'किम् आवश्यकम्';
+
+  @override
+  String get gearDumbbell => 'डम्बेल्';
+
+  @override
+  String get gearBarbell => 'बारबेल्';
+
+  @override
+  String get gearMachine => 'यन्त्रं केबलं वा';
+
+  @override
+  String get stopFigure => 'गतिं स्थगयतु';
+
+  @override
+  String get playFigure => 'गतिं दर्शयतु';
+
+  @override
+  String get figureStart => 'आरम्भः';
+
+  @override
+  String get figureEnd => 'अन्तः';
+
+  @override
+  String get tipsUnchecked =>
+      'चित्रं सूचनाः च CaloLens इत्यनेन निर्मितानि। अद्यावधि कोऽपि प्रशिक्षकः एतानि न परीक्षितवान्।';
+
+  @override
+  String get tipsInEnglish =>
+      'अधुना सूचनाः केवलम् आङ्ग्लभाषायां हिन्दीभाषायां च सन्ति।';
 }

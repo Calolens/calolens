@@ -4359,4 +4359,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ukBody =>
       'Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it.';
+
+  @override
+  String howToDo(String name) {
+    return 'How to do $name';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return 'Drawing of $name. $muscles.';
+  }
+
+  @override
+  String get worksMost => 'Works most';
+
+  @override
+  String get helps => 'Helps';
+
+  @override
+  String get youNeed => 'You need';
+
+  @override
+  String get gearDumbbell => 'Dumbbells';
+
+  @override
+  String get gearBarbell => 'A barbell';
+
+  @override
+  String get gearMachine => 'A machine or a cable';
+
+  @override
+  String get stopFigure => 'Stop the movement';
+
+  @override
+  String get playFigure => 'Show the movement';
+
+  @override
+  String get figureStart => 'Start';
+
+  @override
+  String get figureEnd => 'End';
+
+  @override
+  String get tipsUnchecked =>
+      'The drawing and the tips come from CaloLens. No trainer has checked them yet.';
+
+  @override
+  String get tipsInEnglish => 'The tips are only in English and Hindi for now.';
 }

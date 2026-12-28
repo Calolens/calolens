@@ -6910,6 +6910,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it.'**
   String get ukBody;
+
+  /// No description provided for @howToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to do {name}'**
+  String howToDo(String name);
+
+  /// No description provided for @figureOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing of {name}. {muscles}.'**
+  String figureOf(String name, String muscles);
+
+  /// No description provided for @worksMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Works most'**
+  String get worksMost;
+
+  /// No description provided for @helps.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps'**
+  String get helps;
+
+  /// No description provided for @youNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'You need'**
+  String get youNeed;
+
+  /// No description provided for @gearDumbbell.
+  ///
+  /// In en, this message translates to:
+  /// **'Dumbbells'**
+  String get gearDumbbell;
+
+  /// No description provided for @gearBarbell.
+  ///
+  /// In en, this message translates to:
+  /// **'A barbell'**
+  String get gearBarbell;
+
+  /// No description provided for @gearMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'A machine or a cable'**
+  String get gearMachine;
+
+  /// No description provided for @stopFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the movement'**
+  String get stopFigure;
+
+  /// No description provided for @playFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the movement'**
+  String get playFigure;
+
+  /// No description provided for @figureStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get figureStart;
+
+  /// No description provided for @figureEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get figureEnd;
+
+  /// No description provided for @tipsUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'The drawing and the tips come from CaloLens. No trainer has checked them yet.'**
+  String get tipsUnchecked;
+
+  /// No description provided for @tipsInEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'The tips are only in English and Hindi for now.'**
+  String get tipsInEnglish;
 }
 
 class _AppLocalizationsDelegate

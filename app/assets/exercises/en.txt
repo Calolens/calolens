@@ -1,0 +1,373 @@
+# bench_press
+Lie with your eyes under the bar and both feet flat on the floor.
+Pull your shoulder blades together and keep them on the bench.
+Lower the bar to the middle of your chest, then press it up until your arms are straight.
+Use the safety bars or ask someone to stand by when the weight is heavy.
+
+# db_bench_press
+Start with the dumbbells above your chest and both feet flat on the floor.
+Lower them beside your chest, with your elbows pointing partly towards your feet, not straight out to the sides.
+Press up until your arms are straight, without knocking the dumbbells together.
+
+# incline_db_press
+Set the back of the bench to about 30 to 45 degrees.
+Lower the dumbbells beside your upper chest, with your forearms upright.
+Keep your lower back on the bench while you press up.
+
+# incline_bench_press
+Set the back of the bench to about 30 to 45 degrees.
+Lower the bar to your upper chest, just below the collarbones.
+Press straight up, and keep your shoulder blades on the bench.
+Use the safety bars or ask someone to stand by when the weight is heavy.
+
+# chest_press_machine
+Set the seat so that the handles are level with the middle of your chest.
+Keep your back on the pad while you push.
+Come back slowly, until you feel a light stretch in your chest.
+
+# cable_fly
+Take one small step ahead, so that the cables pull a little from the start.
+Keep a slight bend in your elbows and bring your hands together in a wide curve.
+Open your arms slowly, no further than is comfortable for your shoulders.
+
+# pec_deck
+Set the seat so that your hands are level with your chest.
+Bring the handles together with your chest, not by pushing your shoulders forward.
+Open slowly, no further than is comfortable for your shoulders.
+
+# push_up
+Put your hands a little wider than your shoulders.
+Keep one straight line from head to heels: tighten your belly and your bottom.
+Lower your chest until it is just above the floor, then push up.
+
+# knee_push_up
+Put your knees down and keep a straight line from your head to your knees.
+Lower your chest between your hands, with your elbows pointing back at an angle, not straight out.
+When 15 are easy, try a few on your toes.
+
+# hindu_push_up
+Start with your hips high and your arms and back in one line.
+Bend your elbows and glide forward, with your chest close to the floor.
+Finish with your chest up and your hips low, then push your hips back up.
+
+# lat_pulldown
+Hold the bar a little wider than your shoulders and sit tall.
+Pull your elbows down towards your sides until the bar is below your chin.
+Let the bar go up slowly until your arms are straight. Never pull it behind your neck.
+
+# pull_up
+Hang with straight arms, your palms facing away from you.
+Pull your elbows down until your chin is above the bar.
+Lower yourself slowly. If it is too hard, loop a long band over the bar and put a foot in it.
+
+# chin_up
+Hang with straight arms, your palms facing you, about as wide as your shoulders.
+Pull until your chin is above the bar, without swinging your legs.
+Lower yourself slowly until your arms are straight again.
+
+# barbell_row
+Push your hips back and lean forward, with your back straight and your knees slightly bent.
+Pull the bar to your belly and keep your elbows close.
+Lower it slowly. If your back starts to round, take less weight.
+
+# db_row
+Put one knee and one hand on the bench and keep your back flat.
+Pull the dumbbell towards your hip, not towards your armpit.
+Lower it slowly until your arm is straight, without turning your body.
+
+# cable_row
+Sit tall with your knees a little bent.
+Pull the handle to your belly and bring your shoulder blades together.
+Let your arms go straight slowly, without rounding your back.
+
+# chest_supported_row
+Rest your chest on the pad and your feet on the plate.
+Pull your elbows back past your ribs, with your chest on the pad.
+Lower the weight slowly until your arms are straight.
+
+# inverted_row
+Lie under a low bar that cannot move and hold it a little wider than your shoulders.
+Keep your body as straight as a board and pull your chest to the bar.
+It is easier with bent knees or a higher bar.
+
+# backpack_row
+Fill a backpack with books or water bottles and hold it by the top.
+Push your hips back and lean forward, with your back straight.
+Pull the bag to your belly, then lower it slowly.
+
+# superman
+Lie face down with your arms stretched out in front of you.
+Lift your arms, chest and legs a little off the floor and look down.
+Stay up for a second, then come down slowly. A small lift is enough.
+
+# shrug
+Stand tall with the dumbbells at your sides.
+Lift your shoulders straight up towards your ears, without rolling them.
+Stay up for a second, then lower them slowly.
+
+# overhead_press
+Start with the bar just above your collarbones and your forearms upright.
+Tighten your belly and your bottom, so that you don't lean back.
+Press straight up, and move your head back a little to let the bar pass.
+
+# db_shoulder_press
+Start with the dumbbells beside your ears and your forearms upright.
+Press up until your arms are straight, with your back on the pad.
+Lower them slowly to the height of your ears.
+
+# shoulder_press_machine
+Set the seat so that the handles are level with your shoulders.
+Keep your back on the pad and press up without a jerk.
+Come down slowly until your hands are beside your chin.
+
+# lateral_raise
+Hold light dumbbells at your sides, with your elbows a little bent.
+Lift your arms to the sides until they are level with your shoulders.
+Lower them slowly, without swinging your body.
+
+# rear_delt_fly
+Push your hips back and lean forward, with your back straight.
+Open your arms to the sides, with your elbows a little bent.
+Use light dumbbells and keep your shoulders away from your ears.
+
+# face_pull
+Set the cable to the height of your face and hold the rope with both hands.
+Pull it towards your forehead, with your elbows high and out.
+At the end, your hands are beside your ears. Go back slowly.
+
+# pike_push_up
+Lift your hips high, so that your body looks like an upturned V.
+Bend your elbows and lower your head towards the floor, a little ahead of your hands.
+Push back up until your arms are straight.
+
+# db_curl
+Stand tall with your elbows close to your sides.
+Curl the dumbbells up without moving your upper arms.
+Lower them slowly until your arms are almost straight.
+
+# barbell_curl
+Hold the bar about as wide as your shoulders, with your palms up.
+Keep your elbows at your sides and curl the bar up.
+Don't lean back. If you have to swing, take less weight.
+
+# hammer_curl
+Hold the dumbbells with your thumbs up, like two hammers.
+Keep your elbows at your sides and lift.
+Lower slowly, and keep your wrists straight.
+
+# cable_curl
+Stand facing the low cable, one step away from it.
+Keep your elbows at your sides and curl the handle up.
+Lower the handle slowly, so that the cable always pulls a little.
+
+# backpack_curl
+Fill a backpack and hold it by the top with both hands.
+Keep your elbows at your sides and lift the bag towards your chest.
+Lower it slowly. Add a book when it gets easy.
+
+# triceps_pushdown
+Stand close to the cable with your elbows at your sides.
+Push the handle down until your arms are straight.
+Let it come up slowly, only as far as you can without moving your elbows.
+
+# overhead_triceps
+Hold one dumbbell with both hands above your head.
+Lower it behind your head, with your elbows pointing up.
+Straighten your arms without arching your back.
+
+# skull_crusher
+Lie on the bench with straight arms, the bar above your shoulders.
+Bend only your elbows and lower the bar towards the top of your head, slowly.
+Start with a light weight, and stop if your elbows hurt.
+
+# dip
+Hold yourself up with straight arms between two firm bars.
+Lean forward a little and lower yourself until your upper arms are parallel to the floor.
+Push up. Don't go deeper if your shoulders hurt.
+
+# chair_dip
+Use a firm chair against a wall, so that it cannot slip.
+Keep your back close to the chair and lower yourself until your elbows are almost at a right angle.
+Push up with your arms. With bent knees it is easier. Stop if your shoulders hurt.
+
+# back_squat
+Rest the bar on your upper back, not on your neck.
+Push your hips back and down, with your knees pointing the same way as your toes.
+Go only as deep as you can with a straight back, then push up through your whole foot.
+Squat inside a rack with the safety bars set.
+
+# front_squat
+Rest the bar on the front of your shoulders, with your elbows high.
+Go down between your knees and keep your chest up.
+Push up through your whole foot, without letting your elbows drop.
+Squat inside a rack with the safety bars set.
+
+# goblet_squat
+Hold one dumbbell upright, close to your chest.
+Sit down between your knees, with your heels on the floor.
+Push up through your whole foot and stand tall.
+
+# leg_press
+Put your feet as wide as your shoulders on the plate.
+Lower the weight slowly, only as far as you can with your lower back on the pad.
+Push with your whole foot, and don't lock your knees hard.
+
+# leg_extension
+Set the seat so that your knees are level with the turning point of the machine.
+Straighten your legs without a kick and stop for a second.
+Lower the weight slowly.
+
+# split_squat
+Put one foot on a low bench behind you and the other well in front. Hold a dumbbell in each hand, or start without weight.
+Go straight down until your front thigh is almost level.
+Push up with your front leg. Then change sides.
+
+# lunge
+Take a long step and lower your back knee until it is just above the floor.
+Keep your front heel down and your upper body tall.
+Push off and go straight into the next step with the other leg.
+
+# bodyweight_squat
+Stand as wide as your shoulders, with your toes a little out.
+Push your hips back and down, as if you were sitting down on a low chair.
+Keep your heels on the floor and stand up tall.
+
+# hindu_squat
+Stand with your arms in front of you.
+Go down and let your heels come up while your arms swing back.
+Swing your arms forward and stand up in one smooth movement. Stop if your knees hurt.
+
+# step_up
+Put your whole foot on a firm box or a step.
+Push up with the leg on the box, not with the foot on the floor.
+Stand tall, then come down slowly. Then change sides.
+
+# wall_sit
+Lean your back on a wall and slide down.
+Stop when your thighs are almost level, with your knees above your ankles.
+Hold and keep breathing. A higher position is easier.
+
+# romanian_deadlift
+Stand tall with the bar at your thighs and your knees slightly bent.
+Push your hips back and slide the bar down close to your legs, with a straight back.
+Stop when you feel a stretch in the backs of your thighs, then push your hips forward.
+
+# db_romanian_deadlift
+Hold the dumbbells in front of your thighs, with your knees slightly bent.
+Push your hips back and let the dumbbells go down close to your legs.
+Stop when the backs of your thighs are stretched. Your back stays straight.
+
+# deadlift
+Stand with the bar above the middle of your feet and hold it just outside your legs.
+Straighten your back and tighten your belly before you lift.
+Push the floor away and keep the bar close to your legs. Lower it the same way.
+
+# leg_curl
+Lie face down with your knees just past the end of the bench.
+Bend your knees and pull your heels towards your bottom, with your hips on the bench.
+Lower the weight slowly.
+
+# towel_leg_curl
+Lie on your back on a smooth floor, with your heels on a towel.
+Lift your hips and keep them up the whole time.
+Slide your heels away slowly, then pull them back.
+
+# hip_thrust
+Rest your upper back on the edge of a firm bench and the bar, with a thick pad, on your hips.
+Push your hips up until your body is level from your shoulders to your knees.
+Stay up for a second. Don't arch your lower back.
+
+# glute_bridge
+Lie on your back with your knees bent and your feet flat.
+Push through your heels and lift your hips until your body is straight from knees to shoulders.
+Stay up for a second, then come down slowly.
+
+# single_leg_bridge
+Lie on your back with one foot flat and the other leg up.
+Lift your hips with the leg on the floor and keep them level.
+Come down slowly. Then change sides.
+
+# hip_abduction
+Sit with your back on the pad and the pads outside your knees.
+Push your knees apart slowly and stop for a second.
+Come back slowly, without letting the weight drop.
+
+# standing_calf_raise
+Stand with the front half of your feet on the edge of the foot plate or a step.
+Let your heels sink until your calves are stretched.
+Rise onto your toes as high as you can, and stop for a second.
+
+# seated_calf_raise
+Put the front half of your feet on the edge of the foot plate and the pad just above your knees.
+Let your heels sink slowly.
+Lift your heels as high as you can, and stop for a second.
+
+# single_leg_calf_raise
+Stand on a step with the front half of one foot, and hold on to a wall.
+Let your heel sink, then rise as high as you can.
+Go slowly in both directions. Then change sides.
+
+# plank
+Put your elbows under your shoulders.
+Lift your knees and keep one straight line from head to heels.
+Tighten your belly and your bottom, and keep breathing. Stop when your hips sink.
+
+# side_plank
+Lie on your side with your elbow under your shoulder.
+Lift your hips until your body is straight from head to feet.
+Hold and keep breathing. With bent knees it is easier. Then change sides.
+
+# dead_bug
+Lie on your back with your arms up and your knees above your hips.
+Slowly lower one arm and the opposite leg until they are just above the floor.
+Your lower back stays on the floor. Come back and change sides.
+
+# crunch
+Lie on your back with your knees bent and your hands beside your head.
+Lift only your shoulder blades off the floor and breathe out.
+Don't pull on your neck. Come down slowly.
+
+# cable_crunch
+Kneel in front of the cable and hold the rope beside your head.
+Round your back and bring your ribs towards your hips.
+Your hips stay still. The work comes from your belly, not from your arms.
+
+# hanging_leg_raise
+Hang from the bar with straight arms and stop any swinging.
+Lift your legs until they are level, without swinging.
+Lower them slowly. With bent knees it is easier.
+
+# walk
+Walk fast enough that you can still talk but not sing.
+Look ahead and let your arms swing.
+A ten-minute walk after a meal is a good start.
+
+# run
+Start slowly. In the beginning, run for a minute, then walk for two, and repeat.
+Take short, quick steps and keep your shoulders loose.
+Add only a little each week.
+
+# cycle
+Set the saddle so that your knee is still a little bent when the pedal is at its lowest.
+Pedal evenly in an easy gear.
+Wear a helmet on the road, and lights in the dark.
+
+# swim
+Stay long and flat in the water.
+Breathe out under water, and turn your head to the side to breathe in.
+Swim where there is a lifeguard, and rest between lengths.
+
+# skip
+Turn the rope from your wrists, not from your arms.
+Jump only as high as the rope needs, and land softly on the front of your feet.
+Start with 20 to 30 seconds, then rest.
+
+# surya_namaskar
+Move with your breath: breathe in when you stretch, breathe out when you fold.
+Step into each position, without jumping.
+Go only as deep as feels good. In the next round, start with the other leg.
+
+# sport
+Warm up for five minutes before you play.
+Start easy, and take short breaks to drink.
+Write down only the minutes that you really move.

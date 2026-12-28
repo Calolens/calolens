@@ -4401,4 +4401,52 @@ class AppLocalizationsKs extends AppLocalizations {
   @override
   String get ukBody =>
       'وارِیاہ کھیٚن چیٖز چھِ McCance and Widdowson’s Composition of Foods پؠٹھہٕ یِوان، یُس برطانیہٕ چہِ حکوٗمَتِ شایع کۆرمُت چھُ۔ اَتھ منٛز چھےٚ پَبلِک سیکٹَرٕچ معلوٗمات، یۄسہٕ Open Government Licence v3.0 لایسَنسَس تَحَت چھےٚ۔ برطانیہ چھُ نہٕ یَمہِ ایپِ ہٕنٛز تٲیید کَران۔ اَمہِ ڈیٹا کؠن کاربزَن منٛز چھُ نہٕ فایبَر شٲمِل، USDA کؠن کاربزَن منٛز چھُ شٲمِل۔';
+
+  @override
+  String howToDo(String name) {
+    return '$name کِتھہٕ پٲٹھۍ کَرُن';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name ہٕنٛز تَصویر۔ $muscles۔';
+  }
+
+  @override
+  String get worksMost => 'ساروٕے کھۄتہٕ زیادٕ کٲم';
+
+  @override
+  String get helps => 'مَدَد';
+
+  @override
+  String get youNeed => 'کیٛاہ چھُ ضروٗری';
+
+  @override
+  String get gearDumbbell => 'ڈَمبَل';
+
+  @override
+  String get gearBarbell => 'باربیل';
+
+  @override
+  String get gearMachine => 'مَشیٖن یا کیبَل';
+
+  @override
+  String get stopFigure => 'حَرکَت رُکٲوِو';
+
+  @override
+  String get playFigure => 'حَرکَت ہٲوِو';
+
+  @override
+  String get figureStart => 'شُروٗع';
+
+  @override
+  String get figureEnd => 'اَنٛد';
+
+  @override
+  String get tipsUnchecked =>
+      'تَصویر تہٕ مَشوَرٕ چھِ CaloLens اَن بَنٲوِمٕتۍ۔ وُنۍ تام چھےٚ نہٕ کٲنٛسہِ ٹرینَرَن یِمَن ہٕنٛز جانٛچ کٔرمٕژ۔';
+
+  @override
+  String get tipsInEnglish =>
+      'مَشوَرٕ چھِ وُنۍ صِرف اَنٛگریٖزی تہٕ ہِنٛدی منٛز۔';
 }

@@ -10,7 +10,7 @@ A free, open-source calorie and macro tracker for Android, made for Indian meals
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 - **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central and 2,600 from the UK. Almost all have a picture.
 - **Your food database.** Look through every food, filter the list, correct any number, name or picture, add your own foods, and choose which sources the search uses.
-- **Goals and training.** A goal calculator with macros you can edit, a workout log, a check-in every two weeks and ten short guides with their studies, in English and Hindi. [How the numbers are worked out](docs/goals-and-training.md).
+- **Goals and training.** A goal calculator with macros you can edit, a workout log with a moving figure and tips for each of its 74 exercises, a check-in every two weeks and ten short guides with their studies, in English and Hindi. [How the numbers are worked out](docs/goals-and-training.md).
 - **Works offline.** Search, typed meals, your own foods, products you used before, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
 - **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off. Backup is a file you encrypt with your own passphrase; it holds the pictures you chose for foods, but not the meal photos.
 
