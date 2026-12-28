@@ -2971,7 +2971,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get how7More =>
-      'There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.';
+      'There is no account and no copy anywhere else. A backup is a file that you make.';
 
   @override
   String get how8 => 'You get a summary';

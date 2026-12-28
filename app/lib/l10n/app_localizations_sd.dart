@@ -2982,7 +2982,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get how7More =>
-      'को खातो न आहे ऐं ॿिए किथे बि का कॉपी न आहे। बैकअप उहा फ़ाइल आहे, जेका तव्हां ठाहियो था, अहिड़े पासवर्ड सां जंहिं जी ख़बर सिर्फ़ तव्हां खे आहे।';
+      'को खातो न आहे ऐं ॿिए किथे बि का कॉपी न आहे। बैकअप उहा फ़ाइल आहे, जेका तव्हां ठाहियो था।';
 
   @override
   String get how8 => 'तव्हां खे सारु मिले थो';
@@ -4521,7 +4521,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get lockBackupOn =>
-      'जंहिंखे पासवर्ड ख़बर आहे, सिर्फ़ उहो फ़ाइल खोले सघे थो।';
+      'जंहिंखे पासवर्ड जी ख़बर आहे, सिर्फ़ उहो फ़ाइल खोले सघे थो।';
 
   @override
   String get lockBackupOff => 'जंहिं वटि फ़ाइल हुजे, उहो इन खे पढ़ी सघे थो।';

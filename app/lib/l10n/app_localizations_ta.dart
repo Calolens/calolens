@@ -3029,7 +3029,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get how7More =>
-      'கணக்கு எதுவும் இல்லை, வேறு எங்கும் நகலும் இல்லை. பேக்கப் என்பது நீங்கள் உருவாக்கும் ஒரு ஃபைல், அதன் கடவுச்சொற்றொடர் உங்களுக்கு மட்டுமே தெரியும்.';
+      'கணக்கு எதுவும் இல்லை, வேறு எங்கும் நகலும் இல்லை. பேக்கப் என்பது நீங்கள் உருவாக்கும் ஒரு ஃபைல்.';
 
   @override
   String get how8 => 'உங்களுக்கு ஒரு சுருக்கம் கிடைக்கிறது';
@@ -4569,14 +4569,14 @@ class AppLocalizationsTa extends AppLocalizations {
   String get unitsMetric => 'மெட்ரிக்';
 
   @override
-  String get unitsUs => 'அமெரிக்க';
+  String get unitsUs => 'அமெரிக்க முறை';
 
   @override
   String get lockBackup => 'கடவுச்சொற்றொடரால் பூட்டு';
 
   @override
   String get lockBackupOn =>
-      'கடவுச்சொற்றொடர் தெரிந்தவர் மட்டுமே ஃபைலைத் திறக்க முடியும்.';
+      'கடவுச்சொற்றொடர் தெரிந்தவரால் மட்டுமே ஃபைலைத் திறக்க முடியும்.';
 
   @override
   String get lockBackupOff => 'ஃபைல் யாரிடம் இருக்கிறதோ அவர் அதைப் படிக்கலாம்.';

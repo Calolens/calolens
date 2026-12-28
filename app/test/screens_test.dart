@@ -3722,7 +3722,7 @@ void main() {
     await t.pump();
     await settle(t);
     expect(find.text('150'), findsOneWidget);
-    final save = find.widgetWithText(FilledButton, 'Set this goal');
+    final save = find.widgetWithText(FilledButton, 'Save goal');
     await t.tap(save);
     await settle(t);
     final details = (await finish(

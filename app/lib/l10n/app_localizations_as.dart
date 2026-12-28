@@ -2973,7 +2973,7 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get how7More =>
-      'কোনো একাউণ্ট নাই আৰু আন ক’তো কোনো কপি নাই। বেকআপ হ’ল আপুনি বনোৱা এটা ফাইল, যাৰ গোপন বাক্য কেৱল আপুনিহে জানে।';
+      'কোনো একাউণ্ট নাই আৰু আন ক’তো কোনো কপি নাই। বেকআপ হ’ল আপুনি বনোৱা এটা ফাইল।';
 
   @override
   String get how8 => 'আপুনি এটা সাৰাংশ পায়';

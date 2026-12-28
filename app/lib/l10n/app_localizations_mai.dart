@@ -2972,7 +2972,7 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get how7More =>
-      'कोनो अकाउंट नहि अछि आ आन कतहु कोनो कॉपी नहि अछि। बैकअप एकटा फाइल अछि जे अहाँ बनबैत छी, एहन गुप्त वाक्यक संग जे केवल अहाँ जनैत छी।';
+      'कोनो अकाउंट नहि अछि आ आन कतहु कोनो कॉपी नहि अछि। बैकअप एकटा फाइल अछि जे अहाँ बनबैत छी।';
 
   @override
   String get how8 => 'अहाँ केँ सारांश भेटैत अछि';
@@ -4507,7 +4507,7 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get lockBackupOn =>
-      'जकरा गुप्त वाक्य बुझल अछि, केवल ओएह फाइल खोलि सकैत अछि।';
+      'जकरा गुप्त वाक्य बुझल अछि, फाइल केवल ओएह खोलि सकैत अछि।';
 
   @override
   String get lockBackupOff => 'जकरा लग फाइल अछि, ओ एकरा पढ़ि सकैत अछि।';

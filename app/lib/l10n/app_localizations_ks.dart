@@ -3004,7 +3004,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get how7More =>
-      'نہٕ چھُ کانٛہہ اَکاونٹ تہٕ نہٕ چھےٚ بیٚیہِ کُنہِ جایہِ کانٛہہ کاپی۔ بیک اَپ چھُ اَکھ فایِل یۄسہٕ تُہۍ بَناوان چھِوٕ، تِتھِس خُفیہ جُملَس سۭتۍ یُس صِرف تُہۍ زانان چھِوٕ۔';
+      'نہٕ چھُ کانٛہہ اَکاونٹ تہٕ نہٕ چھےٚ بیٚیہِ کُنہِ جایہِ کانٛہہ کاپی۔ بیک اَپ چھُ اَکھ فایِل یۄسہٕ تُہۍ بَناوان چھِوٕ۔';
 
   @override
   String get how8 => 'تۄہہِ چھُ خُلاصہٕ میلان';
@@ -4572,6 +4572,12 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String photosRestored(int count) {
-    return '$count فوٹو آے واپَس پَنٕنِس کھیٚنَس سۭتۍ۔';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فوٹو آے واپَس پَنٕنِس کھیٚنَس سۭتۍ۔',
+      one: '1 فوٹو آو واپَس پَنٕنِس کھیٚنَس سۭتۍ۔',
+    );
+    return '$_temp0';
   }
 }

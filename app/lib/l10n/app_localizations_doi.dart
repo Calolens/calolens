@@ -2982,7 +2982,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get how7More =>
-      'कोई खाता नेईं ऐ ते कुतै होर कोई कापी नेईं ऐ। बैकअप इक फाइल ऐ जेह्‌ड़ी तुस बनांदे ओ, ऐसे पासवर्ड कन्नै जेह्‌ड़ा सिर्फ तुसेंगी पता ऐ।';
+      'कोई खाता नेईं ऐ ते कुतै होर कोई कापी नेईं ऐ। बैकअप इक फाइल ऐ जेह्‌ड़ी तुस बनांदे ओ।';
 
   @override
   String get how8 => 'तुसेंगी सार मिलदा ऐ';
@@ -4519,7 +4519,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get lockBackupOn =>
-      'जिसी पासफ्रेज पता होऐ, सिर्फ ओह् फाइल खोह्‌ल्ली सकदा ऐ।';
+      'जिसी पासफ्रेज पता होऐ, फाइल सिर्फ ओह् गै खोह्‌ल्ली सकदा ऐ।';
 
   @override
   String get lockBackupOff => 'जिसदे कोल फाइल होऐ, ओह् इसी पढ़ी सकदा ऐ।';
@@ -4545,6 +4545,12 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String photosRestored(int count) {
-    return '$count फोटो परतियै अपने खाने कन्नै आई गेइयां।';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फोटो परतियै अपने खाने कन्नै आई गेइयां।',
+      one: '1 फोटो परतियै अपने खाने कन्नै आई गेई।',
+    );
+    return '$_temp0';
   }
 }

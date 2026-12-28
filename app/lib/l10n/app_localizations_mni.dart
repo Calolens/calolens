@@ -2980,7 +2980,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get how7More =>
-      'ꯑꯦꯀꯥꯎꯟꯠ ꯂꯩꯇꯦ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄ ꯃꯐꯝ ꯑꯃꯠꯇꯗ ꯀꯣꯄꯤ ꯂꯩꯇꯦ꯫ ꯕꯦꯀꯑꯞ ꯍꯥꯢꯕꯁꯤ ꯑꯗꯣꯝ ꯈꯛꯇꯅ ꯈꯪꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯌꯥꯎꯅ ꯑꯗꯣꯝꯅ ꯁꯦꯝꯕ ꯐꯥꯏꯜ ꯑꯃꯅꯤ꯫';
+      'ꯑꯦꯀꯥꯎꯟꯠ ꯂꯩꯇꯦ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄ ꯃꯐꯝ ꯑꯃꯠꯇꯗ ꯀꯣꯄꯤ ꯂꯩꯇꯦ꯫ ꯕꯦꯀꯑꯞ ꯍꯥꯢꯕꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯦꯝꯕ ꯐꯥꯏꯜ ꯑꯃꯅꯤ꯫';
 
   @override
   String get how8 => 'ꯑꯗꯣꯝꯅ ꯁꯝꯃꯔꯤ ꯑꯃ ꯐꯪꯉꯤ';
@@ -4503,7 +4503,7 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯃꯃꯤꯡ ꯄꯥꯕ ꯉꯝꯈꯤꯗꯦ꯫ ꯐꯣꯇꯣ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯆꯤꯟꯖꯥꯛ ꯑꯁꯤꯒꯤ ꯐꯣꯇꯣ ꯑꯣꯢꯔꯦ꯫';
 
   @override
-  String get units => 'ꯑꯣꯟꯅꯕꯒꯤ ꯌꯨꯅꯤꯠ';
+  String get units => 'ꯌꯨꯅꯤꯠ';
 
   @override
   String get unitsMetric => 'ꯃꯦꯠꯔꯤꯛ';
@@ -4518,7 +4518,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get lockBackupOn => 'ꯄꯥꯁꯋꯥꯔꯗ ꯈꯪꯕ ꯃꯤꯑꯣꯏ ꯈꯛꯇꯅ ꯐꯥꯏꯜ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯉꯝꯒꯅꯤ꯫';
 
   @override
-  String get lockBackupOff => 'ꯐꯥꯏꯜ ꯑꯁꯤ ꯂꯩꯖꯕ ꯃꯤꯑꯣꯏ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯃꯁꯤ ꯄꯥꯕ ꯉꯝꯒꯅꯤ꯫';
+  String get lockBackupOff => 'ꯐꯥꯏꯜ ꯑꯁꯤ ꯂꯩꯖꯕ ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯤ ꯄꯥꯕ ꯉꯝꯒꯅꯤ꯫';
 
   @override
   String get backupPhotos => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ ꯍꯥꯞꯆꯤꯜꯂꯨ';
@@ -4536,7 +4536,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String backupSavedOpen(String file) {
-    return '$file\nꯃꯁꯤ ꯁꯦꯐ ꯑꯣꯢꯕ ꯃꯐꯝꯗ ꯊꯝꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯂꯩꯖꯕ ꯃꯤꯑꯣꯏ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯄꯥꯕ ꯉꯝꯒꯅꯤ꯫';
+    return '$file\nꯃꯁꯤ ꯁꯦꯐ ꯑꯣꯢꯕ ꯃꯐꯝꯗ ꯊꯝꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯂꯩꯖꯕ ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯄꯥꯕ ꯉꯝꯒꯅꯤ꯫';
   }
 
   @override

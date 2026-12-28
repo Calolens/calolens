@@ -2984,7 +2984,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get how7More =>
-      'न कोई खाता है, न कहीं और कोई कॉपी। बैकअप एक फ़ाइल है जिसे आप बनाते हैं, ऐसे पासवर्ड के साथ जो सिर्फ़ आपको पता होता है।';
+      'न कोई खाता है, न कहीं और कोई कॉपी। बैकअप एक फ़ाइल है जिसे आप बनाते हैं।';
 
   @override
   String get how8 => 'आपको सारांश मिलता है';

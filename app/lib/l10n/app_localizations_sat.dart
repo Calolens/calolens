@@ -2995,7 +2995,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get how7More =>
-      'ᱮᱠᱟᱣᱩᱱᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱟᱨ ᱮᱴᱟᱜ ᱡᱟᱭᱜᱟ ᱨᱮ ᱠᱚᱯᱤ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱵᱮᱠᱟᱯ ᱫᱚ ᱟᱢ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱫ ᱯᱷᱟᱭᱤᱞ ᱠᱟᱱᱟ, ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱯᱟᱥᱣᱟᱨᱰ ᱥᱩᱢᱩᱝ ᱟᱢ ᱜᱮᱢ ᱵᱟᱰᱟᱭᱟ᱾';
+      'ᱮᱠᱟᱣᱩᱱᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱟᱨ ᱮᱴᱟᱜ ᱡᱟᱭᱜᱟ ᱨᱮ ᱠᱚᱯᱤ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱵᱮᱠᱟᱯ ᱫᱚ ᱟᱢ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱫ ᱯᱷᱟᱭᱤᱞ ᱠᱟᱱᱟ᱾';
 
   @override
   String get how8 => 'ᱟᱢ ᱠᱷᱟᱴᱚ ᱠᱟᱛᱷᱟ ᱮᱢ ᱧᱟᱢᱟ';
@@ -4523,7 +4523,7 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱧᱩᱛᱩᱢ ᱵᱟᱝ ᱯᱟᱲᱦᱟᱣ ᱞᱮᱱᱟ᱾ ᱱᱚᱣᱟ ᱯᱷᱚᱴᱚ ᱫᱚ ᱱᱤᱛᱚᱜ ᱱᱚᱣᱟ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱠᱟᱱᱟ᱾';
 
   @override
-  String get units => 'ᱥᱚᱸᱜ ᱨᱮᱱᱟᱜ ᱮᱠᱚᱠ';
+  String get units => 'ᱥᱚᱝ ᱨᱮᱱᱟᱜ ᱮᱠᱚᱠ';
 
   @override
   String get unitsMetric => 'ᱢᱮᱴᱨᱤᱠ';

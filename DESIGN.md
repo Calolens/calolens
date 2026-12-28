@@ -284,7 +284,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **Meal photos page.** Photos by day, the newest first, in lines that are always full: one photo takes the whole width, more stand two or three in a line, with 7px between them, 17.5px corners and a 1px border. A small white tag in the corner carries the calories. With large text at most two stand in a line. The page opens from a Round Button on the diary and on the camera page once there is a photo, from Settings, and from the page after saving
 - **One photo.** The whole photo is never cut. Below it are the time, the calories, the foods and the three nutrient glasses. A swipe shows the next one. Delete takes only the photo, not the meal, and can be undone. Deleting all of them cannot, so it asks
 - **Nothing yet.** Three paper cards in the confetti colours, and the one step that is missing: take a photo, or switch keeping them on
-- **Private.** The page says that the photos are only on this phone and not in the backup. With "Hide numbers" no calories are shown
+- **Private.** The page says that the photos are only on this phone, and that a backup can take them along. With "Hide numbers" no calories are shown
 
 ### Pictures of Foods
 
@@ -369,6 +369,29 @@ Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The cho
 
 **Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end.
 
+### Units
+
+**Role:** Metric or US, for everything at once. Settings, below the app language
+
+- **The choice.** Segments with "Metric" and "US", and below them the units of the chosen one: kg, cm, g, ml, or lb, ft, in, oz, fl oz. One tap changes every page. A new diary starts with metric
+- **What changes.** Weights of the body and in a workout, height, waist and other measures, and amounts of food and drink. Protein, carbs, fat and "per 100 g" stay in grams and energy stays in kcal, because packets print them so. The text of the guides stays metric
+- **Never a changed number.** The diary keeps metric. Going back and forth changes nothing, and neither does saving a page without touching the number
+- **Steps that fit.** 5 lb in a workout, 0.5 oz for food and 0.1 oz below one ounce
+- **Height** has two fields in one row, feet and inches, each with its unit behind it (`FeetRow`). Every other number has one (`NumberEntry`)
+
+In code: a page never writes a unit itself. It asks `context.units` and the functions in `core/text.dart`.
+
+### Backup
+
+**Role:** One file to keep safe or to take to a new phone. `BackupScreen`
+
+- **Save and restore** are two Segments on one page
+- **Two Switch Rows** on the way to a file, both remembered: "Lock with a passphrase", on at first, and "Add meal photos", off at first, with the number of photos and their size below it. Without any photo the second one cannot be switched on and says why
+- **Locked.** The passphrase and its repetition stand below the switch and fold away with it. **Open.** One line says that anyone who has the file can read it. It is said again after saving, and nothing asks for a confirmation
+- **Restoring** shows a passphrase field only for a file that has a lock
+- **How far it is.** The pill shows the part that is done while the file is written or read, and the page stays usable
+- **What stays out** is listed below, always: the API keys and the AI history, and the photos while their switch is off
+
 ### Engine
 
 **Role:** Who does what: the setup of the AI. Settings, then Engine
@@ -405,7 +428,7 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 **Role:** Working out a daily goal and changing its parts. `GoalScreen`, `showMacroEditor`, `showBodyFat`
 
 - **The page.** The goal is the display number at the top and changes with every answer below it: about me, body fat, how much I move, weight training, what I want. A line under each choice says in words what it means, such as the kg a week. Nothing changes the goal in force until "Save goal"
-- **Macro editor.** A tap on a glass opens a sheet with protein, carbs and fat, each with a stepper of 5g, its share of the energy and the grams per kg. The energy stays, so carbs give way to protein and fat, and fat gives way to carbs. A bar in the three sticker colours shows the shares, with a 1px carbon line between them. "Back to suggested" undoes every change. An unusual amount gets one sentence with a warning sign, and is never refused
+- **Macro editor.** A tap on a glass opens a sheet with protein, carbs and fat, each with a stepper of 5g, its share of the energy and the grams per kg (per lb with US units). The energy stays, so carbs give way to protein and fat, and fat gives way to carbs. A bar in the three sticker colours shows the shares, with a 1px carbon line between them. "Back to suggested" undoes every change. An unusual amount gets one sentence with a warning sign, and is never refused
 - **Body fat.** One row with the percentage and where it comes from. Its sheet has four ways, as Segments: the estimate, a tape measure, a number the user knows, and drawings. The estimate says how rough it is
 - **Drawings.** Five plain outlines of a body from the neck to the thighs, one carbon line, white inside, no face, no clothes and no skin. They and the figure that shows an exercise (see Exercise Figure) are the only people in the app. Each has its percentage below it, and the chosen one is a Choice Card
 - **Training days.** A switch gives training days more carbs. Its note has both amounts of energy
@@ -449,7 +472,7 @@ One sentence with the result as its headline, then the numbers it comes from: th
 - **The list.** One bone row for each guide with its icon, its title and the minutes it takes to read
 - **A guide.** A 35px headline, the most important thing in a Sticker Yellow card, then short sections with a 25px title, text at 18px and at most one flat drawing or table each. Lines of text are never longer than 640px. Numbers of foods come from the food table of the app
 - **Sources.** The studies stand in an Accordion Row at the end, with a link to each. A guide says what is uncertain, and when to ask a doctor
-- **Language.** A guide that is not translated opens in English and says so in one line
+- **Language.** Two small Choice Chips, "English" and "हिन्दी", stand at the top of the list and of every guide, each in its own script. One tap changes the page at once: titles, minutes, text and the direction of the page. The rest of the app keeps its language. The choice is remembered. Until somebody chooses, the guides follow the app, in English when the app's language has none
 
 ### Charts
 

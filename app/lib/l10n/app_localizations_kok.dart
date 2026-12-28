@@ -2972,7 +2972,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get how7More =>
-      'खातें ना आनी हेर खंयच कॉपी ना. बॅकअप म्हणल्यार तुमी तयार केल्ली फायल, फकत तुमकांच खबर आशिल्लो पासवर्ड घालून.';
+      'खातें ना आनी हेर खंयच कॉपी ना. बॅकअप म्हणल्यार तुमी तयार केल्ली फायल.';
 
   @override
   String get how8 => 'तुमकां सारांश मेळटा';

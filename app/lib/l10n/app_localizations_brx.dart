@@ -2982,7 +2982,7 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get how7More =>
-      'एकाउन्ट गैया आरो गुबुन जायगायाव कपि गैया। बेकआपा नोंथाङा बानायनाय फाइल, बेनि पासवर्डखौ नोंथांल’ मिथियो।';
+      'एकाउन्ट गैया आरो गुबुन जायगायाव कपि गैया। बेकआपा नोंथाङा बानायनाय फाइल।';
 
   @override
   String get how8 => 'नोंथाङा सुंद’ बिबुं मोनो';
@@ -4530,7 +4530,7 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String backupPhotosNote(int count, String size) {
-    return 'फटो $count, सोमोनि $size';
+    return 'फटो $count, आन्दाजि $size';
   }
 
   @override

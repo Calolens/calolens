@@ -2989,7 +2989,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get how7More =>
-      'ಖಾತೆ ಇಲ್ಲ, ಬೇರೆಲ್ಲೂ ಪ್ರತಿ ಇಲ್ಲ. ಬ್ಯಾಕಪ್ ಎಂದರೆ ನೀವೇ ಮಾಡುವ ಫೈಲ್, ಅದರ ಪಾಸ್‌ವರ್ಡ್ ನಿಮಗೆ ಮಾತ್ರ ಗೊತ್ತಿರುತ್ತದೆ.';
+      'ಖಾತೆ ಇಲ್ಲ, ಬೇರೆಲ್ಲೂ ಪ್ರತಿ ಇಲ್ಲ. ಬ್ಯಾಕಪ್ ಎಂದರೆ ನೀವೇ ಮಾಡುವ ಫೈಲ್.';
 
   @override
   String get how8 => 'ನಿಮಗೆ ಸಾರಾಂಶ ಸಿಗುತ್ತದೆ';

@@ -2972,7 +2972,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get how7More =>
-      'કોઈ એકાઉન્ટ નથી અને બીજે ક્યાંય કોઈ કૉપી નથી. બેકઅપ એ તમે બનાવેલી ફાઇલ છે, જેનો પાસવર્ડ ફક્ત તમે જાણો છો.';
+      'કોઈ એકાઉન્ટ નથી અને બીજે ક્યાંય કોઈ કૉપી નથી. બેકઅપ એ તમે બનાવેલી ફાઇલ છે.';
 
   @override
   String get how8 => 'તમને સારાંશ મળે છે';

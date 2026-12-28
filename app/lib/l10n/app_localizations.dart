@@ -4772,7 +4772,7 @@ abstract class AppLocalizations {
   /// No description provided for @how7More.
   ///
   /// In en, this message translates to:
-  /// **'There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.'**
+  /// **'There is no account and no copy anywhere else. A backup is a file that you make.'**
   String get how7More;
 
   /// No description provided for @how8.

@@ -2992,7 +2992,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get how7More =>
-      'ఖాతా ఏదీ లేదు, వేరే ఎక్కడా కాపీ లేదు. బ్యాకప్ అంటే మీరు తయారు చేసే ఫైల్, దాని పాస్‌వర్డ్ మీకు మాత్రమే తెలుసు.';
+      'ఖాతా ఏదీ లేదు, వేరే ఎక్కడా కాపీ లేదు. బ్యాకప్ అంటే మీరు తయారు చేసే ఫైల్.';
 
   @override
   String get how8 => 'మీకు సారాంశం వస్తుంది';
@@ -4552,7 +4552,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get backupNoPhotos => 'భోజనం ఫోటోలు ఇంకా ఏవీ దాచలేదు';
+  String get backupNoPhotos => 'భోజనం ఫోటోలు ఇంకా ఏవీ సేవ్ చేయలేదు';
 
   @override
   String get backupSaving => 'సేవ్ చేస్తున్నాం';

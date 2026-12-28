@@ -416,7 +416,8 @@ class _EntryState extends State<_Entry> {
     );
     double limit(double kg) => widget.units.show(Measure.weight, kg);
     final least = fmt(limit(leastKg).ceilToDouble());
-    final most = l.measure(fmt(limit(mostKg).floorToDouble()), _unit)
+    final most = l
+        .measure(fmt(limit(mostKg).floorToDouble()), _unit)
         .replaceAll(' ', '\u00a0');
     final problem = _wrong ? ProblemLine(l.weightInvalid(least, most)) : null;
     final title = Text(l.weightNow, style: context.text.titleMedium);
