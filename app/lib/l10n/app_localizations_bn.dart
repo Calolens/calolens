@@ -270,9 +270,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get logSearch => 'খুঁজুন';
 
   @override
-  String get logBarcode => 'বারকোড';
-
-  @override
   String added(String food) {
     return '$food যোগ হয়েছে';
   }
@@ -553,24 +550,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'বারকোড স্ক্যান করুন';
-
-  @override
-  String get barcodeNumber => 'অথবা টাইপ করুন';
-
-  @override
   String get lookUp => 'খুঁজুন';
 
   @override
   String get barcodeInvalid => 'খাবারের বারকোডে 8 থেকে 14টি সংখ্যা থাকে।';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts-এ এটি এখনও নেই। লেবেল থেকে মানগুলো লিখে নিন, তাহলে পরে আবার ব্যবহার করতে পারবেন।';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts-এ এই প্রোডাক্ট আছে, কিন্তু এর পুষ্টির মান নেই বা ভুল।';
 
   @override
   String get barcodeOffline =>
@@ -583,13 +566,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get barcodeOff =>
       'এই প্রোডাক্ট আপনার ফোনে সেভ করা নেই। খুঁজলে শুধু বারকোড নম্বরটি Open Food Facts-এ পাঠানো হয়।';
-
-  @override
-  String get barcodePrivacy =>
-      'শুধু বারকোড নম্বরটি পাঠানো হয়, Open Food Facts-এ। সেখানকার তথ্য স্বেচ্ছাসেবকদের দেওয়া, তাই লেবেলের সঙ্গে মিলিয়ে নিন।';
-
-  @override
-  String get addFromLabel => 'লেবেল দেখে যোগ করুন';
 
   @override
   String lastDays(int count) {
@@ -1110,6 +1086,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই ফোনে ঝটপট খোঁজ কাজ করেনি। তার বদলে খাবারটি নাম দিয়ে খুঁজুন।';
 
   @override
+  String get textSource =>
+      'পুষ্টির তালিকা পড়া হয় PaddlePaddle-এর PP-OCRv6 দিয়ে, Apache 2.0 লাইসেন্সের অধীনে। ফোনের জন্য এটি রূপান্তর করেছে CaloLens।';
+
+  @override
   String get quickMatchSource =>
       'ছবি থেকে সাজেশনের জন্য Google-এর SigLIP 2 ব্যবহার হয়। ফোনের জন্য এটি রূপান্তর করেছে litert-community, Apache 2.0 লাইসেন্সের অধীনে।';
 
@@ -1422,9 +1402,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cameraClosed => 'ক্যামেরা খোলেনি';
 
   @override
-  String get pointAtBarcode => 'বারকোডের দিকে ধরুন';
-
-  @override
   String get lookingUp => 'খোঁজা হচ্ছে';
 
   @override
@@ -1448,12 +1425,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 থেকে 14টি সংখ্যা';
-
-  @override
-  String get barcodeNotFoundTitle => 'পাওয়া যায়নি';
-
-  @override
-  String get barcodeNoValues => 'পুষ্টির মান নেই';
 
   @override
   String get barcodeOffTitle => 'অনলাইনে খোঁজা বন্ধ আছে';
@@ -2493,9 +2464,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mealChanged => 'এই বেলার খাবার বদলানো হয়েছে';
 
   @override
-  String get barcodeStays => 'এই ফোনেই খোঁজা হয়। কিছুই পাঠানো হয় না।';
-
-  @override
   String get micLeftTitle => 'রেকর্ডিং থেমে গেছে';
 
   @override
@@ -2937,6 +2905,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get how1Other =>
       'নাম দিয়ে খোঁজা, বারকোড ও সাম্প্রতিক খাবারের জন্য AI একেবারেই লাগে না।';
+
+  @override
+  String get how1Scan =>
+      'প্যাকেটের পুষ্টির তালিকা ফোনেই পড়া হয়। সেভ করার আগে আপনি সংখ্যাগুলি ছবির সঙ্গে মিলিয়ে নেন।';
 
   @override
   String get how2 => 'খাবারগুলোর নাম জানা যায়';
@@ -4422,4 +4394,125 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tipsInEnglish => 'পরামর্শগুলো আপাতত শুধু ইংরেজি ও হিন্দিতে আছে।';
+
+  @override
+  String get logScan => 'স্ক্যান';
+
+  @override
+  String get scanTitle => 'প্যাকেট স্ক্যান করুন';
+
+  @override
+  String get scanPoint => 'বারকোড বা পুষ্টির তালিকা';
+
+  @override
+  String get scanPointTable => 'পুষ্টির তালিকার দিকে ধরুন';
+
+  @override
+  String get scanReading => 'তালিকা পড়া হচ্ছে, ফোন স্থির রাখুন';
+
+  @override
+  String get scanReadingPhoto => 'ছবি পড়া হচ্ছে';
+
+  @override
+  String get scanReadTable => 'এর বদলে তালিকা পড়ুন';
+
+  @override
+  String get scanNowTable => 'এবার পুষ্টির তালিকা';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts-এ এই বারকোড এখনও নেই। পুষ্টির তালিকার দিকে ধরুন। তাহলে এই খাবারটি আপনার তালিকায় থাকবে, আবার ব্যবহার করতে পারবেন।';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts-এ এই পণ্যটি আছে, কিন্তু এর পুষ্টির মান নেই বা ভুল। প্যাকেটের পুষ্টির তালিকার দিকে ধরুন।';
+
+  @override
+  String get scanTableOffline =>
+      'অথবা পুষ্টির তালিকার দিকে ধরুন। এটি ইন্টারনেট ছাড়াই চলে।';
+
+  @override
+  String get scanType => 'মানগুলি টাইপ করুন';
+
+  @override
+  String get scanUnclear => 'তালিকাটি পড়া কঠিন';
+
+  @override
+  String get scanUnclearTip => 'ফোন কাছে ও সোজা ধরুন, আলোর ঝলক এড়িয়ে।';
+
+  @override
+  String scanMissing(String names) {
+    return 'পাওয়া যায়নি: $names।';
+  }
+
+  @override
+  String get scanNoTable => 'কোনো পুষ্টির তালিকা পাওয়া যায়নি';
+
+  @override
+  String get scanNoTableTip =>
+      'ছবিতে পুরো তালিকাটি থাকতে হবে, ইংরেজিতে এবং স্পষ্ট।';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider দিয়ে পড়ুন';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider তালিকাটি পড়ছে';
+  }
+
+  @override
+  String get scanTableRead => 'তালিকা পড়া হয়ে গেছে';
+
+  @override
+  String get scanNumber => 'অথবা বারকোড টাইপ করুন';
+
+  @override
+  String get scanAgain => 'আবার স্ক্যান করুন';
+
+  @override
+  String get scanTableOpen => 'সংখ্যাগুলি যাচাই করতে ট্যাপ করুন।';
+
+  @override
+  String get scanPrivacy =>
+      'তালিকা এই ফোনেই পড়া হয়। শুধু বারকোড নম্বরটি পাঠানো হয়, Open Food Facts-এ। সেখানকার তথ্য স্বেচ্ছাসেবকদের দেওয়া, তাই লেবেলের সঙ্গে মিলিয়ে নিন।';
+
+  @override
+  String get scanRowNote => 'পুষ্টির তালিকা থেকে এই ফর্ম ভরে দেয়';
+
+  @override
+  String get labelPhoto => 'পুষ্টির তালিকা';
+
+  @override
+  String get labelPhotoOpen => 'পুষ্টির তালিকার ছবি, খুলুন';
+
+  @override
+  String get labelCompare => 'সংখ্যাগুলি ছবির সঙ্গে মিলিয়ে নিন।';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ছবির সঙ্গে মিলিয়ে নিন। $countটি সংখ্যা যাচাই করতে হবে।',
+      one: 'ছবির সঙ্গে মিলিয়ে নিন। 1টি সংখ্যা যাচাই করতে হবে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'যাচাই করুন';
+
+  @override
+  String get labelNotRead => 'পড়া যায়নি। টাইপ করুন।';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'সামনের দিকের ছবি';
+
+  @override
+  String get frontNoName => 'নাম পড়া যায়নি। ছবিটি এখন এই খাবারের ছবি।';
 }

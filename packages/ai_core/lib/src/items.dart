@@ -258,6 +258,117 @@ NutrientEstimate parseEstimate(String text) {
   );
 }
 
+/// The numbers of a nutrition table as they are printed, copied by a model. A
+/// number it could not read is null.
+@immutable
+class PrintedLabel {
+  const PrintedLabel({
+    this.perServing = false,
+    this.liquid = false,
+    this.servingGrams,
+    this.kcal,
+    this.protein,
+    this.carbs,
+    this.sugar,
+    this.fat,
+    this.satFat,
+    this.fiber,
+    this.sodiumMg,
+    this.product,
+    this.brand,
+  });
+
+  /// Whether the numbers are for one serving, and not for 100 g or 100 ml.
+  final bool perServing;
+  final bool liquid;
+  final double? servingGrams;
+  final double? kcal, protein, carbs, sugar, fat, satFat, fiber, sodiumMg;
+  final String? product, brand;
+}
+
+// Naming the columns first keeps a model from copying the wrong one.
+const labelSchema = <String, Object?>{
+  'type': 'object',
+  'additionalProperties': false,
+  'required': [
+    'seen',
+    'readable',
+    'basis',
+    'serving_g',
+    'kcal',
+    'kj',
+    'protein_g',
+    'carbs_g',
+    'sugar_g',
+    'fat_g',
+    'saturated_fat_g',
+    'fiber_g',
+    'sodium_mg',
+    'salt_g',
+    'product',
+    'brand',
+  ],
+  'properties': {
+    'seen': {'type': 'string'},
+    'readable': {'type': 'boolean'},
+    'basis': {
+      'type': 'string',
+      'enum': ['per_100g', 'per_100ml', 'per_serving'],
+    },
+    'serving_g': _nullableNumber,
+    'kcal': _nullableNumber,
+    'kj': _nullableNumber,
+    'protein_g': _nullableNumber,
+    'carbs_g': _nullableNumber,
+    'sugar_g': _nullableNumber,
+    'fat_g': _nullableNumber,
+    'saturated_fat_g': _nullableNumber,
+    'fiber_g': _nullableNumber,
+    'sodium_mg': _nullableNumber,
+    'salt_g': _nullableNumber,
+    'product': _nullableString,
+    'brand': _nullableString,
+  },
+};
+
+/// Throws [AiErrorKind.notFood] when the photo has no table that can be read.
+PrintedLabel parsePrintedLabel(String text) {
+  final j = extractJson(text);
+  double? n(String k, double most) {
+    final v = switch (j[k]) {
+      final num v => v.toDouble(),
+      final String v => double.tryParse(v),
+      _ => null,
+    };
+    return v != null && v.isFinite && v >= 0 && v <= most ? v : null;
+  }
+
+  final kj = n('kj', 40000), salt = n('salt_g', 100);
+  final label = PrintedLabel(
+    perServing: j['basis'] == 'per_serving',
+    liquid: j['basis'] == 'per_100ml',
+    servingGrams: switch (n('serving_g', 2000)) {
+      final g? when g >= 1 => g,
+      _ => null,
+    },
+    kcal: n('kcal', 9000) ?? (kj == null ? null : kj / 4.184),
+    protein: n('protein_g', 1000),
+    carbs: n('carbs_g', 1000),
+    sugar: n('sugar_g', 1000),
+    fat: n('fat_g', 1000),
+    satFat: n('saturated_fat_g', 1000),
+    fiber: n('fiber_g', 1000),
+    sodiumMg: n('sodium_mg', 40000) ?? (salt == null ? null : salt * 400),
+    product: _text(j['product'], 80),
+    brand: _text(j['brand'], 60),
+  );
+  final found = [label.kcal, label.protein, label.carbs, label.fat].nonNulls;
+  if (j['readable'] == false || found.length < 2) {
+    throw const AiException(AiErrorKind.notFood, 'No nutrition table');
+  }
+  return label;
+}
+
 /// A fixed reply shape also stops reasoning models from spending the whole
 /// reply on thinking.
 const summarySchema = <String, Object?>{

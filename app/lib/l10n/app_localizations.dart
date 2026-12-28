@@ -461,12 +461,6 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get logSearch;
 
-  /// No description provided for @logBarcode.
-  ///
-  /// In en, this message translates to:
-  /// **'Barcode'**
-  String get logBarcode;
-
   /// No description provided for @added.
   ///
   /// In en, this message translates to:
@@ -917,18 +911,6 @@ abstract class AppLocalizations {
     String fat,
   );
 
-  /// No description provided for @barcodeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan a barcode'**
-  String get barcodeTitle;
-
-  /// No description provided for @barcodeNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Or type it'**
-  String get barcodeNumber;
-
   /// No description provided for @lookUp.
   ///
   /// In en, this message translates to:
@@ -940,18 +922,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A food barcode has 8 to 14 digits.'**
   String get barcodeInvalid;
-
-  /// No description provided for @barcodeNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Food Facts does not have it yet. Copy the values from its label, and it is yours to use again.'**
-  String get barcodeNotFound;
-
-  /// No description provided for @barcodeIncomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Food Facts has this product, but its nutrition values are missing or wrong.'**
-  String get barcodeIncomplete;
 
   /// No description provided for @barcodeOffline.
   ///
@@ -970,18 +940,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This product is not saved on your phone. Looking it up sends only the barcode number to Open Food Facts.'**
   String get barcodeOff;
-
-  /// No description provided for @barcodePrivacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the barcode number is sent, to Open Food Facts. Its data comes from volunteers, so check it against the label.'**
-  String get barcodePrivacy;
-
-  /// No description provided for @addFromLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Add from the label'**
-  String get addFromLabel;
 
   /// No description provided for @lastDays.
   ///
@@ -1853,6 +1811,12 @@ abstract class AppLocalizations {
   /// **'Quick match did not work on this phone. Search for the food instead.'**
   String get quickMatchBroken;
 
+  /// No description provided for @textSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition tables are read with PP-OCRv6 by PaddlePaddle, under the Apache 2.0 licence. CaloLens converted it for phones.'**
+  String get textSource;
+
   /// No description provided for @quickMatchSource.
   ///
   /// In en, this message translates to:
@@ -2351,12 +2315,6 @@ abstract class AppLocalizations {
   /// **'The camera did not open'**
   String get cameraClosed;
 
-  /// No description provided for @pointAtBarcode.
-  ///
-  /// In en, this message translates to:
-  /// **'Point at the barcode'**
-  String get pointAtBarcode;
-
   /// No description provided for @lookingUp.
   ///
   /// In en, this message translates to:
@@ -2404,18 +2362,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'8 to 14 digits'**
   String get barcodeDigits;
-
-  /// No description provided for @barcodeNotFoundTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not found'**
-  String get barcodeNotFoundTitle;
-
-  /// No description provided for @barcodeNoValues.
-  ///
-  /// In en, this message translates to:
-  /// **'Values are missing'**
-  String get barcodeNoValues;
 
   /// No description provided for @barcodeOffTitle.
   ///
@@ -3965,12 +3911,6 @@ abstract class AppLocalizations {
   /// **'Meal changed'**
   String get mealChanged;
 
-  /// No description provided for @barcodeStays.
-  ///
-  /// In en, this message translates to:
-  /// **'Looked up on this phone. Nothing is sent.'**
-  String get barcodeStays;
-
   /// No description provided for @micLeftTitle.
   ///
   /// In en, this message translates to:
@@ -4708,6 +4648,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search, a barcode and your recent foods need no AI at all.'**
   String get how1Other;
+
+  /// No description provided for @how1Scan.
+  ///
+  /// In en, this message translates to:
+  /// **'A nutrition table on a packet is read on the phone itself. You compare its numbers with the photo before you save.'**
+  String get how1Scan;
 
   /// No description provided for @how2.
   ///
@@ -6994,6 +6940,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The tips are only in English and Hindi for now.'**
   String get tipsInEnglish;
+
+  /// No description provided for @logScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get logScan;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a packet'**
+  String get scanTitle;
+
+  /// No description provided for @scanPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode or nutrition table'**
+  String get scanPoint;
+
+  /// No description provided for @scanPointTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the nutrition table'**
+  String get scanPointTable;
+
+  /// No description provided for @scanReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the table, hold still'**
+  String get scanReading;
+
+  /// No description provided for @scanReadingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the photo'**
+  String get scanReadingPhoto;
+
+  /// No description provided for @scanReadTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the table instead'**
+  String get scanReadTable;
+
+  /// No description provided for @scanNowTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Now the nutrition table'**
+  String get scanNowTable;
+
+  /// No description provided for @scanNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts does not have this barcode yet. Point at the nutrition table, and the food is yours to use again.'**
+  String get scanNotFound;
+
+  /// No description provided for @scanNoValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts has this product, but its nutrition values are missing or wrong. Point at the nutrition table on the packet.'**
+  String get scanNoValues;
+
+  /// No description provided for @scanTableOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Or point at the nutrition table. That works without internet.'**
+  String get scanTableOffline;
+
+  /// No description provided for @scanType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the values'**
+  String get scanType;
+
+  /// No description provided for @scanUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The table is hard to read'**
+  String get scanUnclear;
+
+  /// No description provided for @scanUnclearTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone close and straight, away from shine.'**
+  String get scanUnclearTip;
+
+  /// No description provided for @scanMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found: {names}.'**
+  String scanMissing(String names);
+
+  /// No description provided for @scanNoTable.
+  ///
+  /// In en, this message translates to:
+  /// **'No nutrition table found'**
+  String get scanNoTable;
+
+  /// No description provided for @scanNoTableTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole table has to be in the photo, in English and in focus.'**
+  String get scanNoTableTip;
+
+  /// No description provided for @scanReadWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Read with {provider}'**
+  String scanReadWith(String provider);
+
+  /// No description provided for @scanAsking.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} is reading the table'**
+  String scanAsking(String provider);
+
+  /// No description provided for @scanTableRead.
+  ///
+  /// In en, this message translates to:
+  /// **'The table is read'**
+  String get scanTableRead;
+
+  /// No description provided for @scanNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type the barcode'**
+  String get scanNumber;
+
+  /// No description provided for @scanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scanAgain;
+
+  /// No description provided for @scanTableOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to check the numbers.'**
+  String get scanTableOpen;
+
+  /// No description provided for @scanPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables are read on this phone. Only the barcode number is sent, to Open Food Facts. Its data comes from volunteers, so check it against the label.'**
+  String get scanPrivacy;
+
+  /// No description provided for @scanRowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills in this form from its nutrition table'**
+  String get scanRowNote;
+
+  /// No description provided for @labelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition table'**
+  String get labelPhoto;
+
+  /// No description provided for @labelPhotoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the nutrition table, open it'**
+  String get labelPhotoOpen;
+
+  /// No description provided for @labelCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the numbers with the photo.'**
+  String get labelCompare;
+
+  /// No description provided for @labelDoubts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Compare with the photo. 1 number needs a check.} other{Compare with the photo. {count} numbers need a check.}}'**
+  String labelDoubts(int count);
+
+  /// No description provided for @labelCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get labelCheck;
+
+  /// No description provided for @labelNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read. Type it.'**
+  String get labelNotRead;
+
+  /// No description provided for @hundredMl.
+  ///
+  /// In en, this message translates to:
+  /// **'100 ml'**
+  String get hundredMl;
+
+  /// No description provided for @frontPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the front'**
+  String get frontPhoto;
+
+  /// No description provided for @frontNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name could be read. The photo is now its picture.'**
+  String get frontNoName;
 }
 
 class _AppLocalizationsDelegate

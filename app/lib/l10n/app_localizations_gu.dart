@@ -270,9 +270,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get logSearch => 'શોધો';
 
   @override
-  String get logBarcode => 'બારકોડ';
-
-  @override
   String added(String food) {
     return 'ઉમેર્યું: $food';
   }
@@ -551,24 +548,10 @@ class AppLocalizationsGu extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'બારકોડ સ્કેન કરો';
-
-  @override
-  String get barcodeNumber => 'અથવા નંબર લખો';
-
-  @override
   String get lookUp => 'શોધો';
 
   @override
   String get barcodeInvalid => 'ખોરાકના બારકોડમાં 8 થી 14 આંકડા હોય છે.';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts પાસે આ હજી નથી. એના લેબલ પરથી આંકડા લખી લો, પછી તમે એને ફરી ગમે ત્યારે વાપરી શકશો.';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts પાસે આ પ્રોડક્ટ છે, પણ એના પોષણના આંકડા નથી અથવા ખોટા છે.';
 
   @override
   String get barcodeOffline =>
@@ -581,13 +564,6 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get barcodeOff =>
       'આ પ્રોડક્ટ તમારા ફોનમાં સાચવેલી નથી. એને શોધવા માટે ફક્ત બારકોડ નંબર Open Food Facts ને મોકલાય છે.';
-
-  @override
-  String get barcodePrivacy =>
-      'ફક્ત બારકોડ નંબર મોકલાય છે, Open Food Facts ને. એનો ડેટા સ્વયંસેવકો પાસેથી આવે છે, એટલે લેબલ સાથે સરખાવી લો.';
-
-  @override
-  String get addFromLabel => 'લેબલ પરથી ઉમેરો';
 
   @override
   String lastDays(int count) {
@@ -1105,6 +1081,10 @@ class AppLocalizationsGu extends AppLocalizations {
       'આ ફોન પર ઝડપી ઓળખ ચાલી નહીં. એને બદલે ખોરાક શોધો.';
 
   @override
+  String get textSource =>
+      'પોષણ કોષ્ટકો PaddlePaddle ના PP-OCRv6 વડે વંચાય છે, Apache 2.0 લાઇસન્સ હેઠળ. CaloLens દ્વારા એને ફોન માટે રૂપાંતરિત કરાયું છે.';
+
+  @override
   String get quickMatchSource =>
       'ફોટા પરથી સૂચનો Google ના SigLIP 2 વડે મળે છે, જેને litert-community દ્વારા ફોન માટે રૂપાંતરિત કરાયું છે, Apache 2.0 લાઇસન્સ હેઠળ.';
 
@@ -1416,9 +1396,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get cameraClosed => 'કેમેરા ખૂલ્યો નહીં';
 
   @override
-  String get pointAtBarcode => 'કેમેરા બારકોડ સામે રાખો';
-
-  @override
   String get lookingUp => 'શોધી રહ્યાં છીએ';
 
   @override
@@ -1442,12 +1419,6 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 થી 14 આંકડા';
-
-  @override
-  String get barcodeNotFoundTitle => 'મળ્યું નહીં';
-
-  @override
-  String get barcodeNoValues => 'આંકડા ખૂટે છે';
 
   @override
   String get barcodeOffTitle => 'ઑનલાઇન શોધ બંધ છે';
@@ -2484,9 +2455,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get mealChanged => 'ભોજન બદલાયું';
 
   @override
-  String get barcodeStays => 'આ ફોન પર જ શોધ્યું. કંઈ મોકલાતું નથી.';
-
-  @override
   String get micLeftTitle => 'રેકોર્ડિંગ અટકી ગયું';
 
   @override
@@ -2927,6 +2895,10 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get how1Other =>
       'શોધ, બારકોડ અને તમારા તાજેતરના ખોરાક માટે AI ની જરાય જરૂર નથી.';
+
+  @override
+  String get how1Scan =>
+      'પેકેટ પરનું પોષણ કોષ્ટક ફોન પર જ વંચાય છે. સાચવતા પહેલાં તમે આંકડા ફોટા સાથે સરખાવો છો.';
 
   @override
   String get how2 => 'ખોરાકને નામ મળે છે';
@@ -4409,4 +4381,125 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get tipsInEnglish => 'સૂચનો હમણાં ફક્ત અંગ્રેજી અને હિન્દીમાં છે.';
+
+  @override
+  String get logScan => 'સ્કેન';
+
+  @override
+  String get scanTitle => 'પેકેટ સ્કેન કરો';
+
+  @override
+  String get scanPoint => 'બારકોડ અથવા પોષણ કોષ્ટક';
+
+  @override
+  String get scanPointTable => 'કેમેરા પોષણ કોષ્ટક સામે રાખો';
+
+  @override
+  String get scanReading => 'કોષ્ટક વંચાય છે, ફોન સ્થિર રાખો';
+
+  @override
+  String get scanReadingPhoto => 'ફોટો વંચાય છે';
+
+  @override
+  String get scanReadTable => 'એના બદલે કોષ્ટક વાંચો';
+
+  @override
+  String get scanNowTable => 'હવે પોષણ કોષ્ટક';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts માં આ બારકોડ હજી નથી. કેમેરા પોષણ કોષ્ટક સામે રાખો. પછી આ ખોરાક તમારી યાદીમાં રહેશે અને ફરી વાપરી શકાશે.';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts માં આ પ્રોડક્ટ છે, પણ એના પોષણના આંકડા ખૂટે છે કે ખોટા છે. કેમેરા પેકેટ પરના પોષણ કોષ્ટક સામે રાખો.';
+
+  @override
+  String get scanTableOffline =>
+      'અથવા કેમેરા પોષણ કોષ્ટક સામે રાખો. એ ઇન્ટરનેટ વગર ચાલે છે.';
+
+  @override
+  String get scanType => 'આંકડા લખો';
+
+  @override
+  String get scanUnclear => 'કોષ્ટક વાંચવું મુશ્કેલ છે';
+
+  @override
+  String get scanUnclearTip => 'ફોન નજીક અને સીધો રાખો, ચળકાટથી દૂર.';
+
+  @override
+  String scanMissing(String names) {
+    return 'મળ્યું નહીં: $names.';
+  }
+
+  @override
+  String get scanNoTable => 'પોષણ કોષ્ટક મળ્યું નહીં';
+
+  @override
+  String get scanNoTableTip =>
+      'ફોટામાં આખું કોષ્ટક હોવું જોઈએ, અંગ્રેજીમાં અને સ્પષ્ટ.';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider પાસે વંચાવો';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider કોષ્ટક વાંચે છે';
+  }
+
+  @override
+  String get scanTableRead => 'કોષ્ટક વંચાઈ ગયું';
+
+  @override
+  String get scanNumber => 'અથવા બારકોડ લખો';
+
+  @override
+  String get scanAgain => 'ફરી સ્કેન કરો';
+
+  @override
+  String get scanTableOpen => 'આંકડા તપાસવા ટેપ કરો.';
+
+  @override
+  String get scanPrivacy =>
+      'કોષ્ટકો આ ફોન પર જ વંચાય છે. ફક્ત બારકોડ નંબર મોકલાય છે, Open Food Facts ને. એનો ડેટા સ્વયંસેવકો પાસેથી આવે છે, એટલે લેબલ સાથે સરખાવી લો.';
+
+  @override
+  String get scanRowNote => 'પોષણ કોષ્ટક પરથી આ ફોર્મ ભરે છે';
+
+  @override
+  String get labelPhoto => 'પોષણ કોષ્ટક';
+
+  @override
+  String get labelPhotoOpen => 'પોષણ કોષ્ટકનો ફોટો, ખોલો';
+
+  @override
+  String get labelCompare => 'આંકડા ફોટા સાથે સરખાવી લો.';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ફોટા સાથે સરખાવો. $count આંકડા તપાસવાના છે.',
+      one: 'ફોટા સાથે સરખાવો. 1 આંકડો તપાસવાનો છે.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'તપાસો';
+
+  @override
+  String get labelNotRead => 'વંચાયું નહીં. લખો.';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'આગળની બાજુનો ફોટો';
+
+  @override
+  String get frontNoName => 'નામ વાંચી શકાયું નહીં. હવે એ જ આ ખોરાકનો ફોટો છે.';
 }

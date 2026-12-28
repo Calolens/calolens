@@ -270,9 +270,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logSearch => 'Search';
 
   @override
-  String get logBarcode => 'Barcode';
-
-  @override
   String added(String food) {
     return '$food added';
   }
@@ -550,24 +547,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'Scan a barcode';
-
-  @override
-  String get barcodeNumber => 'Or type it';
-
-  @override
   String get lookUp => 'Look up';
 
   @override
   String get barcodeInvalid => 'A food barcode has 8 to 14 digits.';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts does not have it yet. Copy the values from its label, and it is yours to use again.';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts has this product, but its nutrition values are missing or wrong.';
 
   @override
   String get barcodeOffline =>
@@ -580,13 +563,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get barcodeOff =>
       'This product is not saved on your phone. Looking it up sends only the barcode number to Open Food Facts.';
-
-  @override
-  String get barcodePrivacy =>
-      'Only the barcode number is sent, to Open Food Facts. Its data comes from volunteers, so check it against the label.';
-
-  @override
-  String get addFromLabel => 'Add from the label';
 
   @override
   String lastDays(int count) {
@@ -1104,6 +1080,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Quick match did not work on this phone. Search for the food instead.';
 
   @override
+  String get textSource =>
+      'Nutrition tables are read with PP-OCRv6 by PaddlePaddle, under the Apache 2.0 licence. CaloLens converted it for phones.';
+
+  @override
   String get quickMatchSource =>
       'Photo suggestions use SigLIP 2 by Google, converted for phones by litert-community, under the Apache 2.0 licence.';
 
@@ -1415,9 +1395,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cameraClosed => 'The camera did not open';
 
   @override
-  String get pointAtBarcode => 'Point at the barcode';
-
-  @override
   String get lookingUp => 'Looking it up';
 
   @override
@@ -1441,12 +1418,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 to 14 digits';
-
-  @override
-  String get barcodeNotFoundTitle => 'Not found';
-
-  @override
-  String get barcodeNoValues => 'Values are missing';
 
   @override
   String get barcodeOffTitle => 'Online lookup is off';
@@ -2482,9 +2453,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealChanged => 'Meal changed';
 
   @override
-  String get barcodeStays => 'Looked up on this phone. Nothing is sent.';
-
-  @override
   String get micLeftTitle => 'The recording stopped';
 
   @override
@@ -2926,6 +2894,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get how1Other =>
       'Search, a barcode and your recent foods need no AI at all.';
+
+  @override
+  String get how1Scan =>
+      'A nutrition table on a packet is read on the phone itself. You compare its numbers with the photo before you save.';
 
   @override
   String get how2 => 'The foods get names';
@@ -4406,4 +4378,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipsInEnglish => 'The tips are only in English and Hindi for now.';
+
+  @override
+  String get logScan => 'Scan';
+
+  @override
+  String get scanTitle => 'Scan a packet';
+
+  @override
+  String get scanPoint => 'Barcode or nutrition table';
+
+  @override
+  String get scanPointTable => 'Point at the nutrition table';
+
+  @override
+  String get scanReading => 'Reading the table, hold still';
+
+  @override
+  String get scanReadingPhoto => 'Reading the photo';
+
+  @override
+  String get scanReadTable => 'Read the table instead';
+
+  @override
+  String get scanNowTable => 'Now the nutrition table';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts does not have this barcode yet. Point at the nutrition table, and the food is yours to use again.';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts has this product, but its nutrition values are missing or wrong. Point at the nutrition table on the packet.';
+
+  @override
+  String get scanTableOffline =>
+      'Or point at the nutrition table. That works without internet.';
+
+  @override
+  String get scanType => 'Type the values';
+
+  @override
+  String get scanUnclear => 'The table is hard to read';
+
+  @override
+  String get scanUnclearTip =>
+      'Hold the phone close and straight, away from shine.';
+
+  @override
+  String scanMissing(String names) {
+    return 'Not found: $names.';
+  }
+
+  @override
+  String get scanNoTable => 'No nutrition table found';
+
+  @override
+  String get scanNoTableTip =>
+      'The whole table has to be in the photo, in English and in focus.';
+
+  @override
+  String scanReadWith(String provider) {
+    return 'Read with $provider';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider is reading the table';
+  }
+
+  @override
+  String get scanTableRead => 'The table is read';
+
+  @override
+  String get scanNumber => 'Or type the barcode';
+
+  @override
+  String get scanAgain => 'Scan again';
+
+  @override
+  String get scanTableOpen => 'Tap to check the numbers.';
+
+  @override
+  String get scanPrivacy =>
+      'Tables are read on this phone. Only the barcode number is sent, to Open Food Facts. Its data comes from volunteers, so check it against the label.';
+
+  @override
+  String get scanRowNote => 'Fills in this form from its nutrition table';
+
+  @override
+  String get labelPhoto => 'Nutrition table';
+
+  @override
+  String get labelPhotoOpen => 'Photo of the nutrition table, open it';
+
+  @override
+  String get labelCompare => 'Compare the numbers with the photo.';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compare with the photo. $count numbers need a check.',
+      one: 'Compare with the photo. 1 number needs a check.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'Check';
+
+  @override
+  String get labelNotRead => 'Not read. Type it.';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'Photo of the front';
+
+  @override
+  String get frontNoName =>
+      'No name could be read. The photo is now its picture.';
 }

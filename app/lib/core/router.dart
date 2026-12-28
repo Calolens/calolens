@@ -12,7 +12,6 @@ import '../features/backup/backup_screen.dart';
 import '../features/database/database_screen.dart';
 import '../features/database/food_list_screen.dart';
 import '../features/database/food_screen.dart';
-import '../features/food/barcode.dart';
 import '../features/food/picture_choice.dart';
 import '../features/food/custom_food_screen.dart';
 import '../features/food/search_screen.dart';
@@ -26,6 +25,7 @@ import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
 import '../features/log/speak_screen.dart';
 import '../features/photos/photos_screen.dart';
+import '../features/scan/scan_screen.dart';
 import '../features/settings/language_screen.dart';
 import '../features/settings/onboarding_screen.dart';
 import '../features/pictures/credits_screen.dart';
@@ -104,8 +104,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: '/barcode',
-        builder: (_, s) => BarcodeScreen(slot: slot(s)),
+        path: '/scan',
+        builder: (_, s) => ScanScreen(
+          slot: slot(s),
+          fill: s.uri.queryParameters['fill'] == '1',
+        ),
       ),
       GoRoute(
         path: '/food/new',

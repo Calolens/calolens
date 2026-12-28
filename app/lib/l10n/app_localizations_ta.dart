@@ -270,9 +270,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get logSearch => 'தேடு';
 
   @override
-  String get logBarcode => 'பார்கோடு';
-
-  @override
   String added(String food) {
     return '$food சேர்க்கப்பட்டது';
   }
@@ -556,25 +553,11 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'பார்கோடை ஸ்கேன் செய்யுங்கள்';
-
-  @override
-  String get barcodeNumber => 'அல்லது டைப் செய்யுங்கள்';
-
-  @override
   String get lookUp => 'தேடிப் பார்';
 
   @override
   String get barcodeInvalid =>
       'உணவு பார்கோடில் 8 முதல் 14 இலக்கங்கள் இருக்கும்.';
-
-  @override
-  String get barcodeNotFound =>
-      'இது இன்னும் Open Food Facts தளத்தில் இல்லை. லேபிளில் உள்ள மதிப்புகளைப் பார்த்து உள்ளிடுங்கள், பிறகு அதை நீங்கள் மீண்டும் பயன்படுத்தலாம்.';
-
-  @override
-  String get barcodeIncomplete =>
-      'இந்தப் பொருள் Open Food Facts தளத்தில் உள்ளது, ஆனால் அதன் ஊட்டச்சத்து மதிப்புகள் இல்லை அல்லது தவறாக உள்ளன.';
 
   @override
   String get barcodeOffline =>
@@ -587,13 +570,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get barcodeOff =>
       'இந்தப் பொருள் உங்கள் போனில் சேமிக்கப்படவில்லை. இதைத் தேடும்போது பார்கோடு எண் மட்டுமே Open Food Facts தளத்துக்கு அனுப்பப்படும்.';
-
-  @override
-  String get barcodePrivacy =>
-      'பார்கோடு எண் மட்டுமே Open Food Facts தளத்துக்கு அனுப்பப்படும். அதன் தரவு தன்னார்வலர்களிடமிருந்து வருகிறது, அதனால் லேபிளுடன் ஒப்பிட்டுச் சரிபாருங்கள்.';
-
-  @override
-  String get addFromLabel => 'லேபிளைப் பார்த்துச் சேர்';
 
   @override
   String lastDays(int count) {
@@ -1122,6 +1098,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'விரைவுக் கண்டறிதல் இந்தப் போனில் வேலை செய்யவில்லை. அதற்குப் பதிலாக உணவைத் தேடுங்கள்.';
 
   @override
+  String get textSource =>
+      'ஊட்டச்சத்து அட்டவணைகள் PaddlePaddle உருவாக்கிய PP-OCRv6 மூலம் படிக்கப்படுகின்றன, Apache 2.0 உரிமத்தின் கீழ். அதைப் போன்களுக்காக மாற்றியது CaloLens.';
+
+  @override
   String get quickMatchSource =>
       'போட்டோ பரிந்துரைகள் Google உருவாக்கிய SigLIP 2 மாடலைப் பயன்படுத்துகின்றன. அதைப் போன்களுக்காக மாற்றியது litert-community, Apache 2.0 உரிமத்தின் கீழ்.';
 
@@ -1435,9 +1415,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get cameraClosed => 'கேமரா திறக்கவில்லை';
 
   @override
-  String get pointAtBarcode => 'பார்கோடுக்கு நேராகப் பிடியுங்கள்';
-
-  @override
   String get lookingUp => 'தேடிக்கொண்டிருக்கிறது';
 
   @override
@@ -1462,12 +1439,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 முதல் 14 இலக்கங்கள்';
-
-  @override
-  String get barcodeNotFoundTitle => 'கிடைக்கவில்லை';
-
-  @override
-  String get barcodeNoValues => 'மதிப்புகள் இல்லை';
 
   @override
   String get barcodeOffTitle => 'ஆன்லைன் தேடல் ஆஃபில் உள்ளது';
@@ -2529,10 +2500,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get mealChanged => 'சாப்பாடு மாற்றப்பட்டது';
 
   @override
-  String get barcodeStays =>
-      'இந்தப் போனிலேயே தேடப்படும். எதுவும் அனுப்பப்படாது.';
-
-  @override
   String get micLeftTitle => 'குரல் பதிவு நின்றுவிட்டது';
 
   @override
@@ -2984,6 +2951,10 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get how1Other =>
       'தேடல், பார்கோடு, சமீபத்திய உணவுகள் ஆகியவற்றுக்கு AI தேவையே இல்லை.';
+
+  @override
+  String get how1Scan =>
+      'பாக்கெட்டில் உள்ள ஊட்டச்சத்து அட்டவணை போனிலேயே படிக்கப்படும். சேமிக்கும் முன் எண்களைப் போட்டோவுடன் ஒப்பிடுவீர்கள்.';
 
   @override
   String get how2 => 'உணவுகளுக்குப் பெயர் கிடைக்கிறது';
@@ -4479,4 +4450,128 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get tipsInEnglish =>
       'குறிப்புகள் இப்போதைக்கு ஆங்கிலத்திலும் இந்தியிலும் மட்டுமே உள்ளன.';
+
+  @override
+  String get logScan => 'ஸ்கேன்';
+
+  @override
+  String get scanTitle => 'பாக்கெட்டை ஸ்கேன் செய்யுங்கள்';
+
+  @override
+  String get scanPoint => 'பார்கோடு அல்லது ஊட்டச்சத்து அட்டவணை';
+
+  @override
+  String get scanPointTable => 'ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள்';
+
+  @override
+  String get scanReading => 'அட்டவணை படிக்கப்படுகிறது, அசைக்காமல் பிடியுங்கள்';
+
+  @override
+  String get scanReadingPhoto => 'போட்டோ படிக்கப்படுகிறது';
+
+  @override
+  String get scanReadTable => 'பதிலாக அட்டவணையைப் படி';
+
+  @override
+  String get scanNowTable => 'இப்போது ஊட்டச்சத்து அட்டவணை';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts தளத்தில் இந்தப் பார்கோடு இன்னும் இல்லை. ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள். பிறகு இந்த உணவு உங்கள் பட்டியலில் இருக்கும், மீண்டும் பயன்படுத்தலாம்.';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts தளத்தில் இந்தப் பொருள் உள்ளது, ஆனால் அதன் ஊட்டச்சத்து மதிப்புகள் இல்லை அல்லது தவறாக உள்ளன. பாக்கெட்டில் உள்ள ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள்.';
+
+  @override
+  String get scanTableOffline =>
+      'அல்லது ஊட்டச்சத்து அட்டவணைக்கு நேராகப் பிடியுங்கள். இது இன்டர்நெட் இல்லாமலும் இயங்கும்.';
+
+  @override
+  String get scanType => 'மதிப்புகளை டைப் செய்';
+
+  @override
+  String get scanUnclear => 'அட்டவணையைப் படிப்பது கடினமாக உள்ளது';
+
+  @override
+  String get scanUnclearTip =>
+      'போனை அருகில், நேராக, பளபளப்பு படாமல் பிடியுங்கள்.';
+
+  @override
+  String scanMissing(String names) {
+    return 'கிடைக்காதவை: $names.';
+  }
+
+  @override
+  String get scanNoTable => 'ஊட்டச்சத்து அட்டவணை கிடைக்கவில்லை';
+
+  @override
+  String get scanNoTableTip =>
+      'முழு அட்டவணையும் ஆங்கிலத்தில், தெளிவாகப் போட்டோவில் இருக்க வேண்டும்.';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider மூலம் படி';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider அட்டவணையைப் படிக்கிறது';
+  }
+
+  @override
+  String get scanTableRead => 'அட்டவணை படிக்கப்பட்டது';
+
+  @override
+  String get scanNumber => 'அல்லது பார்கோடை டைப் செய்யுங்கள்';
+
+  @override
+  String get scanAgain => 'மீண்டும் ஸ்கேன் செய்';
+
+  @override
+  String get scanTableOpen => 'எண்களைச் சரிபார்க்கத் தட்டுங்கள்.';
+
+  @override
+  String get scanPrivacy =>
+      'அட்டவணைகள் இந்தப் போனிலேயே படிக்கப்படும். பார்கோடு எண் மட்டுமே Open Food Facts தளத்துக்கு அனுப்பப்படும். அதன் தரவு தன்னார்வலர்களிடமிருந்து வருகிறது, அதனால் லேபிளுடன் ஒப்பிட்டுச் சரிபாருங்கள்.';
+
+  @override
+  String get scanRowNote =>
+      'ஊட்டச்சத்து அட்டவணையிலிருந்து இந்தப் படிவத்தை நிரப்பும்';
+
+  @override
+  String get labelPhoto => 'ஊட்டச்சத்து அட்டவணை';
+
+  @override
+  String get labelPhotoOpen => 'ஊட்டச்சத்து அட்டவணையின் போட்டோ, திற';
+
+  @override
+  String get labelCompare => 'எண்களைப் போட்டோவுடன் ஒப்பிடுங்கள்.';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'போட்டோவுடன் ஒப்பிடுங்கள். $count எண்களைச் சரிபார்க்க வேண்டும்.',
+      one: 'போட்டோவுடன் ஒப்பிடுங்கள். 1 எண்ணைச் சரிபார்க்க வேண்டும்.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'சரிபாருங்கள்';
+
+  @override
+  String get labelNotRead => 'படிக்க முடியவில்லை. டைப் செய்யுங்கள்.';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'முன்பக்கப் போட்டோ';
+
+  @override
+  String get frontNoName =>
+      'பெயரைப் படிக்க முடியவில்லை. இந்தப் போட்டோ இப்போது இந்த உணவின் படம்.';
 }

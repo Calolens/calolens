@@ -30,5 +30,7 @@ __pycache__/
 tools/food_db_builder/downloads/
 tools/quick_match/downloads/
 *.tflite
+# Small, and part of the app
+!app/assets/text_reader/*.tflite
 .DS_Store
 .kotlin/

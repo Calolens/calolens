@@ -11,6 +11,9 @@ const key = 'sk_test_0123456789abcdef0123456789';
 const items =
     '{"is_food":true,"items":[{"name":"idli","portion_value":2,'
     '"portion_unit":"piece"}],"notes":null}';
+const printed =
+    '{"seen":"Per 100 g","readable":true,"basis":"per_100g","kcal":539,'
+    '"protein_g":6.8,"carbs_g":53.7,"fat_g":33}';
 const fat = ChoiceQuestion('fat', 'How much?', {'none': 'No', 'lots': 'Yes'});
 final photo = ImageInput(Uint8List.fromList([255, 216, 1, 2]));
 
@@ -62,6 +65,15 @@ void main() {
       expect(h.bodies[0], contains('data:image/jpeg;base64,/9gBAg=='));
       expect(h.bodies[0], contains('with ghee'));
       expect(h.bodies[0], isNot(contains(key)));
+    });
+
+    test('copies a nutrition table from a photo', () async {
+      final h = FakeHttp([chatReply(printed)]);
+      final r = await SarvamProvider(apiKey: key, adapter: h).copyLabel(photo);
+      expect(r.value.kcal, 539);
+      expect(r.value.protein, 6.8);
+      expect(h.bodies.single, contains(photo.base64));
+      expect(h.bodies.single, contains('per_serving'));
     });
 
     test('asks once more after an unusable reply', () async {
@@ -422,6 +434,16 @@ void main() {
       });
     });
 
+    test('copies a nutrition table from a photo', () async {
+      final h = FakeHttp([
+        reply([text(printed)]),
+      ]);
+      final r = await GoogleProvider(apiKey: key, adapter: h).copyLabel(photo);
+      expect(r.value.fat, 33);
+      expect(h.json(0)['store'], isFalse);
+      expect(h.bodies.single, contains(photo.base64));
+    });
+
     test('decides with the decision model or in JSON', () async {
       final h = FakeHttp([
         (
@@ -685,6 +707,18 @@ void main() {
       expect((b['output_config']! as Map)['format'], isNotNull);
       expect(h.requests.single.headers['x-api-key'], key);
       expect(h.requests.single.headers['anthropic-version'], '2026-10-21');
+    });
+
+    test('copies a nutrition table from a photo', () async {
+      final h = FakeHttp([claudeReply(printed)]);
+      final r = await AnthropicProvider(
+        apiKey: key,
+        adapter: h,
+      ).copyLabel(photo);
+      expect(r.value.kcal, 539);
+      expect(r.value.protein, 6.8);
+      expect(h.bodies.single, contains(photo.base64));
+      expect(h.bodies.single, contains('per_serving'));
     });
 
     test('checks the stop reason before reading content', () async {

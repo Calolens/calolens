@@ -270,9 +270,6 @@ class AppLocalizationsAs extends AppLocalizations {
   String get logSearch => 'বিচাৰক';
 
   @override
-  String get logBarcode => 'বাৰক’ড';
-
-  @override
   String added(String food) {
     return '$food যোগ কৰা হ’ল';
   }
@@ -551,24 +548,10 @@ class AppLocalizationsAs extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'বাৰক’ড স্কেন কৰক';
-
-  @override
-  String get barcodeNumber => 'নাইবা লিখি দিয়ক';
-
-  @override
   String get lookUp => 'বিচাৰি চাওক';
 
   @override
   String get barcodeInvalid => 'খাদ্যৰ বাৰক’ডত 8 ৰ পৰা 14 টা অংক থাকে।';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts-ত এইটো এতিয়াও নাই। লেবেলৰ পৰা মানবোৰ লিখি লওক, তেতিয়া এইটো আপোনাৰ হৈ থাকিব আৰু আকৌ ব্যৱহাৰ কৰিব পাৰিব।';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts-ত এই সামগ্ৰীটো আছে, কিন্তু ইয়াৰ পুষ্টিৰ মানবোৰ নাই বা ভুল।';
 
   @override
   String get barcodeOffline =>
@@ -581,13 +564,6 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get barcodeOff =>
       'এই সামগ্ৰীটো আপোনাৰ ফোনত ছেভ কৰা নাই। ইয়াক বিচাৰিলে কেৱল বাৰক’ড নম্বৰটোহে Open Food Facts-লৈ পঠিওৱা হয়।';
-
-  @override
-  String get barcodePrivacy =>
-      'কেৱল বাৰক’ড নম্বৰটোহে পঠিওৱা হয়, Open Food Facts-লৈ। ইয়াৰ তথ্য স্বেচ্ছাসেৱকসকলে দিয়ে, সেয়ে লেবেলৰ লগত মিলাই চাওক।';
-
-  @override
-  String get addFromLabel => 'লেবেল চাই যোগ কৰক';
 
   @override
   String lastDays(int count) {
@@ -1107,6 +1083,10 @@ class AppLocalizationsAs extends AppLocalizations {
       'এই ফোনত দ্ৰুত চিনাক্তই কাম নকৰিলে। তাৰ সলনি খাদ্যটো বিচাৰক।';
 
   @override
+  String get textSource =>
+      'পুষ্টিৰ তালিকা PaddlePaddle-ৰ PP-OCRv6-ৰে পঢ়া হয়, Apache 2.0 লাইচেন্সৰ অধীনত। CaloLens-এ ইয়াক ফোনৰ বাবে ৰূপান্তৰ কৰিছে।';
+
+  @override
   String get quickMatchSource =>
       'ফটোৰ পৰা নাম আগবঢ়াবলৈ Google-ৰ SigLIP 2 ব্যৱহাৰ হয়, যাক litert-community-এ ফোনৰ বাবে ৰূপান্তৰ কৰিছে, Apache 2.0 লাইচেন্সৰ অধীনত।';
 
@@ -1418,9 +1398,6 @@ class AppLocalizationsAs extends AppLocalizations {
   String get cameraClosed => 'কেমেৰা খোল নাখালে';
 
   @override
-  String get pointAtBarcode => 'বাৰক’ডৰ ফালে ধৰক';
-
-  @override
   String get lookingUp => 'বিচাৰি আছোঁ';
 
   @override
@@ -1444,12 +1421,6 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 ৰ পৰা 14 টা অংক';
-
-  @override
-  String get barcodeNotFoundTitle => 'পোৱা নগ’ল';
-
-  @override
-  String get barcodeNoValues => 'মানবোৰ নাই';
 
   @override
   String get barcodeOffTitle => 'অনলাইন সন্ধান বন্ধ আছে';
@@ -2486,9 +2457,6 @@ class AppLocalizationsAs extends AppLocalizations {
   String get mealChanged => 'আহাৰ সলনি কৰা হ’ল';
 
   @override
-  String get barcodeStays => 'এই ফোনতে বিচৰা হয়। একো পঠিওৱা নহয়।';
-
-  @override
   String get micLeftTitle => 'ৰেকৰ্ডিং বন্ধ হ’ল';
 
   @override
@@ -2930,6 +2898,10 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get how1Other =>
       'সন্ধান, বাৰক’ড আৰু আপোনাৰ শেহতীয়া খাদ্যৰ বাবে AI একেবাৰে নালাগে।';
+
+  @override
+  String get how1Scan =>
+      'পেকেটৰ পুষ্টিৰ তালিকা ফোনতে পঢ়া হয়। ছেভ কৰাৰ আগতে আপুনি সংখ্যাবোৰ ফটোৰ লগত মিলাই চায়।';
 
   @override
   String get how2 => 'খাদ্যবোৰে নাম পায়';
@@ -4413,4 +4385,127 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get tipsInEnglish =>
       'পৰামৰ্শবোৰ এতিয়ালৈ কেৱল ইংৰাজী আৰু হিন্দীত আছে।';
+
+  @override
+  String get logScan => 'স্কেন';
+
+  @override
+  String get scanTitle => 'পেকেট স্কেন কৰক';
+
+  @override
+  String get scanPoint => 'বাৰক’ড বা পুষ্টিৰ তালিকা';
+
+  @override
+  String get scanPointTable => 'পুষ্টিৰ তালিকাৰ ফালে ধৰক';
+
+  @override
+  String get scanReading => 'তালিকা পঢ়ি আছে, ফোন স্থিৰে ৰাখক';
+
+  @override
+  String get scanReadingPhoto => 'ফটো পঢ়ি আছে';
+
+  @override
+  String get scanReadTable => 'ইয়াৰ সলনি তালিকা পঢ়ক';
+
+  @override
+  String get scanNowTable => 'এতিয়া পুষ্টিৰ তালিকা';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts-ত এই বাৰক’ড এতিয়াও নাই। পুষ্টিৰ তালিকাৰ ফালে ধৰক। তেতিয়া এই খাদ্য আপোনাৰ তালিকাত থাকিব আৰু আকৌ ব্যৱহাৰ কৰিব পাৰিব।';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts-ত এই সামগ্ৰী আছে, কিন্তু ইয়াৰ পুষ্টিৰ মান নাই বা ভুল। পেকেটৰ পুষ্টিৰ তালিকাৰ ফালে ধৰক।';
+
+  @override
+  String get scanTableOffline =>
+      'নাইবা পুষ্টিৰ তালিকাৰ ফালে ধৰক। ই ইণ্টাৰনেট নোহোৱাকৈ চলে।';
+
+  @override
+  String get scanType => 'মানবোৰ লিখি দিয়ক';
+
+  @override
+  String get scanUnclear => 'তালিকাখন পঢ়িবলৈ টান';
+
+  @override
+  String get scanUnclearTip =>
+      'ফোনটো ওচৰত আৰু পোনকৈ ধৰক, চিকমিকনিৰ পৰা আঁতৰাই।';
+
+  @override
+  String scanMissing(String names) {
+    return 'পোৱা নগ’ল: $names।';
+  }
+
+  @override
+  String get scanNoTable => 'পুষ্টিৰ তালিকা পোৱা নগ’ল';
+
+  @override
+  String get scanNoTableTip =>
+      'ফটোত গোটেই তালিকাখন থাকিব লাগিব, ইংৰাজীত আৰু স্পষ্টকৈ।';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider-ৰ হতুৱাই পঢ়াওক';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider-এ তালিকা পঢ়ি আছে';
+  }
+
+  @override
+  String get scanTableRead => 'তালিকা পঢ়া হ’ল';
+
+  @override
+  String get scanNumber => 'নাইবা বাৰক’ড লিখি দিয়ক';
+
+  @override
+  String get scanAgain => 'আকৌ স্কেন কৰক';
+
+  @override
+  String get scanTableOpen => 'সংখ্যাবোৰ পৰীক্ষা কৰিবলৈ টেপ কৰক।';
+
+  @override
+  String get scanPrivacy =>
+      'তালিকা এই ফোনতে পঢ়া হয়। কেৱল বাৰক’ড নম্বৰটোহে পঠিওৱা হয়, Open Food Facts-লৈ। ইয়াৰ তথ্য স্বেচ্ছাসেৱকসকলে দিয়ে, সেয়ে লেবেলৰ লগত মিলাই চাওক।';
+
+  @override
+  String get scanRowNote => 'পুষ্টিৰ তালিকাৰ পৰা এই ফৰ্ম ভৰায়';
+
+  @override
+  String get labelPhoto => 'পুষ্টিৰ তালিকা';
+
+  @override
+  String get labelPhotoOpen => 'পুষ্টিৰ তালিকাৰ ফটো, খোলক';
+
+  @override
+  String get labelCompare => 'সংখ্যাবোৰ ফটোৰ লগত মিলাই চাওক।';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ফটোৰ লগত মিলাই চাওক। $countটা সংখ্যা পৰীক্ষা কৰিব লাগে।',
+      one: 'ফটোৰ লগত মিলাই চাওক। 1টা সংখ্যা পৰীক্ষা কৰিব লাগে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'পৰীক্ষা কৰক';
+
+  @override
+  String get labelNotRead => 'পঢ়িব পৰা নগ’ল। লিখি দিয়ক।';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'সন্মুখৰ ফটো';
+
+  @override
+  String get frontNoName =>
+      'নাম পঢ়িব পৰা নগ’ল। এই ফটোখন এতিয়া এই খাদ্যৰ ছবি।';
 }

@@ -21,7 +21,7 @@ import '../food/portion_sheet.dart';
 import '../pictures/food_sign.dart';
 
 /// The ways to log a meal. Names are also route names.
-enum LogWay { speak, photo, search, barcode }
+enum LogWay { speak, photo, search, scan }
 
 /// Foods from recent meals, with the amount used last time.
 final recentFoodsProvider = FutureProvider.autoDispose<List<RecentFood>>(
@@ -106,7 +106,7 @@ class _Ways extends StatelessWidget {
         (LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow),
         (LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink),
         (LogWay.search, AppIcons.search, l.logSearch, Hue.blue),
-        (LogWay.barcode, AppIcons.barcode, l.logBarcode, Hue.bone),
+        (LogWay.scan, AppIcons.barcode, l.logScan, Hue.bone),
       ])
         Expanded(
           child: WayButton(

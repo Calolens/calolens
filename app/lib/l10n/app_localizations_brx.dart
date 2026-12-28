@@ -270,9 +270,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get logSearch => 'नागिरदो';
 
   @override
-  String get logBarcode => 'बारकड';
-
-  @override
   String added(String food) {
     return '$food दाजाबबाय';
   }
@@ -551,24 +548,10 @@ class AppLocalizationsBrx extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'बारकड स्केन खालामदो';
-
-  @override
-  String get barcodeNumber => 'एबा लिरदो';
-
-  @override
   String get lookUp => 'नागिरदो';
 
   @override
   String get barcodeInvalid => 'आदारनि बारकडाव 8 निफ्राय 14 सिम अनजिमा थायो।';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts आव बेयो दासिम गैया। लेबेलनि अनजिमाफोरखौ लिरदो, बेयो नोंथांनि जागोन आरो फिन बाहायनो हागोन।';
-
-  @override
-  String get barcodeIncomplete =>
-      'Open Food Facts आव बे बेसादा दं, नाथाय बेनि आदारनि अनजिमाफोरा गैया एबा गोरोन्थि।';
 
   @override
   String get barcodeOffline =>
@@ -581,13 +564,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   @override
   String get barcodeOff =>
       'बे बेसादा नोंथांनि फोनाव सेभ जायाखै। नागिरब्ला बारकड अनजिमाखौल’ Open Food Facts आव दैथायहरो।';
-
-  @override
-  String get barcodePrivacy =>
-      'बारकड अनजिमाखौल’ Open Food Facts आव दैथायहरो। बेनि डाटाखौ गावनि गोसोजों मावग्रा सुबुंफोरा होयो, बेनिखायनो लेबेलजों रुजुनानै नायबिजिरदो।';
-
-  @override
-  String get addFromLabel => 'लेबेलनिफ्राय दाजाबदो';
 
   @override
   String lastDays(int count) {
@@ -1107,6 +1083,10 @@ class AppLocalizationsBrx extends AppLocalizations {
       'बे फोनाव गोख्रै नागिरनाया मावाखै। बेनि सोलायै आदारखौ नागिरदो।';
 
   @override
+  String get textSource =>
+      'पुष्टि फारिलाइफोरखौ PaddlePaddle नि PP-OCRv6 जों फरायो, Apache 2.0 लाइसेन्सनि सिङाव। CaloLens आ बेखौ फोननि थाखाय सोलायबाय।';
+
+  @override
   String get quickMatchSource =>
       'फटोनिफ्राय आदारनि मुं बुंनो Google नि SigLIP 2 खौ बाहायो। litert-community आ बेखौ फोननि थाखाय सोलायबाय, Apache 2.0 लाइसेन्सनि सिङाव।';
 
@@ -1419,9 +1399,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get cameraClosed => 'केमेराया खेवजायाखै';
 
   @override
-  String get pointAtBarcode => 'केमेराखौ बारकडनि फारसे दोनदो';
-
-  @override
   String get lookingUp => 'नागिरगासिनो दं';
 
   @override
@@ -1445,12 +1422,6 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 निफ्राय 14 सिम अनजिमा';
-
-  @override
-  String get barcodeNotFoundTitle => 'मोनाखै';
-
-  @override
-  String get barcodeNoValues => 'अनजिमाफोरा गैया';
 
   @override
   String get barcodeOffTitle => 'इन्टारनेटाव नागिरनाया बन्द दं';
@@ -2491,9 +2462,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get mealChanged => 'जानायखौ सोलायबाय';
 
   @override
-  String get barcodeStays => 'बे फोनावनो नागिरबाय। जेबो दैथायहरजाया।';
-
-  @override
   String get micLeftTitle => 'रेकर्डिङा बन्द जाबाय';
 
   @override
@@ -2937,6 +2905,10 @@ class AppLocalizationsBrx extends AppLocalizations {
   @override
   String get how1Other =>
       'नागिरनाय, बारकड आरो दासान्दि जानाय आदारनि थाखाय AI नाङा।';
+
+  @override
+  String get how1Scan =>
+      'पेकेटनि पुष्टि फारिलाइखौ फोनावनो फरायो। सेभ खालामनायनि सिगां नोंथाङा अनजिमाफोरखौ फटोजों रुजुनानै नायो।';
 
   @override
   String get how2 => 'आदारफोरा मुं मोनो';
@@ -4422,4 +4394,127 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get tipsInEnglish => 'बोसोनफोरा दासिम इंराजि आरो हिन्दियावल’ दं।';
+
+  @override
+  String get logScan => 'स्केन';
+
+  @override
+  String get scanTitle => 'पेकेट स्केन खालामदो';
+
+  @override
+  String get scanPoint => 'बारकड एबा पुष्टि फारिलाइ';
+
+  @override
+  String get scanPointTable => 'केमेराखौ पुष्टि फारिलाइनि फारसे दोनदो';
+
+  @override
+  String get scanReading => 'फारिलाइ फरायगासिनो दं, फोनखौ दा लोरिदो';
+
+  @override
+  String get scanReadingPhoto => 'फटो फरायगासिनो दं';
+
+  @override
+  String get scanReadTable => 'बेनि सोलाय फारिलाइ फराय';
+
+  @override
+  String get scanNowTable => 'दा पुष्टि फारिलाइ';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts आव बे बारकडा दासिमबो गैया। केमेराखौ पुष्टि फारिलाइनि फारसे दोनदो। बेनि उनाव बे आदारा नोंथांनि फारिलाइयाव थागोन, आरो फिन बाहायनो हागोन।';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts आव बे बेसादा दं, नाथाय बेनि पुष्टिनि अनजिमाफोरा गैया एबा गोरोन्थि। केमेराखौ पेकेटनि पुष्टि फारिलाइनि फारसे दोनदो।';
+
+  @override
+  String get scanTableOffline =>
+      'एबा केमेराखौ पुष्टि फारिलाइनि फारसे दोनदो। बेयो इन्टारनेट गैयालासे बो सोलियो।';
+
+  @override
+  String get scanType => 'अनजिमाफोरखौ लिरदो';
+
+  @override
+  String get scanUnclear => 'फारिलाइखौ फरायनो गोब्राब';
+
+  @override
+  String get scanUnclearTip =>
+      'फोनखौ खाथियाव आरो थोंजोङै हमदो, जोंथिनिफ्राय रैखा खालामना।';
+
+  @override
+  String scanMissing(String names) {
+    return 'मोनाखै: $names।';
+  }
+
+  @override
+  String get scanNoTable => 'पुष्टि फारिलाइ मोनाखै';
+
+  @override
+  String get scanNoTableTip =>
+      'फटोआव गासै फारिलाइया थानांगौ, इंराजियाव आरो रोखायै।';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider जों फरायहो';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider आ फारिलाइ फरायगासिनो दं';
+  }
+
+  @override
+  String get scanTableRead => 'फारिलाइ फरायजाबाय';
+
+  @override
+  String get scanNumber => 'एबा बारकड लिरदो';
+
+  @override
+  String get scanAgain => 'फिन स्केन खालाम';
+
+  @override
+  String get scanTableOpen => 'अनजिमाफोरखौ नायबिजिरनो टेप खालाम।';
+
+  @override
+  String get scanPrivacy =>
+      'फारिलाइफोरखौ बे फोनावनो फरायो। बारकड अनजिमाखौल’ Open Food Facts आव दैथायहरो। बेनि डाटाखौ गावनि गोसोजों मावग्रा सुबुंफोरा होयो, बेनिखायनो लेबेलजों रुजुनानै नायबिजिरदो।';
+
+  @override
+  String get scanRowNote => 'पुष्टि फारिलाइनिफ्राय बे फर्मखौ आबुं खालामो';
+
+  @override
+  String get labelPhoto => 'पुष्टि फारिलाइ';
+
+  @override
+  String get labelPhotoOpen => 'पुष्टि फारिलाइनि फटो, खेव';
+
+  @override
+  String get labelCompare => 'अनजिमाफोरखौ फटोजों रुजुनानै नाय।';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'फटोजों रुजुनानै नाय। $count अनजिमाफोरखौ नायबिजिरनांगौ।',
+      one: 'फटोजों रुजुनानै नाय। 1 अनजिमाखौ नायबिजिरनांगौ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'नायबिजिर';
+
+  @override
+  String get labelNotRead => 'फरायनो हायाखै। लिरदो।';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'सिगाङारि फटो';
+
+  @override
+  String get frontNoName =>
+      'मुंखौ फरायनो हायाखै। बे फटोआ दा बे आदारनि सावगारि।';
 }

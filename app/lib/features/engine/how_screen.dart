@@ -63,7 +63,12 @@ class _HowScreenState extends ConsumerState<HowScreen> {
         place: Place.you,
         title: l.how1,
         note: l.how1Note,
-        more: [_p(l.how1Photo), _p(l.how1Voice), _p(l.how1Other)],
+        more: [
+          _p(l.how1Photo),
+          _p(l.how1Voice),
+          _p(l.how1Other),
+          _p(l.how1Scan),
+        ],
       ),
       (
         icon: AppIcons.sparkle,

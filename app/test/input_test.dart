@@ -808,17 +808,17 @@ void main() {
       final look = FakeLookup(const LookupException(LookupProblem.notFound));
       await open(
         t,
-        '/barcode',
+        '/scan',
         overrides: [productLookupProvider.overrideWithValue(look)],
       );
       scan(t);
-      await until(t, find.text('Not found'));
+      await until(t, find.text('Now the nutrition table'));
       scan(t);
       await settle(t);
       expect(look.codes, [code]);
       await t.enterText(find.byType(TextField), '');
       scan(t);
-      await until(t, find.text('Not found'));
+      await until(t, find.text('Now the nutrition table'));
       expect(look.codes, [code, code]);
 
       // Not while another number is being typed.
@@ -836,7 +836,7 @@ void main() {
       final look = FakeLookup(const LookupException(LookupProblem.notFound));
       await open(
         t,
-        '/barcode',
+        '/scan',
         overrides: [productLookupProvider.overrideWithValue(look)],
       );
       look
@@ -863,7 +863,7 @@ void main() {
       final look = FakeLookup(StateError('The database is closed'));
       await open(
         t,
-        '/barcode',
+        '/scan',
         overrides: [productLookupProvider.overrideWithValue(look)],
       );
       bool typing() =>
@@ -885,12 +885,12 @@ void main() {
     testWidgets('of a food copied from its label is found by the next scan', (
       t,
     ) async {
-      await open(t, '/barcode');
+      await open(t, '/scan');
       await t.enterText(find.byType(TextField), code);
       await t.testTextInput.receiveAction(TextInputAction.search);
       // Online lookup is off here.
-      await until(t, find.text('Add from the label'));
-      await t.tap(find.text('Add from the label'));
+      await until(t, find.text('Type the values'));
+      await t.tap(find.text('Type the values'));
       await settle(t);
       await t.enterText(find.widgetWithText(TextField, 'Food name'), 'Bhujia');
       await t.enterText(find.byType(TextField).at(1), '500');
@@ -900,7 +900,7 @@ void main() {
       await t.tapAt(const Offset(20, 20));
       await settle(t);
       expect(find.text('Bhujia'), findsOneWidget);
-      expect(find.text('Add from the label'), findsNothing);
+      expect(find.text('Type the values'), findsNothing);
 
       await t.enterText(find.byType(TextField), '');
       scan(t);
@@ -914,7 +914,7 @@ void main() {
       final look = FakeLookup(const LookupException(LookupProblem.offline));
       await open(
         t,
-        '/barcode',
+        '/scan',
         overrides: [productLookupProvider.overrideWithValue(look)],
       );
       await t.enterText(find.byType(TextField), code);
@@ -951,7 +951,7 @@ void main() {
     });
 
     testWidgets('without a camera counts the tries', (t) async {
-      await open(t, '/barcode');
+      await open(t, '/scan');
       expect(find.text('The camera did not open'), findsOneWidget);
       expect(find.textContaining('Tried '), findsNothing);
       await t.tap(find.text('Try again'));
@@ -960,16 +960,13 @@ void main() {
     });
 
     testWidgets('is found on the page when undo saved its food', (t) async {
-      await open(t, '/barcode');
+      await open(t, '/scan');
       // Online lookup is off here.
-      expect(
-        find.text('Looked up on this phone. Nothing is sent.'),
-        findsOneWidget,
-      );
+      expect(find.text('Read on this phone. Nothing is sent.'), findsOneWidget);
       await t.enterText(find.byType(TextField), code);
       await t.testTextInput.receiveAction(TextInputAction.search);
-      await until(t, find.text('Add from the label'));
-      await t.tap(find.text('Add from the label'));
+      await until(t, find.text('Type the values'));
+      await t.tap(find.text('Type the values'));
       await settle(t);
       await t.enterText(find.widgetWithText(TextField, 'Food name'), 'Bhujia');
       await t.enterText(find.byType(TextField).at(1), '500');
@@ -982,7 +979,7 @@ void main() {
       await until(t, find.byType(BottomSheet));
       await t.tapAt(const Offset(20, 20));
       await until(t, find.text('Found. Tap to choose the amount.'));
-      expect(find.text('Add from the label'), findsNothing);
+      expect(find.text('Type the values'), findsNothing);
       await stop(t);
     });
   });

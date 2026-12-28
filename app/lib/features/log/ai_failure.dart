@@ -34,6 +34,7 @@ class ProblemCard extends StatelessWidget {
     this.icon = AppIcons.warning,
     this.detail,
     this.steps = const [],
+    this.color = Hue.problem,
   });
 
   final String title;
@@ -44,6 +45,9 @@ class ProblemCard extends StatelessWidget {
   final String? detail;
   final List<WayOut> steps;
 
+  /// Blue when nothing failed and there only is a next step.
+  final Color color;
+
   @override
   Widget build(BuildContext context) {
     final style = context.text.titleMedium!;
@@ -52,7 +56,7 @@ class ProblemCard extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: Sticker(
-        color: Hue.problem,
+        color: color,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

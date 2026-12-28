@@ -270,9 +270,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get logSearch => 'अन्वेषणम्';
 
   @override
-  String get logBarcode => 'बारकोडः';
-
-  @override
   String added(String food) {
     return '$food इति योजितम्';
   }
@@ -556,25 +553,11 @@ class AppLocalizationsSa extends AppLocalizations {
   }
 
   @override
-  String get barcodeTitle => 'बारकोडं स्कैन् करोतु';
-
-  @override
-  String get barcodeNumber => 'अथवा टङ्कयतु';
-
-  @override
   String get lookUp => 'अन्विष्यतु';
 
   @override
   String get barcodeInvalid =>
       'खाद्यस्य बारकोडे 8 तः 14 पर्यन्तम् अङ्काः भवन्ति।';
-
-  @override
-  String get barcodeNotFound =>
-      'Open Food Facts इत्यत्र एतत् अद्यापि नास्ति। वेष्टनात् मानानि दृष्ट्वा टङ्कयतु, ततः तत् पुनः उपयोगाय भवदीयं भविष्यति।';
-
-  @override
-  String get barcodeIncomplete =>
-      'एषः उत्पादः Open Food Facts इत्यत्र अस्ति, किन्तु तस्य पोषणमानानि न सन्ति, अशुद्धानि वा सन्ति।';
 
   @override
   String get barcodeOffline =>
@@ -587,13 +570,6 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String get barcodeOff =>
       'एषः उत्पादः भवदीयायां दूरवाण्यां रक्षितः नास्ति। अन्वेषणे केवलं बारकोडसङ्ख्या Open Food Facts इत्यत्र प्रेष्यते।';
-
-  @override
-  String get barcodePrivacy =>
-      'केवलं बारकोडसङ्ख्या प्रेष्यते, Open Food Facts इत्यत्र। तत्रत्यः दत्तांशः स्वयंसेवकैः दत्तः, अतः वेष्टनेन सह तस्य तुलनां करोतु।';
-
-  @override
-  String get addFromLabel => 'वेष्टनं दृष्ट्वा योजयतु';
 
   @override
   String lastDays(int count) {
@@ -1117,6 +1093,10 @@ class AppLocalizationsSa extends AppLocalizations {
       'अस्यां दूरवाण्यां शीघ्रान्वेषणं कार्यं न अकरोत्। तत्स्थाने खाद्यम् अन्विष्यतु।';
 
   @override
+  String get textSource =>
+      'पोषणसारण्यः PaddlePaddle इत्यस्य PP-OCRv6 इत्यनेन पठ्यन्ते, Apache 2.0 इति अनुज्ञापत्रस्य अधीनम्। CaloLens इत्यनेन तत् दूरवाणीनां कृते परिवर्तितम्।';
+
+  @override
   String get quickMatchSource =>
       'चित्रसूचनाः Google इत्यस्य SigLIP 2 इत्यनेन क्रियन्ते, यत् litert-community इत्यनेन दूरवाणीनां कृते परिवर्तितम्, Apache 2.0 इति अनुज्ञापत्रस्य अधीनम्।';
 
@@ -1428,9 +1408,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get cameraClosed => 'कैमरा न उद्घाटिता';
 
   @override
-  String get pointAtBarcode => 'कैमरां बारकोडस्य सम्मुखे धरतु';
-
-  @override
   String get lookingUp => 'अन्विष्यते';
 
   @override
@@ -1454,12 +1431,6 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get barcodeDigits => '8 तः 14 अङ्काः';
-
-  @override
-  String get barcodeNotFoundTitle => 'न लब्धम्';
-
-  @override
-  String get barcodeNoValues => 'मानानि न सन्ति';
 
   @override
   String get barcodeOffTitle => 'अन्तर्जाले अन्वेषणं निष्क्रियम् अस्ति';
@@ -2504,10 +2475,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get mealChanged => 'भोजनं परिवर्तितम्';
 
   @override
-  String get barcodeStays =>
-      'अस्यां दूरवाण्याम् अन्विष्टम्। किमपि न प्रेष्यते।';
-
-  @override
   String get micLeftTitle => 'ध्वनिमुद्रणं स्थगितम्';
 
   @override
@@ -2951,6 +2918,10 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String get how1Other =>
       'अन्वेषणाय, बारकोडाय, सद्यस्कखाद्येभ्यः च AI सर्वथा न आवश्यकम्।';
+
+  @override
+  String get how1Scan =>
+      'पुटकस्य पोषणसारणी दूरवाण्याम् एव पठ्यते। रक्षणात् पूर्वं भवान् सङ्ख्यानां चित्रेण सह तुलनां करोति।';
 
   @override
   String get how2 => 'खाद्यानि नामानि प्राप्नुवन्ति';
@@ -4437,4 +4408,126 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String get tipsInEnglish =>
       'अधुना सूचनाः केवलम् आङ्ग्लभाषायां हिन्दीभाषायां च सन्ति।';
+
+  @override
+  String get logScan => 'स्कैन्';
+
+  @override
+  String get scanTitle => 'पुटकं स्कैन् करोतु';
+
+  @override
+  String get scanPoint => 'बारकोडः अथवा पोषणसारणी';
+
+  @override
+  String get scanPointTable => 'कैमरां पोषणसारण्याः सम्मुखे धरतु';
+
+  @override
+  String get scanReading => 'सारणी पठ्यते, दूरवाणीं स्थिरां धरतु';
+
+  @override
+  String get scanReadingPhoto => 'चित्रं पठ्यते';
+
+  @override
+  String get scanReadTable => 'तस्य स्थाने सारणीं पठतु';
+
+  @override
+  String get scanNowTable => 'इदानीं पोषणसारणी';
+
+  @override
+  String get scanNotFound =>
+      'Open Food Facts इत्यत्र एषः बारकोडः अद्यापि नास्ति। कैमरां पोषणसारण्याः सम्मुखे धरतु। ततः एतत् खाद्यं भवतः सूच्यां स्थास्यति पुनः च उपयोक्तुं शक्यते।';
+
+  @override
+  String get scanNoValues =>
+      'Open Food Facts इत्यत्र एतत् वस्तु अस्ति, किन्तु तस्य पोषणमानानि न सन्ति अथवा अशुद्धानि सन्ति। कैमरां पुटकस्य पोषणसारण्याः सम्मुखे धरतु।';
+
+  @override
+  String get scanTableOffline =>
+      'अथवा कैमरां पोषणसारण्याः सम्मुखे धरतु। एतत् अन्तर्जालं विना अपि चलति।';
+
+  @override
+  String get scanType => 'मानानि टङ्कयतु';
+
+  @override
+  String get scanUnclear => 'सारण्याः पठनं कठिनम् अस्ति';
+
+  @override
+  String get scanUnclearTip => 'दूरवाणीं समीपे ऋजुतया च धरतु, प्रभां परिहरतु।';
+
+  @override
+  String scanMissing(String names) {
+    return 'न लब्धम्: $names।';
+  }
+
+  @override
+  String get scanNoTable => 'पोषणसारणी न लब्धा';
+
+  @override
+  String get scanNoTableTip =>
+      'चित्रे सम्पूर्णा सारणी भवेत्, आङ्ग्लभाषया स्पष्टा च।';
+
+  @override
+  String scanReadWith(String provider) {
+    return '$provider इत्यनेन पाठयतु';
+  }
+
+  @override
+  String scanAsking(String provider) {
+    return '$provider सारणीं पठति';
+  }
+
+  @override
+  String get scanTableRead => 'सारणी पठिता';
+
+  @override
+  String get scanNumber => 'अथवा बारकोडं टङ्कयतु';
+
+  @override
+  String get scanAgain => 'पुनः स्कैन् करोतु';
+
+  @override
+  String get scanTableOpen => 'सङ्ख्याः परीक्षितुं स्पृशतु।';
+
+  @override
+  String get scanPrivacy =>
+      'सारण्यः अस्यां दूरवाण्याम् एव पठ्यन्ते। केवलं बारकोडसङ्ख्या प्रेष्यते, Open Food Facts इत्यत्र। तत्रत्यः दत्तांशः स्वयंसेवकैः दत्तः, अतः वेष्टनेन सह तस्य तुलनां करोतु।';
+
+  @override
+  String get scanRowNote => 'पोषणसारण्याः एतत् प्रपत्रं पूरयति';
+
+  @override
+  String get labelPhoto => 'पोषणसारणी';
+
+  @override
+  String get labelPhotoOpen => 'पोषणसारण्याः चित्रम्, उद्घाटयतु';
+
+  @override
+  String get labelCompare => 'सङ्ख्यानां चित्रेण सह तुलनां करोतु।';
+
+  @override
+  String labelDoubts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'चित्रेण सह तुलनां करोतु। $count सङ्ख्याः परीक्षणीयाः।',
+      one: 'चित्रेण सह तुलनां करोतु। 1 सङ्ख्या परीक्षणीया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labelCheck => 'परीक्षताम्';
+
+  @override
+  String get labelNotRead => 'न पठितम्। टङ्कयतु।';
+
+  @override
+  String get hundredMl => '100 ml';
+
+  @override
+  String get frontPhoto => 'पुरोभागस्य चित्रम्';
+
+  @override
+  String get frontNoName =>
+      'नाम पठितुं न शक्तम्। एतत् चित्रम् इदानीम् अस्य खाद्यस्य चित्रम् अस्ति।';
 }
