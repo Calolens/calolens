@@ -64,7 +64,7 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 - **Goal calculator.** For losing fat, building muscle or both, with protein, carbs and fat you can edit. [How the numbers are worked out](docs/goals-and-training.md).
 - **Workout log.** Ready plans for the gym or at home, and a moving figure with tips for each of the 74 exercises.
 - **Trends and check-ins.** See your week, your weight and your training. Every two weeks the app says whether your goal works.
-- **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. Two small buttons switch them between English and Hindi, whatever language the app is in.
+- **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. One icon at the top switches them between English and Hindi, whatever language the app is in.
 
 **Yours alone**
 

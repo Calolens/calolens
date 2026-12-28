@@ -45,7 +45,7 @@ enum GuideId {
 
 /// The languages that have their own text of the guides, as their buttons
 /// stand.
-const guideLanguages = {'en', 'hi'};
+const guideLanguages = ['en', 'hi'];
 
 /// What a guide is made of. The text files say it with one sign at the start
 /// of a line: `>` the main point, `##` a heading, `-` a point of a list, `!` a

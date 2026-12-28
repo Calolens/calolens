@@ -16,8 +16,30 @@ import '../../widgets/signed_line.dart';
 import 'drawings.dart';
 import 'guide.dart';
 
-/// The languages of the guides, and below them what is written in the chosen
-/// one. The rest of the app keeps its own.
+/// Turns the guides into their other language with one tap. The rest of the app
+/// keeps its own.
+class _OtherLanguage extends ConsumerWidget {
+  const _OtherLanguage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = guideLanguages.indexOf(ref.watch(guideLanguageProvider));
+    final next = guideLanguages[(now + 1) % guideLanguages.length];
+    return CircleButton(
+      icon: AppIcons.translate,
+      // The language it leads to, by its own name.
+      label: languageOf(next).name,
+      onTap: () {
+        Feel.select();
+        ref
+            .read(settingsProvider.notifier)
+            .change((s) => s.copyWith(guideLanguage: next));
+      },
+    );
+  }
+}
+
+/// What is written in the language of the guides.
 class _InGuideLanguage extends ConsumerWidget {
   const _InGuideLanguage({required this.builder});
 
@@ -26,46 +48,20 @@ class _InGuideLanguage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final code = ref.watch(guideLanguageProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          spacing: Gap.x7,
-          children: [
-            for (final c in guideLanguages)
-              Semantics(
-                inMutuallyExclusiveGroup: true,
-                child: ChoiceChip(
-                  label: Text(languageOf(c).name),
-                  selected: c == code,
-                  onSelected: (_) {
-                    if (c == code) return;
-                    Feel.select();
-                    ref
-                        .read(settingsProvider.notifier)
-                        .change((s) => s.copyWith(guideLanguage: c));
-                  },
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: Gap.x13),
-        // This also sets the direction in which the words run.
-        Localizations.override(
-          context: context,
-          locale: Locale(code),
-          delegates: localizationDelegates,
-          child: Theme(
-            data: themeFor(code),
-            child: Builder(
-              builder: (context) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: builder(context),
-              ),
-            ),
+    // This also sets the direction in which the words run.
+    return Localizations.override(
+      context: context,
+      locale: Locale(code),
+      delegates: localizationDelegates,
+      child: Theme(
+        data: themeFor(code),
+        child: Builder(
+          builder: (context) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: builder(context),
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -77,6 +73,7 @@ class GuidesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => AppPage(
     title: context.l.guides,
+    actions: const [_OtherLanguage()],
     children: [_InGuideLanguage(builder: (context) => _list(context, ref))],
   );
 
@@ -120,6 +117,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   @override
   Widget build(BuildContext context) => AppPage(
     title: context.l.guide,
+    actions: const [_OtherLanguage()],
     children: [
       _InGuideLanguage(
         builder: (context) => switch (ref.watch(guideProvider(widget.id))) {

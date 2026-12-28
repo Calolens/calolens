@@ -472,7 +472,7 @@ One sentence with the result as its headline, then the numbers it comes from: th
 - **The list.** One bone row for each guide with its icon, its title and the minutes it takes to read
 - **A guide.** A 35px headline, the most important thing in a Sticker Yellow card, then short sections with a 25px title, text at 18px and at most one flat drawing or table each. Lines of text are never longer than 640px. Numbers of foods come from the food table of the app
 - **Sources.** The studies stand in an Accordion Row at the end, with a link to each. A guide says what is uncertain, and when to ask a doctor
-- **Language.** Two small Choice Chips, "English" and "हिन्दी", stand at the top of the list and of every guide, each in its own script. One tap changes the page at once: titles, minutes, text and the direction of the page. The rest of the app keeps its language. The choice is remembered. Until somebody chooses, the guides follow the app, in English when the app's language has none
+- **Language.** A Round Button with the translate sign stands at the top right of the list and of every guide. One tap turns the page into the other language at once: titles, minutes, text and the direction of the page. A screen reader and a long press give the name of the language it leads to, in its own script. The rest of the app keeps its language. The choice is remembered. Until somebody chooses, the guides follow the app, in English when the app's language has none. With a third language the button opens a list
 
 ### Charts
 

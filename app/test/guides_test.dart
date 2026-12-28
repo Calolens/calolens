@@ -52,7 +52,7 @@ void main() {
       // A number that differs between two languages is a mistake in one.
       test('says the same in every language', () {
         final en = read('en', id);
-        for (final code in guideLanguages.difference({'en'})) {
+        for (final code in guideLanguages.where((c) => c != 'en')) {
           final other = read(code, id);
           expect(
             other.parts.map((p) => p.runtimeType),

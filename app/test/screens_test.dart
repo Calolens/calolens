@@ -3173,6 +3173,12 @@ void main() {
         for (final c in ['en', 'hi']) c: lookupAppLocalizations(Locale(c)),
       };
       final other = first == 'en' ? 'hi' : 'en';
+      // The button says which language it leads to.
+      Finder to(String code) => find.byWidgetPredicate(
+        (w) =>
+            w is CircleButton &&
+            w.label == (code == 'hi' ? 'हिन्दी' : 'English'),
+      );
       await start(
         t,
         size: const Size(320, 2400),
@@ -3183,7 +3189,7 @@ void main() {
       expect(find.text(guides[first]!.guideProtein), findsOneWidget);
       expect(find.text(own.guides), findsOneWidget);
 
-      await t.tap(find.text(other == 'hi' ? 'हिन्दी' : 'English'));
+      await t.tap(to(other));
       await settle(t);
       expect(find.text(guides[other]!.guideProtein), findsOneWidget);
       expect(find.text(own.guides), findsOneWidget);
@@ -3195,7 +3201,7 @@ void main() {
         Directionality.of(t.element(find.text(guides[other]!.guideStudies))),
         TextDirection.ltr,
       );
-      await t.tap(find.text(first == 'hi' ? 'हिन्दी' : 'English'));
+      await t.tap(to(first));
       await settle(t);
       expect(find.text(guides[first]!.guideStudies), findsOneWidget);
       expect((await SettingsStore(db).load()).guideLanguage, first);
