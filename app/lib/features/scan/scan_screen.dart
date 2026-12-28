@@ -153,8 +153,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       _askError == null &&
       (_found == null || _tableWanted) &&
       (ModalRoute.isCurrentOf(context) ?? true) &&
-      !(_field.hasFocus && _code.text.isNotEmpty) &&
-      _camera.isOpen(_scanner);
+      !(_field.hasFocus && _code.text.isNotEmpty);
 
   @override
   void initState() {

@@ -57,11 +57,16 @@ class _Reader extends LabelReader {
   LabelReading reading;
   final List<PrintedText> words;
   Object? error;
+  void Function()? onRead;
 
   @override
-  Future<LabelLook> readLabel(Pixels photo) async => error != null
-      ? throw error!
-      : LabelLook(reading, table: reading.isEmpty ? null : _grey);
+  Future<LabelLook> readLabel(Pixels photo) async {
+    onRead?.call();
+    return error != null
+        ? throw error!
+        : LabelLook(reading, table: reading.isEmpty ? null : _grey);
+  }
+
   @override
   Future<List<PrintedText>> readText(Pixels photo) async => words;
 }
@@ -432,6 +437,12 @@ void main() {
     expect(find.text('Type the values'), findsOneWidget);
     reader.error = null;
     await t.tap(find.text('Try again'));
+    await until(t, find.byType(TablePhoto));
+    await app.stop();
+  });
+
+  testWidgets('a camera that reopens while it reads loses nothing', (t) async {
+    await open(t, _Reader(_table())..onRead = () => camera.open = false);
     await until(t, find.byType(TablePhoto));
     await app.stop();
   });
