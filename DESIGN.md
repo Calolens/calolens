@@ -386,7 +386,7 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 - **The page.** The goal is the display number at the top and changes with every answer below it: about me, body fat, how much I move, weight training, what I want. A line under each choice says in words what it means, such as the kg a week. Nothing changes the goal in force until "Save goal"
 - **Macro editor.** A tap on a glass opens a sheet with protein, carbs and fat, each with a stepper of 5g, its share of the energy and the grams per kg. The energy stays, so carbs give way to protein and fat, and fat gives way to carbs. A bar in the three sticker colours shows the shares, with a 1px carbon line between them. "Back to suggested" undoes every change. An unusual amount gets one sentence with a warning sign, and is never refused
 - **Body fat.** One row with the percentage and where it comes from. Its sheet has four ways, as Segments: the estimate, a tape measure, a number the user knows, and drawings. The estimate says how rough it is
-- **Drawings.** Five plain outlines of a body from the neck to the thighs, one carbon line, white inside, no face, no clothes and no skin. They are the only people in the app. Each has its percentage below it, and the chosen one is a Choice Card
+- **Drawings.** Five plain outlines of a body from the neck to the thighs, one carbon line, white inside, no face, no clothes and no skin. They and the figure that shows an exercise (see Exercise Figure) are the only people in the app. Each has its percentage below it, and the chosen one is a Choice Card
 - **Training days.** A switch gives training days more carbs. Its note has both amounts of energy
 
 ### Workout
@@ -399,6 +399,19 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 - **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
 - **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first
 - **In Trends.** One bar for each muscle, carbon on Plaster, with the recommended range as two thin lines and the number of sets at the end. Progress of an exercise is a line like the one for weight
+
+### Exercise Figure
+
+**Role:** Showing how an exercise is done. `ExerciseFigure`, `MovingFigure`, `showExercise`
+
+- **The figure.** One body with fixed proportions, drawn in code: a 1.5px carbon outline, white inside, round limbs, no face, no hair, no clothes and no skin. A thin line down the back tells it from the front. Every exercise uses the same body, seen from the side that shows the movement best
+- **Muscles.** Sticker Yellow for the muscle that works most, Powder Blue for those that help, as a soft stroke on the limb. The words below the picture say the same, so nothing depends on colour. Cardio has no colour
+- **Equipment.** The same line. Frames are white, cushions Plaster, weights carbon. A plate is a thick ring, so that the body behind it is seen. Machines are simplified, because they differ from gym to gym
+- **Small.** 48px on white at the start of a row and in the card of a workout, still, in the position that says most. A tap on it opens the sheet, a tap on the rest of the row does what the row does. An exercise the user made has the dumbbell sign and no sheet
+- **The sheet.** The name, the moving figure on Plaster, the muscles, the equipment, three short tips and who made them. When an exercise is being chosen, a black pill adds it
+- **Movement.** One repetition takes about three seconds, with a short stop at each end, and repeats while the sheet is open. A tap stops it and shows a play sign. A position that is held is taken once and stays. Hands stay on what they hold, feet do not slide, and knees and elbows bend only as they can
+- **Less motion.** Start and end stand side by side and nothing moves
+- **Right to left.** The figure is never mirrored
 
 ### Check-in
 
@@ -470,7 +483,7 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Foods have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Foods have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal) and the figure for exercises (see Exercise Figure). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 
