@@ -252,9 +252,10 @@ A photo and a packet are framed by four thin carbon corners on a white card with
 **Role:** Getting a packaged food into the diary or the food database. One camera for the barcode and for the nutrition table
 
 - **One camera.** The page finds out by itself what it sees, and nobody chooses first. A white tag at the bottom of the video says what it looks for or does: "Barcode or nutrition table", "Reading the table", "Looking it up". Below the camera stand two quiet ways: a photo from the gallery as a ghost pill, and the field for a barcode
+- **It shows what it reads.** Once two names and a number beside one were read, the four corners leave the edge of the video, go to the table and close into a border around it, with the same white edge as the corners. It leans with the packet. Each row turns Sticker Yellow at 35% once it has been read, never before. Every further picture makes the yellow stronger, row by row and up to 60%, so it never goes back. The border moves in 320ms, a row takes 200ms, and with less motion both are simply there. One bad picture does not send the border away. After two without a table, the corners return to the edge
 - **The barcode wins.** A product that is found opens its amount at once. Below it a ghost pill offers to read the table instead
 - **Not found is not the end.** The card is blue, not pink, because nothing failed: it says "Now the nutrition table", and the camera stays open above it at its full height. The same when the values are missing, there is no internet, or looking up is off. Those keep their own best step
-- **Hard to read.** A Problem Card after a few seconds of trying, never a silent wait. It names what is missing. Steps: try again, type it, and, when a provider for photos is set up, "Read with" its name. The photo goes to a provider only after that tap, and the line below the steps says so
+- **Hard to read.** A Problem Card after a few seconds of trying, never a silent wait, also when the table is seen and only its numbers cannot be read. It names what is missing. Steps: try again, type it, and, when a provider for photos is set up, "Read with" its name. The photo goes to a provider only after that tap, and the line below the steps says so
 - **A table that was read and left** does not open again by itself. A row says that it is there
 
 ### Checking a Table

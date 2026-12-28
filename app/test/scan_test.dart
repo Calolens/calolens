@@ -8,6 +8,7 @@ import 'package:calolens/features/food/barcode.dart';
 import 'package:calolens/features/food/custom_food_screen.dart';
 import 'package:calolens/features/scan/label_reader.dart';
 import 'package:calolens/features/scan/scan_screen.dart';
+import 'package:calolens/features/scan/table_sight.dart';
 import 'package:calolens/features/scan/text_finder.dart';
 import 'package:calolens/widgets/nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,9 +60,16 @@ class _Reader extends LabelReader {
   Object? error;
   void Function()? onRead;
 
+  /// Told once for every picture, before it is read.
+  TableSight? sight;
+
   @override
-  Future<LabelLook> readLabel(Pixels photo) async {
+  Future<LabelLook> readLabel(
+    Pixels photo, {
+    void Function(TableSight)? onSeen,
+  }) async {
     onRead?.call();
+    if (sight case final sight?) onSeen?.call(sight);
     return error != null
         ? throw error!
         : LabelLook(reading, table: reading.isEmpty ? null : _grey);
@@ -230,6 +238,37 @@ void main() {
     expect(food.per100g.sugar, 2.1);
     expect(food.per100g.fiber, isNull);
     expect(food.servings.single.grams, 28);
+    await app.stop();
+  });
+
+  testWidgets('a table that is seen is marked at once and stays marked', (
+    t,
+  ) async {
+    const sight = TableSight(64, 64, TextPlace(32, 32, 40, 40, 0), []);
+    final reader = _Reader(const LabelReading({}))..sight = sight;
+    await open(t, reader);
+    ScanVideo video() => t.widget(find.byType(ScanVideo, skipOffstage: false));
+    for (var i = 0; i < 20 && video().progress.value == null; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    // Its numbers cannot be read, and still the border does not blink.
+    final before = camera.looks;
+    while (camera.looks < before + 3) {
+      expect(video().progress.value, isNotNull);
+      expect(video().doing, 'Reading the table, hold still');
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    // The packet is gone.
+    reader.sight = null;
+    for (var i = 0; i < 20 && video().progress.value != null; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(video().progress.value, isNull);
+    expect(video().doing, 'Barcode or nutrition table');
+    // It never waits in silence.
+    reader.sight = sight;
+    await until(t, find.text('The table is hard to read'));
+    expect(video().progress.value, isNull);
     await app.stop();
   });
 

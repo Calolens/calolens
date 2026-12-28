@@ -1,4 +1,4 @@
-"""Makes the two files in app/assets/text_reader from PP-OCRv6 tiny.
+"""Makes the three files in app/assets/text_reader from PP-OCRv6 tiny.
 
 The official ONNX files are rebuilt in PyTorch, exported to LiteRT and compared
 with the originals. The reader keeps only the characters in letters.txt, which
@@ -26,6 +26,8 @@ from torch.nn import functional as F
 
 FINDER = (1, 3, 960, 960)
 READER = (1, 3, 48, 320)
+# The same reader for short text, such as one number. It needs half the time.
+SHORT = (1, 3, 48, 160)
 # Printable ASCII, and what else is on a packet sold in India.
 KEEP = [chr(c) for c in range(33, 127)] + list("°±·×\u2013\u2014‘’“”•…₹€£®©™½¼¾≤≥éèêëàâäáãåçñöôóòõüûùúíîïßøæ") + [" "]
 
@@ -206,6 +208,7 @@ def main():
     (target / "letters.txt").write_text("\n".join([""] + [letters[i] for i in keep[1:]]))
     convert(source / "det.onnx", FINDER, target / "finder.tflite")
     convert(source / "rec.onnx", READER, target / "reader.tflite", keep)
+    convert(source / "rec.onnx", SHORT, target / "reader_short.tflite", keep)
 
 
 if __name__ == "__main__":

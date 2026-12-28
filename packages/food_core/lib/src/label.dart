@@ -199,6 +199,130 @@ class LabelReading {
   );
 }
 
+/// One number with its unit, and not a telephone number or an address.
+final _amount = RegExp(
+  r'^[^0-9A-Za-z]*[0-9]{1,4}([.,][0-9]*)?\s*[A-Za-z%()*]{0,6}\W*$',
+);
+
+/// How far the packet leans. Long lines tell it better than short ones.
+double _leanOf(List<PrintedText> text) {
+  final all = [...text]..sort((a, b) => a.angle.compareTo(b.angle));
+  final half = all.fold(0.0, (s, t) => s + t.width) / 2;
+  var sum = 0.0;
+  for (final t in all) {
+    sum += t.width;
+    if (sum >= half) return t.angle;
+  }
+  return 0;
+}
+
+/// Whether a second look at this line could change the table. Not when it is a
+/// name that is already understood, nor a long line such as the ingredients.
+bool isWorthAnotherLook(String text) =>
+    text.length <= 40 &&
+    (text.contains(RegExp('[0-9]')) || _nameOf(text) == null);
+
+/// A nutrition table in a photo that is still being read.
+typedef SeenTable = ({
+  /// The rows that were read so far: every name, and every number beside one.
+  List<PrintedText> rows,
+
+  /// All of the table, with the rows that are not read yet.
+  ({double x, double y, double width, double height, double angle}) frame,
+});
+
+/// Finds the table among the [text] read so far. [waiting] are the lines that
+/// were found but not read yet, so their text is empty. Null until two
+/// names that stand together and a number beside one were read, because less
+/// can be anything on a packet.
+SeenTable? seenTable(
+  List<PrintedText> text, [
+  List<PrintedText> waiting = const [],
+]) {
+  final names = [
+    for (final t in text)
+      if (_nameOf(t.text) != null) t,
+  ];
+  if (names.length < 2) return null;
+  double middle(Iterable<double> all) =>
+      (all.toList()..sort())[all.length ~/ 2];
+  // All of it as if the table stood straight.
+  final lean = _leanOf(text);
+  final tall = middle(names.map((t) => t.height));
+  PrintedText straight(PrintedText t) => t.turned(lean);
+  double left(PrintedText t) => t.x - t.width / 2;
+  double right(PrintedText t) => t.x + t.width / 2;
+
+  // Words such as "sugar" also stand in the ingredients. The table is where
+  // most of them follow each other.
+  final sorted = [for (final t in names) (t, straight(t))]
+    ..sort((a, b) => a.$2.y.compareTo(b.$2.y));
+  var best = <(PrintedText, PrintedText)>[];
+  var group = <(PrintedText, PrintedText)>[];
+  for (final n in sorted) {
+    if (group.isNotEmpty && n.$2.y - group.last.$2.y > tall * 5) group = [];
+    group.add(n);
+    if (group.length > best.length) best = group;
+  }
+  if (best.length < 2) return null;
+
+  bool sameRow(PrintedText a, PrintedText b) =>
+      (a.y - b.y).abs() < math.max(a.height, b.height) * 0.6;
+  final rows = [...best];
+  for (final t in text) {
+    if (!_amount.hasMatch(t.text) || names.contains(t)) continue;
+    final s = straight(t);
+    if (best.any((n) => sameRow(n.$2, s) && s.x > n.$2.x)) rows.add((t, s));
+  }
+
+  // Without a number it is praise: "energy and protein for your child".
+  final counted = rows.length > best.length;
+  if (!counted && !best.any((n) => n.$1.text.contains(RegExp('[0-9]')))) {
+    return null;
+  }
+
+  final all = [for (final r in rows) r.$2];
+  final start = middle(best.map((n) => left(n.$2)));
+  var bottom = best.last.$2.y;
+  final unread = [
+    for (final t in waiting)
+      if (t.height < tall * 1.8 && t.height > tall * 0.5) straight(t),
+  ]..sort((a, b) => a.y.compareTo(b.y));
+  // Rows go on below at the same edge, and no wider than those above.
+  final wide = all.map(right).reduce(math.max) - start;
+  for (final t in unread) {
+    if (t.y < bottom - tall || t.y - bottom > tall * 3) continue;
+    if ((left(t) - start).abs() > tall * 1.5 || t.width > wide * 1.2) continue;
+    all.add(t);
+    bottom = t.y;
+  }
+  // Its columns are known once a number was read.
+  final room = wide * (counted ? 1.2 : 2.5);
+  for (final t in unread) {
+    if (left(t) > start && all.any((n) => sameRow(n, t) && t.x > n.x)) {
+      if (right(t) - start < room) all.add(t);
+    }
+  }
+  final x0 = all.map(left).reduce(math.min) - tall * 0.5;
+  final x1 = all.map(right).reduce(math.max) + tall * 0.5;
+  final y0 = all.map((t) => t.y - t.height / 2).reduce(math.min) - tall * 0.3;
+  final y1 = all.map((t) => t.y + t.height / 2).reduce(math.max) + tall * 0.3;
+  final c = math.cos(lean);
+  final s = math.sin(lean);
+  final x = (x0 + x1) / 2;
+  final y = (y0 + y1) / 2;
+  return (
+    rows: [for (final r in rows) r.$1],
+    frame: (
+      x: x * c - y * s,
+      y: x * s + y * c,
+      width: x1 - x0,
+      height: y1 - y0,
+      angle: lean,
+    ),
+  );
+}
+
 bool _near(double a, double b, double part, [double least = 0.051]) =>
     (a - b).abs() <= math.max(least, math.max(a.abs(), b.abs()) * part);
 

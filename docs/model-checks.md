@@ -60,4 +60,6 @@ The Scan page reads tables with PP-OCRv6 tiny and our own code. We measured the 
 
 The first row is the fair one. The others were seen while the code was written, so they say less about new packets. We left out photos whose table was cut off or too blurred to read by eye. The printed values were read from the photos once and not checked by a second person. Real phones, shiny foil, curved packets and bad light were not measured, and neither was the speed on a phone.
 
+Version 0.11.1 reads short lines with a half-width copy of the same reader, and gives a second look only to the lines of the table that need one. On 144 label photos, shrunk to the size of a camera picture and read once each, this took 34% less time on a computer (273 instead of 414 seconds in all, on one thread each). It read 598 of 841 values correctly instead of 596, and 62 instead of 65 were wrong without a mark. These counts are lower than those in the table, because the pictures were smaller and the values to compare with came from Open Food Facts unchecked. They only compare the two versions.
+
 With "Read with Sarvam AI", Gemma 4 (`gemma4`) copied 259 of the 262 values of the 45 labels correctly. It gives no sign for the three it misread, so its numbers go through the same checks and the same form.

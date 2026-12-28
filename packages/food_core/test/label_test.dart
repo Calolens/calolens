@@ -332,4 +332,77 @@ void main() {
       expect(suggestName([big('500 g', 20, 60)]), isNull);
     });
   });
+
+  group('the table while it is read', () {
+    final all = _table(_plain);
+    PrintedText unread(PrintedText t) => PrintedText(
+      '',
+      x: t.x,
+      y: t.y,
+      width: t.width,
+      height: t.height,
+      angle: t.angle,
+    );
+    SeenTable? after(int n, [List<PrintedText>? text]) {
+      final t = text ?? all;
+      return seenTable(t.take(n).toList(), t.skip(n).map(unread).toList());
+    }
+
+    test('is not there before two of its rows', () {
+      expect(after(4), isNull, reason: 'the title and energy');
+      expect(after(5)!.rows.map((t) => t.text), contains('Protein (g)'));
+    });
+
+    test('lights only rows that were read, one after the other', () {
+      var last = 0;
+      for (var n = 5; n <= all.length; n++) {
+        final rows = after(n)!.rows;
+        expect(all.take(n), containsAll(rows));
+        expect(rows.length, greaterThanOrEqualTo(last));
+        last = rows.length;
+      }
+      expect(last, all.length - 2, reason: 'all but the title');
+    });
+
+    test('has its whole frame from the start', () {
+      final (first, whole) = (after(5)!.frame, after(all.length)!.frame);
+      expect(first.y, closeTo(whole.y, 1));
+      expect(first.height, closeTo(whole.height, 1));
+      expect(first.width, closeTo(whole.width, 1));
+    });
+
+    test('leans with the packet', () {
+      final f = after(all.length, _turned(all, 0.3))!.frame;
+      expect(f.angle, closeTo(0.3, 0.001));
+      expect(f.width, closeTo(after(all.length)!.frame.width, 1));
+    });
+
+    test('leaves out the ingredients and a word far away', () {
+      final more = [
+        ...all,
+        _at('Contains added sugar', 20, 900),
+        _at('Batch 1234', 20, 460),
+        _at('1800 103 1947', 800, 112),
+        _at('18001031947', 800, 148),
+        _at('INGREDIENTS: Potato, edible vegetable oil, sugar, salt', 20, 500),
+      ];
+      final seen = seenTable(more)!;
+      expect(seen.rows, hasLength(all.length - 2));
+      expect(seen.frame.height, closeTo(after(all.length)!.frame.height, 1));
+    });
+
+    test('is nothing on a front, or in praise', () {
+      expect(
+        seenTable([_at('High Protein', 20, 40), _at('60 g', 20, 90)]),
+        isNull,
+      );
+      expect(
+        seenTable([
+          _at('Energy for your day', 20, 40),
+          _at('and protein for you', 20, 70),
+        ]),
+        isNull,
+      );
+    });
+  });
 }
