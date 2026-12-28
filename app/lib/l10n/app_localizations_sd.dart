@@ -278,7 +278,9 @@ class AppLocalizationsSd extends AppLocalizations {
   String get amount => 'मात्रा';
 
   @override
-  String get amountInvalid => '1 g ऐं 2 kg जे विच में मात्रा लिखो।';
+  String amountInvalid(String least, String most) {
+    return '$least ऐं $most जे विच में मात्रा लिखो।';
+  }
 
   @override
   String get addFavourite => 'पसंदीदा में शामिल करियो';
@@ -579,7 +581,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String weightInvalid(String least, String most) {
-    return '$least ऐं $most kg जे विच में वज़नु लिखो।';
+    return '$least ऐं $most जे विच में वज़नु लिखो।';
   }
 
   @override
@@ -857,7 +859,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get backupIntro =>
-      'हिक लॉक थियल फ़ाइल, जेका सुरक्षित रखो या नएं फ़ोन में खणी वञो।';
+      'हिक फ़ाइल, जेका सुरक्षित रखो या नएं फ़ोन में खणी वञो।';
 
   @override
   String get passphrase => 'पासवर्ड';
@@ -1890,11 +1892,6 @@ class AppLocalizationsSd extends AppLocalizations {
       'तव्हां जा ॾींहं लोड न थिया। तव्हां जी डायरीअ में का बि तब्दीली न थी आहे।';
 
   @override
-  String kg(String value) {
-    return '$value kg';
-  }
-
-  @override
   String get weightFailed => 'तव्हां जो वज़नु लोड न थियो।';
 
   @override
@@ -1904,13 +1901,13 @@ class AppLocalizationsSd extends AppLocalizations {
   String get weightFirstNote => 'ॾिसो त वक़्त सां कीअं बदिलिजे थो';
 
   @override
-  String weightLess(String kg, String day) {
-    return '$day खां $kg kg घटि';
+  String weightLess(String weight, String day) {
+    return '$day खां $weight घटि';
   }
 
   @override
-  String weightMore(String kg, String day) {
-    return '$day खां $kg kg वधीक';
+  String weightMore(String weight, String day) {
+    return '$day खां $weight वधीक';
   }
 
   @override
@@ -1937,7 +1934,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String weightWords(int count, String low, String high) {
-    return 'तव्हां जे वज़न जो लाइन चार्ट। $low ऐं $high kg जे विच में, लिखियल वज़न: $count।';
+    return 'तव्हां जे वज़न जो लाइन चार्ट। $low ऐं $high जे विच में, लिखियल वज़न: $count।';
   }
 
   @override
@@ -1970,9 +1967,6 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get unitYears => 'साल';
-
-  @override
-  String get unitKg => 'kg';
 
   @override
   String get unitKcal => 'kcal रोज़ु';
@@ -2029,8 +2023,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get backupLeavesOut => 'शामिल न आहिनि';
 
   @override
-  String get backupLeavesOutList =>
-      'भोजन जा फ़ोटो\nAPI कुंजियूं\nAI जी हिस्ट्री';
+  String get backupLeavesOutList => 'API कुंजियूं\nAI जी हिस्ट्री';
 
   @override
   String get restoreIntro =>
@@ -2227,14 +2220,11 @@ class AppLocalizationsSd extends AppLocalizations {
   String get restoreKeepsSettings => 'तव्हां जूं सेटिंगूं';
 
   @override
-  String get unitCm => 'cm';
-
-  @override
   String get goalNotSaved => 'लक्ष्य सेव न थियो';
 
   @override
-  String goalSavedWeight(String kcal, String kg) {
-    return 'तव्हां जो लक्ष्य रोज़ु $kcal kcal आहे। वज़नु सेव थी वियो: $kg kg।';
+  String goalSavedWeight(String kcal, String weight) {
+    return 'तव्हां जो लक्ष्य रोज़ु $kcal kcal आहे। वज़नु सेव थी वियो: $weight।';
   }
 
   @override
@@ -2496,7 +2486,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get photosWhere =>
-      'तव्हां जा फ़ोटो सिर्फ़ हिन फ़ोन ते आहिनि। बैकअप फ़ाइल में उहे न आहिनि।';
+      'तव्हां जा फ़ोटो सिर्फ़ हिन फ़ोन ते आहिनि। चाहियो त बैकअप में उहे बि खणी सघो था।';
 
   @override
   String get photosDeleteAll => 'सभु फ़ोटो मिटायो';
@@ -2992,7 +2982,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get how7More =>
-      'को खातो न आहे ऐं ॿिए किथे बि का कॉपी न आहे। बैकअप उहा फ़ाइल आहे, जेका तव्हां ठाहियो था, अहिड़े पासवर्ड सां जंहिं जी ख़बर सिर्फ़ तव्हां खे आहे।';
+      'को खातो न आहे ऐं ॿिए किथे बि का कॉपी न आहे। बैकअप उहा फ़ाइल आहे, जेका तव्हां ठाहियो था।';
 
   @override
   String get how8 => 'तव्हां खे सारु मिले थो';
@@ -3224,13 +3214,13 @@ class AppLocalizationsSd extends AppLocalizations {
   String get paceFast => 'तेज़ु';
 
   @override
-  String loseAbout(String kg, String percent) {
-    return 'हफ़्ते में अटिकल $kg kg घटि। तव्हां शायद जेतिरी ऊर्जा ख़र्च करियो था, उन खां $percent% घटि ऊर्जा सां।';
+  String loseAbout(String weight, String percent) {
+    return 'हफ़्ते में अटिकल $weight घटि। तव्हां शायद जेतिरी ऊर्जा ख़र्च करियो था, उन खां $percent% घटि ऊर्जा सां।';
   }
 
   @override
-  String gainAbout(String kg, String percent) {
-    return 'हफ़्ते में अटिकल $kg kg वधीक। तव्हां शायद जेतिरी ऊर्जा ख़र्च करियो था, उन खां $percent% वधीक ऊर्जा सां।';
+  String gainAbout(String weight, String percent) {
+    return 'हफ़्ते में अटिकल $weight वधीक। तव्हां शायद जेतिरी ऊर्जा ख़र्च करियो था, उन खां $percent% वधीक ऊर्जा सां।';
   }
 
   @override
@@ -3319,8 +3309,8 @@ class AppLocalizationsSd extends AppLocalizations {
   String get editMacros => 'प्रोटीन, कार्ब, चरॿी';
 
   @override
-  String macroPart(String percent, String grams) {
-    return 'ऊर्जा जो $percent%\nहर kg लाइ $grams g';
+  String macroPart(String percent, String grams, String unit) {
+    return 'ऊर्जा जो $percent%\nहर $unit लाइ $grams g';
   }
 
   @override
@@ -3635,8 +3625,8 @@ class AppLocalizationsSd extends AppLocalizations {
   }
 
   @override
-  String extraKg(String kg) {
-    return '+$kg kg';
+  String extraWeightShort(String weight) {
+    return '+$weight';
   }
 
   @override
@@ -3776,8 +3766,9 @@ class AppLocalizationsSd extends AppLocalizations {
   String get progress => 'तरक़ी';
 
   @override
-  String get progressLoad =>
-      'हिक भेरे में वधि में वधि केतिरो वज़नु खॼी सघे थो, अंदाज़ो kg में';
+  String progressLoad(String unit) {
+    return 'हिक भेरे में वधि में वधि केतिरो वज़नु खॼी सघे थो, अंदाज़ो $unit में';
+  }
 
   @override
   String get progressReps => 'हिक सेट में सभ खां वधीक भेरा';
@@ -3835,21 +3826,21 @@ class AppLocalizationsSd extends AppLocalizations {
   String get checkInNumbers => 'तव्हां जा पोयां ॿ हफ़्ता';
 
   @override
-  String checkInDown(String kg) {
-    return 'हिक हफ़्ते में तव्हां जो सरासरी वज़नु $kg kg घटियो।';
+  String checkInDown(String weight) {
+    return 'हिक हफ़्ते में तव्हां जो सरासरी वज़नु $weight घटियो।';
   }
 
   @override
-  String checkInUp(String kg) {
-    return 'हिक हफ़्ते में तव्हां जो सरासरी वज़नु $kg kg वधियो।';
+  String checkInUp(String weight) {
+    return 'हिक हफ़्ते में तव्हां जो सरासरी वज़नु $weight वधियो।';
   }
 
   @override
   String get checkInSame => 'तव्हां जो सरासरी वज़नु साॻियो रहियो।';
 
   @override
-  String checkInWaist(String cm) {
-    return 'तव्हां जी कमरि $cm cm घटी आहे।';
+  String checkInWaist(String length) {
+    return 'तव्हां जी कमरि $length घटी आहे।';
   }
 
   @override
@@ -3890,7 +3881,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String checkInWeights(String before, String after) {
-    return 'पहिरीं $before kg, पोइ $after kg';
+    return 'पहिरीं $before, पोइ $after';
   }
 
   @override
@@ -3919,13 +3910,13 @@ class AppLocalizationsSd extends AppLocalizations {
       'मर्दनि लाइ नाभीअ ते, औरतनि लाइ सभ खां सन्हे हिसे ते। सुबुह जो, महीने में हिकु या ॿ भेरा।';
 
   @override
-  String waistSaved(String cm) {
-    return 'कमरि जो माप सेव थी वियो: $cm cm';
+  String waistSaved(String length) {
+    return 'कमरि जो माप सेव थी वियो: $length';
   }
 
   @override
-  String waistOn(String cm, String day) {
-    return '$cm cm, $day';
+  String waistOn(String length, String day) {
+    return '$length, $day';
   }
 
   @override
@@ -3942,10 +3933,6 @@ class AppLocalizationsSd extends AppLocalizations {
   @override
   String get guidesIntro =>
       'खाइण ऐं ट्रेनिंग बाबत नंढा लेख, उन्हनि स्टडियुनि सां गॾु, जिनि ते इहे ठहियल आहिनि।';
-
-  @override
-  String get guidesInEnglish =>
-      'हाणे गाइड सिर्फ़ अंग्रेज़ीअ ऐं हिंदीअ में आहिनि।';
 
   @override
   String guideMinutes(String n) {
@@ -4519,4 +4506,53 @@ class AppLocalizationsSd extends AppLocalizations {
   @override
   String get frontNoName =>
       'नालो पढ़िजी न सघियो। हाणे हिन खाधे जो फ़ोटो इहो ई आहे।';
+
+  @override
+  String get units => 'माप जूं इकायूं';
+
+  @override
+  String get unitsMetric => 'मेट्रिक';
+
+  @override
+  String get unitsUs => 'अमेरिकी';
+
+  @override
+  String get lockBackup => 'पासवर्ड सां लॉक करियो';
+
+  @override
+  String get lockBackupOn =>
+      'जंहिंखे पासवर्ड जी ख़बर आहे, सिर्फ़ उहो फ़ाइल खोले सघे थो।';
+
+  @override
+  String get lockBackupOff => 'जंहिं वटि फ़ाइल हुजे, उहो इन खे पढ़ी सघे थो।';
+
+  @override
+  String get backupPhotos => 'भोजन जा फ़ोटो जोड़ियो';
+
+  @override
+  String backupPhotosNote(int count, String size) {
+    return '$count फ़ोटो, अटिकल $size';
+  }
+
+  @override
+  String get backupNoPhotos => 'अञा भोजन जो को फ़ोटो न रखियो वियो आहे';
+
+  @override
+  String get backupSaving => 'सेव थी रहियो आहे';
+
+  @override
+  String backupSavedOpen(String file) {
+    return '$file\nइन खे सुरक्षित जॻह ते रखो। जंहिं वटि इहा हुजे, उहो इन खे पढ़ी सघे थो।';
+  }
+
+  @override
+  String photosRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ोटो वरी पंहिंजे भोजन सां गॾु आहिनि।',
+      one: '1 फ़ोटो वरी पंहिंजे भोजन सां गॾु आहे।',
+    );
+    return '$_temp0';
+  }
 }

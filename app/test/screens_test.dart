@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:ai_core/ai_core.dart' show AiJob;
 import 'package:calolens/core/bootstrap.dart';
@@ -14,7 +15,7 @@ import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/core/text.dart';
 import 'package:calolens/core/theme.dart';
-import 'package:calolens/features/backup/backup.dart';
+import 'package:calolens/features/goals/goal_details.dart';
 import 'package:calolens/features/food/custom_food_screen.dart';
 import 'package:calolens/features/food/search_screen.dart';
 import 'package:calolens/features/log/draft.dart';
@@ -119,7 +120,7 @@ final class _File extends PlatformFile {
   final Uint8List bytes;
 
   @override
-  Future<Uint8List> readAsBytes() async => bytes;
+  Stream<Uint8List> readAsByteStream() => Stream.value(bytes);
 
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
@@ -132,13 +133,30 @@ class _Picker extends Fake
 
   final PlatformFile file;
 
+  /// The file that was saved, when the phone has room for it.
+  static (String, Uint8List)? saved;
+  static bool room = false;
+
   @override
   dynamic noSuchMethod(Invocation i) => switch (i.memberName) {
     #pickFile => Future<PlatformFile?>.value(file),
     // The phone has no room for a new file.
-    #saveFile => Future<Uri?>.error(const FileSystemException('full')),
+    #supportsSaveFileFromStream => true,
+    #saveFileFromStream when room => _save(i.namedArguments),
+    #saveFileFromStream => Future<Uri?>.error(
+      const FileSystemException('full'),
+    ),
     _ => super.noSuchMethod(i),
   };
+}
+
+extension on _Picker {
+  Future<Uri?> _save(Map<Symbol, dynamic> args) async {
+    final bytes = BytesBuilder();
+    await (args[#data] as Stream<Uint8List>).forEach(bytes.add);
+    _Picker.saved = (args[#fileName] as String, bytes.takeBytes());
+    return Uri.file('/backup');
+  }
 }
 
 /// Waits for a backup to be locked or opened, which is slow on purpose.
@@ -266,7 +284,7 @@ void main() {
               db: db,
               pack: pack,
               settings: settings,
-              dir: dir ?? Directory.systemTemp,
+              dir: dir ?? testFolder(),
             ),
           ),
           secretsProvider.overrideWithValue(secrets),
@@ -3146,6 +3164,52 @@ void main() {
     });
   }
 
+  for (final (app, first) in [('en', 'en'), ('hi', 'hi'), ('ur', 'en')]) {
+    testWidgets('the guides change their language alone: $app', (t) async {
+      // What another test was still reading never arrives in this one.
+      rootBundle.clear();
+      final own = lookupAppLocalizations(Locale(app));
+      final guides = {
+        for (final c in ['en', 'hi']) c: lookupAppLocalizations(Locale(c)),
+      };
+      final other = first == 'en' ? 'hi' : 'en';
+      // The button says which language it leads to.
+      Finder to(String code) => find.byWidgetPredicate(
+        (w) =>
+            w is CircleButton &&
+            w.label == (code == 'hi' ? 'हिन्दी' : 'English'),
+      );
+      await start(
+        t,
+        size: const Size(320, 2400),
+        settings: AppSettings(onboarded: true, appLanguage: app),
+      );
+      GoRouter.of(t.element(find.byType(Scaffold).last)).push('/guides');
+      await settle(t);
+      expect(find.text(guides[first]!.guideProtein), findsOneWidget);
+      expect(find.text(own.guides), findsOneWidget);
+
+      await t.tap(to(other));
+      await settle(t);
+      expect(find.text(guides[other]!.guideProtein), findsOneWidget);
+      expect(find.text(own.guides), findsOneWidget);
+
+      // A guide opens in it, has the same choice, and keeps it.
+      await t.tap(find.text(guides[other]!.guideProtein));
+      await settle(t);
+      expect(
+        Directionality.of(t.element(find.text(guides[other]!.guideStudies))),
+        TextDirection.ltr,
+      );
+      await t.tap(to(first));
+      await settle(t);
+      expect(find.text(guides[first]!.guideStudies), findsOneWidget);
+      expect((await SettingsStore(db).load()).guideLanguage, first);
+      expect(t.takeException(), isNull);
+      await stop(t);
+    });
+  }
+
   testWidgets('trends say what the days mean and open a touched day', (
     t,
   ) async {
@@ -3551,16 +3615,169 @@ void main() {
     await stop(t);
   });
 
+  testWidgets('an open backup with photos is saved and restored', (t) async {
+    await start(t);
+    final app = ProviderScope.containerOf(t.element(find.byType(CaloLensApp)));
+    final photos = photosIn(app.read(appDirProvider))..createSync();
+    final photo = [0xff, 0xd8, 0xff, ...List.filled(400000, 7)];
+    File(p.join(photos.path, 'a.jpg')).writeAsBytesSync(photo);
+    await finish(
+      t,
+      db
+          .into(db.meals)
+          .insert(
+            MealRow(
+              id: 'a',
+              loggedAt: DateTime(2026, 12, 25, 13),
+              day: '2026-12-25',
+              slot: 'lunch',
+              photoPath: 'a.jpg',
+              updatedAt: DateTime(2026, 12, 25),
+            ),
+          ),
+    );
+    _pickBackup('', Uint8List(0));
+    _Picker.room = true;
+    addTearDown(() => _Picker.room = false);
+    void open() =>
+        GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    open();
+    await settle(t);
+    // Locked and without photos until someone changes it.
+    expect(find.byType(TextField), findsNWidgets(2));
+    expect(find.text('1 photo, about 0.4 MB'), findsOneWidget);
+    expect(find.text('API keys'), findsOneWidget);
+    await see(t, find.text('Lock with a passphrase'));
+    await t.tap(find.text('Lock with a passphrase'));
+    await settle(t);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Anyone who has the file can read it.'), findsOneWidget);
+    await see(t, find.text('Add meal photos'));
+    await t.tap(find.text('Add meal photos'));
+    await settle(t);
+    final settings = app.read(settingsProvider);
+    expect((settings.lockBackup, settings.photosInBackup), (false, true));
+    await t.tap(find.text('Save the file'));
+    await t.pump();
+    await _untilShown(t, 'Anyone who has it can read it');
+    final (name, bytes) = _Picker.saved!;
+    expect(name, matches(RegExp(r'^calolens-\d{4}-\d\d-\d\d\.zip$')));
+    expect(bytes.length, greaterThan(400000));
+    // Nothing is left of it in the app.
+    expect(backupsIn(app.read(appDirProvider)).listSync(), isEmpty);
+    await t.tap(find.text('Done'));
+    await settle(t);
+
+    // The photo is lost, and the meal is still there.
+    await finish(
+      t,
+      DiaryRepository(db).deletePhotos(photosIn(app.read(appDirProvider))),
+    );
+    _pickBackup(name, bytes);
+    open();
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await settle(t);
+    expect(find.byType(TextField), findsNothing);
+    await t.tap(find.text('Restore it'));
+    await t.pump();
+    await _untilShown(t, '1 photo is back beside its meal.');
+    final meal = (await finish(t, db.select(db.meals).get())).single;
+    expect(File(meal.photoPath!).readAsBytesSync(), photo);
+    expect(backupsIn(app.read(appDirProvider)).listSync(), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('leaving with a chosen backup leaves no copy behind', (t) async {
+    await start(t);
+    final app = ProviderScope.containerOf(t.element(find.byType(CaloLensApp)));
+    final file = (await t.runAsync(() => backupOf(memoryDb())))!;
+    _pickBackup('calolens.zip', file.readAsBytesSync());
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await t.pump();
+    await _untilShown(t, 'Restore it');
+    final copies = backupsIn(app.read(appDirProvider));
+    expect(copies.listSync(), hasLength(1));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).pop();
+    await settle(t);
+    await finish(t, Future.delayed(const Duration(milliseconds: 100)));
+    expect(copies.listSync(), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('everything can be in pounds and feet, and back', (t) async {
+    await start(t, size: const Size(360, 1800));
+    await finish(t, DiaryRepository(db).saveWeight(DateTime.now(), 70));
+    await t.tap(find.text('Settings'));
+    await settle(t);
+    await t.tap(find.text('US'));
+    await settle(t);
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    expect(find.text('154.3 lb'), findsOneWidget);
+    expect(find.textContaining('kg'), findsNothing);
+    // Saved as it stands, a weight stays exactly what it was.
+    await t.tap(find.text('Change today\u2019s weight'));
+    await settle(t);
+    await t.tap(find.text('Save'));
+    await settle(t);
+    Future<double> kg() async =>
+        (await finish(t, db.select(db.bodyMetrics).get())).single.weightKg;
+    expect(await kg(), 70);
+    await t.tap(find.text('Change today\u2019s weight'));
+    await settle(t);
+    await t.enterText(find.byType(TextField), '150');
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(await kg(), closeTo(68.04, 0.01));
+
+    // The height has a field for feet and one for inches.
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/goal');
+    await settle(t);
+    final fields = find.byType(TextField);
+    await t.enterText(fields.at(0), '30');
+    await t.enterText(fields.at(1), '5');
+    await t.pump();
+    await t.enterText(fields.at(2), '9');
+    await t.pump();
+    await settle(t);
+    expect(find.text('150'), findsOneWidget);
+    final save = find.widgetWithText(FilledButton, 'Save goal');
+    await t.tap(save);
+    await settle(t);
+    final details = (await finish(
+      t,
+      db.select(db.settings).get(),
+    )).firstWhere((s) => s.key == goalDetailsKey).value;
+    expect((jsonDecode(details) as Map)['height'], 175.3);
+
+    // Switching back changes only what is shown.
+    await t.tap(find.text('Settings'));
+    await settle(t);
+    await t.tap(find.text('Metric'));
+    await settle(t);
+    await t.tap(find.text('Trends'));
+    await settle(t);
+    expect(find.text('68.0 kg'), findsOneWidget);
+    await stop(t);
+  });
+
   testWidgets('leaving while a backup opens keeps its settings', (t) async {
     await start(t);
     final old = memoryDb();
     final file = await t.runAsync(() async {
       await SettingsStore(old).save(const AppSettings(hideNumbers: true));
-      final file = await BackupService(old).create('six ripe mangoes');
+      final file = await backupOf(old, passphrase: 'six ripe mangoes');
       await old.close();
       return file;
     });
-    _pickBackup('calolens-2026-12-20.calolens', file!);
+    _pickBackup('calolens-2026-12-20.calolens', file!.readAsBytesSync());
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
     await settle(t);
     await t.tap(find.text('Restore'));
@@ -3608,11 +3825,11 @@ void main() {
               ),
             );
       }
-      final file = await BackupService(old).create('six ripe mangoes');
+      final file = await backupOf(old, passphrase: 'six ripe mangoes');
       await old.close();
       return file;
     });
-    _pickBackup('calolens-2026-12-20.calolens', file!);
+    _pickBackup('calolens-2026-12-20.calolens', file!.readAsBytesSync());
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
     await settle(t);
     await t.tap(find.text('Restore'));
@@ -3634,11 +3851,11 @@ void main() {
     await start(t);
     final old = memoryDb();
     final file = await t.runAsync(() async {
-      final file = await BackupService(old).create('six ripe mangoes');
+      final file = await backupOf(old, passphrase: 'six ripe mangoes');
       await old.close();
       return file;
     });
-    _pickBackup('calolens-2026-12-20.calolens', file!);
+    _pickBackup('calolens-2026-12-20.calolens', file!.readAsBytesSync());
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
     await settle(t);
     await t.tap(find.text('Restore'));

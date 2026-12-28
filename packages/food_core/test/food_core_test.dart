@@ -168,6 +168,11 @@ void main() {
       expect(PortionUnit.parse('ഗ്ലാസ്'), PortionUnit.glass);
       expect(PortionUnit.parse('glass'), PortionUnit.glass);
       expect(PortionUnit.parse('bucket'), isNull);
+      expect(PortionUnit.read(2, 'Katoris'), (2.0, PortionUnit.katori));
+      expect(PortionUnit.read(16, 'oz.')!.$1, closeTo(453.59, 0.01));
+      expect(PortionUnit.read(1, 'pounds')!.$1, closeTo(453.59, 0.01));
+      expect(PortionUnit.read(1, 'bucket'), isNull);
+      expect(PortionUnit.read(1, null), isNull);
     });
   });
 
@@ -236,6 +241,20 @@ void main() {
       expect(parseMealText('രണ്ട് ഇഡ്ഡലി, സാമ്പാർ'), const [
         ParsedItem('ഇഡ്ഡലി', quantity: 2),
         ParsedItem('സാമ്പാർ'),
+      ]);
+      expect(parseMealText('6 oz chicken, half pound of paneer, 1 kg rice'), [
+        ParsedItem(
+          'chicken',
+          quantity: 6 * 28.349523125,
+          unit: PortionUnit.gram,
+        ),
+        ParsedItem('paneer', quantity: 0.5 * 453.59237, unit: PortionUnit.gram),
+        const ParsedItem('rice', quantity: 1000, unit: PortionUnit.gram),
+      ]);
+      expect(parseMealText('8 fl oz milk; 1 litre water; pound cake'), [
+        ParsedItem('milk', quantity: 8 * 29.5735295625, unit: PortionUnit.ml),
+        const ParsedItem('water', quantity: 1000, unit: PortionUnit.ml),
+        const ParsedItem('pound cake'),
       ]);
       expect(parseMealText('२ रोटी'), const [ParsedItem('रोटी', quantity: 2)]);
     });

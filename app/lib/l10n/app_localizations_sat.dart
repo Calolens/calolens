@@ -278,7 +278,9 @@ class AppLocalizationsSat extends AppLocalizations {
   String get amount => 'ᱯᱚᱨᱤᱢᱟᱬ';
 
   @override
-  String get amountInvalid => '1 g ᱠᱷᱚᱱ 2 kg ᱦᱟᱹᱵᱤᱡ ᱯᱚᱨᱤᱢᱟᱬ ᱮᱢ ᱢᱮ᱾';
+  String amountInvalid(String least, String most) {
+    return '$least ᱠᱷᱚᱱ $most ᱦᱟᱹᱵᱤᱡ ᱯᱚᱨᱤᱢᱟᱬ ᱮᱢ ᱢᱮ᱾';
+  }
 
   @override
   String get addFavourite => 'ᱠᱩᱥᱤᱭᱟᱜ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ';
@@ -582,7 +584,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String weightInvalid(String least, String most) {
-    return '$least ᱠᱷᱚᱱ $most kg ᱦᱟᱹᱵᱤᱡ ᱚᱡᱚᱱ ᱮᱢ ᱢᱮ᱾';
+    return '$least ᱠᱷᱚᱱ $most ᱦᱟᱹᱵᱤᱡ ᱚᱡᱚᱱ ᱮᱢ ᱢᱮ᱾';
   }
 
   @override
@@ -863,7 +865,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get backupIntro =>
-      'ᱨᱩᱠᱷᱤᱭᱟᱹ ᱫᱚᱦᱚ ᱥᱮ ᱱᱟᱶᱟ ᱯᱷᱚᱱ ᱨᱮ ᱤᱫᱤ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱠᱩᱞᱩᱯ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞ᱾';
+      'ᱨᱩᱠᱷᱤᱭᱟᱹ ᱫᱚᱦᱚ ᱥᱮ ᱱᱟᱶᱟ ᱯᱷᱚᱱ ᱨᱮ ᱤᱫᱤ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱯᱷᱟᱭᱤᱞ᱾';
 
   @override
   String get passphrase => 'ᱯᱟᱥᱣᱟᱨᱰ';
@@ -1896,11 +1898,6 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱟᱢᱟᱜ ᱢᱟᱦᱟᱸ ᱠᱚ ᱵᱟᱝ ᱡᱷᱤᱡ ᱞᱮᱱᱟ᱾ ᱟᱢᱟᱜ ᱰᱟᱭᱨᱤ ᱵᱟᱝ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱᱟ᱾';
 
   @override
-  String kg(String value) {
-    return '$value kg';
-  }
-
-  @override
   String get weightFailed => 'ᱟᱢᱟᱜ ᱚᱡᱚᱱ ᱵᱟᱝ ᱡᱷᱤᱡ ᱞᱮᱱᱟ᱾';
 
   @override
@@ -1910,13 +1907,13 @@ class AppLocalizationsSat extends AppLocalizations {
   String get weightFirstNote => 'ᱫᱤᱱ ᱥᱟᱶᱛᱮ ᱪᱮᱫ ᱞᱮᱠᱟ ᱵᱚᱫᱚᱞᱚᱜᱼᱟ, ᱚᱱᱟ ᱧᱮᱞ ᱢᱮ';
 
   @override
-  String weightLess(String kg, String day) {
-    return '$day ᱠᱷᱚᱱ $kg kg ᱠᱚᱢ';
+  String weightLess(String weight, String day) {
+    return '$day ᱠᱷᱚᱱ $weight ᱠᱚᱢ';
   }
 
   @override
-  String weightMore(String kg, String day) {
-    return '$day ᱠᱷᱚᱱ $kg kg ᱵᱟᱹᱲᱛᱤ';
+  String weightMore(String weight, String day) {
+    return '$day ᱠᱷᱚᱱ $weight ᱵᱟᱹᱲᱛᱤ';
   }
 
   @override
@@ -1943,7 +1940,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String weightWords(int count, String low, String high) {
-    return 'ᱟᱢᱟᱜ ᱚᱡᱚᱱ ᱨᱮᱱᱟᱜ ᱞᱟᱭᱤᱱ ᱪᱟᱨᱴ᱾ $low ᱠᱷᱚᱱ $high kg ᱵᱷᱤᱛᱨᱤ ᱨᱮ $count ᱚᱞ ᱢᱮᱱᱟᱜᱼᱟ᱾';
+    return 'ᱟᱢᱟᱜ ᱚᱡᱚᱱ ᱨᱮᱱᱟᱜ ᱞᱟᱭᱤᱱ ᱪᱟᱨᱴ᱾ $low ᱠᱷᱚᱱ $high ᱵᱷᱤᱛᱨᱤ ᱨᱮ $count ᱚᱞ ᱢᱮᱱᱟᱜᱼᱟ᱾';
   }
 
   @override
@@ -1976,9 +1973,6 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get unitYears => 'ᱥᱮᱨᱢᱟ';
-
-  @override
-  String get unitKg => 'kg';
 
   @override
   String get unitKcal => 'kcal ᱫᱤᱱᱟᱹᱢ';
@@ -2035,7 +2029,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get backupLeavesOut => 'ᱯᱷᱟᱭᱤᱞ ᱨᱮ ᱵᱟᱹᱱᱩᱜᱼᱟ';
 
   @override
-  String get backupLeavesOutList => 'ᱡᱚᱢ ᱧᱩ ᱯᱷᱚᱴᱚ\nAPI ᱪᱟᱹᱵᱤ\nAI ᱱᱟᱜᱟᱢ';
+  String get backupLeavesOutList => 'API ᱪᱟᱹᱵᱤ\nAI ᱱᱟᱜᱟᱢ';
 
   @override
   String get restoreIntro =>
@@ -2235,14 +2229,11 @@ class AppLocalizationsSat extends AppLocalizations {
   String get restoreKeepsSettings => 'ᱟᱢᱟᱜ ᱥᱮᱴᱤᱝ';
 
   @override
-  String get unitCm => 'cm';
-
-  @override
   String get goalNotSaved => 'ᱴᱟᱨᱜᱮᱴ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱞᱮᱱᱟ';
 
   @override
-  String goalSavedWeight(String kcal, String kg) {
-    return 'ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱫᱚ ᱫᱤᱱᱟᱹᱢ $kcal kcal ᱠᱟᱱᱟ᱾ ᱚᱡᱚᱱ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ: $kg kg᱾';
+  String goalSavedWeight(String kcal, String weight) {
+    return 'ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱫᱚ ᱫᱤᱱᱟᱹᱢ $kcal kcal ᱠᱟᱱᱟ᱾ ᱚᱡᱚᱱ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ: $weight᱾';
   }
 
   @override
@@ -2505,7 +2496,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get photosWhere =>
-      'ᱟᱢᱟᱜ ᱯᱷᱚᱴᱚ ᱠᱚ ᱫᱚ ᱥᱩᱢᱩᱝ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱮᱠᱟᱯ ᱯᱷᱟᱭᱤᱞ ᱨᱮ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
+      'ᱟᱢᱟᱜ ᱯᱷᱚᱴᱚ ᱠᱚ ᱫᱚ ᱥᱩᱢᱩᱝ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱵᱮᱠᱟᱯ ᱨᱮ ᱚᱱᱟ ᱠᱚ ᱦᱚᱸ ᱤᱫᱤ ᱜᱟᱱᱚᱜᱼᱟ᱾';
 
   @override
   String get photosDeleteAll => 'ᱡᱚᱛᱚ ᱯᱷᱚᱴᱚ ᱢᱮᱴᱟᱣ ᱢᱮ';
@@ -3004,7 +2995,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get how7More =>
-      'ᱮᱠᱟᱣᱩᱱᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱟᱨ ᱮᱴᱟᱜ ᱡᱟᱭᱜᱟ ᱨᱮ ᱠᱚᱯᱤ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱵᱮᱠᱟᱯ ᱫᱚ ᱟᱢ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱫ ᱯᱷᱟᱭᱤᱞ ᱠᱟᱱᱟ, ᱚᱱᱟ ᱨᱮᱱᱟᱜ ᱯᱟᱥᱣᱟᱨᱰ ᱥᱩᱢᱩᱝ ᱟᱢ ᱜᱮᱢ ᱵᱟᱰᱟᱭᱟ᱾';
+      'ᱮᱠᱟᱣᱩᱱᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱟᱨ ᱮᱴᱟᱜ ᱡᱟᱭᱜᱟ ᱨᱮ ᱠᱚᱯᱤ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱵᱮᱠᱟᱯ ᱫᱚ ᱟᱢ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱫ ᱯᱷᱟᱭᱤᱞ ᱠᱟᱱᱟ᱾';
 
   @override
   String get how8 => 'ᱟᱢ ᱠᱷᱟᱴᱚ ᱠᱟᱛᱷᱟ ᱮᱢ ᱧᱟᱢᱟ';
@@ -3236,13 +3227,13 @@ class AppLocalizationsSat extends AppLocalizations {
   String get paceFast => 'ᱞᱚᱜᱚᱱ';
 
   @override
-  String loseAbout(String kg, String percent) {
-    return 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱱᱫᱟᱡᱽ $kg kg ᱠᱚᱢ᱾ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢᱟᱜ ᱟᱱᱫᱟᱡᱽ ᱠᱷᱚᱨᱚᱪ ᱠᱷᱚᱱ $percent% ᱠᱚᱢ᱾';
+  String loseAbout(String weight, String percent) {
+    return 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱱᱫᱟᱡᱽ $weight ᱠᱚᱢ᱾ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢᱟᱜ ᱟᱱᱫᱟᱡᱽ ᱠᱷᱚᱨᱚᱪ ᱠᱷᱚᱱ $percent% ᱠᱚᱢ᱾';
   }
 
   @override
-  String gainAbout(String kg, String percent) {
-    return 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱱᱫᱟᱡᱽ $kg kg ᱵᱟᱹᱲᱛᱤ᱾ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢᱟᱜ ᱟᱱᱫᱟᱡᱽ ᱠᱷᱚᱨᱚᱪ ᱠᱷᱚᱱ $percent% ᱵᱟᱹᱲᱛᱤ᱾';
+  String gainAbout(String weight, String percent) {
+    return 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱱᱫᱟᱡᱽ $weight ᱵᱟᱹᱲᱛᱤ᱾ ᱠᱮᱞᱚᱨᱤ ᱫᱚ ᱟᱢᱟᱜ ᱟᱱᱫᱟᱡᱽ ᱠᱷᱚᱨᱚᱪ ᱠᱷᱚᱱ $percent% ᱵᱟᱹᱲᱛᱤ᱾';
   }
 
   @override
@@ -3331,8 +3322,8 @@ class AppLocalizationsSat extends AppLocalizations {
   String get editMacros => 'ᱯᱨᱚᱴᱤᱱ, ᱠᱟᱨᱵ, ᱤᱛᱤᱞ';
 
   @override
-  String macroPart(String percent, String grams) {
-    return 'ᱠᱮᱞᱚᱨᱤ ᱨᱮᱱᱟᱜ $percent%\nᱢᱤᱫ kg ᱨᱮ $grams g';
+  String macroPart(String percent, String grams, String unit) {
+    return 'ᱠᱮᱞᱚᱨᱤ ᱨᱮᱱᱟᱜ $percent%\nᱢᱤᱫ $unit ᱨᱮ $grams g';
   }
 
   @override
@@ -3647,8 +3638,8 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String extraKg(String kg) {
-    return '+$kg kg';
+  String extraWeightShort(String weight) {
+    return '+$weight';
   }
 
   @override
@@ -3789,8 +3780,9 @@ class AppLocalizationsSat extends AppLocalizations {
   String get progress => 'ᱞᱟᱦᱟᱱᱛᱤ';
 
   @override
-  String get progressLoad =>
-      'ᱢᱤᱫ ᱫᱷᱟᱣ ᱨᱟᱠᱟᱵ ᱫᱟᱲᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱚᱡᱚᱱ, ᱟᱱᱫᱟᱡᱽ, kg ᱛᱮ';
+  String progressLoad(String unit) {
+    return 'ᱢᱤᱫ ᱫᱷᱟᱣ ᱨᱟᱠᱟᱵ ᱫᱟᱲᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱚᱡᱚᱱ, ᱟᱱᱫᱟᱡᱽ, $unit ᱛᱮ';
+  }
 
   @override
   String get progressReps => 'ᱢᱤᱫ ᱥᱮᱴ ᱨᱮ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱫᱷᱟᱣ';
@@ -3848,21 +3840,21 @@ class AppLocalizationsSat extends AppLocalizations {
   String get checkInNumbers => 'ᱟᱢᱟᱜ ᱪᱟᱵᱟ ᱟᱠᱟᱱ ᱵᱟᱨ ᱦᱟᱯᱛᱟ';
 
   @override
-  String checkInDown(String kg) {
-    return 'ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ $kg kg ᱠᱚᱢ ᱮᱱᱟ᱾';
+  String checkInDown(String weight) {
+    return 'ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ $weight ᱠᱚᱢ ᱮᱱᱟ᱾';
   }
 
   @override
-  String checkInUp(String kg) {
-    return 'ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ $kg kg ᱵᱟᱹᱲᱛᱤ ᱮᱱᱟ᱾';
+  String checkInUp(String weight) {
+    return 'ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ $weight ᱵᱟᱹᱲᱛᱤ ᱮᱱᱟ᱾';
   }
 
   @override
   String get checkInSame => 'ᱟᱢᱟᱜ ᱜᱚᱲ ᱚᱡᱚᱱ ᱥᱚᱢᱟᱱ ᱜᱮ ᱛᱟᱦᱮᱸ ᱮᱱᱟ᱾';
 
   @override
-  String checkInWaist(String cm) {
-    return 'ᱟᱢᱟᱜ ᱰᱟᱸᱰᱟ $cm cm ᱠᱚᱢ ᱮᱱᱟ᱾';
+  String checkInWaist(String length) {
+    return 'ᱟᱢᱟᱜ ᱰᱟᱸᱰᱟ $length ᱠᱚᱢ ᱮᱱᱟ᱾';
   }
 
   @override
@@ -3903,7 +3895,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String checkInWeights(String before, String after) {
-    return '$before kg, ᱚᱱᱟ ᱛᱟᱭᱚᱢ $after kg';
+    return '$before, ᱚᱱᱟ ᱛᱟᱭᱚᱢ $after';
   }
 
   @override
@@ -3932,13 +3924,13 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱦᱮᱨᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱵᱩᱠᱟᱹ ᱨᱮ, ᱢᱟᱹᱭᱡᱤᱩ ᱞᱟᱹᱜᱤᱫ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱱᱟᱱᱦᱟ ᱡᱟᱭᱜᱟ ᱨᱮ᱾ ᱥᱮᱛᱟᱜ ᱨᱮ, ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱢᱤᱫ ᱥᱮ ᱵᱟᱨ ᱫᱷᱟᱣ᱾';
 
   @override
-  String waistSaved(String cm) {
-    return 'ᱰᱟᱸᱰᱟ ᱱᱟᱯ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ: $cm cm';
+  String waistSaved(String length) {
+    return 'ᱰᱟᱸᱰᱟ ᱱᱟᱯ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ: $length';
   }
 
   @override
-  String waistOn(String cm, String day) {
-    return '$cm cm, $day';
+  String waistOn(String length, String day) {
+    return '$length, $day';
   }
 
   @override
@@ -3955,10 +3947,6 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get guidesIntro =>
       'ᱡᱚᱢ ᱟᱨ ᱴᱨᱮᱱᱤᱝ ᱵᱟᱵᱚᱛ ᱠᱷᱟᱴᱚ ᱚᱞ, ᱚᱱᱟ ᱠᱚ ᱨᱮᱱᱟᱜ ᱢᱩᱞ ᱜᱚᱵᱮᱥᱚᱱᱟ ᱥᱟᱶ᱾';
-
-  @override
-  String get guidesInEnglish =>
-      'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱜᱟᱭᱤᱰ ᱫᱚ ᱥᱩᱢᱩᱝ ᱤᱝᱨᱟᱡᱤ ᱟᱨ ᱦᱤᱱᱫᱤ ᱛᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
 
   @override
   String guideMinutes(String n) {
@@ -4533,4 +4521,47 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get frontNoName =>
       'ᱧᱩᱛᱩᱢ ᱵᱟᱝ ᱯᱟᱲᱦᱟᱣ ᱞᱮᱱᱟ᱾ ᱱᱚᱣᱟ ᱯᱷᱚᱴᱚ ᱫᱚ ᱱᱤᱛᱚᱜ ᱱᱚᱣᱟ ᱡᱚᱢᱟᱜ ᱨᱮᱱᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱠᱟᱱᱟ᱾';
+
+  @override
+  String get units => 'ᱥᱚᱝ ᱨᱮᱱᱟᱜ ᱮᱠᱚᱠ';
+
+  @override
+  String get unitsMetric => 'ᱢᱮᱴᱨᱤᱠ';
+
+  @override
+  String get unitsUs => 'ᱟᱢᱮᱨᱤᱠᱟᱱ';
+
+  @override
+  String get lockBackup => 'ᱯᱟᱥᱣᱟᱨᱰ ᱛᱮ ᱠᱩᱞᱩᱯ ᱢᱮ';
+
+  @override
+  String get lockBackupOn => 'ᱯᱟᱥᱣᱟᱨᱰ ᱵᱟᱰᱟᱭ ᱦᱚᱲ ᱮᱥᱠᱟᱨ ᱯᱷᱟᱭᱤᱞ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ᱾';
+
+  @override
+  String get lockBackupOff =>
+      'ᱡᱟᱦᱟᱸᱭ ᱴᱷᱮᱱ ᱯᱷᱟᱭᱤᱞ ᱢᱮᱱᱟᱜᱼᱟ, ᱩᱱᱤ ᱱᱚᱣᱟ ᱯᱟᱲᱦᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ᱾';
+
+  @override
+  String get backupPhotos => 'ᱡᱚᱢ ᱧᱩ ᱯᱷᱚᱴᱚ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String backupPhotosNote(int count, String size) {
+    return '$count ᱯᱷᱚᱴᱚ, ᱢᱚᱴᱟᱢᱩᱴᱤ $size';
+  }
+
+  @override
+  String get backupNoPhotos => 'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱡᱚᱢ ᱧᱩ ᱯᱷᱚᱴᱚ ᱵᱟᱝ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ';
+
+  @override
+  String get backupSaving => 'ᱥᱟᱸᱪᱟᱣᱚᱜ ᱠᱟᱱᱟ';
+
+  @override
+  String backupSavedOpen(String file) {
+    return '$file\nᱱᱚᱣᱟ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱡᱟᱭᱜᱟ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ᱾ ᱡᱟᱦᱟᱸᱭ ᱴᱷᱮᱱ ᱢᱮᱱᱟᱜᱼᱟ, ᱩᱱᱤ ᱯᱟᱲᱦᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ᱾';
+  }
+
+  @override
+  String photosRestored(int count) {
+    return '$count ᱯᱷᱚᱴᱚ ᱟᱡᱟᱜ ᱡᱚᱢ ᱧᱩ ᱴᱷᱮᱱ ᱨᱩᱣᱟᱹᱲ ᱦᱮᱡ ᱮᱱᱟ᱾';
+  }
 }

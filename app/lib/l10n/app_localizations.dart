@@ -476,8 +476,8 @@ abstract class AppLocalizations {
   /// No description provided for @amountInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter an amount between 1 g and 2 kg.'**
-  String get amountInvalid;
+  /// **'Enter an amount between {least} and {most}.'**
+  String amountInvalid(String least, String most);
 
   /// No description provided for @addFavourite.
   ///
@@ -962,7 +962,7 @@ abstract class AppLocalizations {
   /// No description provided for @weightInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a weight between {least} and {most} kg.'**
+  /// **'Enter a weight between {least} and {most}.'**
   String weightInvalid(String least, String most);
 
   /// No description provided for @goalTitle.
@@ -1424,7 +1424,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupIntro.
   ///
   /// In en, this message translates to:
-  /// **'One locked file to keep safe or take to a new phone.'**
+  /// **'One file to keep safe or take to a new phone.'**
   String get backupIntro;
 
   /// No description provided for @passphrase.
@@ -3023,12 +3023,6 @@ abstract class AppLocalizations {
   /// **'Your days did not load. Your diary has not been changed.'**
   String get trendsFailed;
 
-  /// No description provided for @kg.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} kg'**
-  String kg(String value);
-
   /// No description provided for @weightFailed.
   ///
   /// In en, this message translates to:
@@ -3050,14 +3044,14 @@ abstract class AppLocalizations {
   /// No description provided for @weightLess.
   ///
   /// In en, this message translates to:
-  /// **'{kg} kg less than on {day}'**
-  String weightLess(String kg, String day);
+  /// **'{weight} less than on {day}'**
+  String weightLess(String weight, String day);
 
   /// No description provided for @weightMore.
   ///
   /// In en, this message translates to:
-  /// **'{kg} kg more than on {day}'**
-  String weightMore(String kg, String day);
+  /// **'{weight} more than on {day}'**
+  String weightMore(String weight, String day);
 
   /// No description provided for @weightSame.
   ///
@@ -3098,7 +3092,7 @@ abstract class AppLocalizations {
   /// No description provided for @weightWords.
   ///
   /// In en, this message translates to:
-  /// **'Line chart of your weight. {count} entries between {low} and {high} kg.'**
+  /// **'Line chart of your weight. {count} entries between {low} and {high}.'**
   String weightWords(int count, String low, String high);
 
   /// No description provided for @goalNotSet.
@@ -3160,12 +3154,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'years'**
   String get unitYears;
-
-  /// No description provided for @unitKg.
-  ///
-  /// In en, this message translates to:
-  /// **'kg'**
-  String get unitKg;
 
   /// No description provided for @unitKcal.
   ///
@@ -3266,7 +3254,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupLeavesOutList.
   ///
   /// In en, this message translates to:
-  /// **'Meal photos\nAPI keys\nAI history'**
+  /// **'API keys\nAI history'**
   String get backupLeavesOutList;
 
   /// No description provided for @restoreIntro.
@@ -3563,12 +3551,6 @@ abstract class AppLocalizations {
   /// **'Your settings'**
   String get restoreKeepsSettings;
 
-  /// No description provided for @unitCm.
-  ///
-  /// In en, this message translates to:
-  /// **'cm'**
-  String get unitCm;
-
   /// No description provided for @goalNotSaved.
   ///
   /// In en, this message translates to:
@@ -3578,8 +3560,8 @@ abstract class AppLocalizations {
   /// No description provided for @goalSavedWeight.
   ///
   /// In en, this message translates to:
-  /// **'Your goal is {kcal} kcal a day. Weight saved: {kg} kg.'**
-  String goalSavedWeight(String kcal, String kg);
+  /// **'Your goal is {kcal} kcal a day. Weight saved: {weight}.'**
+  String goalSavedWeight(String kcal, String weight);
 
   /// No description provided for @todayWord.
   ///
@@ -3974,7 +3956,7 @@ abstract class AppLocalizations {
   /// No description provided for @photosWhere.
   ///
   /// In en, this message translates to:
-  /// **'Your photos are only on this phone. The backup file does not have them.'**
+  /// **'Your photos are only on this phone. A backup can take them along.'**
   String get photosWhere;
 
   /// No description provided for @photosDeleteAll.
@@ -4790,7 +4772,7 @@ abstract class AppLocalizations {
   /// No description provided for @how7More.
   ///
   /// In en, this message translates to:
-  /// **'There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.'**
+  /// **'There is no account and no copy anywhere else. A backup is a file that you make.'**
   String get how7More;
 
   /// No description provided for @how8.
@@ -5054,14 +5036,14 @@ abstract class AppLocalizations {
   /// No description provided for @loseAbout.
   ///
   /// In en, this message translates to:
-  /// **'About {kg} kg less a week, with {percent}% less energy than you probably use.'**
-  String loseAbout(String kg, String percent);
+  /// **'About {weight} less a week, with {percent}% less energy than you probably use.'**
+  String loseAbout(String weight, String percent);
 
   /// No description provided for @gainAbout.
   ///
   /// In en, this message translates to:
-  /// **'About {kg} kg more a week, with {percent}% more energy than you probably use.'**
-  String gainAbout(String kg, String percent);
+  /// **'About {weight} more a week, with {percent}% more energy than you probably use.'**
+  String gainAbout(String weight, String percent);
 
   /// No description provided for @gainFastNote.
   ///
@@ -5198,8 +5180,8 @@ abstract class AppLocalizations {
   /// No description provided for @macroPart.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of the energy\n{grams} g per kg'**
-  String macroPart(String percent, String grams);
+  /// **'{percent}% of the energy\n{grams} g per {unit}'**
+  String macroPart(String percent, String grams, String unit);
 
   /// No description provided for @macroPartShort.
   ///
@@ -5717,11 +5699,11 @@ abstract class AppLocalizations {
   /// **'{n} s'**
   String secondsShort(String n);
 
-  /// No description provided for @extraKg.
+  /// No description provided for @extraWeightShort.
   ///
   /// In en, this message translates to:
-  /// **'+{kg} kg'**
-  String extraKg(String kg);
+  /// **'+{weight}'**
+  String extraWeightShort(String weight);
 
   /// No description provided for @extraWeight.
   ///
@@ -5924,8 +5906,8 @@ abstract class AppLocalizations {
   /// No description provided for @progressLoad.
   ///
   /// In en, this message translates to:
-  /// **'Estimated best single lift, in kg'**
-  String get progressLoad;
+  /// **'Estimated best single lift, in {unit}'**
+  String progressLoad(String unit);
 
   /// No description provided for @progressReps.
   ///
@@ -6026,14 +6008,14 @@ abstract class AppLocalizations {
   /// No description provided for @checkInDown.
   ///
   /// In en, this message translates to:
-  /// **'In a week your average weight went down by {kg} kg.'**
-  String checkInDown(String kg);
+  /// **'In a week your average weight went down by {weight}.'**
+  String checkInDown(String weight);
 
   /// No description provided for @checkInUp.
   ///
   /// In en, this message translates to:
-  /// **'In a week your average weight went up by {kg} kg.'**
-  String checkInUp(String kg);
+  /// **'In a week your average weight went up by {weight}.'**
+  String checkInUp(String weight);
 
   /// No description provided for @checkInSame.
   ///
@@ -6044,8 +6026,8 @@ abstract class AppLocalizations {
   /// No description provided for @checkInWaist.
   ///
   /// In en, this message translates to:
-  /// **'Your waist is {cm} cm smaller.'**
-  String checkInWaist(String cm);
+  /// **'Your waist is {length} smaller.'**
+  String checkInWaist(String length);
 
   /// No description provided for @checkInWhyKeep.
   ///
@@ -6104,7 +6086,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkInWeights.
   ///
   /// In en, this message translates to:
-  /// **'{before} kg, then {after} kg'**
+  /// **'{before}, then {after}'**
   String checkInWeights(String before, String after);
 
   /// No description provided for @checkInEaten.
@@ -6152,14 +6134,14 @@ abstract class AppLocalizations {
   /// No description provided for @waistSaved.
   ///
   /// In en, this message translates to:
-  /// **'Waist saved: {cm} cm'**
-  String waistSaved(String cm);
+  /// **'Waist saved: {length}'**
+  String waistSaved(String length);
 
   /// No description provided for @waistOn.
   ///
   /// In en, this message translates to:
-  /// **'{cm} cm, {day}'**
-  String waistOn(String cm, String day);
+  /// **'{length}, {day}'**
+  String waistOn(String length, String day);
 
   /// No description provided for @learnedKcal.
   ///
@@ -6184,12 +6166,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Short reads about eating and training, with the studies behind them.'**
   String get guidesIntro;
-
-  /// No description provided for @guidesInEnglish.
-  ///
-  /// In en, this message translates to:
-  /// **'The guides are only in English and Hindi for now.'**
-  String get guidesInEnglish;
 
   /// No description provided for @guideMinutes.
   ///
@@ -7144,6 +7120,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No name could be read. The photo is now its picture.'**
   String get frontNoName;
+
+  /// No description provided for @units.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get units;
+
+  /// No description provided for @unitsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric'**
+  String get unitsMetric;
+
+  /// No description provided for @unitsUs.
+  ///
+  /// In en, this message translates to:
+  /// **'US'**
+  String get unitsUs;
+
+  /// No description provided for @lockBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock with a passphrase'**
+  String get lockBackup;
+
+  /// No description provided for @lockBackupOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Only someone with the passphrase can open the file.'**
+  String get lockBackupOn;
+
+  /// No description provided for @lockBackupOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who has the file can read it.'**
+  String get lockBackupOff;
+
+  /// No description provided for @backupPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add meal photos'**
+  String get backupPhotos;
+
+  /// No description provided for @backupPhotosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}, about {size}'**
+  String backupPhotosNote(int count, String size);
+
+  /// No description provided for @backupNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No meal photos saved yet'**
+  String get backupNoPhotos;
+
+  /// No description provided for @backupSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get backupSaving;
+
+  /// No description provided for @backupSavedOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{file}\nKeep it in a safe place. Anyone who has it can read it.'**
+  String backupSavedOpen(String file);
+
+  /// No description provided for @photosRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo is back beside its meal.} other{{count} photos are back beside their meals.}}'**
+  String photosRestored(int count);
 }
 
 class _AppLocalizationsDelegate

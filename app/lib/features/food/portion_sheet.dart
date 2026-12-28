@@ -12,6 +12,7 @@ import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
@@ -85,17 +86,31 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
   late double? _quantity = widget.initial.quantity;
   late FatLevel? _fat =
       widget.fat ?? (widget.food.cookedInFat ? FatLevel.normal : null);
-  late final _field = TextEditingController(text: _write(_quantity!, _unit));
+  late final _field = TextEditingController(text: _write(_quantity!));
+  late Units _shownIn;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _shownIn = context.units;
+  }
+
+  /// Weights are typed in ounces, but [_quantity] stays in grams.
+  bool get _ounces => _unit.isWeight && _shownIn == Units.us;
 
   static const _parts = {'¼': 0.25, '½': 0.5, '¾': 0.75};
 
   /// "1½" as everywhere in the app, but never a rounded number.
-  static String _write(double q, PortionUnit unit) =>
-      !unit.isWeight && q * 4 == (q * 4).roundToDouble()
+  String _write(double q) => !_unit.isWeight && q * 4 == (q * 4).roundToDouble()
       ? formatQuantity(q)
-      : q.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+      : plainNumber(_ounces ? _shownIn.show(Measure.of(_unit), q) : q, 2);
 
-  double? _read(String text) {
+  double? _read(String text) => switch (_number(text)) {
+    final v? when _ounces => _shownIn.read(Measure.of(_unit), v),
+    final v => v,
+  };
+
+  double? _number(String text) {
     final t = text.trim().replaceAll(',', '.');
     final part = t.isEmpty ? null : _parts[t[t.length - 1]];
     if (part == null) return readNumber(text, thousands: true);
@@ -154,7 +169,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
 
   void _set(double q) => setState(() {
     _quantity = q;
-    _field.text = _write(q, _unit);
+    _field.text = _write(q);
   });
 
   /// The amount one step away, or null at the end. From an amount that cannot
@@ -162,7 +177,11 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
   double? _next({required bool up}) {
     final q = _quantity ?? 0;
     final (least, most) = _limits(_unit);
-    final next = stepAmount(q, _unit, up: up).clamp(least, most).toDouble();
+    final m = Measure.of(_unit);
+    final step = _ounces
+        ? _shownIn.read(m, stepOunces(_shownIn.show(m, q), up: up))
+        : stepAmount(q, _unit, up: up);
+    final next = step.clamp(least, most).toDouble();
     return up == next > q && next != q ? next : null;
   }
 
@@ -229,13 +248,18 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                     _amount(context),
                     if (p == null) ...[
                       const SizedBox(height: Gap.x11),
-                      ProblemLine(l.amountInvalid),
+                      ProblemLine(
+                        l.amountInvalid(
+                          _shownIn == Units.us ? '0.1 oz' : '1 g',
+                          _shownIn == Units.us ? '70 oz' : '2 kg',
+                        ),
+                      ),
                     ],
                     const SizedBox(height: Gap.x13),
                     // One measure is no choice, so it is only named.
                     if (_units.length == 1)
                       Text(
-                        l.unit(_unit, _quantity ?? 1),
+                        l.unit(_unit, _quantity ?? 1, _shownIn),
                         textAlign: TextAlign.center,
                         style: context.text.titleMedium,
                       )
@@ -257,7 +281,7 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
                                   minWidth: Gap.x18,
                                 ),
                                 child: Text(
-                                  l.unit(u, _quantity ?? 1),
+                                  l.unit(u, _quantity ?? 1, _shownIn),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -510,7 +534,9 @@ class _Result extends StatelessWidget {
               ),
             ),
           Text(
-            '${fmt(grams)} g',
+            context.units == Units.metric
+                ? '${fmt(grams)} g'
+                : context.l.foodWeight(context.units, grams),
             style: small.copyWith(
               color: Hue.ash,
               // As tall as the kcal, so that both stand on one line.

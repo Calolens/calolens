@@ -6,6 +6,7 @@ import '../../core/db/database.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/training.dart';
+import '../../core/units.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The exercises of the user and of the app.
@@ -43,8 +44,7 @@ final nextWorkoutProvider = FutureProvider.autoDispose<(Plan, int)?>((
 });
 
 /// "62.5" or "40".
-String kgText(double v) =>
-    v.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+String halves(double v) => plainNumber(v, 2);
 
 extension WorkoutLabels on AppLocalizations {
   /// "Mon". Monday is 0.
@@ -77,19 +77,25 @@ extension WorkoutLabels on AppLocalizations {
     ExerciseKind.cardio => kindCardio,
   };
 
+  String _load(Units units, double kg) =>
+      measured(units, Measure.weight, kg, units == Units.metric ? 2 : 1);
+
   /// What was done in a set, in one or two parts: "40 kg" and "8 reps".
-  List<String> setParts(ExerciseKind kind, WorkoutSetRow s) => switch (kind) {
-    ExerciseKind.load => [
-      if (s.kg == null) weightMissing else kg(kgText(s.kg!)),
-      repsShort(s.reps ?? 0),
-    ],
-    ExerciseKind.body => [
-      repsShort(s.reps ?? 0),
-      if ((s.kg ?? 0) > 0) extraKg(kgText(s.kg!)),
-    ],
-    ExerciseKind.hold => [secondsShort('${((s.minutes ?? 0) * 60).round()}')],
-    ExerciseKind.cardio => [minutesShort(kgText(s.minutes ?? 0))],
-  };
+  List<String> setParts(Units units, ExerciseKind kind, WorkoutSetRow s) =>
+      switch (kind) {
+        ExerciseKind.load => [
+          if (s.kg == null) weightMissing else _load(units, s.kg!),
+          repsShort(s.reps ?? 0),
+        ],
+        ExerciseKind.body => [
+          repsShort(s.reps ?? 0),
+          if ((s.kg ?? 0) > 0) extraWeightShort(_load(units, s.kg!)),
+        ],
+        ExerciseKind.hold => [
+          secondsShort('${((s.minutes ?? 0) * 60).round()}'),
+        ],
+        ExerciseKind.cardio => [minutesShort(halves(s.minutes ?? 0))],
+      };
 
   /// "6 to 10 repetitions".
   String range(ExerciseKind kind, int low, int high) => switch (kind) {

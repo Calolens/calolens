@@ -277,10 +277,13 @@ class BottomAction extends StatelessWidget {
 
 /// Keeps the label's place while the button is busy.
 class BusyLabel extends StatelessWidget {
-  const BusyLabel(this.label, {required this.busy, super.key});
+  const BusyLabel(this.label, {required this.busy, super.key, this.share});
 
   final String label;
   final bool busy;
+
+  /// How much is done, from 0 to 1, when that is known.
+  final double? share;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -291,7 +294,11 @@ class BusyLabel extends StatelessWidget {
       if (busy)
         SizedBox.square(
           dimension: 20,
-          child: CircularProgressIndicator(strokeWidth: 2, color: Hue.ash),
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: Hue.ash,
+            value: share,
+          ),
         ),
       Flexible(child: Text(label)),
     ],

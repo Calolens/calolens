@@ -13,6 +13,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../core/training.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
@@ -407,7 +408,7 @@ class _SetRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l, done = set.doneAt != null;
-    final parts = l.setParts(exercise.kind, set);
+    final parts = l.setParts(context.units, exercise.kind, set);
     return Material(
       color: Hue.bone,
       borderRadius: Radii.card,

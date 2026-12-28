@@ -11,6 +11,7 @@ import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
@@ -448,7 +449,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     );
   }
 
-  String get _one => context.l.unit(_unit, 1);
+  String get _one => context.l.unit(_unit, 1, Units.metric);
 
   /// Grams in one [_unit]. Without a number, its usual weight.
   double get _weight {
@@ -773,7 +774,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       })
         if (!u.isWeight)
           ChoiceChip(
-            label: Text(_capital(context.l.unit(u, 1))!),
+            label: Text(_capital(context.l.unit(u, 1, Units.metric))!),
             selected: u == _unit && (_perOne || _hasMeasure),
             onSelected: (_) {
               Feel.select();

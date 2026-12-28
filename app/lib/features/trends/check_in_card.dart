@@ -9,6 +9,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/number_row.dart';
@@ -57,7 +58,7 @@ class WaistRow extends ConsumerWidget {
     if (!context.mounted) return;
     showMessage(
       context,
-      l.waistSaved(NumberEntry.show(cm)),
+      l.waistSaved(l.measured(context.units, Measure.length, cm)),
       action: MessageAction(
         label: l.undo,
         onPressed: () => db.batch((b) {
@@ -79,7 +80,7 @@ class WaistRow extends ConsumerWidget {
       note: last == null
           ? l.waistNote
           : l.waistOn(
-              NumberEntry.show(last.waist!),
+              l.measured(context.units, Measure.length, last.waist!),
               l.dayInText(DateTime.parse(last.day)),
             ),
       trailing: const PlusMark(Mark.plus),
@@ -103,6 +104,7 @@ class _WaistSheetState extends State<_WaistSheet> {
     min: 40,
     max: 200,
     step: 0.5,
+    measure: Measure.length,
     initial: widget.last,
   );
 
@@ -110,6 +112,12 @@ class _WaistSheetState extends State<_WaistSheet> {
   void initState() {
     super.initState();
     _cm.focus.addListener(() => mounted ? setState(() {}) : null);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _cm.units = context.units;
   }
 
   @override
@@ -129,9 +137,9 @@ class _WaistSheetState extends State<_WaistSheet> {
         NumberRow(
           _cm,
           name: l.waist,
-          unit: l.unitCm,
+          unit: context.units.unit(Measure.length),
           problem: _cm.own == null && !_cm.missing && !_cm.focus.hasFocus
-              ? l.typeBetween(NumberEntry.show(_cm.min), fmt(_cm.max))
+              ? l.typeBetween(fmt(_cm.shownMin), fmt(_cm.shownMax))
               : null,
           onChanged: () => setState(() {}),
         ),
@@ -350,7 +358,10 @@ class CheckInCard extends ConsumerWidget {
 
   Widget _result(BuildContext context, WidgetRef ref, _Loaded s) {
     final l = context.l, c = s.check, goal = c.goal;
+    final units = context.units;
     final kg = (c.change.abs() * 10).round() / 10;
+    // From the number in kg, so that both units say the same.
+    final change = l.measured(units, Measure.weight, kg);
     final losing = c.change < 0, aim = s.details.aim;
     final why = switch (c.advice) {
       CheckInAdvice.keepGoing => l.checkInWhyKeep,
@@ -399,11 +410,11 @@ class CheckInCard extends ConsumerWidget {
               if (kg < 0.1)
                 l.checkInSame
               else if (losing)
-                l.checkInDown(NumberEntry.show(kg))
+                l.checkInDown(change)
               else
-                l.checkInUp(NumberEntry.show(kg)),
+                l.checkInUp(change),
               if (s.waist <= -CheckIn.waistStep)
-                l.checkInWaist(NumberEntry.show(-s.waist)),
+                l.checkInWaist(l.measured(units, Measure.length, -s.waist)),
               ?why,
             ].join(' '),
             style: context.text.bodyMedium,
@@ -416,8 +427,8 @@ class CheckInCard extends ConsumerWidget {
               line(
                 l.checkInAverage,
                 l.checkInWeights(
-                  c.weightBefore.toStringAsFixed(1),
-                  c.weightNow.toStringAsFixed(1),
+                  l.weightOf(units, c.weightBefore),
+                  l.weightOf(units, c.weightNow),
                 ),
               ),
               line(l.checkInEaten, l.kcal(fmt((c.eaten / 10).round() * 10))),

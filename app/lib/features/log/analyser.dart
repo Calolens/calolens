@@ -253,7 +253,14 @@ class Matched {
 
   List<Food> get options => [for (final m in matches) m.food];
 
-  PortionUnit? get _unit => PortionUnit.parse(item.portionUnit);
+  /// The amount as it was said, with ounces and kilos turned into grams.
+  late final (double, PortionUnit)? _said = PortionUnit.read(
+    item.portionValue ?? 0,
+    item.portionUnit,
+  );
+  PortionUnit? get _unit => _said?.$2;
+  double? get _value =>
+      item.portionValue == null ? null : _said?.$1 ?? item.portionValue;
   bool get _userGaveAmount =>
       origin != Origin.photo && item.portionValue != null;
 
@@ -268,7 +275,7 @@ class Matched {
   bool get _asksAmount =>
       origin == Origin.photo &&
       !_askUnit.isWeight &&
-      (item.portionValue ?? 0) <= portionSteps.last;
+      (_value ?? 0) <= portionSteps.last;
 
   bool get _asksFat => matches.any((m) => m.food.cookedInFat);
 
@@ -416,7 +423,7 @@ class Matched {
   /// The naming model's weight for one [unit]. A bowl of spice powder weighs
   /// far less than a usual bowl.
   double? _unitGuess(PortionUnit unit) {
-    final value = item.portionValue, grams = item.estimatedGrams;
+    final value = _value, grams = item.estimatedGrams;
     if (value == null || value <= 0 || grams == null || unit != _unit) {
       return null;
     }
@@ -431,7 +438,7 @@ class Matched {
           _unit ??
           (servings.isEmpty ? PortionUnit.serving : servings.first.unit);
       final p = Portion.resolve(
-        item.portionValue!,
+        _value!,
         unit,
         servings,
         guess: _unitGuess(unit),

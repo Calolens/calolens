@@ -55,6 +55,9 @@ const leastKg = 25.0, mostKg = 400.0;
 /// Where the kept photos of meals are.
 Directory photosIn(Directory app) => Directory(p.join(app.path, 'photos'));
 
+/// Where a backup is while it is written or read.
+Directory backupsIn(Directory app) => Directory(p.join(app.path, 'backup'));
+
 /// The photo kept under [path]. Only its name counts, because the folder of
 /// the app can move.
 File photoFile(Directory app, String path) =>

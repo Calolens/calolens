@@ -13,6 +13,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../guides/guide.dart';
 import '../guides/guide_link.dart';
 import '../../widgets/common.dart';
@@ -39,12 +40,19 @@ class GoalScreen extends ConsumerStatefulWidget {
 
 class _GoalScreenState extends ConsumerState<GoalScreen> {
   final _age = NumberEntry(example: 30, min: 18, max: 110);
-  final _height = NumberEntry(example: 165, min: 100, max: 250);
+  final _height = NumberEntry(
+    example: 165,
+    min: 100,
+    max: 250,
+    measure: Measure.length,
+  );
   final _weight = NumberEntry(
     example: 65,
     min: leastKg,
     max: mostKg,
     step: 0.5,
+    measure: Measure.weight,
+    usStep: 1,
   );
   final _kcal = NumberEntry(
     example: 2000,
@@ -93,6 +101,12 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     _load();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _height.units = _weight.units = context.units;
+  }
+
   Future<void> _load() async {
     final diary = ref.read(diaryProvider), db = ref.read(databaseProvider);
     final goal = await diary.watchGoal(DateTime.now()).first;
@@ -110,7 +124,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       _ready = true;
       _hasGoal = goal != null;
       if (weights.isNotEmpty) {
-        _weight.set((weights.last.weightKg * 10).round() / 10);
+        final kg = weights.last.weightKg;
+        // A weight typed in pounds has more behind the point in kg.
+        _weight.set(
+          context.units == Units.metric ? (kg * 10).round() / 10 : kg,
+        );
       }
       if (row != null) _read(row.value);
       if (goal != null && (goal.method == 'manual' || row == null)) {
@@ -123,17 +141,18 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         );
       }
       _stored = jsonEncode(_answers);
-      _storedWeight = _weight.text.text;
+      _storedWeight = _weight.stored;
       // Undo after leaving opens the page again with what was typed.
       if (GoRouterState.of(context).extra case final String typed) _read(typed);
     });
   }
 
-  /// Everything on the page as it is now, with the numbers as typed.
+  /// Everything on the page as it is now, with the numbers as typed, but in
+  /// metric.
   Map<String, Object?> get _answers => {
     'age': _age.text.text,
-    'height': _height.text.text,
-    'weight': _weight.text.text,
+    'height': _height.stored,
+    'weight': _weight.stored,
     'kcal': _kcal.text.text,
     'manual': _manual,
     ..._choices,
@@ -182,7 +201,12 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         (_kcal, 'kcal'),
       ]) {
         if (d[key] case final String typed) {
-          e.text.text = typed;
+          switch (e.units == Units.us ? readNumber(typed) : null) {
+            case final v?:
+              e.set(v);
+            case null:
+              e.text.text = typed;
+          }
         } else if (number(d[key]) case final v?) {
           e.set(v);
         }
@@ -310,10 +334,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       return;
     }
     _settled = true;
+    final units = context.units;
     final l = context.l, g = _goal, manual = _manual;
     final diary = ref.read(diaryProvider), db = ref.read(databaseProvider);
     final now = DateTime.now(), today = dayKey(now);
-    final weight = manual || _weight.text.text == _storedWeight
+    final weight = manual || _weight.stored == _storedWeight
         ? null
         : _weight.own;
     final details = jsonEncode({
@@ -365,7 +390,10 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       context,
       weight == null
           ? l.goalSaved(fmt(g.kcal))
-          : l.goalSavedWeight(fmt(g.kcal), NumberEntry.show(weight)),
+          : l.goalSavedWeight(
+              fmt(g.kcal),
+              l.measured(units, Measure.weight, weight),
+            ),
       action: MessageAction(
         label: l.undo,
         onPressed: () => db.batch((b) {
@@ -595,7 +623,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         : e.own == null &&
               !(e == _age && _tooYoung) &&
               (_asked || !e.focus.hasFocus)
-        ? context.l.typeBetween(fmt(e.min), fmt(e.max))
+        ? context.l.typeBetween(fmt(e.shownMin), fmt(e.shownMax))
         : null,
     onChanged: () => setState(_fitChange),
   );
@@ -622,15 +650,38 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
           child: AskBox(child: SignedLine(AppIcons.warning, l.goalAdultsOnly)),
         ),
       const SizedBox(height: Gap.x9),
-      _number(
-        _height,
-        l.height,
-        noFeet ? l.unitCm : l.unitHeight('${inches ~/ 12}', '${inches % 12}'),
-        icon: AppIcons.height,
-        next: _weight,
-      ),
+      if (context.units == Units.us)
+        FeetRow(
+          _height,
+          name: l.height,
+          icon: AppIcons.height,
+          next: _weight,
+          problem: _height.missing && _asked
+              ? l.typeYours
+              : _height.own == null &&
+                    !_height.missing &&
+                    (_asked || !_height.focus.hasFocus)
+              ? l.typeBetween('3 ft 4 in', '8 ft 2 in')
+              : null,
+          onChanged: () => setState(_fitChange),
+        )
+      else
+        _number(
+          _height,
+          l.height,
+          noFeet
+              ? Measure.length.metric
+              : l.unitHeight('${inches ~/ 12}', '${inches % 12}'),
+          icon: AppIcons.height,
+          next: _weight,
+        ),
       const SizedBox(height: Gap.x9),
-      _number(_weight, l.weight, l.unitKg, icon: AppIcons.scales),
+      _number(
+        _weight,
+        l.weight,
+        context.units.unit(Measure.weight),
+        icon: AppIcons.scales,
+      ),
       const SizedBox(height: Gap.x26),
       Semantics(
         header: true,

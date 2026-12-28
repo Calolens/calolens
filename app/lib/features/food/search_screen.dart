@@ -14,6 +14,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
@@ -1038,6 +1039,7 @@ class _FoodRow extends ConsumerWidget {
                           Text(l.kcal(kcal), style: context.text.bodyMedium),
                         Text(
                           l.portion(
+                            context.units,
                             portion.quantity,
                             portion.unit,
                             portion.grams,

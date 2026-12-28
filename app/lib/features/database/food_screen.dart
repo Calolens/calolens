@@ -10,6 +10,7 @@ import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/pill_label.dart';
@@ -238,7 +239,7 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
           Segments<bool>(
             options: [
               (false, l.hundredGrams),
-              (true, l.portion(1, serving.unit, serving.grams)),
+              (true, l.portion(context.units, 1, serving.unit, serving.grams)),
             ],
             value: perOne,
             onChanged: (v) => setState(() => _perOne = v),

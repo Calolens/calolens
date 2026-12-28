@@ -5,7 +5,6 @@ import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/food_sources.dart';
 import 'package:calolens/core/foods.dart';
-import 'package:calolens/features/backup/backup.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
@@ -277,11 +276,11 @@ void main() {
     await foods.setPicture('recipe:idli', photo: photo);
     await foods.setPicture('recipe:rasam', picture: 'rasam');
     await foods.setPicture('recipe:sambar');
-    final file = await BackupService(db).create('correct horse battery');
+    final file = await backupOf(db, passphrase: 'correct horse battery');
 
     final other = memoryDb();
     addTearDown(other.close);
-    await BackupService(other).restore(file, 'correct horse battery');
+    await restoreInto(other, file, passphrase: 'correct horse battery');
     final there = FoodRepository(other, pack);
     expect((await there.byId('recipe:idli'))!.per100g.kcal, 60);
     expect((await there.everything()).hidden.single.id, 'recipe:dosa');

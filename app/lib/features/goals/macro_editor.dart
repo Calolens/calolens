@@ -5,6 +5,7 @@ import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/grow.dart';
 import '../../widgets/signed_line.dart';
@@ -153,7 +154,7 @@ class _EditorState extends State<_Editor> {
   Widget _row(Macro m) {
     final l = context.l, v = _amount(m).$1;
     final share = percent(v * (m == Macro.fat ? 9 : 4) / _g.kcal);
-    final kg = widget.weightKg;
+    final kg = widget.weightKg, units = context.units;
     final label = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: Gap.x4,
@@ -163,7 +164,11 @@ class _EditorState extends State<_Editor> {
           kg == null
               ? l.macroPartShort(share)
               : l
-                    .macroPart(share, (v / kg).toStringAsFixed(1))
+                    .macroPart(
+                      share,
+                      (v / units.show(Measure.weight, kg)).toStringAsFixed(1),
+                      units.unit(Measure.weight),
+                    )
                     // The number never loses its "g" to the next line.
                     .replaceAll(' g', '\u00a0g'),
           style: context.text.bodySmall,

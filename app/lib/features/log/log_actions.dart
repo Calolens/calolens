@@ -10,6 +10,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
@@ -253,6 +254,7 @@ class _AddAgain extends ConsumerWidget {
                           : null,
                       title: l.food(r.food),
                       note: l.portion(
+                        context.units,
                         r.portion.quantity,
                         r.portion.unit,
                         r.portion.grams,

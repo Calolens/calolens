@@ -278,7 +278,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amount => 'Amount';
 
   @override
-  String get amountInvalid => 'Enter an amount between 1 g and 2 kg.';
+  String amountInvalid(String least, String most) {
+    return 'Enter an amount between $least and $most.';
+  }
 
   @override
   String get addFavourite => 'Add to favourites';
@@ -577,7 +579,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weightInvalid(String least, String most) {
-    return 'Enter a weight between $least and $most kg.';
+    return 'Enter a weight between $least and $most.';
   }
 
   @override
@@ -853,8 +855,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupTitle => 'Backup';
 
   @override
-  String get backupIntro =>
-      'One locked file to keep safe or take to a new phone.';
+  String get backupIntro => 'One file to keep safe or take to a new phone.';
 
   @override
   String get passphrase => 'Passphrase';
@@ -1883,11 +1884,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your days did not load. Your diary has not been changed.';
 
   @override
-  String kg(String value) {
-    return '$value kg';
-  }
-
-  @override
   String get weightFailed => 'Your weight did not load.';
 
   @override
@@ -1897,13 +1893,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightFirstNote => 'See how it changes over time';
 
   @override
-  String weightLess(String kg, String day) {
-    return '$kg kg less than on $day';
+  String weightLess(String weight, String day) {
+    return '$weight less than on $day';
   }
 
   @override
-  String weightMore(String kg, String day) {
-    return '$kg kg more than on $day';
+  String weightMore(String weight, String day) {
+    return '$weight more than on $day';
   }
 
   @override
@@ -1930,7 +1926,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weightWords(int count, String low, String high) {
-    return 'Line chart of your weight. $count entries between $low and $high kg.';
+    return 'Line chart of your weight. $count entries between $low and $high.';
   }
 
   @override
@@ -1963,9 +1959,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitYears => 'years';
-
-  @override
-  String get unitKg => 'kg';
 
   @override
   String get unitKcal => 'kcal a day';
@@ -2022,7 +2015,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupLeavesOut => 'Left out';
 
   @override
-  String get backupLeavesOutList => 'Meal photos\nAPI keys\nAI history';
+  String get backupLeavesOutList => 'API keys\nAI history';
 
   @override
   String get restoreIntro => 'Adds a backup to your diary. Nothing is deleted.';
@@ -2219,14 +2212,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreKeepsSettings => 'Your settings';
 
   @override
-  String get unitCm => 'cm';
-
-  @override
   String get goalNotSaved => 'Goal not saved';
 
   @override
-  String goalSavedWeight(String kcal, String kg) {
-    return 'Your goal is $kcal kcal a day. Weight saved: $kg kg.';
+  String goalSavedWeight(String kcal, String weight) {
+    return 'Your goal is $kcal kcal a day. Weight saved: $weight.';
   }
 
   @override
@@ -2487,7 +2477,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosWhere =>
-      'Your photos are only on this phone. The backup file does not have them.';
+      'Your photos are only on this phone. A backup can take them along.';
 
   @override
   String get photosDeleteAll => 'Delete all photos';
@@ -2981,7 +2971,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get how7More =>
-      'There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.';
+      'There is no account and no copy anywhere else. A backup is a file that you make.';
 
   @override
   String get how8 => 'You get a summary';
@@ -3211,13 +3201,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paceFast => 'Fast';
 
   @override
-  String loseAbout(String kg, String percent) {
-    return 'About $kg kg less a week, with $percent% less energy than you probably use.';
+  String loseAbout(String weight, String percent) {
+    return 'About $weight less a week, with $percent% less energy than you probably use.';
   }
 
   @override
-  String gainAbout(String kg, String percent) {
-    return 'About $kg kg more a week, with $percent% more energy than you probably use.';
+  String gainAbout(String weight, String percent) {
+    return 'About $weight more a week, with $percent% more energy than you probably use.';
   }
 
   @override
@@ -3306,8 +3296,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editMacros => 'Protein, carbs, fat';
 
   @override
-  String macroPart(String percent, String grams) {
-    return '$percent% of the energy\n$grams g per kg';
+  String macroPart(String percent, String grams, String unit) {
+    return '$percent% of the energy\n$grams g per $unit';
   }
 
   @override
@@ -3620,8 +3610,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String extraKg(String kg) {
-    return '+$kg kg';
+  String extraWeightShort(String weight) {
+    return '+$weight';
   }
 
   @override
@@ -3761,7 +3751,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progress => 'Progress';
 
   @override
-  String get progressLoad => 'Estimated best single lift, in kg';
+  String progressLoad(String unit) {
+    return 'Estimated best single lift, in $unit';
+  }
 
   @override
   String get progressReps => 'Most repetitions in a set';
@@ -3819,21 +3811,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkInNumbers => 'Your last two weeks';
 
   @override
-  String checkInDown(String kg) {
-    return 'In a week your average weight went down by $kg kg.';
+  String checkInDown(String weight) {
+    return 'In a week your average weight went down by $weight.';
   }
 
   @override
-  String checkInUp(String kg) {
-    return 'In a week your average weight went up by $kg kg.';
+  String checkInUp(String weight) {
+    return 'In a week your average weight went up by $weight.';
   }
 
   @override
   String get checkInSame => 'Your average weight stayed the same.';
 
   @override
-  String checkInWaist(String cm) {
-    return 'Your waist is $cm cm smaller.';
+  String checkInWaist(String length) {
+    return 'Your waist is $length smaller.';
   }
 
   @override
@@ -3874,7 +3866,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String checkInWeights(String before, String after) {
-    return '$before kg, then $after kg';
+    return '$before, then $after';
   }
 
   @override
@@ -3903,13 +3895,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Men at the navel, women at the narrowest point. In the morning, once or twice a month.';
 
   @override
-  String waistSaved(String cm) {
-    return 'Waist saved: $cm cm';
+  String waistSaved(String length) {
+    return 'Waist saved: $length';
   }
 
   @override
-  String waistOn(String cm, String day) {
-    return '$cm cm, $day';
+  String waistOn(String length, String day) {
+    return '$length, $day';
   }
 
   @override
@@ -3926,10 +3918,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guidesIntro =>
       'Short reads about eating and training, with the studies behind them.';
-
-  @override
-  String get guidesInEnglish =>
-      'The guides are only in English and Hindi for now.';
 
   @override
   String guideMinutes(String n) {
@@ -4501,4 +4489,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get frontNoName =>
       'No name could be read. The photo is now its picture.';
+
+  @override
+  String get units => 'Units';
+
+  @override
+  String get unitsMetric => 'Metric';
+
+  @override
+  String get unitsUs => 'US';
+
+  @override
+  String get lockBackup => 'Lock with a passphrase';
+
+  @override
+  String get lockBackupOn =>
+      'Only someone with the passphrase can open the file.';
+
+  @override
+  String get lockBackupOff => 'Anyone who has the file can read it.';
+
+  @override
+  String get backupPhotos => 'Add meal photos';
+
+  @override
+  String backupPhotosNote(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0, about $size';
+  }
+
+  @override
+  String get backupNoPhotos => 'No meal photos saved yet';
+
+  @override
+  String get backupSaving => 'Saving';
+
+  @override
+  String backupSavedOpen(String file) {
+    return '$file\nKeep it in a safe place. Anyone who has it can read it.';
+  }
+
+  @override
+  String photosRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos are back beside their meals.',
+      one: '1 photo is back beside its meal.',
+    );
+    return '$_temp0';
+  }
 }

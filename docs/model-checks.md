@@ -37,6 +37,10 @@ GLM 5.3 Flash called dal tadka something else in one Malayalam summary, and miss
 
 Photos were not compared between companies: OpenAI, Google and Anthropic models have not been called with a real key.
 
+## Ounces, pounds and kilos
+
+From 0.12.0 the prompt for typed and spoken meals tells the model to keep the unit the person used, and code converts it. On 28 December 2026 we sent 8 meals to Gemma 4 through the Sarvam API, 3 times each. Six had such a unit, for example "6 oz grilled chicken and 1 cup rice", "half a pound of paneer and two rotis", "aaj maine aadha kilo tarbooz khaya" and one in Hindi script. Two had only the usual measures. All 24 answers had every food and amount right.
+
 ## Quick match
 
 Quick match compares a photo with 113 foods and 12 things that are not food, using SigLIP 2 (ViT-B/16, 224 pixels). Checked with `tools/quick_match/evaluate.py` on 72 photos, 8 for each of 9 dishes, from the CC0 dataset [bharat-raghunathan/indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset):

@@ -30,6 +30,36 @@ enum PortionUnit {
         (t.endsWith('s') ? _synonyms[t.substring(0, t.length - 1)] : null);
   }
 
+  /// Reads an amount as someone says it, also "6 oz" or "1 kg", which become
+  /// grams. Null when the unit is not known.
+  static (double, PortionUnit)? read(double amount, String? text) {
+    if (parse(text) case final u?) return (amount, u);
+    final t = text?.trim().toLowerCase().replaceAll('.', '') ?? '';
+    final (factor, unit) =
+        _weights[t] ??
+        (t.endsWith('s') ? _weights[t.substring(0, t.length - 1)] : null) ??
+        (0.0, gram);
+    return factor == 0 ? null : (amount * factor, unit);
+  }
+
+  static const _weights = {
+    'kg': (1000.0, gram),
+    'kilo': (1000.0, gram),
+    'kilogram': (1000.0, gram),
+    'किलो': (1000.0, gram),
+    'കിലോ': (1000.0, gram),
+    'oz': (28.349523125, gram),
+    'ounce': (28.349523125, gram),
+    'lb': (453.59237, gram),
+    'pound': (453.59237, gram),
+    'l': (1000.0, ml),
+    'litre': (1000.0, ml),
+    'liter': (1000.0, ml),
+    'लीटर': (1000.0, ml),
+    'fl oz': (29.5735295625, ml),
+    'fluid ounce': (29.5735295625, ml),
+  };
+
   static final Map<String, PortionUnit> _synonyms = {
     for (final u in PortionUnit.values) u.id: u,
     'gm': gram,

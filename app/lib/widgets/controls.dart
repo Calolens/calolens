@@ -292,6 +292,13 @@ double stepAmount(double q, PortionUnit unit, {required bool up}) {
   return q <= 0.5 ? math.min(q, 0.25) : last(0.5);
 }
 
+/// The same for ounces: half a one at a time, and a tenth below one.
+double stepOunces(double q, {required bool up}) {
+  double next(double step) => (q / step + 0.001).floor() * step + step;
+  double last(double step) => (q / step - 0.001).ceil() * step - step;
+  return up ? next(q < 0.99 ? 0.1 : 0.5) : last(q <= 1.01 ? 0.1 : 0.5);
+}
+
 /// Less, the amount, more. Holding a side keeps counting.
 class AmountStepper extends StatelessWidget {
   const AmountStepper({
@@ -774,4 +781,47 @@ class AccordionRow extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// A row that switches something on or off. A tap anywhere on it counts.
+class SwitchRow extends StatelessWidget {
+  const SwitchRow({
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    super.key,
+    this.icon,
+    this.note,
+  });
+
+  final IconData? icon;
+  final String title;
+  final String? note;
+  final bool value;
+
+  /// Null while there is nothing to switch.
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final change = onChanged;
+    void flip() {
+      Feel.select();
+      change!(!value);
+    }
+
+    return MergeSemantics(
+      child: RowTile(
+        icon: icon,
+        title: title,
+        note: note,
+        onTap: change == null ? null : flip,
+        isButton: false,
+        trailing: Switch(
+          value: value,
+          onChanged: change == null ? null : (_) => flip(),
+        ),
+      ),
+    );
+  }
 }

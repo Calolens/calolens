@@ -4,6 +4,7 @@ import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/text.dart';
+import '../core/units.dart';
 
 /// Text that gets smaller when its longest word is wider than the space, so
 /// that no word is broken in the middle on a small phone with large text.
@@ -64,5 +65,6 @@ double sharedFit(
 
 /// "1 katori, 150 g", where the number never loses its "g" to the next line.
 String portionText(BuildContext context, Portion p) => context.l
-    .portion(p.quantity, p.unit, p.grams)
-    .replaceAll(RegExp(r' (?=g$)'), '\u00a0');
+    .portion(context.units, p.quantity, p.unit, p.grams)
+    .replaceAll(RegExp(r' (?=(g|ml|oz|fl oz)$)'), '\u00a0')
+    .replaceAll('fl oz', 'fl\u00a0oz');

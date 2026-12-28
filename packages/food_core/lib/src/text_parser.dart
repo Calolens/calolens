@@ -115,10 +115,14 @@ ParsedItem? _parsePart(String part) {
   if (words.length > 1) {
     for (final len in const [2, 1]) {
       if (words.length <= len) continue;
-      final u = PortionUnit.parse(words.take(len).join(' '));
-      if (u != null) {
-        unit = u;
-        quantity ??= 1;
+      final said = words.take(len).join(' ');
+      // "Pound cake" is no weight.
+      final read =
+          PortionUnit.parse(said) == null && words[len].toLowerCase() == 'cake'
+          ? null
+          : PortionUnit.read(quantity ?? 1, said);
+      if (read != null && (quantity != null || read.$1 == 1)) {
+        (quantity, unit) = read;
         words = words.sublist(len);
         break;
       }

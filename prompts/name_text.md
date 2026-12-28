@@ -6,7 +6,7 @@ Return one entry per food or drink the person says they had:
 - cuisine: a short lowercase label, or null.
 - components: main ingredients that define the dish, or an empty list.
 - cooking_method: one word or short phrase, or null.
-- portion_value and portion_unit: the amount the person gave. Units: piece, katori, bowl, cup, glass, plate, ladle, tbsp, tsp, slice, serving, g, ml. Set both to null when they gave no amount. Do not invent one.
+- portion_value and portion_unit: the amount the person gave. Units: piece, katori, bowl, cup, glass, plate, ladle, tbsp, tsp, slice, serving, g, kg, ml, l, oz, lb, fl oz. Keep the unit the person used and do not convert it. Set both to null when they gave no amount. Do not invent one.
 - estimated_grams: your estimate of the total weight for that amount, or for a typical serving when no amount was given.
 - hidden_fat_likely: true when the dish is usually cooked or finished with oil, ghee, butter or cream.
 

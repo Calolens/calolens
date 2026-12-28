@@ -64,12 +64,14 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 - **Goal calculator.** For losing fat, building muscle or both, with protein, carbs and fat you can edit. [How the numbers are worked out](docs/goals-and-training.md).
 - **Workout log.** Ready plans for the gym or at home, and a moving figure with tips for each of the 74 exercises.
 - **Trends and check-ins.** See your week, your weight and your training. Every two weeks the app says whether your goal works.
-- **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies, in English and Hindi.
+- **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. One icon at the top switches them between English and Hindi, whatever language the app is in.
 
 **Yours alone**
 
 - **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Summaries come in 11 of them, English included, and can be read aloud.
-- **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off. Backup is a file you encrypt with your own passphrase; it holds the pictures you chose for foods, but not the meal photos.
+- **Your own units.** Metric or US, with one switch for weight, height and food amounts. "6 oz chicken" or "half a kilo of watermelon" is understood in both.
+- **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off.
+- **Your backup, your choice.** One file for a new phone or to keep safe. Lock it with a passphrase, or save it as a normal ZIP that any computer opens. Add your meal photos with one switch. API keys are never in it.
 - **Works offline.** Search, typed meals, nutrition tables, your own foods, products you used before, goals, workouts and trends need no internet. Quick match suggests dishes from a photo on the phone.
 
 CaloLens gives estimates. It is not a medical device and does not replace advice from a professional.
@@ -92,7 +94,7 @@ Without an AI provider, typed meals are understood on the phone, and search and 
 
 Download the APK from [Releases](../../releases). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
 
-**Updating:** from v0.2.1 on, install the new APK over the old one. Your diary and settings stay. v0.1.0 and v0.2.0 had temporary signing keys, so they need this once: save an encrypted backup in Settings, uninstall, install the new version and restore the backup.
+**Updating:** from v0.2.1 on, install the new APK over the old one. Your diary and settings stay. v0.1.0 and v0.2.0 had temporary signing keys, so they need this once: save a backup in Settings, uninstall, install the new version and restore the backup.
 
 ## AI is optional
 

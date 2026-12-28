@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/icons.dart';
 import '../../core/language.dart';
+import '../../core/state.dart';
 import '../../l10n/app_localizations.dart';
 
 /// The guides of the app, in the order they are best read.
@@ -42,8 +43,9 @@ enum GuideId {
   };
 }
 
-/// The languages that have their own text of the guides.
-const guideLanguages = {'en', 'hi'};
+/// The languages that have their own text of the guides, as their buttons
+/// stand.
+const guideLanguages = ['en', 'hi'];
 
 /// What a guide is made of. The text files say it with one sign at the start
 /// of a line: `>` the main point, `##` a heading, `-` a point of a list, `!` a
@@ -197,18 +199,19 @@ class Guide {
   }
 }
 
-/// Whether the guides are written in the language of the app.
-final guidesTranslatedProvider = Provider<bool>(
-  (ref) => guideLanguages.contains(ref.watch(appLanguageProvider).code),
-);
+/// The code of the language the guides are read in: the chosen one, that of the
+/// app when they are written in it, or English.
+final guideLanguageProvider = Provider<String>((ref) {
+  final chosen = ref.watch(settingsProvider.select((s) => s.guideLanguage));
+  final app = ref.watch(appLanguageProvider).code;
+  return [chosen, app].firstWhere(guideLanguages.contains, orElse: () => 'en')!;
+});
 
 final guideProvider = FutureProvider.autoDispose.family<Guide, GuideId>((
   ref,
   id,
 ) async {
-  final code = ref.watch(guidesTranslatedProvider)
-      ? ref.watch(appLanguageProvider).code
-      : 'en';
+  final code = ref.watch(guideLanguageProvider);
   return Guide.parse(
     await rootBundle.loadString('assets/guides/$code/${id.name}.txt'),
   );

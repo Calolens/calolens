@@ -14,6 +14,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
@@ -639,10 +640,14 @@ class _HowMuch extends StatelessWidget {
             if (of(q).isPlausible || q == now.quantity)
               (
                 label: unit.isWeight
-                    ? l.measure(fmtGrams(q), l.unit(unit, q))
+                    ? l.foodWeight(context.units, q, unit)
                     : formatQuantity(q),
-                weight: unit.isWeight ? null : l.measure(fmt(of(q).grams), 'g'),
-                describe: l.portion(q, unit, of(q).grams),
+                weight: unit.isWeight
+                    ? null
+                    : context.units == Units.metric
+                    ? l.measure(fmt(of(q).grams), 'g')
+                    : l.foodWeight(context.units, of(q).grams),
+                describe: l.portion(context.units, q, unit, of(q).grams),
                 chosen: q == chosen,
                 onTap: () => choose(q),
               ),

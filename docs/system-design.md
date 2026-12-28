@@ -668,11 +668,11 @@ Crash reporting, if added at all, is opt-in and self-hostable.
 | Data | Default location | Leaves the device when |
 | - | - | - |
 | Meal logs, goals, weight | Encrypted SQLite on the device | When the user exports them. In Own key mode, confirmed meal numbers go to the chosen provider for a summary |
-| Meal photos | App-private storage; deleted after logging by default | Only when sent to a cloud AI provider the user selected, after EXIF stripping |
+| Meal photos | App-private storage. Kept with the meal unless the user switches that off | When sent to a cloud AI provider the user selected, after EXIF stripping, and in a backup file when the user adds them |
 | Voice recordings | Deleted after transcription | Only when sent to the chosen speech provider |
 | API keys | Keychain or Keystore | Only to that provider's own endpoint |
 | Pictures of foods | On the device | Small versions of all pictures are downloaded in one file from this repository, through jsDelivr or GitHub, so the host does not learn which one is needed. A large one is loaded when the user opens a food, which tells the host its picture. That does not happen while no AI provider is set up. With "Keep all pictures on this phone" every large one comes at once. One switch turns all of it off. Names of foods are never sent |
-| Pictures the user chose for a food | Encrypted SQLite on the device | Only in the encrypted backup file |
+| Pictures the user chose for a food | Encrypted SQLite on the device | Only in a backup file |
 | Barcode numbers and searches for packaged food | On the device | Sent to Open Food Facts: a barcode for its lookup, a word only after a tap on the search button (one switch turns both off) |
 | Photos of nutrition tables and packet fronts | Read on the device. The table photo is deleted after the check; the front photo stays only as the picture of the food | Only when the user taps "Read with ..." for a table |
 | Health data | HealthKit or Health Connect | Not sent to us; synced on the device only |
@@ -702,6 +702,22 @@ Calorie tracking can be harmful for people with disordered eating. Include:
 - an optional "hide numbers" mode that focuses on food quality and habits
 - neutral, non-shaming language (no red "failure" states)
 - a clear disclaimer: not a medical device, and consult a professional
+
+### 11.5 The backup file
+
+One file moves everything to another phone. The user decides about two things: a passphrase, and the meal photos.
+
+| | Open | Locked |
+| - | - | - |
+| Name | `calolens-<date>.zip` | `calolens-<date>.calolens` |
+| Form | A normal ZIP | The same ZIP, encrypted |
+| Who can read it | Anyone who has the file | Only someone who knows the passphrase |
+
+- **Inside:** `diary.json` with meals, own and changed foods with their pictures, goals, weight, measures, workouts, favourites, settings and products found by barcode. With photos also `photos/2026-12-24 lunch.jpg` and so on, and `diary.json` says which photo belongs to which meal. API keys and the AI history are never inside.
+- **The lock:** a magic line, one line of JSON with the key settings, then blocks of 64 KiB, each sealed with AES-256-GCM. The key comes from Argon2id. The number of a block and whether it is the last one are part of its nonce, so blocks cannot be swapped, repeated or cut off without notice. The header is authenticated with every block.
+- **Large files** are written and read piece by piece, in an isolate beside the app. On Android the file is also handed over in pieces.
+- **Restoring:** the photos are copied first, under new names. Then one database transaction changes the diary, or nothing does. The newer version of a meal or food wins. A meal gets its photo from the backup only when it has none here.
+- **Older files:** backups from before 0.12.0 still restore. An older app says that it needs an update for a newer file.
 
 ## 12. Distribution: Play Store, App Store, F-Droid
 
@@ -807,7 +823,7 @@ There is no hosted AI proxy, sync service, account system or paid plan. Users pa
 
 | What a server would provide | Replacement |
 | - | - |
-| Sync between devices | Encrypted backup file that the user exports and imports |
+| Sync between devices | Backup file that the user exports and imports, see section 11.5 |
 | Automatic iCloud backup | None on iPhone, because Apple does not allow personal health information in iCloud |
 | Free cloud AI trial | Offline modes, plus any credit the provider gives the user |
 | Instant prompt or model fixes | App updates; users can also choose another model |

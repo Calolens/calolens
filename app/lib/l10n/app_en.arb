@@ -150,7 +150,8 @@
     }
   },
   "amount": "Amount",
-  "amountInvalid": "Enter an amount between 1 g and 2 kg.",
+  "amountInvalid": "Enter an amount between {least} and {most}.",
+  "@amountInvalid": {"placeholders": {"least": {"type": "String"}, "most": {"type": "String"}}},
   "addFavourite": "Add to favourites",
   "removeFavourite": "Remove from favourites",
   "searchHint": "Search foods",
@@ -374,7 +375,7 @@
   },
   "trendsEmpty": "Log a few meals to fill this page.",
   "weight": "Weight",
-  "weightInvalid": "Enter a weight between {least} and {most} kg.",
+  "weightInvalid": "Enter a weight between {least} and {most}.",
   "goalTitle": "Daily goal",
   "goalCalculate": "Work it out",
   "goalOwn": "My number",
@@ -556,7 +557,7 @@
   "errorNotFood": "The AI does not know this food. Add it yourself.",
   "errorCancelled": "Stopped.",
   "backupTitle": "Backup",
-  "backupIntro": "One locked file to keep safe or take to a new phone.",
+  "backupIntro": "One file to keep safe or take to a new phone.",
   "passphrase": "Passphrase",
   "passphraseAgain": "The same again",
   "passphraseShort": "Use at least {count} characters.",
@@ -1312,39 +1313,13 @@
     }
   },
   "trendsFailed": "Your days did not load. Your diary has not been changed.",
-  "kg": "{value} kg",
-  "@kg": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "weightFailed": "Your weight did not load.",
   "weightFirst": "Add your weight",
   "weightFirstNote": "See how it changes over time",
-  "weightLess": "{kg} kg less than on {day}",
-  "@weightLess": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "weightMore": "{kg} kg more than on {day}",
-  "@weightMore": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
+  "weightLess": "{weight} less than on {day}",
+  "@weightLess": {"placeholders": {"weight": {"type": "String"}, "day": {"type": "String"}}},
+  "weightMore": "{weight} more than on {day}",
+  "@weightMore": {"placeholders": {"weight": {"type": "String"}, "day": {"type": "String"}}},
   "weightSame": "About the same as on {day}",
   "@weightSame": {
     "placeholders": {
@@ -1365,7 +1340,7 @@
       }
     }
   },
-  "weightWords": "Line chart of your weight. {count} entries between {low} and {high} kg.",
+  "weightWords": "Line chart of your weight. {count} entries between {low} and {high}.",
   "@weightWords": {
     "placeholders": {
       "count": {
@@ -1389,7 +1364,6 @@
   "forAdults": "the calculator is for adults",
   "aboutMe": "About me",
   "unitYears": "years",
-  "unitKg": "kg",
   "unitKcal": "kcal a day",
   "unitHeight": "cm ({feet} ft {inches} in)",
   "@unitHeight": {
@@ -1433,7 +1407,7 @@
   "backupHolds": "In the file",
   "backupHoldsList": "Diary and foods\nGoal and weight\nSettings",
   "backupLeavesOut": "Left out",
-  "backupLeavesOutList": "Meal photos\nAPI keys\nAI history",
+  "backupLeavesOutList": "API keys\nAI history",
   "restoreIntro": "Adds a backup to your diary. Nothing is deleted.",
   "restoreAdds": "Adds",
   "restoreAddsList": "Meals and foods\nGoals and weight",
@@ -1559,19 +1533,9 @@
   },
   "cancelDownload": "Cancel download",
   "restoreKeepsSettings": "Your settings",
-  "unitCm": "cm",
   "goalNotSaved": "Goal not saved",
-  "goalSavedWeight": "Your goal is {kcal} kcal a day. Weight saved: {kg} kg.",
-  "@goalSavedWeight": {
-    "placeholders": {
-      "kcal": {
-        "type": "String"
-      },
-      "kg": {
-        "type": "String"
-      }
-    }
-  },
+  "goalSavedWeight": "Your goal is {kcal} kcal a day. Weight saved: {weight}.",
+  "@goalSavedWeight": {"placeholders": {"kcal": {"type": "String"}, "weight": {"type": "String"}}},
   "@weightInvalid": {
     "placeholders": {
       "least": {
@@ -1791,7 +1755,7 @@
   "photosOff": "Photos are not kept",
   "photosOffBody": "Switch it on, and the photo of each meal you log stays on this phone.",
   "photosFailed": "Your photos could not be read.",
-  "photosWhere": "Your photos are only on this phone. The backup file does not have them.",
+  "photosWhere": "Your photos are only on this phone. A backup can take them along.",
   "photosDeleteAll": "Delete all photos",
   "photosDeleteAllTitle": "Delete all meal photos?",
   "photosDeleteAllBody": "Your meals and their calories stay. The photos cannot be brought back.",
@@ -2100,7 +2064,7 @@
   "how6Oil": "Oil and ghee change the most and are the hardest to see. The same dal with:",
   "how7": "The diary keeps it",
   "how7Note": "Encrypted, and only on this phone.",
-  "how7More": "There is no account and no copy anywhere else. A backup is a file that you make, with a password that only you know.",
+  "how7More": "There is no account and no copy anywhere else. A backup is a file that you make.",
   "how8": "You get a summary",
   "how8Note": "A few sentences in your language, and a voice to read them.",
   "how8More": "It gets only the numbers you confirmed. When its text has another number or another language, the app throws it away and writes a plain line itself.",
@@ -2180,28 +2144,10 @@
   "paceGentle": "Gentle",
   "paceSteady": "Steady",
   "paceFast": "Fast",
-  "loseAbout": "About {kg} kg less a week, with {percent}% less energy than you probably use.",
-  "@loseAbout": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "gainAbout": "About {kg} kg more a week, with {percent}% more energy than you probably use.",
-  "@gainAbout": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
+  "loseAbout": "About {weight} less a week, with {percent}% less energy than you probably use.",
+  "@loseAbout": {"placeholders": {"weight": {"type": "String"}, "percent": {"type": "String"}}},
+  "gainAbout": "About {weight} more a week, with {percent}% more energy than you probably use.",
+  "@gainAbout": {"placeholders": {"weight": {"type": "String"}, "percent": {"type": "String"}}},
   "gainFastNote": "A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.",
   "bodyFat": "Body fat",
   "bodyFatEstimated": "About {percent}%, estimated",
@@ -2266,17 +2212,8 @@
   "hips": "Hips",
   "unitPercent": "percent",
   "editMacros": "Protein, carbs, fat",
-  "macroPart": "{percent}% of the energy\n{grams} g per kg",
-  "@macroPart": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      },
-      "grams": {
-        "type": "String"
-      }
-    }
-  },
+  "macroPart": "{percent}% of the energy\n{grams} g per {unit}",
+  "@macroPart": {"placeholders": {"percent": {"type": "String"}, "grams": {"type": "String"}, "unit": {"type": "String"}}},
   "macroPartShort": "{percent}% of the energy",
   "@macroPartShort": {
     "placeholders": {
@@ -2467,14 +2404,8 @@
       }
     }
   },
-  "extraKg": "+{kg} kg",
-  "@extraKg": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      }
-    }
-  },
+  "extraWeightShort": "+{weight}",
+  "@extraWeightShort": {"placeholders": {"weight": {"type": "String"}}},
   "extraWeight": "Extra weight",
   "setNumber": "Set {n}",
   "@setNumber": {
@@ -2633,7 +2564,8 @@
     }
   },
   "progress": "Progress",
-  "progressLoad": "Estimated best single lift, in kg",
+  "progressLoad": "Estimated best single lift, in {unit}",
+  "@progressLoad": {"placeholders": {"unit": {"type": "String"}}},
   "progressReps": "Most repetitions in a set",
   "progressSeconds": "Longest set, in seconds",
   "progressMinutes": "Longest session, in minutes",
@@ -2683,31 +2615,13 @@
   "checkInMove": "Move a little more",
   "checkInMeet": "First meet your goal",
   "checkInNumbers": "Your last two weeks",
-  "checkInDown": "In a week your average weight went down by {kg} kg.",
-  "@checkInDown": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      }
-    }
-  },
-  "checkInUp": "In a week your average weight went up by {kg} kg.",
-  "@checkInUp": {
-    "placeholders": {
-      "kg": {
-        "type": "String"
-      }
-    }
-  },
+  "checkInDown": "In a week your average weight went down by {weight}.",
+  "@checkInDown": {"placeholders": {"weight": {"type": "String"}}},
+  "checkInUp": "In a week your average weight went up by {weight}.",
+  "@checkInUp": {"placeholders": {"weight": {"type": "String"}}},
   "checkInSame": "Your average weight stayed the same.",
-  "checkInWaist": "Your waist is {cm} cm smaller.",
-  "@checkInWaist": {
-    "placeholders": {
-      "cm": {
-        "type": "String"
-      }
-    }
-  },
+  "checkInWaist": "Your waist is {length} smaller.",
+  "@checkInWaist": {"placeholders": {"length": {"type": "String"}}},
   "checkInWhyKeep": "That fits your goal, so nothing needs to change.",
   "checkInWhyStuck": "You met your goal, but it hardly makes you lighter. Protein stays the same, carbs and fat go down a little.",
   "checkInWhyGain": "That is faster than muscle can grow. Protein stays the same, carbs and fat go down a little.",
@@ -2727,7 +2641,7 @@
     }
   },
   "checkInAverage": "Average weight",
-  "checkInWeights": "{before} kg, then {after} kg",
+  "checkInWeights": "{before}, then {after}",
   "@checkInWeights": {
     "placeholders": {
       "before": {
@@ -2752,25 +2666,10 @@
   "checkInNote": "Worked out on this phone from what you logged. An estimate, not medical advice.",
   "waistAdd": "Add your waist",
   "waistNote": "Men at the navel, women at the narrowest point. In the morning, once or twice a month.",
-  "waistSaved": "Waist saved: {cm} cm",
-  "@waistSaved": {
-    "placeholders": {
-      "cm": {
-        "type": "String"
-      }
-    }
-  },
-  "waistOn": "{cm} cm, {day}",
-  "@waistOn": {
-    "placeholders": {
-      "cm": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
+  "waistSaved": "Waist saved: {length}",
+  "@waistSaved": {"placeholders": {"length": {"type": "String"}}},
+  "waistOn": "{length}, {day}",
+  "@waistOn": {"placeholders": {"length": {"type": "String"}, "day": {"type": "String"}}},
   "learnedKcal": "Includes {kcal} kcal a day that your check-ins found.",
   "@learnedKcal": {
     "placeholders": {
@@ -2782,7 +2681,6 @@
   "guides": "Guides",
   "guide": "Guide",
   "guidesIntro": "Short reads about eating and training, with the studies behind them.",
-  "guidesInEnglish": "The guides are only in English and Hindi for now.",
   "guideMinutes": "{n} min to read",
   "@guideMinutes": {
     "placeholders": {
@@ -3068,5 +2966,20 @@
   "labelNotRead": "Not read. Type it.",
   "hundredMl": "100 ml",
   "frontPhoto": "Photo of the front",
-  "frontNoName": "No name could be read. The photo is now its picture."
+  "frontNoName": "No name could be read. The photo is now its picture.",
+  "units": "Units",
+  "unitsMetric": "Metric",
+  "unitsUs": "US",
+  "lockBackup": "Lock with a passphrase",
+  "lockBackupOn": "Only someone with the passphrase can open the file.",
+  "lockBackupOff": "Anyone who has the file can read it.",
+  "backupPhotos": "Add meal photos",
+  "backupPhotosNote": "{count, plural, =1{1 photo} other{{count} photos}}, about {size}",
+  "@backupPhotosNote": {"placeholders": {"count": {"type": "int"}, "size": {"type": "String"}}},
+  "backupNoPhotos": "No meal photos saved yet",
+  "backupSaving": "Saving",
+  "backupSavedOpen": "{file}\nKeep it in a safe place. Anyone who has it can read it.",
+  "@backupSavedOpen": {"placeholders": {"file": {"type": "String"}}},
+  "photosRestored": "{count, plural, =1{1 photo is back beside its meal.} other{{count} photos are back beside their meals.}}",
+  "@photosRestored": {"placeholders": {"count": {"type": "int"}}}
 }
