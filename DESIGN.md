@@ -401,6 +401,18 @@ Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The cho
 
 In code: a page never writes a unit itself. It asks `context.units` and the functions in `core/text.dart`.
 
+### Notifications
+
+**Role:** Reminders that people choose, and nothing else. `NotificationsScreen`, a row with a bell in Settings, and the switch "Remind me of meals" on the "My app" page of the onboarding
+
+- **Off until chosen.** Each kind has its own Switch Row: meals, workout days, end of a rest, weight, check-in, backup. The phone asks for its permission with the first switch, never before
+- **Times** unfold below a switch as white rows. A tap opens a sheet with earlier, the time and later, in steps of five minutes. The times of the meals follow the diary until someone sets their own. Each meal has a switch too
+- **Few.** At most one for each main meal, and none for a meal that is logged already or never logged. After a week without a meal, those for meals and workouts stop. Never a series, a streak or a second message about the same thing
+- **What it says.** The title is the thing itself, such as "Lunch", the line below says what to do. Never a food, an amount or a weight, because others can see a locked phone. No blame, and nothing about eating too much
+- **A tap opens the place to do it:** the Log sheet for that meal and day, the workout, Trends or Backup. The one for a meal has two buttons, Speak and Photo
+- **When the phone says no,** the switch stays off, and a Problem Card says so with a button to the phone's settings. "Send a test" shows whether it works. A closed row explains what to do when a phone holds reminders back
+- **The sign** in the status bar is the lens with its four dots, in one colour
+
 ### Backup
 
 **Role:** One file to keep safe or to take to a new phone. `BackupScreen`
@@ -459,7 +471,7 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 
 - **Way in.** The green log pill offers a workout as a quiet row below the ways to log a meal. In the diary a workout is one row below the meals, with its name, the sets and the minutes. Energy burned is never shown and never added to the goal
 - **A set.** One bone row in a white card for its exercise: the number of the set, the weight, the repetitions, and a Plus Toggle that turns into a check. The amounts are filled in from last time. One tap on the check finishes the set and stores it at once. A tap on an amount opens a sheet with steppers. The first time there is no weight, so the check asks for it
-- **Rest.** After a set the time since then runs quietly at the bottom, beside the black pill that ends the workout. It never beeps
+- **Rest.** After a set the rest runs down quietly at the bottom, above the black pill that ends the workout, and then counts how long it is over. A tap on the line unfolds the lengths: 1:00, 1:30, 2:00, 3:00. The choice is kept. It never makes a sound by itself. Someone who wants a signal switches it on under Notifications: a touch pattern in the open app, a notification when the app is not in front
 - **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
 - **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first
 - **In Trends.** One bar for each muscle, carbon on Plaster, with the recommended range as two thin lines and the number of sets at the end. Progress of an exercise is a line like the one for weight
@@ -584,6 +596,7 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | `notch` | One line of a ruler passes the needle | A faint tick, deep at the low end of the scale and high at the top |
 | `plop` | A dot of the onboarding lands, or is caught | One soft note, as deep as the fall was high |
 | `pile` | One more food on the first plate | A click that gets stronger with each food |
+| `rested` | The rest between two sets is over, when its signal is on | One deep note, then two full clicks |
 | `arrive` | The goal appears at the end of the questions | A rise of three notes, then a full click |
 
 - Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read

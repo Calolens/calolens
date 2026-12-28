@@ -5681,12 +5681,6 @@ abstract class AppLocalizations {
   /// **'Last time you did all the repetitions in every set. Today it is a little heavier.'**
   String get heavierNote;
 
-  /// No description provided for @sinceLastSet.
-  ///
-  /// In en, this message translates to:
-  /// **'{time} since the last set'**
-  String sinceLastSet(String time);
-
   /// No description provided for @addSet.
   ///
   /// In en, this message translates to:
@@ -7474,6 +7468,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tip: hold Log and slide up to choose faster.'**
   String get logHoldTip;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'All off'**
+  String get notificationsOff;
+
+  /// No description provided for @notificationsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals, workouts, weight and backup'**
+  String get notificationsNote;
+
+  /// No description provided for @notificationsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are made on this phone. They never show what you ate or what you weigh.'**
+  String get notificationsIntro;
+
+  /// No description provided for @remindMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals not logged yet'**
+  String get remindMeals;
+
+  /// No description provided for @remindMealsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only while the meal is still empty'**
+  String get remindMealsNote;
+
+  /// No description provided for @remindAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String remindAt(String time);
+
+  /// No description provided for @remindUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}, after your usual time'**
+  String remindUsual(String time);
+
+  /// No description provided for @remindNever.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not log this meal'**
+  String get remindNever;
+
+  /// No description provided for @remindFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my usual time'**
+  String get remindFollow;
+
+  /// No description provided for @remindWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout days'**
+  String get remindWorkout;
+
+  /// No description provided for @remindWorkoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On the days of your plan'**
+  String get remindWorkoutNote;
+
+  /// No description provided for @remindNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts when you follow a plan'**
+  String get remindNoPlan;
+
+  /// No description provided for @remindRest.
+  ///
+  /// In en, this message translates to:
+  /// **'End of a rest'**
+  String get remindRest;
+
+  /// No description provided for @remindRestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A signal between two sets, also with the screen off'**
+  String get remindRestNote;
+
+  /// No description provided for @remindRestOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Only while the app is open. For a signal with the screen off, the phone has to allow exact times.'**
+  String get remindRestOpen;
+
+  /// No description provided for @remindAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get remindAllow;
+
+  /// No description provided for @remindWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight once a week'**
+  String get remindWeight;
+
+  /// No description provided for @remindWeightNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you did not weigh yourself for 7 days'**
+  String get remindWeightNote;
+
+  /// No description provided for @remindCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in every two weeks'**
+  String get remindCheckIn;
+
+  /// No description provided for @remindCheckInNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only with enough meals and weights'**
+  String get remindCheckInNote;
+
+  /// No description provided for @remindBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup once a month'**
+  String get remindBackup;
+
+  /// No description provided for @remindBackupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only with new meals since the last one'**
+  String get remindBackupNote;
+
+  /// No description provided for @remindBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone does not show messages from CaloLens. Allow them in the phone settings.'**
+  String get remindBlocked;
+
+  /// No description provided for @remindTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test'**
+  String get remindTest;
+
+  /// No description provided for @remindTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test'**
+  String get remindTestTitle;
+
+  /// No description provided for @remindTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reminders will look like this.'**
+  String get remindTestBody;
+
+  /// No description provided for @remindMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder came?'**
+  String get remindMissing;
+
+  /// No description provided for @remindMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.'**
+  String get remindMissingBody;
+
+  /// No description provided for @noticeMealBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you have? Say it, or take a photo.'**
+  String get noticeMealBody;
+
+  /// No description provided for @noticeWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout day'**
+  String get noticeWorkout;
+
+  /// No description provided for @noticeWorkoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String noticeWorkoutBody(String name);
+
+  /// No description provided for @noticeRest.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest is over'**
+  String get noticeRest;
+
+  /// No description provided for @noticeRestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for the next set'**
+  String get noticeRestBody;
+
+  /// No description provided for @noticeWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to weigh yourself'**
+  String get noticeWeight;
+
+  /// No description provided for @noticeWeightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week is enough. The trend counts.'**
+  String get noticeWeightBody;
+
+  /// No description provided for @noticeCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks are over'**
+  String get noticeCheckIn;
+
+  /// No description provided for @noticeCheckInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how your goal is going.'**
+  String get noticeCheckInBody;
+
+  /// No description provided for @noticeBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a backup'**
+  String get noticeBackup;
+
+  /// No description provided for @noticeBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your diary is only on this phone.'**
+  String get noticeBackupBody;
+
+  /// No description provided for @startRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me of meals'**
+  String get startRemind;
+
+  /// No description provided for @restLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest: {time}'**
+  String restLeft(String time);
+
+  /// No description provided for @restOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest over for {time}'**
+  String restOver(String time);
+
+  /// No description provided for @restLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest of {time}. Tap to change it.'**
+  String restLength(String time);
+
+  /// No description provided for @timeEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get timeEarlier;
+
+  /// No description provided for @timeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get timeLater;
 }
 
 class _AppLocalizationsDelegate

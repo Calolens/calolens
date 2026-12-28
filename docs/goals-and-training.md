@@ -43,6 +43,7 @@ If someone switches it on, training days get more carbs and the other days a fif
 - **The next step:** first more repetitions, then a little more weight. Both work about equally well [11].
 - **The best set:** the estimated weight for one repetition by the formula of Epley (1985), only up to 12 repetitions.
 - **How an exercise is done** is shown by a figure that the app draws itself (`app/lib/features/workout/figure/`) and three or four short tips (`app/assets/exercises/`). Automatic tests check each movement: limbs keep their length, joints bend the right way, hands stay on what they hold and feet do not slide. No trainer has checked the drawings or the tips yet.
+- **Rest between sets** counts down from 2 minutes, and a tap changes it to 1, 1.5 or 3. This is a middle value that we chose, not a rule from a study. It is the same for every exercise.
 - **Energy used in a workout is not added to the food goal.** The daily goal already counts it.
 
 ## The check-in

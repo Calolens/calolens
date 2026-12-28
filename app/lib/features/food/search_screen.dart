@@ -17,16 +17,16 @@ import '../../core/theme.dart';
 import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/fold.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/whole_words.dart';
 import '../log/draft.dart';
 import '../pictures/food_sign.dart';
 import 'barcode.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
-import '../../widgets/pill_label.dart';
-import '../../widgets/fold.dart';
-import '../../widgets/whole_words.dart';
 
 final _resultsProvider = FutureProvider.autoDispose
     .family<List<FoodMatch>, String>((ref, q) async {

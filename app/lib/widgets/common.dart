@@ -11,11 +11,11 @@ import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
 import 'controls.dart';
+import 'grow.dart';
 import 'pill_label.dart';
 import 'signed_line.dart';
 import 'surfaces.dart';
 import 'whole_words.dart';
-import 'grow.dart';
 
 /// Page padding that also keeps lines readable on tablets.
 class PageBody extends StatelessWidget {

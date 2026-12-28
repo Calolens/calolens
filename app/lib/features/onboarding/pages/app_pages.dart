@@ -12,6 +12,7 @@ import '../../../core/units.dart';
 import '../../../widgets/controls.dart';
 import '../../../widgets/signed_line.dart';
 import '../../log/confetti.dart';
+import '../../reminders/notifications_screen.dart';
 import '../onboarding_screen.dart';
 import '../stage.dart';
 
@@ -43,6 +44,8 @@ StartPage appPage(StartContext c) {
         value: s.lockBackup,
         onChanged: (v) => c.change((s) => s.copyWith(lockBackup: v)),
       ),
+      const SizedBox(height: Gap.x4),
+      const MealReminderSwitch(),
       const SizedBox(height: Gap.x18),
       Text(
         l.nutrientsShown,

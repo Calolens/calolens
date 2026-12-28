@@ -12,6 +12,7 @@ import 'core/state.dart';
 import 'core/text.dart';
 import 'core/theme.dart';
 import 'core/units.dart';
+import 'features/reminders/reminder_keeper.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/common.dart' as ui;
 import 'widgets/opening.dart';
@@ -148,8 +149,10 @@ class CaloLensApp extends ConsumerWidget {
       localizationsDelegates: localizationDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: (context, child) =>
-          UnitsScope(units: units, child: _withBars(context, child)),
+      builder: (context, child) => UnitsScope(
+        units: units,
+        child: ReminderKeeper(router: router, child: _withBars(context, child)),
+      ),
     );
   }
 }

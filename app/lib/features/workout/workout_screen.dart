@@ -10,11 +10,13 @@ import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
+import '../../core/reminders.dart';
+import '../../core/settings.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../core/units.dart';
 import '../../core/training.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/fold.dart';
@@ -23,6 +25,7 @@ import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/waiting.dart';
+import '../reminders/reminder_facts.dart';
 import 'figure/exercise_sheet.dart';
 import 'figure/figure.dart';
 import 'set_sheet.dart';
@@ -521,29 +524,50 @@ class SetCheck extends StatelessWidget {
   );
 }
 
-/// Counts quietly since the last set of today.
-class _Rest extends StatefulWidget {
+/// The rest after the last set of today: how much is left, then how long it is
+/// over. A tap changes its length.
+class _Rest extends ConsumerStatefulWidget {
   const _Rest(this.workout);
 
   final Workout workout;
 
   @override
-  State<_Rest> createState() => _RestState();
+  ConsumerState<_Rest> createState() => _RestState();
 }
 
-class _RestState extends State<_Rest> {
-  late final Timer _tick = Timer.periodic(
-    const Duration(seconds: 1),
-    (_) => setState(() {}),
-  );
+class _RestState extends ConsumerState<_Rest> {
+  late final Timer _tick;
+  bool _choosing = false;
+
+  /// The rest that a signal was given for, or that was over from the start.
+  DateTime? _told;
 
   /// After this the pause is over, and the time says nothing any more.
   static const _longest = Duration(minutes: 15);
 
+  DateTime? get _end =>
+      restEndOf(widget.workout, ref.read(settingsProvider).restSeconds);
+
   @override
   void initState() {
     super.initState();
-    _tick.isActive;
+    final end = _end;
+    if (end != null && !end.isAfter(DateTime.now())) _told = end;
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) => _second());
+  }
+
+  void _second() {
+    final end = _end, now = DateTime.now();
+    if (end != null && !end.isAfter(now) && end != _told) {
+      _told = end;
+      final on = ref.read(settingsProvider).reminders.on;
+      // Not for one that ended long ago, while the phone was away.
+      if (on.contains(ReminderKind.rest) &&
+          now.difference(end) < const Duration(seconds: 3)) {
+        Feel.rested();
+      }
+    }
+    setState(() {});
   }
 
   @override
@@ -552,42 +576,97 @@ class _RestState extends State<_Rest> {
     super.dispose();
   }
 
+  void _choose(int seconds) {
+    setState(() => _choosing = false);
+    ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(restSeconds: seconds))
+        .ignore();
+    // A shorter rest may be over with this choice, which needs no signal.
+    final end = restEndOf(widget.workout, seconds);
+    if (end != null && !end.isAfter(DateTime.now())) _told = end;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final w = widget.workout, now = DateTime.now();
-    final last = w.done
-        .map((s) => s.doneAt!)
-        .fold<DateTime?>(null, (a, b) => a == null || b.isAfter(a) ? b : a);
-    final since = last == null ? null : now.difference(last);
+    final l = context.l, w = widget.workout, now = DateTime.now();
+    final rest = ref.watch(settingsProvider.select((s) => s.restSeconds));
+    final end = restEndOf(w, rest);
+    final left = end?.difference(now);
+    final since = left == null ? null : Duration(seconds: rest) - left;
     final shown =
         since != null &&
         since < _longest &&
         !since.isNegative &&
         w.row.day == dayKey(now);
+    if (!shown) return const Fold(child: null);
+    // The last second counts to the end, so that 0:00 is the end.
+    final s = (left!.inMilliseconds / 1000).ceil();
     return Fold(
-      child: !shown
-          ? null
-          : Padding(
-              padding: const EdgeInsets.only(bottom: Gap.x9),
-              child: ExcludeSemantics(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: Gap.x7,
-                  children: [
-                    const Icon(AppIcons.timer, size: 18),
-                    Flexible(
-                      child: Text(
-                        context.l.sinceLastSet(
-                          '${since.inMinutes}:'
-                          '${(since.inSeconds % 60).toString().padLeft(2, '0')}',
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: Gap.x4),
+        child: Column(
+          children: [
+            Semantics(
+              button: true,
+              expanded: _choosing,
+              label: l.restLength(clock(rest)),
+              excludeSemantics: true,
+              child: InkWell(
+                customBorder: const StadiumBorder(),
+                onTap: () {
+                  Feel.select();
+                  setState(() => _choosing = !_choosing);
+                },
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Gap.x18),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Gap.x7,
+                      children: [
+                        const Icon(AppIcons.timer, size: 18),
+                        Flexible(
+                          child: Text(
+                            s > 0
+                                ? l.restLeft(clock(s))
+                                : l.restOver(clock(-s)),
+                            style: CountTo.figures(context.text.bodyMedium),
+                          ),
                         ),
-                        style: CountTo.figures(context.text.bodyMedium),
-                      ),
+                        Icon(
+                          _choosing ? AppIcons.collapse : AppIcons.expand,
+                          size: 18,
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
+            Fold(
+              child: !_choosing
+                  ? null
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: Gap.x9),
+                      child: Segments<int>(
+                        options: [
+                          for (final c in AppSettings.restChoices)
+                            (c, clock(c)),
+                        ],
+                        value: rest,
+                        onChanged: _choose,
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
+
+/// "2:00".
+String clock(int seconds) =>
+    '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';

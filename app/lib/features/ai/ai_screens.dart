@@ -6,10 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../core/signs.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/secrets.dart';
+import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
@@ -17,9 +17,9 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
 import '../../widgets/not_opened.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
-import '../../widgets/pill_label.dart';
 import '../../widgets/whole_words.dart';
 import '../engine/engine_text.dart';
 

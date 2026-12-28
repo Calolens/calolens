@@ -19,10 +19,10 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/surfaces.dart';
-import '../../widgets/signed_line.dart';
-import 'backup.dart';
 import '../../widgets/fold.dart';
+import '../../widgets/signed_line.dart';
+import '../../widgets/surfaces.dart';
+import 'backup.dart';
 
 /// A chosen backup: its name, a copy of it, and whether it is locked.
 typedef _Chosen = ({String name, File file, bool locked});
@@ -241,6 +241,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   void _save(String? passphrase, bool withPhotos) {
     final l = context.l, service = _service;
+    final settings = ref.read(settingsProvider.notifier);
+    // A meal that is logged while the file is made is not in it.
+    final began = DateTime.now();
     _run(
       () async {
         final file = await _copy();
@@ -269,6 +272,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   bytes: await file.readAsBytes(),
                 );
           if (saved == null) return null;
+          await settings.change((s) => s.copyWith(lastBackup: began));
           return _Success(
             eyebrow: (l) => l.backupIs,
             word: (l) => l.backupSavedWord,

@@ -15,12 +15,12 @@ import '../../core/theme.dart';
 import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/whole_words.dart';
-import '../../widgets/pill_label.dart';
 import '../log/analyser.dart' show formatQuantity;
-import '../pictures/food_sign.dart';
 import '../pictures/food_image.dart';
+import '../pictures/food_sign.dart';
 
 /// Asks how much of [food] was eaten. Returns null when dismissed.
 ///

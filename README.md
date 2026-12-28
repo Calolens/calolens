@@ -59,6 +59,7 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 **Log a meal**
 
 - **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The app asks about what a photo cannot show, such as the portion or the oil.
+- **Hold Log and slide.** The four ways to log and the two foods you eat most at this time of day rise above the button. Slide to one and let go.
 - **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet. Each row lights up once it was read, and you compare the numbers with the photo before you save the food as your own.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 
@@ -70,8 +71,9 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 **Reach your goal**
 
 - **Goal calculator.** For losing fat, building muscle or both, with protein, carbs and fat you can edit. [How the numbers are worked out](docs/goals-and-training.md).
-- **Workout log.** Ready plans for the gym or at home, and a moving figure with tips for each of the 74 exercises.
+- **Workout log.** Ready plans for the gym or at home, a moving figure with tips for each of the 74 exercises, and a rest that counts down between sets.
 - **Trends and check-ins.** See your week, your weight and your training. Every two weeks the app says whether your goal works.
+- **Reminders, if you want them.** For meals that are not logged yet, workout days, the end of a rest, your weight, the check-in and a backup. All are off at first, each has its own switch and time, and none shows what you ate or weigh.
 - **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. One icon at the top switches them between English and Hindi, whatever language the app is in.
 
 **Yours alone**
@@ -134,7 +136,8 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods, UK foods and packaged products keep the names they came with.
 - Built to run on iOS too, but not yet built or tested there.
-- Not included yet: reminders, app lock, health app sync.
+- **Reminders depend on the phone.** Android may show one some minutes late, and some makers hold them back to save battery. The Notifications page has a test button and says what to do. We have not tried this on a real phone over several days.
+- Not included yet: app lock, health app sync.
 
 ## Build
 

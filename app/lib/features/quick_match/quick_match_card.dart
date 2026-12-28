@@ -6,8 +6,8 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import 'quick_match.dart';
 import '../../widgets/pill_label.dart';
+import 'quick_match.dart';
 
 /// Explains Quick match and downloads or removes its model.
 class QuickMatchCard extends ConsumerStatefulWidget {

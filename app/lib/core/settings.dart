@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 import 'db/database.dart';
 import 'engine.dart';
 import 'food_sources.dart';
+import 'reminders.dart';
 import 'units.dart';
 
 /// The nutrients that people can choose to see. The data of many foods lacks
@@ -48,6 +49,9 @@ class AppSettings {
     this.photosInBackup = false,
     this.cuisines = const {},
     this.logTip = 0,
+    this.reminders = const ReminderSettings(),
+    this.restSeconds = 120,
+    this.lastBackup,
   });
 
   factory AppSettings.fromMap(Map<String, String> m) {
@@ -81,6 +85,12 @@ class AppSettings {
           if (c.isNotEmpty) c,
       },
       logTip: int.tryParse(m['log_tip'] ?? '') ?? 0,
+      reminders: ReminderSettings.parse(m['reminders']),
+      restSeconds: switch (int.tryParse(m['rest_seconds'] ?? '')) {
+        final v? when restChoices.contains(v) => v,
+        _ => 120,
+      },
+      lastBackup: DateTime.tryParse(m['last_backup'] ?? ''),
     );
   }
 
@@ -132,6 +142,14 @@ class AppSettings {
   /// How often the Log sheet was opened, to say at some point that the button
   /// can be held. -1 for people who know.
   final int logTip;
+  final ReminderSettings reminders;
+
+  /// How long a rest between two sets lasts.
+  final int restSeconds;
+  static const restChoices = [60, 90, 120, 180];
+
+  /// When a backup was last saved on this phone.
+  final DateTime? lastBackup;
 
   Map<String, String> toMap() => {
     'onboarded': onboarded ? '1' : '0',
@@ -153,6 +171,9 @@ class AppSettings {
     'photos_in_backup': photosInBackup ? '1' : '0',
     'cuisines': cuisines.join(','),
     'log_tip': '$logTip',
+    'reminders': reminders.encode(),
+    'rest_seconds': '$restSeconds',
+    'last_backup': lastBackup?.toIso8601String() ?? '',
   };
 
   AppSettings copyWith({
@@ -174,6 +195,9 @@ class AppSettings {
     bool? photosInBackup,
     Set<String>? cuisines,
     int? logTip,
+    ReminderSettings? reminders,
+    int? restSeconds,
+    DateTime? lastBackup,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
     startPage: startPage ?? this.startPage,
@@ -194,6 +218,9 @@ class AppSettings {
     photosInBackup: photosInBackup ?? this.photosInBackup,
     cuisines: cuisines ?? this.cuisines,
     logTip: logTip ?? this.logTip,
+    reminders: reminders ?? this.reminders,
+    restSeconds: restSeconds ?? this.restSeconds,
+    lastBackup: lastBackup ?? this.lastBackup,
   );
 
   /// With the app in another language, or as the phone when null.

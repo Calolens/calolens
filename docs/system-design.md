@@ -309,6 +309,18 @@ The first start asks one thing on each page and sets up the app with the answers
 - **The dots.** `Stage` moves three circles with springs, gravity and collisions in one painter, without rebuilding the page. Its clock stops when they rest, and never runs when the phone asks for less motion.
 - **Nothing is sent.** The onboarding needs no internet and asks for no permission of the phone. Only "Connect" on the page about photos and voice opens the AI setup with its own consent.
 
+### 4.5 Reminders
+
+Reminders are made on the phone. There is no push service and no server (`core/reminders.dart`, `features/reminders/`).
+
+- **One function decides.** `planReminders` gets the settings, what the diary says and the time, and returns the reminders to come. It reads and changes nothing, so tests cover it with fixed clocks.
+- **What it reads from the diary:** which meals were logged when, days with a workout or a weight, the days that count for a check-in, the plan that is followed and its next workout. It never sees a food or a weight.
+- **When it runs.** `ReminderKeeper` plans anew after each change in the diary or the settings, when the app comes to the front or leaves it, at midnight and in another language. It replaces everything that was handed to the phone before and takes back messages that are no longer true. While the app is closed, none of our code runs. With everything off it does not even start the plugin.
+- **How far ahead.** Meals and workouts for a week after the last meal. Weight, check-in and backup only once each. So a person who stops using the app is not reminded for ever.
+- **The time of a meal** is the middle of the times it was first logged in the last four weeks, plus 45 minutes. Meals added on another day do not count. With fewer than three such days it is 10:00, 14:00 or 21:00. A meal that was not logged once in 14 days with meals gets none.
+- **Exact times** are only used for the end of a rest, and only while the app is not in front. All others use the inexact alarms of Android, which are easier on the battery and may come later.
+- **What is stored.** The switches and times (`reminders`) and the day of the last backup (`last_backup`) stay on this phone and are not in a backup, because a new phone has to be asked again. The length of a rest (`rest_seconds`) is in it.
+
 ## 5. AI pipeline design
 
 ### 5.1 Two kinds of model, used together
@@ -656,7 +668,7 @@ Version numbers are deliberately left out. Check pub.dev for the current version
 | Health | `health` | HealthKit and Health Connect meal and weight sync |
 | Charts | `fl_chart` **[verify]** | Calories, macros and weight trends |
 | Localisation | `flutter_localizations`, `intl`, ARB files | English, Malayalam, Hindi, Tamil and more |
-| Notifications | `flutter_local_notifications` **[verify]** | Meal reminders, local only |
+| Notifications | `flutter_local_notifications` | Reminders made on the phone, without a server, see 4.5 |
 | App lock | `local_auth` **[verify]** | Optional biometric lock |
 | Testing | `flutter_test`, `mocktail`, `integration_test`, golden tests | Unit, widget and end-to-end tests |
 | Lints | `very_good_analysis` or `flutter_lints` | Consistent code style |

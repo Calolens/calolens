@@ -116,6 +116,7 @@ abstract final class AppIcons {
   static const body = IconData(0xe3a8, fontFamily: _font);
   static const steps = IconData(0xed60, fontFamily: _font);
   static const timer = IconData(0xe492, fontFamily: _font);
+  static const bell = IconData(0xe0ce, fontFamily: _font);
   static const guides = IconData(0xe758, fontFamily: _font);
   static const plan = IconData(0xe63e, fontFamily: _font);
   static const sleep = IconData(0xe58e, fontFamily: _font);

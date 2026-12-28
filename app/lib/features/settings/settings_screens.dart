@@ -5,24 +5,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/db/database.dart';
 import '../../core/icons.dart';
 import '../../core/language.dart';
 import '../../core/motion.dart';
 import '../../core/settings.dart';
+import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/units.dart';
+import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/not_opened.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
 import '../quick_match/quick_match_card.dart';
-import '../../widgets/choice_row.dart';
-import '../../widgets/pill_label.dart';
 
 /// Every choice of the app, the ones people change most at the top.
 class SettingsScreen extends ConsumerWidget {
@@ -111,6 +111,14 @@ class SettingsScreen extends ConsumerWidget {
                 s.appLanguage == null
                     ? '${l.languageAuto}: ${language.name}'
                     : language.name,
+              ),
+              link(
+                AppIcons.bell,
+                l.notifications,
+                '/notifications',
+                s.reminders.on.isEmpty
+                    ? l.notificationsOff
+                    : l.notificationsNote,
               ),
             ]),
             SectionTitle(l.units),

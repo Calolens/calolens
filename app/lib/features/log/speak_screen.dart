@@ -18,12 +18,12 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/grow.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
-import '../../widgets/grow.dart';
 
 /// The longest recording Sarvam accepts in one request.
 const maxRecording = Duration(seconds: 29);

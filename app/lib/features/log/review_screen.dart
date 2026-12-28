@@ -9,17 +9,19 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
-import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
+import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/fold.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/swipe_away.dart';
@@ -29,8 +31,6 @@ import '../food/search_screen.dart';
 import '../pictures/food_sign.dart';
 import 'draft.dart';
 import 'review_questions.dart';
-import '../../widgets/pill_label.dart';
-import '../../widgets/fold.dart';
 
 /// Check a new meal before saving it, or edit a saved one. The number comes
 /// first, then one question at a time, then every food in a calm row.

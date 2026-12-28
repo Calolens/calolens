@@ -1,7 +1,7 @@
 import 'package:calolens/core/theme.dart';
+import 'package:calolens/widgets/common.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:calolens/widgets/fold.dart';
-import 'package:calolens/widgets/common.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

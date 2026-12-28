@@ -3,8 +3,8 @@ import 'package:food_core/food_core.dart';
 import 'package:training_core/training_core.dart';
 
 import '../../core/training.dart';
-import '../../widgets/number_row.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/number_row.dart';
 import '../goals/goal_form.dart';
 import '../workout/workout_text.dart';
 import 'stage.dart';

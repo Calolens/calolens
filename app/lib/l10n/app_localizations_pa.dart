@@ -3625,11 +3625,6 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਹਰ ਸੈੱਟ ਪੂਰਾ ਕੀਤਾ, ਜਿੰਨੀ ਵਾਰ ਕਰਨਾ ਸੀ ਓਨੀ ਵਾਰ। ਅੱਜ ਭਾਰ ਥੋੜ੍ਹਾ ਵੱਧ ਹੈ।';
 
   @override
-  String sinceLastSet(String time) {
-    return 'ਪਿਛਲੇ ਸੈੱਟ ਤੋਂ ਬਾਅਦ $time';
-  }
-
-  @override
   String get addSet => 'ਸੈੱਟ ਜੋੜੋ';
 
   @override
@@ -4722,4 +4717,160 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsOff => 'All off';
+
+  @override
+  String get notificationsNote => 'Meals, workouts, weight and backup';
+
+  @override
+  String get notificationsIntro =>
+      'Reminders are made on this phone. They never show what you ate or what you weigh.';
+
+  @override
+  String get remindMeals => 'Meals not logged yet';
+
+  @override
+  String get remindMealsNote => 'Only while the meal is still empty';
+
+  @override
+  String remindAt(String time) {
+    return 'At $time';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return 'At $time, after your usual time';
+  }
+
+  @override
+  String get remindNever => 'You do not log this meal';
+
+  @override
+  String get remindFollow => 'Follow my usual time';
+
+  @override
+  String get remindWorkout => 'Workout days';
+
+  @override
+  String get remindWorkoutNote => 'On the days of your plan';
+
+  @override
+  String get remindNoPlan => 'Starts when you follow a plan';
+
+  @override
+  String get remindRest => 'End of a rest';
+
+  @override
+  String get remindRestNote =>
+      'A signal between two sets, also with the screen off';
+
+  @override
+  String get remindRestOpen =>
+      'Only while the app is open. For a signal with the screen off, the phone has to allow exact times.';
+
+  @override
+  String get remindAllow => 'Allow';
+
+  @override
+  String get remindWeight => 'Weight once a week';
+
+  @override
+  String get remindWeightNote =>
+      'Only if you did not weigh yourself for 7 days';
+
+  @override
+  String get remindCheckIn => 'Check-in every two weeks';
+
+  @override
+  String get remindCheckInNote => 'Only with enough meals and weights';
+
+  @override
+  String get remindBackup => 'Backup once a month';
+
+  @override
+  String get remindBackupNote => 'Only with new meals since the last one';
+
+  @override
+  String get remindBlocked =>
+      'Your phone does not show messages from CaloLens. Allow them in the phone settings.';
+
+  @override
+  String get remindTest => 'Send a test';
+
+  @override
+  String get remindTestTitle => 'This is a test';
+
+  @override
+  String get remindTestBody => 'Your reminders will look like this.';
+
+  @override
+  String get remindMissing => 'No reminder came?';
+
+  @override
+  String get remindMissingBody =>
+      'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.';
+
+  @override
+  String get noticeMealBody => 'What did you have? Say it, or take a photo.';
+
+  @override
+  String get noticeWorkout => 'Workout day';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get noticeRest => 'The rest is over';
+
+  @override
+  String get noticeRestBody => 'Time for the next set';
+
+  @override
+  String get noticeWeight => 'Time to weigh yourself';
+
+  @override
+  String get noticeWeightBody => 'Once a week is enough. The trend counts.';
+
+  @override
+  String get noticeCheckIn => 'Two weeks are over';
+
+  @override
+  String get noticeCheckInBody => 'See how your goal is going.';
+
+  @override
+  String get noticeBackup => 'Save a backup';
+
+  @override
+  String get noticeBackupBody => 'Your diary is only on this phone.';
+
+  @override
+  String get startRemind => 'Remind me of meals';
+
+  @override
+  String restLeft(String time) {
+    return 'Rest: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'Rest over for $time';
+  }
+
+  @override
+  String restLength(String time) {
+    return 'Rest of $time. Tap to change it.';
+  }
+
+  @override
+  String get timeEarlier => 'Earlier';
+
+  @override
+  String get timeLater => 'Later';
 }

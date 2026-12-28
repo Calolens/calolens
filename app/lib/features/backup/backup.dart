@@ -38,6 +38,8 @@ const _localSettings = {
   'engine',
   'provider',
   'log_tip',
+  'reminders',
+  'last_backup',
 };
 
 class BackupService {

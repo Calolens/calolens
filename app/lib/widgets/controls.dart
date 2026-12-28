@@ -8,10 +8,10 @@ import '../core/icons.dart';
 import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
-import 'surfaces.dart';
-import 'whole_words.dart';
 import 'fold.dart';
 import 'pill_label.dart';
+import 'surfaces.dart';
+import 'whole_words.dart';
 
 /// A round icon button. The touch area is always 48 wide and high.
 class CircleButton extends StatelessWidget {

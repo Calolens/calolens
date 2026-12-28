@@ -2511,14 +2511,6 @@
     }
   },
   "heavierNote": "Last time you did all the repetitions in every set. Today it is a little heavier.",
-  "sinceLastSet": "{time} since the last set",
-  "@sinceLastSet": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "addSet": "Add a set",
   "deleteSet": "Delete this set",
   "setDeleted": "Set deleted",
@@ -3208,5 +3200,93 @@
   "startNoGoal": "No goal yet. You find it in Settings.",
   "startAgain": "Play the start again",
   "startAgainNote": "Your answers are filled in, and your meals stay.",
-  "logHoldTip": "Tip: hold Log and slide up to choose faster."
+  "logHoldTip": "Tip: hold Log and slide up to choose faster.",
+  "notifications": "Notifications",
+  "notificationsOff": "All off",
+  "notificationsNote": "Meals, workouts, weight and backup",
+  "notificationsIntro": "Reminders are made on this phone. They never show what you ate or what you weigh.",
+  "remindMeals": "Meals not logged yet",
+  "remindMealsNote": "Only while the meal is still empty",
+  "remindAt": "At {time}",
+  "@remindAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindUsual": "At {time}, after your usual time",
+  "@remindUsual": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindNever": "You do not log this meal",
+  "remindFollow": "Follow my usual time",
+  "remindWorkout": "Workout days",
+  "remindWorkoutNote": "On the days of your plan",
+  "remindNoPlan": "Starts when you follow a plan",
+  "remindRest": "End of a rest",
+  "remindRestNote": "A signal between two sets, also with the screen off",
+  "remindRestOpen": "Only while the app is open. For a signal with the screen off, the phone has to allow exact times.",
+  "remindAllow": "Allow",
+  "remindWeight": "Weight once a week",
+  "remindWeightNote": "Only if you did not weigh yourself for 7 days",
+  "remindCheckIn": "Check-in every two weeks",
+  "remindCheckInNote": "Only with enough meals and weights",
+  "remindBackup": "Backup once a month",
+  "remindBackupNote": "Only with new meals since the last one",
+  "remindBlocked": "Your phone does not show messages from CaloLens. Allow them in the phone settings.",
+  "remindTest": "Send a test",
+  "remindTestTitle": "This is a test",
+  "remindTestBody": "Your reminders will look like this.",
+  "remindMissing": "No reminder came?",
+  "remindMissingBody": "Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.",
+  "noticeMealBody": "What did you have? Say it, or take a photo.",
+  "noticeWorkout": "Workout day",
+  "noticeWorkoutBody": "Next: {name}",
+  "@noticeWorkoutBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeRest": "The rest is over",
+  "noticeRestBody": "Time for the next set",
+  "noticeWeight": "Time to weigh yourself",
+  "noticeWeightBody": "Once a week is enough. The trend counts.",
+  "noticeCheckIn": "Two weeks are over",
+  "noticeCheckInBody": "See how your goal is going.",
+  "noticeBackup": "Save a backup",
+  "noticeBackupBody": "Your diary is only on this phone.",
+  "startRemind": "Remind me of meals",
+  "restLeft": "Rest: {time}",
+  "@restLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restOver": "Rest over for {time}",
+  "@restOver": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restLength": "Rest of {time}. Tap to change it.",
+  "@restLength": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timeEarlier": "Earlier",
+  "timeLater": "Later"
 }

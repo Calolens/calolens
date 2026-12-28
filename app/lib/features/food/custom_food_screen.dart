@@ -12,12 +12,12 @@ import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/units.dart';
-import '../../widgets/whole_words.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/fold.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
-import '../../widgets/fold.dart';
+import '../../widgets/whole_words.dart';
 import '../database/all_foods.dart' show isOwnFood;
 import '../log/photo_prep.dart';
 import '../scan/label_reader.dart';
@@ -416,19 +416,29 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     }
   }
 
-  Future<void> _setPerOne(bool v) async {
-    setState(() {
-      _perOne = v;
-      if (!_typed) _fill();
+  void _setPerOne(bool v) => setState(() {
+    _perOne = v;
+    if (!_typed) _fill();
+  });
+
+  /// The measures push the number that is being typed down while they unfold,
+  /// so the page moves up with them.
+  void _pushed(double height, Animation<double> progress) {
+    void after() => WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showEnergy(Duration.zero);
     });
-    if (!v || !_kcalFocus.hasFocus) return;
-    // The measures push it down until they are open. They start with the next
-    // frame, however late that is.
-    final opening = Motion.of(context, Motion.quick);
-    await WidgetsBinding.instance.endOfFrame;
-    await Future<void>.delayed(opening);
-    await WidgetsBinding.instance.endOfFrame;
-    if (mounted) _showEnergy();
+    void done(AnimationStatus s) {
+      if (s.isAnimating) return;
+      progress
+        ..removeListener(after)
+        ..removeStatusListener(done);
+    }
+
+    after();
+    if (progress.value == 1) return;
+    progress
+      ..addListener(after)
+      ..addStatusListener(done);
   }
 
   /// The numbers stay as they are: one katori still has the same energy.
@@ -438,12 +448,12 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   });
 
   /// The measures can push the number that is being typed under the keyboard.
-  void _showEnergy() {
+  void _showEnergy([Duration duration = Motion.move]) {
     final field = _energyKey.currentContext;
     if (!_kcalFocus.hasFocus || field == null) return;
     Scrollable.ensureVisible(
       field,
-      duration: Motion.of(context, Motion.move),
+      duration: Motion.of(context, duration),
       curve: Motion.curve,
       alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
     );
@@ -988,6 +998,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         onChanged: _setPerOne,
       ),
       Fold(
+        onOpen: _pushed,
         child: _perOne
             ? Padding(
                 padding: const EdgeInsets.only(top: Gap.x9),

@@ -33,7 +33,18 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | A nutrition table is misread, or its text gives the AI instructions | Numbers are only filled into a form beside the photo, the doubtful ones are marked, and the user saves them. A provider reads a table only after a tap and can only fill a fixed JSON format, which the same checks go through |
 | A model invents numbers | Code calculates the nutrients. AI estimates for unknown foods are checked against their protein, carbohydrate and fat, labelled, and need the user's approval |
 | The Quick match download is replaced | Fixed revision and SHA-256 check before the file is used |
+| Someone reads a reminder on the locked phone | It names the meal, the workout or the task, never a food, an amount or a weight. All reminders are off until someone switches them on. The phone's own setting can hide the text too |
 | A signing key or API key is committed | Keys are kept outside the repository and `.gitignore` covers the usual file names |
+
+## Permissions for reminders
+
+| Permission | Why | When it is asked |
+| - | - | - |
+| Notifications | To show a reminder | With the first switch on the Notifications page or in the onboarding (Android 13 and later) |
+| Alarms & reminders | The end of a rest at the exact second with the screen off | Only with the switch for the rest (Android 14 and later) |
+| Start after a restart | Android forgets planned reminders when the phone restarts | Android does not ask |
+
+Reminders need no internet, and nothing about them leaves the phone.
 
 ## Not covered
 

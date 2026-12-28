@@ -1,5 +1,5 @@
-import 'package:intl/intl.dart';
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/diary.dart';
