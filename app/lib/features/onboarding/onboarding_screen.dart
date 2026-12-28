@@ -242,7 +242,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         goTo: (a) => _show(a, forward: a.index > _act.index),
       ),
     );
-    final height = MediaQuery.sizeOf(context).height;
+    // The phone's own bars are no room for the page.
+    final height =
+        MediaQuery.sizeOf(context).height -
+        MediaQuery.viewPaddingOf(context).vertical;
     final answered = _a.answered(_act);
     Future<void> go() async {
       if (_fresh?.isActive ?? false) return;
@@ -303,7 +306,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ? 110
                         : math.max(
                             110,
-                            height * page.stage * (height < 700 ? 0.72 : 1),
+                            height * page.stage * (height < 700 ? 0.84 : 1),
                           ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Gap.page),
