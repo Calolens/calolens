@@ -1,21 +1,73 @@
 # CaloLens
 
-A free, open-source calorie and macro tracker for Android, made for Indian meals. Say it, type it or take a photo, check the result, and save it to a diary that stays on your phone.
+**A free, open-source calorie and macro tracker for Android, made for Indian meals.** Say it, type it, take a photo or scan a packet. Check the result, and save it to a diary that stays on your phone.
 
-| Diary | Photo to foods | Check before saving | Summary |
+[![Latest release](https://img.shields.io/github/v/release/Calolens/calolens?label=release)](../../releases/latest)
+[![Tests](https://github.com/Calolens/calolens/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
+[![Licence: AGPL-3.0](https://img.shields.io/github/license/Calolens/calolens?label=licence)](LICENSE)
+
+**[Download the newest APK](../../releases/latest)** · [How to install](#install) · [What it cannot do yet](#limits-of-this-version)
+
+<p align="center">
+  <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. A photo of a masala dosa is chosen, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
+</p>
+<p align="center"><sub>From a photo to a saved meal, with a summary in Hindi. The waiting time for the AI is shortened.</sub></p>
+
+## A look inside
+
+| Diary | Check your meal | Scan a packet | Food database |
 | - | - | - | - |
-| ![The day so far: calories eaten as the largest number, a goal bar, and protein, carbs and fat](docs/images/diary.png) | ![A photo of dal, rice, naan and salad, ready to analyse](docs/images/photo.png) | ![The foods found in the photo, with a question about the portion](docs/images/review.png) | ![The saved meal with a short summary in Malayalam](docs/images/summary.png) |
+| ![The day so far: 900 calories eaten as the largest number, a goal bar, and protein, carbs and fat](docs/images/diary.png) | ![The foods found in a photo of a masala dosa, with a question about the portion](docs/images/check.png) | ![A photo of a nutrition table above the numbers read from it](docs/images/scan.png) | ![A list of 15,772 foods with pictures, calories, protein, carbs and fat, and filters](docs/images/foods.png) |
 
-- **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Log by voice, text or photo in many of them, and get a summary in 11, which can also be read aloud.
+| Workouts | Your goal | Trends | 22 Indian languages |
+| - | - | - | - |
+| ![A drawn figure doing a barbell squat, with the working muscles in colour and tips below](docs/images/exercise.png) | ![A daily goal of 1,890 calories with protein, carbs and fat, worked out from age, height and weight](docs/images/goal.png) | ![Bars for the calories of each day this week against the goal, and an average day](docs/images/trends.png) | ![The diary in Hindi, with breakfast and lunch](docs/images/hindi.png) |
+
+<sub>Drawn from the code of version 0.11.0 with example meals. The packet is made up.</sub>
+
+There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing). It shows version 0.5.0, before scanning, workouts and the food database.
+
+## What it does
+
+**Log a meal**
+
+- **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The app asks about what a photo cannot show, such as the portion or the oil.
+- **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet, and you compare the numbers with the photo before you save the food as your own.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
+
+**Know your food**
+
 - **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central and 2,600 from the UK. Almost all have a picture.
 - **Your food database.** Look through every food, filter the list, correct any number, name or picture, add your own foods, and choose which sources the search uses.
-- **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet, and you compare the numbers with the photo before you save the food as your own.
-- **Goals and training.** A goal calculator with macros you can edit, a workout log with a moving figure and tips for each of its 74 exercises, a check-in every two weeks and ten short guides with their studies, in English and Hindi. [How the numbers are worked out](docs/goals-and-training.md).
-- **Works offline.** Search, typed meals, your own foods, products you used before, goals and trends need no internet. Quick match suggests dishes from a photo on the phone.
+
+**Reach your goal**
+
+- **Goal calculator.** For losing fat, building muscle or both, with protein, carbs and fat you can edit. [How the numbers are worked out](docs/goals-and-training.md).
+- **Workout log.** Ready plans for the gym or at home, and a moving figure with tips for each of the 74 exercises.
+- **Trends and check-ins.** See your week, your weight and your training. Every two weeks the app says whether your goal works.
+- **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies, in English and Hindi.
+
+**Yours alone**
+
+- **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Summaries come in 11 of them, English included, and can be read aloud.
 - **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off. Backup is a file you encrypt with your own passphrase; it holds the pictures you chose for foods, but not the meal photos.
+- **Works offline.** Search, typed meals, nutrition tables, your own foods, products you used before, goals, workouts and trends need no internet. Quick match suggests dishes from a photo on the phone.
 
 CaloLens gives estimates. It is not a medical device and does not replace advice from a professional.
+
+## How a meal becomes numbers
+
+```mermaid
+flowchart LR
+  A["Photo, voice or text"] --> B["AI names the foods"]
+  B --> C["Food database on the phone"]
+  C --> D["Plain code works out the range"]
+  P["Packet: barcode or table"] --> E
+  D --> E["You check it"]
+  E --> F[("Encrypted diary")]
+```
+
+Without an AI provider, typed meals are understood on the phone, and search and packets work as well. *How CaloLens works* in the app explains each step with drawings.
 
 ## Install
 
@@ -27,7 +79,7 @@ Download the APK from [Releases](../../releases). `arm64` suits almost all phone
 
 You use your own key, and the app talks to the provider directly. The provider bills you.
 
-The **Engine** page in Settings gives each job to a provider and a model: reading a photo, understanding words, choosing the right food and amount, writing the summary, turning speech into text and reading aloud. Several providers can work together. The page suggests a setup for the keys you have, and *How CaloLens works* explains each step with drawings.
+The **Engine** page in Settings gives each job to a provider and a model: reading a photo, understanding words, choosing the right food and amount, writing the summary, turning speech into text and reading aloud. Several providers can work together. The page suggests a setup for the keys you have.
 
 | Provider | Photo | Text | Voice | Read aloud |
 | - | - | - | - | - |
@@ -85,4 +137,4 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - Packaged foods: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan a barcode or tap to search, and kept apart from the other data
 - [PP-OCRv6 tiny](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx) by PaddlePaddle for reading nutrition tables: Apache 2.0. Converted for phones and cut to the characters on packets with `tools/text_reader/convert.py`
 - SigLIP 2 by Google for Quick match: Apache 2.0, downloaded only if you ask for it
-- Meal photo in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0
+- Meal photos in the pictures above: [indian-foods-dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset), listed as CC0
