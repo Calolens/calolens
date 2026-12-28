@@ -121,6 +121,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   @override
   void dispose() {
+    // While it works, the end of the work decides about the file.
+    if (!_busy) _forget();
     _pass.dispose();
     _again.dispose();
     _passFocus.dispose();
@@ -170,7 +172,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       problem = l.again(_tried.$2, problem);
     }
     if (leftPage(this)) {
-      if (left == null || !navigator.mounted) return;
+      if (left == null || !navigator.mounted) return _forget();
       if (done != null) return showMessage(navigator.context, left.$1);
       final _Left rest = (
         restoring: _restoring,

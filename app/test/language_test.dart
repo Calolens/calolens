@@ -203,7 +203,7 @@ void main() {
                 db: db,
                 pack: pack,
                 settings: settings,
-                dir: Directory.systemTemp,
+                dir: testFolder(),
               ),
             ),
             secretsProvider.overrideWithValue(MemorySecrets()),

@@ -16,7 +16,6 @@ import 'package:calolens/core/state.dart';
 import 'package:calolens/core/text.dart';
 import 'package:calolens/core/theme.dart';
 import 'package:calolens/features/goals/goal_details.dart';
-import 'package:calolens/features/backup/backup.dart';
 import 'package:calolens/features/food/custom_food_screen.dart';
 import 'package:calolens/features/food/search_screen.dart';
 import 'package:calolens/features/log/draft.dart';
@@ -285,7 +284,7 @@ void main() {
               db: db,
               pack: pack,
               settings: settings,
-              dir: dir ?? Directory.systemTemp,
+              dir: dir ?? testFolder(),
             ),
           ),
           secretsProvider.overrideWithValue(secrets),
@@ -3682,6 +3681,27 @@ void main() {
     final meal = (await finish(t, db.select(db.meals).get())).single;
     expect(File(meal.photoPath!).readAsBytesSync(), photo);
     expect(backupsIn(app.read(appDirProvider)).listSync(), isEmpty);
+    await stop(t);
+  });
+
+  testWidgets('leaving with a chosen backup leaves no copy behind', (t) async {
+    await start(t);
+    final app = ProviderScope.containerOf(t.element(find.byType(CaloLensApp)));
+    final file = (await t.runAsync(() => backupOf(memoryDb())))!;
+    _pickBackup('calolens.zip', file.readAsBytesSync());
+    GoRouter.of(t.element(find.byType(Scaffold).last)).push('/backup');
+    await settle(t);
+    await t.tap(find.text('Restore'));
+    await settle(t);
+    await t.tap(find.text('Choose the file'));
+    await t.pump();
+    await _untilShown(t, 'Restore it');
+    final copies = backupsIn(app.read(appDirProvider));
+    expect(copies.listSync(), hasLength(1));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).pop();
+    await settle(t);
+    await finish(t, Future.delayed(const Duration(milliseconds: 100)));
+    expect(copies.listSync(), isEmpty);
     await stop(t);
   });
 
