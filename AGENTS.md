@@ -10,6 +10,41 @@ These rules are for everyone who changes this repository, people and coding tool
 - When a screen needs something DESIGN.md does not have, add it to DESIGN.md first, in the same change.
 - Look at the result on a small phone (320px wide), with large text and with a screen reader label on every control.
 
+## Ease of use
+
+**Build for an ordinary person who knows nothing about technology,** calories or AI, and who has one hand free.
+
+- **Fewest touches.** Count the taps before and after a change. A common task never gets longer without a strong reason. Fill in what the app can work out, remember the last choice, and offer undo instead of asking "Are you sure?".
+- **Plain words.** No technical terms, model names or error codes on everyday screens. They belong in the Engine and "How CaloLens works" pages. A problem says what to do next.
+- **Smooth.** A control answers within 100ms, and slow work never blocks the page: it runs in the background and shows how far it is. Animations follow DESIGN.md and respect the phone's setting for less motion.
+
+## Touch feedback
+
+**Every new action gets touch feedback where it helps, and only there.** Choose the pattern by what the action means, from the table under "Touch" in [DESIGN.md](DESIGN.md#touch).
+
+- Call `Feel` in `app/lib/core/feel.dart`. Never call `HapticFeedback` or a vibration from a screen.
+- Keep the pitch true: up is higher than down, good news rises, what goes away falls.
+- Scrolling, typing and plain navigation stay silent. Nothing repeats while the app waits.
+- When no pattern fits, add it to DESIGN.md and to `Feel` first, in the same change.
+
+## Documents
+
+**Every change brings its documents along, without being asked.** They are part of the same pull request, not a later one.
+
+| When this changes | Update |
+| - | - |
+| What a user can do, or a limit of the app | `README.md`, and its pictures in `docs/images/` when a shown screen looks different |
+| How something works inside, or where data goes | `docs/system-design.md`, and `docs/threat-model.md` when privacy or security is touched |
+| Goals, training or health advice | `docs/goals-and-training.md` |
+| A model, a prompt or a measured result | `docs/model-checks.md`, with how it was measured |
+| How something looks, feels or behaves | `DESIGN.md` |
+| The version | `docs/releases/<version>.md`, see [docs/releasing.md](docs/releasing.md) |
+| Set-up, folders or checks | `CONTRIBUTING.md` |
+
+Write plainly, state only what was tested, and remove what is no longer true. A change that needs no document says so in its pull request.
+
 ## Code
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks and the code layout.
+
+**CI runs only what a change needs, and never less.** The rules are in `.github/changes.sh`, and [docs/releasing.md](docs/releasing.md#what-runs-when) explains them. When a check starts to read a new file or folder, look at the rules in the same change. Leave a file out only when it cannot affect the check.

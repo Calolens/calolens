@@ -1,20 +1,27 @@
 # Publishes a GitHub Release when main holds a version that has none yet.
-# A pull request that touches these files builds the APKs but publishes nothing.
+# So a fix after a failed release publishes it, and any other change to the app
+# ends after a few seconds. A pull request with a new version, or with changes
+# to the release itself, builds the APKs but publishes nothing.
 name: Release
 on:
   push:
     branches: [main]
     paths:
-      - app/pubspec.yaml
+      - app/**
+      - "!app/test/**"
+      - packages/**
+      - "!packages/*/test/**"
+      - pubspec.yaml
+      - pubspec.lock
       - docs/releases/**
       - .github/workflows/release.yml
-      - .github/actions/**
+      - .github/actions/setup/**
   pull_request:
     paths:
       - app/pubspec.yaml
       - docs/releases/**
       - .github/workflows/release.yml
-      - .github/actions/**
+      - .github/actions/setup/**
   workflow_dispatch:
 
 permissions:
@@ -32,8 +39,11 @@ jobs:
     outputs:
       tag: ${{ steps.read.outputs.tag }}
       publish: ${{ steps.read.outputs.publish }}
+      build: ${{ steps.read.outputs.build }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - id: read
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,13 +54,17 @@ jobs:
           [ -n "$version" ] || { echo "::error::app/pubspec.yaml has no version like 1.2.3+4"; exit 1; }
           [ -s "docs/releases/$version.md" ] || { echo "::error::docs/releases/$version.md is missing"; exit 1; }
           tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq '.[].ref')
-          publish=$MAY_PUBLISH
+          publish=$MAY_PUBLISH build=true
           if grep -qx "refs/tags/v$version" <<< "$tags"; then
             echo "::notice::v$version is already released"
-            publish=false
+            publish=false build=false
+            # A change to the release itself is tried out with the old version.
+            if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+              files=$(git diff --no-renames --name-only HEAD^1 HEAD)
+              if grep -qE '^\.github/(workflows/release\.yml$|actions/setup/)' <<< "$files"; then build=true; fi
+            fi
           fi
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          printf 'tag=v%s\npublish=%s\nbuild=%s\n' "$version" "$publish" "$build" >> "$GITHUB_OUTPUT"
 
   checks:
     needs: version
@@ -59,7 +73,7 @@ jobs:
 
   build:
     needs: version
-    if: needs.version.outputs.publish == 'true' || github.event_name == 'pull_request'
+    if: needs.version.outputs.publish == 'true' || (github.event_name == 'pull_request' && needs.version.outputs.build == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

@@ -4,9 +4,26 @@
 2. Add `docs/releases/<version>.md` with the release notes.
 3. Do the manual checks below, then merge to `main`.
 
-The [release workflow](../.github/workflows/release.yml) does the rest. It runs the tests, builds and signs the arm64 and universal APKs, uploads them to a draft, downloads them again, compares checksums and signer, and publishes. A version that already has a tag is not released again. In the pull request, the same workflow builds the APKs without publishing them.
+The [release workflow](../.github/workflows/release.yml) does the rest. It runs the tests, builds and signs the arm64 and universal APKs, uploads them to a draft, downloads them again, compares checksums and signer, and publishes. A version that already has a tag is not released again. In a pull request with a new version, the same workflow builds the APKs without publishing them.
 
-If a run fails, fix the cause and choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` are marked as pre-releases.
+If a run fails, merge a fix. A change to the app, the packages or the notes starts it again by itself, because `main` then still holds a version without a release. For any other cause, choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` are marked as pre-releases.
+
+## What runs when
+
+`.github/changes.sh` decides from the changed files. A file that it does not know needs everything.
+
+| Changed | Builder and picture checks | App and package tests | Android build |
+| - | - | - | - |
+| The app, its packages, prompts, `pubspec` files, CI itself | yes | yes | yes |
+| Only tests | yes | yes | no |
+| `pictures/` | yes | yes | no |
+| `tools/` | yes | no, except for the text cases that the tests share | no |
+| `docs/`, `README.md` and other texts at the top | no | no | no |
+| `release.yml` | no | no | no, but the release workflow tries itself out |
+
+A release, and a run started by hand, always check everything. The signed APKs are built only for a version that has no release yet, and when the release workflow itself changes. To try the rules: `echo docs/releasing.md | .github/changes.sh -`
+
+On `main` every run ends, even when the next one has started: the next one may be only about documents, and would then test no code.
 
 ## What the builds keep
 
