@@ -291,8 +291,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                     if (all[e.id] case final x?)
                       RowTile(
                         color: Hue.white,
-                        leading: context.wide ? figure(x) : null,
-                        above: context.wide ? null : figure(x),
+                        leading: context.largeText ? null : figure(x),
+                        above: context.largeText ? figure(x) : null,
                         title: x.name,
                         note: l.list([
                           l.setsCount(e.sets),

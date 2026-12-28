@@ -22,7 +22,7 @@ Use the safety bars or ask someone to stand by when the weight is heavy.
 
 # chest_press_machine
 Set the seat so that the handles are level with the middle of your chest.
-Keep your back and head on the pad while you push.
+Keep your back on the pad while you push.
 Come back slowly, until you feel a light stretch in your chest.
 
 # cable_fly
@@ -218,7 +218,7 @@ Straighten your legs without a kick and stop for a second.
 Lower the weight slowly.
 
 # split_squat
-Put one foot on a low bench behind you and the other well in front.
+Put one foot on a low bench behind you and the other well in front. Hold a dumbbell in each hand, or start without weight.
 Go straight down until your front thigh is almost level.
 Push up with your front leg. Then change sides.
 

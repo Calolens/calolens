@@ -39,6 +39,29 @@ V3 _onToes(V3 toes, double angle) {
       V3(math.sin(a), -math.cos(a)) * Bones.sole;
 }
 
+/// There and back along [way], with a stop only at its two ends.
+List<Key> _through(List<Pose> way, {int each = 550}) {
+  final between = way.sublist(1, way.length - 1);
+  return [
+    Key(way.first, move: each),
+    for (final p in between) Key(p, move: each, hold: 0),
+    Key(way.last, move: each),
+    for (final p in between.reversed) Key(p, move: each, hold: 0),
+  ];
+}
+
+/// Places on the bow that a nearly straight arm draws around [root].
+List<V3> _bow(V3 root, V3 from, V3 to, {double arm = 30.2}) {
+  final a = (from - root).unit, b = (to - root).unit;
+  final wide = math.acos(a.dot(b));
+  return [
+    for (var i = 0; i <= 4; i++)
+      root +
+          (a * math.sin(wide * (1 - i / 4)) + b * math.sin(wide * i / 4)) *
+              (arm / math.sin(wide)),
+  ];
+}
+
 const _spine = Bones.pelvis + Bones.chest;
 const _leg = Bones.thigh + Bones.shin - 0.1;
 
@@ -165,7 +188,7 @@ const _press = V3(0.7, -1, 0.7);
 
 Move _benchPress({required bool bar}) => Move(
   [
-    Key(_lying(ReachTo(V3(-20, 57, bar ? 14 : 10), _press))),
+    Key(_lying(ReachTo(V3(-20, bar ? 57.8 : 58.2, bar ? 14 : 10), _press))),
     Key(_lying(ReachTo(V3(-12, 36.5, bar ? 16 : 18), _press))),
   ],
   turn: 42,
@@ -264,12 +287,18 @@ Move _shoulderPressMachine() {
 
 Move _pecDeck() {
   Pose at(V3 hand, V3 pole) => _sitting(ReachTo(hand, pole), lean: -3);
+  const out = V3(-1, -0.3, 0.2), ahead = V3(0, -0.3, 1);
+  final bow = _bow(
+    const V3(-1.5, 57, 9),
+    const V3(7, 52, 37),
+    const V3(26, 51, 4),
+  );
   return Move(
-    [
-      Key(at(const V3(7, 57, 37), const V3(-1, -0.3, 0.2))),
-      Key(at(const V3(26, 57, 4), const V3(0, -0.3, 1))),
-    ],
+    _through([
+      for (final (i, hand) in bow.indexed) at(hand, V3.lerp(out, ahead, i / 4)),
+    ], each: 300),
     turn: 70,
+    flows: true,
     still: 0,
     gear: (b) => [
       rod(const V3(-14, 92), const V3(-14, 1), radius: 1.6),
@@ -322,7 +351,7 @@ Move _cableRow() {
     turnOut: 0,
   );
   return Move(
-    [Key(at(const V3(26.6, 46, 4), 14)), Key(at(const V3(-2.5, 38, 7), -5))],
+    [Key(at(const V3(27.3, 46, 4), 14)), Key(at(const V3(-2.5, 38, 7), -5))],
     turn: -24,
     gear: (b) => [
       ...bench(-24, 14, 16.6),
@@ -349,7 +378,7 @@ Move _legPress() {
     turnOut: 0,
   );
   return Move(
-    [Key(at(44.5)), Key(at(20))],
+    [Key(at(44.5)), Key(at(32))],
     turn: 24,
     gear: (b) {
       final feet = (b.leftFoot.heel + b.rightFoot.heel) * 0.5;
@@ -487,7 +516,8 @@ Move _curl(Gear gear, {double out = 4, double turn = 35, double top = 138}) {
 }
 
 Move _lateralRaise() {
-  Pose at(double out) => _standing(ReachBy(Swing(4, out), Swing(12, out - 3)));
+  Pose at(double out) =>
+      _standing(ReachBy(Swing(4, out), Swing(12, out * 0.82)));
   return Move(
     [Key(at(8)), Key(at(84))],
     turn: 90,
@@ -506,13 +536,23 @@ Move _shrug() {
 }
 
 Move _overheadPress() {
-  const pole = V3(0.7, -1, 0.3);
+  Pose at(V3 hand, V3 pole, {double lean = 0, double nod = 0}) => Pose(
+    hip: _tall,
+    lean: lean,
+    nod: nod,
+    arm: ReachTo(hand, pole),
+    leg: _flat(),
+  );
   return Move(
-    [
-      Key(_standing(const ReachTo(V3(8, 79, 13), pole), lean: -3)),
-      Key(_standing(const ReachTo(V3(1, 110.6, 13), pole))),
-    ],
+    _through([
+      at(const V3(6, 81.6, 12), const V3(0.1, -1, 0.1), nod: -4),
+      // The head makes way for the bar.
+      at(const V3(6.6, 95, 13), const V3(0.6, -1, 0.3), lean: -4, nod: -22),
+      at(const V3(1, 110.6, 13), const V3(0.7, -1, 0.3)),
+    ]),
     turn: 46,
+    still: 2,
+    flows: true,
     gear: (b) => barbell(b.hands, plate: 8.5, inFront: true),
   );
 }
@@ -521,8 +561,8 @@ Move _dumbbellShoulderPress() {
   const pole = V3(0.1, -1, 0.4);
   return Move(
     [
-      Key(_sitting(const ReachTo(V3(1, 64, 23), pole))),
-      Key(_sitting(const ReachTo(V3(-1, 87, 12), pole))),
+      Key(_sitting(const ReachTo(V3(1, 67, 23), pole))),
+      Key(_sitting(const ReachTo(V3(-1, 87.9, 12), pole))),
     ],
     turn: 68,
     still: 0,
@@ -540,12 +580,19 @@ Move _cableFly() {
     leftLeg: const ReachTo(V3(-14, 9, -6), _knee),
     leftFoot: -28,
   );
+  const out = V3(-1, -0.4, 0.3), ahead = V3(0, -0.4, 1);
+  final bow = _bow(
+    const V3(3, 79, 9),
+    const V3(16, 80, 35),
+    const V3(28, 62, 4),
+  );
   return Move(
-    [
-      Key(at(const V3(16, 80, 35), const V3(-1, -0.4, 0.3))),
-      Key(at(const V3(28, 62, 4), const V3(0, -0.4, 1))),
-    ],
+    _through([
+      for (final (i, hand) in bow.indexed) at(hand, V3.lerp(out, ahead, i / 4)),
+    ], each: 300),
     turn: 80,
+    still: 4,
+    flows: true,
     gear: (b) => [
       for (final z in const [-48.0, 48.0]) ...tower(V3(-8, 98, z), z: z),
       cable(const V3(-8, 98, -48), b.leftArm.end),
@@ -564,7 +611,7 @@ Move _facePull() {
   return Move(
     [
       Key(at(const V3(25, 84, 4), const V3(0, -0.7, 1))),
-      Key(at(const V3(8, 88, 17), const V3(-0.2, -0.3, 1))),
+      Key(at(const V3(-2, 90, 17), const V3(-0.2, -0.3, 1))),
     ],
     turn: 56,
     gear: (b) => [
@@ -631,7 +678,7 @@ Move _backpackRow() => Move(
 
 Move _rearDeltFly() {
   Pose at(double out) =>
-      _bent(ReachBy(Swing(4, out), Swing(8, out + 4)), lean: 70);
+      _bent(ReachBy(Swing(4, out), Swing(8, out * 0.82)), lean: 70);
   return Move(
     [Key(at(-6)), Key(at(76))],
     turn: -62,
@@ -651,7 +698,7 @@ Move _oneArmRow() {
     leftFoot: 180,
   );
   return Move(
-    [Key(at(const V3(20, 20.4, 10))), Key(at(const V3(5, 37, 11)))],
+    [Key(at(const V3(20, 19.8, 10))), Key(at(const V3(5, 37, 11)))],
     turn: -18,
     oneSided: true,
     gear: (b) => [
@@ -669,23 +716,27 @@ Move _oneArmRow() {
 
 Move _chestSupportedRow() {
   Pose at(V3 hand) => Pose(
-    hip: const V3(-6, 38),
+    hip: const V3(-6, 42),
     lean: 50,
     nod: -14,
     arm: ReachTo(hand, const V3(-0.6, 0.8, 0.7)),
-    leg: const ReachTo(V3(-29, 8.4, 6), V3(0.6, -1)),
-    foot: -30,
+    leg: const ReachTo(V3(-40.4, 12, 6), V3(0.6, -1)),
+    foot: -42,
+    turnOut: 0,
   );
   const pivot = V3(48, 4);
   return Move(
-    [Key(at(const V3(22, 26, 10))), Key(at(const V3(9, 42, 12)))],
+    [Key(at(const V3(22, 30, 10))), Key(at(const V3(9, 46, 12)))],
     turn: -26,
     gear: (b) {
       final way = (b.hands - pivot).unit;
+      final under = (b.rightFoot.toes - b.rightFoot.heel).cross(V3.right).unit;
+      V3 plate(V3 Function(Foot) of) =>
+          (of(b.rightFoot) + of(b.leftFoot)) * 0.5 + under * 3.6;
       return [
-        rod(const V3(16, 34), const V3(16, 1), radius: 1.4),
-        rod(const V3(-34, 1.6), const V3(50, 1.6), radius: 1.4),
-        board(const V3(-34, 3), const V3(-22, 3), wide: 10),
+        rod(const V3(16, 38), const V3(16, 1), radius: 1.4),
+        rod(const V3(-42, 1.6), const V3(50, 1.6), radius: 1.4),
+        board(plate((f) => f.heel), plate((f) => f.toes), wide: 10),
         board(b.onHip(8.4, 8), b.onHip(8.4, 30), wide: 7, thick: 2.2),
         rod(pivot, b.hands, radius: 1.1),
         disc(pivot + way * 18, pivot + way * 21, 8),
@@ -695,33 +746,68 @@ Move _chestSupportedRow() {
   );
 }
 
-/// A hinge with straight arms, whose hands stay close to the legs.
-Pose _hinge(V3 hip, double lean, double arms, double out) => Pose(
-  hip: hip,
-  lean: lean,
-  nod: -lean * 0.3,
-  arm: _swing(arms, arms, out),
-  leg: _flat(0, 6),
-);
+/// A hinge with straight arms that hold a weight just in front of the legs.
+Pose _hinge(V3 hip, double lean, double out) {
+  Pose at(double arms) => Pose(
+    hip: hip,
+    lean: lean,
+    nod: -lean * 0.3,
+    arm: _swing(arms, arms, out),
+    leg: _flat(0, 6),
+  );
+  var arms = 30.0;
+  while (arms > -30 && fromLegs(Body(at(arms))) > 6) {
+    arms -= 0.5;
+  }
+  return at(arms);
+}
+
+/// How far the hands are from the legs, seen from the side.
+double fromLegs(Body b) {
+  V3 flat(V3 p) => V3(p.x, p.y);
+  final hand = flat(b.hands), l = b.rightLeg;
+  double from(V3 a, V3 c) {
+    final way = c - a;
+    final t = ((hand - a).dot(way) / way.dot(way)).clamp(0.0, 1.0);
+    return (hand - a - way * t).length;
+  }
+
+  return math.min(
+    from(flat(l.root), flat(l.joint)),
+    from(flat(l.joint), flat(l.end)),
+  );
+}
 
 Move _romanian({required bool bar}) {
   final out = bar ? 6.0 : 2.0;
   return Move(
-    [
-      Key(_hinge(_tall, 0, 12, out)),
-      Key(_hinge(const V3(-14, 47.6), 68, -9, out)),
-    ],
+    _through([
+      _hinge(_tall, 0, out),
+      _hinge(const V3(-5, 50.8), 20, out),
+      _hinge(const V3(-10, 49.4), 43, out),
+      _hinge(const V3(-14, 47.6), 68, out),
+    ], each: 400),
     turn: -42,
+    still: 3,
+    flows: true,
     gear: bar
         ? (b) => barbell(b.hands, near: Layer.body)
         : dumbbells((_, _) => V3.right),
   );
 }
 
+/// The knees go back first and make way for the bar. Then the hips come ahead.
 Move _deadlift() => Move(
-  [Key(_hinge(const V3(-16.5, 36), 70, -9, 6)), Key(_hinge(_tall, 0, 12, 6))],
+  _through([
+    _hinge(const V3(-16.5, 35), 70, 6),
+    _hinge(const V3(-15.5, 41.5), 65, 6),
+    _hinge(const V3(-12.5, 46.6), 54, 6),
+    _hinge(const V3(-6, 50.2), 26, 6),
+    _hinge(_tall, 0, 6),
+  ], each: 320),
   turn: -38,
   still: 0,
+  flows: true,
   gear: (b) => barbell(b.hands, plate: 12, near: Layer.body),
 );
 
@@ -809,40 +895,44 @@ Move _splitSquat() {
   );
 }
 
+/// The body stays in the middle of the picture, and the ground goes back below
+/// it, as in walking.
 Move _lunge() {
-  const toes = V3(8.9, Bones.footRadius);
-  const ahead = ReachTo(V3(50, Bones.ankle, 5), _knee);
-  const step = ReachTo(V3(26, 13, 5), _knee);
-  // One foot steps ahead, the other stays and comes up on its toes.
-  Pose at(V3 hip, ReachTo front, double tip, double lean, bool right) {
-    final back = ReachTo(
-      _onToes(toes, tip) + V3.right * 5,
-      tip < -40 ? const V3(0.4, -1) : _knee,
-    );
-    final (near, far) = right ? (front, back) : (back, front);
+  // Down on the front foot, with the other on its toes behind.
+  const front = ReachTo(V3(20, Bones.ankle, 5), _knee);
+  final behind = ReachTo(
+    _onToes(const V3(-21, Bones.footRadius), -62) + V3.right * 5,
+    const V3(0.4, -1),
+  );
+  // On one leg, while the other passes on its way to the next step.
+  const stands = ReachTo(V3(0, Bones.ankle, 5), _knee);
+  const passes = ReachTo(V3(2, 19, 5), _knee);
+  Pose at(
+    double hip,
+    (ReachTo, double) one,
+    (ReachTo, double) other,
+    bool right,
+  ) {
+    final (near, far) = right ? (one, other) : (other, one);
     return Pose(
-      hip: hip,
-      lean: lean,
-      arm: _swing(lean, lean + 8, 4),
-      leg: near,
-      leftLeg: ReachTo(far.end.mirrored, far.joint.mirrored),
-      foot: right ? 0 : tip,
-      leftFoot: right ? tip : 0,
+      hip: V3(0, hip),
+      lean: 4,
+      arm: _swing(4, 10, 4),
+      leg: near.$1,
+      leftLeg: ReachTo(far.$1.end.mirrored, far.$1.joint.mirrored),
+      foot: near.$2,
+      leftFoot: far.$2,
       turnOut: 0,
     );
   }
 
-  const stand = ReachTo(V3(0, Bones.ankle, 5), _knee);
   return Move(
     [
       for (final right in const [true, false]) ...[
-        Key(at(const V3(1, 51.4), stand, 0, 0, right), move: 650, hold: 150),
-        Key(at(const V3(14, 47), step, -26, 4, right), move: 550, hold: 0),
-        Key(at(const V3(30, 29), ahead, -62, 5, right), move: 650, hold: 200),
-        Key(at(const V3(14, 47), step, -26, 4, right), move: 550, hold: 0),
+        Key(at(51, (passes, -16), (stands, 0), right), move: 800, hold: 0),
+        Key(at(29, (front, 0), (behind, -62), right), move: 800, hold: 200),
       ],
     ],
-    still: 2,
     turn: 20,
     flows: true,
   );
@@ -1033,7 +1123,7 @@ Move _hangingLegRaise() {
   const hand = V3(0, _bar, 12);
   Pose at(double legs, double lean) => _hanging(
     hand,
-    30.4,
+    30.7,
     lean: lean,
     x: -lean * 0.5,
     thigh: legs,
@@ -1086,6 +1176,7 @@ Move _chairDip() {
       for (final x in const [-9.0, -27.0])
         for (final z in const [-12.0, 12.0])
           rod(V3(x, 25, z), V3(x, 1, z), radius: 1.1),
+      box(const V3(-34, 1, -22), const V3(-30.5, 88, 22)),
       box(const V3(-28.5, 28, -13), const V3(-27, 58, 13)),
       board(const V3(-28, 26), const V3(-8, 26), wide: 13),
     ],
@@ -1196,6 +1287,14 @@ Move _hipThrust() {
     gear: (b) => [
       box(const V3(-37, 1, -20), const V3(-16.5, 20, 14), stuff: Stuff.soft),
       ...barbell(b.onHip(8, 2), inFront: true),
+      // A thick pad around the bar.
+      disc(
+        b.onHip(8, 2) - V3.right * 9,
+        b.onHip(8, 2) + V3.right * 9,
+        3,
+        layer: Layer.front,
+        stuff: Stuff.soft,
+      ),
     ],
   );
 }
@@ -1217,10 +1316,10 @@ Move _deadBug() {
     hip: const V3(2, 6.6),
     lean: -90,
     // An arm and the leg of the other side reach away together.
-    arm: right ? _swing(262, 266, 4) : _swing(180, 180),
-    leftArm: left ? _swing(262, 266, -4) : _swing(180, 180),
-    leg: left ? _swing(103, 99) : _swing(174, 92),
-    leftLeg: right ? _swing(103, 99) : _swing(174, 92),
+    arm: right ? _swing(267, 268, 4) : _swing(180, 180),
+    leftArm: left ? _swing(267, 268, -4) : _swing(180, 180),
+    leg: left ? _swing(97, 94) : _swing(174, 92),
+    leftLeg: right ? _swing(97, 94) : _swing(174, 92),
     foot: 96,
     leftFoot: 96,
     turnOut: 0,
@@ -1245,7 +1344,7 @@ Move _superman() {
     turnOut: 0,
   );
   return Move(
-    [Key(at(0)), Key(at(17), hold: 700)],
+    [Key(at(0)), Key(at(11), hold: 700)],
     turn: 24,
     back: BackPart.low,
   );
@@ -1324,14 +1423,14 @@ Move _run() {
     foot: near.$2 * 0.8,
     leftFoot: far.$2 * 0.8,
   );
-  const push = (-24.0, -44.0), drive = (56.0, -34.0);
+  const push = (-20.0, -38.0), drive = (38.0, -42.0);
   const land = (20.0, -12.0), fold = (2.0, -102.0);
   Key key(Pose p) => Key(p, move: 210, hold: 0);
   return Move(
     [
-      key(at(55, push, drive, 50)),
+      key(at(54, push, drive, 50)),
       key(at(51.8, fold, land, 0)),
-      key(at(55, drive, push, -50)),
+      key(at(54, drive, push, -50)),
       key(at(51.8, land, fold, 0)),
     ],
     still: 0,
@@ -1350,8 +1449,8 @@ Move _cycle() {
   ReachTo leg(double turn, double z) =>
       ReachTo(pedal(turn) + V3(-4, 5.4, z), _knee);
   Pose at(double turn) => Pose(
-    hip: const V3(-7, 55),
-    lean: 38,
+    hip: const V3(-7, 59),
+    lean: 42,
     nod: -24,
     arm: const ReachTo(V3(34, 64, 9), V3(-0.2, -1, 0.4)),
     leg: leg(turn, 5),
@@ -1374,13 +1473,13 @@ Move _cycle() {
       ],
       rod(crank, crank + (pedal(b.phase + 0.5) - crank) + const V3(0, 0, -5)),
       rod(const V3(-24, 17), crank),
-      rod(const V3(-24, 17), const V3(-7, 41)),
-      rod(crank, const V3(-8, 46)),
-      rod(const V3(-6, 40), const V3(33, 50)),
+      rod(const V3(-24, 17), const V3(-7, 45)),
+      rod(crank, const V3(-8, 50)),
+      rod(const V3(-6, 44), const V3(33, 50)),
       rod(crank, const V3(33, 47)),
       rod(const V3(50, 17), const V3(32, 60)),
       rod(const V3(33, 61, -10), const V3(33, 61, 10)),
-      board(const V3(-13, 46.6), const V3(0, 46.6), wide: 3),
+      board(const V3(-13, 50.6), const V3(0, 50.6), wide: 3),
       disc(crank - V3.right, crank + V3.right, 4.4, stuff: Stuff.soft),
       rod(crank + const V3(0, 0, 3), pedal(b.phase) + const V3(0, 0, 3)),
       rod(
@@ -1438,7 +1537,7 @@ Move _swim() {
 Move _skip() {
   Pose at(double turn) {
     // In the air while the rope is below.
-    final high = math.max(0.0, math.cos(turn * 2 * math.pi)) * 6;
+    final high = math.max(0.0, math.cos(turn * 2 * math.pi)) * 4;
     final tip = -10 - high * 5;
     return Pose(
       hip: V3(0, 50 + high),
@@ -1468,7 +1567,7 @@ Move _skip() {
         for (var i = 0; i <= 24; i++)
           V3.lerp(b.leftArm.end, b.rightArm.end, i / 24) +
               V3.right * (math.sin(i / 12 * math.pi) * -7) +
-              way * (math.sin(i / 24 * math.pi) * (round < 0 ? 57 : 50)),
+              way * (math.sin(i / 24 * math.pi) * 58),
       ];
       return [
         Shape(
@@ -1678,7 +1777,7 @@ final Map<String, Move> _moves = {
     _onBack,
     lean: 36,
     turn: 48,
-    deep: const V3(-16, 27.5),
+    deep: const V3(-10, 27.5),
     stand: 2,
     gear: (b) => barbell(b.onChest(-5.5, 0.5), near: Layer.body),
   ),

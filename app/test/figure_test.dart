@@ -110,6 +110,7 @@ void main() {
     const moving = {
       'walk',
       'run',
+      'lunge',
       'cycle',
       'swim',
       'surya_namaskar',
@@ -186,6 +187,20 @@ void main() {
         if (seen < 7) wrong.add('${e.id} $seen');
       }
     });
+    expect(wrong, isEmpty);
+  });
+
+  test('a weight that is lifted from the hips stays close to the legs', () {
+    final wrong = [
+      for (final id in [
+        'deadlift',
+        'romanian_deadlift',
+        'db_romanian_deadlift',
+      ])
+        for (var i = 0; i <= _steps; i++)
+          if (fromLegs(Body(moveOf(id)!.at(i / _steps))) case final far)
+            if (far < 4 || far > 8) '$id ${far.toStringAsFixed(1)} at $i',
+    ];
     expect(wrong, isEmpty);
   });
 

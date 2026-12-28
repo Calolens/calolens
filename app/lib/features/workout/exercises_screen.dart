@@ -132,8 +132,8 @@ class _ExercisesScreenState extends ConsumerState<ExercisesScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.x7),
             child: RowTile(
-              leading: context.wide ? figure(e) : null,
-              above: context.wide ? null : figure(e),
+              leading: context.largeText ? null : figure(e),
+              above: context.largeText ? figure(e) : null,
               title: e.name,
               note: l.muscles(e),
               trailing: const PlusMark(Mark.plus),

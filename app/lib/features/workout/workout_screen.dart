@@ -299,13 +299,16 @@ class _ExerciseCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              if (context.wide) ...[figure, const SizedBox(width: Gap.x11)],
+              if (!context.largeText) ...[
+                figure,
+                const SizedBox(width: Gap.x11),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: Gap.x4,
                   children: [
-                    if (!context.wide) figure,
+                    if (context.largeText) figure,
                     Semantics(
                       header: true,
                       child: Text(
