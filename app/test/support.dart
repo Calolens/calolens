@@ -1,14 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/features/backup/backup.dart';
 import 'package:dio/dio.dart';
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart' hide isNotNull, isNull;
 
 class MemorySecrets implements SecretStore {
   final values = <String, String>{};
@@ -28,7 +27,71 @@ AppDatabase memoryDb() {
 
 /// Made-up numbers. See tools/food_db_builder/fixture.py.
 PackDatabase fixturePack() =>
-    PackDatabase.open(File('test/fixtures/food_fixture.sqlite'));
+    testPack(File('test/fixtures/food_fixture.sqlite'));
+
+/// A food table whose open questions [settle] knows. It answers from another
+/// thread, like in the app, and on a busy computer that takes longer.
+PackDatabase testPack(File file) => PackDatabase(
+  NativeDatabase.createInBackground(
+    file,
+    enableMigrations: false,
+    setup: (raw) => raw.execute('PRAGMA query_only = ON'),
+  ).interceptWith(_pack = _Asked()),
+);
+
+var _pack = _Asked();
+
+class _Asked extends QueryInterceptor {
+  int open = 0;
+
+  Future<T> _count<T>(Future<T> Function() ask) async {
+    open++;
+    try {
+      return await ask();
+    } finally {
+      open--;
+    }
+  }
+
+  @override
+  Future<bool> ensureOpen(QueryExecutor executor, QueryExecutorUser user) =>
+      _count(() => executor.ensureOpen(user));
+
+  @override
+  Future<List<Map<String, Object?>>> runSelect(
+    QueryExecutor executor,
+    String statement,
+    List<Object?> args,
+  ) => _count(() => executor.runSelect(statement, args));
+}
+
+/// Pumps frames until nothing moves and the food table has answered. It gives
+/// up after a while, so an endless spinner fails a test instead of hanging it.
+Future<void> settle(WidgetTester t, {int quietFor = 4}) async {
+  var frames = 0, waits = 0, quiet = 0;
+  while (quiet < quietFor && frames < 150 && waits < 3000) {
+    final asked = _pack.open > 0;
+    asked ? waits++ : frames++;
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 5)),
+    );
+    await t.pump(const Duration(milliseconds: 100));
+    quiet = asked || _pack.open > 0 || t.binding.hasScheduledFrame
+        ? 0
+        : quiet + 1;
+  }
+}
+
+/// Waits for database work started inside the test's fake clock.
+Future<T> finish<T>(WidgetTester t, Future<T> work) async {
+  var done = false;
+  work.whenComplete(() => done = true).ignore();
+  for (var i = 0; i < 100 && !done; i++) {
+    await settle(t);
+  }
+  expect(done, isTrue, reason: 'The database did not answer.');
+  return work;
+}
 
 /// Pretends to be an AI provider. Replies are given per path, in order. A
 /// number replies with that status and an error.

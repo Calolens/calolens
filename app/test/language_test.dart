@@ -34,28 +34,6 @@ Set<String> _filled(Map<String, Object?> english, String key, Object? text) => {
     if (RegExp('\\{$name[,}]').hasMatch('$text')) '$name',
 };
 
-/// Lets database threads finish.
-Future<void> settle(WidgetTester t) async {
-  for (var i = 0, quiet = 0; i < 150 && quiet < 4; i++) {
-    await t.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 5)),
-    );
-    await t.pump(const Duration(milliseconds: 100));
-    quiet = t.binding.hasScheduledFrame ? 0 : quiet + 1;
-  }
-}
-
-/// Waits for database work started inside the test's fake clock.
-Future<T> finish<T>(WidgetTester t, Future<T> work) async {
-  var done = false;
-  work.whenComplete(() => done = true).ignore();
-  for (var i = 0; i < 100 && !done; i++) {
-    await settle(t);
-  }
-  expect(done, isTrue, reason: 'The database did not answer.');
-  return work;
-}
-
 void main() {
   group('the language files', () {
     final all = _texts('en');
@@ -85,7 +63,7 @@ void main() {
     }
 
     test('name each of our dishes', () async {
-      final pack = PackDatabase.open(File('assets/food/core.sqlite'));
+      final pack = testPack(File('assets/food/core.sqlite'));
       addTearDown(pack.close);
       final dishes = await pack
           .customSelect("select id, name from foods where id like 'recipe:%'")
