@@ -3,6 +3,7 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:ai_core/ai_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_zxing/scanner.dart' as zxing;
@@ -22,7 +23,6 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/finder.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
@@ -33,6 +33,8 @@ import '../log/ai_failure.dart';
 import '../log/draft.dart';
 import 'label_reader.dart';
 import 'label_text.dart';
+import 'scan_mark.dart';
+import 'table_sight.dart';
 import 'text_finder.dart';
 
 const _formats = {
@@ -125,6 +127,15 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   /// The last pictures with a table, and how many since had none.
   final _looks = <LabelLook>[];
   int _empty = 0;
+
+  /// Where the table is on the video, and how much of it was read. The last
+  /// whole look at it stays below the next one.
+  final _progress = ValueNotifier<TableProgress?>(null);
+  TableSight? _lastSight;
+
+  /// How many pictures in a row showed no table, and how many one without
+  /// numbers that could be read.
+  int _gone = 0, _blurred = 0;
   Timer? _next;
   bool _looking = false;
 
@@ -168,6 +179,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   @override
   void dispose() {
     _next?.cancel();
+    _progress.dispose();
     _scanner.removeListener(_cameraChanged);
     _code.dispose();
     _field.dispose();
@@ -194,9 +206,19 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     _looking = true;
     final round = _round;
     LabelLook? look;
+    var saw = false;
     try {
       final seen = await _camera.look(_scanner);
-      if (seen != null) look = await _reader.readLabel(seen);
+      if (seen != null) {
+        look = await _reader.readLabel(
+          seen,
+          onSeen: (s) {
+            if (!mounted || round != _round || !_wantsTable) return;
+            saw = true;
+            _show(s);
+          },
+        );
+      }
       _failed = 0;
     } on Object {
       _failed++;
@@ -208,8 +230,27 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       _failed = 0;
       _tell(_Trouble.unclear);
     }
-    if (look != null && round == _round && _wantsTable) await _weigh(look);
+    if (look != null && round == _round && _wantsTable) {
+      _gone = saw ? 0 : _gone + 1;
+      await _weigh(look);
+    }
     if (mounted) _lookSoon();
+  }
+
+  void _show(TableSight sight) {
+    final first = _progress.value == null;
+    _progress.value = TableProgress(
+      sight,
+      before: _lastSight,
+      looks: _lastSight == null ? 0 : _looks.length,
+    );
+    // The tag says so too.
+    if (first) setState(() {});
+  }
+
+  void _hideTable() {
+    _lastSight = null;
+    _progress.value = null;
   }
 
   /// Decides whether what was seen so far is enough.
@@ -217,12 +258,22 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     // One number alone can be anything on a packet.
     if (look.reading.values.length < 2) {
       _empty++;
-      if (_empty > 1 && _looks.isNotEmpty) setState(_looks.clear);
+      setState(() {
+        if (_empty > 1) {
+          _looks.clear();
+          _lastSight = null;
+        }
+        // One bad picture does not send the border away.
+        if (_gone > 1) _hideTable();
+      });
+      _blurred = _gone == 0 ? _blurred + 1 : 0;
+      if (_blurred >= _most) _tell(_Trouble.unclear);
       return;
     }
     setState(() {
-      _empty = 0;
+      _empty = _blurred = 0;
       _looks.add(look);
+      _lastSight = _progress.value?.now;
     });
     final all = _together();
     final enough =
@@ -233,7 +284,10 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     if (_looks.length < _most) return;
     if (all.isTable) return _tableRead(all);
     Feel.stop();
-    setState(() => _trouble = _Trouble.unclear);
+    setState(() {
+      _trouble = _Trouble.unclear;
+      _hideTable();
+    });
     showTop(context);
   }
 
@@ -248,7 +302,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   void _forgetTable() {
     _round++;
     _looks.clear();
-    _empty = 0;
+    _hideTable();
+    _empty = _gone = _blurred = 0;
     _trouble = null;
     _askError = null;
     _askTries = 0;
@@ -294,6 +349,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final code = _seen;
     setState(() => _ready = seed.label == null ? null : seed);
     final f = await context.push<Food>('/food/new', extra: seed);
+    if (mounted) _hideTable();
     if (f != null) await _saved(f, code);
   }
 
@@ -500,6 +556,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     setState(() {
       _work = null;
       _trouble = trouble;
+      _hideTable();
     });
     showTop(context);
   }
@@ -605,10 +662,11 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                         borderRadius: Radii.card,
                         border: Border.fromBorderSide(hairline),
                       ),
-                      child: _Camera(
+                      child: ScanVideo(
                         controller: _scanner,
                         onDetect: _detected,
                         doing: _doing(ai),
+                        progress: _progress,
                       ),
                     ),
                   ),
@@ -660,7 +718,10 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       _Work.lookingUp => l.lookingUp,
       _Work.photo => l.scanReadingPhoto,
       _Work.asking => l.scanAsking(ai?.name ?? ''),
-      null when _looks.isNotEmpty && _trouble == null && _ready == null =>
+      null
+          when (_looks.isNotEmpty || _progress.value != null) &&
+              _trouble == null &&
+              _ready == null =>
         l.scanReading,
       null when _tableWanted || _problem != null => l.scanPointTable,
       null => l.scanPoint,
@@ -934,16 +995,19 @@ Uint8List _jpegOf(Pixels photo) {
 }
 
 /// The live camera, with a tag that says what it is doing.
-class _Camera extends StatelessWidget {
-  const _Camera({
+class ScanVideo extends StatelessWidget {
+  const ScanVideo({
     required this.controller,
     required this.onDetect,
     required this.doing,
+    required this.progress,
+    super.key,
   });
 
   final zxing.ScannerController controller;
   final void Function(zxing.BarcodeCapture) onDetect;
   final String doing;
+  final ValueListenable<TableProgress?> progress;
 
   @override
   Widget build(BuildContext context) {
@@ -954,8 +1018,10 @@ class _Camera extends StatelessWidget {
       theme: const zxing.ScannerTheme(blur: false, scrimBlur: false),
       onDetect: onDetect,
       overlayBuilder: (_, layout) => IgnorePointer(
-        child: CustomPaint(
-          painter: _WindowPainter(layout.barcodes.firstOrNull?.corners),
+        child: ScanMark(
+          progress: progress,
+          video: layout.previewRect,
+          code: layout.barcodes.firstOrNull?.corners,
         ),
       ),
       placeholderBuilder: (_) => Center(child: _Says(l.cameraStarting)),
@@ -993,38 +1059,6 @@ class _Camera extends StatelessWidget {
             ),
     );
   }
-}
-
-/// Corners around all that is read, and a yellow sticker over a barcode.
-class _WindowPainter extends CustomPainter {
-  _WindowPainter(this.code);
-
-  final List<Offset>? code;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (code != null) {
-      final shape = Path()..addPolygon(code!, true);
-      canvas
-        ..drawPath(shape, Paint()..color = Hue.yellow.withValues(alpha: 0.6))
-        ..drawPath(
-          shape,
-          Paint()
-            ..color = Hue.carbon
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1,
-        );
-    }
-    paintFinder(
-      canvas,
-      (Offset.zero & size).deflate(Gap.x13),
-      arm: Gap.x31,
-      onVideo: true,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_WindowPainter old) => code != old.code;
 }
 
 class _Says extends StatelessWidget {

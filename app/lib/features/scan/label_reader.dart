@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
 
+import 'table_sight.dart';
 import 'text_finder.dart';
 import 'text_reader.dart';
 
@@ -27,21 +28,30 @@ class LabelReader {
   Future<void>? _starting;
   final _answers = ReceivePort();
   final _waiting = <int, Completer<Object?>>{};
+  final _listeners = <int, void Function(TableSight)>{};
   var _last = 0;
   var _closed = false;
 
-  Future<LabelLook> readLabel(Pixels photo) async =>
-      await _ask(photo, table: true) as LabelLook;
+  /// [onSeen] hears where the table is, each time another row was read.
+  Future<LabelLook> readLabel(
+    Pixels photo, {
+    void Function(TableSight)? onSeen,
+  }) async => await _ask(photo, table: true, onSeen: onSeen) as LabelLook;
 
   /// All text on a picture, such as the front of a packet.
   Future<List<PrintedText>> readText(Pixels photo) async =>
       await _ask(photo, table: false) as List<PrintedText>;
 
-  Future<Object?> _ask(Pixels photo, {required bool table}) async {
+  Future<Object?> _ask(
+    Pixels photo, {
+    required bool table,
+    void Function(TableSight)? onSeen,
+  }) async {
     await (_starting ??= _start());
     if (_closed) throw StateError('The reader is closed.');
     final id = ++_last;
     final done = _waiting[id] = Completer<Object?>();
+    if (onSeen != null) _listeners[id] = onSeen;
     _to!.send((
       id,
       TransferableTypedData.fromList([photo.rgba]),
@@ -49,14 +59,15 @@ class LabelReader {
       photo.height,
       table,
     ));
-    return done.future;
+    return done.future.whenComplete(() => _listeners.remove(id));
   }
 
   Future<void> _start() async {
     const folder = 'assets/text_reader';
-    final (finder, reader, letters) = await (
+    final (finder, reader, short, letters) = await (
       rootBundle.load('$folder/finder.tflite'),
       rootBundle.load('$folder/reader.tflite'),
+      rootBundle.load('$folder/reader_short.tflite'),
       rootBundle.loadString('$folder/letters.txt'),
     ).wait;
     final ready = Completer<SendPort>();
@@ -64,6 +75,8 @@ class LabelReader {
       switch (m) {
         case final SendPort port:
           ready.complete(port);
+        case (final int id, final TableSight sight):
+          _listeners[id]?.call(sight);
         case (final int id, final Object? answer):
           _waiting.remove(id)?.complete(answer);
         case (final int id, final String problem, _):
@@ -78,6 +91,7 @@ class LabelReader {
       _answers.sendPort,
       finder.buffer.asUint8List(finder.offsetInBytes, finder.lengthInBytes),
       reader.buffer.asUint8List(reader.offsetInBytes, reader.lengthInBytes),
+      short.buffer.asUint8List(short.offsetInBytes, short.lengthInBytes),
       letters,
     ), onError: _answers.sendPort);
     _to = await ready.future;
@@ -108,9 +122,9 @@ class LabelReader {
   bool get isOpen => _isolate != null;
 }
 
-void _work((SendPort, Uint8List, Uint8List, String) start) {
-  final (to, finder, reader, letters) = start;
-  final engine = TextEngine(finder, reader, letters);
+void _work((SendPort, Uint8List, Uint8List, Uint8List, String) start) {
+  final (to, finder, reader, short, letters) = start;
+  final engine = TextEngine(finder, reader, short, letters);
   final questions = ReceivePort();
   to.send(questions.sendPort);
   questions.listen((m) {
@@ -122,7 +136,12 @@ void _work((SendPort, Uint8List, Uint8List, String) start) {
     final (id, data, width, height, table) = m;
     try {
       final photo = Pixels(data.materialize().asUint8List(), width, height);
-      to.send((id, table ? engine.readTable(photo) : engine.read(photo)));
+      to.send((
+        id,
+        table
+            ? engine.readTable(photo, onSeen: (s) => to.send((id, s)))
+            : engine.read(photo),
+      ));
     } on Object catch (e) {
       to.send((id, '$e', null));
     }
