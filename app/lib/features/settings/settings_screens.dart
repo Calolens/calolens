@@ -214,6 +214,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
               link(AppIcons.lock, l.backupTitle, '/backup', l.backupNote),
               link(AppIcons.book, l.sourcesTitle, '/sources'),
+              link(AppIcons.repeat, l.startAgain, '/again', l.startAgainNote),
             ]),
             const SizedBox(height: Gap.x42),
             Text(l.notMedical, style: context.text.bodySmall),

@@ -12,24 +12,24 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 
+/// Puts the app in another language, or in that of the phone when [to] is null.
+/// The summary follows where it can, and stays as it is where it cannot.
+Future<void> chooseLanguage(WidgetRef ref, AppLanguage? to) async {
+  Feel.select();
+  final now = ref.read(summaryLanguageProvider);
+  await ref
+      .read(settingsProvider.notifier)
+      .change((s) => s.inLanguage(to?.code, summaries: null));
+  if (ref.read(appLanguageProvider).summaries == null) {
+    await ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(language: now));
+  }
+}
+
 /// Every language of the app. One tap changes it at once, also on this page.
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
-
-  /// [to] is null to follow the phone. The summary follows where it can, and
-  /// stays as it is where it cannot.
-  Future<void> _choose(WidgetRef ref, AppLanguage? to) async {
-    Feel.select();
-    final now = ref.read(summaryLanguageProvider);
-    await ref
-        .read(settingsProvider.notifier)
-        .change((s) => s.inLanguage(to?.code, summaries: null));
-    if (ref.read(appLanguageProvider).summaries == null) {
-      await ref
-          .read(settingsProvider.notifier)
-          .change((s) => s.copyWith(language: now));
-    }
-  }
 
   Future<void> _report(BuildContext context, AppLanguage language) async {
     final page = Uri.https('github.com', '/Calolens/calolens/issues/new', {
@@ -63,7 +63,7 @@ class LanguageScreen extends ConsumerWidget {
             if (chosen == null) ...[now.name, ?stays],
           ].join('\n'),
           on: chosen == null,
-          onTap: () => _choose(ref, null),
+          onTap: () => chooseLanguage(ref, null),
         ),
         for (final a in appLanguages)
           _Choice(
@@ -74,7 +74,7 @@ class LanguageScreen extends ConsumerWidget {
               if (a.code == chosen) ?stays,
             ].join('\n'),
             on: a.code == chosen,
-            onTap: () => _choose(ref, a),
+            onTap: () => chooseLanguage(ref, a),
           ),
         const SizedBox(height: Gap.x26),
         RowTile(

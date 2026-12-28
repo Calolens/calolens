@@ -30,6 +30,7 @@ enum Extra {
 class AppSettings {
   const AppSettings({
     this.onboarded = false,
+    this.startPage = '',
     this.engine = const {},
     this.hideNumbers = false,
     this.keepPhotos = true,
@@ -52,6 +53,7 @@ class AppSettings {
     bool flag(String k, bool d) => m[k] == null ? d : m[k] == '1';
     return AppSettings(
       onboarded: flag('onboarded', false),
+      startPage: m['start_page'] ?? '',
       engine: decodeEngine(m['engine'] ?? '{}'),
       hideNumbers: flag('hide_numbers', false),
       keepPhotos: flag('save_photos', true),
@@ -83,6 +85,10 @@ class AppSettings {
   static String? _said(String? v) => v == null || v.isEmpty ? null : v;
 
   final bool onboarded;
+
+  /// The page of the onboarding that is open, to go on there after the app was
+  /// closed.
+  final String startPage;
 
   /// Who does what. Empty to stay offline.
   final Engine engine;
@@ -123,6 +129,7 @@ class AppSettings {
 
   Map<String, String> toMap() => {
     'onboarded': onboarded ? '1' : '0',
+    'start_page': startPage,
     'engine': encodeEngine(engine),
     'hide_numbers': hideNumbers ? '1' : '0',
     'save_photos': keepPhotos ? '1' : '0',
@@ -143,6 +150,7 @@ class AppSettings {
 
   AppSettings copyWith({
     bool? onboarded,
+    String? startPage,
     Engine? engine,
     bool? hideNumbers,
     bool? keepPhotos,
@@ -160,6 +168,7 @@ class AppSettings {
     Set<String>? cuisines,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
+    startPage: startPage ?? this.startPage,
     engine: engine ?? this.engine,
     hideNumbers: hideNumbers ?? this.hideNumbers,
     keepPhotos: keepPhotos ?? this.keepPhotos,

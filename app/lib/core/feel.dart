@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -123,6 +125,49 @@ abstract final class Feel {
 
   /// The lens of the opening opens.
   static void open() => _play([(Note.rise, 0.35, 0)], null);
+
+  static final _sinceNotch = Stopwatch()..start();
+
+  /// One line of a ruler passed. [value] is the place on it, from 0 to 1. A
+  /// fast pull leaves some out.
+  static void notch(double value) {
+    if (_sinceNotch.elapsedMilliseconds < 40) return;
+    _sinceNotch.reset();
+    final v = value.clamp(0.0, 1.0);
+    _play([
+      (v < 0.5 ? Note.low : Note.tick, 0.25 + 0.35 * v, 0),
+    ], HapticFeedback.selectionClick);
+  }
+
+  /// A dot of the onboarding lands after a fall of [height], from 0 to 1.
+  static void plop(double height) {
+    final v = height.clamp(0.0, 1.0);
+    _play([
+      (
+        v > 0.66
+            ? Note.thud
+            : v > 0.33
+            ? Note.low
+            : Note.tick,
+        0.25 + 0.3 * v,
+        0,
+      ),
+    ], null);
+  }
+
+  /// The food number [n] lands on the first plate.
+  static void pile(int n) => _play([
+    (Note.click, min(1, 0.4 + 0.12 * n), 0),
+  ], HapticFeedback.lightImpact);
+
+  /// The goal appears.
+  static void arrive() => _play([
+    (Note.low, 0.4, 0),
+    (Note.click, 0.5, 90),
+    (Note.tick, 0.8, 90),
+    (Note.rise, 0.5, 40),
+    (Note.click, 1, 0),
+  ], HapticFeedback.successNotification);
 
   /// Each note with its strength from 0 to 1 and the pause before it in
   /// milliseconds. Without [orElse] other phones feel nothing.

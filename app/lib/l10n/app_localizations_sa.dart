@@ -1058,9 +1058,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get legalese => 'AGPL-3.0 इति अनुज्ञापत्रस्य अधीनः मुक्ततन्त्रांशः।';
 
   @override
-  String get welcomeTitle => 'वदतु।\nचित्रं गृह्णातु।';
-
-  @override
   String get welcomeBody =>
       'भारतीयानाम् अन्येषां च भोजनानां कैलरीमानम्, अस्यां दूरवाण्यां कूटलेखनेन सुरक्षितम्। लेखा नास्ति, CaloLens-सर्वरः अपि नास्ति।';
 
@@ -1286,31 +1283,6 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get startDiary => 'मम दैनन्दिनीम् आरभताम्';
-
-  @override
-  String get connectSarvam => 'चित्राणां भाषणस्य च कृते AI';
-
-  @override
-  String get connectSarvamNote => 'ऐच्छिकम्, Sarvam AI-कुञ्चिकया सह';
-
-  @override
-  String get previewLabel =>
-      'दैनन्दिन्याः पूर्वदर्शनम्: अद्य 615 kcal खादितम्, प्रातराशेन मध्याह्नभोजनेन च। परितः चिह्नेषु लिखितम् अस्ति: 2 इडली, दाल ओदनं च, अधिकं 118 kcal।';
-
-  @override
-  String get previewBreakfast => 'इडली, साम्बारः';
-
-  @override
-  String get previewLunch => 'दाल-तडका, ओदनम्';
-
-  @override
-  String get previewSay => '2 इडली';
-
-  @override
-  String get previewSnap => 'दाल ओदनं च';
-
-  @override
-  String get previewAdd => '+118 kcal';
 
   @override
   String get quickMatchOffer => 'चित्रात् व्यञ्जनानि, अन्तर्जालं विना';
@@ -3505,9 +3477,6 @@ class AppLocalizationsSa extends AppLocalizations {
   }
 
   @override
-  String get planStop => 'अनुसरणं स्थगयतु';
-
-  @override
   String get planStopped => 'अधुना कापि योजना न अनुस्रियते';
 
   @override
@@ -3741,11 +3710,6 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get workoutGone => 'एषः व्यायामः इतः परं नास्ति।';
-
-  @override
-  String aDay(String day, String note) {
-    return '$day, $note';
-  }
 
   @override
   String get trainingTitle => 'व्यायामः';
@@ -4574,4 +4538,199 @@ class AppLocalizationsSa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startSkip => 'त्यजतु';
+
+  @override
+  String get startNext => 'अग्रे';
+
+  @override
+  String get startNotNow => 'अधुना न';
+
+  @override
+  String get startLater => 'पश्चात्';
+
+  @override
+  String startPageOf(int n, int all) {
+    return '$all पृष्ठेषु $n';
+  }
+
+  @override
+  String get startSkipped =>
+      'भवतः उत्तराणि रक्षितानि। विन्यासेषु कदापि अग्रे गन्तुं शक्यते।';
+
+  @override
+  String get typeNumber => 'लेखितुं स्पृशतु';
+
+  @override
+  String get startHello => 'नमस्ते।';
+
+  @override
+  String get startHelloNote =>
+      'वयं त्रयः बिन्दवः, अस्माकं केचन प्रश्नाः सन्ति। प्रत्येकम् उत्तरं पश्चात् परिवर्तयितुं शक्यते।';
+
+  @override
+  String get startHaveBackup => 'मम समीपे प्रतिलिपिः अस्ति';
+
+  @override
+  String get startPlate => 'भवतः स्थालिकायां किम् अस्ति?';
+
+  @override
+  String get startPlateNote =>
+      'कानिचन खाद्यानि स्पृशतु। चायम् अपि गण्यते। क्षम्यताम्।';
+
+  @override
+  String startPlateAdd(String food, String kcal) {
+    return 'स्थालिकायां स्थापयतु: $food, $kcal kcal';
+  }
+
+  @override
+  String get startPlateOff => 'अन्तिमम् अपनयतु';
+
+  @override
+  String get startAte => 'एतत् सत्यमेव मया खादितम्';
+
+  @override
+  String get startPlaying => 'केवलं क्रीडा आसीत्';
+
+  @override
+  String get startAteSaved => 'एतत् भवतः दैनन्दिन्याम् अस्ति।';
+
+  @override
+  String get startKitchen => 'का पाकशाला गृहमिव प्रतिभाति?';
+
+  @override
+  String get startKitchenNote =>
+      'एतेन भवतः भोजनं प्रत्यभिज्ञातुं साहाय्यं भवति। अन्यत् सर्वम् अपि खादतु।';
+
+  @override
+  String get startBothKitchens => 'उभे';
+
+  @override
+  String get startAge => 'भवतः वयः किम्?';
+
+  @override
+  String get startAgeNote => 'पिष्टकं केवलम् अलङ्काराय अस्ति।';
+
+  @override
+  String get startYoung =>
+      'ऊर्जागणनासाधनं केवलं प्रौढानां कृते अस्ति, अतः तान् प्रश्नान् त्यजामः। अन्यत् सर्वं भवतः कृते अपि अस्ति।';
+
+  @override
+  String get startHeight => 'भवतः औन्नत्यं कियत्?';
+
+  @override
+  String get startHeightNote => 'प्रतिक्षणम् उन्नततरम्।';
+
+  @override
+  String get startWeight => 'भवतः शरीरभारः कियान्?';
+
+  @override
+  String get startWeightNote => 'आरम्भाय एका सङ्ख्या, एतावदेव।';
+
+  @override
+  String get startFat => 'शरीरवसा च कियती?';
+
+  @override
+  String get startFatNote =>
+      'स्थूला सङ्ख्या पर्याप्ता। एतेन योग्यं प्रोटीनं निर्णेतुं साहाय्यं भवति।';
+
+  @override
+  String get startFatEstimate => 'अनुमानं करोतु';
+
+  @override
+  String get startFatChoose => 'चिनोतु अथवा मापयतु';
+
+  @override
+  String get startMove => 'भवान् कियत् चलति?';
+
+  @override
+  String get startTraining => 'किं भवान् भारव्यायामं करोति?';
+
+  @override
+  String get startTrainingNote => 'शाकस्यूताः न गण्यन्ते। अधुना यावत्।';
+
+  @override
+  String startTrainingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'सप्ताहे $days दिनानि',
+      zero: 'सम्प्रति न',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startPlan => 'व्यायामयोजना आवश्यकी वा?';
+
+  @override
+  String get startPlanNote => 'कस्मिन् दिने किं करणीयम् इति एषा वदति।';
+
+  @override
+  String get startPlanFits => 'भवतः दिनानाम् अनुरूपा';
+
+  @override
+  String get startPlanTake => 'एतां योजनाम् अनुसरतु';
+
+  @override
+  String get startNoPlan => 'योजना मास्तु';
+
+  @override
+  String get startAim => 'भवान् किम् इच्छति?';
+
+  @override
+  String get startOwnNumber => 'मम स्वकीया सङ्ख्या अस्ति';
+
+  @override
+  String get startCalculate => 'मम कृते गणयतु';
+
+  @override
+  String get startOwnNote => 'सामान्यदिने यावतीं ऊर्जां भवान् खादितुम् इच्छति।';
+
+  @override
+  String get startGoal => 'एकस्यां सङ्ख्यायां भवतः दिनम्';
+
+  @override
+  String get startApp => 'स्वानुकूलं करोतु';
+
+  @override
+  String get startAppNote => 'त्रयः पिञ्जाः, प्रतिबिन्दु एकः।';
+
+  @override
+  String get startLock => 'प्रतिलिपिसञ्चिकाः पिदधातु';
+
+  @override
+  String get startAi => 'वदतु अथवा चित्रं गृह्णातु';
+
+  @override
+  String get startAiNote =>
+      'वाक्यात् चित्रात् वा भोजनं लिख्यते। तदर्थं कस्याश्चित् AI-सेवायाः कुञ्चिका आवश्यकी। भवान् यत् प्रेषयति तदेव सा प्राप्नोति।';
+
+  @override
+  String get startAiConnect => 'योजयतु';
+
+  @override
+  String startAiConnected(String name) {
+    return '$name योजितम्।';
+  }
+
+  @override
+  String get startReady => 'सर्वं सिद्धम्।';
+
+  @override
+  String get startReadyNote =>
+      'बिन्दवः अधुना किञ्चित् स्वपन्ति। भवान् आरभताम्।';
+
+  @override
+  String get startNoGoal =>
+      'अधुना यावत् लक्ष्यं नास्ति। तत् विन्यासेषु लभ्यते।';
+
+  @override
+  String get startAgain => 'आरम्भं पुनः चालयतु';
+
+  @override
+  String get startAgainNote =>
+      'भवतः उत्तराणि पूरितानि भविष्यन्ति, भोजनानि च तथैव स्थास्यन्ति।';
 }

@@ -1054,9 +1054,6 @@ class AppLocalizationsSat extends AppLocalizations {
   String get legalese => 'AGPL-3.0 ᱞᱟᱭᱥᱮᱱᱥ ᱞᱟᱛᱟᱨ ᱨᱮ ᱯᱷᱨᱤ ᱥᱚᱯᱷᱴᱣᱮᱨ᱾';
 
   @override
-  String get welcomeTitle => 'ᱨᱚᱲ ᱢᱮ᱾\nᱯᱷᱚᱴᱚᱭ ᱢᱮ᱾';
-
-  @override
   String get welcomeBody =>
       'ᱵᱷᱟᱨᱚᱛ ᱟᱨ ᱮᱴᱟᱜ ᱡᱚᱢ ᱧᱩ ᱨᱮᱱᱟᱜ ᱠᱮᱞᱚᱨᱤ, ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱮᱱᱠᱨᱤᱯᱴ ᱠᱟᱛᱮ᱾ ᱮᱠᱟᱣᱩᱱᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ, CaloLens ᱥᱟᱨᱵᱷᱟᱨ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
 
@@ -1283,31 +1280,6 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get startDiary => 'ᱤᱧᱟᱜ ᱰᱟᱭᱨᱤ ᱮᱦᱚᱵ ᱢᱮ';
-
-  @override
-  String get connectSarvam => 'ᱯᱷᱚᱴᱚ ᱟᱨ ᱨᱚᱲ ᱞᱟᱹᱜᱤᱫ AI';
-
-  @override
-  String get connectSarvamNote => 'ᱢᱚᱱᱮ ᱠᱷᱟᱱ, Sarvam AI ᱪᱟᱹᱵᱤ ᱥᱟᱶ';
-
-  @override
-  String get previewLabel =>
-      'ᱰᱟᱭᱨᱤ ᱨᱮᱱᱟᱜ ᱱᱟᱢᱩᱱᱟ: ᱛᱮᱦᱮᱧ 615 kcal ᱡᱚᱢ ᱟᱠᱟᱱᱟ, ᱥᱮᱛᱟᱜ ᱡᱚᱢ ᱟᱨ ᱛᱤᱠᱤᱱ ᱡᱚᱢ ᱥᱟᱶ᱾ ᱟᱲᱮ ᱯᱟᱥᱮ ᱨᱮ ᱥᱴᱤᱠᱟᱨ ᱠᱚ ᱨᱮ ᱚᱞ ᱢᱮᱱᱟᱜᱼᱟ: 2 ᱤᱰᱞᱤ, ᱫᱟᱞ ᱟᱨ ᱫᱟᱠᱟ, ᱯᱞᱟᱥ 118 kcal᱾';
-
-  @override
-  String get previewBreakfast => 'ᱤᱰᱞᱤ, ᱥᱟᱢᱵᱟᱨ';
-
-  @override
-  String get previewLunch => 'ᱫᱟᱞ ᱛᱟᱲᱠᱟ, ᱫᱟᱠᱟ';
-
-  @override
-  String get previewSay => '2 ᱤᱰᱞᱤ';
-
-  @override
-  String get previewSnap => 'ᱫᱟᱞ ᱟᱨ ᱫᱟᱠᱟ';
-
-  @override
-  String get previewAdd => '+118 kcal';
 
   @override
   String get quickMatchOffer => 'ᱯᱷᱚᱴᱚ ᱠᱷᱚᱱ ᱤᱥᱤᱱ ᱡᱚᱢᱟᱜ, ᱵᱮᱜᱚᱨ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱛᱮ';
@@ -3506,9 +3478,6 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get planStop => 'ᱯᱞᱟᱱ ᱵᱮᱵᱷᱟᱨ ᱵᱚᱸᱫᱚᱭ ᱢᱮ';
-
-  @override
   String get planStopped => 'ᱱᱤᱛᱚᱜ ᱟᱢ ᱪᱮᱫ ᱯᱞᱟᱱ ᱦᱚᱸ ᱵᱟᱢ ᱵᱮᱵᱷᱟᱨ ᱮᱫᱟ';
 
   @override
@@ -3743,11 +3712,6 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get workoutGone => 'ᱱᱤᱛᱚᱜ ᱱᱚᱣᱟ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
-
-  @override
-  String aDay(String day, String note) {
-    return '$day, $note';
-  }
 
   @override
   String get trainingTitle => 'ᱴᱨᱮᱱᱤᱝ';
@@ -4564,4 +4528,199 @@ class AppLocalizationsSat extends AppLocalizations {
   String photosRestored(int count) {
     return '$count ᱯᱷᱚᱴᱚ ᱟᱡᱟᱜ ᱡᱚᱢ ᱧᱩ ᱴᱷᱮᱱ ᱨᱩᱣᱟᱹᱲ ᱦᱮᱡ ᱮᱱᱟ᱾';
   }
+
+  @override
+  String get startSkip => 'ᱵᱟᱹᱜᱤ ᱢᱮ';
+
+  @override
+  String get startNext => 'ᱞᱟᱦᱟ';
+
+  @override
+  String get startNotNow => 'ᱱᱤᱛᱚᱜ ᱫᱚ ᱵᱟᱝ';
+
+  @override
+  String get startLater => 'ᱛᱟᱭᱚᱢ';
+
+  @override
+  String startPageOf(int n, int all) {
+    return '$all ᱥᱟᱦᱴᱟ ᱠᱷᱚᱱ $n';
+  }
+
+  @override
+  String get startSkipped =>
+      'ᱟᱢᱟᱜ ᱛᱮᱞᱟ ᱠᱚ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ᱾ ᱥᱮᱴᱤᱝ ᱠᱷᱚᱱ ᱡᱟᱸᱦᱟᱸ ᱚᱠᱛᱚ ᱨᱮᱦᱚᱸ ᱞᱟᱦᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
+
+  @override
+  String get typeNumber => 'ᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱴᱤᱯᱟᱹᱣ ᱢᱮ';
+
+  @override
+  String get startHello => 'ᱡᱚᱦᱟᱨ᱾';
+
+  @override
+  String get startHelloNote =>
+      'ᱟᱞᱮ ᱫᱚ ᱯᱮ ᱴᱩᱰᱟᱹᱜ, ᱟᱞᱮ ᱴᱷᱮᱱ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱠᱩᱠᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱡᱚᱛᱚ ᱛᱮᱞᱟ ᱛᱟᱭᱚᱢ ᱛᱮ ᱵᱚᱫᱚᱞ ᱜᱟᱱᱚᱜᱼᱟ᱾';
+
+  @override
+  String get startHaveBackup => 'ᱤᱧ ᱴᱷᱮᱱ ᱵᱮᱠᱟᱯ ᱢᱮᱱᱟᱜᱼᱟ';
+
+  @override
+  String get startPlate => 'ᱟᱢᱟᱜ ᱛᱷᱟᱹᱨᱤ ᱨᱮ ᱪᱮᱫ ᱢᱮᱱᱟᱜᱼᱟ?';
+
+  @override
+  String get startPlateNote =>
+      'ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱡᱚᱢᱟᱜ ᱨᱮ ᱴᱤᱯᱟᱹᱣ ᱢᱮ᱾ ᱪᱟ ᱦᱚᱸ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ ᱤᱠᱟᱹ ᱠᱟᱹᱧ ᱢᱮ᱾';
+
+  @override
+  String startPlateAdd(String food, String kcal) {
+    return 'ᱛᱷᱟᱹᱨᱤ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ: $food, $kcal kcal';
+  }
+
+  @override
+  String get startPlateOff => 'ᱢᱩᱪᱟᱹᱫ ᱟᱜ ᱚᱪᱚᱜ ᱢᱮ';
+
+  @override
+  String get startAte => 'ᱤᱧ ᱥᱟᱹᱨᱤ ᱜᱮ ᱱᱚᱣᱟᱹᱧ ᱡᱚᱢ ᱠᱮᱫᱟ';
+
+  @override
+  String get startPlaying => 'ᱮᱱᱮᱡ ᱠᱷᱟᱹᱞᱤ ᱮᱥᱠᱟᱨ ᱛᱟᱦᱮᱸᱫ';
+
+  @override
+  String get startAteSaved => 'ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱰᱟᱭᱨᱤ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
+
+  @override
+  String get startKitchen => 'ᱚᱠᱟ ᱵᱷᱟᱱᱥᱟ ᱚᱲᱟᱜ ᱞᱮᱠᱟ ᱵᱩᱡᱷᱟᱹᱣᱚᱜᱼᱟ?';
+
+  @override
+  String get startKitchenNote =>
+      'ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱪᱤᱱᱷᱟᱹᱣ ᱨᱮ ᱜᱚᱲᱚ ᱮᱢᱚᱜᱼᱟ᱾ ᱮᱴᱟᱜ ᱡᱚᱛᱚ ᱦᱚᱸ ᱡᱚᱢ ᱢᱮ᱾';
+
+  @override
+  String get startBothKitchens => 'ᱵᱟᱱᱟᱨ';
+
+  @override
+  String get startAge => 'ᱟᱢᱟᱜ ᱩᱢᱮᱨ ᱛᱤᱱᱟᱹᱜ ᱠᱟᱱᱟ?';
+
+  @override
+  String get startAgeNote => 'ᱠᱮᱠ ᱫᱚ ᱥᱟᱡᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱜᱮ᱾';
+
+  @override
+  String get startYoung =>
+      'ᱠᱮᱞᱚᱨᱤ ᱦᱤᱥᱟᱹᱵ ᱫᱚ ᱦᱟᱨᱟ ᱟᱠᱟᱱ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱮᱥᱠᱟᱨ, ᱚᱱᱟᱛᱮ ᱚᱱᱟ ᱠᱩᱠᱞᱤ ᱠᱚ ᱞᱮ ᱵᱟᱹᱜᱤ ᱮᱫᱟ᱾ ᱮᱴᱟᱜ ᱡᱚᱛᱚ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱦᱚᱸ ᱢᱮᱱᱟᱜᱼᱟ᱾';
+
+  @override
+  String get startHeight => 'ᱟᱢᱟᱜ ᱩᱥᱩᱞ ᱛᱤᱱᱟᱹᱜ ᱠᱟᱱᱟ?';
+
+  @override
+  String get startHeightNote => 'ᱡᱚᱛᱚ ᱴᱤᱯᱤᱡ ᱨᱮ ᱟᱨᱦᱚᱸ ᱩᱥᱩᱞ᱾';
+
+  @override
+  String get startWeight => 'ᱟᱢᱟᱜ ᱚᱡᱚᱱ ᱛᱤᱱᱟᱹᱜ ᱠᱟᱱᱟ?';
+
+  @override
+  String get startWeightNote => 'ᱮᱦᱚᱵ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱮᱞ, ᱚᱱᱟ ᱜᱮ᱾';
+
+  @override
+  String get startFat => 'ᱟᱨ ᱦᱚᱲᱢᱚ ᱨᱮᱱᱟᱜ ᱤᱛᱤᱞ?';
+
+  @override
+  String get startFatNote =>
+      'ᱟᱱᱫᱟᱡ ᱮᱞ ᱜᱮ ᱰᱷᱮᱨ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱴᱷᱤᱠ ᱯᱨᱚᱴᱤᱱ ᱴᱷᱟᱹᱣᱠᱟᱹ ᱨᱮ ᱜᱚᱲᱚ ᱮᱢᱚᱜᱼᱟ᱾';
+
+  @override
+  String get startFatEstimate => 'ᱟᱱᱫᱟᱡ ᱠᱟᱹᱧ ᱢᱮ';
+
+  @override
+  String get startFatChoose => 'ᱵᱟᱪᱷᱟᱣ ᱥᱮ ᱡᱚᱠᱷᱟ ᱢᱮ';
+
+  @override
+  String get startMove => 'ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱮᱢ ᱛᱟᱲᱟᱢᱟ?';
+
+  @override
+  String get startTraining => 'ᱟᱢ ᱣᱮᱴ ᱴᱨᱮᱱᱤᱝ ᱮᱢ ᱠᱚᱨᱟᱣ ᱮᱫᱟ ᱥᱮ?';
+
+  @override
+  String get startTrainingNote => 'ᱟᱲᱟᱜ ᱛᱷᱮᱞᱟ ᱠᱚ ᱵᱟᱝ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ᱾';
+
+  @override
+  String startTrainingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'ᱦᱟᱯᱛᱟ ᱨᱮ $days ᱢᱟᱦᱟᱸ',
+      zero: 'ᱱᱤᱛᱚᱜ ᱵᱟᱝ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startPlan => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱯᱞᱟᱱ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ ᱥᱮ?';
+
+  @override
+  String get startPlanNote => 'ᱚᱠᱟ ᱢᱟᱦᱟᱸ ᱪᱮᱫ ᱠᱚᱨᱟᱣ ᱦᱩᱭᱩᱜᱼᱟ, ᱱᱚᱣᱟ ᱞᱟᱹᱭᱟ᱾';
+
+  @override
+  String get startPlanFits => 'ᱟᱢᱟᱜ ᱢᱟᱦᱟᱸ ᱥᱟᱞᱟᱜ ᱢᱤᱞᱟᱹᱣᱚᱜᱼᱟ';
+
+  @override
+  String get startPlanTake => 'ᱱᱚᱣᱟ ᱯᱞᱟᱱ ᱵᱮᱵᱷᱟᱨ ᱢᱮ';
+
+  @override
+  String get startNoPlan => 'ᱯᱞᱟᱱ ᱵᱟᱝ';
+
+  @override
+  String get startAim => 'ᱟᱢ ᱪᱮᱫ ᱮᱢ ᱠᱷᱚᱡᱚᱜ ᱠᱟᱱᱟ?';
+
+  @override
+  String get startOwnNumber => 'ᱤᱧ ᱴᱷᱮᱱ ᱟᱹᱯᱱᱟᱹᱨ ᱮᱞ ᱢᱮᱱᱟᱜᱼᱟ';
+
+  @override
+  String get startCalculate => 'ᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱦᱤᱥᱟᱹᱵ ᱢᱮ';
+
+  @override
+  String get startOwnNote =>
+      'ᱥᱟᱫᱷᱟᱨᱚᱱ ᱢᱟᱦᱟᱸ ᱨᱮ ᱟᱢ ᱡᱚᱛᱚ ᱠᱮᱞᱚᱨᱤ ᱮᱢ ᱡᱚᱢ ᱥᱟᱱᱟ ᱮᱫᱟ᱾';
+
+  @override
+  String get startGoal => 'ᱢᱤᱫ ᱮᱞ ᱨᱮ ᱟᱢᱟᱜ ᱢᱟᱦᱟᱸ';
+
+  @override
+  String get startApp => 'ᱟᱢᱟᱜ ᱞᱮᱠᱟ ᱛᱮᱭᱟᱨ ᱢᱮ';
+
+  @override
+  String get startAppNote => 'ᱯᱮ ᱥᱩᱣᱤᱪ, ᱡᱚᱛᱚ ᱴᱩᱰᱟᱹᱜ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ᱾';
+
+  @override
+  String get startLock => 'ᱵᱮᱠᱟᱯ ᱯᱷᱟᱭᱤᱞ ᱠᱚ ᱠᱩᱞᱩᱯ ᱢᱮ';
+
+  @override
+  String get startAi => 'ᱞᱟᱹᱭ ᱢᱮ ᱥᱮ ᱯᱷᱚᱴᱚ ᱛᱩᱞ ᱢᱮ';
+
+  @override
+  String get startAiNote =>
+      'ᱢᱤᱫ ᱟᱹᱭᱟᱹᱛ ᱥᱮ ᱯᱷᱚᱴᱚ ᱠᱷᱚᱱ ᱡᱚᱢᱟᱜ ᱚᱞᱚᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ AI ᱥᱮᱣᱟ ᱨᱮᱱᱟᱜ ᱪᱟᱹᱵᱤ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ᱾ ᱟᱢ ᱡᱟᱦᱟᱸ ᱮᱢ ᱵᱷᱮᱡᱟᱭᱟ, ᱚᱱᱟ ᱮᱥᱠᱟᱨ ᱮ ᱧᱟᱢᱟ᱾';
+
+  @override
+  String get startAiConnect => 'ᱡᱚᱲᱟᱣ ᱢᱮ';
+
+  @override
+  String startAiConnected(String name) {
+    return '$name ᱡᱚᱲᱟᱣ ᱮᱱᱟ᱾';
+  }
+
+  @override
+  String get startReady => 'ᱡᱚᱛᱚ ᱛᱮᱭᱟᱨ᱾';
+
+  @override
+  String get startReadyNote => 'ᱴᱩᱰᱟᱹᱜ ᱠᱚ ᱱᱤᱛ ᱛᱷᱚᱲᱟ ᱠᱚ ᱡᱟᱹᱯᱤᱫᱟ᱾ ᱟᱢ ᱮᱦᱚᱵ ᱢᱮ᱾';
+
+  @override
+  String get startNoGoal =>
+      'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱪᱮᱫ ᱴᱟᱨᱜᱮᱴ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱥᱮᱴᱤᱝ ᱨᱮ ᱧᱟᱢᱚᱜᱼᱟ᱾';
+
+  @override
+  String get startAgain => 'ᱮᱦᱚᱵ ᱫᱚᱦᱲᱟ ᱪᱟᱞᱟᱣ ᱢᱮ';
+
+  @override
+  String get startAgainNote =>
+      'ᱟᱢᱟᱜ ᱛᱮᱞᱟ ᱠᱚ ᱯᱮᱨᱮᱡ ᱛᱟᱦᱮᱱᱟ, ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱦᱚᱸ ᱚᱱᱠᱟ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾';
 }

@@ -1047,9 +1047,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get legalese => 'AGPL-3.0 लाइसेन्सनि सिङाव फ्री सफ्टवेर।';
 
   @override
-  String get welcomeTitle => 'बुंदो।\nफटो लादो।';
-
-  @override
   String get welcomeBody =>
       'भारतारि आरो गुबुन जानायनि केलरि, बे फोनाव एनक्रिप्ट खालामनाय। एकाउन्ट नाङा, CaloLens नि सार्भार गैया।';
 
@@ -1276,31 +1273,6 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get startDiary => 'आंनि डायेरि जागायदो';
-
-  @override
-  String get connectSarvam => 'फटो आरो बुंनायनि थाखाय AI';
-
-  @override
-  String get connectSarvamNote => 'लुबैयोब्ला, Sarvam AI साबिजों';
-
-  @override
-  String get previewLabel =>
-      'डायेरिनि मोनसे सावगारि: दिनै 615 kcal जाबाय, फुंनि जानाय आरो सानजौफुनि जानायजों। बेनि सोरगिदिं लिरनाय दं: 2 इडलि, दालि आरो ओंखाम, आरो प्लास 118 kcal।';
-
-  @override
-  String get previewBreakfast => 'इडलि, साम्बार';
-
-  @override
-  String get previewLunch => 'दालि तड़का, ओंखाम';
-
-  @override
-  String get previewSay => '2 इडलि';
-
-  @override
-  String get previewSnap => 'दालि आरो ओंखाम';
-
-  @override
-  String get previewAdd => '+118 kcal';
 
   @override
   String get quickMatchOffer => 'फटोनिफ्राय आदार, इन्टारनेट गैयै';
@@ -3494,9 +3466,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   }
 
   @override
-  String get planStop => 'प्लान बाहायनायखौ बन्द खालामदो';
-
-  @override
   String get planStopped => 'दा नोंथाङा जेबो प्लान बाहाया';
 
   @override
@@ -3730,11 +3699,6 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get workoutGone => 'बे वर्कआउटआ दा गैलिया।';
-
-  @override
-  String aDay(String day, String note) {
-    return '$day, $note';
-  }
 
   @override
   String get trainingTitle => 'ट्रेनिं';
@@ -4548,4 +4512,197 @@ class AppLocalizationsBrx extends AppLocalizations {
   String photosRestored(int count) {
     return 'फटो $count आ गावनि जानायनि सेराव फैफिनबाय।';
   }
+
+  @override
+  String get startSkip => 'नागारदो';
+
+  @override
+  String get startNext => 'सिगाङाव';
+
+  @override
+  String get startNotNow => 'दा नङा';
+
+  @override
+  String get startLater => 'उनाव';
+
+  @override
+  String startPageOf(int n, int all) {
+    return '$all बिलाइनि $n';
+  }
+
+  @override
+  String get startSkipped =>
+      'नोंथांनि फिननायफोरखौ दोननाय जाबाय। सेटिंनिफ्राय जेब्लाबो सिगाङाव आवगायनो हायो।';
+
+  @override
+  String get typeNumber => 'लिरनो थाखाय नार';
+
+  @override
+  String get startHello => 'खुलुमबाय।';
+
+  @override
+  String get startHelloNote =>
+      'जों मोनथाम बिन्दो, जोंहा खायसे सोंलुफोर दं। गासै फिननायखौबो उनाव सोलायनो हायो।';
+
+  @override
+  String get startHaveBackup => 'आंहा बेकआप दं';
+
+  @override
+  String get startPlate => 'नोंथांनि थोरसियाव मा दं?';
+
+  @override
+  String get startPlateNote => 'खायसे आदारफोराव नार। साहाखौबो सानो। निमाहा हो।';
+
+  @override
+  String startPlateAdd(String food, String kcal) {
+    return 'थोरसियाव दोन: $food, $kcal kcal';
+  }
+
+  @override
+  String get startPlateOff => 'जोबथा मोनखौ दिहुन';
+
+  @override
+  String get startAte => 'आं थारैनो बेखौ जाबाय';
+
+  @override
+  String get startPlaying => 'गेलेनायल’ मोन';
+
+  @override
+  String get startAteSaved => 'बेयो नोंथांनि डायेरियाव दं।';
+
+  @override
+  String get startKitchen => 'बबे संखौला न बायदि मोनो?';
+
+  @override
+  String get startKitchenNote =>
+      'बेयो नोंथांनि जानायखौ सिनायनो मदद खालामो। गुबुन गासैखौबो जा।';
+
+  @override
+  String get startBothKitchens => 'मोननैबो';
+
+  @override
+  String get startAge => 'नोंथांनि बैसोआ बेसेबां?';
+
+  @override
+  String get startAgeNote => 'केकआ साजायनायनि थाखायल’।';
+
+  @override
+  String get startYoung =>
+      'केलरि साननाया गेदेर मानसिनि थाखायल’, बेनिखायनो जों बै सोंलुफोरखौ नागारो। गुबुन गासैबो नोंथांनि थाखायबो।';
+
+  @override
+  String get startHeight => 'नोंथांनि गोजौथिया बेसेबां?';
+
+  @override
+  String get startHeightNote => 'मोनफा खोनायाव बारा गोजौ।';
+
+  @override
+  String get startWeight => 'नोंथांनि गिलिरथिया बेसेबां?';
+
+  @override
+  String get startWeightNote => 'जागायनो थाखाय मोनसे अनजिमा, एसेल’।';
+
+  @override
+  String get startFat => 'आरो देहानि फेट?';
+
+  @override
+  String get startFatNote =>
+      'सोमोनि अनजिमायानो थोगोन। बेयो थार प्रटिन थि खालामनो मदद खालामो।';
+
+  @override
+  String get startFatEstimate => 'सोमोनि सानना हो';
+
+  @override
+  String get startFatChoose => 'सायख’ एबा सु';
+
+  @override
+  String get startMove => 'नोंथाङा बेसेबां थाबायो?';
+
+  @override
+  String get startTraining => 'नोंथाङा वेट ट्रेनिं खालामो नामा?';
+
+  @override
+  String get startTrainingNote => 'मैगंनि बेगफोरखौ सानाय नङा। दासिम।';
+
+  @override
+  String startTrainingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'हप्थायाव $days सान',
+      zero: 'दा खालामा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startPlan => 'वर्कआउट प्लान नांगौ नामा?';
+
+  @override
+  String get startPlanNote => 'बबे सानाव मा खालामनांगौ बेयो बुंथियो।';
+
+  @override
+  String get startPlanFits => 'नोंथांनि सानफोरजों गोरोबो';
+
+  @override
+  String get startPlanTake => 'बे प्लानखौ बाहाय';
+
+  @override
+  String get startNoPlan => 'प्लान नाङा';
+
+  @override
+  String get startAim => 'नोंथाङा मा लुबैयो?';
+
+  @override
+  String get startOwnNumber => 'आंहा गावनि अनजिमा दं';
+
+  @override
+  String get startCalculate => 'आंनि थाखाय सानना हो';
+
+  @override
+  String get startOwnNote => 'सरासनस्रा सानाव नोंथाङा जासे केलरि जानो लुबैयो।';
+
+  @override
+  String get startGoal => 'मोनसे अनजिमायाव नोंथांनि सान';
+
+  @override
+  String get startApp => 'गावनि बायदि खालाम';
+
+  @override
+  String get startAppNote => 'मोनथाम स्विच, मोनफा बिन्दोनि मोनसे।';
+
+  @override
+  String get startLock => 'बेकआप फाइलफोरखौ लक खालाम';
+
+  @override
+  String get startAi => 'बुं एबा फटो ला';
+
+  @override
+  String get startAiNote =>
+      'मोनसे बाथ्रा एबा फटोनिफ्राय जानाया लिरजायो। बेनि थाखाय मोनसे AI सेबानि साबि नांगौ। नोंथाङा जेखौ दैथायहरो, बेयो बेखौल’ मोनो।';
+
+  @override
+  String get startAiConnect => 'फोनांजाब';
+
+  @override
+  String startAiConnected(String name) {
+    return '$name फोनांजाबजाबाय।';
+  }
+
+  @override
+  String get startReady => 'गासैबो थियारि।';
+
+  @override
+  String get startReadyNote =>
+      'बिन्दोफोरा दा एसेल’ उन्दुगोन। नोंथाङा जागायनो हायो।';
+
+  @override
+  String get startNoGoal => 'दासिम जेबो थांखि गैया। बेयो सेटिंआव मोनगोन।';
+
+  @override
+  String get startAgain => 'जागायनायखौ फिन सालाय';
+
+  @override
+  String get startAgainNote =>
+      'नोंथांनि फिननायफोरा आबुं थागोन, नोंथांनि जानायाबो बैबायदिनो थागोन।';
 }

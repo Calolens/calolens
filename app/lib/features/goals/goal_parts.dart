@@ -8,9 +8,17 @@ import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/grow.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Whole percent, without a sign.
 String percent(double share) => fmt((share.abs() * 100).roundToDouble());
+
+String goalWarning(AppLocalizations l, GoalWarning w, Goal g) => switch (w) {
+  GoalWarning.raisedToFloor => l.warnFloor(fmt(g.kcal)),
+  GoalWarning.largeDeficit => l.warnDeficit,
+  GoalWarning.underweightLoss => l.warnUnderweight,
+  GoalWarning.leanLoss => l.warnLean,
+};
 
 /// The goal in one number, and what it is made of.
 class GoalResult extends StatelessWidget {
@@ -103,7 +111,15 @@ class GoalResult extends StatelessWidget {
 
 /// Five bars that grow with the activity. One tap on a bar chooses it.
 class ActivityPicker extends StatelessWidget {
-  const ActivityPicker(this.value, {required this.onChanged, super.key});
+  const ActivityPicker(
+    this.value, {
+    required this.onChanged,
+    super.key,
+    this.centered = false,
+  });
+
+  /// The words in the middle, as on the pages of the onboarding.
+  final bool centered;
 
   final ActivityLevel value;
   final void Function(ActivityLevel) onChanged;
@@ -119,47 +135,65 @@ class ActivityPicker extends StatelessWidget {
       ActivityLevel.veryActive => l.activityHardest,
     };
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: centered
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: Gap.x7,
-          children: [
-            for (final a in ActivityLevel.values)
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: a == value,
-                  inMutuallyExclusiveGroup: true,
-                  label: name(a),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      if (a == value) return;
-                      Feel.select();
-                      onChanged(a);
-                    },
-                    child: SizedBox(
-                      height: Gap.x105,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: AnimatedContainer(
-                          duration: Motion.of(context, Motion.quick),
-                          height: Gap.x105 * (a.index + 2) / 6,
-                          decoration: BoxDecoration(
-                            color: a.index <= value.index
-                                ? Hue.carbon
-                                : Hue.white,
-                            borderRadius: Radii.nav,
-                            border: const Border.fromBorderSide(hairline),
+        LayoutBuilder(
+          builder: (context, box) => GestureDetector(
+            // A finger can also be pulled along the bars.
+            onHorizontalDragUpdate: (d) {
+              var at = (d.localPosition.dx / box.maxWidth).clamp(0.0, 0.999);
+              if (Directionality.of(context) == TextDirection.rtl) {
+                at = 0.999 - at;
+              }
+              final a = ActivityLevel
+                  .values[(at * ActivityLevel.values.length).floor()];
+              if (a == value) return;
+              Feel.level(a.index / (ActivityLevel.values.length - 1));
+              onChanged(a);
+            },
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              spacing: Gap.x7,
+              children: [
+                for (final a in ActivityLevel.values)
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: a == value,
+                      inMutuallyExclusiveGroup: true,
+                      label: name(a),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          if (a == value) return;
+                          Feel.select();
+                          onChanged(a);
+                        },
+                        child: SizedBox(
+                          height: Gap.x105,
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: AnimatedContainer(
+                              duration: Motion.of(context, Motion.quick),
+                              height: Gap.x105 * (a.index + 2) / 6,
+                              decoration: BoxDecoration(
+                                color: a.index <= value.index
+                                    ? Hue.carbon
+                                    : Hue.white,
+                                borderRadius: Radii.nav,
+                                border: const Border.fromBorderSide(hairline),
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            ),
+          ),
         ),
         const SizedBox(height: Gap.x13),
         ExcludeSemantics(

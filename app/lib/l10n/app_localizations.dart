@@ -1751,12 +1751,6 @@ abstract class AppLocalizations {
   /// **'Free software under the AGPL-3.0 licence.'**
   String get legalese;
 
-  /// No description provided for @welcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Say it.\nSnap it.'**
-  String get welcomeTitle;
-
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
@@ -2098,54 +2092,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start my diary'**
   String get startDiary;
-
-  /// No description provided for @connectSarvam.
-  ///
-  /// In en, this message translates to:
-  /// **'AI for photos and speech'**
-  String get connectSarvam;
-
-  /// No description provided for @connectSarvamNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional, with a Sarvam AI key'**
-  String get connectSarvamNote;
-
-  /// No description provided for @previewLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'A preview of the diary: 615 kcal eaten today, with breakfast and lunch. Stickers around it say 2 idli, dal and rice, and plus 118 kcal.'**
-  String get previewLabel;
-
-  /// No description provided for @previewBreakfast.
-  ///
-  /// In en, this message translates to:
-  /// **'Idli, Sambar'**
-  String get previewBreakfast;
-
-  /// No description provided for @previewLunch.
-  ///
-  /// In en, this message translates to:
-  /// **'Dal tadka, Rice'**
-  String get previewLunch;
-
-  /// No description provided for @previewSay.
-  ///
-  /// In en, this message translates to:
-  /// **'2 idli'**
-  String get previewSay;
-
-  /// No description provided for @previewSnap.
-  ///
-  /// In en, this message translates to:
-  /// **'Dal and rice'**
-  String get previewSnap;
-
-  /// No description provided for @previewAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'+118 kcal'**
-  String get previewAdd;
 
   /// No description provided for @quickMatchOffer.
   ///
@@ -5471,12 +5417,6 @@ abstract class AppLocalizations {
   /// **'You now follow: {name}'**
   String planFollowed(String name);
 
-  /// No description provided for @planStop.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop following'**
-  String get planStop;
-
   /// No description provided for @planStopped.
   ///
   /// In en, this message translates to:
@@ -5860,12 +5800,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This workout is not there any more.'**
   String get workoutGone;
-
-  /// No description provided for @aDay.
-  ///
-  /// In en, this message translates to:
-  /// **'{day}, {note}'**
-  String aDay(String day, String note);
 
   /// No description provided for @trainingTitle.
   ///
@@ -7192,6 +7126,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 photo is back beside its meal.} other{{count} photos are back beside their meals.}}'**
   String photosRestored(int count);
+
+  /// No description provided for @startSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get startSkip;
+
+  /// No description provided for @startNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get startNext;
+
+  /// No description provided for @startNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get startNotNow;
+
+  /// No description provided for @startLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get startLater;
+
+  /// No description provided for @startPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {all}'**
+  String startPageOf(int n, int all);
+
+  /// No description provided for @startSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are kept. You can go on in Settings at any time.'**
+  String get startSkipped;
+
+  /// No description provided for @typeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to type it'**
+  String get typeNumber;
+
+  /// No description provided for @startHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello.'**
+  String get startHello;
+
+  /// No description provided for @startHelloNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We are three dots, and we have a few questions. You can change every answer later.'**
+  String get startHelloNote;
+
+  /// No description provided for @startHaveBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a backup'**
+  String get startHaveBackup;
+
+  /// No description provided for @startPlate.
+  ///
+  /// In en, this message translates to:
+  /// **'What is on your plate?'**
+  String get startPlate;
+
+  /// No description provided for @startPlateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a few foods. Chai counts. Sorry.'**
+  String get startPlateNote;
+
+  /// No description provided for @startPlateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on the plate: {food}, {kcal} kcal'**
+  String startPlateAdd(String food, String kcal);
+
+  /// No description provided for @startPlateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the last one off'**
+  String get startPlateOff;
+
+  /// No description provided for @startAte.
+  ///
+  /// In en, this message translates to:
+  /// **'I really ate this'**
+  String get startAte;
+
+  /// No description provided for @startPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Just playing'**
+  String get startPlaying;
+
+  /// No description provided for @startAteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'It is in your diary.'**
+  String get startAteSaved;
+
+  /// No description provided for @startKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Which kitchen feels like home?'**
+  String get startKitchen;
+
+  /// No description provided for @startKitchenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It helps to recognise your meals. Eat everything else too.'**
+  String get startKitchenNote;
+
+  /// No description provided for @startBothKitchens.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get startBothKitchens;
+
+  /// No description provided for @startAge.
+  ///
+  /// In en, this message translates to:
+  /// **'How old are you?'**
+  String get startAge;
+
+  /// No description provided for @startAgeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The cake is only decoration.'**
+  String get startAgeNote;
+
+  /// No description provided for @startYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'The calorie calculator is only for adults, so we leave those questions out. Everything else works for you too.'**
+  String get startYoung;
+
+  /// No description provided for @startHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'How tall are you?'**
+  String get startHeight;
+
+  /// No description provided for @startHeightNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Taller by the second.'**
+  String get startHeightNote;
+
+  /// No description provided for @startWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you weigh?'**
+  String get startWeight;
+
+  /// No description provided for @startWeightNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A number to start from, nothing more.'**
+  String get startWeightNote;
+
+  /// No description provided for @startFat.
+  ///
+  /// In en, this message translates to:
+  /// **'And your body fat?'**
+  String get startFat;
+
+  /// No description provided for @startFatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A rough number is enough. It helps to find the right protein.'**
+  String get startFatNote;
+
+  /// No description provided for @startFatEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate it for me'**
+  String get startFatEstimate;
+
+  /// No description provided for @startFatChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or measure'**
+  String get startFatChoose;
+
+  /// No description provided for @startMove.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you move?'**
+  String get startMove;
+
+  /// No description provided for @startTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you lift weights?'**
+  String get startTraining;
+
+  /// No description provided for @startTrainingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping bags don’t count. Yet.'**
+  String get startTrainingNote;
+
+  /// No description provided for @startTrainingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Not at the moment} =1{1 day a week} other{{days} days a week}}'**
+  String startTrainingDays(int days);
+
+  /// No description provided for @startPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a workout plan?'**
+  String get startPlan;
+
+  /// No description provided for @startPlanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It tells you what to do on which day.'**
+  String get startPlanNote;
+
+  /// No description provided for @startPlanFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits your days'**
+  String get startPlanFits;
+
+  /// No description provided for @startPlanTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow this plan'**
+  String get startPlanTake;
+
+  /// No description provided for @startNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan'**
+  String get startNoPlan;
+
+  /// No description provided for @startAim.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like?'**
+  String get startAim;
+
+  /// No description provided for @startOwnNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'I have my own number'**
+  String get startOwnNumber;
+
+  /// No description provided for @startCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Work it out for me'**
+  String get startCalculate;
+
+  /// No description provided for @startOwnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The calories you want to eat on a normal day.'**
+  String get startOwnNote;
+
+  /// No description provided for @startGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day in one number'**
+  String get startGoal;
+
+  /// No description provided for @startApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get startApp;
+
+  /// No description provided for @startAppNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Three switches, one dot each.'**
+  String get startAppNote;
+
+  /// No description provided for @startLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock backup files'**
+  String get startLock;
+
+  /// No description provided for @startAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Say it or snap it'**
+  String get startAi;
+
+  /// No description provided for @startAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A sentence or a photo becomes a meal. That needs a key from an AI service, and only gets what you send.'**
+  String get startAiNote;
+
+  /// No description provided for @startAiConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get startAiConnect;
+
+  /// No description provided for @startAiConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is connected.'**
+  String startAiConnected(String name);
+
+  /// No description provided for @startReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready.'**
+  String get startReady;
+
+  /// No description provided for @startReadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The dots need a nap now. You can start.'**
+  String get startReadyNote;
+
+  /// No description provided for @startNoGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal yet. You find it in Settings.'**
+  String get startNoGoal;
+
+  /// No description provided for @startAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the start again'**
+  String get startAgain;
+
+  /// No description provided for @startAgainNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are filled in, and your meals stay.'**
+  String get startAgainNote;
 }
 
 class _AppLocalizationsDelegate
