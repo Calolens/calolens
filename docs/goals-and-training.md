@@ -25,6 +25,8 @@ The code is in `packages/food_core/lib/src/goals.dart`, `packages/food_core/lib/
 
 **Safety.** The calculator is for adults. It never suggests less than 1,200 kcal, or 1,500 for men. It warns before weight loss with a body mass index under 18.5 or with very little body fat. It asks people with kidney disease, diabetes, a pregnancy or a past eating disorder to see a doctor first.
 
+**In the onboarding** the same calculator works from the same answers. It asks for age, sex, height, weight, body fat, daily movement, training and the aim, one at a time. "No answer" for sex uses the middle of both formulas. Someone who leaves out age, height or weight gets no goal, and nobody under 18 gets one.
+
 ## Body fat
 
 - **Estimate:** from body mass index, age and sex [7]. It was made with Europeans. In a study in Singapore, an equation of this kind came out 2.7 to 5.6 points too low for Chinese, Malay and Indian adults [8].

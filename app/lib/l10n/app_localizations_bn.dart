@@ -1051,9 +1051,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get legalese => 'AGPL-3.0 লাইসেন্সের অধীনে মুক্ত সফ্টওয়্যার।';
 
   @override
-  String get welcomeTitle => 'মুখে বলুন।\nছবি তুলুন।';
-
-  @override
   String get welcomeBody =>
       'ভারতীয় ও অন্যান্য খাবারের ক্যালোরি, এই ফোনে এনক্রিপ্ট করা। কোনো অ্যাকাউন্ট নেই, CaloLens-এর কোনো সার্ভার নেই।';
 
@@ -1280,31 +1277,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get startDiary => 'আমার ডায়েরি শুরু করুন';
-
-  @override
-  String get connectSarvam => 'ছবি ও কথার জন্য AI';
-
-  @override
-  String get connectSarvamNote => 'ঐচ্ছিক, Sarvam AI-এর API কী লাগবে';
-
-  @override
-  String get previewLabel =>
-      'ডায়েরির একটি নমুনা: আজ 615 kcal খাওয়া হয়েছে, সকালের খাবার ও দুপুরের খাবার মিলিয়ে। চারপাশের স্টিকারে লেখা 2টো ইডলি, ডাল আর ভাত, এবং যোগ 118 kcal।';
-
-  @override
-  String get previewBreakfast => 'ইডলি, সাম্বার';
-
-  @override
-  String get previewLunch => 'ডাল তড়কা, ভাত';
-
-  @override
-  String get previewSay => '2টো ইডলি';
-
-  @override
-  String get previewSnap => 'ডাল আর ভাত';
-
-  @override
-  String get previewAdd => '+118 kcal';
 
   @override
   String get quickMatchOffer => 'অফলাইনে ছবি থেকে পদের নাম';
@@ -3493,9 +3465,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get planStop => 'মেনে চলা বন্ধ করুন';
-
-  @override
   String get planStopped => 'এখন কোনো প্ল্যান মেনে চলছেন না';
 
   @override
@@ -3729,11 +3698,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get workoutGone => 'এই ওয়ার্কআউটটি আর নেই।';
-
-  @override
-  String aDay(String day, String note) {
-    return '$day, $note';
-  }
 
   @override
   String get trainingTitle => 'ট্রেনিং';
@@ -4548,4 +4512,198 @@ class AppLocalizationsBn extends AppLocalizations {
   String photosRestored(int count) {
     return '$countটি ছবি আবার নিজের খাবারের পাশে ফিরে এসেছে।';
   }
+
+  @override
+  String get startSkip => 'এড়িয়ে যান';
+
+  @override
+  String get startNext => 'পরের ধাপ';
+
+  @override
+  String get startNotNow => 'এখন নয়';
+
+  @override
+  String get startLater => 'পরে';
+
+  @override
+  String startPageOf(int n, int all) {
+    return '$allটির মধ্যে $n নম্বর পাতা';
+  }
+
+  @override
+  String get startSkipped =>
+      'আপনার উত্তরগুলো রাখা আছে। সেটিংস থেকে যেকোনো সময় আবার এগোতে পারেন।';
+
+  @override
+  String get typeNumber => 'লিখতে ট্যাপ করুন';
+
+  @override
+  String get startHello => 'নমস্কার।';
+
+  @override
+  String get startHelloNote =>
+      'আমরা তিনটি বিন্দু, আমাদের কয়েকটি প্রশ্ন আছে। প্রতিটি উত্তর পরে বদলানো যায়।';
+
+  @override
+  String get startHaveBackup => 'আমার ব্যাকআপ আছে';
+
+  @override
+  String get startPlate => 'আপনার থালায় কী আছে?';
+
+  @override
+  String get startPlateNote =>
+      'কয়েকটি খাবারে ট্যাপ করুন। চা-ও হিসাবে ধরা হয়। দুঃখিত।';
+
+  @override
+  String startPlateAdd(String food, String kcal) {
+    return 'থালায় দিন: $food, $kcal kcal';
+  }
+
+  @override
+  String get startPlateOff => 'শেষেরটি তুলে নিন';
+
+  @override
+  String get startAte => 'আমি সত্যিই এটা খেয়েছি';
+
+  @override
+  String get startPlaying => 'শুধু খেলছিলাম';
+
+  @override
+  String get startAteSaved => 'এটি আপনার ডায়েরিতে আছে।';
+
+  @override
+  String get startKitchen => 'কোন রান্নায় বাড়ির স্বাদ পান?';
+
+  @override
+  String get startKitchenNote =>
+      'এতে আপনার খাবার চিনতে সুবিধা হয়। অন্য খাবারও নিশ্চিন্তে খান।';
+
+  @override
+  String get startBothKitchens => 'দুটোই';
+
+  @override
+  String get startAge => 'আপনার বয়স কত?';
+
+  @override
+  String get startAgeNote => 'কেকটা শুধু সাজানোর জন্য।';
+
+  @override
+  String get startYoung =>
+      'ক্যালোরির হিসাব শুধু প্রাপ্তবয়স্কদের জন্য, তাই ওই প্রশ্নগুলো আমরা বাদ দিচ্ছি। বাকি সব আপনার জন্যও।';
+
+  @override
+  String get startHeight => 'আপনার উচ্চতা কত?';
+
+  @override
+  String get startHeightNote => 'প্রতি মুহূর্তে আরও লম্বা।';
+
+  @override
+  String get startWeight => 'আপনার ওজন কত?';
+
+  @override
+  String get startWeightNote => 'শুরু করার জন্য একটি সংখ্যা, আর কিছু নয়।';
+
+  @override
+  String get startFat => 'আর শরীরের ফ্যাট?';
+
+  @override
+  String get startFatNote =>
+      'মোটামুটি একটি সংখ্যাই যথেষ্ট। এতে কতটা প্রোটিন দরকার, তা বোঝা সহজ হয়।';
+
+  @override
+  String get startFatEstimate => 'আন্দাজ করে দিন';
+
+  @override
+  String get startFatChoose => 'বেছে নিন বা মাপুন';
+
+  @override
+  String get startMove => 'আপনি কতটা চলাফেরা করেন?';
+
+  @override
+  String get startTraining => 'আপনি কি ওয়েট ট্রেনিং করেন?';
+
+  @override
+  String get startTrainingNote => 'বাজারের থলে বওয়া এতে ধরা হয় না। আপাতত।';
+
+  @override
+  String startTrainingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'সপ্তাহে $days দিন',
+      zero: 'এখন করি না',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startPlan => 'ওয়ার্কআউট প্ল্যান চান?';
+
+  @override
+  String get startPlanNote => 'কোন দিন কী করতে হবে, এটি বলে দেয়।';
+
+  @override
+  String get startPlanFits => 'আপনার দিনের সঙ্গে মেলে';
+
+  @override
+  String get startPlanTake => 'এই প্ল্যান মেনে চলুন';
+
+  @override
+  String get startNoPlan => 'প্ল্যান লাগবে না';
+
+  @override
+  String get startAim => 'আপনি কী চান?';
+
+  @override
+  String get startOwnNumber => 'আমার নিজের সংখ্যা আছে';
+
+  @override
+  String get startCalculate => 'আমার জন্য হিসাব করুন';
+
+  @override
+  String get startOwnNote => 'সাধারণ দিনে যত ক্যালোরি খেতে চান।';
+
+  @override
+  String get startGoal => 'এক সংখ্যায় আপনার দিন';
+
+  @override
+  String get startApp => 'নিজের মতো করে নিন';
+
+  @override
+  String get startAppNote => 'তিনটি সুইচ, প্রতিটিতে একটি করে বিন্দু।';
+
+  @override
+  String get startLock => 'ব্যাকআপ ফাইলে তালা দিন';
+
+  @override
+  String get startAi => 'বলুন বা ছবি তুলুন';
+
+  @override
+  String get startAiNote =>
+      'একটি বাক্য বা ছবি থেকে খাবার লেখা হয়ে যায়। এর জন্য কোনো AI পরিষেবার API কী লাগে। আপনি যা পাঠান, শুধু সেটুকুই সেখানে যায়।';
+
+  @override
+  String get startAiConnect => 'যুক্ত করুন';
+
+  @override
+  String startAiConnected(String name) {
+    return '$name যুক্ত হয়েছে।';
+  }
+
+  @override
+  String get startReady => 'সব তৈরি।';
+
+  @override
+  String get startReadyNote =>
+      'বিন্দুরা এখন একটু ঘুমোবে। আপনি শুরু করতে পারেন।';
+
+  @override
+  String get startNoGoal => 'এখনও কোনো লক্ষ্য নেই। এটি সেটিংসে পাবেন।';
+
+  @override
+  String get startAgain => 'শুরুটা আবার চালান';
+
+  @override
+  String get startAgainNote =>
+      'আপনার উত্তরগুলো ভরা থাকবে, ডায়েরির খাবারও থেকে যাবে।';
 }

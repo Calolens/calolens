@@ -79,7 +79,7 @@ A display number or headline is set at 153px and shrinks only as far as the widt
 
 - **Page max-width:** 600px on a tablet. The phone is the main size
 - **Page margin:** 18px
-- **Section gap:** 80px between the hero and the rest on a page with one message, such as the welcome page (42px on a phone lower than 850px, 26px below 700px). 42 to 53px between the groups of a working page. 26px only between a display number and what belongs to it, such as its progress, its question or the three level cards
+- **Section gap:** 80px between the hero and the rest on a page with one message, such as a poster (42px on a phone lower than 850px, 26px below 700px). 42 to 53px between the groups of a working page. 26px only between a display number and what belongs to it, such as its progress, its question or the three level cards
 - **Card padding:** 26px. 18px inside a row or where three cards share the width of a phone
 - **Element gap:** 18px
 
@@ -157,12 +157,6 @@ Space Grotesk 500 at 14 to 18px, black or `#5a585a`, aligned with the headline b
 
 Sticker cards or soft pastel circles (yellow, pink, blue), each with one thin line icon in black and a short label. Cards stand two by two. On a phone with less than 760px between its system bars they become one row of 55px circles with the name below at 13px, so that the foods to add again and the workout row below them stay in view. The workout row has one line: the workout that runs, the next one of the plan, or "Workout". With large text the circles stand two by two.
 
-### Phone Frame
-
-**Role:** Product preview on the welcome page. `PhoneFrame`
-
-A tall device frame with a white interior that shows the app, surrounded by scattered confetti chips (yellow, pink, blue) with short playful text. The frame has a 1px carbon border and a 17.5px radius. The chips are turned a few degrees and overlap the frame, like stickers.
-
 ### Confetti Dots
 
 **Role:** The mark of the app. `ConfettiDots`
@@ -197,7 +191,7 @@ Paper White, 1px carbon border, 35px radius, 26px padding on every side at every
 
 **Role:** Two to five short choices that are all visible. `Segments`
 
-Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill, whose corners then follow the thumb with 4px around it. After that a name takes a second line rather than get much smaller. No name is ever smaller than 13px.
+Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill, whose corners then follow the thumb with 4px around it. After that a name takes a second line rather than get much smaller. Where a word of three names would still break, they stand one below the other. No name is ever smaller than 13px.
 
 ### Choice Chip
 
@@ -276,6 +270,21 @@ Every fresh start plays the opening once, in about 1.2 seconds, while the diary 
 
 When the diary takes longer, the dots hop one after the other until it is ready, and after 400ms the page says "Opening your diary" in Ash Gray. The lens opens only once the first page is there, so nothing jumps. The page can be touched as soon as the lens opens. When the phone asks for less motion there is no opening: the page comes at once, or the still logo with the same words after 400ms. When the diary does not open, the page has a 35px headline, a Problem Card and its pills at the bottom.
 
+### Onboarding
+
+**Role:** The first start, played instead of read. It asks one thing on each page and sets up the app with the answers. `OnboardingScreen`, `Stage`, `Ruler`
+
+- **The three dots** of the logo are its actors: pink, yellow and blue, 1px carbon border, no face, no arms. They stay on the page the whole time and roll, hop or fly to their next place, so that all pages feel like one scene. They squash when they land and stretch when they jump, and a finger can flick them. On the page of the goal they grow into protein, carbs and fat, the colours they have everywhere
+- **A page.** The stage at the top, a 35px question, one short line, the control, and the button at the bottom. "Next" is a black pill. Only "I really ate this" and "Start my diary" are green, and they never share a page. On a phone 640px high the question, its control and the button are visible at once where the text has its normal size. Only notes, guides and the lower part of "Make it yours" may need a scroll. A second tap right after a page came does nothing, so a double tap skips no question
+- **Every answer is ready.** A page starts with a likely answer, or with the one given before. Only age, height and weight wait for the first touch, because a goal is never worked out from numbers nobody gave
+- **Skip.** 13px, Ash Gray, at the top corner, touch area 48px. It leaves the whole onboarding and keeps what was answered. A message says where to go on
+- **How far.** A 6px bar at the top fills with pink, yellow and blue, one after the other, on Plaster
+- **Humour.** The dots are funny, the words are dry: at most one such line on a page. Never about weight, a body or an appetite, and the pages for weight, body fat and the aim are kind and plain. Where a language has no fitting joke, the line says something useful
+- **Guides.** A page whose question has a guide shows it as a small ghost pill. It opens above the onboarding and leads back to the same page
+- **Ruler.** The number at 53px above a scale with thin carbon lines, a longer one at every fifth or tenth, and a carbon needle in the middle. A finger pulls the scale or the number, which rolls on and stops on a whole step. A tap on the number types it. A screen reader hears an amount that goes up and down
+- **Exceptions, only here.** The dots may move for longer than 600ms, and confetti falls on the last page too. They come to rest about five seconds after the last touch. When the phone asks for less motion they stand still in their pose, pages change at once, and everything works the same
+- **Again.** A row in Settings plays it from the beginning with every answer filled in. A goal or a plan is only replaced when something was changed, with undo
+
 ### Meal Photos
 
 **Role:** Looking back at what was eaten
@@ -338,7 +347,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 
 **Role:** The moment after a meal is saved
 
-Confetti chips in the three sticker colours fall once, in under a second, and come to rest around the calories of the meal. Never more than once, never on another page, and not at all when the phone asks for less motion.
+Confetti chips in the three sticker colours fall once, in under a second, and come to rest around the calories of the meal. Never more than once, on no other page except the last one of the onboarding, and not at all when the phone asks for less motion.
 
 ### Day Glass, Week and Calendar
 
@@ -360,12 +369,12 @@ Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The cho
 
 **Role:** The choice between English and the 22 languages of the Eighth Schedule of the Constitution of India. `LanguageScreen`
 
-- **Way in.** A row with a globe near the top of Settings, and a ghost pill with a globe at the top of the welcome page, both with the name of the language the app is in
+- **Way in.** A row with a globe near the top of Settings, and a ghost pill with a globe on the first page of the onboarding, both with the name of the language the app is in
 - **The list.** "Same as the phone" first, then every language by its English name. A row shows the language in its own script, so that its speakers find it, and its English name below. The chosen one is bone with a check. One tap changes the whole app at once, this page too, and nothing asks for a confirmation
 - **Beta.** A yellow tag marks a language whose translation probably has more mistakes. The top of the page says that AI wrote the translations, and the last row reports a mistake
 - **What follows.** The names of our own dishes, dates, the meal summary and its voice. Where there are no summaries in a language, the chosen row says in which language they stay. All other foods keep the name they came with
 
-**Right to left.** In Urdu and Kashmiri the whole page is mirrored: rows, arrows, the way back, charts, the week, the welcome picture and a note that leaves the pile. Time runs from right to left. The mark of the app, photos, numbers and logos are never mirrored. In code: `start` and `end` in place of left and right, and `Turned` around a drawing that has a direction.
+**Right to left.** In Urdu and Kashmiri the whole page is mirrored: rows, arrows, the way back, charts, the week, the pictures and a note that leaves the pile. Time runs from right to left. The mark of the app, photos, numbers and logos are never mirrored. In code: `start` and `end` in place of left and right, and `Turned` around a drawing that has a direction.
 
 **Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end.
 
@@ -528,7 +537,7 @@ This system deliberately avoids shadows. Elevation is communicated through surfa
 
 ## Imagery
 
-The user's own meal photos in cards with a 1px border (see Meal Photos), and the phone frame with its confetti chips on the welcome page. Foods have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal) and the figure for exercises (see Exercise Figure). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
+The user's own meal photos in cards with a 1px border (see Meal Photos). Foods have small pictures by volunteers (see Pictures of Foods). No other stock photography and no people, except the plain outlines for body fat (see Goal) and the figure for exercises (see Exercise Figure). The visual language is sticker-bomb and collage: colourful paper-like pieces around one clean element on a white canvas. The aesthetic reads as a designer's moodboard: curated chaos around a single clean reveal.
 
 ## Icons
 
@@ -560,9 +569,13 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | `stop` | Something failed, or a field needs attention | A click and a low knock |
 | `cheer` | The confetti falls | A patter of six light notes, one time |
 | `land`, `open` | The opening: a dot lands; the lens opens | Three soft notes, each higher; a faint slide up |
+| `notch` | One line of a ruler passes the needle | A faint tick, deep at the low end of the scale and high at the top |
+| `plop` | A dot of the onboarding lands, or is caught | One soft note, as deep as the fall was high |
+| `pile` | One more food on the first plate | A click that gets stronger with each food |
+| `arrive` | The goal appears at the end of the questions | A rise of three notes, then a full click |
 
 - Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read
-- One pattern at a time, and never one that repeats while the app waits
+- One pattern at a time, and never one that repeats while the app waits. A ruler plays at most one note every 40ms, so that a fast pull does not buzz
 - The feedback only repeats what the page shows or says. Nothing is told by touch alone
 - The phone's setting for touch feedback decides whether there is any. A phone whose motor does not know the notes uses its own feedback for the same kind of action, and leaves out the opening and the confetti
 
@@ -580,7 +593,7 @@ The look is loud, the behaviour is calm.
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
-- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Only the opening takes longer, and only once. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
+- **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Only the opening and the dots of the onboarding take longer. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference

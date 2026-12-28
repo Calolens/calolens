@@ -297,6 +297,18 @@ The decision step uses a cloud decision model only in Own key mode. In the offli
 
 Feature folders: `features/photo_log`, `features/search`, `features/diary`, `features/ai_providers`, `features/settings`, `features/onboarding`. Shared code lives in `core/`.
 
+### 4.4 Onboarding
+
+The first start asks one thing on each page and sets up the app with the answers (`features/onboarding/`).
+
+- **Pages.** `Answers.pages` lists the pages that apply, in their order. Without training days there is no plan page. Without age, height and weight there is no goal, unless someone types their own number. Under 18 the pages for body fat, daily movement, the aim and the goal are left out.
+- **One calculator.** The goal page and the onboarding share `GoalForm`, which holds the answers, checks them, works out the goal and saves it with a way back. A test compares both results.
+- **What is stored when.** Language, units and switches at once. Answers with each "Next", as long as there is no goal yet. The plan and the goal on their own pages. The first plate only becomes a meal with "I really ate this".
+- **Going on later.** The setting `start_page` remembers the page when the app is closed. It stays on this phone and is not in a backup.
+- **Playing it again.** `/again` opens the same pages with the answers filled in. Nothing is written unless an answer changed. A test plays it through and compares everything that is stored.
+- **The dots.** `Stage` moves three circles with springs, gravity and collisions in one painter, without rebuilding the page. Its clock stops when they rest, and never runs when the phone asks for less motion.
+- **Nothing is sent.** The onboarding needs no internet and asks for no permission of the phone. Only "Connect" on the page about photos and voice opens the AI setup with its own consent.
+
 ## 5. AI pipeline design
 
 ### 5.1 Two kinds of model, used together

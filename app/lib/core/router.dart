@@ -27,7 +27,7 @@ import '../features/log/speak_screen.dart';
 import '../features/photos/photos_screen.dart';
 import '../features/scan/scan_screen.dart';
 import '../features/settings/language_screen.dart';
-import '../features/settings/onboarding_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
 import '../features/pictures/credits_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
@@ -57,6 +57,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: ref.read(settingsProvider).onboarded ? '/' : '/welcome',
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: '/again',
+        builder: (_, _) => const OnboardingScreen(again: true),
+      ),
       StatefulShellRoute(
         builder: (_, _, shell) => _Tabs(shell, [for (final t in tabs) t.$3]),
         navigatorContainerBuilder: (_, shell, children) =>

@@ -1044,9 +1044,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalese => 'Free software under the AGPL-3.0 licence.';
 
   @override
-  String get welcomeTitle => 'Say it.\nSnap it.';
-
-  @override
   String get welcomeBody =>
       'Calories of Indian and other meals, encrypted on this phone. No account, no CaloLens server.';
 
@@ -1272,31 +1269,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startDiary => 'Start my diary';
-
-  @override
-  String get connectSarvam => 'AI for photos and speech';
-
-  @override
-  String get connectSarvamNote => 'Optional, with a Sarvam AI key';
-
-  @override
-  String get previewLabel =>
-      'A preview of the diary: 615 kcal eaten today, with breakfast and lunch. Stickers around it say 2 idli, dal and rice, and plus 118 kcal.';
-
-  @override
-  String get previewBreakfast => 'Idli, Sambar';
-
-  @override
-  String get previewLunch => 'Dal tadka, Rice';
-
-  @override
-  String get previewSay => '2 idli';
-
-  @override
-  String get previewSnap => 'Dal and rice';
-
-  @override
-  String get previewAdd => '+118 kcal';
 
   @override
   String get quickMatchOffer => 'Dishes from a photo, offline';
@@ -3478,9 +3450,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planStop => 'Stop following';
-
-  @override
   String get planStopped => 'You follow no plan now';
 
   @override
@@ -3714,11 +3683,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workoutGone => 'This workout is not there any more.';
-
-  @override
-  String aDay(String day, String note) {
-    return '$day, $note';
-  }
 
   @override
   String get trainingTitle => 'Training';
@@ -4544,4 +4508,197 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startSkip => 'Skip';
+
+  @override
+  String get startNext => 'Next';
+
+  @override
+  String get startNotNow => 'Not now';
+
+  @override
+  String get startLater => 'Later';
+
+  @override
+  String startPageOf(int n, int all) {
+    return 'Page $n of $all';
+  }
+
+  @override
+  String get startSkipped =>
+      'Your answers are kept. You can go on in Settings at any time.';
+
+  @override
+  String get typeNumber => 'Tap to type it';
+
+  @override
+  String get startHello => 'Hello.';
+
+  @override
+  String get startHelloNote =>
+      'We are three dots, and we have a few questions. You can change every answer later.';
+
+  @override
+  String get startHaveBackup => 'I have a backup';
+
+  @override
+  String get startPlate => 'What is on your plate?';
+
+  @override
+  String get startPlateNote => 'Tap a few foods. Chai counts. Sorry.';
+
+  @override
+  String startPlateAdd(String food, String kcal) {
+    return 'Put on the plate: $food, $kcal kcal';
+  }
+
+  @override
+  String get startPlateOff => 'Take the last one off';
+
+  @override
+  String get startAte => 'I really ate this';
+
+  @override
+  String get startPlaying => 'Just playing';
+
+  @override
+  String get startAteSaved => 'It is in your diary.';
+
+  @override
+  String get startKitchen => 'Which kitchen feels like home?';
+
+  @override
+  String get startKitchenNote =>
+      'It helps to recognise your meals. Eat everything else too.';
+
+  @override
+  String get startBothKitchens => 'Both';
+
+  @override
+  String get startAge => 'How old are you?';
+
+  @override
+  String get startAgeNote => 'The cake is only decoration.';
+
+  @override
+  String get startYoung =>
+      'The calorie calculator is only for adults, so we leave those questions out. Everything else works for you too.';
+
+  @override
+  String get startHeight => 'How tall are you?';
+
+  @override
+  String get startHeightNote => 'Taller by the second.';
+
+  @override
+  String get startWeight => 'What do you weigh?';
+
+  @override
+  String get startWeightNote => 'A number to start from, nothing more.';
+
+  @override
+  String get startFat => 'And your body fat?';
+
+  @override
+  String get startFatNote =>
+      'A rough number is enough. It helps to find the right protein.';
+
+  @override
+  String get startFatEstimate => 'Estimate it for me';
+
+  @override
+  String get startFatChoose => 'Choose or measure';
+
+  @override
+  String get startMove => 'How much do you move?';
+
+  @override
+  String get startTraining => 'Do you lift weights?';
+
+  @override
+  String get startTrainingNote => 'Shopping bags don’t count. Yet.';
+
+  @override
+  String startTrainingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days a week',
+      one: '1 day a week',
+      zero: 'Not at the moment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startPlan => 'Want a workout plan?';
+
+  @override
+  String get startPlanNote => 'It tells you what to do on which day.';
+
+  @override
+  String get startPlanFits => 'Fits your days';
+
+  @override
+  String get startPlanTake => 'Follow this plan';
+
+  @override
+  String get startNoPlan => 'No plan';
+
+  @override
+  String get startAim => 'What would you like?';
+
+  @override
+  String get startOwnNumber => 'I have my own number';
+
+  @override
+  String get startCalculate => 'Work it out for me';
+
+  @override
+  String get startOwnNote => 'The calories you want to eat on a normal day.';
+
+  @override
+  String get startGoal => 'Your day in one number';
+
+  @override
+  String get startApp => 'Make it yours';
+
+  @override
+  String get startAppNote => 'Three switches, one dot each.';
+
+  @override
+  String get startLock => 'Lock backup files';
+
+  @override
+  String get startAi => 'Say it or snap it';
+
+  @override
+  String get startAiNote =>
+      'A sentence or a photo becomes a meal. That needs a key from an AI service, and only gets what you send.';
+
+  @override
+  String get startAiConnect => 'Connect';
+
+  @override
+  String startAiConnected(String name) {
+    return '$name is connected.';
+  }
+
+  @override
+  String get startReady => 'Ready.';
+
+  @override
+  String get startReadyNote => 'The dots need a nap now. You can start.';
+
+  @override
+  String get startNoGoal => 'No goal yet. You find it in Settings.';
+
+  @override
+  String get startAgain => 'Play the start again';
+
+  @override
+  String get startAgainNote =>
+      'Your answers are filled in, and your meals stay.';
 }

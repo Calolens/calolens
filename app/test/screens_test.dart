@@ -1139,8 +1139,12 @@ void main() {
         {'data': <Object>[]},
       ],
     });
-    await start(t, settings: const AppSettings(), http: http);
-    await t.tap(find.text('AI for photos and speech'));
+    await start(
+      t,
+      settings: const AppSettings(startPage: 'ai'),
+      http: http,
+    );
+    await t.tap(find.text('Connect'));
     await settle(t);
 
     final use = find.widgetWithText(FilledButton, 'Check key and use');
@@ -1168,37 +1172,13 @@ void main() {
     await t.tap(use);
     await settle(t);
     expect(secrets.values[apiKeyName('sarvam')], 'my-key');
-    // Straight to the diary, not back through the list of providers.
-    expect(find.text('kcal eaten today'), findsOneWidget);
+    // Straight back to the onboarding, not through the list of providers.
+    expect(find.text('Sarvam AI is connected.'), findsOneWidget);
     // The key is nowhere in the database.
     final saved = await finish(t, db.select(db.settings).get());
     for (final s in saved) {
       expect(s.value, isNot(contains('my-key')));
     }
-    await stop(t);
-  });
-
-  testWidgets('the first start takes one tap and needs no AI', (t) async {
-    await start(t, settings: const AppSettings());
-    await t.tap(find.text('Start my diary'));
-    await settle(t);
-    expect(find.bySemanticsLabel('Log a meal'), findsOneWidget);
-    expect(find.text('Start my diary'), findsNothing);
-    // It does not come back at the next start.
-    expect(await finish(t, db.select(db.settings).get()), isNotEmpty);
-    await stop(t);
-  });
-
-  testWidgets('the other providers are one step back from Sarvam', (t) async {
-    await start(t, settings: const AppSettings());
-    await t.tap(find.text('AI for photos and speech'));
-    await settle(t);
-    await t.tap(find.bySemanticsLabel('Back'));
-    await settle(t);
-    expect(find.text('Anthropic'), findsOneWidget);
-    await t.tap(find.bySemanticsLabel('Back'));
-    await settle(t);
-    expect(find.text('kcal eaten today'), findsOneWidget);
     await stop(t);
   });
 
@@ -1854,15 +1834,6 @@ void main() {
     await stop(t);
   });
 
-  testWidgets('the first page is clear on a phone held sideways', (t) async {
-    await start(t, settings: const AppSettings(), size: const Size(740, 360));
-    final title = t.getRect(find.text('Say it.\nSnap it.'));
-    final button = t.getRect(find.text('Start my diary'));
-    expect(title.bottom, lessThan(button.top));
-    await see(t, find.text('AI for photos and speech'));
-    await stop(t);
-  });
-
   testWidgets('add several foods from search without leaving it', (t) async {
     await start(t);
     await t.tap(find.bySemanticsLabel('Log a meal'));
@@ -1945,7 +1916,12 @@ void main() {
     Future<void> add(String food) async {
       await t.enterText(find.byType(TextField), food);
       await settle(t);
-      await t.tap(find.bySemanticsLabel(RegExp('^Add .*$food')).first);
+      // A busy computer finds the food a little later.
+      final found = find.bySemanticsLabel(RegExp('^Add .*$food'));
+      for (var i = 0; i < 100 && found.evaluate().isEmpty; i++) {
+        await settle(t);
+      }
+      await t.tap(found.first);
       await settle(t);
     }
 

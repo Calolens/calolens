@@ -1057,9 +1057,6 @@ class AppLocalizationsKs extends AppLocalizations {
   String get legalese => 'AGPL-3.0 لایسَنسَس تَحَت مُفت سافٹویر۔';
 
   @override
-  String get welcomeTitle => 'وَنِو۔\nفوٹو تُلِو۔';
-
-  @override
   String get welcomeBody =>
       'ہِنٛدوستٲنۍ تہٕ باقی کھیٚنٕچہٕ کیلوری، یَتھی فونَس پؠٹھ اِنکرِپٹ۔ نہٕ کانٛہہ اَکاونٹ، نہٕ کانٛہہ CaloLens سَروَر۔';
 
@@ -1286,31 +1283,6 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startDiary => 'میٲنۍ ڈایری شُروٗع کٔرِو';
-
-  @override
-  String get connectSarvam => 'فوٹو تہٕ آوازٕ خٲطرٕ AI';
-
-  @override
-  String get connectSarvamNote => 'ضَروٗری نہٕ، Sarvam AI کُنٛزِ سۭتۍ';
-
-  @override
-  String get previewLabel =>
-      'ڈایری ہٕنٛز اَکھ جھَلَک: اَز کھیٚمَژٕ ⁦615 kcal⁩، ناشتہٕ تہٕ دۄپہرُک بَتہٕ سان۔ اَنٛدۍ پٔکھۍ سٹیٖکَرَن پؠٹھ چھُ لیٖکھِتھ 2 اِڈلی، دال تہٕ بَتہٕ، تہٕ جَمع ⁦118 kcal⁩۔';
-
-  @override
-  String get previewBreakfast => 'اِڈلی، سامبَر';
-
-  @override
-  String get previewLunch => 'دال تَڑکا، بَتہٕ';
-
-  @override
-  String get previewSay => '2 اِڈلی';
-
-  @override
-  String get previewSnap => 'دال تہٕ بَتہٕ';
-
-  @override
-  String get previewAdd => '⁦+118 kcal⁩';
 
   @override
   String get quickMatchOffer => 'فوٹو پؠٹھہٕ پَکوان، اِنٹرنیٹ وَرٲے';
@@ -3514,9 +3486,6 @@ class AppLocalizationsKs extends AppLocalizations {
   }
 
   @override
-  String get planStop => 'یہِ پلان ترٛٲوِو';
-
-  @override
   String get planStopped => 'تُہۍ چھِوٕ نہٕ وۄنۍ کُنہِ پلانَس پؠٹھ پَکان';
 
   @override
@@ -3751,11 +3720,6 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get workoutGone => 'یہِ ورک آوٹ چھُ نہٕ وۄنۍ مَوجوٗد۔';
-
-  @override
-  String aDay(String day, String note) {
-    return '$day، $note';
-  }
 
   @override
   String get trainingTitle => 'ٹریننگ';
@@ -4580,4 +4544,198 @@ class AppLocalizationsKs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get startSkip => 'ترٛٲوِو';
+
+  @override
+  String get startNext => 'برٛونٛہہ';
+
+  @override
+  String get startNotNow => 'وُنۍ نہٕ';
+
+  @override
+  String get startLater => 'پَتہٕ';
+
+  @override
+  String startPageOf(int n, int all) {
+    return '$all مَنٛزٕ صَفہٕ $n';
+  }
+
+  @override
+  String get startSkipped =>
+      'تُہٕنٛدۍ جَواب چھِ مَحفوٗظ۔ سیٹنگز مَنٛزٕ ہیٚکِو کُنہِ تہِ وِزِ برٛونٛہہ پٔکِتھ۔';
+
+  @override
+  String get typeNumber => 'لیٚکھنہٕ خٲطرٕ دَبٲوِو';
+
+  @override
+  String get startHello => 'آداب۔';
+
+  @override
+  String get startHelloNote =>
+      'أسۍ چھِ ترٛےٚ نۄقطہٕ تہٕ سانۍ چھِ کینٛہہ سَوال۔ تُہۍ ہیٚکِو پرٛیتھ جَواب پَتہٕ بَدلٲوِتھ۔';
+
+  @override
+  String get startHaveBackup => 'مےٚ نِش چھُ بیک اَپ';
+
+  @override
+  String get startPlate => 'تُہنٛزِ پلیٹہِ منٛز کیٛا چھُ؟';
+
+  @override
+  String get startPlateNote =>
+      'کینٛژَن چیٖزَن پؠٹھ دَبٲوِو۔ چاے تہِ چھےٚ گَنزرنہٕ یِوان۔ مٲفی۔';
+
+  @override
+  String startPlateAdd(String food, String kcal) {
+    return 'پلیٹہِ منٛز تھٲوِو: $food، ⁦$kcal kcal⁩';
+  }
+
+  @override
+  String get startPlateOff => 'ٲخری چیٖز ہَٹٲوِو';
+
+  @override
+  String get startAte => 'مےٚ چھُ پٔزۍ یہِ کھیوٚمُت';
+
+  @override
+  String get startPlaying => 'صِرف اوس کھیل';
+
+  @override
+  String get startAteSaved => 'یہِ چھُ تُہنٛزِ ڈایریِہ منٛز۔';
+
+  @override
+  String get startKitchen => 'کُس چوکہٕ چھُ گَرٕ ہیوٗ باسان؟';
+
+  @override
+  String get startKitchenNote =>
+      'یَمہِ سۭتۍ چھےٚ تُہُنٛد کھیٚن پَرزناوَنَس منٛز مَدَد میلان۔ باقی سورُے تہِ کھیٚیِو۔';
+
+  @override
+  String get startBothKitchens => 'دۄشوَے';
+
+  @override
+  String get startAge => 'تُہٕنٛز وٲنٛس کٔژ چھےٚ؟';
+
+  @override
+  String get startAgeNote => 'کیک چھُ صِرف سَجاوَٹہِ خٲطرٕ۔';
+
+  @override
+  String get startYoung =>
+      'کیلوری کیلکولیٹَر چھُ صِرف بالِغَن خٲطرٕ، اَوَے چھِ أسۍ تِم سَوال ترٛاوان۔ باقی سورُے چھُ تُہنٛدِ خٲطرٕ تہِ۔';
+
+  @override
+  String get startHeight => 'تُہُنٛد قَد کوٗت چھُ؟';
+
+  @override
+  String get startHeightNote => 'پرٛیتھ لَمحہٕ بیٚیہِ تھوٚد۔';
+
+  @override
+  String get startWeight => 'تُہُنٛد وَزَن کوٗت چھُ؟';
+
+  @override
+  String get startWeightNote => 'شُروٗ کرنہٕ خٲطرٕ اَکھ نَمبَر، بَس یوٗتُے۔';
+
+  @override
+  String get startFat => 'تہٕ جِسمٕچ چَربی؟';
+
+  @override
+  String get startFatNote =>
+      'اَنٛدازٕ چھُ کٲفی۔ یَمہِ سۭتۍ چھےٚ صٔحیح پروٹین طَے کَرنَس منٛز مَدَد میلان۔';
+
+  @override
+  String get startFatEstimate => 'اَنٛدازٕ کٔرِو';
+
+  @override
+  String get startFatChoose => 'ژٲرِو یا میٖنِو';
+
+  @override
+  String get startMove => 'تُہۍ کوٗتاہ چھِوٕ پَکان پھیران؟';
+
+  @override
+  String get startTraining => 'تُہۍ چھِوا ویٹ ٹریننگ کَران؟';
+
+  @override
+  String get startTrainingNote =>
+      'سَبزی ہٕنٛدۍ تھیلہٕ چھِ نہٕ گَنزرنہٕ یِوان۔ وُنۍ تام۔';
+
+  @override
+  String startTrainingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'ہَفتَس منٛز $days دۄہ',
+      zero: 'وُنۍ کینٛس نہٕ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startPlan => 'ورک آوُٹ پلان گَژھیا؟';
+
+  @override
+  String get startPlanNote => 'یہِ چھُ وَنان زِ کَمہِ دۄہہٕ کیٛا چھُ کَرُن۔';
+
+  @override
+  String get startPlanFits => 'تُہنٛدیَن دۄہَن مُطٲبِق';
+
+  @override
+  String get startPlanTake => 'یہِ پلان اَپنٲوِو';
+
+  @override
+  String get startNoPlan => 'کانٛہہ پلان نہٕ';
+
+  @override
+  String get startAim => 'تُہۍ کیٛا چھِوٕ یَژھان؟';
+
+  @override
+  String get startOwnNumber => 'مےٚ چھُ پَنُن نَمبَر';
+
+  @override
+  String get startCalculate => 'میٛانہِ خٲطرٕ کٔرِو حِساب';
+
+  @override
+  String get startOwnNote => 'عام دۄہہٕ یِژٕ کیلوری تُہۍ کھیٚنہِ یَژھان چھِوٕ۔';
+
+  @override
+  String get startGoal => 'تُہُنٛد دۄہ أکِس نَمبَرَس منٛز';
+
+  @override
+  String get startApp => 'پَنُن بَنٲوِو';
+
+  @override
+  String get startAppNote => 'ترٛےٚ سوِچ، پرٛیتھ نۄقطَس اَکھ۔';
+
+  @override
+  String get startLock => 'بیک اَپ فایلہٕ کٔرِو لاک';
+
+  @override
+  String get startAi => 'ؤنِو یا فوٹو تُلِو';
+
+  @override
+  String get startAiNote =>
+      'أکِس جُملَس یا فوٹو پؠٹھہٕ چھُ کھیٚن دَرٕج گَژھان۔ اَمہِ خٲطرٕ چھےٚ کُنہِ AI خٕدمَتٕچ کُنٛز ضروٗری۔ تَتھ چھُ صِرف تی میلان یہِ تُہۍ سوزان چھِوٕ۔';
+
+  @override
+  String get startAiConnect => 'جوڑِو';
+
+  @override
+  String startAiConnected(String name) {
+    return '$name آو جوڑنہٕ۔';
+  }
+
+  @override
+  String get startReady => 'سورُے تَیار۔';
+
+  @override
+  String get startReadyNote => 'نۄقطہٕ کَرَن وۄنۍ ہَنا آرام۔ تُہۍ کٔرِو شُروٗ۔';
+
+  @override
+  String get startNoGoal => 'وُنۍ چھُ نہٕ کانٛہہ ہَدَف۔ یہِ میلہِ سیٹنگز منٛز۔';
+
+  @override
+  String get startAgain => 'شُروٗعات بیٚیہِ چَلٲوِو';
+
+  @override
+  String get startAgainNote =>
+      'تُہٕنٛدۍ جَواب آسَن بٔرِتھ تہٕ تُہُنٛد کھیٚن روزِ تِتھُے۔';
 }
