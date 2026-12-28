@@ -295,6 +295,25 @@ void main() {
     await a.stop();
   });
 
+  testWidgets('the large number is pulled or typed', (t) async {
+    final a = Start(t);
+    await a.open(settings: const AppSettings(startPage: 'height'));
+    final cm = RegExp(r'^(\d{3})()$');
+    final before = a.shown(cm).$1;
+    await t.timedDrag(
+      find.text('$before'),
+      const Offset(-55, 0),
+      const Duration(milliseconds: 1500),
+    );
+    await a.settle();
+    final after = a.shown(cm).$1;
+    expect(after, greaterThan(before + 1));
+    expect(find.byType(TextField), findsNothing);
+    await a.tap(find.text('$after'));
+    expect(find.byType(TextField), findsOneWidget);
+    await a.stop();
+  });
+
   testWidgets('played again it changes nothing by itself', (t) async {
     final a = Start(t);
     await a.open();

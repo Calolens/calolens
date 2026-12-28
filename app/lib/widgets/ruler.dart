@@ -171,6 +171,18 @@ class _RulerState extends State<Ruler> with SingleTickerProviderStateMixin {
     );
   }
 
+  /// The number pulls as well as the scale below it.
+  Widget _pulling({required Widget child, GestureTapUpCallback? onTapUp}) =>
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: onTapUp == null,
+        onHorizontalDragDown: (_) => _at.stop(),
+        onHorizontalDragUpdate: _pull,
+        onHorizontalDragEnd: _let,
+        onTapUp: onTapUp,
+        child: child,
+      );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l, shown = _text(_shown);
@@ -178,33 +190,41 @@ class _RulerState extends State<Ruler> with SingleTickerProviderStateMixin {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(
-          button: true,
-          label: '${widget.name}, $said',
-          hint: l.typeNumber,
-          excludeSemantics: true,
-          onTap: _type,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _type,
-            child: MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.3,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  // A number and its unit, in every language.
-                  textDirection: TextDirection.ltr,
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  spacing: Gap.x7,
-                  children: [
-                    Text(
-                      shown,
-                      style: CountStyle.of(context, gray: _e.own == null),
+        _pulling(
+          child: SizedBox(
+            width: double.infinity,
+            child: Center(
+              heightFactor: 1,
+              child: Semantics(
+                button: true,
+                label: '${widget.name}, $said',
+                hint: l.typeNumber,
+                excludeSemantics: true,
+                onTap: _type,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _type,
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.3,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        // A number and its unit, in every language.
+                        textDirection: TextDirection.ltr,
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        spacing: Gap.x7,
+                        children: [
+                          Text(
+                            shown,
+                            style: CountStyle.of(context, gray: _e.own == null),
+                          ),
+                          if (!_feet)
+                            Text(widget.unit, style: context.text.titleMedium),
+                        ],
+                      ),
                     ),
-                    if (!_feet)
-                      Text(widget.unit, style: context.text.titleMedium),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -219,11 +239,7 @@ class _RulerState extends State<Ruler> with SingleTickerProviderStateMixin {
           decreasedValue: _text(_shown - _e.shownStep),
           onIncrease: () => _by(1),
           onDecrease: () => _by(-1),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onHorizontalDragDown: (_) => _at.stop(),
-            onHorizontalDragUpdate: _pull,
-            onHorizontalDragEnd: _let,
+          child: _pulling(
             onTapUp: (d) =>
                 _by(d.localPosition.dx > context.size!.width / 2 ? 1 : -1),
             child: RepaintBoundary(

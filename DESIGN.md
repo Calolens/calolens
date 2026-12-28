@@ -281,7 +281,7 @@ When the diary takes longer, the dots hop one after the other until it is ready,
 - **How far.** A 6px bar at the top fills with pink, yellow and blue, one after the other, on Plaster
 - **Humour.** The dots are funny, the words are dry: at most one such line on a page. Never about weight, a body or an appetite, and the pages for weight, body fat and the aim are kind and plain. Where a language has no fitting joke, the line says something useful
 - **Guides.** A page whose question has a guide shows it as a small ghost pill. It opens above the onboarding and leads back to the same page
-- **Ruler.** The number at 53px above a scale with thin carbon lines, a longer one at every fifth or tenth, and a carbon needle in the middle. A finger pulls the scale, which rolls on and stops on a whole step. A tap on the number types it. A screen reader hears an amount that goes up and down
+- **Ruler.** The number at 53px above a scale with thin carbon lines, a longer one at every fifth or tenth, and a carbon needle in the middle. A finger pulls the scale or the number, which rolls on and stops on a whole step. A tap on the number types it. A screen reader hears an amount that goes up and down
 - **Exceptions, only here.** The dots may move for longer than 600ms, and confetti falls on the last page too. They come to rest about five seconds after the last touch. When the phone asks for less motion they stand still in their pose, pages change at once, and everything works the same
 - **Again.** A row in Settings plays it from the beginning with every answer filled in. A goal or a plan is only replaced when something was changed, with undo
 

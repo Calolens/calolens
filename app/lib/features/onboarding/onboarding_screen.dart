@@ -303,7 +303,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ? 110
                         : math.max(
                             110,
-                            height * page.stage * (height < 700 ? 0.85 : 1),
+                            height * page.stage * (height < 700 ? 0.72 : 1),
                           ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Gap.page),

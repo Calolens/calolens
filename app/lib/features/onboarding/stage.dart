@@ -440,7 +440,7 @@ class _StageState extends State<Stage> with SingleTickerProviderStateMixin {
         final r = round(0.17);
         // One falls off once, and climbs back.
         if (i == 2 && !_still && _t > 1.3 && _t < 2.5) {
-          return (Offset(x + w * 0.27 + r * 1.6, g - r), r);
+          return (Offset(math.min(x + w * 0.27 + r * 1.6, w - r), g - r), r);
         }
         return (Offset(x + side * 2.05 * r, _scales.top - r), r);
       case Act.fat:

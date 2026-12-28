@@ -106,7 +106,8 @@ StartPage platePage(StartContext c) {
   }
 
   return StartPage(
-    stage: 0.29,
+    // Two buttons and the names of the dishes need room on a short phone.
+    stage: MediaQuery.sizeOf(c.context).height < 780 ? 0.26 : 0.29,
     cue: Cue(Act.plate, count: plate.length),
     title: l.startPlate,
     note: l.startPlateNote,
