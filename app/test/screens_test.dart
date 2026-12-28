@@ -73,6 +73,15 @@ Future<T> finish<T>(WidgetTester t, Future<T> work) async {
   return work;
 }
 
+/// Waits for something on the page. Writing a file draws no frames, so on a
+/// slow disk [settle] alone can be over before the file is.
+Future<void> until(WidgetTester t, Finder f, {bool there = true}) async {
+  for (var i = 0; i < 100 && f.evaluate().isEmpty == there; i++) {
+    await settle(t);
+  }
+  expect(f, there ? findsOneWidget : findsNothing);
+}
+
 /// Keeps every reply back until [gate] opens.
 class _SlowAi extends FakeAi {
   _SlowAi(super.replies);
@@ -581,14 +590,14 @@ void main() {
     await review(t, draft(photo: base64Decode(pixel)));
     await t.tap(save);
     await t.binding.handlePopRoute();
-    await settle(t);
+    await until(t, find.text('The meal was not saved. Try again.'));
     expect(save, findsNothing);
-    expect(find.text('The meal was not saved. Try again.'), findsOneWidget);
     await rename('away', 'meals');
     await t.tap(find.text('Open'));
     await settle(t);
     await t.tap(save);
-    await settle(t);
+    // The page closes once the meal is saved.
+    await until(t, save, there: false);
     expect(await finish(t, db.select(db.meals).get()), hasLength(1));
     await stop(t);
   });
