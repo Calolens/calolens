@@ -51,29 +51,6 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'support.dart';
 
-/// Pumps frames while letting database threads finish. It gives up after a
-/// few seconds, so an endless spinner fails a test instead of hanging it.
-Future<void> settle(WidgetTester t) async {
-  for (var i = 0, quiet = 0; i < 150 && quiet < 4; i++) {
-    await t.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 5)),
-    );
-    await t.pump(const Duration(milliseconds: 100));
-    quiet = t.binding.hasScheduledFrame ? 0 : quiet + 1;
-  }
-}
-
-/// Waits for database work started inside the test's fake clock.
-Future<T> finish<T>(WidgetTester t, Future<T> work) async {
-  var done = false;
-  work.whenComplete(() => done = true).ignore();
-  for (var i = 0; i < 100 && !done; i++) {
-    await settle(t);
-  }
-  expect(done, isTrue, reason: 'The database did not answer.');
-  return work;
-}
-
 /// Waits for something on the page. Writing a file draws no frames, so on a
 /// slow disk [settle] alone can be over before the file is.
 Future<void> until(WidgetTester t, Finder f, {bool there = true}) async {
@@ -1916,12 +1893,7 @@ void main() {
     Future<void> add(String food) async {
       await t.enterText(find.byType(TextField), food);
       await settle(t);
-      // A busy computer finds the food a little later.
-      final found = find.bySemanticsLabel(RegExp('^Add .*$food'));
-      for (var i = 0; i < 100 && found.evaluate().isEmpty; i++) {
-        await settle(t);
-      }
-      await t.tap(found.first);
+      await t.tap(find.bySemanticsLabel(RegExp('^Add .*$food')).first);
       await settle(t);
     }
 
@@ -2207,10 +2179,7 @@ void main() {
 
   testWidgets('a dish stands once in the search', (t) async {
     // Four dishes have the same name in both sources of the real foods.
-    await start(
-      t,
-      foods: () => PackDatabase.open(File('assets/food/core.sqlite')),
-    );
+    await start(t, foods: () => testPack(File('assets/food/core.sqlite')));
     GoRouter.of(t.element(find.byType(Scaffold).last)).push('/search').ignore();
     await settle(t);
     for (final (query, id) in [

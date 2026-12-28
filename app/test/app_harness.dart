@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
+import 'support.dart' as support;
 
 /// The whole app with an empty diary, for tests of its pages.
 class App {
@@ -84,28 +85,9 @@ class App {
     await settle();
   }
 
-  /// Pumps frames while letting database threads finish. It gives up after a
-  /// few seconds, so an endless spinner fails a test instead of hanging it.
-  Future<void> settle() async {
-    for (var i = 0, quiet = 0; i < 150 && quiet < 4; i++) {
-      await t.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 5)),
-      );
-      await t.pump(const Duration(milliseconds: 100));
-      quiet = t.binding.hasScheduledFrame ? 0 : quiet + 1;
-    }
-  }
+  Future<void> settle() => support.settle(t);
 
-  /// Waits for database work started inside the test's fake clock.
-  Future<T> finish<T>(Future<T> work) async {
-    var done = false;
-    work.whenComplete(() => done = true).ignore();
-    for (var i = 0; i < 100 && !done; i++) {
-      await settle();
-    }
-    expect(done, isTrue, reason: 'The database did not answer.');
-    return work;
-  }
+  Future<T> finish<T>(Future<T> work) => support.finish(t, work);
 
   /// Lets drift close its streams before the test ends.
   Future<void> stop() async {
@@ -133,14 +115,6 @@ class App {
           .first,
     );
     await settle();
-  }
-
-  /// Waits for what a slow answer of the food table brings.
-  Future<void> wait(Finder f) async {
-    for (var i = 0; i < 100 && f.evaluate().isEmpty; i++) {
-      await settle();
-    }
-    expect(f, findsWidgets);
   }
 
   Future<void> tap(Finder f) async {
