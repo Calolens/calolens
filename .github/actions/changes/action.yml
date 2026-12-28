@@ -1,0 +1,39 @@
+# Which checks does this change need? The rules are in .github/changes.sh.
+# It is a step and not a job, so that every job always runs and reports.
+name: Changes
+description: Says which checks the changed files need
+outputs:
+  checks:
+    description: The food database builder and the pictures
+    value: ${{ steps.need.outputs.checks }}
+  tests:
+    description: The tests of the app and its packages
+    value: ${{ steps.need.outputs.tests }}
+  build:
+    description: The Android build
+    value: ${{ steps.need.outputs.build }}
+runs:
+  using: composite
+  steps:
+    - id: need
+      shell: bash
+      env:
+        WORKFLOW: ${{ github.workflow }}
+        EVENT: ${{ github.event_name }}
+        BEFORE: ${{ github.event.before }}
+      run: |
+        set -euo pipefail
+        range=(all)
+        # A release and a run started by hand always check everything.
+        if [ "$WORKFLOW" != Release ]; then
+          if [ "$EVENT" = pull_request ]; then
+            # The first parent is the branch this will be merged into.
+            range=(HEAD^1 HEAD)
+          elif [ "$EVENT" = push ] && git fetch --quiet --depth=1 origin "$BEFORE"; then
+            range=("$BEFORE" HEAD)
+          fi
+        fi
+        need=$(.github/changes.sh "${range[@]}")
+        echo "$need" | tee -a "$GITHUB_OUTPUT"
+        skipped=$(sed -n 's/=false//p' <<< "$need" | paste -sd ' ')
+        if [ -n "$skipped" ]; then echo "::notice::These files do not need: $skipped"; fi

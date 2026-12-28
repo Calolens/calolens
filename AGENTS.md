@@ -46,3 +46,5 @@ Write plainly, state only what was tested, and remove what is no longer true. A 
 ## Code
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks and the code layout.
+
+**CI runs only what a change needs, and never less.** The rules are in `.github/changes.sh`, and [docs/releasing.md](docs/releasing.md#what-runs-when) explains them. When a check starts to read a new file or folder, look at the rules in the same change. Leave a file out only when it cannot affect the check.
