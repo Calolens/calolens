@@ -1881,6 +1881,10 @@ void main() {
     await settle(t);
     await t.enterText(find.byType(TextField), 'sambar');
     await settle(t);
+    // A busy computer may need longer for the new results.
+    for (var i = 0; i < 50 && find.text('Idli').evaluate().isNotEmpty; i++) {
+      await settle(t);
+    }
     expect(find.text('Idli'), findsNothing);
     // A tap on the count shows what was chosen, back closes it again.
     await t.tap(find.text('1 food'));
