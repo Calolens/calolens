@@ -8,7 +8,7 @@ import '../../../core/text.dart';
 import '../../../core/theme.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/controls.dart';
-import '../../../widgets/grow.dart';
+import '../../../widgets/fold.dart';
 import '../../../widgets/surfaces.dart';
 import '../../guides/guide.dart';
 import '../../workout/figure/figure.dart';
@@ -36,9 +36,9 @@ StartPage trainingPage(StartContext c) {
           style: c.context.text.titleMedium,
         ),
       ),
-      Grow(
+      Fold(
         child: days == 0 || c.answers.young
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x18),
                 child: Column(

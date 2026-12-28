@@ -25,7 +25,7 @@ import 'barcode.dart';
 import 'custom_food_screen.dart';
 import 'portion_sheet.dart';
 import '../../widgets/pill_label.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 import '../../widgets/whole_words.dart';
 
 final _resultsProvider = FutureProvider.autoDispose
@@ -462,9 +462,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ),
         ),
-        bottomNavigationBar: Grow(
+        bottomNavigationBar: Fold(
           child: _chosen.isEmpty
-              ? const SizedBox(width: double.infinity)
+              ? null
               : _Tray(
                   _chosen.values.toList(),
                   slot: widget.slot,

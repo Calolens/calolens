@@ -25,6 +25,17 @@ abstract final class Feel {
   static void press() =>
       _play([(Note.click, 0.5, 0)], HapticFeedback.lightImpact);
 
+  /// The Log button was held, and its choices rise above it.
+  static void lift() =>
+      _play([(Note.rise, 0.45, 0)], HapticFeedback.mediumImpact);
+
+  /// The rest between two sets is over.
+  static void rested() => _play([
+    (Note.low, 0.7, 0),
+    (Note.click, 0.9, 160),
+    (Note.click, 1, 160),
+  ], HapticFeedback.heavyImpact);
+
   /// Another choice, day, page or switch.
   static void select() =>
       _play([(Note.tick, 0.55, 0)], HapticFeedback.selectionClick);

@@ -11,13 +11,15 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/units.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
+import '../../widgets/signed_line.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
 import '../workout/workout_rows.dart';
 import 'draft.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 import '../food/portion_sheet.dart';
 import '../pictures/food_sign.dart';
 
@@ -39,9 +41,15 @@ Future<void> showLogActions(
   WidgetRef ref, [
   MealSlot? slot,
 ]) async {
-  final l = context.l, now = DateTime.now();
-  final fromDiary = GoRouter.of(context).state.uri.path == '/';
-  final day = fromDiary ? ref.read(selectedDayProvider) : now;
+  final l = context.l, now = DateTime.now(), day = logDay(context, ref);
+  final settings = ref.read(settingsProvider), opened = settings.logTip;
+  final tip = slot == null && opened >= 4 && opened < 7;
+  if (slot == null && opened >= 0 && opened < 7) {
+    ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(logTip: opened + 1))
+        .ignore();
+  }
   var to = slot ?? MealSlot.at(now);
   final picked = await showAppSheet<Object>(
     context,
@@ -53,28 +61,65 @@ Future<void> showLogActions(
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (tip) ...[
+          SignedLine(AppIcons.info, l.logHoldTip, small: true),
+          const SizedBox(height: Gap.x13),
+        ],
         StatefulBuilder(
           builder: (_, setState) =>
               SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
         ),
         const SizedBox(height: Gap.x18),
         _Ways(onChoose: (w) => Navigator.pop(sheet, w)),
-        _AddAgain(onPick: (r) => Navigator.pop(sheet, r)),
+        _AddAgain(tip: tip, onPick: (r) => Navigator.pop(sheet, r)),
         const SizedBox(height: Gap.x18),
         WorkoutWay(onChoose: (path) => Navigator.pop(sheet, path)),
       ],
     ),
   );
   if (picked == null || !context.mounted) return;
-  // The screens that follow log to the chosen day.
-  if (!fromDiary) ref.read(selectedDayProvider.notifier).today();
   if (picked is String) {
+    toLogDay(context, ref);
     await context.push<void>(picked);
     return;
   }
-  if (picked is LogWay) return startLog(context, ref, to, picked);
-  final r = picked as RecentFood;
-  await _saveNow(context, ref, to, [
+  if (picked is LogWay) return logWay(context, ref, to, picked);
+  await logAgain(context, ref, to, picked as RecentFood);
+}
+
+/// The day that a meal goes to: the one shown in the Diary. The other pages do
+/// not show a day, so from there it is today.
+DateTime logDay(BuildContext context, WidgetRef ref) =>
+    _inDiary(context) ? ref.read(selectedDayProvider) : ref.read(todayProvider);
+
+bool _inDiary(BuildContext context) =>
+    GoRouter.of(context).state.uri.path == '/';
+
+/// The screens that follow log to the chosen day.
+void toLogDay(BuildContext context, WidgetRef ref) {
+  if (!_inDiary(context)) ref.read(selectedDayProvider.notifier).today();
+}
+
+/// Opens one of the ways to log.
+Future<void> logWay(
+  BuildContext context,
+  WidgetRef ref,
+  MealSlot slot,
+  LogWay way,
+) {
+  toLogDay(context, ref);
+  return startLog(context, ref, slot, way);
+}
+
+/// Logs a food with the amount of last time, with undo.
+Future<void> logAgain(
+  BuildContext context,
+  WidgetRef ref,
+  MealSlot slot,
+  RecentFood r,
+) {
+  toLogDay(context, ref);
+  return _saveNow(context, ref, slot, [
     DraftItem.pick(r.food, r.portion, Origin.search, fat: r.fat),
   ]);
 }
@@ -90,6 +135,14 @@ double _roomOf(BuildContext context) {
 bool _round(BuildContext context) =>
     context.largeText || _roomOf(context) < 760;
 
+/// The four ways with their signs and colours.
+List<(LogWay, IconData, String, Color)> logWays(AppLocalizations l) => [
+  (LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow),
+  (LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink),
+  (LogWay.search, AppIcons.search, l.logSearch, Hue.blue),
+  (LogWay.scan, AppIcons.barcode, l.logScan, Hue.bone),
+];
+
 /// The four ways: cards, and circles on a small phone, where cards would push
 /// the foods below the edge.
 class _Ways extends StatelessWidget {
@@ -103,12 +156,7 @@ class _Ways extends StatelessWidget {
     final round = _round(context);
     final across = round && !large ? 4 : 2;
     final ways = [
-      for (final (w, icon, label, color) in [
-        (LogWay.speak, AppIcons.mic, l.logSpeak, Hue.yellow),
-        (LogWay.photo, AppIcons.camera, l.logPhoto, Hue.pink),
-        (LogWay.search, AppIcons.search, l.logSearch, Hue.blue),
-        (LogWay.scan, AppIcons.barcode, l.logScan, Hue.bone),
-      ])
+      for (final (w, icon, label, color) in logWays(l))
         Expanded(
           child: WayButton(
             icon: icon,
@@ -221,7 +269,10 @@ class SlotPicker extends StatelessWidget {
 
 /// What was eaten lately, with the amount of last time. One tap logs it.
 class _AddAgain extends ConsumerWidget {
-  const _AddAgain({required this.onPick});
+  const _AddAgain({required this.onPick, required this.tip});
+
+  /// A line above takes the room of a food.
+  final bool tip;
 
   final void Function(RecentFood) onPick;
 
@@ -230,17 +281,18 @@ class _AddAgain extends ConsumerWidget {
     final l = context.l;
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
     // As many as fit without scrolling, with the workout below them.
-    final rows = switch (_roomOf(context) - (_round(context) ? 73 : 233)) {
+    final rows = switch (_roomOf(context) -
+        (_round(context) ? 73 : 233) -
+        (tip ? 60 : 0)) {
       > 740 => 4,
       > 660 => 3,
       > 560 => 2,
       _ => 1,
     };
     // The sheet grows when the foods arrive, in place of a jump.
-    return Grow(
-      duration: Motion.quick,
+    return Fold(
       child: recent.isEmpty
-          ? const SizedBox(width: double.infinity)
+          ? null
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

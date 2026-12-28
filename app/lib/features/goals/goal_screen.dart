@@ -16,7 +16,7 @@ import '../guides/guide.dart';
 import '../guides/guide_link.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 import '../../widgets/number_row.dart';
 import '../../widgets/signed_line.dart';
 import 'body_fat_sheet.dart';
@@ -233,9 +233,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                     ),
                     if (_f.manual) ..._ownNumber() else ..._questions(),
                     ..._trainingDaySwitch(g, example: example),
-                    Grow(
+                    Fold(
                       child: _f.tooYoung || example || g.warnings.isEmpty
-                          ? const SizedBox(width: double.infinity)
+                          ? null
                           : Padding(
                               padding: const EdgeInsets.only(top: Gap.x18),
                               child: Semantics(
@@ -388,9 +388,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         _f.activity,
         onChanged: (a) => setState(() => _f.activity = a),
       ),
-      Grow(
+      Fold(
         child: _f.learnedKcal.round() == 0
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x13),
                 child: SignedLine(
@@ -405,9 +405,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       ),
       SectionTitle(l.weightTraining),
       _number(_f.days, l.trainingDaysName, l.unitAWeek, icon: AppIcons.protein),
-      Grow(
+      Fold(
         child: !_f.body.lifts
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x18),
                 child: Column(
@@ -491,9 +491,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   List<Widget> _trainingDaySwitch(Goal g, {required bool example}) {
     final split = example || _f.tooYoung ? null : _f.split(g);
     return [
-      Grow(
+      Fold(
         child: split == null
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x26),
                 child: MergeSemantics(

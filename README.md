@@ -59,6 +59,7 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 **Log a meal**
 
 - **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The app asks about what a photo cannot show, such as the portion or the oil.
+- **Hold Log and slide.** The four ways to log and the two foods you eat most at this time of day rise above the button. Slide to one and let go.
 - **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet. Each row lights up once it was read, and you compare the numbers with the photo before you save the food as your own.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 
@@ -70,9 +71,14 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 **Reach your goal**
 
 - **Goal calculator.** For losing fat, building muscle or both, with protein, carbs and fat you can edit. [How the numbers are worked out](docs/goals-and-training.md).
-- **Workout log.** Ready plans for the gym or at home, and a moving figure with tips for each of the 74 exercises.
+- **Workout log.** Ready plans for the gym or at home, a moving figure with tips for each of the 74 exercises, and a rest that counts down between sets.
 - **Trends and check-ins.** See your week, your weight and your training. Every two weeks the app says whether your goal works.
+- **Reminders, if you want them.** For meals that are not logged yet, workout days, the end of a rest, your weight, the check-in and a backup. All are off at first, each has its own switch and time, and none shows what you ate or weigh.
 - **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. One icon at the top switches them between English and Hindi, whatever language the app is in.
+
+<p align="center">
+  <img src="docs/images/faster.png" width="620" alt="Three pages: the choices above the Log button with two usual foods and four ways to log, the switches for the reminders, and a workout with a rest that counts down">
+</p>
 
 **Yours alone**
 
@@ -130,11 +136,12 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
 - **Nutrition tables are read in English only**, and digits can be misread. In a test with 45 new labels, 89% of the values were right and 2% were wrong without a mark. That was with product photos on a computer, not with a phone in a shop.
 - **Goals are estimates.** They follow published formulas and studies. No doctor or dietitian has checked them for this app. No trainer has checked the exercise drawings and tips.
-- Tested on Android 11 and 12 emulators, on Android 11 with real Sarvam calls. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
+- Tested on Android 11, 12 and 14 emulators, on Android 11 with real Sarvam calls. Reminders were tried on 12 and 14. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods, UK foods and packaged products keep the names they came with.
 - Built to run on iOS too, but not yet built or tested there.
-- Not included yet: reminders, app lock, health app sync.
+- **Reminders depend on the phone.** Android may wait up to an hour while the phone lies unused, and some makers hold reminders back to save battery. The Notifications page has a test button and says what to do. We have not tried this on a real phone over several days.
+- Not included yet: app lock, health app sync.
 
 ## Build
 

@@ -33,6 +33,7 @@ void main() {
   final all = <String, void Function()>{
     'turn': Feel.turn,
     'press': Feel.press,
+    'lift': Feel.lift,
     'select': Feel.select,
     'more': () => Feel.step(up: true),
     'less': () => Feel.step(up: false),

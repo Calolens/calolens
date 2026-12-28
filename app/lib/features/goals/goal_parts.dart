@@ -7,7 +7,7 @@ import '../../core/theme.dart';
 import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Whole percent, without a sign.
@@ -254,9 +254,9 @@ class AimPicker extends StatelessWidget {
           value: aim,
           onChanged: (a) => onChanged(a, first(body, a)),
         ),
-        Grow(
+        Fold(
           child: speeds.length < 2
-              ? const SizedBox(width: double.infinity)
+              ? null
               : Padding(
                   padding: const EdgeInsets.only(top: Gap.x9),
                   child: Segments<double>(

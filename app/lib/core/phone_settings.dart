@@ -17,3 +17,11 @@ Future<void> openPhoneSettings() async {
     // The page still says where to allow it.
   }
 }
+
+/// Opens the page of the phone where this app may be allowed to show a message
+/// at an exact second. The answer is known when the app comes back.
+Future<void> askExactTimes() async {
+  if (!Platform.isAndroid) return;
+  await const MethodChannel('app.calolens/phone')
+      .invokeMethod<void>('allowExactTimes');
+}

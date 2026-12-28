@@ -3622,11 +3622,6 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯍꯧꯈꯤꯕ ꯋꯔꯀꯑꯥꯎꯠꯇ ꯑꯗꯣꯝꯅ ꯁꯦꯠ ꯈꯨꯗꯤꯡꯃꯛꯇ ꯀꯌꯥꯔꯛ ꯇꯧꯒꯗꯕ ꯑꯗꯨ ꯃꯄꯨꯡ ꯐꯥꯅ ꯇꯧꯔꯦ꯫ ꯉꯁꯤ ꯑꯔꯨꯝꯕ ꯈꯔ ꯍꯦꯜꯂꯤ꯫';
 
   @override
-  String sinceLastSet(String time) {
-    return 'ꯍꯧꯈꯤꯕ ꯁꯦꯠꯇꯒꯤ $time';
-  }
-
-  @override
   String get addSet => 'ꯁꯦꯠ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
 
   @override
@@ -4698,4 +4693,164 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get startAgainNote => 'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯆꯥꯛꯂꯨꯛꯁꯤꯡ ꯃꯗꯨꯃꯛ ꯂꯩꯒꯅꯤ꯫';
+
+  @override
+  String get logHoldTip =>
+      'ꯇꯤꯞ: “ꯏꯁꯤꯟꯕꯤꯌꯨ” ꯅꯝꯗꯨꯅ ꯊꯝꯂꯒ ꯃꯊꯛꯇ ꯆꯤꯡꯈꯠꯂꯕꯗꯤ ꯍꯦꯟꯅ ꯊꯨꯅ ꯈꯟꯕ ꯌꯥꯢ꯫';
+
+  @override
+  String get notifications => 'ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ';
+
+  @override
+  String get notificationsOff => 'ꯄꯨꯝꯅꯃꯛ ꯑꯣꯐꯅꯤ';
+
+  @override
+  String get notificationsNote => 'ꯆꯥꯛ, ꯋꯔꯀꯑꯥꯎꯠ, ꯑꯔꯨꯝꯕ ꯑꯃꯁꯨꯡ ꯕꯦꯀꯑꯞ';
+
+  @override
+  String get notificationsIntro =>
+      'ꯔꯤꯃꯥꯏꯟꯗꯔꯁꯤꯡ ꯐꯣꯟ ꯑꯁꯤꯃꯛꯇ ꯁꯦꯝꯃꯤ꯫ ꯃꯈꯣꯢꯅ ꯑꯗꯣꯝꯅ ꯆꯥꯈꯤꯕ ꯅꯠꯇ꯭ꯔꯒ ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕ ꯀꯩꯗꯧꯉꯩꯗꯁꯨ ꯎꯠꯇꯦ꯫';
+
+  @override
+  String get remindMeals => 'ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯏꯁꯤꯟꯗ꯭ꯔꯤꯕ ꯆꯥꯛ';
+
+  @override
+  String get remindMealsNote => 'ꯆꯥꯛ ꯑꯗꯨ ꯑꯍꯥꯡꯕ ꯑꯣꯢꯔꯤꯉꯩ ꯈꯛꯇꯗ';
+
+  @override
+  String remindAt(String time) {
+    return '$time ꯗ';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '$time ꯗ, ꯑꯗꯣꯝꯒꯤ ꯅꯣꯔꯃꯦꯜ ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡꯗ';
+  }
+
+  @override
+  String get remindNever => 'ꯆꯥꯛ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯏꯁꯤꯟꯗꯦ';
+
+  @override
+  String get remindFollow => 'ꯑꯩꯒꯤ ꯅꯣꯔꯃꯦꯜ ꯃꯇꯝ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ';
+
+  @override
+  String get remindWorkout => 'ꯋꯔꯀꯑꯥꯎꯠꯀꯤ ꯅꯨꯃꯤꯠ';
+
+  @override
+  String get remindWorkoutNote => 'ꯑꯗꯣꯝꯒꯤ ꯄ꯭ꯂꯥꯟꯒꯤ ꯅꯨꯃꯤꯠꯁꯤꯡꯗ';
+
+  @override
+  String get remindNoPlan => 'ꯑꯗꯣꯝꯅ ꯄ꯭ꯂꯥꯟ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯔꯕꯗ ꯍꯧꯒꯅꯤ';
+
+  @override
+  String get remindRest => 'ꯄꯣꯠꯊꯥꯕ ꯂꯣꯢꯔꯕꯗ';
+
+  @override
+  String get remindRestNote => 'ꯁꯦꯠ ꯑꯅꯤꯒꯤ ꯃꯔꯛꯇ ꯁꯤꯒꯅꯦꯜ ꯑꯃ, ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕꯁꯨ';
+
+  @override
+  String get remindRestOpen =>
+      'ꯑꯦꯞ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯂꯤꯉꯩ ꯈꯛꯇꯗ꯫ ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕꯁꯨ ꯁꯤꯒꯅꯦꯜ ꯐꯪꯅꯕ, ꯆꯞ ꯆꯥꯕ ꯃꯇꯝꯗ ꯈꯪꯍꯟꯅꯕ ꯐꯣꯟꯅ ꯑꯌꯥꯕ ꯄꯤꯕ ꯃꯊꯧ ꯇꯥꯢ꯫';
+
+  @override
+  String get remindAllow => 'ꯑꯌꯥꯕ ꯄꯤꯕꯤꯌꯨ';
+
+  @override
+  String get remindWeight => 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯃꯨꯛ ꯑꯔꯨꯝꯕ';
+
+  @override
+  String get remindWeightNote => 'ꯅꯨꯃꯤꯠ 7 ꯑꯔꯨꯝꯕ ꯑꯣꯟꯗ꯭ꯔꯕ ꯈꯛꯇꯗ';
+
+  @override
+  String get remindCheckIn => 'ꯆꯌꯣꯜ ꯑꯅꯤꯗ ꯑꯃꯨꯛ ꯄꯥꯟꯗꯝ ꯌꯦꯡꯁꯤꯟꯕ';
+
+  @override
+  String get remindCheckInNote => 'ꯆꯥꯛ ꯑꯃꯁꯨꯡ ꯑꯔꯨꯝꯕ ꯃꯔꯥꯡ ꯀꯥꯅ ꯏꯁꯤꯟꯂꯕ ꯈꯛꯇꯗ';
+
+  @override
+  String get remindBackup => 'ꯊꯥ ꯑꯃꯗ ꯑꯃꯨꯛ ꯕꯦꯀꯑꯞ';
+
+  @override
+  String get remindBackupNote => 'ꯑꯔꯣꯢꯕ ꯕꯦꯀꯑꯞꯀꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯆꯥꯛ ꯌꯥꯎꯔꯕ ꯈꯛꯇꯗ';
+
+  @override
+  String get remindBlocked =>
+      'ꯑꯗꯣꯝꯒꯤ ꯐꯣꯟꯅ CaloLens ꯀꯤ ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ ꯎꯠꯇꯦ꯫ ꯐꯣꯟꯒꯤ ꯁꯦꯇꯤꯡꯁꯇ ꯑꯌꯥꯕ ꯄꯤꯕꯤꯌꯨ꯫';
+
+  @override
+  String get remindTest => 'ꯑꯃ ꯊꯥꯗꯨꯅ ꯌꯦꯡꯕꯤꯌꯨ';
+
+  @override
+  String get remindTestTitle => 'ꯃꯁꯤ ꯇꯦꯁꯠ ꯑꯃꯅꯤ';
+
+  @override
+  String get remindTestBody => 'ꯑꯗꯣꯝꯒꯤ ꯔꯤꯃꯥꯏꯟꯗꯔꯁꯤꯡ ꯑꯁꯨꯝꯅ ꯎꯕ ꯐꯪꯒꯅꯤ꯫';
+
+  @override
+  String get remindMissing => 'ꯔꯤꯃꯥꯏꯟꯗꯔ ꯂꯥꯛꯈꯤꯗ꯭ꯔꯕ꯭ꯔꯥ?';
+
+  @override
+  String get remindMissingBody =>
+      'ꯐꯣꯟ ꯈꯔꯅ ꯕꯦꯇꯔꯤ ꯀꯟꯅꯕ ꯔꯤꯃꯥꯏꯟꯗꯔ ꯊꯤꯡꯉꯤ꯫ ꯐꯣꯟꯒꯤ ꯁꯦꯇꯤꯡꯁ ꯍꯥꯡꯗꯣꯛꯄꯤꯌꯨ, CaloLens ꯈꯟꯕꯤꯌꯨ, ꯑꯗꯨꯒ ꯃꯁꯥꯅ ꯍꯧꯅꯕ ꯑꯃꯁꯨꯡ ꯕꯦꯇꯔꯤꯒꯤ ꯂꯤꯃꯤꯠ ꯌꯥꯎꯗꯅ ꯆꯠꯅꯕ ꯑꯌꯥꯕ ꯄꯤꯕꯤꯌꯨ꯫ ꯔꯤꯃꯥꯏꯟꯗꯔ ꯑꯁꯤ ꯄꯨꯡ ꯑꯃ ꯐꯥꯎꯕ ꯊꯦꯡꯅ ꯂꯥꯛꯄꯁꯨ ꯌꯥꯢ꯫';
+
+  @override
+  String get noticeMealBody =>
+      'ꯑꯗꯣꯝꯅ ꯀꯔꯤ ꯆꯥꯈꯤꯕꯒꯦ? ꯍꯥꯢꯕꯤꯌꯨ, ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯇꯣ ꯑꯃ ꯂꯧꯕꯤꯌꯨ꯫';
+
+  @override
+  String get noticeWorkout => 'ꯉꯁꯤ ꯋꯔꯀꯑꯥꯎꯠꯀꯤ ꯅꯨꯃꯤꯠꯅꯤ';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'ꯃꯊꯪꯒꯤ: $name';
+  }
+
+  @override
+  String get noticeRest => 'ꯄꯣꯠꯊꯥꯕ ꯂꯣꯢꯔꯦ';
+
+  @override
+  String get noticeRestBody => 'ꯃꯊꯪꯒꯤ ꯁꯦꯠꯀꯤ ꯃꯇꯝ ꯌꯧꯔꯦ';
+
+  @override
+  String get noticeWeight => 'ꯑꯔꯨꯝꯕ ꯑꯣꯟꯕꯒꯤ ꯃꯇꯝ ꯌꯧꯔꯦ';
+
+  @override
+  String get noticeWeightBody =>
+      'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯃꯨꯛꯅ ꯃꯔꯥꯡ ꯀꯥꯢ꯫ ꯆꯌꯣꯜ ꯈꯔꯒꯤ ꯑꯍꯣꯡꯕ ꯑꯗꯨꯅ ꯃꯔꯨ ꯑꯣꯢ꯫';
+
+  @override
+  String get noticeCheckIn => 'ꯆꯌꯣꯜ ꯑꯅꯤ ꯂꯣꯢꯔꯦ';
+
+  @override
+  String get noticeCheckInBody => 'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ ꯀꯔꯝꯅ ꯆꯠꯂꯤꯕꯒꯦ ꯌꯦꯡꯕꯤꯌꯨ꯫';
+
+  @override
+  String get noticeBackup => 'ꯕꯦꯀꯑꯞ ꯑꯃ ꯁꯦꯚ ꯇꯧꯕꯤꯌꯨ';
+
+  @override
+  String get noticeBackupBody => 'ꯑꯗꯣꯝꯒꯤ ꯗꯥꯌꯔꯤ ꯐꯣꯟ ꯑꯁꯤ ꯈꯛꯇꯗ ꯂꯩ꯫';
+
+  @override
+  String get startRemind => 'ꯆꯥꯛ ꯏꯁꯤꯟꯅꯕ ꯅꯤꯡꯁꯤꯡꯍꯟꯕꯤꯌꯨ';
+
+  @override
+  String restLeft(String time) {
+    return 'ꯄꯣꯠꯊꯥꯕ: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'ꯄꯣꯠꯊꯥꯕ ꯂꯣꯢꯔꯕ $time ꯁꯨꯔꯦ';
+  }
+
+  @override
+  String restLength(String time) {
+    return 'ꯄꯣꯠꯊꯥꯕ $time꯫ ꯍꯣꯡꯗꯣꯛꯅꯕ ꯅꯝꯕꯤꯌꯨ꯫';
+  }
+
+  @override
+  String get timeEarlier => 'ꯍꯦꯟꯅ ꯉꯟꯅ';
+
+  @override
+  String get timeLater => 'ꯍꯦꯟꯅ ꯊꯦꯡꯅ';
 }

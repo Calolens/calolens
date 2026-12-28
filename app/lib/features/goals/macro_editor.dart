@@ -7,7 +7,7 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/units.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 import '../../widgets/signed_line.dart';
 import 'goal_parts.dart';
 
@@ -110,9 +110,9 @@ class _EditorState extends State<_Editor> {
           const SizedBox(height: Gap.x18),
         ],
         Text(l.energyStays(fmt(_g.kcal)), style: context.text.bodySmall),
-        Grow(
+        Fold(
           child: notes.isEmpty
-              ? const SizedBox(width: double.infinity)
+              ? null
               : Semantics(
                   liveRegion: true,
                   child: Column(

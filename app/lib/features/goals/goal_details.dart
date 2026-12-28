@@ -8,6 +8,9 @@ import '../../core/state.dart';
 /// Where the answers of the goal page are stored.
 const goalDetailsKey = 'goal_details';
 
+/// Where the day of the last answered check-in is stored.
+const checkInKey = 'check_in';
+
 /// The answers of the goal page that other pages need.
 class GoalDetails {
   const GoalDetails({

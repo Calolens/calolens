@@ -118,6 +118,7 @@ ICONS = {
     "body": "person",
     "steps": "sneaker-move",
     "timer": "timer",
+    "bell": "bell",
     "guides": "books",
     "plan": "notepad",
     "sleep": "moon-stars",

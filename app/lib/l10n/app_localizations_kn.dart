@@ -3633,11 +3633,6 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಕಳೆದ ಸಲ ಪ್ರತಿ ಸೆಟ್‌ನಲ್ಲೂ ಅಷ್ಟೂ ಬಾರಿ ಪೂರ್ತಿಯಾಗಿ ಮಾಡಿದಿರಿ. ಇಂದು ತೂಕ ಸ್ವಲ್ಪ ಹೆಚ್ಚು.';
 
   @override
-  String sinceLastSet(String time) {
-    return 'ಕಳೆದ ಸೆಟ್ ನಂತರ $time';
-  }
-
-  @override
   String get addSet => 'ಸೆಟ್ ಸೇರಿಸಿ';
 
   @override
@@ -4728,4 +4723,164 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get startAgainNote =>
       'ನಿಮ್ಮ ಉತ್ತರಗಳು ತುಂಬಿರುತ್ತವೆ, ನಿಮ್ಮ ಊಟಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.';
+
+  @override
+  String get logHoldTip =>
+      'ಸಲಹೆ: “ದಾಖಲಿಸಿ” ಬಟನ್ ಒತ್ತಿ ಹಿಡಿದು ಮೇಲಕ್ಕೆ ಸರಿಸಿದರೆ ಬೇಗ ಆರಿಸಬಹುದು.';
+
+  @override
+  String get notifications => 'ನೋಟಿಫಿಕೇಶನ್‌ಗಳು';
+
+  @override
+  String get notificationsOff => 'ಎಲ್ಲವೂ ಆಫ್ ಆಗಿವೆ';
+
+  @override
+  String get notificationsNote => 'ಊಟ, ವರ್ಕೌಟ್, ತೂಕ ಮತ್ತು ಬ್ಯಾಕಪ್';
+
+  @override
+  String get notificationsIntro =>
+      'ರಿಮೈಂಡರ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ತಯಾರಾಗುತ್ತವೆ. ನೀವು ತಿಂದದ್ದನ್ನು ಅಥವಾ ನಿಮ್ಮ ತೂಕವನ್ನು ಅವು ಎಂದಿಗೂ ತೋರಿಸುವುದಿಲ್ಲ.';
+
+  @override
+  String get remindMeals => 'ಇನ್ನೂ ದಾಖಲಾಗದ ಊಟಗಳು';
+
+  @override
+  String get remindMealsNote => 'ಆ ಊಟ ಇನ್ನೂ ಖಾಲಿ ಇದ್ದರೆ ಮಾತ್ರ';
+
+  @override
+  String remindAt(String time) {
+    return '$time ಗೆ';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '$time ಗೆ, ನಿಮ್ಮ ಎಂದಿನ ಸಮಯದ ನಂತರ';
+  }
+
+  @override
+  String get remindNever => 'ಈ ಊಟವನ್ನು ನೀವು ದಾಖಲಿಸುವುದಿಲ್ಲ';
+
+  @override
+  String get remindFollow => 'ನನ್ನ ಎಂದಿನ ಸಮಯ ಅನುಸರಿಸಿ';
+
+  @override
+  String get remindWorkout => 'ವರ್ಕೌಟ್ ದಿನಗಳು';
+
+  @override
+  String get remindWorkoutNote => 'ನಿಮ್ಮ ಪ್ಲಾನ್‌ನ ದಿನಗಳಲ್ಲಿ';
+
+  @override
+  String get remindNoPlan => 'ನೀವು ಪ್ಲಾನ್ ಅನುಸರಿಸಿದಾಗ ಶುರುವಾಗುತ್ತದೆ';
+
+  @override
+  String get remindRest => 'ವಿಶ್ರಾಂತಿ ಮುಗಿದಾಗ';
+
+  @override
+  String get remindRestNote =>
+      'ಎರಡು ಸೆಟ್‌ಗಳ ನಡುವೆ ಒಂದು ಸೂಚನೆ, ಸ್ಕ್ರೀನ್ ಆಫ್ ಇದ್ದರೂ ಬರುತ್ತದೆ';
+
+  @override
+  String get remindRestOpen =>
+      'ಆ್ಯಪ್ ತೆರೆದಿರುವಾಗ ಮಾತ್ರ. ಸ್ಕ್ರೀನ್ ಆಫ್ ಇದ್ದಾಗಲೂ ಸೂಚನೆ ಬರಬೇಕಾದರೆ, ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ತಿಳಿಸಲು ಫೋನ್ ಅನುಮತಿ ನೀಡಬೇಕು.';
+
+  @override
+  String get remindAllow => 'ಅನುಮತಿ ನೀಡಿ';
+
+  @override
+  String get remindWeight => 'ವಾರಕ್ಕೊಮ್ಮೆ ತೂಕ';
+
+  @override
+  String get remindWeightNote => 'ನೀವು 7 ದಿನಗಳಿಂದ ತೂಕ ನೋಡಿಲ್ಲದಿದ್ದರೆ ಮಾತ್ರ';
+
+  @override
+  String get remindCheckIn => 'ಎರಡು ವಾರಕ್ಕೊಮ್ಮೆ ಪ್ರಗತಿ ಪರಿಶೀಲನೆ';
+
+  @override
+  String get remindCheckInNote => 'ಸಾಕಷ್ಟು ಊಟ ಮತ್ತು ತೂಕ ದಾಖಲಾಗಿದ್ದರೆ ಮಾತ್ರ';
+
+  @override
+  String get remindBackup => 'ತಿಂಗಳಿಗೊಮ್ಮೆ ಬ್ಯಾಕಪ್';
+
+  @override
+  String get remindBackupNote => 'ಕಳೆದ ಬ್ಯಾಕಪ್ ನಂತರ ಹೊಸ ಊಟಗಳಿದ್ದರೆ ಮಾತ್ರ';
+
+  @override
+  String get remindBlocked =>
+      'ನಿಮ್ಮ ಫೋನ್ CaloLens ನೋಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ತೋರಿಸುತ್ತಿಲ್ಲ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅವಕ್ಕೆ ಅನುಮತಿ ನೀಡಿ.';
+
+  @override
+  String get remindTest => 'ಒಂದನ್ನು ಕಳುಹಿಸಿ ನೋಡಿ';
+
+  @override
+  String get remindTestTitle => 'ಇದು ಪರೀಕ್ಷೆಗಾಗಿ ಮಾತ್ರ';
+
+  @override
+  String get remindTestBody => 'ನಿಮ್ಮ ರಿಮೈಂಡರ್‌ಗಳು ಹೀಗೆ ಕಾಣಿಸುತ್ತವೆ.';
+
+  @override
+  String get remindMissing => 'ರಿಮೈಂಡರ್ ಬರಲಿಲ್ಲವೇ?';
+
+  @override
+  String get remindMissingBody =>
+      'ಕೆಲವು ಫೋನ್‌ಗಳು ಬ್ಯಾಟರಿ ಉಳಿಸಲು ರಿಮೈಂಡರ್‌ಗಳನ್ನು ತಡೆಹಿಡಿಯುತ್ತವೆ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆದು, CaloLens ಆರಿಸಿ. ಅದು ತಾನಾಗಿಯೇ ಶುರುವಾಗಲು ಮತ್ತು ಬ್ಯಾಟರಿ ಮಿತಿ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡಲು ಅನುಮತಿ ನೀಡಿ. ರಿಮೈಂಡರ್ ಹೆಚ್ಚೆಂದರೆ ಒಂದು ಗಂಟೆ ತಡವಾಗಿಯೂ ಬರಬಹುದು.';
+
+  @override
+  String get noticeMealBody => 'ನೀವು ಏನು ತಿಂದಿರಿ? ಹೇಳಿ, ಅಥವಾ ಫೋಟೋ ತೆಗೆಯಿರಿ.';
+
+  @override
+  String get noticeWorkout => 'ಇಂದು ವರ್ಕೌಟ್ ದಿನ';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'ಮುಂದಿನದು: $name';
+  }
+
+  @override
+  String get noticeRest => 'ವಿಶ್ರಾಂತಿ ಮುಗಿಯಿತು';
+
+  @override
+  String get noticeRestBody => 'ಮುಂದಿನ ಸೆಟ್‌ಗೆ ಸಮಯವಾಯಿತು';
+
+  @override
+  String get noticeWeight => 'ತೂಕ ನೋಡುವ ಸಮಯ';
+
+  @override
+  String get noticeWeightBody =>
+      'ವಾರಕ್ಕೊಮ್ಮೆ ಸಾಕು. ಕೆಲವು ವಾರಗಳಲ್ಲಿ ಆಗುವ ಬದಲಾವಣೆಯೇ ಮುಖ್ಯ.';
+
+  @override
+  String get noticeCheckIn => 'ಎರಡು ವಾರ ಪೂರ್ಣವಾಗಿದೆ';
+
+  @override
+  String get noticeCheckInBody => 'ನಿಮ್ಮ ಗುರಿ ಹೇಗೆ ಸಾಗುತ್ತಿದೆ ನೋಡಿ.';
+
+  @override
+  String get noticeBackup => 'ಬ್ಯಾಕಪ್ ಉಳಿಸಿ';
+
+  @override
+  String get noticeBackupBody => 'ನಿಮ್ಮ ಡೈರಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇದೆ.';
+
+  @override
+  String get startRemind => 'ಊಟ ದಾಖಲಿಸಲು ನನಗೆ ನೆನಪಿಸಿ';
+
+  @override
+  String restLeft(String time) {
+    return 'ವಿಶ್ರಾಂತಿ: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'ವಿಶ್ರಾಂತಿ ಮುಗಿದು $time';
+  }
+
+  @override
+  String restLength(String time) {
+    return 'ವಿಶ್ರಾಂತಿ $time. ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.';
+  }
+
+  @override
+  String get timeEarlier => 'ಇನ್ನೂ ಬೇಗ';
+
+  @override
+  String get timeLater => 'ಇನ್ನೂ ತಡವಾಗಿ';
 }

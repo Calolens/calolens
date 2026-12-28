@@ -19,10 +19,10 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/surfaces.dart';
+import '../../widgets/fold.dart';
 import '../../widgets/signed_line.dart';
+import '../../widgets/surfaces.dart';
 import 'backup.dart';
-import '../../widgets/grow.dart';
 
 /// A chosen backup: its name, a copy of it, and whether it is locked.
 typedef _Chosen = ({String name, File file, bool locked});
@@ -241,6 +241,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   void _save(String? passphrase, bool withPhotos) {
     final l = context.l, service = _service;
+    final settings = ref.read(settingsProvider.notifier);
+    // A meal that is logged while the file is made is not in it.
+    final began = DateTime.now();
     _run(
       () async {
         final file = await _copy();
@@ -269,6 +272,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                   bytes: await file.readAsBytes(),
                 );
           if (saved == null) return null;
+          await settings.change((s) => s.copyWith(lastBackup: began));
           return _Success(
             eyebrow: (l) => l.backupIs,
             word: (l) => l.backupSavedWord,
@@ -478,9 +482,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         value: settings.lockBackup,
         onChanged: (v) => _change((s) => s.copyWith(lockBackup: v)),
       ),
-      Grow(
+      Fold(
         child: !settings.lockBackup
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x13, bottom: Gap.x18),
                 child: Column(
@@ -512,10 +516,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       _passField(onDone: _show ? _create : _againFocus.requestFocus),
       const SizedBox(height: Gap.x11),
       if (_passProblem == null) _LengthHint(_pass.text.length),
-      Grow(
+      Fold(
         // A passphrase that can be read needs no second try.
         child: _show
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x13),
                 child: _field(

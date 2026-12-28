@@ -3626,11 +3626,6 @@ class AppLocalizationsSd extends AppLocalizations {
       'पोएं वर्कआउट में तव्हां हर सेट में सभु भेरा पूरा कया। अॼु वज़नु थोरो वधीक आहे।';
 
   @override
-  String sinceLastSet(String time) {
-    return 'पोएं सेट खे $time थिया';
-  }
-
-  @override
   String get addSet => 'सेट शामिल करियो';
 
   @override
@@ -4715,4 +4710,168 @@ class AppLocalizationsSd extends AppLocalizations {
   @override
   String get startAgainNote =>
       'तव्हां जा जवाब भरियल हूंदा ऐं तव्हां जो खाधो जीअं जो तीअं रहंदो।';
+
+  @override
+  String get logHoldTip =>
+      'सलाह: “लिखो” खे दॿाए रखो ऐं आङुरि मथे सरकायो, चूंड जल्दी थींदी।';
+
+  @override
+  String get notifications => 'नोटिफ़िकेशन';
+
+  @override
+  String get notificationsOff => 'सभु बंद';
+
+  @override
+  String get notificationsNote => 'भोजन, वर्कआउट, वज़नु ऐं बैकअप';
+
+  @override
+  String get notificationsIntro =>
+      'रिमाइंडर हिन फ़ोन ते ई ठहनि था। उन्हनि में तव्हां जो खाधो या वज़नु कॾहिं बि नथो ॾेखारियो वञे।';
+
+  @override
+  String get remindMeals => 'भोजन, जेके अञा लिखियल न आहिनि';
+
+  @override
+  String get remindMealsNote => 'सिर्फ़ तॾहिं, जॾहिं भोजन अञा ख़ाली हुजे';
+
+  @override
+  String remindAt(String time) {
+    return '$time ते';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '$time ते, तव्हां जे हमेशा वारे वक़्त खां पोइ';
+  }
+
+  @override
+  String get remindNever => 'हीउ भोजन तव्हां नथा लिखो';
+
+  @override
+  String get remindFollow => 'मुंहिंजे हमेशा वारे वक़्त ते हलो';
+
+  @override
+  String get remindWorkout => 'वर्कआउट वारा ॾींहं';
+
+  @override
+  String get remindWorkoutNote => 'तव्हां जे प्लान वारनि ॾींहनि ते';
+
+  @override
+  String get remindNoPlan =>
+      'जॾहिं तव्हां कंहिं प्लान ते हलंदा, तॾहिं शुरू थींदो';
+
+  @override
+  String get remindRest => 'आरामु पूरो थियण ते';
+
+  @override
+  String get remindRestNote =>
+      'ॿिनि सेटनि जे विच में इशारो, स्क्रीन बंद हुजे तॾहिं बि';
+
+  @override
+  String get remindRestOpen =>
+      'सिर्फ़ तॾहिं, जॾहिं ऐप खुलियल हुजे। स्क्रीन बंद हुजे तॾहिं बि इशारो मिले, इन लाइ फ़ोन में बिल्कुल सही वक़्त ते इशारो ॾियण जी इजाज़त घुरिजे।';
+
+  @override
+  String get remindAllow => 'इजाज़त ॾियो';
+
+  @override
+  String get remindWeight => 'हफ़्ते में हिकु भेरो वज़नु';
+
+  @override
+  String get remindWeightNote =>
+      'सिर्फ़ तॾहिं, जॾहिं 7 ॾींहनि खां वज़नु न तोरियो हुजे';
+
+  @override
+  String get remindCheckIn => 'हर ॿिनि हफ़्तनि में लक्ष्य जी जांच';
+
+  @override
+  String get remindCheckInNote =>
+      'सिर्फ़ तॾहिं, जॾहिं भोजन ऐं वज़नु काफ़ी भेरा लिखियल हुजनि';
+
+  @override
+  String get remindBackup => 'महीने में हिकु भेरो बैकअप';
+
+  @override
+  String get remindBackupNote =>
+      'सिर्फ़ तॾहिं, जॾहिं पोएं बैकअप खां पोइ नवां भोजन लिखियल हुजनि';
+
+  @override
+  String get remindBlocked =>
+      'तव्हां जो फ़ोन CaloLens जा नोटिफ़िकेशन नथो ॾेखारे। फ़ोन जी सेटिंगुनि में उन्हनि जी इजाज़त ॾियो।';
+
+  @override
+  String get remindTest => 'टेस्ट मोकिलियो';
+
+  @override
+  String get remindTestTitle => 'हीउ हिकु टेस्ट आहे';
+
+  @override
+  String get remindTestBody => 'तव्हां जा रिमाइंडर अहिड़ा नज़र ईंदा।';
+
+  @override
+  String get remindMissing => 'रिमाइंडर न आयो?';
+
+  @override
+  String get remindMissingBody =>
+      'के फ़ोन बैटरी बचाइण लाइ रिमाइंडर रोके छॾींदा आहिनि। फ़ोन जूं सेटिंगूं खोलियो, CaloLens चूंडियो ऐं उन खे पाणेही शुरू थियण ऐं बैटरीअ जी हद खां सवाइ हलण जी इजाज़त ॾियो। रिमाइंडर हिक कलाक ताईं देर सां बि अची सघे थो।';
+
+  @override
+  String get noticeMealBody => 'तव्हां छा खाधो? ॿुधायो, या फ़ोटो कढो।';
+
+  @override
+  String get noticeWorkout => 'वर्कआउट जो ॾींहुं';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'अॻियों: $name';
+  }
+
+  @override
+  String get noticeRest => 'आरामु पूरो थियो';
+
+  @override
+  String get noticeRestBody => 'हाणे अॻिएं सेट जो वक़्तु आहे';
+
+  @override
+  String get noticeWeight => 'वज़नु तोरण जो वक़्तु';
+
+  @override
+  String get noticeWeightBody =>
+      'हफ़्ते में हिकु भेरो काफ़ी आहे। असुल ॻाल्हि वज़न जो रुझान आहे।';
+
+  @override
+  String get noticeCheckIn => 'ॿ हफ़्ता पूरा थिया';
+
+  @override
+  String get noticeCheckInBody => 'ॾिसो त तव्हां जो लक्ष्य कीअं हली रहियो आहे।';
+
+  @override
+  String get noticeBackup => 'बैकअप सेव करियो';
+
+  @override
+  String get noticeBackupBody => 'तव्हां जी डायरी सिर्फ़ हिन फ़ोन ते आहे।';
+
+  @override
+  String get startRemind => 'मूंखे भोजन जी यादि ॾियारियो';
+
+  @override
+  String restLeft(String time) {
+    return 'आरामु: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'आरामु $time अॻु पूरो थियो';
+  }
+
+  @override
+  String restLength(String time) {
+    return 'आरामु $time। बदिलाइण लाइ टैप करियो।';
+  }
+
+  @override
+  String get timeEarlier => 'थोरो अॻु';
+
+  @override
+  String get timeLater => 'थोरो पोइ';
 }

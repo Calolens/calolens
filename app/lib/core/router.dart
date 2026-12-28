@@ -5,30 +5,32 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/ai/ai_screens.dart';
-import '../features/engine/engine_screen.dart';
-import '../features/engine/how_screen.dart';
-import '../features/engine/model_screen.dart';
 import '../features/backup/backup_screen.dart';
 import '../features/database/database_screen.dart';
 import '../features/database/food_list_screen.dart';
 import '../features/database/food_screen.dart';
-import '../features/food/picture_choice.dart';
+import '../features/engine/engine_screen.dart';
+import '../features/engine/how_screen.dart';
+import '../features/engine/model_screen.dart';
 import '../features/food/custom_food_screen.dart';
+import '../features/food/picture_choice.dart';
 import '../features/food/search_screen.dart';
+import '../features/goals/goal_screen.dart';
 import '../features/guides/guide.dart';
 import '../features/guides/guides_screen.dart';
-import '../features/goals/goal_screen.dart';
 import '../features/log/draft.dart';
 import '../features/log/log_actions.dart';
 import '../features/log/photo_screen.dart';
+import '../features/log/quick_add.dart';
 import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
 import '../features/log/speak_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
 import '../features/photos/photos_screen.dart';
+import '../features/pictures/credits_screen.dart';
+import '../features/reminders/notifications_screen.dart';
 import '../features/scan/scan_screen.dart';
 import '../features/settings/language_screen.dart';
-import '../features/onboarding/onboarding_screen.dart';
-import '../features/pictures/credits_screen.dart';
 import '../features/settings/settings_screens.dart';
 import '../features/today/today_screen.dart';
 import '../features/trends/trends_screen.dart';
@@ -182,6 +184,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             AiProviderScreen(AiVendor.parse(s.pathParameters['vendor'])!),
       ),
       GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
       GoRoute(path: '/backup', builder: (_, _) => const BackupScreen()),
       GoRoute(path: '/sources', builder: (_, _) => const SourcesScreen()),
       GoRoute(
@@ -223,15 +229,18 @@ class _Tabs extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
+    void log() {
+      Feel.press();
+      showLogActions(context, ref);
+    }
+
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavBar(
         index: shell.currentIndex,
         onSelect: (i) => _select(context, ref, i),
-        onAdd: () {
-          Feel.press();
-          showLogActions(context, ref);
-        },
+        onAdd: log,
+        around: (pill) => QuickAdd(onTap: log, child: pill),
         items: [
           (AppIcons.diary, l.diary),
           (AppIcons.trends, l.trends),

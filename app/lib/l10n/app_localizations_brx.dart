@@ -3627,11 +3627,6 @@ class AppLocalizationsBrx extends AppLocalizations {
       'थांनाय वर्कआउटाव नोंथाङा मोनफा सेटनि गासै खेबखौ आबुं खालामबाय। दिनै गिलिरथिया एसे बांसिन।';
 
   @override
-  String sinceLastSet(String time) {
-    return 'थांनाय सेटनिफ्राय $time';
-  }
-
-  @override
   String get addSet => 'सेट दाजाबदो';
 
   @override
@@ -4706,4 +4701,165 @@ class AppLocalizationsBrx extends AppLocalizations {
   @override
   String get startAgainNote =>
       'नोंथांनि फिननायफोरा आबुं थागोन, नोंथांनि जानायाबो बैबायदिनो थागोन।';
+
+  @override
+  String get logHoldTip =>
+      'बोसोन: “लिरदो” खौ नारसिननानै दोनदो आरो आसिखौ गोजौथिं लांदो, गोख्रैयै सायख’नो हागोन।';
+
+  @override
+  String get notifications => 'नटिफिकेसन';
+
+  @override
+  String get notificationsOff => 'गासैबो बन्द';
+
+  @override
+  String get notificationsNote => 'जानाय, वर्कआउट, गिलिरथि आरो बेकआप';
+
+  @override
+  String get notificationsIntro =>
+      'गोसोखांहोनाया बे फोनावनो जायो। नोंथाङा मा जाबाय एबा नोंथांनि गिलिरथि बेसेबां, बेखौ माब्लाबाबो दिन्थिया।';
+
+  @override
+  String get remindMeals => 'दासिम लिराखै जानाय';
+
+  @override
+  String get remindMealsNote => 'जानाया दासिम लांदां थायोब्लाल’';
+
+  @override
+  String remindAt(String time) {
+    return '$time आव';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '$time आव, नोंथांनि सरासनस्रा समनि उनाव';
+  }
+
+  @override
+  String get remindNever => 'बे जानायखौ नोंथाङा लिरा';
+
+  @override
+  String get remindFollow => 'आंनि सरासनस्रा समखौ बाहायदो';
+
+  @override
+  String get remindWorkout => 'वर्कआउट सानफोर';
+
+  @override
+  String get remindWorkoutNote => 'नोंथांनि प्लाननि सानफोराव';
+
+  @override
+  String get remindNoPlan => 'नोंथाङा प्लान बाहायोब्ला जागायगोन';
+
+  @override
+  String get remindRest => 'जिरायनाय जोबनाय';
+
+  @override
+  String get remindRestNote =>
+      'मोननै सेटनि गेजेराव सिगनेल, स्क्रिना बन्द थायोब्लाबो';
+
+  @override
+  String get remindRestOpen =>
+      'एपा खेवजानानै थायोब्लाल’। स्क्रिना बन्द थायोब्लाबो सिगनेल मोननो थाखाय फोनाव थि समाव सिगनेल होनायनि गनायथि नांगौ।';
+
+  @override
+  String get remindAllow => 'गनायथि होदो';
+
+  @override
+  String get remindWeight => 'हप्थायाव खेबसे गिलिरथि';
+
+  @override
+  String get remindWeightNote => '7 सान गिलिरथि लिराखै जायोब्लाल’';
+
+  @override
+  String get remindCheckIn => 'मोनफा नै हप्थायाव थांखि नायबिजिरनाय';
+
+  @override
+  String get remindCheckInNote => 'थोजासे जानाय आरो गिलिरथि लिरनाय थायोब्लाल’';
+
+  @override
+  String get remindBackup => 'दानसेयाव खेबसे बेकआप';
+
+  @override
+  String get remindBackupNote => 'जोबथा बेकआपनि उनाव गोदान जानाय थायोब्लाल’';
+
+  @override
+  String get remindBlocked =>
+      'नोंथांनि फोना CaloLens नि नटिफिकेसन दिन्थिया। फोननि सेटिङाव गनायथि होदो।';
+
+  @override
+  String get remindTest => 'टेस्ट दैथायहरदो';
+
+  @override
+  String get remindTestTitle => 'बेयो मोनसे टेस्ट';
+
+  @override
+  String get remindTestBody => 'नोंथांनि गोसोखांहोनाया बे बायदि नुजागोन।';
+
+  @override
+  String get remindMissing => 'गोसोखांहोनाया फैयाखै?';
+
+  @override
+  String get remindMissingBody =>
+      'खायसे फोना बेटारि बांचायनो थाखाय गोसोखांहोनायखौ होबथायो। फोननि सेटिं खेवदो, CaloLens खौ सायख’दो, आरो बेखौ गावनो गाव जागायनो आरो बेटारिनि सिमा गैयै सोलिनो गनायथि होदो। गोसोखांहोनाया 1 घन्टा सिम उनावबो फैनो हागौ।';
+
+  @override
+  String get noticeMealBody => 'नोंथाङा मा जाबाय? बुंदो, एबा फटो लादो।';
+
+  @override
+  String get noticeWorkout => 'वर्कआउटनि सान';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'उननि: $name';
+  }
+
+  @override
+  String get noticeRest => 'जिरायनाया जोबबाय';
+
+  @override
+  String get noticeRestBody => 'दा उननि सेटनि सम';
+
+  @override
+  String get noticeWeight => 'गिलिरथि सुनायनि सम';
+
+  @override
+  String get noticeWeightBody =>
+      'हप्थायाव खेबसेनो थोजासे। गिलिरथिया माबोरै सोलायगासिनो दं, बेनो गोनांथि।';
+
+  @override
+  String get noticeCheckIn => 'नै हप्था आबुं जाबाय';
+
+  @override
+  String get noticeCheckInBody =>
+      'नोंथांनि थांखिया माबोरै थांगासिनो दं, नायदो।';
+
+  @override
+  String get noticeBackup => 'बेकआप सेभ खालामदो';
+
+  @override
+  String get noticeBackupBody => 'नोंथांनि डायेरिया बे फोनावल’ दं।';
+
+  @override
+  String get startRemind => 'आंनो जानायखौ गोसोखांहोदो';
+
+  @override
+  String restLeft(String time) {
+    return 'जिरायनाय: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'जिरायनाया $time सिगां जोबबाय';
+  }
+
+  @override
+  String restLength(String time) {
+    return 'जिरायनाय $time। सोलायनो नारसिनदो।';
+  }
+
+  @override
+  String get timeEarlier => 'सिगां';
+
+  @override
+  String get timeLater => 'उनाव';
 }

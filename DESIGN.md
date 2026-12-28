@@ -109,6 +109,17 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign. The pill also drops its sign where the names would otherwise shrink below 85%, as with the long words of some languages.
 
+### Hold Menu
+
+**Role:** The fast way to log, for a hand that knows it. `QuickAdd`
+
+A tap on the green pill opens the sheet. Holding it for 250ms, or pulling up from it, lifts a column above it: Say or type, Photo, Search and Scan, nearest first, and above those the two foods eaten most at this meal. The names stand towards the middle of the screen, so that the thumb never covers them. Each sign is a 53px circle in its confetti colour with a 1px carbon border, each name a white label with a 14px radius. The page behind is veiled in canvas at 94%, the button and the tabs stay clear, and one line at the top says where the food goes.
+
+- **Slide and let go.** The choice at the height of the finger turns carbon and its sign grows by an eighth. How far the finger is to the side does not matter. Letting go chooses, and a food is logged at once with the amount of last time and undo
+- **Nothing by accident.** Letting go without having moved leaves the column open for a tap. Sliding back to the button, a tap beside the column and the back button close it
+- **Room.** On a low screen the foods are left out first, then the lines come closer. Languages that run from right to left mirror it
+- **Never the only way.** Everything in it is also in the sheet, and a screen reader has the four ways as actions of the button. The sheet says that Log can be held, three times after the first four, and never to someone who has done it
+
 ### Confetti Accent Card
 
 **Role:** Coloured cards that make a number or a choice stand out. `Sticker`
@@ -125,7 +136,7 @@ A confetti accent card that fills from the bottom towards the goal, like a glass
 
 **Role:** Anything that expands or opens. `AccordionRow`, `RowTile`
 
-Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text. A row for a food starts with the sign of its kind (see Icons).
+Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding unfolds the details (see Motion explains), and the page moves up with a row that opens below its edge, never so far that the title leaves the page. Muted text is `#5a585a`. The short note of a closed row is one line, and up to three with large text. A row for a food starts with the sign of its kind (see Icons).
 
 The sign says what a tap does:
 
@@ -390,6 +401,18 @@ Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The cho
 
 In code: a page never writes a unit itself. It asks `context.units` and the functions in `core/text.dart`.
 
+### Notifications
+
+**Role:** Reminders that people choose, and nothing else. `NotificationsScreen`, a row with a bell in Settings, and the switch "Remind me of meals" on the "My app" page of the onboarding
+
+- **Off until chosen.** Each kind has its own Switch Row: meals, workout days, end of a rest, weight, check-in, backup. The phone asks for its permission with the first switch, never before
+- **Times** unfold below a switch as white rows. A tap opens a sheet with earlier, the time and later, in steps of five minutes. The times of the meals follow the diary until someone sets their own. Each meal has a switch too
+- **Few.** At most one for each main meal, and none for a meal that is logged already or never logged. After a week without a meal, those for meals and workouts stop. Never a series, a streak or a second message about the same thing
+- **What it says.** The title is the thing itself, such as "Lunch", the line below says what to do. Never a food, an amount or a weight, because others can see a locked phone. No blame, and nothing about eating too much
+- **A tap opens the place to do it:** the Log sheet for that meal and day, the workout, Trends or Backup. The one for a meal has two buttons, Say or type and Photo
+- **When the phone says no,** the switch stays off, and a Problem Card says so with a button to the phone's settings. "Send a test" shows whether it works. A closed row explains what to do when a phone holds reminders back
+- **The sign** in the status bar is the lens with its four dots, in one colour
+
 ### Backup
 
 **Role:** One file to keep safe or to take to a new phone. `BackupScreen`
@@ -448,7 +471,7 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 
 - **Way in.** The green log pill offers a workout as a quiet row below the ways to log a meal. In the diary a workout is one row below the meals, with its name, the sets and the minutes. Energy burned is never shown and never added to the goal
 - **A set.** One bone row in a white card for its exercise: the number of the set, the weight, the repetitions, and a Plus Toggle that turns into a check. The amounts are filled in from last time. One tap on the check finishes the set and stores it at once. A tap on an amount opens a sheet with steppers. The first time there is no weight, so the check asks for it
-- **Rest.** After a set the time since then runs quietly at the bottom, beside the black pill that ends the workout. It never beeps
+- **Rest.** After a set the rest runs down quietly at the bottom, above the black pill that ends the workout, and then counts how long it is over. A tap on the line unfolds the lengths: 1:00, 1:30, 2:00, 3:00. The choice is kept. It never makes a sound by itself. Someone who wants a signal switches it on under Notifications: a touch pattern in the open app, a notification when the app is not in front
 - **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
 - **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first
 - **In Trends.** One bar for each muscle, carbon on Plaster, with the recommended range as two thin lines and the number of sets at the end. Progress of an exercise is a line like the one for weight
@@ -557,9 +580,10 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | Pattern | When | How it feels |
 |---|---|---|
 | `turn`, `press` | Another tab; the Log button | A faint high tick; a soft click |
+| `lift` | The Log button was held, and its choices rise | A slide up |
 | `select` | A chip, a switch, a day, a month, the next photo | One high tick |
 | `step`, `end` | An amount goes up or down; it can go no further | High for more, low for less; one deep thud |
-| `level` | A finger on a chart | Low and soft for a low day, high and strong for a high one |
+| `level` | A finger on a chart; a finger on another choice of the hold menu | Low and soft for a low day or choice, high and strong for a high one |
 | `add`, `takeOut` | A food goes into the meal, or out before it is saved | A click; a low tick |
 | `armed` | A swipe has gone far enough to delete | A firm click |
 | `listen`, `heard` | The microphone starts; it stops | Low then high; high then low |
@@ -572,6 +596,7 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | `notch` | One line of a ruler passes the needle | A faint tick, deep at the low end of the scale and high at the top |
 | `plop` | A dot of the onboarding lands, or is caught | One soft note, as deep as the fall was high |
 | `pile` | One more food on the first plate | A click that gets stronger with each food |
+| `rested` | The rest between two sets is over, when its signal is on | One deep note, then two full clicks |
 | `arrive` | The goal appears at the end of the questions | A rise of three notes, then a full click |
 
 - Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read
@@ -588,12 +613,13 @@ A page has one message. It opens with the eyebrow, the display number or headlin
 The look is loud, the behaviour is calm.
 
 - **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
-- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Never ask for something the app can work out, such as the meal of the day
+- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Holding Log makes both one movement. Never ask for something the app can work out, such as the meal of the day
 - **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
 - **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Only the opening and the dots of the onboarding take longer. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
+- **Things fold.** What opens and closes in place unfolds and folds away with `Fold`: a spring without a bounce that starts and ends softly, 320ms for a line and up to 480ms for a tall card. The contents stay until the fold is closed, and fade on the way. A tap in the middle turns it round from where it is
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference

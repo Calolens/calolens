@@ -3638,11 +3638,6 @@ class AppLocalizationsSa extends AppLocalizations {
       'गतवारं प्रत्येकसेट्-मध्ये सर्वाः आवृत्तयः कृताः। अद्य भारः किञ्चित् अधिकः अस्ति।';
 
   @override
-  String sinceLastSet(String time) {
-    return 'पूर्वसेट्-अनन्तरं $time';
-  }
-
-  @override
   String get addSet => 'सेट् योजयतु';
 
   @override
@@ -4734,4 +4729,168 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String get startAgainNote =>
       'भवदीयानि उत्तराणि पूरितानि भविष्यन्ति, भोजनानि च तथैव स्थास्यन्ति।';
+
+  @override
+  String get logHoldTip =>
+      'सूचना: “लिखतु” इति स्पृष्ट्वा धरतु, उपरि सारयतु च। एवं चयनं शीघ्रतरम्।';
+
+  @override
+  String get notifications => 'सूचनाः';
+
+  @override
+  String get notificationsOff => 'सर्वाः निष्क्रियाः';
+
+  @override
+  String get notificationsNote =>
+      'भोजनानि, व्यायामः, शरीरभारः, सुरक्षाप्रतिः च';
+
+  @override
+  String get notificationsIntro =>
+      'स्मारणानि अस्याम् एव दूरवाण्यां निर्मीयन्ते। तानि खादितं शरीरभारं वा कदापि न दर्शयन्ति।';
+
+  @override
+  String get remindMeals => 'अद्यापि अलिखितानि भोजनानि';
+
+  @override
+  String get remindMealsNote => 'केवलं यावत् तत् भोजनं रिक्तम् अस्ति';
+
+  @override
+  String remindAt(String time) {
+    return '$time इति समये';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '$time इति समये, भवदीयात् सामान्यसमयात् परम्';
+  }
+
+  @override
+  String get remindNever => 'एतत् भोजनं भवता/भवत्या न लिख्यते';
+
+  @override
+  String get remindFollow => 'मम सामान्यसमयम् अनुसरतु';
+
+  @override
+  String get remindWorkout => 'व्यायामदिनानि';
+
+  @override
+  String get remindWorkoutNote => 'भवदीयायाः योजनायाः दिनेषु';
+
+  @override
+  String get remindNoPlan => 'योजनायाः अनुसरणे आरब्धे सति आरभ्यते';
+
+  @override
+  String get remindRest => 'विरामस्य समाप्तिः';
+
+  @override
+  String get remindRestNote =>
+      'सेट्-द्वयस्य मध्ये सङ्केतः, पटले निष्क्रिये अपि';
+
+  @override
+  String get remindRestOpen =>
+      'केवलं यावत् अनुप्रयोगः उद्घाटितः अस्ति। पटले निष्क्रिये अपि सङ्केतं प्राप्तुं दूरवाण्यां यथासमयं सूचनायाः अनुमतिः आवश्यकी।';
+
+  @override
+  String get remindAllow => 'अनुमतिं ददातु';
+
+  @override
+  String get remindWeight => 'सप्ताहे एकवारं शरीरभारः';
+
+  @override
+  String get remindWeightNote => 'केवलं यदि 7 दिनानि यावत् शरीरभारः न तोलितः';
+
+  @override
+  String get remindCheckIn => 'प्रति सप्ताहद्वयं समीक्षा';
+
+  @override
+  String get remindCheckInNote =>
+      'केवलं यदि पर्याप्तानि भोजनानि शरीरभाराः च लिखिताः';
+
+  @override
+  String get remindBackup => 'मासे एकवारं सुरक्षाप्रतिः';
+
+  @override
+  String get remindBackupNote =>
+      'केवलं यदि गतसुरक्षाप्रतेः परं नूतनानि भोजनानि सन्ति';
+
+  @override
+  String get remindBlocked =>
+      'भवदीया दूरवाणी CaloLens इत्यस्य सूचनाः न दर्शयति। दूरवाण्याः विन्यासेषु तासाम् अनुमतिं ददातु।';
+
+  @override
+  String get remindTest => 'परीक्षणसूचनां प्रेषयतु';
+
+  @override
+  String get remindTestTitle => 'एतत् परीक्षणम् अस्ति';
+
+  @override
+  String get remindTestBody => 'भवदीयानि स्मारणानि ईदृशानि भविष्यन्ति।';
+
+  @override
+  String get remindMissing => 'स्मारणं न आगतम्?';
+
+  @override
+  String get remindMissingBody =>
+      'काश्चन दूरवाण्यः विद्युत्कोषस्य (बैटरी) रक्षणाय स्मारणानि अवरुन्धन्ति। दूरवाण्याः विन्यासान् उद्घाटयतु, CaloLens चिनोतु, तस्य स्वयम् आरम्भाय बैटरीसीमां विना चलनाय च अनुमतिं ददातु। स्मारणम् एकघण्टापर्यन्तं विलम्बेन अपि आगन्तुं शक्नोति।';
+
+  @override
+  String get noticeMealBody => 'किं खादितम्? वदतु, अथवा चित्रं गृह्णातु।';
+
+  @override
+  String get noticeWorkout => 'व्यायामदिनम्';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'अग्रिमः: $name';
+  }
+
+  @override
+  String get noticeRest => 'विरामः समाप्तः';
+
+  @override
+  String get noticeRestBody => 'अग्रिमं सेट् कर्तुं समयः';
+
+  @override
+  String get noticeWeight => 'शरीरभारं तोलयितुं समयः';
+
+  @override
+  String get noticeWeightBody =>
+      'सप्ताहे एकवारं पर्याप्तम्। भारस्य प्रवृत्तिः एव महत्त्वपूर्णा।';
+
+  @override
+  String get noticeCheckIn => 'सप्ताहद्वयं पूर्णम्';
+
+  @override
+  String get noticeCheckInBody => 'भवदीये लक्ष्ये कियती प्रगतिः इति पश्यतु।';
+
+  @override
+  String get noticeBackup => 'सुरक्षाप्रतिं रक्षतु';
+
+  @override
+  String get noticeBackupBody =>
+      'भवदीया दैनन्दिनी केवलम् अस्यां दूरवाण्याम् अस्ति।';
+
+  @override
+  String get startRemind => 'मां भोजनानि स्मारयतु';
+
+  @override
+  String restLeft(String time) {
+    return 'विरामः: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'विरामः $time पूर्वं समाप्तः';
+  }
+
+  @override
+  String restLength(String time) {
+    return 'विरामः $time। परिवर्तयितुं स्पृशतु।';
+  }
+
+  @override
+  String get timeEarlier => 'इतः पूर्वम्';
+
+  @override
+  String get timeLater => 'इतः पश्चात्';
 }

@@ -155,9 +155,6 @@ class _WaistSheetState extends State<_WaistSheet> {
   }
 }
 
-/// Where the day of the last answered check-in is stored.
-const _lastKey = 'check_in';
-
 typedef _Loaded = ({
   CheckIn check,
   Goal goal,
@@ -172,7 +169,7 @@ typedef _Loaded = ({
 
 final _lastProvider = StreamProvider.autoDispose<DateTime?>((ref) {
   final db = ref.watch(databaseProvider);
-  final row = db.select(db.settings)..where((t) => t.key.equals(_lastKey));
+  final row = db.select(db.settings)..where((t) => t.key.equals(checkInKey));
   return row.watchSingleOrNull().map((r) => DateTime.tryParse(r?.value ?? ''));
 });
 
@@ -269,14 +266,14 @@ class CheckInCard extends ConsumerWidget {
     final row = ref.read(goalsProvider).requireValue.goals.last;
     final settings = await (db.select(
       db.settings,
-    )..where((t) => t.key.isIn([_lastKey, goalDetailsKey]))).get();
+    )..where((t) => t.key.isIn([checkInKey, goalDetailsKey]))).get();
     final goals = await (db.select(
       db.goals,
     )..where((t) => t.startDay.equals(day))).get();
     await db.transaction(() async {
       await db
           .into(db.settings)
-          .insertOnConflictUpdate(SettingRow(key: _lastKey, value: day));
+          .insertOnConflictUpdate(SettingRow(key: checkInKey, value: day));
       if (goal == null) return;
       await diary.saveGoal(
         goal,
@@ -305,11 +302,11 @@ class CheckInCard extends ConsumerWidget {
           b
             ..deleteWhere(
               db.settings,
-              (t) => t.key.isIn([_lastKey, if (goal != null) goalDetailsKey]),
+              (t) => t.key.isIn([checkInKey, if (goal != null) goalDetailsKey]),
             )
             ..insertAll(db.settings, [
               for (final r in settings)
-                if (goal != null || r.key == _lastKey) r,
+                if (goal != null || r.key == checkInKey) r,
             ]);
           if (goal != null) {
             b

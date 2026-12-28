@@ -3615,11 +3615,6 @@ class AppLocalizationsMai extends AppLocalizations {
       'पछिला बेर अहाँ हरेक सेट पूरा कएलहुँ, जतेक बेर करबाक छल ओतेक बेर। आइ वजन कनेक बेसी अछि।';
 
   @override
-  String sinceLastSet(String time) {
-    return 'पछिला सेटक बाद सँ $time';
-  }
-
-  @override
   String get addSet => 'सेट जोड़ू';
 
   @override
@@ -4691,4 +4686,164 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get startAgainNote => 'अहाँक उत्तर भरल रहत आ अहाँक भोजन ओहिना रहत।';
+
+  @override
+  String get logHoldTip =>
+      'सुझाव: “लिखू” केँ दबा कऽ राखू आ आँगुर ऊपर लऽ जाउ, जल्दी चुनि सकब।';
+
+  @override
+  String get notifications => 'सूचना';
+
+  @override
+  String get notificationsOff => 'सभ बन्न';
+
+  @override
+  String get notificationsNote => 'भोजन, वर्कआउट, वजन आ बैकअप';
+
+  @override
+  String get notificationsIntro =>
+      'रिमाइंडर एही फोन मे बनैत अछि। एहि मे ई कहियो नहि देखाइत अछि जे अहाँ की खेलहुँ वा अहाँक वजन कतेक अछि।';
+
+  @override
+  String get remindMeals => 'भोजन नहि लिखल रहला पर';
+
+  @override
+  String get remindMealsNote => 'केवल तखन, जखन ओ भोजन एखनो खाली हो';
+
+  @override
+  String remindAt(String time) {
+    return '$time पर';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '$time पर, अहाँक रोजक समयक बाद';
+  }
+
+  @override
+  String get remindNever => 'अहाँ ई भोजन नहि लिखैत छी';
+
+  @override
+  String get remindFollow => 'हमर रोजक समय पर राखू';
+
+  @override
+  String get remindWorkout => 'वर्कआउटक दिन';
+
+  @override
+  String get remindWorkoutNote => 'अहाँक प्लानक दिन सभ मे';
+
+  @override
+  String get remindNoPlan => 'कोनो प्लान चुनला पर शुरू होएत';
+
+  @override
+  String get remindRest => 'आरामक समय पूरा भेला पर';
+
+  @override
+  String get remindRestNote => 'दू सेटक बीच संकेत, स्क्रीन बन्न रहला पर सेहो';
+
+  @override
+  String get remindRestOpen =>
+      'केवल तखन, जखन ऐप खुजल हो। स्क्रीन बन्न रहला पर सेहो संकेत लेल फोन मे ठीक समय पर सूचना देबाक अनुमति चाही।';
+
+  @override
+  String get remindAllow => 'अनुमति दिअ';
+
+  @override
+  String get remindWeight => 'सप्ताह मे एक बेर वजन';
+
+  @override
+  String get remindWeightNote => 'केवल तखन, जखन अहाँ 7 दिन सँ वजन नहि लेने होइ';
+
+  @override
+  String get remindCheckIn => 'हरेक दू सप्ताह पर प्रगतिक जाँच';
+
+  @override
+  String get remindCheckInNote => 'केवल तखन, जखन भोजन आ वजन काफी लिखल हो';
+
+  @override
+  String get remindBackup => 'मास मे एक बेर बैकअप';
+
+  @override
+  String get remindBackupNote =>
+      'केवल तखन, जखन पछिला बैकअपक बाद नव भोजन लिखल गेल हो';
+
+  @override
+  String get remindBlocked =>
+      'अहाँक फोन CaloLens केर सूचना नहि देखबैत अछि। फोनक सेटिंग मे एकर अनुमति दिअ।';
+
+  @override
+  String get remindTest => 'टेस्ट सूचना पठाउ';
+
+  @override
+  String get remindTestTitle => 'ई एकटा टेस्ट अछि';
+
+  @override
+  String get remindTestBody => 'अहाँक रिमाइंडर एहने देखाएत।';
+
+  @override
+  String get remindMissing => 'कोनो रिमाइंडर नहि आएल?';
+
+  @override
+  String get remindMissingBody =>
+      'किछु फोन बैटरी बचेबा लेल रिमाइंडर रोकि लैत अछि। फोनक सेटिंग खोलू, CaloLens चुनू, आ ओकरा अपने आप शुरू होएबाक आ बैटरीक रोक बिना चलबाक अनुमति दिअ। रिमाइंडर एक घंटा धरि देरी सँ सेहो आबि सकैत अछि।';
+
+  @override
+  String get noticeMealBody => 'अहाँ की खेलहुँ? बाजि कऽ कहू, वा फोटो लिअ।';
+
+  @override
+  String get noticeWorkout => 'वर्कआउटक दिन';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'अगिला: $name';
+  }
+
+  @override
+  String get noticeRest => 'आरामक समय पूरा भेल';
+
+  @override
+  String get noticeRestBody => 'आब अगिला सेटक समय अछि';
+
+  @override
+  String get noticeWeight => 'वजन लेबाक समय';
+
+  @override
+  String get noticeWeightBody =>
+      'सप्ताह मे एक बेर काफी अछि। असल बात ट्रेंड अछि।';
+
+  @override
+  String get noticeCheckIn => 'दू सप्ताह पूरा भेल';
+
+  @override
+  String get noticeCheckInBody => 'देखू जे अहाँक लक्ष्य केहन चलि रहल अछि।';
+
+  @override
+  String get noticeBackup => 'बैकअप सेव करू';
+
+  @override
+  String get noticeBackupBody => 'अहाँक डायरी केवल एहि फोन मे अछि।';
+
+  @override
+  String get startRemind => 'हमरा भोजन लिखब मोन पाड़ि दिअ';
+
+  @override
+  String restLeft(String time) {
+    return 'आराम: $time';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'आराम $time पहिने पूरा भेल';
+  }
+
+  @override
+  String restLength(String time) {
+    return '$time केर आराम। बदलबा लेल टैप करू।';
+  }
+
+  @override
+  String get timeEarlier => 'कनेक पहिने';
+
+  @override
+  String get timeLater => 'कनेक बाद मे';
 }

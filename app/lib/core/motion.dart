@@ -16,6 +16,11 @@ abstract final class Motion {
   /// A number counts or a bar fills.
   static const count = Duration(milliseconds: 600);
 
+  /// How long something of this height takes to fold open or shut. More has
+  /// further to go, but never much longer.
+  static Duration fold(double height) =>
+      Duration(milliseconds: (300 + height * 0.3).clamp(320, 480).round());
+
   /// The start: the dots land and the name comes out.
   static const enter = Duration(milliseconds: 700);
 

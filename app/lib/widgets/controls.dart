@@ -10,7 +10,7 @@ import '../core/text.dart';
 import '../core/theme.dart';
 import 'surfaces.dart';
 import 'whole_words.dart';
-import 'grow.dart';
+import 'fold.dart';
 import 'pill_label.dart';
 
 /// A round icon button. The touch area is always 48 wide and high.
@@ -684,7 +684,7 @@ class RowTile extends StatelessWidget {
 
 /// A bone row that opens in place. [open] and [onToggle] belong to the screen,
 /// so that it can remember them.
-class AccordionRow extends StatelessWidget {
+class AccordionRow extends StatefulWidget {
   const AccordionRow({
     required this.title,
     required this.open,
@@ -723,77 +723,150 @@ class AccordionRow extends StatelessWidget {
   final bool roomy;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Hue.bone,
-    borderRadius: Radii.card,
-    clipBehavior: Clip.antiAlias,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          button: true,
-          expanded: open,
-          child: InkWell(
-            onTap: () {
-              Feel.select();
-              onToggle();
-            },
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 66),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Gap.x18,
-                  vertical: _rowPadding(roomy: roomy),
-                ),
-                child: Row(
-                  spacing: Gap.x13,
-                  children: [
-                    if (leading != null)
-                      leading!
-                    else if (icon != null)
-                      Icon(icon),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: Gap.x4,
-                        children: [
-                          Text(title, style: context.text.titleMedium),
-                          if (note != null && !open)
-                            Text(
-                              note!,
-                              maxLines: context.largeText ? 4 : (roomy ? 2 : 1),
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.bodySmall,
-                            ),
-                          if (context.largeText) ?value,
-                        ],
+  State<AccordionRow> createState() => _AccordionRowState();
+}
+
+class _AccordionRowState extends State<AccordionRow> {
+  VoidCallback? _stopFollowing;
+
+  /// Moves the page up with a row that opens below its edge, but never so far
+  /// that the title leaves the page. A finger on the page ends it.
+  void _follow(double height, Animation<double> progress) {
+    _stopFollowing?.call();
+    final scroll = Scrollable.maybeOf(context, axis: Axis.vertical);
+    final row = context.findRenderObject() as RenderBox?;
+    final page = scroll?.context.findRenderObject() as RenderBox?;
+    if (scroll == null || row == null || page == null) return;
+    final top = row.localToGlobal(Offset.zero, ancestor: page).dy;
+    final under = top + row.size.height + height + Gap.x18 - page.size.height;
+    final by = math.min(under, top - Gap.x18);
+    if (by <= 0) return;
+    final position = scroll.position, start = position.pixels;
+    var last = start;
+    void move() {
+      if (!mounted || !position.hasPixels) return;
+      if ((position.pixels - last).abs() > 1) {
+        _stopFollowing?.call();
+        return;
+      }
+      last = math.min(start + by * progress.value, position.maxScrollExtent);
+      if (last > position.pixels) position.jumpTo(last);
+      last = position.pixels;
+    }
+
+    // The page has its new length only after the frame.
+    void after() => WidgetsBinding.instance.addPostFrameCallback((_) => move());
+    progress.addListener(after);
+    _stopFollowing = () {
+      progress.removeListener(after);
+      _stopFollowing = null;
+    };
+    if (progress.value == 1) move();
+  }
+
+  @override
+  void didUpdateWidget(AccordionRow old) {
+    super.didUpdateWidget(old);
+    if (!widget.open) _stopFollowing?.call();
+  }
+
+  @override
+  void dispose() {
+    _stopFollowing?.call();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = widget, open = w.open, note = w.note;
+    return Material(
+      color: Hue.bone,
+      borderRadius: Radii.card,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: open,
+            child: InkWell(
+              onTap: () {
+                Feel.select();
+                w.onToggle();
+              },
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 66),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Gap.x18,
+                    vertical: _rowPadding(roomy: w.roomy),
+                  ),
+                  child: Row(
+                    spacing: Gap.x13,
+                    children: [
+                      if (w.leading != null)
+                        w.leading!
+                      else if (w.icon != null)
+                        Icon(w.icon),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(w.title, style: context.text.titleMedium),
+                            if (note != null)
+                              Fold(
+                                child: open
+                                    ? null
+                                    : Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: Gap.x4,
+                                        ),
+                                        child: Text(
+                                          note,
+                                          maxLines: context.largeText
+                                              ? 4
+                                              : (w.roomy ? 2 : 1),
+                                          overflow: TextOverflow.ellipsis,
+                                          style: context.text.bodySmall,
+                                        ),
+                                      ),
+                              ),
+                            if (context.largeText)
+                              if (w.value case final value?)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: Gap.x4),
+                                  child: value,
+                                ),
+                          ],
+                        ),
                       ),
-                    ),
-                    if (!context.largeText) ?value,
-                    trailing ?? PlusMark(open ? Mark.minus : Mark.plus),
-                  ],
+                      if (!context.largeText) ?w.value,
+                      w.trailing ?? PlusMark(open ? Mark.minus : Mark.plus),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        Grow(
-          child: open
-              ? Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Gap.x18,
-                    0,
-                    Gap.x18,
-                    Gap.x18,
-                  ),
-                  child: child,
-                )
-              : const SizedBox(width: double.infinity),
-        ),
-      ],
-    ),
-  );
+          Fold(
+            onOpen: _follow,
+            child: open
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      Gap.x18,
+                      0,
+                      Gap.x18,
+                      Gap.x18,
+                    ),
+                    child: w.child,
+                  )
+                : null,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// A row that switches something on or off. A tap anywhere on it counts.

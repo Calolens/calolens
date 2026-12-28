@@ -3647,11 +3647,6 @@ class AppLocalizationsKs extends AppLocalizations {
       'پٔتمہِ وِزِ کٔرِوٕ تۄہہِ پرٛیتھ سیٚٹَس منٛز سارِے لَٹہِ پوٗرٕ۔ اَز چھُ وَزَن رَژھاہ زیادٕ۔';
 
   @override
-  String sinceLastSet(String time) {
-    return 'پٔتمہِ سیٚٹہٕ پؠٹھہٕ $time';
-  }
-
-  @override
   String get addSet => 'سیٚٹ شٲمِل کٔرِو';
 
   @override
@@ -4738,4 +4733,168 @@ class AppLocalizationsKs extends AppLocalizations {
   @override
   String get startAgainNote =>
       'تُہٕنٛدۍ جَواب آسَن بٔرِتھ تہٕ تُہُنٛد کھیٚن روزِ تِتھُے۔';
+
+  @override
+  String get logHoldTip =>
+      'مَشوَرٕ: جَلدی ژارنہٕ خٲطرٕ تھٲوِو “دَرٕج کٔرِو” دَبٲوِتھ تہٕ اۆنٛگٕج نِیِو ہیۆر کُن۔';
+
+  @override
+  String get notifications => 'نوٹِفِکیشَن';
+
+  @override
+  String get notificationsOff => 'سورُے بَنٛد';
+
+  @override
+  String get notificationsNote => 'کھیٚن، ورک آوٹ، وَزَن تہٕ بیک اَپ';
+
+  @override
+  String get notificationsIntro =>
+      'یاد دِہٲنی چھےٚ یَتھی فونَس پؠٹھ بَنان۔ اَتھ منٛز چھُ نہٕ زانٛہہ ہاونہٕ یِوان زِ تۄہہِ کیا کھیۆوٕ یا تُہُنٛد وَزَن کوٗت چھُ۔';
+
+  @override
+  String get remindMeals => 'کھیٚن یِم وُنہِ دَرٕج چھِ نہٕ';
+
+  @override
+  String get remindMealsNote => 'صِرف اَگَر کھیٚن وُنہِ خٲلی آسہِ';
+
+  @override
+  String remindAt(String time) {
+    return '⁦$time⁩ بَجہِ';
+  }
+
+  @override
+  String remindUsual(String time) {
+    return '⁦$time⁩ بَجہِ، تُہٕنٛدِ عام وَقتہٕ پَتہٕ';
+  }
+
+  @override
+  String get remindNever => 'تُہۍ چھِوٕ نہٕ یہِ کھیٚن دَرٕج کَران';
+
+  @override
+  String get remindFollow => 'میٲنِس عام وَقتَس مُطٲبِق تھٲوِو';
+
+  @override
+  String get remindWorkout => 'ورک آوٹٕکۍ دۄہ';
+
+  @override
+  String get remindWorkoutNote => 'تُہٕنٛدِ پلانٕکؠن دۄہَن';
+
+  @override
+  String get remindNoPlan =>
+      'ییٚلہِ تُہۍ کُنہِ پلانَس پؠٹھ پَکِو، تیٚلہِ گَژھِ شُروٗع';
+
+  @override
+  String get remindRest => 'وَقفہٕ خَتٕم گَژھنَس پؠٹھ';
+
+  @override
+  String get remindRestNote =>
+      'دۄن سیٚٹَن دَرمِیان اِشارٕ، سکریٖن بَنٛد ٲسِتھ تہِ';
+
+  @override
+  String get remindRestOpen =>
+      'صِرف ییٚلہِ ایپ کھُلِتھ آسہِ۔ سکریٖن بَنٛد ٲسِتھ تہِ اِشارٕ میلنہٕ خٲطرٕ چھےٚ فونَس منٛز ٹھیٖک وَقتَس پؠٹھ اِشارٕ دِنٕچ اِجازَت ضَروٗری۔';
+
+  @override
+  String get remindAllow => 'اِجازَت دِیِو';
+
+  @override
+  String get remindWeight => 'ہَفتَس منٛز اَکہِ لَٹہِ وَزَن';
+
+  @override
+  String get remindWeightNote =>
+      'صِرف اَگَر 7 دۄہَو پؠٹھہٕ وَزَن آسہِ نہٕ کۆرمُت';
+
+  @override
+  String get remindCheckIn => 'پرٛیتھ دۄن ہَفتَن منٛز ہَدَفُک جٲیزٕ';
+
+  @override
+  String get remindCheckInNote => 'صِرف اَگَر کٲفی کھیٚن تہٕ وَزَن دَرٕج آسَن';
+
+  @override
+  String get remindBackup => 'ریتَس منٛز اَکہِ لَٹہِ بیک اَپ';
+
+  @override
+  String get remindBackupNote =>
+      'صِرف اَگَر پٔتمہِ بیک اَپہٕ پَتہٕ نٔوۍ کھیٚن آسَن';
+
+  @override
+  String get remindBlocked =>
+      'تُہُنٛد فون چھُ نہٕ CaloLens ایپِ ہٕنٛز نوٹِفِکیشَن ہاوان۔ پَنٕنہِ فونٕچَن سیٹنگَن منٛز دِیِو اِجازَت۔';
+
+  @override
+  String get remindTest => 'ٹیسٹ سوزِو';
+
+  @override
+  String get remindTestTitle => 'یہِ چھُ اَکھ ٹیسٹ';
+
+  @override
+  String get remindTestBody => 'تُہٕنٛز یاد دِہٲنی یِیہِ یِتھے پٲٹھۍ بوزنہٕ۔';
+
+  @override
+  String get remindMissing => 'یاد دِہٲنی آیہِ نہٕ؟';
+
+  @override
+  String get remindMissingBody =>
+      'کیٚنٛہہ فون چھِ بیٹری بَچاونہٕ خٲطرٕ یاد دِہٲنی رُکاوان۔ فونٕچہٕ سیٹنگز کھولِو، CaloLens ژارِو، تہٕ اَتھ دِیِو پانے شُروٗع گَژھنٕچ تہٕ بیٹری ہٕنٛدِ حَدٕ وَرٲے چَلنٕچ اِجازَت۔ یاد دِہٲنی ہیٚکہِ اَکِس گھَنٹَس تام ژیٖرۍ تہِ یِتھ۔';
+
+  @override
+  String get noticeMealBody => 'تۄہہِ کیا کھیۆوٕ؟ وَنِو، یا فوٹو تُلِو۔';
+
+  @override
+  String get noticeWorkout => 'ورک آوٹُک دۄہ';
+
+  @override
+  String noticeWorkoutBody(String name) {
+    return 'اَمہِ پَتہٕ: $name';
+  }
+
+  @override
+  String get noticeRest => 'وَقفہٕ گۄو خَتٕم';
+
+  @override
+  String get noticeRestBody => 'وۄنۍ چھُ بیٛاکھ سیٚٹ کَرنُک وَقت';
+
+  @override
+  String get noticeWeight => 'وَزَن کَرنُک وَقت';
+
+  @override
+  String get noticeWeightBody =>
+      'ہَفتَس منٛز اَکہِ لَٹہِ چھُ کٲفی۔ اَہَم چھُ یہِ زِ وَزَن کَتھ کُن چھُ گَژھان۔';
+
+  @override
+  String get noticeCheckIn => 'زٕ ہَفتہٕ گٔیہِ پوٗرٕ';
+
+  @override
+  String get noticeCheckInBody =>
+      'وُچھِو تُہُنٛد ہَدَف کِتھہٕ پٲٹھۍ چھُ پَکان۔';
+
+  @override
+  String get noticeBackup => 'بیک اَپ محفوٗظ کٔرِو';
+
+  @override
+  String get noticeBackupBody => 'تُہٕنٛز ڈایری چھےٚ صِرف یَتھ فونَس پؠٹھ۔';
+
+  @override
+  String get startRemind => 'مےٚ پٲوِو کھیٚن دَرٕج کَرُن یاد';
+
+  @override
+  String restLeft(String time) {
+    return 'وَقفہٕ: ⁦$time⁩';
+  }
+
+  @override
+  String restOver(String time) {
+    return 'وَقفہٕ خَتٕم گَژھنہٕ پَتہٕ ⁦$time⁩';
+  }
+
+  @override
+  String restLength(String time) {
+    return '⁦$time⁩ وَقفہٕ۔ بَدلاونہٕ خٲطرٕ دَبٲوِو۔';
+  }
+
+  @override
+  String get timeEarlier => 'برٛونٛہہ';
+
+  @override
+  String get timeLater => 'پَتہٕ';
 }
