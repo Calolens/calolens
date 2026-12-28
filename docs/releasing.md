@@ -20,10 +20,17 @@ If a run fails, merge a fix. A change to the app, the packages or the notes star
 | `tools/` | yes | no, except for the text cases that the tests share | no |
 | `docs/`, `README.md` and other texts at the top | no | no | no |
 | `release.yml` | no | no | no, but the release workflow tries itself out |
+| `site/`, `site.yml` | no | no | no, but the website is built and checked |
 
 A release, and a run started by hand, always check everything. The signed APKs are built only for a version that has no release yet, and when the release workflow itself changes. To try the rules: `echo docs/releasing.md | .github/changes.sh -`
 
 On `main` every run ends, even when the next one has started: the next one may be only about documents, and would then test no code.
+
+## The website
+
+`.github/workflows/site.yml` builds [the website](https://calolens.github.io/calolens/) from `site/` and publishes it with GitHub Pages. It runs when `site/`, the food table or the list of pictures changes on `main`, and after every release, so that the download button always leads to the newest APK. A pull request builds and checks the pages but publishes nothing.
+
+It needs one setting in the repository, once: Settings, Pages, and under "Source" choose "GitHub Actions". Until then the publishing step fails, and nothing else is affected.
 
 ## What the builds keep
 

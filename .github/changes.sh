@@ -13,8 +13,8 @@ set -euo pipefail
 
 # Texts for people. Not every .md file: the ones in prompts/ are part of the app.
 documents='^(docs/|[^/]+\.md$|LICENSE$|\.gitignore$)'
-# release.yml tries itself out when it changes.
-none="$documents|^\.github/workflows/release\.yml$"
+# release.yml tries itself out when it changes. The website has its own check, site.yml.
+none="$documents|^\.github/workflows/(release|site)\.yml$|^site/"
 # Tools that nothing in the app or its tests reads. One of their files is shared.
 no_tests="$none|^tools/"
 shared='^tools/food_db_builder/tests/text_cases\.json$'

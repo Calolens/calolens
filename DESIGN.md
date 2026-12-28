@@ -622,6 +622,23 @@ The look is loud, the behaviour is calm.
 - **Things fold.** What opens and closes in place unfolds and folds away with `Fold`: a spring without a bounce that starts and ends softly, 320ms for a line and up to 480ms for a tall card. The contents stay until the fold is closed, and fade on the way. A tap in the middle turns it round from where it is
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
+## Website
+
+**Role:** One page that shows what CaloLens is and leads to the download. `site/`
+
+The same style on more room: the page is one long sheet of paper with a few stickers on it. Colours, type, radii, borders, distances and icons are the ones above. Only this is different or new:
+
+- **Sizes.** The phone is still the first size, from 320px, with 18px at the sides. The content is at most 1120px wide. From 900px on, cards and steps stand beside each other. 105px between sections, 80px on a phone
+- **Headlines.** The first one grows with the page from 42px to 105px, section headlines from 35px to 84px. The line height is 0.9 from 900px on, and 1.0 below. The name at the foot goes up to 153px. Hindi has 1.25 and is a little smaller, so that no mark above or below is cut
+- **One green pill in view.** Green is the download, at the top and at the end. In between, a small black pill in the top line does the same, and it is only there while no green one is
+- **The example.** The first section plays the app's main idea: the words of a sentence appear beside the microphone, two foods land as stickers with their picture, and the calories count up. It says that it is an example. Eight languages take turns, a chip chooses one, and a round button stops the movement. Its foods and numbers come from the app's own food table when the page is built. The space for every language is kept free from the start, so that nothing below it moves
+- **The dots** fall in once above the first headline, as in the opening of the app, and then stay still
+- **Pictures of the app** are drawn from its code, with a 1px carbon border and a 28px radius. They have no phone around them. On a phone the four steps show only the upper half of theirs. A row of them is pulled sideways, with two round buttons for a mouse
+- **Sarvam AI** is named in words, never with its logo, never in a section headline, and never larger than the name CaloLens at the foot
+- **Calm.** Sections do not fly in while scrolling. With "less motion" the example stands still in its finished state, and everything works without JavaScript, except for playing the example
+- **Languages.** English and Hindi. The round button with the translate sign leads to the same place in the other one. Other scripts use the visitor's own fonts
+- **Nothing from elsewhere.** No fonts, pictures, scripts or counters from another address, and no cookies
+
 ## Quick Colour Reference
 
 - Text (primary): `#000000`

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t.title}}</title>
+<meta name="description" content="{{t.description}}">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{{address}}{{path}}">
+<link rel="alternate" hreflang="en" href="{{address}}">
+<link rel="alternate" hreflang="hi" href="{{address}}hi/">
+<link rel="alternate" hreflang="x-default" href="{{address}}">
+<link rel="icon" href="{{root}}images/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{t.title}}">
+<meta property="og:description" content="{{t.description}}">
+<meta property="og:url" content="{{address}}{{path}}">
+<meta property="og:image" content="{{address}}images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{root}}fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}style.css?{{stamp}}">
+<script src="{{root}}page.js?{{stamp}}" defer></script>
+</head>
+<body>
+{{icons}}
+<a class="skip" href="#main">{{t.skip}}</a>
+
+<header class="top">
+  <a class="name" href="#top" aria-label="{{t.home}}"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>CaloLens</a>
+  <a class="pill small black" id="top-download" href="{{apk}}">{{t.download_short}}</a>
+  <a class="round" id="language" href="{{other}}" hreflang="{{other_lang}}" lang="{{other_lang}}" aria-label="{{t.other_language}}" title="{{t.other_language}}">{{icon.translate}}</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <span class="dots big" aria-hidden="true"><i></i><i></i><i></i></span>
+  <h1>{{t.hero_title}}</h1>
+  <p class="lead">{{t.hero_text}}</p>
+
+  <div class="example" id="example" role="group" aria-label="{{t.example_label}}" data-play="{{t.example_play}}" data-stop="{{t.example_stop}}">
+    <div class="example-top">
+      <span class="tag">{{t.example}}</span>
+      <button class="round" id="example-stop" type="button" aria-label="{{t.example_stop}}" hidden>{{icon.stop}}{{icon.play}}</button>
+    </div>
+    <div class="meals">{{meals}}</div>
+    <div class="chips" role="group" aria-label="{{t.example_languages}}" hidden>{{chips}}</div>
+  </div>
+
+  <div class="action">
+    <a class="pill green download" href="{{apk}}">{{icon.download}}{{t.download}}</a>
+    <p class="small-print"><b>{{t.powered}}</b><span>{{t.free}}</span></p>
+  </div>
+</section>
+
+<section id="sarvam">
+  <p class="eyebrow">{{t.sarvam_eyebrow}}</p>
+  <h2>{{t.sarvam_title}}</h2>
+  <p class="lead">{{t.sarvam_text}}</p>
+  <div class="three">
+    <article class="sticker yellow">
+      <div class="scene mic" aria-hidden="true"><span>{{icon.mic}}</span></div>
+      <p class="does">{{t.saaras_does}}</p>
+      <h3>Saaras v4</h3>
+      <p>{{t.saaras_text}}</p>
+    </article>
+    <article class="sticker pink">
+      <div class="scene choose" aria-hidden="true"><b>{{t.prism_question}}</b>{{prism_options}}</div>
+      <p class="does">{{t.prism_does}}</p>
+      <h3>Sarvam Prism</h3>
+      <p>{{t.prism_text}}</p>
+    </article>
+    <article class="sticker blue">
+      <div class="scene speech" aria-hidden="true"><p lang="hi">दोपहर के भोजन में दो रोटी और छोले थे।</p><span>{{icon.speaker}}</span></div>
+      <p class="does">{{t.bulbul_does}}</p>
+      <h3>Bulbul v4 Flash</h3>
+      <p>{{t.bulbul_text}}</p>
+    </article>
+  </div>
+  <p class="note">{{t.sarvam_note}}</p>
+</section>
+
+<section id="how">
+  <p class="eyebrow">{{t.how_eyebrow}}</p>
+  <h2>{{t.how_title}}</h2>
+  <ol class="steps">{{steps}}</ol>
+</section>
+
+<section id="look">
+  <div class="look-top">
+    <div><p class="eyebrow">{{t.look_eyebrow}}</p><h2>{{t.look_title}}</h2></div>
+    <div class="arrows" hidden>
+      <button class="round" type="button" id="look-back" aria-label="{{t.look_back}}">{{icon.chevronLeft}}</button>
+      <button class="round" type="button" id="look-next" aria-label="{{t.look_next}}">{{icon.chevronRight}}</button>
+    </div>
+  </div>
+  <ul class="row" id="row" tabindex="0" aria-label="{{t.look_label}}">{{look}}</ul>
+  <p class="note">{{t.look_note}}</p>
+</section>
+
+<section id="india">
+  <div class="sticker yellow wide">
+    <div>
+      <p class="eyebrow">{{t.india_eyebrow}}</p>
+      <h2>{{t.india_title}}</h2>
+      <p class="lead">{{t.india_text}}</p>
+    </div>
+    <ul class="plates" aria-hidden="true">{{plates}}</ul>
+  </div>
+  <dl class="facts">{{facts}}</dl>
+</section>
+
+<section id="yours">
+  <p class="eyebrow">{{t.yours_eyebrow}}</p>
+  <h2>{{t.yours_title}}</h2>
+  <ul class="four">{{yours}}</ul>
+</section>
+
+<section id="providers">
+  <p class="eyebrow">{{t.providers_eyebrow}}</p>
+  <h2>{{t.providers_title}}</h2>
+  <div class="providers">
+    <article class="sticker blue">
+      <span class="tag">{{t.providers_tag}}</span>
+      <h3>Sarvam AI</h3>
+      <p>{{t.providers_text}}</p>
+      <ul class="jobs">{{jobs}}</ul>
+    </article>
+    <div class="others">
+      <h3>{{t.providers_others}}</h3>
+      <ul>{{others}}</ul>
+    </div>
+  </div>
+  <p class="note">{{t.providers_note}} <a href="https://github.com/Calolens/calolens#ai-providers">{{t.providers_more}}</a></p>
+</section>
+
+<section id="get" class="get">
+  <h2>{{t.get_title}}</h2>
+  <a class="pill green download" href="{{apk}}">{{icon.download}}{{t.download}}</a>
+  <p class="small-print"><span>{{version}}</span><a href="https://github.com/Calolens/calolens/releases">{{t.get_all}}</a></p>
+  <div class="install">
+    <ol class="numbers">{{get_steps}}</ol>
+    <div class="qr"><img src="{{root}}images/qr.svg" width="132" height="132" alt="{{t.get_qr_label}}" loading="lazy"><p>{{t.get_qr}}</p></div>
+  </div>
+  <p class="note">{{t.get_update}} {{t.get_iphone}}</p>
+</section>
+</main>
+
+<footer>
+  <p class="wordmark"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>CaloLens</p>
+  <ul class="links">{{foot_links}}</ul>
+  <p>{{t.foot_note}}</p>
+  <p>{{t.foot_sarvam}}</p>
+  <p>{{t.foot_private}}</p>
+  <details><summary>{{t.foot_credits}}</summary><ul>{{credits}}</ul></details>
+</footer>
+</body>
+</html>
