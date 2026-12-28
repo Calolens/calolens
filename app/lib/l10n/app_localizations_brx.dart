@@ -4375,4 +4375,51 @@ class AppLocalizationsBrx extends AppLocalizations {
   @override
   String get ukBody =>
       'गोबां आदारफोरा McCance and Widdowson’s Composition of Foods निफ्राय फैदों, बेखौ इउ.के. नि सरकारा दिहुनबाय। बेयाव Open Government Licence v3.0 नि सिङाव लाइसेन्स होजानाय सरकारि खौरां दं। इउ.के. आ बे एपखौ बाहायनो बोसोन होआ। बेनि कार्बाव फाइबारखौ सानाखै, USDA नि कार्बाव सानबाय।';
+
+  @override
+  String howToDo(String name) {
+    return '$name माबोरै खालामनो';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name नि सावगारि। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'बयनिखुइ बांसिन खामानि';
+
+  @override
+  String get helps => 'हेफाजाब';
+
+  @override
+  String get youNeed => 'मा नांगौ';
+
+  @override
+  String get gearDumbbell => 'डम्बल';
+
+  @override
+  String get gearBarbell => 'बारबेल';
+
+  @override
+  String get gearMachine => 'मेसिन एबा केबल';
+
+  @override
+  String get stopFigure => 'सोमावनायखौ बन्द खालामदो';
+
+  @override
+  String get playFigure => 'सोमावनायखौ दिन्थिदो';
+
+  @override
+  String get figureStart => 'जागायनाय';
+
+  @override
+  String get figureEnd => 'जोबनाय';
+
+  @override
+  String get tipsUnchecked =>
+      'सावगारि आरो बोसोनफोरखौ CaloLens बानायदों। दासिम सासेबो ट्रेनारा बेफोरखौ नायबिजिराखै।';
+
+  @override
+  String get tipsInEnglish => 'बोसोनफोरा दासिम इंराजि आरो हिन्दियावल’ दं।';
 }

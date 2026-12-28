@@ -4365,4 +4365,52 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get ukBody =>
       'বহুতো খাদ্যৰ তথ্য যুক্তৰাজ্য চৰকাৰে প্ৰকাশ কৰা McCance and Widdowson’s Composition of Foods-ৰ পৰা অহা। ইয়াত Open Government Licence v3.0 লাইচেন্সৰ অধীনত দিয়া চৰকাৰী খণ্ডৰ তথ্য আছে। যুক্তৰাজ্যই এই এপটোক অনুমোদন নজনায়। ইয়াৰ শৰ্কৰাৰ হিচাপত আঁহ ধৰা নাই, USDA-ৰ হিচাপত ধৰা আছে।';
+
+  @override
+  String howToDo(String name) {
+    return '$name কেনেকৈ কৰিব';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$nameৰ ছবি। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'আটাইতকৈ বেছি কাম';
+
+  @override
+  String get helps => 'সহায়';
+
+  @override
+  String get youNeed => 'কি লাগিব';
+
+  @override
+  String get gearDumbbell => 'ডাম্বেল';
+
+  @override
+  String get gearBarbell => 'বাৰবেল';
+
+  @override
+  String get gearMachine => 'মেচিন বা কেবল';
+
+  @override
+  String get stopFigure => 'ছবিৰ লৰচৰ বন্ধ কৰক';
+
+  @override
+  String get playFigure => 'ছবিৰ লৰচৰ দেখুৱাওক';
+
+  @override
+  String get figureStart => 'আৰম্ভণি';
+
+  @override
+  String get figureEnd => 'শেষ';
+
+  @override
+  String get tipsUnchecked =>
+      'ছবি আৰু পৰামৰ্শবোৰ CaloLens-এ বনাইছে। এতিয়ালৈ কোনো প্ৰশিক্ষকে এইবোৰ পৰীক্ষা কৰা নাই।';
+
+  @override
+  String get tipsInEnglish =>
+      'পৰামৰ্শবোৰ এতিয়ালৈ কেৱল ইংৰাজী আৰু হিন্দীত আছে।';
 }

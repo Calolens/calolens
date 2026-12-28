@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "बे सोदोबखौल’ Open Food Facts आव दैथायहरो",
   "packagedNone": "“{query}” थाखाय Open Food Facts आव आबुं डाटा थानाय बेसाद गैया।",
   "packagedBusy": "Open Food Facts आव दा जोबोद गोबां नागिरनाय फैगासिनो दं। मिनिटसेनि उनाव फिन नाजादो।",
-  "ukBody": "गोबां आदारफोरा McCance and Widdowson’s Composition of Foods निफ्राय फैदों, बेखौ इउ.के. नि सरकारा दिहुनबाय। बेयाव Open Government Licence v3.0 नि सिङाव लाइसेन्स होजानाय सरकारि खौरां दं। इउ.के. आ बे एपखौ बाहायनो बोसोन होआ। बेनि कार्बाव फाइबारखौ सानाखै, USDA नि कार्बाव सानबाय।"
+  "ukBody": "गोबां आदारफोरा McCance and Widdowson’s Composition of Foods निफ्राय फैदों, बेखौ इउ.के. नि सरकारा दिहुनबाय। बेयाव Open Government Licence v3.0 नि सिङाव लाइसेन्स होजानाय सरकारि खौरां दं। इउ.के. आ बे एपखौ बाहायनो बोसोन होआ। बेनि कार्बाव फाइबारखौ सानाखै, USDA नि कार्बाव सानबाय।",
+  "howToDo": "{name} माबोरै खालामनो",
+  "figureOf": "{name} नि सावगारि। {muscles}।",
+  "worksMost": "बयनिखुइ बांसिन खामानि",
+  "helps": "हेफाजाब",
+  "youNeed": "मा नांगौ",
+  "gearDumbbell": "डम्बल",
+  "gearBarbell": "बारबेल",
+  "gearMachine": "मेसिन एबा केबल",
+  "stopFigure": "सोमावनायखौ बन्द खालामदो",
+  "playFigure": "सोमावनायखौ दिन्थिदो",
+  "figureStart": "जागायनाय",
+  "figureEnd": "जोबनाय",
+  "tipsUnchecked": "सावगारि आरो बोसोनफोरखौ CaloLens बानायदों। दासिम सासेबो ट्रेनारा बेफोरखौ नायबिजिराखै।",
+  "tipsInEnglish": "बोसोनफोरा दासिम इंराजि आरो हिन्दियावल’ दं।"
 }

@@ -4363,4 +4363,51 @@ class AppLocalizationsMai extends AppLocalizations {
   @override
   String get ukBody =>
       'बहुत रास खेनाइक डेटा McCance and Widdowson’s Composition of Foods सँ अछि, जकरा यूके केर सरकार प्रकाशित कएलक अछि। एहि मे सार्वजनिक क्षेत्रक जानकारी अछि, जकर लाइसेंस Open Government Licence v3.0 केर अधीन देल गेल अछि। यूके एहि ऐपक समर्थन नहि करैत अछि। एकर कार्ब मे फाइबर शामिल नहि अछि, USDA केर कार्ब मे शामिल अछि।';
+
+  @override
+  String howToDo(String name) {
+    return '$name कोना करी';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name केर चित्र। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'सभ सँ बेसी काज';
+
+  @override
+  String get helps => 'मदति';
+
+  @override
+  String get youNeed => 'की चाही';
+
+  @override
+  String get gearDumbbell => 'डंबल';
+
+  @override
+  String get gearBarbell => 'बारबेल';
+
+  @override
+  String get gearMachine => 'मशीन वा केबल';
+
+  @override
+  String get stopFigure => 'हरकत रोकू';
+
+  @override
+  String get playFigure => 'हरकत देखाऊ';
+
+  @override
+  String get figureStart => 'शुरुआत';
+
+  @override
+  String get figureEnd => 'अंत';
+
+  @override
+  String get tipsUnchecked =>
+      'चित्र आ सुझाव CaloLens बनौने अछि। एखन धरि कोनो ट्रेनर एकरा नहि जाँचने छथि।';
+
+  @override
+  String get tipsInEnglish => 'सुझाव एखन केवल अंग्रेजी आ हिंदी मे अछि।';
 }

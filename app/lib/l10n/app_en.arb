@@ -3008,5 +3008,36 @@
     }
   },
   "packagedBusy": "Open Food Facts gets too many searches now. Try again in a minute.",
-  "ukBody": "Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it."
+  "ukBody": "Many foods come from McCance and Widdowson’s Composition of Foods, published by the UK government. It contains public sector information licensed under the Open Government Licence v3.0. The UK does not endorse this app. Its carbs leave out fibre, those of the USDA include it.",
+  "howToDo": "How to do {name}",
+  "@howToDo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "figureOf": "Drawing of {name}. {muscles}.",
+  "@figureOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "worksMost": "Works most",
+  "helps": "Helps",
+  "youNeed": "You need",
+  "gearDumbbell": "Dumbbells",
+  "gearBarbell": "A barbell",
+  "gearMachine": "A machine or a cable",
+  "stopFigure": "Stop the movement",
+  "playFigure": "Show the movement",
+  "figureStart": "Start",
+  "figureEnd": "End",
+  "tipsUnchecked": "The drawing and the tips come from CaloLens. No trainer has checked them yet.",
+  "tipsInEnglish": "The tips are only in English and Hindi for now."
 }

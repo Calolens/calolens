@@ -4365,4 +4365,52 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get ukBody =>
       'धेरै खानेकुराको डेटा बेलायत सरकारले प्रकाशित गरेको McCance and Widdowson’s Composition of Foods बाट आएको हो। यसमा Open Government Licence v3.0 अन्तर्गत लाइसेन्स दिइएको सार्वजनिक क्षेत्रको जानकारी छ। बेलायतले यो एपको समर्थन गर्दैन। बेलायतको डेटाको कार्बमा फाइबर समावेश छैन, USDA को कार्बमा समावेश छ।';
+
+  @override
+  String howToDo(String name) {
+    return '$name कसरी गर्ने';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name को चित्र। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'सबैभन्दा बढी काम';
+
+  @override
+  String get helps => 'सघाउने';
+
+  @override
+  String get youNeed => 'के चाहिन्छ';
+
+  @override
+  String get gearDumbbell => 'डम्बेल';
+
+  @override
+  String get gearBarbell => 'बारबेल';
+
+  @override
+  String get gearMachine => 'मेसिन वा केबल';
+
+  @override
+  String get stopFigure => 'चाल रोक्नुहोस्';
+
+  @override
+  String get playFigure => 'चाल देखाउनुहोस्';
+
+  @override
+  String get figureStart => 'सुरु';
+
+  @override
+  String get figureEnd => 'अन्त्य';
+
+  @override
+  String get tipsUnchecked =>
+      'चित्र र सुझावहरू CaloLens ले बनाएका हुन्। अहिलेसम्म कुनै प्रशिक्षकले यी जाँचेका छैनन्।';
+
+  @override
+  String get tipsInEnglish =>
+      'सुझावहरू अहिलेलाई अङ्ग्रेजी र हिन्दीमा मात्र छन्।';
 }

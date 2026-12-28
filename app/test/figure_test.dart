@@ -150,8 +150,9 @@ void main() {
         final b = joints(bodies[i]);
         for (var k = 0; k < a.length; k++) {
           final far = (a[k] - b[k]).length;
-          if (far > most)
+          if (far > most) {
             all.add('joint $k by ${far.toStringAsFixed(1)} at $i');
+          }
         }
       }
       return all;

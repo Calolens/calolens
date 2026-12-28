@@ -410,8 +410,9 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 - **Small.** 48px on white at the start of a row and in the card of a workout, still, in the position that says most. A tap on it opens the sheet, a tap on the rest of the row does what the row does. An exercise the user made has the dumbbell sign and no sheet
 - **The sheet.** The name, the moving figure on Plaster, the muscles, the equipment, three short tips and who made them. When an exercise is being chosen, a black pill adds it
 - **Movement.** One repetition takes about three seconds, with a short stop at each end, and repeats while the sheet is open. A tap stops it and shows a play sign. A position that is held is taken once and stays. Hands stay on what they hold, feet do not slide, and knees and elbows bend only as they can
-- **Less motion.** Start and end stand side by side and nothing moves
-- **Right to left.** The figure is never mirrored
+- **Less motion.** Start and end stand side by side and nothing moves. An exercise with many positions, such as Surya namaskar, shows them all with their numbers, three in a line
+- **Without room.** On a phone narrower than 350px and with large text, the small figure stands above the name, because it is the way to the sheet
+- **Right to left.** The figure is never mirrored. English tips read from left to right on a page of any direction
 
 ### Check-in
 

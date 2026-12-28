@@ -4375,4 +4375,51 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get ukBody =>
       'অনেক খাবারের তথ্য যুক্তরাজ্য সরকারের প্রকাশিত McCance and Widdowson’s Composition of Foods থেকে নেওয়া। এতে Open Government Licence v3.0-এর অধীনে লাইসেন্স করা সরকারি ক্ষেত্রের তথ্য আছে। যুক্তরাজ্য এই অ্যাপকে অনুমোদন বা সুপারিশ করে না। এর কার্বের হিসাবে ফাইবার ধরা নেই, USDA-র হিসাবে ধরা আছে।';
+
+  @override
+  String howToDo(String name) {
+    return '$name কীভাবে করবেন';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name-এর ছবি। $muscles।';
+  }
+
+  @override
+  String get worksMost => 'সবচেয়ে বেশি কাজ';
+
+  @override
+  String get helps => 'সাহায্য';
+
+  @override
+  String get youNeed => 'যা লাগবে';
+
+  @override
+  String get gearDumbbell => 'ডাম্বেল';
+
+  @override
+  String get gearBarbell => 'বারবেল';
+
+  @override
+  String get gearMachine => 'মেশিন বা কেব্‌ল';
+
+  @override
+  String get stopFigure => 'ছবির নড়াচড়া থামান';
+
+  @override
+  String get playFigure => 'ছবির নড়াচড়া দেখান';
+
+  @override
+  String get figureStart => 'শুরু';
+
+  @override
+  String get figureEnd => 'শেষ';
+
+  @override
+  String get tipsUnchecked =>
+      'ছবি ও পরামর্শগুলো CaloLens-এর তৈরি। এখনও কোনো প্রশিক্ষক এগুলো যাচাই করেননি।';
+
+  @override
+  String get tipsInEnglish => 'পরামর্শগুলো আপাতত শুধু ইংরেজি ও হিন্দিতে আছে।';
 }

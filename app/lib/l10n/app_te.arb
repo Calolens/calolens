@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "ఈ పదాన్ని మాత్రమే Open Food Facts కి పంపుతుంది",
   "packagedNone": "“{query}” కోసం పూర్తి వివరాలు ఉన్న ప్రొడక్ట్ ఏదీ Open Food Facts లో లేదు.",
   "packagedBusy": "Open Food Facts కి ఇప్పుడు చాలా ఎక్కువ సెర్చ్\u200cలు వస్తున్నాయి. ఒక నిమిషం ఆగి మళ్లీ ప్రయత్నించండి.",
-  "ukBody": "చాలా ఆహారాల డేటా యూకే ప్రభుత్వం ప్రచురించిన McCance and Widdowson’s Composition of Foods నుండి వస్తుంది. Open Government Licence v3.0 కింద లైసెన్స్ ఇచ్చిన ప్రభుత్వ రంగ సమాచారం ఇందులో ఉంది. ఈ యాప్\u200cను యూకే సిఫార్సు చేయడం లేదు. దీని కార్బ్స్\u200cలో ఫైబర్ చేరి ఉండదు, USDA కార్బ్స్\u200cలో ఫైబర్ చేరి ఉంటుంది."
+  "ukBody": "చాలా ఆహారాల డేటా యూకే ప్రభుత్వం ప్రచురించిన McCance and Widdowson’s Composition of Foods నుండి వస్తుంది. Open Government Licence v3.0 కింద లైసెన్స్ ఇచ్చిన ప్రభుత్వ రంగ సమాచారం ఇందులో ఉంది. ఈ యాప్\u200cను యూకే సిఫార్సు చేయడం లేదు. దీని కార్బ్స్\u200cలో ఫైబర్ చేరి ఉండదు, USDA కార్బ్స్\u200cలో ఫైబర్ చేరి ఉంటుంది.",
+  "howToDo": "{name} ఎలా చేయాలి",
+  "figureOf": "{name} బొమ్మ. {muscles}.",
+  "worksMost": "ఎక్కువ పని చేసేది",
+  "helps": "సహాయం",
+  "youNeed": "కావాల్సినవి",
+  "gearDumbbell": "డంబెల్స్",
+  "gearBarbell": "బార్‌బెల్",
+  "gearMachine": "మెషీన్ లేదా కేబుల్",
+  "stopFigure": "కదలికను ఆపండి",
+  "playFigure": "కదలికను చూపించండి",
+  "figureStart": "మొదలు",
+  "figureEnd": "చివర",
+  "tipsUnchecked": "బొమ్మ, సూచనలు CaloLens తయారు చేసినవి. ఏ ట్రైనర్ కూడా వీటిని ఇంకా సరిచూడలేదు.",
+  "tipsInEnglish": "సూచనలు ప్రస్తుతానికి ఇంగ్లీష్, హిందీలో మాత్రమే ఉన్నాయి."
 }

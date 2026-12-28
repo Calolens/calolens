@@ -64,6 +64,27 @@ class Move {
     ].fold(0, (a, b) => a + b),
   );
 
+  /// The moments that tell the exercise without movement, from 0 to 1: its
+  /// start and its end, or all positions when it is a row of them.
+  List<double> get moments {
+    if (once) return const [0, 1];
+    final held = <double>[];
+    var at = 0;
+    for (final k in keys) {
+      if (k.hold > 0) held.add(at / length.inMilliseconds);
+      at += k.hold + k.move;
+    }
+    // Two sides that take turns look the same, so one of them is enough.
+    return switch (held.length) {
+      0 || 1 => const [0, 0.5],
+      > 4 => held,
+      _ => held.sublist(0, 2),
+    };
+  }
+
+  /// It has a start and an end. Walking has none, nor has a row of positions.
+  bool get twoEnds => once || (moments.length == 2 && keys.first.hold > 0);
+
   /// The position at [t], from 0 to 1 of the [length].
   Pose at(double t) {
     var left = t.clamp(0.0, 1.0) * length.inMilliseconds;

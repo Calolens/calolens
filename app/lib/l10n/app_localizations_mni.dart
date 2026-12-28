@@ -4372,4 +4372,52 @@ class AppLocalizationsMni extends AppLocalizations {
   @override
   String get ukBody =>
       'ꯆꯤꯟꯖꯥꯛ ꯀꯌꯥ ꯑꯃꯒꯤ ꯗꯦꯇꯥ UK ꯁꯔꯀꯥꯔꯅ ꯐꯣꯡꯕ McCance and Widdowson’s Composition of Foods ꯇꯒꯤ ꯂꯥꯛꯄꯅꯤ꯫ ꯃꯁꯤꯗ Open Government Licence v3.0 ꯒꯤ ꯃꯈꯥꯗ ꯂꯥꯏꯁꯦꯟꯁ ꯄꯤꯔꯕ ꯄꯕ꯭ꯂꯤꯛ ꯁꯦꯛꯇꯔꯒꯤ ꯏꯟꯐꯣꯔꯃꯦꯁꯟ ꯌꯥꯎꯏ꯫ UK ꯅ ꯑꯦꯞ ꯑꯁꯤꯕꯨ ꯁꯧꯒꯠꯇꯦ꯫ ꯃꯁꯤꯒꯤ ꯀꯥꯔꯕꯗ ꯐꯥꯏꯕꯔ ꯌꯥꯎꯗꯦ, USDA ꯒꯤ ꯀꯥꯔꯕꯗꯗꯤ ꯌꯥꯎꯏ꯫';
+
+  @override
+  String howToDo(String name) {
+    return '$name ꯀꯔꯝꯅ ꯇꯧꯒꯗꯒꯦ';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name ꯒꯤ ꯂꯥꯏꯌꯦꯛ꯫ $muscles꯫';
+  }
+
+  @override
+  String get worksMost => 'ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯅ ꯊꯕꯛ ꯇꯧꯕ';
+
+  @override
+  String get helps => 'ꯃꯇꯦꯡ';
+
+  @override
+  String get youNeed => 'ꯀꯔꯤ ꯃꯊꯧ ꯇꯥꯕꯒꯦ';
+
+  @override
+  String get gearDumbbell => 'ꯗꯝꯕꯦꯜ';
+
+  @override
+  String get gearBarbell => 'ꯕꯥꯔꯕꯦꯜ';
+
+  @override
+  String get gearMachine => 'ꯃꯦꯁꯤꯟ ꯅꯠꯇ꯭ꯔꯒ ꯀꯦꯕꯜ';
+
+  @override
+  String get stopFigure => 'ꯂꯦꯡꯕ ꯂꯦꯞꯍꯟꯕꯤꯌꯨ';
+
+  @override
+  String get playFigure => 'ꯂꯦꯡꯕ ꯎꯠꯄꯤꯌꯨ';
+
+  @override
+  String get figureStart => 'ꯍꯧꯕ';
+
+  @override
+  String get figureEnd => 'ꯂꯣꯏꯕ';
+
+  @override
+  String get tipsUnchecked =>
+      'ꯂꯥꯏꯌꯦꯛ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯄꯥꯎꯇꯥꯛꯁꯤꯡ ꯑꯁꯤ CaloLens ꯅ ꯁꯦꯝꯕꯅꯤ꯫ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯗ ꯇ꯭ꯔꯦꯅꯔ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯠꯇꯅ ꯌꯦꯡꯁꯤꯟꯗ꯭ꯔꯤ꯫';
+
+  @override
+  String get tipsInEnglish =>
+      'ꯄꯥꯎꯇꯥꯛꯁꯤꯡ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯗ ꯏꯪꯂꯤꯁ ꯑꯃꯁꯨꯡ ꯍꯤꯟꯗꯤ ꯈꯛꯇꯗ ꯂꯩ꯫';
 }

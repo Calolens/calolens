@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "শুধু এই শব্দটি Open Food Facts-এ পাঠায়",
   "packagedNone": "Open Food Facts-এ “{query}” নামে সম্পূর্ণ তথ্যসহ কোনো প্রোডাক্ট নেই।",
   "packagedBusy": "Open Food Facts-এ এখন খুব বেশি খোঁজা হচ্ছে। এক মিনিট পরে আবার চেষ্টা করুন।",
-  "ukBody": "অনেক খাবারের তথ্য যুক্তরাজ্য সরকারের প্রকাশিত McCance and Widdowson’s Composition of Foods থেকে নেওয়া। এতে Open Government Licence v3.0-এর অধীনে লাইসেন্স করা সরকারি ক্ষেত্রের তথ্য আছে। যুক্তরাজ্য এই অ্যাপকে অনুমোদন বা সুপারিশ করে না। এর কার্বের হিসাবে ফাইবার ধরা নেই, USDA-র হিসাবে ধরা আছে।"
+  "ukBody": "অনেক খাবারের তথ্য যুক্তরাজ্য সরকারের প্রকাশিত McCance and Widdowson’s Composition of Foods থেকে নেওয়া। এতে Open Government Licence v3.0-এর অধীনে লাইসেন্স করা সরকারি ক্ষেত্রের তথ্য আছে। যুক্তরাজ্য এই অ্যাপকে অনুমোদন বা সুপারিশ করে না। এর কার্বের হিসাবে ফাইবার ধরা নেই, USDA-র হিসাবে ধরা আছে।",
+  "howToDo": "{name} কীভাবে করবেন",
+  "figureOf": "{name}-এর ছবি। {muscles}।",
+  "worksMost": "সবচেয়ে বেশি কাজ",
+  "helps": "সাহায্য",
+  "youNeed": "যা লাগবে",
+  "gearDumbbell": "ডাম্বেল",
+  "gearBarbell": "বারবেল",
+  "gearMachine": "মেশিন বা কেব্‌ল",
+  "stopFigure": "ছবির নড়াচড়া থামান",
+  "playFigure": "ছবির নড়াচড়া দেখান",
+  "figureStart": "শুরু",
+  "figureEnd": "শেষ",
+  "tipsUnchecked": "ছবি ও পরামর্শগুলো CaloLens-এর তৈরি। এখনও কোনো প্রশিক্ষক এগুলো যাচাই করেননি।",
+  "tipsInEnglish": "পরামর্শগুলো আপাতত শুধু ইংরেজি ও হিন্দিতে আছে।"
 }

@@ -40,6 +40,7 @@ If someone switches it on, training days get more carbs and the other days a fif
 - **Sets for a muscle in a week:** a set counts fully for the main muscle and half for muscles that help. The range is 6 to 12 for people with under two years of training and 10 to 20 for others. More sets build more muscle, with less and less extra [10]. The exact ranges are a rule of thumb.
 - **The next step:** first more repetitions, then a little more weight. Both work about equally well [11].
 - **The best set:** the estimated weight for one repetition by the formula of Epley (1985), only up to 12 repetitions.
+- **How an exercise is done** is shown by a figure that the app draws itself (`app/lib/features/workout/figure/`) and three or four short tips (`app/assets/exercises/`). Automatic tests check each movement: limbs keep their length, joints bend the right way, hands stay on what they hold and feet do not slide. No trainer has checked the drawings or the tips yet.
 - **Energy used in a workout is not added to the food goal.** The daily goal already counts it.
 
 ## The check-in

@@ -565,6 +565,7 @@ class RowTile extends StatelessWidget {
     super.key,
     this.icon,
     this.leading,
+    this.above,
     this.note,
     this.trailing,
     this.onTap,
@@ -580,6 +581,10 @@ class RowTile extends StatelessWidget {
 
   /// A small picture in place of the icon.
   final Widget? leading;
+
+  /// The same over the title, for one that is needed and has no room beside
+  /// it.
+  final Widget? above;
   final String? note;
 
   /// What a screen reader says when the title alone does not tell what a tap
@@ -632,6 +637,7 @@ class RowTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: Gap.x4,
                 children: [
+                  ?above,
                   Text(title, style: context.text.titleMedium),
                   if (note != null)
                     Text(

@@ -4431,4 +4431,52 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get ukBody =>
       'பல உணவுகளின் தரவு பிரிட்டன் அரசு வெளியிட்ட McCance and Widdowson’s Composition of Foods என்ற தொகுப்பிலிருந்து வருகிறது. Open Government Licence v3.0 உரிமத்தின் கீழ் வழங்கப்படும் பொதுத்துறைத் தகவல் இதில் உள்ளது. பிரிட்டன் இந்த ஆப்பைப் பரிந்துரைப்பதில்லை. இதன் மாவுச்சத்து அளவில் நார்ச்சத்து சேராது, USDA தரவின் அளவில் அது சேரும்.';
+
+  @override
+  String howToDo(String name) {
+    return '$name செய்யும் முறை';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name பயிற்சியின் படம். $muscles.';
+  }
+
+  @override
+  String get worksMost => 'அதிகம் உழைப்பது';
+
+  @override
+  String get helps => 'துணை';
+
+  @override
+  String get youNeed => 'தேவையானவை';
+
+  @override
+  String get gearDumbbell => 'டம்பெல்';
+
+  @override
+  String get gearBarbell => 'பார்பெல்';
+
+  @override
+  String get gearMachine => 'இயந்திரம் அல்லது கேபிள்';
+
+  @override
+  String get stopFigure => 'அசைவை நிறுத்து';
+
+  @override
+  String get playFigure => 'அசைவைக் காட்டு';
+
+  @override
+  String get figureStart => 'தொடக்கம்';
+
+  @override
+  String get figureEnd => 'முடிவு';
+
+  @override
+  String get tipsUnchecked =>
+      'படமும் குறிப்புகளும் CaloLens உருவாக்கியவை. பயிற்சியாளர் யாரும் இவற்றை இன்னும் சரிபார்க்கவில்லை.';
+
+  @override
+  String get tipsInEnglish =>
+      'குறிப்புகள் இப்போதைக்கு ஆங்கிலத்திலும் இந்தியிலும் மட்டுமே உள்ளன.';
 }

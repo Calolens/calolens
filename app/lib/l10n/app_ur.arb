@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "صرف یہ لفظ Open Food Facts کو بھیجا جاتا ہے",
   "packagedNone": "Open Food Facts میں “{query}” کے لیے کوئی ایسی پروڈکٹ نہیں ہے جس کی معلومات مکمل ہوں۔",
   "packagedBusy": "Open Food Facts پر اس وقت بہت زیادہ تلاشیں ہو رہی ہیں۔ ایک منٹ بعد دوبارہ کوشش کریں۔",
-  "ukBody": "بہت سی غذاؤں کا ڈیٹا McCance and Widdowson’s Composition of Foods سے آتا ہے، جسے برطانیہ کی حکومت نے شائع کیا ہے۔ اس میں سرکاری شعبے (پبلک سیکٹر) کی معلومات شامل ہیں، جو Open Government Licence v3.0 کے تحت لائسنس یافتہ ہیں۔ برطانیہ اس ایپ کی توثیق نہیں کرتا۔ اس ڈیٹا کے کاربس میں فائبر شامل نہیں ہے، USDA کے کاربس میں شامل ہے۔"
+  "ukBody": "بہت سی غذاؤں کا ڈیٹا McCance and Widdowson’s Composition of Foods سے آتا ہے، جسے برطانیہ کی حکومت نے شائع کیا ہے۔ اس میں سرکاری شعبے (پبلک سیکٹر) کی معلومات شامل ہیں، جو Open Government Licence v3.0 کے تحت لائسنس یافتہ ہیں۔ برطانیہ اس ایپ کی توثیق نہیں کرتا۔ اس ڈیٹا کے کاربس میں فائبر شامل نہیں ہے، USDA کے کاربس میں شامل ہے۔",
+  "howToDo": "{name} کیسے کریں",
+  "figureOf": "{name} کی تصویر۔ {muscles}۔",
+  "worksMost": "سب سے زیادہ کام",
+  "helps": "مدد",
+  "youNeed": "کیا چاہیے",
+  "gearDumbbell": "ڈمبل",
+  "gearBarbell": "باربیل",
+  "gearMachine": "مشین یا کیبل",
+  "stopFigure": "حرکت روکیں",
+  "playFigure": "حرکت دکھائیں",
+  "figureStart": "شروع",
+  "figureEnd": "آخر",
+  "tipsUnchecked": "تصویر اور مشورے CaloLens نے بنائے ہیں۔ ابھی تک کسی ٹرینر نے انہیں نہیں جانچا۔",
+  "tipsInEnglish": "مشورے ابھی صرف انگریزی اور ہندی میں ہیں۔"
 }

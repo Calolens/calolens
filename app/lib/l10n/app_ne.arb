@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "यो शब्द मात्र Open Food Facts मा पठाउँछ",
   "packagedNone": "“{query}” का लागि Open Food Facts मा पूरा विवरण भएको कुनै उत्पादन छैन।",
   "packagedBusy": "Open Food Facts मा अहिले धेरै नै खोज भइरहेका छन्। एक मिनेटपछि फेरि प्रयास गर्नुहोस्।",
-  "ukBody": "धेरै खानेकुराको डेटा बेलायत सरकारले प्रकाशित गरेको McCance and Widdowson’s Composition of Foods बाट आएको हो। यसमा Open Government Licence v3.0 अन्तर्गत लाइसेन्स दिइएको सार्वजनिक क्षेत्रको जानकारी छ। बेलायतले यो एपको समर्थन गर्दैन। बेलायतको डेटाको कार्बमा फाइबर समावेश छैन, USDA को कार्बमा समावेश छ।"
+  "ukBody": "धेरै खानेकुराको डेटा बेलायत सरकारले प्रकाशित गरेको McCance and Widdowson’s Composition of Foods बाट आएको हो। यसमा Open Government Licence v3.0 अन्तर्गत लाइसेन्स दिइएको सार्वजनिक क्षेत्रको जानकारी छ। बेलायतले यो एपको समर्थन गर्दैन। बेलायतको डेटाको कार्बमा फाइबर समावेश छैन, USDA को कार्बमा समावेश छ।",
+  "howToDo": "{name} कसरी गर्ने",
+  "figureOf": "{name} को चित्र। {muscles}।",
+  "worksMost": "सबैभन्दा बढी काम",
+  "helps": "सघाउने",
+  "youNeed": "के चाहिन्छ",
+  "gearDumbbell": "डम्बेल",
+  "gearBarbell": "बारबेल",
+  "gearMachine": "मेसिन वा केबल",
+  "stopFigure": "चाल रोक्नुहोस्",
+  "playFigure": "चाल देखाउनुहोस्",
+  "figureStart": "सुरु",
+  "figureEnd": "अन्त्य",
+  "tipsUnchecked": "चित्र र सुझावहरू CaloLens ले बनाएका हुन्। अहिलेसम्म कुनै प्रशिक्षकले यी जाँचेका छैनन्।",
+  "tipsInEnglish": "सुझावहरू अहिलेलाई अङ्ग्रेजी र हिन्दीमा मात्र छन्।"
 }

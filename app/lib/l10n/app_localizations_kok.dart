@@ -4360,4 +4360,51 @@ class AppLocalizationsKok extends AppLocalizations {
   @override
   String get ukBody =>
       'खूब खाणां McCance and Widdowson’s Composition of Foods हातूंतल्यान येतात, जें यूके सरकारान उजवाडायलां. तातूंत Open Government Licence v3.0 परवान्या सकयल दिल्ली सार्वजनीक क्षेत्राची म्हायती आसा. यूके ह्या ॲपाक पाठिंबो दिना. ताच्या कार्ब्सांत फायबर धरिना, USDA च्या कार्ब्सांत तो धरतात.';
+
+  @override
+  String howToDo(String name) {
+    return '$name कशें करचें';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name चें चित्र. $muscles.';
+  }
+
+  @override
+  String get worksMost => 'सगळ्यांत चड काम';
+
+  @override
+  String get helps => 'मजत';
+
+  @override
+  String get youNeed => 'कितें जाय';
+
+  @override
+  String get gearDumbbell => 'डंबेल';
+
+  @override
+  String get gearBarbell => 'बारबेल';
+
+  @override
+  String get gearMachine => 'मशीन वा केबल';
+
+  @override
+  String get stopFigure => 'हालचाल थांबयात';
+
+  @override
+  String get playFigure => 'हालचाल दाखयात';
+
+  @override
+  String get figureStart => 'सुरवात';
+
+  @override
+  String get figureEnd => 'शेवट';
+
+  @override
+  String get tipsUnchecked =>
+      'चित्र आनी सुचोवण्यो CaloLens न तयार केल्यात. अजून खंयच्याच प्रशिक्षकान तांची तपासणी करूंक ना.';
+
+  @override
+  String get tipsInEnglish => 'सुचोवण्यो सद्या फकत इंग्लीश आनी हिंदींत आसात.';
 }

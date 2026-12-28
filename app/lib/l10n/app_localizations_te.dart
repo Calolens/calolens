@@ -4385,4 +4385,52 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get ukBody =>
       'చాలా ఆహారాల డేటా యూకే ప్రభుత్వం ప్రచురించిన McCance and Widdowson’s Composition of Foods నుండి వస్తుంది. Open Government Licence v3.0 కింద లైసెన్స్ ఇచ్చిన ప్రభుత్వ రంగ సమాచారం ఇందులో ఉంది. ఈ యాప్‌ను యూకే సిఫార్సు చేయడం లేదు. దీని కార్బ్స్‌లో ఫైబర్ చేరి ఉండదు, USDA కార్బ్స్‌లో ఫైబర్ చేరి ఉంటుంది.';
+
+  @override
+  String howToDo(String name) {
+    return '$name ఎలా చేయాలి';
+  }
+
+  @override
+  String figureOf(String name, String muscles) {
+    return '$name బొమ్మ. $muscles.';
+  }
+
+  @override
+  String get worksMost => 'ఎక్కువ పని చేసేది';
+
+  @override
+  String get helps => 'సహాయం';
+
+  @override
+  String get youNeed => 'కావాల్సినవి';
+
+  @override
+  String get gearDumbbell => 'డంబెల్స్';
+
+  @override
+  String get gearBarbell => 'బార్‌బెల్';
+
+  @override
+  String get gearMachine => 'మెషీన్ లేదా కేబుల్';
+
+  @override
+  String get stopFigure => 'కదలికను ఆపండి';
+
+  @override
+  String get playFigure => 'కదలికను చూపించండి';
+
+  @override
+  String get figureStart => 'మొదలు';
+
+  @override
+  String get figureEnd => 'చివర';
+
+  @override
+  String get tipsUnchecked =>
+      'బొమ్మ, సూచనలు CaloLens తయారు చేసినవి. ఏ ట్రైనర్ కూడా వీటిని ఇంకా సరిచూడలేదు.';
+
+  @override
+  String get tipsInEnglish =>
+      'సూచనలు ప్రస్తుతానికి ఇంగ్లీష్, హిందీలో మాత్రమే ఉన్నాయి.';
 }

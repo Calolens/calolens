@@ -21,6 +21,8 @@ import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/waiting.dart';
+import 'figure/exercise_sheet.dart';
+import 'figure/figure.dart';
 import 'set_sheet.dart';
 import 'workout_text.dart';
 
@@ -285,6 +287,11 @@ class _ExerciseCard extends ConsumerWidget {
           low: first.low!,
           high: first.high!,
         ).heavier;
+    final figure = ExerciseFigure(
+      exercise,
+      color: Hue.bone,
+      onTap: () => showExercise(context, exercise),
+    );
     return PaperCard(
       padding: const EdgeInsets.all(Gap.x13),
       child: Column(
@@ -292,12 +299,13 @@ class _ExerciseCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const SizedBox(width: Gap.x4),
+              if (context.wide) ...[figure, const SizedBox(width: Gap.x11)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: Gap.x4,
                   children: [
+                    if (!context.wide) figure,
                     Semantics(
                       header: true,
                       child: Text(

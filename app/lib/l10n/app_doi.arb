@@ -1127,5 +1127,19 @@
   "searchPackagedNote": "सिर्फ एह शब्द Open Food Facts गी भेजेआ जंदा ऐ",
   "packagedNone": "Open Food Facts च “{query}” आस्तै पूरी जानकारी आह्\u200cली कोई चीज नेईं ऐ।",
   "packagedBusy": "Open Food Facts पर इसलै बड़े मते लोक तुप्पा दे न। इक मिंट बाद परतियै कोशश करो।",
-  "ukBody": "मतियां चीजां McCance and Widdowson’s Composition of Foods थमां औंदियां न, जिसी ब्रिटेन दी सरकार ने छापेआ ऐ। इस च सार्वजनिक खेत्तर दी जानकारी ऐ, जिसदा लाइसेंस Open Government Licence v3.0 दे तैह्\u200cत दित्ता गेदा ऐ। ब्रिटेन इस ऐप दी सफारश नेईं करदा। इसदे कार्ब्स च फाइबर शामल नेईं ऐ, USDA दे कार्ब्स च शामल ऐ।"
+  "ukBody": "मतियां चीजां McCance and Widdowson’s Composition of Foods थमां औंदियां न, जिसी ब्रिटेन दी सरकार ने छापेआ ऐ। इस च सार्वजनिक खेत्तर दी जानकारी ऐ, जिसदा लाइसेंस Open Government Licence v3.0 दे तैह्\u200cत दित्ता गेदा ऐ। ब्रिटेन इस ऐप दी सफारश नेईं करदा। इसदे कार्ब्स च फाइबर शामल नेईं ऐ, USDA दे कार्ब्स च शामल ऐ।",
+  "howToDo": "{name} किʼयां करना",
+  "figureOf": "{name} दी तस्वीर। {muscles}।",
+  "worksMost": "सारें शा मता कम्म",
+  "helps": "मदद",
+  "youNeed": "केह् चाहिदा",
+  "gearDumbbell": "डंबल",
+  "gearBarbell": "बारबेल",
+  "gearMachine": "मशीन जां केबल",
+  "stopFigure": "हरकत रोको",
+  "playFigure": "हरकत दस्सो",
+  "figureStart": "शुरूआत",
+  "figureEnd": "अंत",
+  "tipsUnchecked": "तस्वीर ते सुझाऽ CaloLens ने बनाए न। अजें कुसै ट्रेनर ने इंदी जांच नेईं कीती ऐ।",
+  "tipsInEnglish": "सुझाऽ अजें सिर्फ अंगरेजी ते हिंदी च न।"
 }
