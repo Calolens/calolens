@@ -2,11 +2,11 @@
 
 **A free, open-source calorie and macro tracker for Android, made for Indian meals.** Say it, type it, take a photo or scan a packet. Check the result, and save it to a diary that stays on your phone.
 
-[![Latest release](https://img.shields.io/github/v/release/Calolens/calolens?label=release)](../../releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Calolens/calolens?include_prereleases&label=release)](../../releases)
 [![Tests](https://github.com/Calolens/calolens/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/github/license/Calolens/calolens?label=licence)](LICENSE)
 
-**[Download the newest APK](../../releases/latest)** · [How to install](#install) · [What it cannot do yet](#limits-of-this-version)
+**[Download the newest APK](../../releases)** · [How to install](#install) · [What it cannot do yet](#limits-of-this-version)
 
 <p align="center">
   <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. A photo of a masala dosa is chosen, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
@@ -15,13 +15,32 @@
 
 ## A look inside
 
-| Diary | Check your meal | Scan a packet | Food database |
-| - | - | - | - |
-| ![The day so far: 900 calories eaten as the largest number, a goal bar, and protein, carbs and fat](docs/images/diary.png) | ![The foods found in a photo of a masala dosa, with a question about the portion](docs/images/check.png) | ![A photo of a nutrition table above the numbers read from it](docs/images/scan.png) | ![A list of 15,772 foods with pictures, calories, protein, carbs and fat, and filters](docs/images/foods.png) |
-
-| Workouts | Your goal | Trends | 22 Indian languages |
-| - | - | - | - |
-| ![A drawn figure doing a barbell squat, with the working muscles in colour and tips below](docs/images/exercise.png) | ![A daily goal of 1,890 calories with protein, carbs and fat, worked out from age, height and weight](docs/images/goal.png) | ![Bars for the calories of each day this week against the goal, and an average day](docs/images/trends.png) | ![The diary in Hindi, with breakfast and lunch](docs/images/hindi.png) |
+<table>
+  <tr>
+    <th width="25%">Diary</th>
+    <th width="25%">Check your meal</th>
+    <th width="25%">Scan a packet</th>
+    <th width="25%">Food database</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/diary.png" width="200" alt="The day so far: 900 calories eaten as the largest number, a goal bar, and protein, carbs and fat"></td>
+    <td><img src="docs/images/check.png" width="200" alt="The foods found in a photo of a masala dosa, with a question about the portion"></td>
+    <td><img src="docs/images/scan.png" width="200" alt="A photo of a nutrition table above the numbers read from it"></td>
+    <td><img src="docs/images/foods.png" width="200" alt="A list of 15,772 foods with pictures, calories, protein, carbs and fat, and filters"></td>
+  </tr>
+  <tr>
+    <th width="25%">Workouts</th>
+    <th width="25%">Your goal</th>
+    <th width="25%">Trends</th>
+    <th width="25%">22 Indian languages</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/exercise.png" width="200" alt="A drawn figure doing a barbell squat, with the working muscles in colour and tips below"></td>
+    <td><img src="docs/images/goal.png" width="200" alt="A daily goal of 1,890 calories with protein, carbs and fat, worked out from age, height and weight"></td>
+    <td><img src="docs/images/trends.png" width="200" alt="Bars for the calories of each day this week against the goal, and an average day"></td>
+    <td><img src="docs/images/hindi.png" width="200" alt="The diary in Hindi, with breakfast and lunch"></td>
+  </tr>
+</table>
 
 <sub>Drawn from the code of version 0.11.0 with example meals. The packet is made up.</sub>
 
