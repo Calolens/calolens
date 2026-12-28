@@ -113,7 +113,7 @@ Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13
 
 **Role:** The fast way to log, for a hand that knows it. `QuickAdd`
 
-A tap on the green pill opens the sheet. Holding it for 250ms, or pulling up from it, lifts a column above it: Speak, Photo, Search and Scan, nearest first, and above those the two foods eaten most at this meal. The names stand towards the middle of the screen, so that the thumb never covers them. Each sign is a 53px circle in its confetti colour with a 1px carbon border, each name a white label with a 14px radius. The page behind is veiled in canvas at 94%, the button and the tabs stay clear, and one line at the top says where the food goes.
+A tap on the green pill opens the sheet. Holding it for 250ms, or pulling up from it, lifts a column above it: Say or type, Photo, Search and Scan, nearest first, and above those the two foods eaten most at this meal. The names stand towards the middle of the screen, so that the thumb never covers them. Each sign is a 53px circle in its confetti colour with a 1px carbon border, each name a white label with a 14px radius. The page behind is veiled in canvas at 94%, the button and the tabs stay clear, and one line at the top says where the food goes.
 
 - **Slide and let go.** The choice at the height of the finger turns carbon and its sign grows by an eighth. How far the finger is to the side does not matter. Letting go chooses, and a food is logged at once with the amount of last time and undo
 - **Nothing by accident.** Letting go without having moved leaves the column open for a tap. Sliding back to the button, a tap beside the column and the back button close it
@@ -409,7 +409,7 @@ In code: a page never writes a unit itself. It asks `context.units` and the func
 - **Times** unfold below a switch as white rows. A tap opens a sheet with earlier, the time and later, in steps of five minutes. The times of the meals follow the diary until someone sets their own. Each meal has a switch too
 - **Few.** At most one for each main meal, and none for a meal that is logged already or never logged. After a week without a meal, those for meals and workouts stop. Never a series, a streak or a second message about the same thing
 - **What it says.** The title is the thing itself, such as "Lunch", the line below says what to do. Never a food, an amount or a weight, because others can see a locked phone. No blame, and nothing about eating too much
-- **A tap opens the place to do it:** the Log sheet for that meal and day, the workout, Trends or Backup. The one for a meal has two buttons, Speak and Photo
+- **A tap opens the place to do it:** the Log sheet for that meal and day, the workout, Trends or Backup. The one for a meal has two buttons, Say or type and Photo
 - **When the phone says no,** the switch stays off, and a Problem Card says so with a button to the phone's settings. "Send a test" shows whether it works. A closed row explains what to do when a phone holds reminders back
 - **The sign** in the status bar is the lens with its four dots, in one colour
 
