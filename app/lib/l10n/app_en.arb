@@ -151,7 +151,16 @@
   },
   "amount": "Amount",
   "amountInvalid": "Enter an amount between {least} and {most}.",
-  "@amountInvalid": {"placeholders": {"least": {"type": "String"}, "most": {"type": "String"}}},
+  "@amountInvalid": {
+    "placeholders": {
+      "least": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
   "addFavourite": "Add to favourites",
   "removeFavourite": "Remove from favourites",
   "searchHint": "Search foods",
@@ -1308,9 +1317,27 @@
   "weightFirst": "Add your weight",
   "weightFirstNote": "See how it changes over time",
   "weightLess": "{weight} less than on {day}",
-  "@weightLess": {"placeholders": {"weight": {"type": "String"}, "day": {"type": "String"}}},
+  "@weightLess": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "weightMore": "{weight} more than on {day}",
-  "@weightMore": {"placeholders": {"weight": {"type": "String"}, "day": {"type": "String"}}},
+  "@weightMore": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "weightSame": "About the same as on {day}",
   "@weightSame": {
     "placeholders": {
@@ -1526,7 +1553,16 @@
   "restoreKeepsSettings": "Your settings",
   "goalNotSaved": "Goal not saved",
   "goalSavedWeight": "Your goal is {kcal} kcal a day. Weight saved: {weight}.",
-  "@goalSavedWeight": {"placeholders": {"kcal": {"type": "String"}, "weight": {"type": "String"}}},
+  "@goalSavedWeight": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "@weightInvalid": {
     "placeholders": {
       "least": {
@@ -2136,9 +2172,27 @@
   "paceSteady": "Steady",
   "paceFast": "Fast",
   "loseAbout": "About {weight} less a week, with {percent}% less energy than you probably use.",
-  "@loseAbout": {"placeholders": {"weight": {"type": "String"}, "percent": {"type": "String"}}},
+  "@loseAbout": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "gainAbout": "About {weight} more a week, with {percent}% more energy than you probably use.",
-  "@gainAbout": {"placeholders": {"weight": {"type": "String"}, "percent": {"type": "String"}}},
+  "@gainAbout": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "gainFastNote": "A small study suggests that gaining faster adds mostly fat. Gentle is enough for many people.",
   "bodyFat": "Body fat",
   "bodyFatEstimated": "About {percent}%, estimated",
@@ -2204,7 +2258,19 @@
   "unitPercent": "percent",
   "editMacros": "Protein, carbs, fat",
   "macroPart": "{percent}% of the energy\n{grams} g per {unit}",
-  "@macroPart": {"placeholders": {"percent": {"type": "String"}, "grams": {"type": "String"}, "unit": {"type": "String"}}},
+  "@macroPart": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "macroPartShort": "{percent}% of the energy",
   "@macroPartShort": {
     "placeholders": {
@@ -2395,7 +2461,13 @@
     }
   },
   "extraWeightShort": "+{weight}",
-  "@extraWeightShort": {"placeholders": {"weight": {"type": "String"}}},
+  "@extraWeightShort": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "extraWeight": "Extra weight",
   "setNumber": "Set {n}",
   "@setNumber": {
@@ -2544,7 +2616,13 @@
   },
   "progress": "Progress",
   "progressLoad": "Estimated best single lift, in {unit}",
-  "@progressLoad": {"placeholders": {"unit": {"type": "String"}}},
+  "@progressLoad": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "progressReps": "Most repetitions in a set",
   "progressSeconds": "Longest set, in seconds",
   "progressMinutes": "Longest session, in minutes",
@@ -2595,12 +2673,30 @@
   "checkInMeet": "First meet your goal",
   "checkInNumbers": "Your last two weeks",
   "checkInDown": "In a week your average weight went down by {weight}.",
-  "@checkInDown": {"placeholders": {"weight": {"type": "String"}}},
+  "@checkInDown": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "checkInUp": "In a week your average weight went up by {weight}.",
-  "@checkInUp": {"placeholders": {"weight": {"type": "String"}}},
+  "@checkInUp": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "checkInSame": "Your average weight stayed the same.",
   "checkInWaist": "Your waist is {length} smaller.",
-  "@checkInWaist": {"placeholders": {"length": {"type": "String"}}},
+  "@checkInWaist": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "checkInWhyKeep": "That fits your goal, so nothing needs to change.",
   "checkInWhyStuck": "You met your goal, but it hardly makes you lighter. Protein stays the same, carbs and fat go down a little.",
   "checkInWhyGain": "That is faster than muscle can grow. Protein stays the same, carbs and fat go down a little.",
@@ -2646,9 +2742,24 @@
   "waistAdd": "Add your waist",
   "waistNote": "Men at the navel, women at the narrowest point. In the morning, once or twice a month.",
   "waistSaved": "Waist saved: {length}",
-  "@waistSaved": {"placeholders": {"length": {"type": "String"}}},
+  "@waistSaved": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
   "waistOn": "{length}, {day}",
-  "@waistOn": {"placeholders": {"length": {"type": "String"}, "day": {"type": "String"}}},
+  "@waistOn": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "learnedKcal": "Includes {kcal} kcal a day that your check-ins found.",
   "@learnedKcal": {
     "placeholders": {
@@ -2923,13 +3034,31 @@
   "scanUnclear": "The table is hard to read",
   "scanUnclearTip": "Hold the phone close and straight, away from shine.",
   "scanMissing": "Not found: {names}.",
-  "@scanMissing": { "placeholders": { "names": { "type": "String" } } },
+  "@scanMissing": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "scanNoTable": "No nutrition table found",
   "scanNoTableTip": "The whole table has to be in the photo, in English and in focus.",
   "scanReadWith": "Read with {provider}",
-  "@scanReadWith": { "placeholders": { "provider": { "type": "String" } } },
+  "@scanReadWith": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
   "scanAsking": "{provider} is reading the table",
-  "@scanAsking": { "placeholders": { "provider": { "type": "String" } } },
+  "@scanAsking": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
   "scanTableRead": "The table is read",
   "scanNumber": "Or type the barcode",
   "scanAgain": "Scan again",
@@ -2940,7 +3069,13 @@
   "labelPhotoOpen": "Photo of the nutrition table, open it",
   "labelCompare": "Compare the numbers with the photo.",
   "labelDoubts": "{count, plural, =1{Compare with the photo. 1 number needs a check.} other{Compare with the photo. {count} numbers need a check.}}",
-  "@labelDoubts": { "placeholders": { "count": { "type": "int" } } },
+  "@labelDoubts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "labelCheck": "Check",
   "labelNotRead": "Not read. Type it.",
   "hundredMl": "100 ml",
@@ -2954,19 +3089,49 @@
   "lockBackupOff": "Anyone who has the file can read it.",
   "backupPhotos": "Add meal photos",
   "backupPhotosNote": "{count, plural, =1{1 photo} other{{count} photos}}, about {size}",
-  "@backupPhotosNote": {"placeholders": {"count": {"type": "int"}, "size": {"type": "String"}}},
+  "@backupPhotosNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "backupNoPhotos": "No meal photos saved yet",
   "backupSaving": "Saving",
   "backupSavedOpen": "{file}\nKeep it in a safe place. Anyone who has it can read it.",
-  "@backupSavedOpen": {"placeholders": {"file": {"type": "String"}}},
+  "@backupSavedOpen": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
   "photosRestored": "{count, plural, =1{1 photo is back beside its meal.} other{{count} photos are back beside their meals.}}",
-  "@photosRestored": {"placeholders": {"count": {"type": "int"}}},
+  "@photosRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "startSkip": "Skip",
   "startNext": "Next",
   "startNotNow": "Not now",
   "startLater": "Later",
   "startPageOf": "Page {n} of {all}",
-  "@startPageOf": {"placeholders": {"n": {"type": "int"}, "all": {"type": "int"}}},
+  "@startPageOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
   "startSkipped": "Your answers are kept. You can go on in Settings at any time.",
   "typeNumber": "Tap to type it",
   "startHello": "Hello.",
@@ -2975,7 +3140,16 @@
   "startPlate": "What is on your plate?",
   "startPlateNote": "Tap a few foods. Chai counts. Sorry.",
   "startPlateAdd": "Put on the plate: {food}, {kcal} kcal",
-  "@startPlateAdd": {"placeholders": {"food": {"type": "String"}, "kcal": {"type": "String"}}},
+  "@startPlateAdd": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
   "startPlateOff": "Take the last one off",
   "startAte": "I really ate this",
   "startPlaying": "Just playing",
@@ -2998,7 +3172,13 @@
   "startTraining": "Do you lift weights?",
   "startTrainingNote": "Shopping bags don’t count. Yet.",
   "startTrainingDays": "{days, plural, =0{Not at the moment} =1{1 day a week} other{{days} days a week}}",
-  "@startTrainingDays": {"placeholders": {"days": {"type": "int"}}},
+  "@startTrainingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "startPlan": "Want a workout plan?",
   "startPlanNote": "It tells you what to do on which day.",
   "startPlanFits": "Fits your days",
@@ -3016,10 +3196,17 @@
   "startAiNote": "A sentence or a photo becomes a meal. That needs a key from an AI service, and only gets what you send.",
   "startAiConnect": "Connect",
   "startAiConnected": "{name} is connected.",
-  "@startAiConnected": {"placeholders": {"name": {"type": "String"}}},
+  "@startAiConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "startReady": "Ready.",
   "startReadyNote": "The dots need a nap now. You can start.",
   "startNoGoal": "No goal yet. You find it in Settings.",
   "startAgain": "Play the start again",
-  "startAgainNote": "Your answers are filled in, and your meals stay."
+  "startAgainNote": "Your answers are filled in, and your meals stay.",
+  "logHoldTip": "Tip: hold Log and slide up to choose faster."
 }

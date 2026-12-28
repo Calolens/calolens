@@ -4695,4 +4695,7 @@ class AppLocalizationsKok extends AppLocalizations {
   @override
   String get startAgainNote =>
       'तुमच्यो जापो भरिल्ल्यो आसतल्यो आनी तुमचें जेवण तशेंच उरतलें.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

@@ -4719,4 +4719,7 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get startAgainNote =>
       'ਤੁਹਾਡੇ ਜਵਾਬ ਭਰੇ ਹੋਣਗੇ ਅਤੇ ਦਰਜ ਕੀਤਾ ਖਾਣਾ ਸਾਂਭਿਆ ਰਹੇਗਾ।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

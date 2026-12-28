@@ -4702,4 +4702,7 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get startAgainNote =>
       'तपाईंका उत्तर भरिएका हुनेछन् र डायरीको खाना जस्ताको तस्तै रहनेछ।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

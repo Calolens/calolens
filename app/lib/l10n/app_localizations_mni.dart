@@ -4698,4 +4698,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get startAgainNote => 'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯆꯥꯛꯂꯨꯛꯁꯤꯡ ꯃꯗꯨꯃꯛ ꯂꯩꯒꯅꯤ꯫';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

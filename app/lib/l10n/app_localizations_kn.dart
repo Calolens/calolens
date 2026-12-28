@@ -4728,4 +4728,7 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get startAgainNote =>
       'ನಿಮ್ಮ ಉತ್ತರಗಳು ತುಂಬಿರುತ್ತವೆ, ನಿಮ್ಮ ಊಟಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

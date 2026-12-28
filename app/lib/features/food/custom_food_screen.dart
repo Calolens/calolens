@@ -17,7 +17,7 @@ import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 import '../database/all_foods.dart' show isOwnFood;
 import '../log/photo_prep.dart';
 import '../scan/label_reader.dart';
@@ -987,22 +987,24 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         value: _perOne,
         onChanged: _setPerOne,
       ),
-      _Fold(
-        open: _perOne,
-        child: Padding(
-          padding: const EdgeInsets.only(top: Gap.x9),
-          child: _measures(),
-        ),
+      Fold(
+        child: _perOne
+            ? Padding(
+                padding: const EdgeInsets.only(top: Gap.x9),
+                child: _measures(),
+              )
+            : null,
       ),
       const SizedBox(height: Gap.x9),
       KeyedSubtree(key: _energyKey, child: _energyField()),
       if (clash == _Clash.kcalTooHigh) _clashBox(clash!),
-      _Fold(
-        open: _perOne,
-        child: Padding(
-          padding: const EdgeInsets.only(top: Gap.x9),
-          child: _weightField(),
-        ),
+      Fold(
+        child: _perOne
+            ? Padding(
+                padding: const EdgeInsets.only(top: Gap.x9),
+                child: _weightField(),
+              )
+            : null,
       ),
       const SizedBox(height: Gap.x26),
       AccordionRow(
@@ -1234,21 +1236,6 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       ),
     );
   }
-}
-
-/// Opens and closes a part of the form in place.
-class _Fold extends StatelessWidget {
-  const _Fold({required this.open, required this.child});
-
-  final bool open;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Grow(
-    duration: Motion.quick,
-    clip: Clip.none,
-    child: open ? child : const SizedBox(width: double.infinity),
-  );
 }
 
 /// The photo of the nutrition table, which opens large with a tap.

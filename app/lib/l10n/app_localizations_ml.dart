@@ -4758,4 +4758,7 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get startAgainNote =>
       'നിങ്ങളുടെ ഉത്തരങ്ങൾ പൂരിപ്പിച്ചിട്ടുണ്ടാകും, രേഖപ്പെടുത്തിയ ഭക്ഷണം അതേപടി ഉണ്ടാകും.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

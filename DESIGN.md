@@ -109,6 +109,17 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign. The pill also drops its sign where the names would otherwise shrink below 85%, as with the long words of some languages.
 
+### Hold Menu
+
+**Role:** The fast way to log, for a hand that knows it. `QuickAdd`
+
+A tap on the green pill opens the sheet. Holding it for 250ms, or pulling up from it, lifts a column above it: Speak, Photo, Search and Scan, nearest first, and above those the two foods eaten most at this meal. The names stand towards the middle of the screen, so that the thumb never covers them. Each sign is a 53px circle in its confetti colour with a 1px carbon border, each name a white label with a 14px radius. The page behind is veiled in canvas at 94%, the button and the tabs stay clear, and one line at the top says where the food goes.
+
+- **Slide and let go.** The choice at the height of the finger turns carbon and its sign grows by an eighth. How far the finger is to the side does not matter. Letting go chooses, and a food is logged at once with the amount of last time and undo
+- **Nothing by accident.** Letting go without having moved leaves the column open for a tap. Sliding back to the button, a tap beside the column and the back button close it
+- **Room.** On a low screen the foods are left out first, then the lines come closer. Languages that run from right to left mirror it
+- **Never the only way.** Everything in it is also in the sheet, and a screen reader has the four ways as actions of the button. The sheet says that Log can be held, three times after the first four, and never to someone who has done it
+
 ### Confetti Accent Card
 
 **Role:** Coloured cards that make a number or a choice stand out. `Sticker`
@@ -125,7 +136,7 @@ A confetti accent card that fills from the bottom towards the goal, like a glass
 
 **Role:** Anything that expands or opens. `AccordionRow`, `RowTile`
 
-Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding reveals additional padding and the details, with muted text in `#5a585a`. The short note of a closed row is one line, and up to three with large text. A row for a food starts with the sign of its kind (see Icons).
+Bone (`#ecefec`) background, 17.5px radius, 26px vertical padding for a row that stands alone (`roomy`) and 18px in a list, the title at 18px weight 500 in black on the left, and a sign on the right. Rows stack with 4 to 7px gaps. Expanding unfolds the details (see Motion explains), and the page moves up with a row that opens below its edge, never so far that the title leaves the page. Muted text is `#5a585a`. The short note of a closed row is one line, and up to three with large text. A row for a food starts with the sign of its kind (see Icons).
 
 The sign says what a tap does:
 
@@ -557,9 +568,10 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | Pattern | When | How it feels |
 |---|---|---|
 | `turn`, `press` | Another tab; the Log button | A faint high tick; a soft click |
+| `lift` | The Log button was held, and its choices rise | A slide up |
 | `select` | A chip, a switch, a day, a month, the next photo | One high tick |
 | `step`, `end` | An amount goes up or down; it can go no further | High for more, low for less; one deep thud |
-| `level` | A finger on a chart | Low and soft for a low day, high and strong for a high one |
+| `level` | A finger on a chart; a finger on another choice of the hold menu | Low and soft for a low day or choice, high and strong for a high one |
 | `add`, `takeOut` | A food goes into the meal, or out before it is saved | A click; a low tick |
 | `armed` | A swipe has gone far enough to delete | A firm click |
 | `listen`, `heard` | The microphone starts; it stops | Low then high; high then low |
@@ -588,12 +600,13 @@ A page has one message. It opens with the eyebrow, the display number or headlin
 The look is loud, the behaviour is calm.
 
 - **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
-- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Never ask for something the app can work out, such as the meal of the day
+- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Holding Log makes both one movement. Never ask for something the app can work out, such as the meal of the day
 - **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
 - **Always an answer.** A control reacts to the finger within 100ms, waiting shows what is happening, and a problem says what to do next
 - **Motion explains.** Things grow from where the finger was and go back there: 90ms for a press, 200ms for a change, 320ms for a move, 600ms for a number that counts. Only the opening and the dots of the onboarding take longer. Nothing moves when the phone asks for less motion. `Grow` moves what stands below a part that changes its height
+- **Things fold.** What opens and closes in place unfolds and folds away with `Fold`: a spring without a bounce that starts and ends softly, 320ms for a line and up to 480ms for a tall card. The contents stay until the fold is closed, and fade on the way. A tap in the middle turns it round from where it is
 - **Everyone.** Text contrast is at least 4.5 to 1, touch areas are at least 48px, text grows with the phone's setting, and every picture and chart has words for a screen reader. With large text things stand below each other, take a second line or drop their sign before a word gets smaller, and no word is cut
 
 ## Quick Colour Reference

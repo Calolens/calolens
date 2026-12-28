@@ -6,6 +6,7 @@ import 'package:meta/meta.dart';
 import 'package:uuid/uuid.dart';
 
 import 'db/database.dart';
+import 'diary.dart' show MealSlot, dayKey;
 import 'food_sources.dart';
 
 /// A food and how it was logged last time.
@@ -616,17 +617,47 @@ class FoodRepository {
       : (_db.delete(_db.favourites)..where((t) => t.foodId.equals(id))).go();
 
   /// Foods from recent meals with the amount used last, latest first.
-  Future<List<RecentFood>> recent({int limit = 12}) async {
+  Future<List<RecentFood>> recent({int limit = 12}) =>
+      _eaten(orderBy: 't DESC', limit: limit);
+
+  /// The foods that are eaten most in [slot], with the amount used last. Those
+  /// that [day] already has in that meal are left out.
+  Future<List<RecentFood>> usual(
+    MealSlot slot,
+    DateTime day, {
+    int limit = 2,
+  }) => _eaten(
+    where:
+        'AND m.slot = ? AND m.day >= ? AND e.food_id NOT IN '
+        '(SELECT x.food_id FROM meal_entries x JOIN meals y '
+        'ON y.id = x.meal_id WHERE y.day = ? AND y.slot = ?)',
+    values: [
+      slot.name,
+      dayKey(DateTime(day.year, day.month, day.day - 60)),
+      dayKey(day),
+      slot.name,
+    ],
+    orderBy: 'n DESC, t DESC',
+    limit: limit,
+  );
+
+  Future<List<RecentFood>> _eaten({
+    required String orderBy,
+    required int limit,
+    String where = '',
+    List<String> values = const [],
+  }) async {
     // With max(), SQLite takes the other columns from the same row.
     final rows = await _db
         .customSelect(
           'SELECT e.food_id AS id, e.quantity AS q, e.unit AS u, '
-          'e.grams AS g, e.fat_level AS f, max(m.logged_at) AS t '
+          'e.grams AS g, e.fat_level AS f, max(m.logged_at) AS t, '
+          'count(*) AS n '
           'FROM meal_entries e JOIN meals m ON m.id = e.meal_id '
           'WHERE e.food_id NOT IN '
-          '(SELECT id FROM custom_foods WHERE archived = 1) '
-          'GROUP BY e.food_id ORDER BY t DESC LIMIT ?',
-          variables: [Variable(limit)],
+          '(SELECT id FROM custom_foods WHERE archived = 1) $where '
+          'GROUP BY e.food_id ORDER BY $orderBy LIMIT ?',
+          variables: [for (final v in values) Variable(v), Variable(limit)],
         )
         .get();
     return [

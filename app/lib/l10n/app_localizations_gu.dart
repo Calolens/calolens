@@ -4702,4 +4702,7 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get startAgainNote =>
       'તમારા જવાબો ભરેલા હશે અને તમારું ભોજન જેમનું તેમ રહેશે.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

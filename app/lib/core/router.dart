@@ -21,6 +21,7 @@ import '../features/goals/goal_screen.dart';
 import '../features/log/draft.dart';
 import '../features/log/log_actions.dart';
 import '../features/log/photo_screen.dart';
+import '../features/log/quick_add.dart';
 import '../features/log/review_screen.dart';
 import '../features/log/saved_screen.dart';
 import '../features/log/speak_screen.dart';
@@ -223,15 +224,18 @@ class _Tabs extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
+    void log() {
+      Feel.press();
+      showLogActions(context, ref);
+    }
+
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavBar(
         index: shell.currentIndex,
         onSelect: (i) => _select(context, ref, i),
-        onAdd: () {
-          Feel.press();
-          showLogActions(context, ref);
-        },
+        onAdd: log,
+        around: (pill) => QuickAdd(onTap: log, child: pill),
         items: [
           (AppIcons.diary, l.diary),
           (AppIcons.trends, l.trends),

@@ -4715,4 +4715,7 @@ class AppLocalizationsSd extends AppLocalizations {
   @override
   String get startAgainNote =>
       'तव्हां जा जवाब भरियल हूंदा ऐं तव्हां जो खाधो जीअं जो तीअं रहंदो।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

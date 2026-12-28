@@ -4734,4 +4734,7 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String get startAgainNote =>
       'भवदीयानि उत्तराणि पूरितानि भविष्यन्ति, भोजनानि च तथैव स्थास्यन्ति।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

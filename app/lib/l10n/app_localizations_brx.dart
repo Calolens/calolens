@@ -4706,4 +4706,7 @@ class AppLocalizationsBrx extends AppLocalizations {
   @override
   String get startAgainNote =>
       'नोंथांनि फिननायफोरा आबुं थागोन, नोंथांनि जानायाबो बैबायदिनो थागोन।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

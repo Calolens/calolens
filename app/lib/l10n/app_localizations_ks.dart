@@ -4738,4 +4738,7 @@ class AppLocalizationsKs extends AppLocalizations {
   @override
   String get startAgainNote =>
       'تُہٕنٛدۍ جَواب آسَن بٔرِتھ تہٕ تُہُنٛد کھیٚن روزِ تِتھُے۔';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

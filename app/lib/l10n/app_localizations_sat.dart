@@ -4724,4 +4724,7 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get startAgainNote =>
       'ᱟᱢᱟᱜ ᱛᱮᱞᱟ ᱠᱚ ᱯᱮᱨᱮᱡ ᱛᱟᱦᱮᱱᱟ, ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱦᱚᱸ ᱚᱱᱠᱟ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

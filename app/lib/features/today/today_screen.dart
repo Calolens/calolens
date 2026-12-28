@@ -30,7 +30,7 @@ import 'calendar.dart';
 import 'day_parts.dart';
 import 'week_strip.dart';
 import '../../widgets/pill_label.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 
 /// All that the page shows of one day.
 typedef _Loaded = ({
@@ -156,7 +156,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
       const SizedBox(height: Gap.x26),
-      Grow(
+      Fold(
         child: s.meals.isEmpty && s.before.isNotEmpty
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Gap.x26),
@@ -175,7 +175,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   ),
                 ),
               )
-            : const SizedBox(width: double.infinity),
+            : null,
       ),
       if (!hide) ...[
         if (goal != null)

@@ -22,7 +22,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/signed_line.dart';
 import 'backup.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 
 /// A chosen backup: its name, a copy of it, and whether it is locked.
 typedef _Chosen = ({String name, File file, bool locked});
@@ -478,9 +478,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         value: settings.lockBackup,
         onChanged: (v) => _change((s) => s.copyWith(lockBackup: v)),
       ),
-      Grow(
+      Fold(
         child: !settings.lockBackup
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x13, bottom: Gap.x18),
                 child: Column(
@@ -512,10 +512,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       _passField(onDone: _show ? _create : _againFocus.requestFocus),
       const SizedBox(height: Gap.x11),
       if (_passProblem == null) _LengthHint(_pass.text.length),
-      Grow(
+      Fold(
         // A passphrase that can be read needs no second try.
         child: _show
-            ? const SizedBox(width: double.infinity)
+            ? null
             : Padding(
                 padding: const EdgeInsets.only(top: Gap.x13),
                 child: _field(

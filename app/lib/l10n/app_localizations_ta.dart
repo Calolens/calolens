@@ -4779,4 +4779,7 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get startAgainNote =>
       'உங்கள் பதில்கள் நிரப்பப்பட்டிருக்கும், உணவுப் பதிவுகள் அப்படியே இருக்கும்.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

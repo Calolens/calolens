@@ -32,7 +32,13 @@ class RestoreResult {
 
 /// Settings that belong to this phone and are left out of backups. The keys of
 /// the providers stay here too. Before 0.6.0 the engine was called provider.
-const _localSettings = {'onboarded', 'start_page', 'engine', 'provider'};
+const _localSettings = {
+  'onboarded',
+  'start_page',
+  'engine',
+  'provider',
+  'log_tip',
+};
 
 class BackupService {
   /// [photos] is the folder with the photos of meals.

@@ -47,6 +47,7 @@ class AppSettings {
     this.lockBackup = true,
     this.photosInBackup = false,
     this.cuisines = const {},
+    this.logTip = 0,
   });
 
   factory AppSettings.fromMap(Map<String, String> m) {
@@ -79,6 +80,7 @@ class AppSettings {
         for (final c in (m['cuisines'] ?? '').split(','))
           if (c.isNotEmpty) c,
       },
+      logTip: int.tryParse(m['log_tip'] ?? '') ?? 0,
     );
   }
 
@@ -127,6 +129,10 @@ class AppSettings {
   final bool lockBackup, photosInBackup;
   final Set<String> cuisines;
 
+  /// How often the Log sheet was opened, to say at some point that the button
+  /// can be held. -1 for people who know.
+  final int logTip;
+
   Map<String, String> toMap() => {
     'onboarded': onboarded ? '1' : '0',
     'start_page': startPage,
@@ -146,6 +152,7 @@ class AppSettings {
     'lock_backup': lockBackup ? '1' : '0',
     'photos_in_backup': photosInBackup ? '1' : '0',
     'cuisines': cuisines.join(','),
+    'log_tip': '$logTip',
   };
 
   AppSettings copyWith({
@@ -166,6 +173,7 @@ class AppSettings {
     bool? lockBackup,
     bool? photosInBackup,
     Set<String>? cuisines,
+    int? logTip,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
     startPage: startPage ?? this.startPage,
@@ -185,6 +193,7 @@ class AppSettings {
     lockBackup: lockBackup ?? this.lockBackup,
     photosInBackup: photosInBackup ?? this.photosInBackup,
     cuisines: cuisines ?? this.cuisines,
+    logTip: logTip ?? this.logTip,
   );
 
   /// With the app in another language, or as the phone when null.

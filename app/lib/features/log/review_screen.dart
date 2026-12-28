@@ -30,7 +30,7 @@ import '../pictures/food_sign.dart';
 import 'draft.dart';
 import 'review_questions.dart';
 import '../../widgets/pill_label.dart';
-import '../../widgets/grow.dart';
+import '../../widgets/fold.dart';
 
 /// Check a new meal before saving it, or edit a saved one. The number comes
 /// first, then one question at a time, then every food in a calm row.
@@ -681,11 +681,9 @@ class _SaveBar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Grow(
-          alignment: Alignment.center,
-          duration: Motion.quick,
+        Fold(
           child: blocked == null
-              ? const SizedBox(width: double.infinity)
+              ? null
               : Padding(
                   padding: const EdgeInsets.only(bottom: Gap.x11),
                   child: Nudge(

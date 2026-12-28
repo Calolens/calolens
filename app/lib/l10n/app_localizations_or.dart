@@ -4715,4 +4715,7 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String get startAgainNote =>
       'ଆପଣଙ୍କ ଉତ୍ତରଗୁଡ଼ିକ ଭରା ଥିବ ଏବଂ ଡାଏରୀର ଖାଦ୍ୟ ସେମିତି ରହିବ।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

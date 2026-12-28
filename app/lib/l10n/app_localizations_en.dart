@@ -4701,4 +4701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get startAgainNote =>
       'Your answers are filled in, and your meals stay.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

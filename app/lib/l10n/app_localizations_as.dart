@@ -4697,4 +4697,7 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get startAgainNote =>
       'আপোনাৰ উত্তৰবোৰ ভৰোৱা থাকিব আৰু ডায়েৰীৰ আহাৰ একেদৰেই থাকিব।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

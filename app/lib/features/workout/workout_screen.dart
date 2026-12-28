@@ -17,6 +17,7 @@ import '../../core/units.dart';
 import '../../core/training.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
+import '../../widgets/fold.dart';
 import '../../widgets/grow.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
@@ -563,9 +564,9 @@ class _RestState extends State<_Rest> {
         since < _longest &&
         !since.isNegative &&
         w.row.day == dayKey(now);
-    return Grow(
+    return Fold(
       child: !shown
-          ? const SizedBox(width: double.infinity)
+          ? null
           : Padding(
               padding: const EdgeInsets.only(bottom: Gap.x9),
               child: ExcludeSemantics(

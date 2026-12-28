@@ -16,6 +16,7 @@ class NavBar extends StatelessWidget {
     required this.index,
     required this.onSelect,
     required this.onAdd,
+    required this.around,
     super.key,
   });
 
@@ -23,6 +24,10 @@ class NavBar extends StatelessWidget {
   final int index;
   final void Function(int) onSelect;
   final VoidCallback onAdd;
+
+  /// Wraps the green pill, for what happens when it is held, and says what it
+  /// is to a screen reader.
+  final Widget Function(Widget pill) around;
 
   static const height = 58.0;
 
@@ -70,12 +75,8 @@ class NavBar extends StatelessWidget {
                 spacing: Gap.x9,
                 children: [
                   Expanded(child: _tabs(context, signs: !large)),
-                  Semantics(
-                    label: context.l.logMeal,
-                    button: true,
-                    excludeSemantics: true,
-                    onTap: onAdd,
-                    child: FilledButton.icon(
+                  around(
+                    FilledButton.icon(
                       style: limePill(context).copyWith(
                         padding: const WidgetStatePropertyAll(
                           EdgeInsets.symmetric(horizontal: Gap.x18),

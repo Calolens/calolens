@@ -7468,6 +7468,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your answers are filled in, and your meals stay.'**
   String get startAgainNote;
+
+  /// No description provided for @logHoldTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: hold Log and slide up to choose faster.'**
+  String get logHoldTip;
 }
 
 class _AppLocalizationsDelegate

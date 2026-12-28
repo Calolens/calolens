@@ -4691,4 +4691,7 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get startAgainNote => 'अहाँक उत्तर भरल रहत आ अहाँक भोजन ओहिना रहत।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

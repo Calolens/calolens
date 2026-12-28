@@ -4731,4 +4731,7 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get startAgainNote =>
       'మీ జవాబులు నింపి ఉంటాయి, మీ భోజనాలు అలాగే ఉంటాయి.';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }

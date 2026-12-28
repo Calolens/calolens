@@ -4710,4 +4710,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   @override
   String get startAgainNote =>
       'तुंदे जवाब भरोचे दे मिलङन ते लिखे दा खाना सांभेआ रौह्ग।';
+
+  @override
+  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
 }
