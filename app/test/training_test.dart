@@ -255,15 +255,15 @@ void main() {
     await training.addExercise('Rope climb', Muscle.back, ExerciseKind.body);
     await done(day, [bench], routineId: plan, session: 0);
     await diary.saveMeasures(day, waist: 84);
-    final file = await BackupService(db).create('correct horse battery');
+    final file = await backupOf(db, passphrase: 'correct horse battery');
 
     final other = memoryDb();
     addTearDown(other.close);
     final there = TrainingRepository(other);
     await there.savePlan(name: 'Mine', sessions: const [], weekdays: const [1]);
-    expect(await BackupService(other).isNew(), isFalse);
+    expect(await BackupService(other, testFolder()).isNew(), isFalse);
     for (var i = 0; i < 2; i++) {
-      await BackupService(other).restore(file, 'correct horse battery');
+      await restoreInto(other, file, passphrase: 'correct horse battery');
       final w = (await there.watchDay(day).first).single;
       expect(w.sets, hasLength(3));
       expect(

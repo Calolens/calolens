@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 import 'db/database.dart';
 import 'engine.dart';
 import 'food_sources.dart';
+import 'units.dart';
 
 /// The nutrients that people can choose to see. The data of many foods lacks
 /// some of them.
@@ -40,6 +41,10 @@ class AppSettings {
     this.nutrients = const {Extra.fiber},
     this.appLanguage,
     this.language,
+    this.guideLanguage,
+    this.units = Units.metric,
+    this.lockBackup = true,
+    this.photosInBackup = false,
     this.cuisines = const {},
   });
 
@@ -64,6 +69,10 @@ class AppSettings {
       language: m['app_language'] == null && m['language'] == 'en-IN'
           ? null
           : _said(m['language']),
+      guideLanguage: _said(m['guide_language']),
+      units: Units.values.asNameMap()[m['units']] ?? Units.metric,
+      lockBackup: flag('lock_backup', true),
+      photosInBackup: flag('photos_in_backup', false),
       cuisines: {
         for (final c in (m['cuisines'] ?? '').split(','))
           if (c.isNotEmpty) c,
@@ -101,6 +110,15 @@ class AppSettings {
 
   /// BCP-47 code for summaries and speech. Null to follow the app.
   final String? language;
+
+  /// The code of the language of the guides. Null to follow the app.
+  final String? guideLanguage;
+
+  /// How amounts are shown and typed. They are always stored in metric units.
+  final Units units;
+
+  /// The last choices for a backup: a passphrase, and the photos of meals.
+  final bool lockBackup, photosInBackup;
   final Set<String> cuisines;
 
   Map<String, String> toMap() => {
@@ -116,6 +134,10 @@ class AppSettings {
     'nutrients': [for (final e in nutrients) e.name].join(','),
     'app_language': appLanguage ?? '',
     'language': language ?? '',
+    'guide_language': guideLanguage ?? '',
+    'units': units.name,
+    'lock_backup': lockBackup ? '1' : '0',
+    'photos_in_backup': photosInBackup ? '1' : '0',
     'cuisines': cuisines.join(','),
   };
 
@@ -131,6 +153,10 @@ class AppSettings {
     FoodSources? foodSources,
     Set<Extra>? nutrients,
     String? language,
+    String? guideLanguage,
+    Units? units,
+    bool? lockBackup,
+    bool? photosInBackup,
     Set<String>? cuisines,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
@@ -145,6 +171,10 @@ class AppSettings {
     nutrients: nutrients ?? this.nutrients,
     appLanguage: appLanguage,
     language: language ?? this.language,
+    guideLanguage: guideLanguage ?? this.guideLanguage,
+    units: units ?? this.units,
+    lockBackup: lockBackup ?? this.lockBackup,
+    photosInBackup: photosInBackup ?? this.photosInBackup,
     cuisines: cuisines ?? this.cuisines,
   );
 

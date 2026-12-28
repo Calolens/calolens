@@ -1,48 +1,29 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
-import 'dart:math';
 
-import 'package:cryptography/cryptography.dart';
 import 'package:drift/drift.dart';
-import 'package:meta/meta.dart';
+import 'package:path/path.dart' as p;
+import 'package:uuid/uuid.dart';
 
 import '../../core/db/database.dart';
+import 'backup_file.dart';
 
-/// The file is a magic line, one line of JSON with the key settings, then the
-/// gzipped diary encrypted with AES-256-GCM. The header is authenticated too.
-const _magic = 'CALOLENS-BACKUP-1';
+export 'backup_file.dart' show BackupException, BackupProblem, isLocked;
 
 const minPassphrase = 10;
-
-/// OWASP's Argon2id baseline: 19 MiB, 2 passes, 1 lane.
-const _memoryKiB = 19456;
-const _passes = 2;
-
-class BackupException implements Exception {
-  const BackupException(this.kind);
-
-  final BackupProblem kind;
-
-  @override
-  String toString() => 'BackupException(${kind.name})';
-}
-
-enum BackupProblem { notABackup, tooNew, wrongPassphrase, damaged }
-
-/// True when the file starts like a backup, before its passphrase is known.
-bool looksLikeBackup(Uint8List file) => ascii
-    .decode(file.take(64).toList(), allowInvalid: true)
-    .startsWith('CALOLENS-BACKUP-');
 
 class RestoreResult {
   const RestoreResult({
     required this.meals,
     required this.foods,
     required this.ownFoods,
+    this.photos = 0,
   });
 
   final int meals;
+
+  /// Photos that are back beside their meals.
+  final int photos;
 
   /// Own foods, and changes to foods of the database.
   final int foods;
@@ -54,19 +35,70 @@ class RestoreResult {
 const _localSettings = {'onboarded', 'engine', 'provider'};
 
 class BackupService {
-  BackupService(this._db);
+  /// [photos] is the folder with the photos of meals.
+  BackupService(this._db, this._photos);
 
   final AppDatabase _db;
+  final Directory _photos;
 
-  /// Everything except API keys, AI history, photos of meals and cached
-  /// products.
-  Future<Uint8List> create(String passphrase) async {
+  Future<List<(MealRow, File)>> _kept() async => [
+    for (final m
+        in await (_db.select(_db.meals)
+              ..where((t) => t.photoPath.isNotNull())
+              ..orderBy([(t) => OrderingTerm.asc(t.loggedAt)]))
+            .get())
+      if (_photo(m.photoPath!) case final f when f.existsSync()) (m, f),
+  ];
+
+  File _photo(String path) => File(p.join(_photos.path, p.basename(path)));
+
+  /// How many photos of meals there are, and how many bytes they need.
+  Future<(int, int)> photos() async {
+    final all = await _kept();
+    var bytes = 0;
+    for (final (_, f) in all) {
+      bytes += await f.length();
+    }
+    return (all.length, bytes);
+  }
+
+  /// Writes a backup to [to]: everything except API keys and AI history. It is
+  /// locked when there is a [passphrase]. The photos of meals come along when
+  /// asked for.
+  Future<void> save(
+    File to, {
+    String? passphrase,
+    bool withPhotos = false,
+    void Function(double)? onProgress,
+  }) async {
+    final taken = <String>{};
+    final photos = {
+      if (withPhotos)
+        for (final (m, f) in await _kept())
+          m.id: (
+            name: photoName(m.day, m.slot, taken),
+            file: f,
+            taken: m.loggedAt,
+          ),
+    };
+    await writeBackup(
+      to,
+      json: jsonEncode(
+        await _data({for (final e in photos.entries) e.key: e.value.name}),
+      ),
+      photos: [...photos.values],
+      passphrase: passphrase,
+      onProgress: onProgress,
+    );
+  }
+
+  Future<Map<String, Object?>> _data(Map<String, String> photos) async {
     Future<List<Map<String, Object?>>> all<T extends Table, D>(
       TableInfo<T, D> t,
     ) async => [
       for (final r in await _db.select(t).get()) (r as DataClass).toJson(),
     ];
-    final data = {
+    return {
       'schema': _db.schemaVersion,
       'created': DateTime.now().toUtc().toIso8601String(),
       'meals': [
@@ -96,15 +128,10 @@ class BackupService {
         for (final s in await all(_db.settings))
           if (!_localSettings.contains(s['key'])) s,
       ],
+      'products': await all(_db.offProducts),
+      // Which photo belongs to which meal.
+      'photos': photos,
     };
-    return seal(data, passphrase);
-  }
-
-  /// Locks [data] with [passphrase].
-  @visibleForTesting
-  Future<Uint8List> seal(Map<String, Object?> data, String passphrase) async {
-    final json = jsonEncode(data);
-    return _sealInBackground(json, passphrase);
   }
 
   /// True for a diary without meals, foods, goals, weights and training.
@@ -120,9 +147,15 @@ class BackupService {
 
   /// Merges a backup into the diary. For meals and foods in both places, the
   /// one changed last wins. Nothing is deleted. Settings are replaced only in a
-  /// new diary, so that one in use keeps its own.
-  Future<RestoreResult> restore(Uint8List file, String passphrase) async {
-    final json = await _openInBackground(file, passphrase);
+  /// new diary, so that one in use keeps its own. A meal without a photo gets
+  /// the one from the backup, and a photo that is here stays.
+  Future<RestoreResult> restore(
+    File file, {
+    String? passphrase,
+    void Function(double)? onProgress,
+  }) async {
+    final opened = await readBackup(file, passphrase);
+    final json = opened.json;
     final Map<String, Object?> data;
     final List<MealRow> meals;
     final List<MealEntryRow> entries;
@@ -137,6 +170,8 @@ class BackupService {
     final List<CustomExerciseRow> exercises;
     final List<FavouriteRow> favourites;
     final List<SettingRow> settings;
+    final List<OffProductRow> products;
+    final Map<String, String> photos;
     try {
       data = jsonDecode(json) as Map<String, Object?>;
       if ((data['schema']! as int) > _db.schemaVersion) {
@@ -162,14 +197,23 @@ class BackupService {
       exercises = readNew('exercises', CustomExerciseRow.fromJson);
       pictures = readNew('pictures', _picture);
       settings = read('settings', SettingRow.fromJson);
+      // And versions before 0.12.0 none of these.
+      products = readNew('products', OffProductRow.fromJson);
+      photos = switch (data['photos']) {
+        null => const {},
+        final all => Map<String, String>.from(all as Map<String, Object?>),
+      };
     } on BackupException {
       rethrow;
     } on Object {
       throw const BackupException(BackupProblem.damaged);
     }
 
-    // All or nothing, so a bad file cannot leave half a diary.
-    return _db.transaction(() async {
+    // All or nothing, so a bad file cannot leave half a diary. [found] has the
+    // photos that were copied, by the ID of their meal.
+    Future<RestoreResult> merge(
+      Map<String, File> found,
+    ) => _db.transaction(() async {
       final fresh = await isNew();
       final mine = {for (final m in await _db.select(_db.meals).get()) m.id: m};
       final myFoods = {
@@ -189,11 +233,12 @@ class BackupService {
           if (myFoods[f.id]?.isBefore(f.updatedAt) ?? true) f,
       ];
       for (final m in takeMeals.values) {
-        // A backup has no photos and no AI history, so this phone's stay. All
-        // else is replaced, also by nothing: a note may have been deleted.
+        // A backup has no AI history, so this phone's stays, and so does its
+        // photo. All else is replaced, also by nothing: a note may have been
+        // deleted.
         final row = m
             .copyWith(
-              photoPath: Value(mine[m.id]?.photoPath),
+              photoPath: Value(found[m.id]?.path ?? mine[m.id]?.photoPath),
               aiRunId: Value(mine[m.id]?.aiRunId),
             )
             .toCompanion(false);
@@ -202,6 +247,16 @@ class BackupService {
           _db.mealEntries,
         )..where((t) => t.mealId.equals(m.id))).go();
       }
+      for (final MapEntry(key: id, value: photo) in found.entries) {
+        if (takeMeals.containsKey(id)) continue;
+        await (_db.update(_db.meals)..where((t) => t.id.equals(id))).write(
+          MealsCompanion(photoPath: Value(photo.path)),
+        );
+      }
+      final myProducts = {
+        for (final x in await _db.select(_db.offProducts).get())
+          x.barcode: x.fetchedAt,
+      };
       final myWorkouts = {
         for (final w in await _db.select(_db.workouts).get()) w.id: w.updatedAt,
       };
@@ -249,6 +304,10 @@ class BackupService {
             for (final p in pictures)
               if (myPictures[p.foodId]?.isBefore(p.updatedAt) ?? true) p,
           ], mode: InsertMode.insertOrReplace)
+          ..insertAll(_db.offProducts, [
+            for (final x in products)
+              if (myProducts[x.barcode]?.isBefore(x.fetchedAt) ?? true) x,
+          ], mode: InsertMode.insertOrReplace)
           ..insertAll(_db.goals, goals, mode: InsertMode.insertOrIgnore)
           ..insertAll(_db.bodyMetrics, weights, mode: InsertMode.insertOrIgnore)
           ..insertAll(
@@ -269,10 +328,39 @@ class BackupService {
       });
       return RestoreResult(
         meals: takeMeals.length,
+        photos: found.length,
         foods: takeFoods.length,
         ownFoods: takeFoods.where((f) => f.id.startsWith('user:')).length,
       );
     });
+
+    // The photos come first, so that no meal ever names one that is not there.
+    // They get names of this phone, whatever the file says.
+    final here = {
+      if (photos.isNotEmpty)
+        for (final (m, _) in await _kept()) m.id,
+    };
+    final wanted = {
+      for (final m in meals)
+        if (photos[m.id] case final name? when !here.contains(m.id))
+          m.id: (name, File(p.join(_photos.path, '${const Uuid().v4()}.jpg'))),
+    };
+    if (wanted.isEmpty) return merge(const {});
+    await _photos.create(recursive: true);
+    try {
+      await readPhotos(file, opened, {
+        for (final (name, to) in wanted.values) name: to,
+      }, onProgress: onProgress);
+      return await merge({
+        for (final MapEntry(key: id, value: (_, to)) in wanted.entries)
+          if (to.existsSync()) id: to,
+      });
+    } on Object {
+      for (final (_, to) in wanted.values) {
+        if (to.existsSync()) to.deleteSync();
+      }
+      rethrow;
+    }
   }
 }
 
@@ -285,103 +373,3 @@ FoodPictureRow _picture(Map<String, Object?> m) => FoodPictureRow(
   picture: m['picture'] as String?,
   updatedAt: DateTime.fromMillisecondsSinceEpoch(m['updatedAt']! as int),
 );
-
-// Key stretching is slow on purpose, so it runs off the UI thread. These are
-// top-level because a closure in the service would try to send the database.
-Future<Uint8List> _sealInBackground(String json, String passphrase) =>
-    Isolate.run(() => sealBackup(json, passphrase));
-
-Future<String> _openInBackground(Uint8List file, String passphrase) =>
-    Isolate.run(() => openBackup(file, passphrase));
-
-Future<SecretKey> _deriveKey(
-  String passphrase,
-  List<int> salt,
-  int memory,
-  int passes,
-) => Argon2id(
-  parallelism: 1,
-  memory: memory,
-  iterations: passes,
-  hashLength: 32,
-).deriveKey(secretKey: SecretKey(utf8.encode(passphrase)), nonce: salt);
-
-Future<Uint8List> sealBackup(String json, String passphrase) async {
-  final random = Random.secure();
-  List<int> bytes(int n) => [for (var i = 0; i < n; i++) random.nextInt(256)];
-  final salt = bytes(16), nonce = bytes(12);
-  final header = utf8.encode(
-    '$_magic\n${jsonEncode({'kdf': 'argon2id', 'memoryKiB': _memoryKiB, 'passes': _passes, 'salt': base64Encode(salt), 'nonce': base64Encode(nonce)})}\n',
-  );
-  final box = await AesGcm.with256bits().encrypt(
-    gzip.encode(utf8.encode(json)),
-    secretKey: await _deriveKey(passphrase, salt, _memoryKiB, _passes),
-    nonce: nonce,
-    aad: header,
-  );
-  return Uint8List.fromList([...header, ...box.cipherText, ...box.mac.bytes]);
-}
-
-Future<String> openBackup(Uint8List file, String passphrase) async {
-  final first = file.indexOf(10);
-  final second = first < 0 ? -1 : file.indexOf(10, first + 1);
-  if (first < 0 ||
-      first > 40 ||
-      second < 0 ||
-      second > 1000 ||
-      file.length < second + 17) {
-    throw const BackupException(BackupProblem.notABackup);
-  }
-  final int memory, passes;
-  final List<int> salt, nonce;
-  try {
-    final magic = ascii.decode(file.sublist(0, first));
-    if (magic != _magic) {
-      throw BackupException(
-        magic.startsWith('CALOLENS-BACKUP-')
-            ? BackupProblem.tooNew
-            : BackupProblem.notABackup,
-      );
-    }
-    final h = jsonDecode(
-      utf8.decode(file.sublist(first + 1, second)),
-    ) as Map<String, Object?>;
-    memory = h['memoryKiB']! as int;
-    passes = h['passes']! as int;
-    salt = base64Decode(h['salt']! as String);
-    nonce = base64Decode(h['nonce']! as String);
-  } on FormatException {
-    throw const BackupException(BackupProblem.notABackup);
-  } on TypeError {
-    throw const BackupException(BackupProblem.notABackup);
-  }
-  // A crafted file must not be able to use up the phone's memory or battery.
-  if (memory < 8 ||
-      memory > 65536 ||
-      passes < 1 ||
-      passes > 10 ||
-      salt.length != 16 ||
-      nonce.length != 12) {
-    throw const BackupException(BackupProblem.notABackup);
-  }
-  final List<int> clear;
-  try {
-    clear = await AesGcm.with256bits().decrypt(
-      SecretBox(
-        file.sublist(second + 1, file.length - 16),
-        nonce: nonce,
-        mac: Mac(file.sublist(file.length - 16)),
-      ),
-      secretKey: await _deriveKey(passphrase, salt, memory, passes),
-      aad: file.sublist(0, second + 1),
-    );
-  } on SecretBoxAuthenticationError {
-    // A wrong passphrase and a changed file look the same.
-    throw const BackupException(BackupProblem.wrongPassphrase);
-  }
-  try {
-    return utf8.decode(gzip.decode(clear));
-  } on FormatException {
-    throw const BackupException(BackupProblem.damaged);
-  }
-}

@@ -278,7 +278,9 @@ class AppLocalizationsMni extends AppLocalizations {
   String get amount => 'ꯆꯥꯡ';
 
   @override
-  String get amountInvalid => '1 g ꯗꯒꯤ 2 kg ꯐꯥꯎꯕꯒꯤ ꯃꯔꯛꯇ ꯆꯥꯡ ꯑꯃ ꯏꯕꯤꯌꯨ꯫';
+  String amountInvalid(String least, String most) {
+    return '$least ꯗꯒꯤ $most ꯐꯥꯎꯕꯒꯤ ꯃꯔꯛꯇ ꯆꯥꯡ ꯑꯃ ꯏꯕꯤꯌꯨ꯫';
+  }
 
   @override
   String get addFavourite => 'ꯐꯦꯚꯔꯤꯠꯇ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ';
@@ -580,7 +582,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String weightInvalid(String least, String most) {
-    return '$least ꯗꯒꯤ $most kg ꯐꯥꯎꯕꯒꯤ ꯃꯔꯛꯇ ꯑꯔꯨꯝꯕ ꯏꯕꯤꯌꯨ꯫';
+    return '$least ꯗꯒꯤ $most ꯐꯥꯎꯕꯒꯤ ꯃꯔꯛꯇ ꯑꯔꯨꯝꯕ ꯏꯕꯤꯌꯨ꯫';
   }
 
   @override
@@ -857,8 +859,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get backupTitle => 'ꯕꯦꯀꯑꯞ';
 
   @override
-  String get backupIntro =>
-      'ꯂꯣꯛ ꯇꯧꯔꯕ ꯐꯥꯏꯜ ꯑꯃ, ꯁꯦꯐ ꯑꯣꯢꯅ ꯊꯝꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯑꯅꯧꯕ ꯐꯣꯟ ꯑꯃꯗ ꯄꯨꯅꯕ꯫';
+  String get backupIntro => 'ꯐꯥꯏꯜ ꯑꯃ, ꯁꯦꯐ ꯑꯣꯢꯅ ꯊꯝꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯑꯅꯧꯕ ꯐꯣꯟ ꯑꯃꯗ ꯄꯨꯅꯕ꯫';
 
   @override
   String get passphrase => 'ꯄꯥꯁꯋꯥꯔꯗ';
@@ -1890,11 +1891,6 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯑꯗꯣꯝꯒꯤ ꯅꯨꯃꯤꯠꯁꯤꯡ ꯂꯣꯗ ꯇꯧꯕ ꯉꯝꯈꯤꯗꯦ꯫ ꯑꯗꯣꯝꯒꯤ ꯗꯥꯌꯔꯤ ꯍꯣꯡꯈꯤꯗꯦ꯫';
 
   @override
-  String kg(String value) {
-    return '$value kg';
-  }
-
-  @override
   String get weightFailed => 'ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕ ꯂꯣꯗ ꯇꯧꯕ ꯉꯝꯈꯤꯗꯦ꯫';
 
   @override
@@ -1904,13 +1900,13 @@ class AppLocalizationsMni extends AppLocalizations {
   String get weightFirstNote => 'ꯃꯇꯝ ꯆꯠꯄꯒ ꯂꯣꯌꯅꯅ ꯀꯔꯝꯅ ꯍꯣꯡꯕꯒꯦ ꯌꯦꯡꯕꯤꯌꯨ';
 
   @override
-  String weightLess(String kg, String day) {
-    return '$day ꯗꯒꯤ $kg kg ꯍꯟꯊꯔꯦ';
+  String weightLess(String weight, String day) {
+    return '$day ꯗꯒꯤ $weight ꯍꯟꯊꯔꯦ';
   }
 
   @override
-  String weightMore(String kg, String day) {
-    return '$day ꯗꯒꯤ $kg kg ꯍꯦꯟꯒꯠꯂꯦ';
+  String weightMore(String weight, String day) {
+    return '$day ꯗꯒꯤ $weight ꯍꯦꯟꯒꯠꯂꯦ';
   }
 
   @override
@@ -1937,7 +1933,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String weightWords(int count, String low, String high) {
-    return 'ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕꯒꯤ ꯂꯥꯏꯟ ꯆꯥꯔꯠ꯫ $low ꯗꯒꯤ $high kg ꯐꯥꯎꯕꯒꯤ ꯃꯔꯛꯇ ꯑꯦꯟꯠꯔꯤ $count꯫';
+    return 'ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕꯒꯤ ꯂꯥꯏꯟ ꯆꯥꯔꯠ꯫ $low ꯗꯒꯤ $high ꯐꯥꯎꯕꯒꯤ ꯃꯔꯛꯇ ꯑꯦꯟꯠꯔꯤ $count꯫';
   }
 
   @override
@@ -1970,9 +1966,6 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get unitYears => 'ꯆꯍꯤ';
-
-  @override
-  String get unitKg => 'kg';
 
   @override
   String get unitKcal => 'kcal ꯅꯨꯃꯤꯠ ꯑꯃꯗ';
@@ -2030,7 +2023,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get backupLeavesOut => 'ꯌꯥꯎꯗꯕ';
 
   @override
-  String get backupLeavesOutList => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ\nAPI ꯀꯤ\nAI ꯍꯤꯁ꯭ꯇꯣꯔꯤ';
+  String get backupLeavesOutList => 'API ꯀꯤ\nAI ꯍꯤꯁ꯭ꯇꯣꯔꯤ';
 
   @override
   String get restoreIntro =>
@@ -2229,14 +2222,11 @@ class AppLocalizationsMni extends AppLocalizations {
   String get restoreKeepsSettings => 'ꯑꯗꯣꯝꯒꯤ ꯁꯦꯇꯤꯡꯁ';
 
   @override
-  String get unitCm => 'cm';
-
-  @override
   String get goalNotSaved => 'ꯄꯥꯟꯗꯝ ꯁꯦꯚ ꯇꯧꯗꯦ';
 
   @override
-  String goalSavedWeight(String kcal, String kg) {
-    return 'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ ꯅꯨꯃꯤꯠ ꯑꯃꯗ $kcal kcal ꯅꯤ꯫ ꯑꯔꯨꯝꯕ ꯁꯦꯚ ꯇꯧꯔꯦ: $kg kg꯫';
+  String goalSavedWeight(String kcal, String weight) {
+    return 'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝ ꯅꯨꯃꯤꯠ ꯑꯃꯗ $kcal kcal ꯅꯤ꯫ ꯑꯔꯨꯝꯕ ꯁꯦꯚ ꯇꯧꯔꯦ: $weight꯫';
   }
 
   @override
@@ -2498,7 +2488,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get photosWhere =>
-      'ꯑꯗꯣꯝꯒꯤ ꯐꯣꯇꯣꯁꯤꯡ ꯐꯣꯟ ꯑꯁꯤ ꯈꯛꯇꯗ ꯂꯩ꯫ ꯕꯦꯀꯑꯞ ꯐꯥꯏꯜꯗ ꯃꯗꯨ ꯌꯥꯎꯗꯦ꯫';
+      'ꯑꯗꯣꯝꯒꯤ ꯐꯣꯇꯣꯁꯤꯡ ꯐꯣꯟ ꯑꯁꯤ ꯈꯛꯇꯗ ꯂꯩ꯫ ꯕꯦꯀꯑꯞꯇ ꯃꯈꯣꯌꯁꯨ ꯍꯥꯞꯄ ꯌꯥꯏ꯫';
 
   @override
   String get photosDeleteAll => 'ꯐꯣꯇꯣ ꯄꯨꯝꯅꯃꯛ ꯗꯤꯂꯤꯠ ꯇꯧꯕꯤꯌꯨ';
@@ -3220,13 +3210,13 @@ class AppLocalizationsMni extends AppLocalizations {
   String get paceFast => 'ꯊꯨꯅ';
 
   @override
-  String loseAbout(String kg, String percent) {
-    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ $kg kg ꯍꯟꯊꯒꯅꯤ꯫ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯤꯖꯤꯟꯅꯔꯝꯒꯗꯕ ꯆꯥꯡꯗꯒꯤ $percent% ꯍꯟꯊꯢ꯫';
+  String loseAbout(String weight, String percent) {
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ $weight ꯍꯟꯊꯒꯅꯤ꯫ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯤꯖꯤꯟꯅꯔꯝꯒꯗꯕ ꯆꯥꯡꯗꯒꯤ $percent% ꯍꯟꯊꯢ꯫';
   }
 
   @override
-  String gainAbout(String kg, String percent) {
-    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ $kg kg ꯍꯦꯟꯒꯠꯀꯅꯤ꯫ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯤꯖꯤꯟꯅꯔꯝꯒꯗꯕ ꯆꯥꯡꯗꯒꯤ $percent% ꯍꯦꯜꯂꯤ꯫';
+  String gainAbout(String weight, String percent) {
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ $weight ꯍꯦꯟꯒꯠꯀꯅꯤ꯫ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯑꯗꯣꯝꯅ ꯁꯤꯖꯤꯟꯅꯔꯝꯒꯗꯕ ꯆꯥꯡꯗꯒꯤ $percent% ꯍꯦꯜꯂꯤ꯫';
   }
 
   @override
@@ -3315,8 +3305,8 @@ class AppLocalizationsMni extends AppLocalizations {
   String get editMacros => 'ꯄ꯭ꯔꯣꯇꯤꯟ, ꯀꯥꯔꯕ, ꯐꯦꯠ';
 
   @override
-  String macroPart(String percent, String grams) {
-    return 'ꯑꯦꯅꯔꯖꯤꯒꯤ $percent%\nkg ꯈꯨꯗꯤꯡꯗ $grams g';
+  String macroPart(String percent, String grams, String unit) {
+    return 'ꯑꯦꯅꯔꯖꯤꯒꯤ $percent%\n$unit ꯈꯨꯗꯤꯡꯗ $grams g';
   }
 
   @override
@@ -3631,8 +3621,8 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String extraKg(String kg) {
-    return '+$kg kg';
+  String extraWeightShort(String weight) {
+    return '+$weight';
   }
 
   @override
@@ -3772,8 +3762,9 @@ class AppLocalizationsMni extends AppLocalizations {
   String get progress => 'ꯄ꯭ꯔꯣꯒ꯭ꯔꯦꯁ';
 
   @override
-  String get progressLoad =>
-      'ꯑꯃꯨꯛꯇꯪ ꯊꯥꯡꯒꯠꯄ ꯉꯝꯕ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯕ ꯑꯔꯨꯝꯕ, ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡ, kg ꯗ';
+  String progressLoad(String unit) {
+    return 'ꯑꯃꯨꯛꯇꯪ ꯊꯥꯡꯒꯠꯄ ꯉꯝꯕ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯕ ꯑꯔꯨꯝꯕ, ꯆꯥꯎꯔꯥꯛꯀꯤ ꯃꯁꯤꯡ, $unit ꯗ';
+  }
 
   @override
   String get progressReps => 'ꯁꯦꯠ ꯑꯃꯗ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯌꯥꯝꯅ ꯀꯌꯥꯔꯛ ꯇꯧꯈꯤꯕꯒꯦ';
@@ -3831,21 +3822,21 @@ class AppLocalizationsMni extends AppLocalizations {
   String get checkInNumbers => 'ꯑꯗꯣꯝꯒꯤ ꯍꯧꯈꯤꯕ ꯆꯌꯣꯜ ꯑꯅꯤ';
 
   @override
-  String checkInDown(String kg) {
-    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ $kg kg ꯍꯟꯊꯔꯦ꯫';
+  String checkInDown(String weight) {
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ $weight ꯍꯟꯊꯔꯦ꯫';
   }
 
   @override
-  String checkInUp(String kg) {
-    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ $kg kg ꯍꯦꯟꯒꯠꯂꯦ꯫';
+  String checkInUp(String weight) {
+    return 'ꯆꯌꯣꯜ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ $weight ꯍꯦꯟꯒꯠꯂꯦ꯫';
   }
 
   @override
   String get checkInSame => 'ꯑꯗꯣꯝꯒꯤ ꯑꯦꯚꯔꯦꯖ ꯑꯔꯨꯝꯕ ꯃꯥꯟꯅꯅ ꯂꯩ꯫';
 
   @override
-  String checkInWaist(String cm) {
-    return 'ꯑꯗꯣꯝꯒꯤ ꯈ꯭ꯋꯥꯡ $cm cm ꯍꯟꯊꯔꯦ꯫';
+  String checkInWaist(String length) {
+    return 'ꯑꯗꯣꯝꯒꯤ ꯈ꯭ꯋꯥꯡ $length ꯍꯟꯊꯔꯦ꯫';
   }
 
   @override
@@ -3886,7 +3877,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String checkInWeights(String before, String after) {
-    return '$before kg, ꯃꯇꯨꯡꯗ $after kg';
+    return '$before, ꯃꯇꯨꯡꯗ $after';
   }
 
   @override
@@ -3915,13 +3906,13 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯅꯨꯄꯥꯒꯤꯗꯃꯛ ꯈꯣꯢꯗꯧꯗ, ꯅꯨꯄꯤꯒꯤꯗꯃꯛ ꯈ꯭ꯋꯥꯢꯗꯒꯤ ꯈꯨꯕ ꯃꯐꯝꯗ꯫ ꯑꯌꯨꯛꯇ, ꯊꯥ ꯑꯃꯗ ꯑꯃꯨꯛ ꯅꯠꯇ꯭ꯔꯒ ꯑꯅꯤꯔꯛ꯫';
 
   @override
-  String waistSaved(String cm) {
-    return 'ꯈ꯭ꯋꯥꯡꯒꯤ ꯆꯥꯡ ꯁꯦꯚ ꯇꯧꯔꯦ: $cm cm';
+  String waistSaved(String length) {
+    return 'ꯈ꯭ꯋꯥꯡꯒꯤ ꯆꯥꯡ ꯁꯦꯚ ꯇꯧꯔꯦ: $length';
   }
 
   @override
-  String waistOn(String cm, String day) {
-    return '$cm cm, $day';
+  String waistOn(String length, String day) {
+    return '$length, $day';
   }
 
   @override
@@ -3938,10 +3929,6 @@ class AppLocalizationsMni extends AppLocalizations {
   @override
   String get guidesIntro =>
       'ꯆꯥꯕ ꯑꯃꯁꯨꯡ ꯇ꯭ꯔꯦꯅꯤꯡꯒꯤ ꯃꯔꯃꯗ ꯑꯇꯦꯟꯕ ꯋꯥꯔꯦꯡꯁꯤꯡ, ꯃꯈꯣꯢꯒꯤ ꯌꯨꯝꯐꯝ ꯑꯣꯢꯕ ꯁ꯭ꯇꯗꯤꯁꯤꯡꯒ ꯂꯣꯌꯅꯅ꯫';
-
-  @override
-  String get guidesInEnglish =>
-      'ꯒꯥꯏꯗꯁꯤꯡ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯗ ꯏꯪꯂꯤꯁ ꯑꯃꯁꯨꯡ ꯍꯤꯟꯗꯤ ꯈꯛꯇꯗ ꯂꯩ꯫';
 
   @override
   String guideMinutes(String n) {
@@ -4514,4 +4501,46 @@ class AppLocalizationsMni extends AppLocalizations {
   @override
   String get frontNoName =>
       'ꯃꯃꯤꯡ ꯄꯥꯕ ꯉꯝꯈꯤꯗꯦ꯫ ꯐꯣꯇꯣ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯆꯤꯟꯖꯥꯛ ꯑꯁꯤꯒꯤ ꯐꯣꯇꯣ ꯑꯣꯢꯔꯦ꯫';
+
+  @override
+  String get units => 'ꯑꯣꯟꯅꯕꯒꯤ ꯌꯨꯅꯤꯠ';
+
+  @override
+  String get unitsMetric => 'ꯃꯦꯠꯔꯤꯛ';
+
+  @override
+  String get unitsUs => 'ꯑꯃꯦꯔꯤꯀꯥꯒꯤ';
+
+  @override
+  String get lockBackup => 'ꯄꯥꯁꯋꯥꯔꯗꯅ ꯂꯣꯛ ꯇꯧꯕꯤꯌꯨ';
+
+  @override
+  String get lockBackupOn => 'ꯄꯥꯁꯋꯥꯔꯗ ꯈꯪꯕ ꯃꯤꯑꯣꯏ ꯈꯛꯇꯅ ꯐꯥꯏꯜ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯉꯝꯒꯅꯤ꯫';
+
+  @override
+  String get lockBackupOff => 'ꯐꯥꯏꯜ ꯑꯁꯤ ꯂꯩꯖꯕ ꯃꯤꯑꯣꯏ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯃꯁꯤ ꯄꯥꯕ ꯉꯝꯒꯅꯤ꯫';
+
+  @override
+  String get backupPhotos => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ ꯍꯥꯞꯆꯤꯜꯂꯨ';
+
+  @override
+  String backupPhotosNote(int count, String size) {
+    return 'ꯐꯣꯇꯣ $count, ꯆꯥꯎꯔꯥꯛꯅ $size';
+  }
+
+  @override
+  String get backupNoPhotos => 'ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ ꯊꯝꯗ꯭ꯔꯤ';
+
+  @override
+  String get backupSaving => 'ꯁꯦꯕ ꯇꯧꯔꯤ';
+
+  @override
+  String backupSavedOpen(String file) {
+    return '$file\nꯃꯁꯤ ꯁꯦꯐ ꯑꯣꯢꯕ ꯃꯐꯝꯗ ꯊꯝꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯂꯩꯖꯕ ꯃꯤꯑꯣꯏ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯄꯥꯕ ꯉꯝꯒꯅꯤ꯫';
+  }
+
+  @override
+  String photosRestored(int count) {
+    return 'ꯐꯣꯇꯣ $count ꯃꯁꯥꯒꯤ ꯆꯥꯛꯀ ꯂꯣꯌꯅꯅ ꯍꯟꯅ ꯂꯥꯛꯂꯦ꯫';
+  }
 }

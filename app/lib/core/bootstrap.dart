@@ -46,6 +46,9 @@ Future<AppData> openAppData(
   final pack = PackDatabase.open(await installPack(dir, rootBundle));
   final settings = await SettingsStore(db).load();
   unawaited(DiaryRepository(db).clearPhotos(photosIn(dir)));
+  // What is left of a backup when the app was closed in the middle.
+  final backups = backupsIn(dir);
+  if (backups.existsSync()) unawaited(clearFolder(backups));
   return AppData(db: db, pack: pack, settings: settings, dir: dir);
 }
 

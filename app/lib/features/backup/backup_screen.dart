@@ -1,12 +1,17 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:uuid/uuid.dart';
 
 import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
+import '../../core/settings.dart';
 import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
@@ -19,17 +24,20 @@ import '../../widgets/signed_line.dart';
 import 'backup.dart';
 import '../../widgets/grow.dart';
 
+/// A chosen backup: its name, a copy of it, and whether it is locked.
+typedef _Chosen = ({String name, File file, bool locked});
+
 /// What a page that was left in the middle of its work leaves to the next one:
 /// its side, the chosen file, what is wrong and how often it was tried.
 typedef _Left = ({
   bool restoring,
-  (String, Uint8List)? file,
+  _Chosen? file,
   String? passProblem,
   String? problem,
   (String, int) tried,
 });
 
-/// Saves the diary to one locked file, or reads such a file back.
+/// Saves the diary to one file, locked or open, or reads such a file back.
 class BackupScreen extends ConsumerStatefulWidget {
   const BackupScreen({super.key});
 
@@ -44,8 +52,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   final _againFocus = FocusNode();
   bool _restoring = false, _busy = false, _show = false;
 
-  /// The chosen backup: its name and content.
-  (String, Uint8List)? _file;
+  _Chosen? _file;
+
+  /// How many photos there are, and their bytes. Null until counted.
+  (int, int)? _photos;
+
+  /// How far the photos are, while there are any to copy.
+  double? _share;
 
   /// What is wrong with a field, and what went wrong with the file.
   String? _passProblem, _againProblem, _problem;
@@ -64,9 +77,27 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   @override
   void initState() {
     super.initState();
-    BackupService(ref.read(databaseProvider)).isNew().then((v) {
+    _service.isNew().then((v) {
       if (mounted) setState(() => _fresh = v);
     });
+    _service.photos().then((v) {
+      if (mounted) setState(() => _photos = v);
+    });
+  }
+
+  BackupService get _service => BackupService(
+    ref.read(databaseProvider),
+    photosIn(ref.read(appDirProvider)),
+  );
+
+  /// A new file of the app itself, for a backup on its way in or out.
+  Future<File> _copy() async {
+    final dir = await backupsIn(ref.read(appDirProvider)).create();
+    return File(p.join(dir.path, const Uuid().v4()));
+  }
+
+  void _progress(double share) {
+    if (mounted) setState(() => _share = share);
   }
 
   @override
@@ -109,6 +140,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _busy = true;
+      _share = null;
       _clearProblems();
     });
     final l = context.l, router = GoRouter.of(context);
@@ -127,7 +159,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         BackupProblem.damaged => l.backupDamaged,
       };
       // Another file is needed. The passphrase can stay.
-      if (!wrong) _file = null;
+      if (!wrong) _forget();
     } on Object {
       problem = failed;
     }
@@ -177,8 +209,16 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     }
   }
 
+  /// The chosen file is not needed any more.
+  void _forget() {
+    _file?.file.delete().ignore();
+    _file = null;
+  }
+
   void _create() {
-    final l = context.l;
+    final l = context.l, settings = ref.read(settingsProvider);
+    final lock = settings.lockBackup;
+    if (!lock) return _save(null, settings.photosInBackup);
     final short = _pass.text.length < minPassphrase;
     final different = !short && !_show && _pass.text != _again.text;
     if (short || different) {
@@ -194,20 +234,49 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       (short ? _passFocus : _againFocus).requestFocus();
       return;
     }
+    _save(_pass.text, settings.photosInBackup);
+  }
+
+  void _save(String? passphrase, bool withPhotos) {
+    final l = context.l, service = _service;
     _run(
       () async {
-        final bytes = await BackupService(ref.read(databaseProvider))
-            .create(_pass.text);
-        if (leftPage(this)) return null;
-        final name = 'calolens-${dayKey(DateTime.now())}.calolens';
-        final saved = await FilePicker.saveFile(fileName: name, bytes: bytes);
-        return saved == null
-            ? null
-            : _Success(
-                eyebrow: (l) => l.backupIs,
-                word: (l) => l.backupSavedWord,
-                note: (l) => l.backupSavedNote(_short(name)),
-              );
+        final file = await _copy();
+        try {
+          await service.save(
+            file,
+            passphrase: passphrase,
+            withPhotos: withPhotos,
+            onProgress: _progress,
+          );
+          if (leftPage(this)) return null;
+          final end = passphrase == null ? 'zip' : 'calolens';
+          final name = 'calolens-${dayKey(DateTime.now())}.$end';
+          final type = passphrase == null
+              ? 'application/zip'
+              : 'application/octet-stream';
+          final saved = FilePicker.supportsSaveFileFromStream
+              ? await FilePicker.saveFileFromStream(
+                  fileName: name,
+                  mimeType: type,
+                  data: file.openRead().map(Uint8List.fromList),
+                )
+              : await FilePicker.saveFile(
+                  fileName: name,
+                  mimeType: type,
+                  bytes: await file.readAsBytes(),
+                );
+          if (saved == null) return null;
+          return _Success(
+            eyebrow: (l) => l.backupIs,
+            word: (l) => l.backupSavedWord,
+            note: (l) => passphrase == null
+                ? l.backupSavedOpen(_short(name))
+                : l.backupSavedNote(_short(name)),
+          );
+        } finally {
+          file.delete().ignore();
+        }
       },
       failed: l.backupSaveFailed,
       left: (l.backupSaved, l.backupNotSaved),
@@ -218,21 +287,29 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     await _run(() async {
       final file = await FilePicker.pickFile();
       if (file == null) return null;
-      _file = null;
-      final bytes = await file.readAsBytes();
-      await clearTemporaryFiles();
-      if (!looksLikeBackup(bytes)) {
-        throw const BackupException(BackupProblem.notABackup);
+      _forget();
+      final copy = await _copy();
+      try {
+        final into = copy.openWrite();
+        try {
+          await into.addStream(file.readAsByteStream());
+        } finally {
+          await into.close();
+        }
+        await clearTemporaryFiles();
+        _file = (name: file.name, file: copy, locked: await isLocked(copy));
+      } on Object {
+        copy.delete().ignore();
+        rethrow;
       }
-      _file = (file.name, bytes);
       return null;
     }, failed: context.l.backupReadFailed);
-    if (mounted && _file != null) _passFocus.requestFocus();
+    if (mounted && (_file?.locked ?? false)) _passFocus.requestFocus();
   }
 
   void _restore() {
-    final l = context.l;
-    if (_pass.text.isEmpty) {
+    final l = context.l, file = _file!, service = _service;
+    if (file.locked && _pass.text.isEmpty) {
       setState(() => _passProblem = l.passphraseNeeded);
       _passFocus.requestFocus();
       return;
@@ -241,15 +318,22 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final settings = ref.read(settingsProvider.notifier);
     _run(
       () async {
-        final r = await BackupService(ref.read(databaseProvider))
-            .restore(_file!.$2, _pass.text);
+        final r = await service.restore(
+          file.file,
+          passphrase: file.locked ? _pass.text : null,
+          onProgress: _progress,
+        );
         await settings.reload();
+        _forget();
         return _Success(
           eyebrow: (l) => l.mealsRestored(r.meals),
           count: r.meals,
-          note: (l) => r.meals + r.foods == 0
-              ? l.backupNothingNew
-              : l.backupUpToDate(r.ownFoods),
+          note: (l) => [
+            r.meals + r.foods + r.photos == 0
+                ? l.backupNothingNew
+                : l.backupUpToDate(r.ownFoods),
+            if (r.photos > 0) l.photosRestored(r.photos),
+          ].join('\n'),
         );
       },
       failed: l.backupRestoreFailed,
@@ -259,7 +343,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
+    final l = context.l, settings = ref.watch(settingsProvider);
     if (_done case final done?) {
       return AppPage(
         title: l.backupTitle,
@@ -284,7 +368,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         child: BusyLabel(
           !_restoring
               ? _busy
-                    ? l.backupLocking
+                    ? settings.lockBackup
+                          ? l.backupLocking
+                          : l.backupSaving
                     : l.createBackup
               : choosing
               ? l.chooseBackup
@@ -292,6 +378,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               ? l.backupOpening
               : l.restoreBackup,
           busy: _busy,
+          share: _share,
         ),
       ),
       children: [
@@ -341,8 +428,20 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                           bothGood: true,
                         )
                       : _TwoLists(
-                          (l.backupHolds, l.backupHoldsList),
-                          (l.backupLeavesOut, l.backupLeavesOutList),
+                          (
+                            l.backupHolds,
+                            [
+                              l.backupHoldsList,
+                              if (_withPhotos) l.photosTitle,
+                            ].join('\n'),
+                          ),
+                          (
+                            l.backupLeavesOut,
+                            [
+                              if (!_withPhotos) l.photosTitle,
+                              l.backupLeavesOutList,
+                            ].join('\n'),
+                          ),
                         ),
                 ],
                 const SizedBox(height: Gap.x26),
@@ -355,7 +454,57 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     );
   }
 
+  /// True when there are photos and they come along.
+  bool get _withPhotos =>
+      ref.read(settingsProvider).photosInBackup && (_photos?.$1 ?? 0) > 0;
+
+  void _change(AppSettings Function(AppSettings) f) {
+    ref.read(settingsProvider.notifier).change(f);
+    setState(_clearProblems);
+  }
+
   List<Widget> _saveForm() {
+    final l = context.l, settings = ref.watch(settingsProvider);
+    final (count, bytes) = _photos ?? (0, 0);
+    // Large words need the room of the icon.
+    IconData? sign(IconData icon) => context.largeText ? null : icon;
+    return [
+      SwitchRow(
+        icon: sign(AppIcons.key),
+        title: l.lockBackup,
+        note: settings.lockBackup ? l.lockBackupOn : l.lockBackupOff,
+        value: settings.lockBackup,
+        onChanged: (v) => _change((s) => s.copyWith(lockBackup: v)),
+      ),
+      Grow(
+        child: !settings.lockBackup
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: Gap.x13, bottom: Gap.x18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _passphrase(),
+                ),
+              ),
+      ),
+      const SizedBox(height: Gap.x7),
+      SwitchRow(
+        icon: sign(AppIcons.photo),
+        title: l.backupPhotos,
+        note: _photos == null
+            ? null
+            : count == 0
+            ? l.backupNoPhotos
+            : l.backupPhotosNote(count, l.measure(_megabytes(bytes), 'MB')),
+        value: _withPhotos,
+        onChanged: count == 0
+            ? null
+            : (v) => _change((s) => s.copyWith(photosInBackup: v)),
+      ),
+    ];
+  }
+
+  List<Widget> _passphrase() {
     final l = context.l;
     return [
       _passField(onDone: _show ? _create : _againFocus.requestFocus),
@@ -386,12 +535,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return [
       RowTile(
         icon: AppIcons.check,
-        title: _short(_file!.$1),
+        title: _short(_file!.name),
         note: context.l.chooseOtherBackup,
         onTap: _pick,
       ),
-      const SizedBox(height: Gap.x9),
-      _passField(onDone: _restore),
+      if (_file!.locked) ...[
+        const SizedBox(height: Gap.x9),
+        _passField(onDone: _restore),
+      ],
     ];
   }
 
@@ -447,7 +598,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 /// The name of a backup without its ending. It wraps before the date and not
 /// in the middle of a word.
 String _short(String name) =>
-    name.replaceFirst('.calolens', '').replaceFirst('-', '-\u200b');
+    p.basenameWithoutExtension(name).replaceFirst('-', '-\u200b');
+
+/// "0.4" or "37".
+String _megabytes(int bytes) {
+  final mb = bytes / 1000000;
+  return mb < 10 ? fmtTenth(mb < 0.1 ? 0.1 : mb) : fmt(mb);
+}
 
 /// How far the passphrase is from the shortest one that is allowed.
 class _LengthHint extends StatelessWidget {

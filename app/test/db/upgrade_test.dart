@@ -5,7 +5,7 @@ import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/training.dart';
-import 'package:calolens/features/backup/backup.dart';
+import 'package:calolens/features/backup/backup_file.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -169,28 +169,32 @@ void main() {
   });
 
   test('a backup of 0.7.0 restores, and has no training in it', () async {
-    final db = memoryDb(), other = memoryDb();
-    addTearDown(db.close);
+    final other = memoryDb();
     addTearDown(other.close);
-    final file = await BackupService(db).seal({
-      'schema': 1,
-      'created': '2025-12-26T10:00:00.000Z',
-      for (final k in ['meals', 'entries', 'foods', 'weights', 'favourites'])
-        k: <Object?>[],
-      'settings': <Object?>[],
-      'goals': [
-        {
-          'startDay': '2025-12-01',
-          'kcal': 1850.0,
-          'protein': 95.0,
-          'carbs': 230.0,
-          'fat': 60.0,
-          'method': 'mifflin',
-          'updatedAt': 1766640000000,
-        },
-      ],
-    }, 'correct horse battery');
-    await BackupService(other).restore(file, 'correct horse battery');
+    final file = File('${testFolder().path}/old');
+    await writeBackup(
+      file,
+      passphrase: 'correct horse battery',
+      json: jsonEncode({
+        'schema': 1,
+        'created': '2025-12-26T10:00:00.000Z',
+        for (final k in ['meals', 'entries', 'foods', 'weights', 'favourites'])
+          k: <Object?>[],
+        'settings': <Object?>[],
+        'goals': [
+          {
+            'startDay': '2025-12-01',
+            'kcal': 1850.0,
+            'protein': 95.0,
+            'carbs': 230.0,
+            'fat': 60.0,
+            'method': 'mifflin',
+            'updatedAt': 1766640000000,
+          },
+        ],
+      }),
+    );
+    await restoreInto(other, file, passphrase: 'correct horse battery');
     final goal = await DiaryRepository(other)
         .watchGoal(DateTime(2025, 12, 24))
         .first;

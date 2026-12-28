@@ -5,6 +5,7 @@ import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/grow.dart';
@@ -17,7 +18,7 @@ import 'goal_parts.dart';
 /// Where the body fat comes from.
 enum BodyFatFrom { estimate, tape, own, drawing }
 
-/// Tape measures in cm. Hips are not needed for men.
+/// Tape measures, always in cm. Hips are not needed for men.
 typedef Tape = ({double? waist, double? neck, double? hips});
 
 typedef BodyFatAnswer = ({BodyFatFrom from, double? share, Tape? tape});
@@ -63,6 +64,7 @@ class _BodyFatState extends State<_BodyFat> {
     min: 40,
     max: 220,
     step: 0.5,
+    measure: Measure.length,
     initial: widget.now.tape?.waist,
   );
   late final _neck = NumberEntry(
@@ -70,6 +72,7 @@ class _BodyFatState extends State<_BodyFat> {
     min: 20,
     max: 70,
     step: 0.5,
+    measure: Measure.length,
     initial: widget.now.tape?.neck,
   );
   late final _hips = NumberEntry(
@@ -77,6 +80,7 @@ class _BodyFatState extends State<_BodyFat> {
     min: 50,
     max: 220,
     step: 0.5,
+    measure: Measure.length,
     initial: widget.now.tape?.hips,
   );
   late final _own = NumberEntry(
@@ -103,6 +107,14 @@ class _BodyFatState extends State<_BodyFat> {
     if (_drawing == -1) _drawing = null;
     for (final e in [_waist, _neck, _hips, _own]) {
       e.focus.addListener(() => mounted ? setState(() {}) : null);
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    for (final e in [_waist, _neck, _hips]) {
+      e.units = context.units;
     }
   }
 
@@ -204,20 +216,21 @@ class _BodyFatState extends State<_BodyFat> {
     unit: unit,
     next: next,
     problem: !e.missing && e.own == null && !e.focus.hasFocus
-        ? context.l.typeBetween(fmt(e.min), fmt(e.max))
+        ? context.l.typeBetween(fmt(e.shownMin), fmt(e.shownMax))
         : null,
     onChanged: () => setState(() {}),
   );
 
   Widget _tapeFields() {
     final l = context.l, hips = widget.sex != BodySex.male;
+    final length = context.units.unit(Measure.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Gap.x9,
       children: [
-        _number(_neck, l.neck, l.unitCm, next: _waist),
-        _number(_waist, l.waist, l.unitCm, next: hips ? _hips : null),
-        if (hips) _number(_hips, l.hips, l.unitCm),
+        _number(_neck, l.neck, length, next: _waist),
+        _number(_waist, l.waist, length, next: hips ? _hips : null),
+        if (hips) _number(_hips, l.hips, length),
         if (_measured && _share == null)
           Semantics(
             liveRegion: true,

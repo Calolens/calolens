@@ -402,9 +402,10 @@ class WeightLine extends StatelessWidget {
     required this.picked,
     required this.onPick,
     super.key,
+    this.least = 1.5,
   });
 
-  /// At least two, in the order of time.
+  /// At least two, in the order of time, in the units they are shown in.
   final List<(DateTime, double)> points;
   final DateTime from;
 
@@ -415,6 +416,9 @@ class WeightLine extends StatelessWidget {
   final int? picked;
   final ValueChanged<int?> onPick;
 
+  /// The least there is from bottom to top.
+  final double least;
+
   static const _height = 105.0;
 
   @override
@@ -424,8 +428,8 @@ class WeightLine extends StatelessWidget {
         final l = context.l, small = context.text.bodySmall!;
         final all = [for (final p in points) p.$2];
         final low = all.reduce(math.min), high = all.reduce(math.max);
-        // At least 1.5 kg from bottom to top, so that small changes look small.
-        final span = math.max(1.5, high - low);
+        // So that small changes look small.
+        final span = math.max(least, high - low);
         final floor = (low + high - span) / 2;
         final side =
             Gap.x9 +

@@ -57,12 +57,14 @@ class NextStep {
 }
 
 /// Double progression: first more repetitions with the same weight, then a
-/// little more weight and fewer repetitions again.
+/// little more weight and fewer repetitions again. [step] is that little more,
+/// in kg, when it is not the usual one.
 NextStep nextStep(
   Exercise exercise,
   List<DoneSet> last, {
   required int low,
   required int high,
+  double? step,
 }) {
   final reached =
       last.isNotEmpty &&
@@ -71,7 +73,8 @@ NextStep nextStep(
     return NextStep(
       heavier: true,
       sets: [
-        for (final s in last) DoneSet(kg: s.kg! + exercise.step, reps: low),
+        for (final s in last)
+          DoneSet(kg: s.kg! + (step ?? exercise.step), reps: low),
       ],
     );
   }

@@ -278,7 +278,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get amount => 'அளவு';
 
   @override
-  String get amountInvalid => '1 g முதல் 2 kg வரை உள்ள ஒரு அளவை உள்ளிடுங்கள்.';
+  String amountInvalid(String least, String most) {
+    return '$least முதல் $most வரை உள்ள ஒரு அளவை உள்ளிடுங்கள்.';
+  }
 
   @override
   String get addFavourite => 'பிடித்தவையில் சேர்';
@@ -585,7 +587,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String weightInvalid(String least, String most) {
-    return '$least முதல் $most kg வரை உள்ள ஒரு எடையை உள்ளிடுங்கள்.';
+    return '$least முதல் $most வரை உள்ள ஒரு எடையை உள்ளிடுங்கள்.';
   }
 
   @override
@@ -868,7 +870,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get backupIntro =>
-      'பத்திரமாக வைக்க அல்லது புதிய போனுக்குக் கொண்டுபோக, பூட்டப்பட்ட ஒரே ஃபைல்.';
+      'பத்திரமாக வைக்க அல்லது புதிய போனுக்குக் கொண்டுபோக ஒரே ஃபைல்.';
 
   @override
   String get passphrase => 'கடவுச்சொற்றொடர்';
@@ -1913,11 +1915,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் நாட்களின் விவரங்கள் திறக்கவில்லை. உங்கள் டைரி மாற்றப்படவில்லை.';
 
   @override
-  String kg(String value) {
-    return '$value kg';
-  }
-
-  @override
   String get weightFailed => 'உங்கள் எடை விவரம் திறக்கவில்லை.';
 
   @override
@@ -1928,13 +1925,13 @@ class AppLocalizationsTa extends AppLocalizations {
       'காலப்போக்கில் அது எப்படி மாறுகிறது என்று பாருங்கள்';
 
   @override
-  String weightLess(String kg, String day) {
-    return '$day இருந்ததைவிட $kg kg குறைவு';
+  String weightLess(String weight, String day) {
+    return '$day இருந்ததைவிட $weight குறைவு';
   }
 
   @override
-  String weightMore(String kg, String day) {
-    return '$day இருந்ததைவிட $kg kg அதிகம்';
+  String weightMore(String weight, String day) {
+    return '$day இருந்ததைவிட $weight அதிகம்';
   }
 
   @override
@@ -1961,7 +1958,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String weightWords(int count, String low, String high) {
-    return 'உங்கள் எடையின் கோட்டு வரைபடம். $low முதல் $high kg வரை $count பதிவுகள்.';
+    return 'உங்கள் எடையின் கோட்டு வரைபடம். $low முதல் $high வரை $count பதிவுகள்.';
   }
 
   @override
@@ -1996,9 +1993,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get unitYears => 'ஆண்டுகள்';
-
-  @override
-  String get unitKg => 'kg';
 
   @override
   String get unitKcal => 'kcal ஒரு நாளுக்கு';
@@ -2057,8 +2051,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get backupLeavesOut => 'ஃபைலில் இல்லாதவை';
 
   @override
-  String get backupLeavesOutList =>
-      'சாப்பாட்டுப் போட்டோக்கள்\nAPI விசைகள்\nAI வரலாறு';
+  String get backupLeavesOutList => 'API விசைகள்\nAI வரலாறு';
 
   @override
   String get restoreIntro =>
@@ -2261,14 +2254,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get restoreKeepsSettings => 'உங்கள் அமைப்புகள்';
 
   @override
-  String get unitCm => 'cm';
-
-  @override
   String get goalNotSaved => 'இலக்கு சேமிக்கப்படவில்லை';
 
   @override
-  String goalSavedWeight(String kcal, String kg) {
-    return 'உங்கள் இலக்கு ஒரு நாளுக்கு $kcal kcal. எடை சேமிக்கப்பட்டது: $kg kg.';
+  String goalSavedWeight(String kcal, String weight) {
+    return 'உங்கள் இலக்கு ஒரு நாளுக்கு $kcal kcal. எடை சேமிக்கப்பட்டது: $weight.';
   }
 
   @override
@@ -2534,7 +2524,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get photosWhere =>
-      'உங்கள் போட்டோக்கள் இந்தப் போனில் மட்டுமே உள்ளன. பேக்கப் ஃபைலில் அவை இல்லை.';
+      'உங்கள் போட்டோக்கள் இந்தப் போனில் மட்டுமே உள்ளன. வேண்டுமானால் பேக்கப்பில் அவற்றையும் சேர்க்கலாம்.';
 
   @override
   String get photosDeleteAll => 'எல்லாப் போட்டோக்களையும் நீக்கு';
@@ -3272,13 +3262,13 @@ class AppLocalizationsTa extends AppLocalizations {
   String get paceFast => 'வேகமாக';
 
   @override
-  String loseAbout(String kg, String percent) {
-    return 'வாரத்துக்குச் சுமார் $kg kg குறையும். நீங்கள் அநேகமாகச் செலவிடுவதைவிட $percent% குறைவான ஆற்றல்.';
+  String loseAbout(String weight, String percent) {
+    return 'வாரத்துக்குச் சுமார் $weight குறையும். நீங்கள் அநேகமாகச் செலவிடுவதைவிட $percent% குறைவான ஆற்றல்.';
   }
 
   @override
-  String gainAbout(String kg, String percent) {
-    return 'வாரத்துக்குச் சுமார் $kg kg கூடும். நீங்கள் அநேகமாகச் செலவிடுவதைவிட $percent% அதிகமான ஆற்றல்.';
+  String gainAbout(String weight, String percent) {
+    return 'வாரத்துக்குச் சுமார் $weight கூடும். நீங்கள் அநேகமாகச் செலவிடுவதைவிட $percent% அதிகமான ஆற்றல்.';
   }
 
   @override
@@ -3367,8 +3357,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get editMacros => 'புரதம், மாவுச்சத்து, கொழுப்பு';
 
   @override
-  String macroPart(String percent, String grams) {
-    return 'ஆற்றலில் $percent%\nஒரு kg எடைக்கு $grams g';
+  String macroPart(String percent, String grams, String unit) {
+    return 'ஆற்றலில் $percent%\nஒரு $unit எடைக்கு $grams g';
   }
 
   @override
@@ -3685,8 +3675,8 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String extraKg(String kg) {
-    return '+$kg kg';
+  String extraWeightShort(String weight) {
+    return '+$weight';
   }
 
   @override
@@ -3827,8 +3817,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get progress => 'முன்னேற்றம்';
 
   @override
-  String get progressLoad =>
-      'ஒரே முறை தூக்கக்கூடிய அதிகபட்ச எடை, தோராய மதிப்பு, kg அளவில்';
+  String progressLoad(String unit) {
+    return 'ஒரே முறை தூக்கக்கூடிய அதிகபட்ச எடை, தோராய மதிப்பு, $unit அளவில்';
+  }
 
   @override
   String get progressReps => 'ஒரு செட்டில் மிக அதிக முறை செய்தது';
@@ -3886,21 +3877,21 @@ class AppLocalizationsTa extends AppLocalizations {
   String get checkInNumbers => 'உங்கள் கடந்த இரண்டு வாரங்கள்';
 
   @override
-  String checkInDown(String kg) {
-    return 'ஒரு வாரத்தில் உங்கள் சராசரி எடை $kg kg குறைந்தது.';
+  String checkInDown(String weight) {
+    return 'ஒரு வாரத்தில் உங்கள் சராசரி எடை $weight குறைந்தது.';
   }
 
   @override
-  String checkInUp(String kg) {
-    return 'ஒரு வாரத்தில் உங்கள் சராசரி எடை $kg kg கூடியது.';
+  String checkInUp(String weight) {
+    return 'ஒரு வாரத்தில் உங்கள் சராசரி எடை $weight கூடியது.';
   }
 
   @override
   String get checkInSame => 'உங்கள் சராசரி எடை அப்படியே உள்ளது.';
 
   @override
-  String checkInWaist(String cm) {
-    return 'உங்கள் இடுப்பு அளவு $cm cm குறைந்துள்ளது.';
+  String checkInWaist(String length) {
+    return 'உங்கள் இடுப்பு அளவு $length குறைந்துள்ளது.';
   }
 
   @override
@@ -3941,7 +3932,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String checkInWeights(String before, String after) {
-    return '$before kg, பிறகு $after kg';
+    return '$before, பிறகு $after';
   }
 
   @override
@@ -3970,13 +3961,13 @@ class AppLocalizationsTa extends AppLocalizations {
       'ஆண்களுக்குத் தொப்புள் மட்டத்தில், பெண்களுக்கு மிகக் குறுகிய இடத்தில். காலையில், மாதத்துக்கு ஒன்று அல்லது இரண்டு முறை.';
 
   @override
-  String waistSaved(String cm) {
-    return 'இடுப்பு அளவு சேமிக்கப்பட்டது: $cm cm';
+  String waistSaved(String length) {
+    return 'இடுப்பு அளவு சேமிக்கப்பட்டது: $length';
   }
 
   @override
-  String waistOn(String cm, String day) {
-    return '$cm cm, $day';
+  String waistOn(String length, String day) {
+    return '$length, $day';
   }
 
   @override
@@ -3993,10 +3984,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get guidesIntro =>
       'உணவு, பயிற்சி பற்றிய சிறு கட்டுரைகள், அவற்றுக்கு அடிப்படையான ஆய்வுகளுடன்.';
-
-  @override
-  String get guidesInEnglish =>
-      'வழிகாட்டிகள் இப்போதைக்கு ஆங்கிலத்திலும் இந்தியிலும் மட்டுமே உள்ளன.';
 
   @override
   String guideMinutes(String n) {
@@ -4574,4 +4561,61 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get frontNoName =>
       'பெயரைப் படிக்க முடியவில்லை. இந்தப் போட்டோ இப்போது இந்த உணவின் படம்.';
+
+  @override
+  String get units => 'அளவு முறை';
+
+  @override
+  String get unitsMetric => 'மெட்ரிக்';
+
+  @override
+  String get unitsUs => 'அமெரிக்க';
+
+  @override
+  String get lockBackup => 'கடவுச்சொற்றொடரால் பூட்டு';
+
+  @override
+  String get lockBackupOn =>
+      'கடவுச்சொற்றொடர் தெரிந்தவர் மட்டுமே ஃபைலைத் திறக்க முடியும்.';
+
+  @override
+  String get lockBackupOff => 'ஃபைல் யாரிடம் இருக்கிறதோ அவர் அதைப் படிக்கலாம்.';
+
+  @override
+  String get backupPhotos => 'சாப்பாட்டுப் போட்டோக்களைச் சேர்';
+
+  @override
+  String backupPhotosNote(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count போட்டோக்கள், சுமார் $size',
+      one: '1 போட்டோ, சுமார் $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupNoPhotos =>
+      'சாப்பாட்டுப் போட்டோ எதுவும் இன்னும் சேமிக்கப்படவில்லை';
+
+  @override
+  String get backupSaving => 'சேமிக்கப்படுகிறது';
+
+  @override
+  String backupSavedOpen(String file) {
+    return '$file\nஇதைப் பத்திரமான இடத்தில் வையுங்கள். இது யாரிடம் இருக்கிறதோ அவர் படிக்கலாம்.';
+  }
+
+  @override
+  String photosRestored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count போட்டோக்கள் மீண்டும் அவற்றின் சாப்பாட்டுடன் சேர்ந்துவிட்டன.',
+      one: '1 போட்டோ மீண்டும் அதன் சாப்பாட்டுடன் சேர்ந்துவிட்டது.',
+    );
+    return '$_temp0';
+  }
 }

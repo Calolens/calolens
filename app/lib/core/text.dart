@@ -10,6 +10,7 @@ import 'diary.dart';
 import 'icons.dart';
 import 'settings.dart';
 import 'theme.dart';
+import 'units.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
 const appVersion = '0.11.1';
@@ -23,6 +24,8 @@ final _tenth = NumberFormat('#,##0.#');
 
 /// Whole numbers for energy. Finer digits would suggest false precision.
 String fmt(double v) => _whole.format(v);
+
+String fmtTenth(double v) => _tenth.format(v);
 
 /// One decimal below 10, whole numbers above.
 String fmtGrams(double v) => v < 10 ? _tenth.format(v) : _whole.format(v);
@@ -70,11 +73,10 @@ extension Labels on AppLocalizations {
     MealSlot.dinner => slotDinner,
   };
 
-  String unit(PortionUnit u, double quantity) {
+  String unit(PortionUnit u, double quantity, Units units) {
     final n = quantity <= 1 ? 1 : 2;
     return switch (u) {
-      PortionUnit.gram => 'g',
-      PortionUnit.ml => 'ml',
+      PortionUnit.gram || PortionUnit.ml => units.unit(Measure.of(u)),
       PortionUnit.piece => unitPiece(n),
       PortionUnit.katori => unitKatori(n),
       PortionUnit.bowl => unitBowl(n),
@@ -89,12 +91,39 @@ extension Labels on AppLocalizations {
     };
   }
 
+  /// A body weight, a length or a weight on a bar, given in metric.
+  String measured(Units units, Measure m, double v, [int digits = 1]) =>
+      measure(plainNumber(units.show(m, v), digits), units.unit(m));
+
+  /// "70.0 kg". A body weight always shows its tenth.
+  String weightOf(Units units, double kg) => measure(
+    units.show(Measure.weight, kg).toStringAsFixed(1),
+    units.unit(Measure.weight),
+  );
+
+  /// "120 g" or "4.2 oz".
+  String foodWeight(Units units, double v, [PortionUnit u = PortionUnit.gram]) {
+    final m = Measure.of(u), shown = units.show(m, v);
+    return measure(
+      units == Units.metric
+          ? fmtGrams(shown)
+          // An ounce is so much that whole ones would hide a spoon of oil.
+          : shown < 0.1
+          ? plainNumber(shown, 2)
+          : fmtTenth(shown),
+      units.unit(m),
+    );
+  }
+
   /// "2 pieces, 80 g" or "120 g".
-  String portion(double quantity, PortionUnit u, double grams) => u.isWeight
-      ? measure(fmtGrams(quantity), unit(u, quantity))
+  String portion(Units units, double quantity, PortionUnit u, double grams) =>
+      u.isWeight
+      ? foodWeight(units, quantity, u)
       : list([
-          '${formatQuantity(quantity)} ${unit(u, quantity)}',
-          measure(fmt(grams), 'g'),
+          '${formatQuantity(quantity)} ${unit(u, quantity, units)}',
+          units == Units.metric
+              ? measure(fmt(grams), 'g')
+              : foodWeight(units, grams),
         ]);
 
   String fat(FatLevel f) => switch (f) {

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/motion.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/grow.dart';
@@ -196,13 +197,16 @@ class AimPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l, speeds = body.changes(aim);
     final lifts = body.lifts;
-    // Not finer than 0.05 kg.
-    final kg =
-        (body.maintenanceKcal * change.abs() * 7 / kcalPerKg * 20).round() / 20;
+    // Not finer than 0.05 kg or 0.1 lb.
+    final kg = body.maintenanceKcal * change.abs() * 7 / kcalPerKg;
+    final units = context.units;
+    final weight = units == Units.metric
+        ? l.measured(units, Measure.weight, (kg * 20).round() / 20, 2)
+        : l.measured(units, Measure.weight, kg);
     final note = switch (aim) {
-      Aim.lose => l.loseAbout(fmtKg(kg), percent(change)),
+      Aim.lose => l.loseAbout(weight, percent(change)),
       Aim.keep => lifts ? l.aimBothNote : null,
-      Aim.gain => l.gainAbout(fmtKg(kg), percent(change)),
+      Aim.gain => l.gainAbout(weight, percent(change)),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -250,7 +254,3 @@ class AimPicker extends StatelessWidget {
     );
   }
 }
-
-/// "0.45", "0.2" or "1".
-String fmtKg(double v) =>
-    v.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');

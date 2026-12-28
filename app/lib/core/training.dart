@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import 'db/database.dart';
 import 'diary.dart';
+import 'units.dart';
 
 /// A workout with its sets, in the order they are done.
 class Workout {
@@ -301,6 +302,17 @@ class TrainingRepository {
     return id;
   });
 
+  /// The next plate or dumbbell of someone who counts in pounds. Null for the
+  /// usual step in kg.
+  Future<double?> _step() async {
+    final row = await (_db.select(
+      _db.settings,
+    )..where((t) => t.key.equals('units'))).getSingleOrNull();
+    return row?.value == Units.us.name
+        ? Units.us.read(Measure.weight, usWeightStep)
+        : null;
+  }
+
   Future<void> _insert(
     String workoutId,
     int place,
@@ -315,6 +327,7 @@ class TrainingRepository {
       [for (final s in before) s.value],
       low: low ?? 8,
       high: high ?? 12,
+      step: await _step(),
     ).sets;
     final count =
         plan?.sets ??

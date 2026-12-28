@@ -7,6 +7,7 @@ import '../../core/diary.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../core/training.dart';
 import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
@@ -113,7 +114,11 @@ class _TrainingCardsState extends ConsumerState<TrainingCards> {
     final all = lines.keys.toList()
       ..sort((a, b) => lines[b]!.length - lines[a]!.length);
     final x = all.where((e) => e.id == _exercise).firstOrNull ?? all.first;
-    final points = lines[x]!;
+    final loads = x.kind == ExerciseKind.load, units = context.units;
+    final points = [
+      for (final (day, v) in lines[x]!)
+        (day, loads ? units.show(Measure.weight, v) : v),
+    ];
     String show(double v) => v.toStringAsFixed(1);
     final values = [for (final p in points) p.$2]..sort();
     return PaperCard(
@@ -158,7 +163,9 @@ class _TrainingCardsState extends ConsumerState<TrainingCards> {
                   ? '${l.day(points[_picked!].$1)}: '
                         '${show(points[_picked!].$2)}'
                   : switch (x.kind) {
-                      ExerciseKind.load => l.progressLoad,
+                      ExerciseKind.load => l.progressLoad(
+                        context.units.unit(Measure.weight),
+                      ),
                       ExerciseKind.body => l.progressReps,
                       ExerciseKind.hold => l.progressSeconds,
                       ExerciseKind.cardio => l.progressMinutes,
@@ -231,7 +238,7 @@ class _MuscleBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final n = kgText((sets * 2).round() / 2);
+    final n = halves((sets * 2).round() / 2);
     return Semantics(
       container: true,
       label: context.l.muscleSets(name, n),

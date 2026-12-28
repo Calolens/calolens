@@ -11,6 +11,7 @@ import 'core/secrets.dart';
 import 'core/state.dart';
 import 'core/text.dart';
 import 'core/theme.dart';
+import 'core/units.dart';
 import 'l10n/app_localizations.dart';
 import 'widgets/common.dart' as ui;
 import 'widgets/opening.dart';
@@ -138,6 +139,7 @@ class CaloLensApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final language = ref.watch(appLanguageProvider);
+    final units = ref.watch(settingsProvider.select((s) => s.units));
     return MaterialApp.router(
       title: 'CaloLens',
       debugShowCheckedModeBanner: false,
@@ -146,7 +148,8 @@ class CaloLensApp extends ConsumerWidget {
       localizationsDelegates: localizationDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: _withBars,
+      builder: (context, child) =>
+          UnitsScope(units: units, child: _withBars(context, child)),
     );
   }
 }

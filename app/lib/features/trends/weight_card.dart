@@ -11,6 +11,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/pill_label.dart';
@@ -88,7 +89,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
+    final l = context.l, units = context.units;
     final loaded = ref.watch(weightsProvider), all = loaded.value;
     if (all == null) {
       return Waiting(
@@ -142,7 +143,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
                               if (!context.largeText)
                                 const Icon(AppIcons.scales, size: 26),
                               Text(
-                                l.kg(shown.weightKg.toStringAsFixed(1)),
+                                l.weightOf(units, shown.weightKg),
                                 style: context.text.headlineLarge,
                               ),
                             ],
@@ -175,17 +176,22 @@ class _WeightCardState extends ConsumerState<WeightCard> {
             ),
           if (points.length > 1)
             WeightLine(
-              points: points,
+              points: [
+                for (final (day, kg) in points)
+                  (day, units.show(Measure.weight, kg)),
+              ],
+              // At least 1.5 kg.
+              least: units.show(Measure.weight, 1.5),
               from: from,
               length: widget.length,
               words: l.weightWords(
                 points.length,
-                _least(points).toStringAsFixed(1),
-                _most(points).toStringAsFixed(1),
+                l.weightOf(units, _least(points)),
+                l.weightOf(units, _most(points)),
               ),
               valueWords: (i) =>
                   '${_date(points[i].$1)}, '
-                  '${l.kg(points[i].$2.toStringAsFixed(1))}',
+                  '${l.weightOf(units, points[i].$2)}',
               picked: at < 0 ? null : at,
               onPick: (i) =>
                   setState(() => _picked = i == null ? null : rows[i].day),
@@ -193,8 +199,9 @@ class _WeightCardState extends ConsumerState<WeightCard> {
           if (now == null || _open)
             _Entry(
               // Starts again from the last weight whenever that changes.
-              key: ValueKey(last?.weightKg),
+              key: ValueKey((last?.weightKg, units)),
               start: last?.weightKg,
+              units: units,
               focus: last == null,
               onSave: (kg) => _save(kg, now),
               onClose: _open ? _close : null,
@@ -228,7 +235,7 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     final kg = weightChange(points);
     if (kg == null) return null;
     final l = context.l, day = _date(points.first.$1);
-    final amount = kg.abs().toStringAsFixed(1);
+    final amount = l.weightOf(context.units, kg.abs());
     return kg == 0
         ? l.weightSame(day)
         : kg < 0
@@ -246,14 +253,19 @@ class _WeightCardState extends ConsumerState<WeightCard> {
 class _Entry extends StatefulWidget {
   const _Entry({
     required this.start,
+    required this.units,
     required this.focus,
     required this.onSave,
     super.key,
     this.onClose,
   });
 
+  /// In kg.
   final double? start;
+  final Units units;
   final bool focus;
+
+  /// Gets kg.
   final ValueChanged<double> onSave;
 
   /// Null when the field is always there.
@@ -264,9 +276,11 @@ class _Entry extends StatefulWidget {
 }
 
 class _EntryState extends State<_Entry> {
-  late final _field = TextEditingController(
-    text: widget.start?.toStringAsFixed(1),
-  );
+  late final _first = switch (widget.start) {
+    null => null,
+    final kg => widget.units.show(Measure.weight, kg).toStringAsFixed(1),
+  };
+  late final _field = TextEditingController(text: _first);
   final _focus = FocusNode();
   bool _wrong = false;
 
@@ -277,7 +291,21 @@ class _EntryState extends State<_Entry> {
     super.dispose();
   }
 
-  double? get _kg => double.tryParse(_field.text.replaceAll(',', '.'));
+  String get _unit => widget.units.unit(Measure.weight);
+
+  /// The number in the field.
+  double? get _typed => double.tryParse(_field.text.replaceAll(',', '.'));
+
+  /// In kg. Untouched it is the last weight, not what its tenths come to.
+  double? get _kg => _field.text == _first
+      ? widget.start
+      : switch (_typed) {
+          null => null,
+          final v => widget.units.read(Measure.weight, v),
+        };
+
+  /// One step is 0.1 kg or 0.2 lb, which is about the same.
+  int get _parts => widget.units == Units.us ? 50 : 100;
 
   static bool _possible(double? kg) =>
       kg != null && kg >= leastKg && kg <= mostKg;
@@ -335,7 +363,7 @@ class _EntryState extends State<_Entry> {
           LengthLimitingTextInputFormatter(6),
         ],
         decoration: widget.start == null
-            ? const InputDecoration(suffixText: 'kg')
+            ? InputDecoration(suffixText: _unit)
             : const InputDecoration(
                 filled: false,
                 focusedBorder: InputBorder.none,
@@ -353,15 +381,19 @@ class _EntryState extends State<_Entry> {
         ? typing
         : _focusLine(
             AmountStepper(
-              // The stepper moves by 10, which is 0.1 kg in hundredths.
-              quantity: ((_kg ?? widget.start!) * 100).roundToDouble(),
+              // The stepper moves by 10 of these parts.
+              quantity: ((_typed ?? double.parse(_first!)) * _parts)
+                  .roundToDouble(),
               unit: PortionUnit.gram,
               of: l.weight.toLowerCase(),
               onChanged: (q) {
-                if (!_possible(q / 100)) return false;
+                final v = q / _parts;
+                if (!_possible(widget.units.read(Measure.weight, v))) {
+                  return false;
+                }
                 setState(() {
                   _wrong = false;
-                  _field.text = (q / 100).toStringAsFixed(1);
+                  _field.text = v.toStringAsFixed(1);
                 });
                 return true;
               },
@@ -372,7 +404,7 @@ class _EntryState extends State<_Entry> {
                 spacing: Gap.x4,
                 children: [
                   Flexible(child: IntrinsicWidth(child: typing)),
-                  ExcludeSemantics(child: Text('kg', style: style)),
+                  ExcludeSemantics(child: Text(_unit, style: style)),
                 ],
               ),
             ),
@@ -382,9 +414,11 @@ class _EntryState extends State<_Entry> {
       onPressed: _save,
       child: Text(l.save),
     );
-    final problem = _wrong
-        ? ProblemLine(l.weightInvalid(fmt(leastKg), fmt(mostKg)))
-        : null;
+    double limit(double kg) => widget.units.show(Measure.weight, kg);
+    final least = fmt(limit(leastKg).ceilToDouble());
+    final most = l.measure(fmt(limit(mostKg).floorToDouble()), _unit)
+        .replaceAll(' ', '\u00a0');
+    final problem = _wrong ? ProblemLine(l.weightInvalid(least, most)) : null;
     final title = Text(l.weightNow, style: context.text.titleMedium);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -416,7 +450,7 @@ class _EntryState extends State<_Entry> {
             final room = box.maxWidth - Gap.x9 - button - 2 * Gap.x18;
             final needs = widget.start == null
                 ? 0
-                : 2 * (40 + Gap.x4) + wide('888.8') + Gap.x4 + wide('kg') + 4;
+                : 2 * (40 + Gap.x4) + wide('888.8') + Gap.x4 + wide(_unit) + 4;
             return context.largeText || wide(l.save) > 72 || room < needs
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -8,6 +8,7 @@ import '../../core/icons.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/pill_label.dart';
@@ -346,7 +347,7 @@ class _Sum extends StatelessWidget {
       children: [
         Text(
           l.how6Sum(
-            l.portion(p.quantity, p.unit, p.grams),
+            l.portion(context.units, p.quantity, p.unit, p.grams),
             l.food(food),
             fmt(food.per100g.kcal),
             fmt(kcal(FatLevel.normal)),

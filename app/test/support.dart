@@ -4,9 +4,11 @@ import 'dart:typed_data';
 
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/secrets.dart';
+import 'package:calolens/features/backup/backup.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 class MemorySecrets implements SecretStore {
   final values = <String, String>{};
@@ -103,3 +105,37 @@ class FakeWeb implements HttpClientAdapter {
   @override
   void close({bool force = false}) {}
 }
+
+/// A folder that is gone after the test.
+Directory testFolder() {
+  final dir = Directory.systemTemp.createTempSync('calolens');
+  addTearDown(() {
+    if (dir.existsSync()) dir.deleteSync(recursive: true);
+  });
+  return dir;
+}
+
+/// A backup of [db], locked when there is a [passphrase]. With [photos], the
+/// folder of the photos of meals, those come along.
+Future<File> backupOf(
+  AppDatabase db, {
+  String? passphrase,
+  Directory? photos,
+}) async {
+  final dir = testFolder(), file = File('${dir.path}/backup');
+  await BackupService(
+    db,
+    photos ?? dir,
+  ).save(file, passphrase: passphrase, withPhotos: photos != null);
+  return file;
+}
+
+Future<RestoreResult> restoreInto(
+  AppDatabase db,
+  File file, {
+  String? passphrase,
+  Directory? photos,
+}) => BackupService(
+  db,
+  photos ?? testFolder(),
+).restore(file, passphrase: passphrase);

@@ -15,6 +15,7 @@ import '../../core/settings.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../core/units.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/not_opened.dart';
@@ -53,23 +54,13 @@ class SettingsScreen extends ConsumerWidget {
       String note, {
       required bool value,
       required AppSettings Function(AppSettings, bool) set,
-    }) {
-      void flip() {
-        Feel.select();
-        change((s) => set(s, !value));
-      }
-
-      return MergeSemantics(
-        child: RowTile(
-          icon: sign(icon),
-          title: title,
-          note: note,
-          onTap: flip,
-          isButton: false,
-          trailing: Switch(value: value, onChanged: (_) => flip()),
-        ),
-      );
-    }
+    }) => SwitchRow(
+      icon: sign(icon),
+      title: title,
+      note: note,
+      value: value,
+      onChanged: (v) => change((s) => set(s, v)),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -122,6 +113,18 @@ class SettingsScreen extends ConsumerWidget {
                     : language.name,
               ),
             ]),
+            SectionTitle(l.units),
+            Segments<Units>(
+              options: [(Units.metric, l.unitsMetric), (Units.us, l.unitsUs)],
+              value: s.units,
+              onChanged: (u) => change((s) => s.copyWith(units: u)),
+            ),
+            const SizedBox(height: Gap.x9),
+            Text(
+              s.units == Units.us ? 'lb, ft, in, oz, fl oz' : 'kg, cm, g, ml',
+              textAlign: TextAlign.center,
+              style: context.text.bodySmall,
+            ),
             SectionTitle(l.summaries),
             _Rows([
               toggle(
