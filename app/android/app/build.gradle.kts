@@ -14,7 +14,8 @@ val signing = Properties().apply {
 
 android {
     namespace = "app.calolens"
-    compileSdk = flutter.compileSdkVersion
+    // The notifications need at least 37. It changes nothing on the phone.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

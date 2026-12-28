@@ -203,6 +203,11 @@ class _Dates extends LocalizationsDelegate<_DateNames> {
       final urdu = DateFormat('', 'ur').dateSymbols;
       urdu.NARROWWEEKDAYS = days;
       urdu.STANDALONENARROWWEEKDAYS = days;
+      // In these languages it shortens the halves of the day to a letter or a
+      // syllable, such as "2:00 p", which nobody reads as a time.
+      for (final code in const ['kn', 'mr', 'or', 'te', 'ur']) {
+        DateFormat('', code).dateSymbols.AMPMS = const ['AM', 'PM'];
+      }
       // All numbers in the app are written with 0 to 9, so dates are too.
       for (final a in appLanguages) {
         DateFormat.useNativeDigitsByDefaultFor(a.code, false);

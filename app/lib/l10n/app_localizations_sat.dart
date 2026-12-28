@@ -4721,161 +4721,162 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱟᱢᱟᱜ ᱛᱮᱞᱟ ᱠᱚ ᱯᱮᱨᱮᱡ ᱛᱟᱦᱮᱱᱟ, ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱦᱚᱸ ᱚᱱᱠᱟ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾';
 
   @override
-  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
+  String get logHoldTip =>
+      'ᱴᱤᱯ: “ᱚᱞ ᱢᱮ” ᱚᱛᱟ ᱫᱚᱦᱚ ᱠᱟᱛᱮ ᱪᱮᱛᱟᱱ ᱥᱮᱫ ᱚᱨ ᱢᱮ, ᱞᱚᱜᱚᱱ ᱵᱟᱪᱷᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => 'ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ';
 
   @override
-  String get notificationsOff => 'All off';
+  String get notificationsOff => 'ᱡᱚᱛᱚ ᱵᱚᱸᱫᱚ ᱢᱮᱱᱟᱜᱼᱟ';
 
   @override
-  String get notificationsNote => 'Meals, workouts, weight and backup';
+  String get notificationsNote => 'ᱡᱚᱢ ᱧᱩ, ᱣᱟᱨᱠᱟᱣᱩᱴ, ᱚᱡᱚᱱ ᱟᱨ ᱵᱮᱠᱟᱯ';
 
   @override
   String get notificationsIntro =>
-      'Reminders are made on this phone. They never show what you ate or what you weigh.';
+      'ᱨᱤᱢᱟᱭᱤᱱᱰᱟᱨ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ᱾ ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱥᱮ ᱟᱢᱟᱜ ᱚᱡᱚᱱ ᱛᱤᱥ ᱦᱚᱸ ᱵᱟᱝ ᱩᱫᱩᱜᱟ᱾';
 
   @override
-  String get remindMeals => 'Meals not logged yet';
+  String get remindMeals => 'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱚᱞ ᱟᱠᱟᱱ ᱡᱚᱢ ᱧᱩ';
 
   @override
-  String get remindMealsNote => 'Only while the meal is still empty';
+  String get remindMealsNote => 'ᱚᱱᱟ ᱡᱚᱢ ᱧᱩ ᱠᱷᱟᱹᱞᱤ ᱛᱟᱦᱮᱱ ᱠᱷᱟᱱ ᱜᱮ';
 
   @override
   String remindAt(String time) {
-    return 'At $time';
+    return '$time ᱨᱮ';
   }
 
   @override
   String remindUsual(String time) {
-    return 'At $time, after your usual time';
+    return '$time ᱨᱮ, ᱟᱢᱟᱜ ᱥᱟᱫᱷᱟᱨᱚᱬ ᱚᱠᱛᱚ ᱛᱟᱭᱚᱢ';
   }
 
   @override
-  String get remindNever => 'You do not log this meal';
+  String get remindNever => 'ᱱᱚᱣᱟ ᱡᱚᱢ ᱧᱩ ᱟᱢ ᱵᱟᱢ ᱚᱞᱟ';
 
   @override
-  String get remindFollow => 'Follow my usual time';
+  String get remindFollow => 'ᱤᱧᱟᱜ ᱥᱟᱫᱷᱟᱨᱚᱬ ᱚᱠᱛᱚ ᱵᱮᱵᱷᱟᱨ ᱢᱮ';
 
   @override
-  String get remindWorkout => 'Workout days';
+  String get remindWorkout => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱢᱟᱦᱟᱸ';
 
   @override
-  String get remindWorkoutNote => 'On the days of your plan';
+  String get remindWorkoutNote => 'ᱟᱢᱟᱜ ᱯᱞᱟᱱ ᱨᱮᱱᱟᱜ ᱢᱟᱦᱟᱸ ᱨᱮ';
 
   @override
-  String get remindNoPlan => 'Starts when you follow a plan';
+  String get remindNoPlan => 'ᱯᱞᱟᱱ ᱵᱮᱵᱷᱟᱨ ᱞᱮᱠᱷᱟᱱ ᱮᱦᱚᱵᱚᱜᱼᱟ';
 
   @override
-  String get remindRest => 'End of a rest';
+  String get remindRest => 'ᱡᱤᱨᱟᱹᱣ ᱪᱟᱵᱟᱜ ᱡᱚᱠᱷᱮᱡ';
 
   @override
   String get remindRestNote =>
-      'A signal between two sets, also with the screen off';
+      'ᱵᱟᱨ ᱥᱮᱴ ᱛᱟᱞᱟ ᱨᱮ ᱢᱤᱫᱴᱟᱝ ᱥᱤᱜᱱᱟᱞ, ᱥᱠᱨᱤᱱ ᱵᱚᱸᱫᱚ ᱨᱮ ᱦᱚᱸ';
 
   @override
   String get remindRestOpen =>
-      'Only while the app is open. For a signal with the screen off, the phone has to allow exact times.';
+      'ᱥᱩᱢᱩᱝ ᱮᱯ ᱡᱷᱤᱡ ᱛᱟᱦᱮᱱ ᱡᱚᱠᱷᱮᱡ᱾ ᱥᱠᱨᱤᱱ ᱵᱚᱸᱫᱚ ᱨᱮ ᱦᱚᱸ ᱥᱤᱜᱱᱟᱞ ᱧᱟᱢ ᱞᱟᱹᱜᱤᱫ, ᱴᱷᱤᱠ ᱚᱠᱛᱚ ᱨᱮ ᱠᱷᱚᱵᱚᱨ ᱮᱢ ᱨᱮᱱᱟᱜ ᱟᱹᱱᱩᱢᱚᱛᱤ ᱯᱷᱚᱱ ᱨᱮ ᱮᱢ ᱞᱟᱹᱠᱛᱤᱭᱟ᱾';
 
   @override
-  String get remindAllow => 'Allow';
+  String get remindAllow => 'ᱟᱹᱱᱩᱢᱚᱛᱤ ᱮᱢ ᱢᱮ';
 
   @override
-  String get remindWeight => 'Weight once a week';
+  String get remindWeight => 'ᱦᱟᱯᱛᱟ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ ᱚᱡᱚᱱ';
 
   @override
-  String get remindWeightNote =>
-      'Only if you did not weigh yourself for 7 days';
+  String get remindWeightNote => '7 ᱢᱟᱦᱟᱸ ᱦᱟᱹᱵᱤᱡ ᱚᱡᱚᱱ ᱵᱟᱢ ᱡᱚᱠᱷᱟ ᱞᱮᱠᱷᱟᱱ ᱜᱮ';
 
   @override
-  String get remindCheckIn => 'Check-in every two weeks';
+  String get remindCheckIn => 'ᱵᱟᱨ ᱦᱟᱯᱛᱟ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ ᱴᱟᱨᱜᱮᱴ ᱧᱮᱞ ᱵᱤᱰᱟᱹᱣ';
 
   @override
-  String get remindCheckInNote => 'Only with enough meals and weights';
+  String get remindCheckInNote => 'ᱟᱸᱴᱟᱣ ᱞᱮᱠᱟᱱ ᱡᱚᱢ ᱧᱩ ᱟᱨ ᱚᱡᱚᱱ ᱚᱞ ᱛᱟᱦᱮᱱ ᱠᱷᱟᱱ ᱜᱮ';
 
   @override
-  String get remindBackup => 'Backup once a month';
+  String get remindBackup => 'ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ ᱵᱮᱠᱟᱯ';
 
   @override
-  String get remindBackupNote => 'Only with new meals since the last one';
+  String get remindBackupNote => 'ᱢᱩᱪᱟᱹᱫ ᱵᱮᱠᱟᱯ ᱛᱟᱭᱚᱢ ᱱᱟᱶᱟ ᱡᱚᱢ ᱧᱩ ᱛᱟᱦᱮᱱ ᱠᱷᱟᱱ ᱜᱮ';
 
   @override
   String get remindBlocked =>
-      'Your phone does not show messages from CaloLens. Allow them in the phone settings.';
+      'ᱟᱢᱟᱜ ᱯᱷᱚᱱ CaloLens ᱨᱮᱱᱟᱜ ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱵᱟᱭ ᱩᱫᱩᱜ ᱮᱫᱟ᱾ ᱯᱷᱚᱱ ᱥᱮᱴᱤᱝ ᱨᱮ ᱟᱹᱱᱩᱢᱚᱛᱤ ᱮᱢ ᱢᱮ᱾';
 
   @override
-  String get remindTest => 'Send a test';
+  String get remindTest => 'ᱢᱤᱫᱴᱟᱝ ᱠᱩᱞ ᱠᱟᱛᱮ ᱧᱮᱞ ᱢᱮ';
 
   @override
-  String get remindTestTitle => 'This is a test';
+  String get remindTestTitle => 'ᱱᱚᱣᱟ ᱫᱚ ᱢᱤᱫᱴᱟᱝ ᱴᱮᱥᱴ ᱠᱟᱱᱟ';
 
   @override
-  String get remindTestBody => 'Your reminders will look like this.';
+  String get remindTestBody => 'ᱟᱢᱟᱜ ᱨᱤᱢᱟᱭᱤᱱᱰᱟᱨ ᱱᱚᱝᱠᱟ ᱧᱮᱞᱚᱜᱼᱟ᱾';
 
   @override
-  String get remindMissing => 'No reminder came?';
+  String get remindMissing => 'ᱨᱤᱢᱟᱭᱤᱱᱰᱟᱨ ᱵᱟᱝ ᱦᱮᱡ ᱞᱮᱱᱟ?';
 
   @override
   String get remindMissingBody =>
-      'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.';
+      'ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱯᱷᱚᱱ ᱵᱮᱴᱨᱤ ᱵᱟᱧᱪᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱨᱤᱢᱟᱭᱤᱱᱰᱟᱨ ᱮᱥᱮᱫᱟ᱾ ᱯᱷᱚᱱ ᱥᱮᱴᱤᱝ ᱡᱷᱤᱡ ᱢᱮ, CaloLens ᱵᱟᱪᱷᱟᱣ ᱢᱮ, ᱟᱨ ᱟᱡ ᱛᱮ ᱮᱦᱚᱵ ᱟᱨ ᱵᱮᱜᱚᱨ ᱵᱮᱴᱨᱤ ᱞᱤᱢᱤᱴ ᱛᱮ ᱪᱟᱞᱟᱜ ᱨᱮᱱᱟᱜ ᱟᱹᱱᱩᱢᱚᱛᱤ ᱮᱢ ᱢᱮ᱾ ᱨᱤᱢᱟᱭᱤᱱᱰᱟᱨ ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱢᱤᱱᱤᱴ ᱛᱟᱭᱚᱢ ᱦᱚᱸ ᱦᱮᱡ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
 
   @override
-  String get noticeMealBody => 'What did you have? Say it, or take a photo.';
+  String get noticeMealBody => 'ᱪᱮᱫ ᱮᱢ ᱡᱚᱢ ᱠᱮᱫᱟ? ᱞᱟᱹᱭ ᱢᱮ, ᱥᱮ ᱯᱷᱚᱴᱚ ᱛᱩᱞ ᱢᱮ᱾';
 
   @override
-  String get noticeWorkout => 'Workout day';
+  String get noticeWorkout => 'ᱛᱮᱦᱮᱧ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱢᱟᱦᱟᱸ';
 
   @override
   String noticeWorkoutBody(String name) {
-    return 'Next: $name';
+    return 'ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ: $name';
   }
 
   @override
-  String get noticeRest => 'The rest is over';
+  String get noticeRest => 'ᱡᱤᱨᱟᱹᱣ ᱪᱟᱵᱟ ᱮᱱᱟ';
 
   @override
-  String get noticeRestBody => 'Time for the next set';
+  String get noticeRestBody => 'ᱛᱟᱭᱚᱢ ᱥᱮᱴ ᱨᱮᱱᱟᱜ ᱚᱠᱛᱚ ᱦᱩᱭ ᱮᱱᱟ';
 
   @override
-  String get noticeWeight => 'Time to weigh yourself';
+  String get noticeWeight => 'ᱚᱡᱚᱱ ᱡᱚᱠᱷᱟ ᱨᱮᱱᱟᱜ ᱚᱠᱛᱚ ᱦᱩᱭ ᱮᱱᱟ';
 
   @override
-  String get noticeWeightBody => 'Once a week is enough. The trend counts.';
+  String get noticeWeightBody =>
+      'ᱦᱟᱯᱛᱟ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ ᱜᱮ ᱟᱸᱴᱟᱣᱚᱜᱼᱟ᱾ ᱛᱤᱢᱤᱱ ᱜᱟᱱ ᱦᱟᱯᱛᱟ ᱨᱮᱱᱟᱜ ᱵᱚᱫᱚᱞ ᱜᱮ ᱢᱟᱨᱟᱝ ᱠᱟᱛᱷᱟ ᱠᱟᱱᱟ᱾';
 
   @override
-  String get noticeCheckIn => 'Two weeks are over';
+  String get noticeCheckIn => 'ᱵᱟᱨ ᱦᱟᱯᱛᱟ ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ';
 
   @override
-  String get noticeCheckInBody => 'See how your goal is going.';
+  String get noticeCheckInBody => 'ᱟᱢᱟᱜ ᱴᱟᱨᱜᱮᱴ ᱪᱮᱫ ᱞᱮᱠᱟ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ, ᱧᱮᱞ ᱢᱮ᱾';
 
   @override
-  String get noticeBackup => 'Save a backup';
+  String get noticeBackup => 'ᱵᱮᱠᱟᱯ ᱥᱟᱧᱪᱟᱣ ᱢᱮ';
 
   @override
-  String get noticeBackupBody => 'Your diary is only on this phone.';
+  String get noticeBackupBody => 'ᱟᱢᱟᱜ ᱰᱟᱭᱨᱤ ᱥᱩᱢᱩᱝ ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
 
   @override
-  String get startRemind => 'Remind me of meals';
+  String get startRemind => 'ᱡᱚᱢ ᱧᱩ ᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱫᱤᱥᱟᱹ ᱚᱪᱚᱧ ᱢᱮ';
 
   @override
   String restLeft(String time) {
-    return 'Rest: $time';
+    return 'ᱡᱤᱨᱟᱹᱣ: $time';
   }
 
   @override
   String restOver(String time) {
-    return 'Rest over for $time';
+    return '$time ᱢᱟᱲᱟᱝ ᱡᱤᱨᱟᱹᱣ ᱪᱟᱵᱟ ᱮᱱᱟ';
   }
 
   @override
   String restLength(String time) {
-    return 'Rest of $time. Tap to change it.';
+    return 'ᱡᱤᱨᱟᱹᱣ $time᱾ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾';
   }
 
   @override
-  String get timeEarlier => 'Earlier';
+  String get timeEarlier => 'ᱟᱨᱦᱚᱸ ᱢᱟᱲᱟᱝ';
 
   @override
-  String get timeLater => 'Later';
+  String get timeLater => 'ᱟᱨᱦᱚᱸ ᱛᱟᱭᱚᱢ';
 }

@@ -4703,161 +4703,161 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার উত্তরগুলো ভরা থাকবে, ডায়েরির খাবারও থেকে যাবে।';
 
   @override
-  String get logHoldTip => 'Tip: hold Log and slide up to choose faster.';
+  String get logHoldTip =>
+      'পরামর্শ: “লিখুন” চেপে ধরে আঙুল উপরে সরান, আরও তাড়াতাড়ি বাছা যাবে।';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => 'নোটিফিকেশন';
 
   @override
-  String get notificationsOff => 'All off';
+  String get notificationsOff => 'সব বন্ধ';
 
   @override
-  String get notificationsNote => 'Meals, workouts, weight and backup';
+  String get notificationsNote => 'খাবার, ওয়ার্কআউট, ওজন ও ব্যাকআপ';
 
   @override
   String get notificationsIntro =>
-      'Reminders are made on this phone. They never show what you ate or what you weigh.';
+      'রিমাইন্ডার এই ফোনেই তৈরি হয়। আপনি কী খেয়েছেন বা আপনার ওজন কত, তা কখনওই দেখায় না।';
 
   @override
-  String get remindMeals => 'Meals not logged yet';
+  String get remindMeals => 'এখনও লেখা হয়নি এমন খাবার';
 
   @override
-  String get remindMealsNote => 'Only while the meal is still empty';
+  String get remindMealsNote => 'শুধু সেই বেলা তখনও খালি থাকলে';
 
   @override
   String remindAt(String time) {
-    return 'At $time';
+    return '$time-এ';
   }
 
   @override
   String remindUsual(String time) {
-    return 'At $time, after your usual time';
+    return '$time-এ, আপনার সাধারণ সময়ের পরে';
   }
 
   @override
-  String get remindNever => 'You do not log this meal';
+  String get remindNever => 'এই বেলার খাবার আপনি লেখেন না';
 
   @override
-  String get remindFollow => 'Follow my usual time';
+  String get remindFollow => 'আমার সাধারণ সময় মেনে চলুন';
 
   @override
-  String get remindWorkout => 'Workout days';
+  String get remindWorkout => 'ওয়ার্কআউটের দিন';
 
   @override
-  String get remindWorkoutNote => 'On the days of your plan';
+  String get remindWorkoutNote => 'আপনার প্ল্যানের দিনগুলোতে';
 
   @override
-  String get remindNoPlan => 'Starts when you follow a plan';
+  String get remindNoPlan => 'কোনো প্ল্যান মেনে চললে শুরু হবে';
 
   @override
-  String get remindRest => 'End of a rest';
+  String get remindRest => 'বিশ্রাম শেষ হলে';
 
   @override
-  String get remindRestNote =>
-      'A signal between two sets, also with the screen off';
+  String get remindRestNote => 'দুই সেটের মাঝে সংকেত, স্ক্রিন বন্ধ থাকলেও';
 
   @override
   String get remindRestOpen =>
-      'Only while the app is open. For a signal with the screen off, the phone has to allow exact times.';
+      'শুধু অ্যাপ খোলা থাকলে। স্ক্রিন বন্ধ থাকলেও সংকেত পেতে ফোনে একদম ঠিক সময়ে জানানোর অনুমতি লাগবে।';
 
   @override
-  String get remindAllow => 'Allow';
+  String get remindAllow => 'অনুমতি দিন';
 
   @override
-  String get remindWeight => 'Weight once a week';
+  String get remindWeight => 'সপ্তাহে একবার ওজন';
 
   @override
-  String get remindWeightNote =>
-      'Only if you did not weigh yourself for 7 days';
+  String get remindWeightNote => 'শুধু 7 দিন ওজন মাপা না হলে';
 
   @override
-  String get remindCheckIn => 'Check-in every two weeks';
+  String get remindCheckIn => 'প্রতি দুই সপ্তাহে অগ্রগতি যাচাই';
 
   @override
-  String get remindCheckInNote => 'Only with enough meals and weights';
+  String get remindCheckInNote => 'শুধু যথেষ্ট খাবার ও ওজন লেখা থাকলে';
 
   @override
-  String get remindBackup => 'Backup once a month';
+  String get remindBackup => 'মাসে একবার ব্যাকআপ';
 
   @override
-  String get remindBackupNote => 'Only with new meals since the last one';
+  String get remindBackupNote => 'শুধু শেষ ব্যাকআপের পর নতুন খাবার লেখা হলে';
 
   @override
   String get remindBlocked =>
-      'Your phone does not show messages from CaloLens. Allow them in the phone settings.';
+      'আপনার ফোন CaloLens-এর নোটিফিকেশন দেখাচ্ছে না। ফোনের সেটিংসে অনুমতি দিন।';
 
   @override
-  String get remindTest => 'Send a test';
+  String get remindTest => 'টেস্ট পাঠান';
 
   @override
-  String get remindTestTitle => 'This is a test';
+  String get remindTestTitle => 'এটি একটি টেস্ট';
 
   @override
-  String get remindTestBody => 'Your reminders will look like this.';
+  String get remindTestBody => 'আপনার রিমাইন্ডারগুলো এইরকম দেখাবে।';
 
   @override
-  String get remindMissing => 'No reminder came?';
+  String get remindMissing => 'রিমাইন্ডার আসেনি?';
 
   @override
   String get remindMissingBody =>
-      'Some phones hold reminders back to save battery. Open the phone settings, choose CaloLens and allow it to start by itself and to run without battery limits. A reminder can also come a few minutes late.';
+      'কিছু ফোন ব্যাটারি বাঁচাতে রিমাইন্ডার আটকে রাখে। ফোনের সেটিংস খুলুন, CaloLens বেছে নিন, আর এটিকে নিজে থেকে চালু হওয়ার ও ব্যাটারির সীমা ছাড়া চলার অনুমতি দিন। রিমাইন্ডার কয়েক মিনিট দেরিতেও আসতে পারে।';
 
   @override
-  String get noticeMealBody => 'What did you have? Say it, or take a photo.';
+  String get noticeMealBody => 'কী খেয়েছেন? বলুন, অথবা একটি ছবি তুলুন।';
 
   @override
-  String get noticeWorkout => 'Workout day';
+  String get noticeWorkout => 'ওয়ার্কআউটের দিন';
 
   @override
   String noticeWorkoutBody(String name) {
-    return 'Next: $name';
+    return 'এর পরে: $name';
   }
 
   @override
-  String get noticeRest => 'The rest is over';
+  String get noticeRest => 'বিশ্রাম শেষ';
 
   @override
-  String get noticeRestBody => 'Time for the next set';
+  String get noticeRestBody => 'এবার পরের সেটের পালা';
 
   @override
-  String get noticeWeight => 'Time to weigh yourself';
+  String get noticeWeight => 'ওজন মাপার সময় হয়েছে';
 
   @override
-  String get noticeWeightBody => 'Once a week is enough. The trend counts.';
+  String get noticeWeightBody =>
+      'সপ্তাহে একবারই যথেষ্ট। ওজন কোন দিকে যাচ্ছে, সেটাই আসল।';
 
   @override
-  String get noticeCheckIn => 'Two weeks are over';
+  String get noticeCheckIn => 'দুই সপ্তাহ পূর্ণ হয়েছে';
 
   @override
-  String get noticeCheckInBody => 'See how your goal is going.';
+  String get noticeCheckInBody => 'আপনার লক্ষ্য কেমন এগোচ্ছে, দেখে নিন।';
 
   @override
-  String get noticeBackup => 'Save a backup';
+  String get noticeBackup => 'ব্যাকআপ সেভ করুন';
 
   @override
-  String get noticeBackupBody => 'Your diary is only on this phone.';
+  String get noticeBackupBody => 'আপনার ডায়েরি শুধু এই ফোনেই আছে।';
 
   @override
-  String get startRemind => 'Remind me of meals';
+  String get startRemind => 'আমাকে খাবারের কথা মনে করান';
 
   @override
   String restLeft(String time) {
-    return 'Rest: $time';
+    return 'বিশ্রাম: $time';
   }
 
   @override
   String restOver(String time) {
-    return 'Rest over for $time';
+    return 'বিশ্রাম $time আগে শেষ';
   }
 
   @override
   String restLength(String time) {
-    return 'Rest of $time. Tap to change it.';
+    return 'বিশ্রাম $time। বদলাতে ট্যাপ করুন।';
   }
 
   @override
-  String get timeEarlier => 'Earlier';
+  String get timeEarlier => 'আরও আগে';
 
   @override
-  String get timeLater => 'Later';
+  String get timeLater => 'আরও পরে';
 }
