@@ -135,6 +135,14 @@ class App {
     await settle();
   }
 
+  /// Waits for what a slow answer of the food table brings.
+  Future<void> wait(Finder f) async {
+    for (var i = 0; i < 100 && f.evaluate().isEmpty; i++) {
+      await settle();
+    }
+    expect(f, findsWidgets);
+  }
+
   Future<void> tap(Finder f) async {
     await t.tap(f);
     await settle();

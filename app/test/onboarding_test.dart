@@ -176,6 +176,7 @@ void main() {
     final a = Start(t);
     await a.open(settings: const AppSettings(startPage: 'plate'));
     final idli = find.textContaining('Idli');
+    await a.wait(idli);
     await a.tap(idli.first);
     await a.tap(idli.first);
     await a.tap(find.bySemanticsLabel('Take the last one off'));
@@ -183,6 +184,7 @@ void main() {
     expect(a.act, Act.kitchen);
     expect(await a.finish(a.db.select(a.db.meals).get()), isEmpty);
     await a.tap(find.bySemanticsLabel('Back'));
+    await a.wait(idli);
     await a.tap(idli.first);
     await a.next('I really ate this');
     expect(await a.finish(a.db.select(a.db.meals).get()), hasLength(1));

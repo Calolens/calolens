@@ -1916,7 +1916,12 @@ void main() {
     Future<void> add(String food) async {
       await t.enterText(find.byType(TextField), food);
       await settle(t);
-      await t.tap(find.bySemanticsLabel(RegExp('^Add .*$food')).first);
+      // A busy computer finds the food a little later.
+      final found = find.bySemanticsLabel(RegExp('^Add .*$food'));
+      for (var i = 0; i < 100 && found.evaluate().isEmpty; i++) {
+        await settle(t);
+      }
+      await t.tap(found.first);
       await settle(t);
     }
 

@@ -170,6 +170,19 @@ class Segments<T> extends StatelessWidget {
         return (across, style.apply(fontSizeFactor: fit), _height);
       }
     }
+    // A name is never broken inside a word: then they stand below each other.
+    final breaks =
+        full *
+        sharedFit(context, labels.expand(words), style, room(n, Gap.x26));
+    if (n == 3 && breaks < math.min(13, full)) {
+      final fit = sharedFit(context, labels, style, room(1, Gap.x26));
+      final one = style.apply(fontSizeFactor: math.max(least / full, fit));
+      final text = [
+        for (final t in labels)
+          textSize(context, t, one, width: room(1, Gap.x26)).height,
+      ].reduce(math.max);
+      return (1, one, math.max(_height, text + 2 * Gap.x13));
+    }
     // More room at the round ends for two lines.
     final across = n == 4 ? 2 : n, lines = room(across, Gap.x26);
     final small = style.apply(

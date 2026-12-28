@@ -191,7 +191,7 @@ Paper White, 1px carbon border, 35px radius, 26px padding on every side at every
 
 **Role:** Two to five short choices that are all visible. `Segments`
 
-Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill, whose corners then follow the thumb with 4px around it. After that a name takes a second line rather than get much smaller. No name is ever smaller than 13px.
+Bone pill, 35px radius, 52px high, names at 14px. The chosen one is white on a carbon thumb that slides there in 200ms. When four names do not fit side by side they stand two by two in the same pill, whose corners then follow the thumb with 4px around it. After that a name takes a second line rather than get much smaller. Where a word of three names would still break, they stand one below the other. No name is ever smaller than 13px.
 
 ### Choice Chip
 
