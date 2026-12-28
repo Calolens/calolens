@@ -566,7 +566,7 @@ One page and one camera for the barcode and the nutrition table.
 1. Scan with a ZXing-based scanner in every build (section 13.1).
 2. Look in the local cache, then call the OFF product API with a proper User-Agent.
 3. If the product or its values are missing, the camera stays open for the nutrition table. The food is linked to the barcode, so the next scan finds it.
-4. The table is read on the device. PP-OCRv6 tiny on LiteRT finds the lines and reads them (`app/lib/features/scan`). Plain Dart in `packages/food_core/lib/src/label.dart` finds the rows and the "per 100 g" column, converts serving, kJ and salt, and marks what does not fit together. Several camera pictures are compared.
+4. The table is read on the device. PP-OCRv6 tiny on LiteRT finds the lines and reads them (`app/lib/features/scan`). Plain Dart in `packages/food_core/lib/src/label.dart` finds the rows and the "per 100 g" column, converts serving, kJ and salt, and marks what does not fit together. Several camera pictures are compared. Short lines use a half-width copy of the reader, and only the lines of the table that need it are read a second time. While it reads, the page draws a border around the table and lights up each row that was read.
 5. The food form opens with the numbers beside the photo. Nothing is saved before the user checks it. The photo of the table is then deleted.
 6. If the table cannot be read, the user can send that photo to their own provider with one tap. It may only copy what is printed, and the same checks and the same form follow. It never happens without the tap.
 7. Later: a guided "contribute to Open Food Facts" flow (this needs user consent and an OFF account; phase 5).

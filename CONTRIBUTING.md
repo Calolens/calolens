@@ -57,6 +57,7 @@ You do not need to know how to code. An [issue](../../issues/new) with the wrong
 
 ## Rules for changes
 
+- [AGENTS.md](AGENTS.md) has the rules for design, ease of use, touch feedback and documents. They count for everyone.
 - Nutrients come from a food database or the user. AI values are allowed only for unmatched foods, and always labelled.
 - No analytics, no ads, no server.
 - New text goes in `app/lib/l10n/app_en.arb` and in the file of every other language. A test checks that none is missing. Write plainly, without praise or blame about food.

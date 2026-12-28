@@ -51,7 +51,7 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 **Log a meal**
 
 - **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The app asks about what a photo cannot show, such as the portion or the oil.
-- **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet, and you compare the numbers with the photo before you save the food as your own.
+- **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet. Each row lights up once it was read, and you compare the numbers with the photo before you save the food as your own.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 
 **Know your food**
