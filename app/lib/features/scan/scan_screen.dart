@@ -126,7 +126,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   int _empty = 0;
   Timer? _next;
   bool _looking = false;
-  bool _readerFailed = false;
+
+  /// How many pictures in a row could not be read at all.
+  int _failed = 0;
 
   /// Counts up when what was seen so far stops to matter.
   int _round = 0;
@@ -146,7 +148,6 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   /// Whether a table is worth looking for now.
   bool get _wantsTable =>
       !_busy &&
-      !_readerFailed &&
       _ready == null &&
       _trouble == null &&
       _askError == null &&
@@ -181,7 +182,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   }
 
   void _lookSoon() {
-    if (_looking || _readerFailed || (_next?.isActive ?? false)) return;
+    if (_looking || (_next?.isActive ?? false)) return;
     // Long without a table, it looks less often and spares the battery.
     final wait = _empty > 40 ? 1500 : 250;
     _next = Timer(Duration(milliseconds: wait), _look);
@@ -196,12 +197,17 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     try {
       final seen = await _camera.look(_scanner);
       if (seen != null) look = await _reader.readLabel(seen);
+      _failed = 0;
     } on Object {
-      // Without the reader the page still scans barcodes.
-      _readerFailed = true;
+      _failed++;
     }
     _looking = false;
     if (!mounted) return;
+    // Barcodes still work, and the card offers the other ways.
+    if (_failed > 2 && round == _round && _wantsTable) {
+      _failed = 0;
+      _tell(_Trouble.unclear);
+    }
     if (look != null && round == _round && _wantsTable) await _weigh(look);
     if (mounted) _lookSoon();
   }

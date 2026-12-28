@@ -421,14 +421,40 @@ void main() {
     await app.stop();
   });
 
-  testWidgets('a reader that does not start leaves the barcode', (t) async {
-    await open(t, _Reader(_table())..error = StateError('No model'));
-    await t.pump(const Duration(seconds: 2));
+  testWidgets('a reader that fails offers the other ways, and the barcode', (
+    t,
+  ) async {
+    final reader = _Reader(_table())..error = StateError('No model');
+    await open(t, reader);
+    await until(t, find.text('The table is hard to read'));
     expect(t.takeException(), isNull);
     expect(find.byType(TablePhoto), findsNothing);
+    expect(find.text('Type the values'), findsOneWidget);
+    reader.error = null;
+    await t.tap(find.text('Try again'));
+    await until(t, find.byType(TablePhoto));
+    await app.stop();
+  });
+
+  testWidgets('without the reader a barcode is still looked up', (t) async {
+    final look = _Lookup(
+      const Food(
+        id: 'off:1',
+        source: FoodSource.off,
+        name: 'Bhujia',
+        per100g: Nutrients(kcal: 500, protein: 7, carbs: 50, fat: 30),
+      ),
+    );
+    await open(
+      t,
+      _Reader(_table())..error = StateError('No model'),
+      look: look,
+    );
+    await until(t, find.text('The table is hard to read'));
     await t.enterText(find.byType(TextField), _code);
     await t.testTextInput.receiveAction(TextInputAction.search);
-    await until(t, find.text('Now the nutrition table'));
+    await until(t, find.byType(BottomSheet));
+    expect(look.codes, [_code]);
     await app.stop();
   });
 

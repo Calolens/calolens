@@ -73,7 +73,8 @@ class _ExercisesScreenState extends ConsumerState<ExercisesScreen> {
     final own =
         typed.length > 1 && all.every((e) => _plain(e.name) != _plain(typed));
     Widget chip(String text, bool on, VoidCallback onTap) => ChoiceChip(
-      label: Text(text),
+      // Large text in Tamil needs a second line on a small phone.
+      label: Text(text, softWrap: true, maxLines: 2),
       selected: on,
       onSelected: (_) {
         Feel.select();
@@ -178,7 +179,7 @@ class _OwnExerciseState extends State<_OwnExercise> {
           children: [
             for (final m in <Muscle?>[...Muscle.values, null])
               ChoiceChip(
-                label: Text(l.muscle(m)),
+                label: Text(l.muscle(m), softWrap: true, maxLines: 2),
                 selected: _muscle != null && _muscle!.$1 == m,
                 onSelected: (_) {
                   Feel.select();
