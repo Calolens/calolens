@@ -161,38 +161,60 @@ class PhoneNotices implements Notices {
   @override
   Future<void> askExact() => askExactTimes();
 
+  /// What this run of the app has handed to the phone, by its number.
+  final _handed = <int, String>{};
+
+  /// Only touches what is different. The app plans when it is left, and the
+  /// phone may end it at any moment then, so there must never be a time
+  /// without the reminders that stay the same.
   @override
   Future<void> plan(List<Notice> all) async {
-    await _plugin.cancelAllPendingNotifications();
-    var exactly = all.isNotEmpty && await exact();
-    for (final n in all) {
-      // The moment is fixed, so the zone it is written in does not matter.
-      final at = tz.TZDateTime.from(n.at!, tz.UTC);
-      Future<void> set(AndroidScheduleMode mode) => _plugin.zonedSchedule(
-        id: n.id,
-        title: n.title,
-        body: n.body,
-        payload: n.payload,
-        scheduledDate: at,
-        notificationDetails: _details(n),
-        androidScheduleMode: mode,
-      );
-      if (exactly) {
-        try {
-          await set(AndroidScheduleMode.exactAllowWhileIdle);
-          continue;
-        } on PlatformException {
-          // The permission was taken back in between.
-          exactly = false;
-        }
-      }
-      // Android may then wait up to an hour while the phone lies unused. A
-      // rest that is over so late would only disturb the next set.
-      if (n.kind != ReminderKind.rest) {
-        await set(AndroidScheduleMode.inexactAllowWhileIdle);
+    final exactly = all.isNotEmpty && await exact();
+    // Without an exact time Android may wait up to an hour while the phone
+    // lies unused. A rest that is over so late would only disturb the next set.
+    final wanted = [
+      for (final n in all)
+        if (exactly || n.kind != ReminderKind.rest) n,
+    ];
+    final ids = {for (final n in wanted) n.id}, waiting = <int>{};
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (ids.contains(p.id)) {
+        waiting.add(p.id);
+      } else {
+        await _plugin.cancel(id: p.id);
+        _handed.remove(p.id);
       }
     }
+    for (final n in wanted) {
+      final all =
+          '${n.at} $exactly ${n.channel} ${n.title} ${n.body} '
+          '${n.payload} ${n.buttons}';
+      if (waiting.contains(n.id) && _handed[n.id] == all) continue;
+      if (!n.at!.isAfter(DateTime.now())) continue;
+      // Takes the place of an older one with the same number.
+      try {
+        await _set(n, exactly: exactly);
+      } on PlatformException {
+        // The permission was taken back in between.
+        if (!exactly || n.kind == ReminderKind.rest) continue;
+        await _set(n, exactly: false);
+      }
+      _handed[n.id] = all;
+    }
   }
+
+  Future<void> _set(Notice n, {required bool exactly}) => _plugin.zonedSchedule(
+    id: n.id,
+    title: n.title,
+    body: n.body,
+    payload: n.payload,
+    // The moment is fixed, so the zone it is written in does not matter.
+    scheduledDate: tz.TZDateTime.from(n.at!, tz.UTC),
+    notificationDetails: _details(n),
+    androidScheduleMode: exactly
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle,
+  );
 
   @override
   Future<void> show(Notice n) => _plugin.show(
