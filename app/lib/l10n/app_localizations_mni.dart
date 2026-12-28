@@ -4527,7 +4527,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get startSkipped =>
-      'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯊꯝꯂꯦ꯫ ꯁꯦꯇꯤꯡꯁꯇꯒꯤ ꯃꯇꯝ ꯈꯨꯗꯤꯡꯗ ꯃꯈꯥ ꯆꯠꯊꯕ ꯌꯥꯏ꯫';
+      'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯊꯝꯂꯦ꯫ ꯁꯦꯇꯤꯡꯁꯇꯒꯤ ꯃꯇꯝ ꯑꯃꯍꯦꯛꯇꯗ ꯃꯈꯥ ꯆꯠꯊꯕ ꯌꯥꯢ꯫';
 
   @override
   String get typeNumber => 'ꯏꯅꯕ ꯅꯝꯕꯤꯌꯨ';
@@ -4537,16 +4537,16 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get startHelloNote =>
-      'ꯑꯩꯈꯣꯌ ꯕꯤꯟꯗꯨ ꯑꯍꯨꯝꯅꯤ, ꯑꯩꯈꯣꯌꯒꯤ ꯋꯥꯍꯪ ꯈꯔ ꯂꯩ꯫ ꯄꯥꯎꯈꯨꯝ ꯈꯨꯗꯤꯡꯃꯛ ꯀꯣꯟꯅ ꯍꯣꯡꯕ ꯌꯥꯏ꯫';
+      'ꯑꯩꯈꯣꯌ ꯕꯤꯟꯗꯨ ꯑꯍꯨꯝꯅꯤ, ꯑꯩꯈꯣꯌꯒꯤ ꯋꯥꯍꯪ ꯈꯔ ꯂꯩ꯫ ꯄꯥꯎꯈꯨꯝ ꯈꯨꯗꯤꯡꯃꯛ ꯀꯣꯟꯅ ꯍꯣꯡꯕ ꯌꯥꯢ꯫';
 
   @override
-  String get startHaveBackup => 'ꯑꯩꯍꯥꯛꯀꯤ ꯕꯦꯀꯑꯞ ꯂꯩ';
+  String get startHaveBackup => 'ꯑꯩꯒꯤ ꯕꯦꯀꯑꯞ ꯂꯩ';
 
   @override
   String get startPlate => 'ꯑꯗꯣꯝꯒꯤ ꯊꯥꯂꯤꯗ ꯀꯔꯤ ꯂꯩ?';
 
   @override
-  String get startPlateNote => 'ꯆꯥꯅꯕ ꯈꯔ ꯅꯝꯕꯤꯌꯨ꯫ ꯆꯥ ꯐꯥꯎꯕ ꯃꯁꯤꯡ ꯊꯤꯏ꯫ ꯉꯥꯛꯄꯤꯌꯨ꯫';
+  String get startPlateNote => 'ꯆꯤꯟꯖꯥꯛ ꯈꯔ ꯅꯝꯕꯤꯌꯨ꯫ ꯆꯥꯁꯨ ꯌꯥꯎꯏ꯫ ꯉꯥꯛꯄꯤꯌꯨ꯫';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4566,7 +4566,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startAteSaved => 'ꯃꯁꯤ ꯑꯗꯣꯝꯒꯤ ꯗꯥꯏꯔꯤꯗ ꯂꯩ꯫';
 
   @override
-  String get startKitchen => 'ꯀꯔꯝꯕ ꯆꯥꯛꯈꯨꯝ ꯑꯁꯤ ꯌꯨꯝꯒꯨꯝ ꯐꯥꯎꯏ?';
+  String get startKitchen => 'ꯀꯔꯝꯕ ꯆꯤꯟꯖꯥꯛꯅ ꯌꯨꯝꯒꯤꯒꯨꯝꯅ ꯐꯥꯎꯏ?';
 
   @override
   String get startKitchenNote =>
@@ -4611,13 +4611,13 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startFatChoose => 'ꯈꯟꯕꯤꯌꯨ ꯅꯠꯇ꯭ꯔꯒ ꯑꯣꯟꯕꯤꯌꯨ';
 
   @override
-  String get startMove => 'ꯑꯗꯣꯝꯅ ꯀꯌꯥ ꯆꯠꯂꯤ-ꯂꯥꯛꯂꯤ?';
+  String get startMove => 'ꯑꯗꯣꯝꯅ ꯀꯌꯥꯝ ꯌꯥꯝꯅ ꯆꯠꯊꯣꯛ-ꯆꯠꯁꯤꯟ ꯇꯧꯕꯒꯦ?';
 
   @override
   String get startTraining => 'ꯑꯗꯣꯝꯅ ꯋꯦꯏꯠ ꯇ꯭ꯔꯦꯅꯤꯡ ꯇꯧꯕꯔ?';
 
   @override
-  String get startTrainingNote => 'ꯑꯦꯟꯁꯥꯡꯒꯤ ꯈꯥꯎꯁꯤꯡ ꯃꯁꯤꯡ ꯊꯤꯗꯦ꯫ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ꯫';
+  String get startTrainingNote => 'ꯑꯦꯟꯁꯥꯡꯒꯤ ꯈꯥꯎꯁꯤꯡ ꯌꯥꯎꯗꯦ꯫ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ꯫';
 
   @override
   String startTrainingDays(int days) {
@@ -4634,7 +4634,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startPlan => 'ꯋꯔꯀꯑꯥꯎꯠ ꯄ꯭ꯂꯥꯟ ꯄꯥꯝꯕꯤꯕꯔ?';
 
   @override
-  String get startPlanNote => 'ꯀꯔꯝꯕ ꯅꯨꯃꯤꯠꯇ ꯀꯔꯤ ꯇꯧꯒꯗꯒꯦ ꯍꯥꯏꯕ ꯃꯁꯤꯅ ꯇꯥꯀꯏ꯫';
+  String get startPlanNote => 'ꯀꯔꯝꯕ ꯅꯨꯃꯤꯠꯇ ꯀꯔꯤ ꯇꯧꯒꯗꯒꯦ ꯍꯥꯏꯕ ꯃꯁꯤꯅ ꯇꯥꯛꯄꯤ꯫';
 
   @override
   String get startPlanFits => 'ꯑꯗꯣꯝꯒꯤ ꯅꯨꯃꯤꯠꯁꯤꯡꯒ ꯆꯨꯅꯩ';
@@ -4649,13 +4649,13 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startAim => 'ꯑꯗꯣꯝꯅ ꯀꯔꯤ ꯄꯥꯝꯕꯤ?';
 
   @override
-  String get startOwnNumber => 'ꯑꯩꯍꯥꯛꯀꯤ ꯏꯁꯥꯒꯤ ꯃꯁꯤꯡ ꯂꯩ';
+  String get startOwnNumber => 'ꯑꯩꯒꯤ ꯏꯁꯥꯒꯤ ꯃꯁꯤꯡ ꯂꯩ';
 
   @override
   String get startCalculate => 'ꯑꯩꯒꯤꯗꯃꯛ ꯍꯤꯁꯥꯕ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get startOwnNote => 'ꯃꯍꯧꯁꯥꯒꯤ ꯅꯨꯃꯤꯠꯇ ꯑꯗꯣꯝꯅ ꯆꯥꯕ ꯄꯥꯝꯕ ꯀꯦꯂꯣꯔꯤ꯫';
+  String get startOwnNote => 'ꯅꯨꯃꯤꯠ ꯑꯃꯗ ꯑꯗꯣꯝꯅ ꯆꯥꯕ ꯄꯥꯝꯕ ꯀꯦꯂꯣꯔꯤ꯫';
 
   @override
   String get startGoal => 'ꯃꯁꯤꯡ ꯑꯃꯗ ꯑꯗꯣꯝꯒꯤ ꯅꯨꯃꯤꯠ';
@@ -4664,7 +4664,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startApp => 'ꯑꯗꯣꯝꯒꯤ ꯑꯣꯏꯅ ꯁꯦꯝꯕꯤꯌꯨ';
 
   @override
-  String get startAppNote => 'ꯁ꯭ꯋꯤꯆ ꯑꯍꯨꯝ, ꯕꯤꯟꯗꯨ ꯑꯃꯃꯃꯒꯤ ꯑꯃꯃꯝ꯫';
+  String get startAppNote => 'ꯁ꯭ꯋꯤꯆ ꯑꯍꯨꯝ, ꯈꯨꯗꯤꯡꯃꯛꯇ ꯕꯤꯟꯗꯨ ꯑꯃ꯫';
 
   @override
   String get startLock => 'ꯕꯦꯀꯑꯞ ꯐꯥꯏꯜꯁꯤꯡ ꯂꯣꯛ ꯇꯧꯕꯤꯌꯨ';
@@ -4674,7 +4674,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'ꯋꯥꯍꯩ ꯄꯔꯦꯡ ꯑꯃ ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯇꯣ ꯑꯃꯗꯒꯤ ꯆꯥꯛꯂꯨꯛ ꯏꯔꯤ꯫ ꯃꯁꯤꯒꯤꯗꯃꯛ AI ꯁꯦꯕꯥ ꯑꯃꯒꯤ ꯁꯣ ꯃꯊꯧ ꯇꯥꯏ꯫ ꯑꯗꯣꯝꯅ ꯊꯥꯕ ꯑꯗꯨ ꯈꯛꯇ ꯃꯗꯨꯅ ꯐꯪꯏ꯫';
+      'ꯋꯥꯍꯩ ꯄꯔꯦꯡ ꯑꯃ ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯇꯣ ꯑꯃꯗꯒꯤ ꯆꯥꯛꯂꯨꯛ ꯏꯕ ꯌꯥꯢ꯫ ꯃꯁꯤꯒꯤꯗꯃꯛ AI ꯁꯦꯕꯥ ꯑꯃꯒꯤ API ꯀꯤ ꯃꯊꯧ ꯇꯥꯢ꯫ ꯑꯗꯣꯝꯅ ꯊꯥꯕ ꯑꯗꯨ ꯈꯛꯇ ꯃꯗꯨꯅ ꯐꯪꯏ꯫';
 
   @override
   String get startAiConnect => 'ꯁꯝꯅꯍꯟꯕꯤꯌꯨ';
@@ -4691,12 +4691,11 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startReadyNote => 'ꯕꯤꯟꯗꯨꯁꯤꯡꯅ ꯍꯧꯖꯤꯛ ꯈꯔ ꯇꯨꯝꯂꯒꯅꯤ꯫ ꯑꯗꯣꯝꯅ ꯍꯧꯕ ꯌꯥꯔꯦ꯫';
 
   @override
-  String get startNoGoal => 'ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯄꯥꯟꯗꯝ ꯂꯩꯇꯦ꯫ ꯃꯁꯤ ꯁꯦꯇꯤꯡꯁꯇ ꯐꯪꯒꯅꯤ꯫';
+  String get startNoGoal => 'ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯄꯥꯟꯗꯝ ꯂꯩꯇ꯭ꯔꯤ꯫ ꯃꯁꯤ ꯁꯦꯇꯤꯡꯁꯇ ꯐꯪꯒꯅꯤ꯫';
 
   @override
   String get startAgain => 'ꯑꯍꯧꯕ ꯑꯗꯨ ꯑꯃꯨꯛ ꯍꯟꯅ ꯌꯦꯡꯕꯤꯌꯨ';
 
   @override
-  String get startAgainNote =>
-      'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯃꯦꯟꯅ ꯂꯩꯒꯅꯤ, ꯑꯗꯣꯝꯒꯤ ꯆꯥꯛꯂꯨꯛꯁꯨ ꯃꯗꯨꯃꯛ ꯂꯩꯒꯅꯤ꯫';
+  String get startAgainNote => 'ꯑꯗꯣꯝꯒꯤ ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯆꯥꯛꯂꯨꯛꯁꯤꯡ ꯃꯗꯨꯃꯛ ꯂꯩꯒꯅꯤ꯫';
 }

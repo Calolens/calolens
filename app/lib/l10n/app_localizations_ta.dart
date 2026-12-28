@@ -4605,7 +4605,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'உங்கள் பதில்கள் சேமிக்கப்பட்டன. அமைப்புகளில் எப்போது வேண்டுமானாலும் தொடரலாம்.';
 
   @override
-  String get typeNumber => 'தட்டச்சு செய்யத் தட்டு';
+  String get typeNumber => 'தட்டச்சு செய்யத் தட்டுங்கள்';
 
   @override
   String get startHello => 'வணக்கம்.';
@@ -4615,7 +4615,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'நாங்கள் மூன்று புள்ளிகள், எங்களிடம் சில கேள்விகள் உள்ளன. எந்தப் பதிலையும் பிறகு மாற்றலாம்.';
 
   @override
-  String get startHaveBackup => 'என்னிடம் காப்புப்பிரதி உள்ளது';
+  String get startHaveBackup => 'என்னிடம் பேக்கப் உள்ளது';
 
   @override
   String get startPlate => 'உங்கள் தட்டில் என்ன இருக்கிறது?';
@@ -4678,7 +4678,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'தோராயமான எண் போதும். சரியான புரதத்தைக் கண்டறிய உதவும்.';
+      'தோராயமான எண் போதும். சரியான புரத அளவைக் கண்டறிய உதவும்.';
 
   @override
   String get startFatEstimate => 'எனக்காகக் கணி';
@@ -4702,6 +4702,7 @@ class AppLocalizationsTa extends AppLocalizations {
       days,
       locale: localeName,
       other: 'வாரத்துக்கு $days நாட்கள்',
+      one: 'வாரத்துக்கு 1 நாள்',
       zero: 'இப்போது இல்லை',
     );
     return '$_temp0';
@@ -4726,7 +4727,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get startAim => 'உங்களுக்கு என்ன வேண்டும்?';
 
   @override
-  String get startOwnNumber => 'என்னிடம் ஒரு எண் உள்ளது';
+  String get startOwnNumber => 'எண் எனக்குத் தெரியும்';
 
   @override
   String get startCalculate => 'எனக்காகக் கணக்கிடு';
@@ -4739,16 +4740,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get startGoal => 'உங்கள் நாள் ஒரே எண்ணில்';
 
   @override
-  String get startApp => 'உங்களுக்கேற்ப மாற்று';
+  String get startApp => 'உங்களுக்கேற்ப மாற்றுங்கள்';
 
   @override
   String get startAppNote => 'மூன்று சுவிட்சுகள், புள்ளிக்கு ஒன்று.';
 
   @override
-  String get startLock => 'காப்புப்பிரதிகளைப் பூட்டு';
+  String get startLock => 'பேக்கப் கோப்புகளைப் பூட்டு';
 
   @override
-  String get startAi => 'சொல் அல்லது படம் எடு';
+  String get startAi => 'சொல்லுங்கள் அல்லது படம் எடுங்கள்';
 
   @override
   String get startAiNote =>

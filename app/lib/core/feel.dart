@@ -126,13 +126,15 @@ abstract final class Feel {
   /// The lens of the opening opens.
   static void open() => _play([(Note.rise, 0.35, 0)], null);
 
-  static final _sinceNotch = Stopwatch()..start();
+  static final _sinceNotch = Stopwatch();
 
   /// One line of a ruler passed. [value] is the place on it, from 0 to 1. A
   /// fast pull leaves some out.
   static void notch(double value) {
-    if (_sinceNotch.elapsedMilliseconds < 40) return;
-    _sinceNotch.reset();
+    if (_sinceNotch.isRunning && _sinceNotch.elapsedMilliseconds < 40) return;
+    _sinceNotch
+      ..reset()
+      ..start();
     final v = value.clamp(0.0, 1.0);
     _play([
       (v < 0.5 ? Note.low : Note.tick, 0.25 + 0.35 * v, 0),

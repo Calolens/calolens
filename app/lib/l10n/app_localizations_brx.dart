@@ -4535,14 +4535,14 @@ class AppLocalizationsBrx extends AppLocalizations {
       'नोंथांनि फिननायफोरखौ दोननाय जाबाय। सेटिंनिफ्राय जेब्लाबो सिगाङाव आवगायनो हायो।';
 
   @override
-  String get typeNumber => 'लिरनो थाखाय नार';
+  String get typeNumber => 'लिरनो थाखाय नारसिनदो';
 
   @override
   String get startHello => 'खुलुमबाय।';
 
   @override
   String get startHelloNote =>
-      'जों मोनथाम बिन्दो, जोंहा खायसे सोंलुफोर दं। गासै फिननायखौबो उनाव सोलायनो हायो।';
+      'जों मोनथाम बिन्दो, जोंहा खायसे सोंथिफोर दं। गासै फिननायखौबो उनाव सोलायनो हायो।';
 
   @override
   String get startHaveBackup => 'आंहा बेकआप दं';
@@ -4551,7 +4551,8 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get startPlate => 'नोंथांनि थोरसियाव मा दं?';
 
   @override
-  String get startPlateNote => 'खायसे आदारफोराव नार। साहाखौबो सानो। निमाहा हो।';
+  String get startPlateNote =>
+      'खायसे आदारफोराव नारसिनदो। साहाखौबो सानो। निमाहा हो।';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4571,36 +4572,36 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get startAteSaved => 'बेयो नोंथांनि डायेरियाव दं।';
 
   @override
-  String get startKitchen => 'बबे संखौला न बायदि मोनो?';
+  String get startKitchen => 'बबे जानाया न’नि बायदि मोनो?';
 
   @override
   String get startKitchenNote =>
-      'बेयो नोंथांनि जानायखौ सिनायनो मदद खालामो। गुबुन गासैखौबो जा।';
+      'बेयो नोंथांनि जानायखौ सिनायनो मदद खालामो। गुबुन गासैखौबो जादो।';
 
   @override
   String get startBothKitchens => 'मोननैबो';
 
   @override
-  String get startAge => 'नोंथांनि बैसोआ बेसेबां?';
+  String get startAge => 'नोंथांनि बैसोआ बेसे?';
 
   @override
   String get startAgeNote => 'केकआ साजायनायनि थाखायल’।';
 
   @override
   String get startYoung =>
-      'केलरि साननाया गेदेर मानसिनि थाखायल’, बेनिखायनो जों बै सोंलुफोरखौ नागारो। गुबुन गासैबो नोंथांनि थाखायबो।';
+      'केलरि साननाया गेदेर मानसिनि थाखायल’, बेनिखायनो जों बै सोंथिफोरखौ नागारो। गुबुन गासैबो नोंथांनि थाखायबो।';
 
   @override
   String get startHeight => 'नोंथांनि गोजौथिया बेसेबां?';
 
   @override
-  String get startHeightNote => 'मोनफा खोनायाव बारा गोजौ।';
+  String get startHeightNote => 'मोनफा सेकेन्डाव गोजौसिन।';
 
   @override
   String get startWeight => 'नोंथांनि गिलिरथिया बेसेबां?';
 
   @override
-  String get startWeightNote => 'जागायनो थाखाय मोनसे अनजिमा, एसेल’।';
+  String get startWeightNote => 'जागायनो थाखाय मोनसे अनजिमाल’।';
 
   @override
   String get startFat => 'आरो देहानि फेट?';
@@ -4694,7 +4695,7 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get startReadyNote =>
-      'बिन्दोफोरा दा एसेल’ उन्दुगोन। नोंथाङा जागायनो हायो।';
+      'बिन्दोफोरा दा एसे उन्दुगोन। नोंथाङा जागायनो हायो।';
 
   @override
   String get startNoGoal => 'दासिम जेबो थांखि गैया। बेयो सेटिंआव मोनगोन।';

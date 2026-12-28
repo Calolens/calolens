@@ -4588,7 +4588,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get startKitchenNote =>
-      'اس سے آپ کا کھانا پہچاننے میں مدد ملتی ہے۔ باقی سب بھی ضرور کھائیں۔';
+      'اس سے آپ کا کھانا پہچاننے میں مدد ملتی ہے۔ باقی سب بھی شوق سے کھائیں۔';
 
   @override
   String get startBothKitchens => 'دونوں';
@@ -4613,14 +4613,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get startWeight => 'آپ کا وزن کتنا ہے؟';
 
   @override
-  String get startWeightNote => 'شروعات کے لیے ایک عدد، بس اتنا ہی۔';
+  String get startWeightNote => 'شروعات کے لیے ایک نمبر، بس اتنا ہی۔';
 
   @override
   String get startFat => 'اور جسم کی چربی؟';
 
   @override
   String get startFatNote =>
-      'موٹا اندازہ کافی ہے۔ اس سے صحیح پروٹین طے کرنے میں مدد ملتی ہے۔';
+      'ایک اندازہ ہی کافی ہے۔ اس سے صحیح پروٹین طے کرنے میں مدد ملتی ہے۔';
 
   @override
   String get startFatEstimate => 'اندازہ لگا دیں';
@@ -4635,7 +4635,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get startTraining => 'کیا آپ ویٹ ٹریننگ کرتے ہیں؟';
 
   @override
-  String get startTrainingNote => 'سبزی کے تھیلے نہیں گنے جاتے۔ ابھی تک۔';
+  String get startTrainingNote => 'سبزی کے تھیلے نہیں گنے جاتے۔ فی الحال۔';
 
   @override
   String startTrainingDays(int days) {
@@ -4667,16 +4667,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get startAim => 'آپ کیا چاہتے ہیں؟';
 
   @override
-  String get startOwnNumber => 'میرا اپنا عدد ہے';
+  String get startOwnNumber => 'مجھے اپنی کیلوریز معلوم ہیں';
 
   @override
   String get startCalculate => 'میرے لیے حساب کریں';
 
   @override
-  String get startOwnNote => 'عام دن میں آپ جتنی کیلوریز کھانا چاہتے ہیں۔';
+  String get startOwnNote => 'آپ عام دن میں کتنی کیلوریز کھانا چاہتے ہیں؟';
 
   @override
-  String get startGoal => 'آپ کا دن ایک عدد میں';
+  String get startGoal => 'آپ کا دن ایک نمبر میں';
 
   @override
   String get startApp => 'اسے اپنا بنائیں';
@@ -4716,5 +4716,5 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'آپ کے جواب بھرے ہوئے ملیں گے اور آپ کا کھانا برقرار رہے گا۔';
+      'آپ کے جواب بھرے ہوئے ملیں گے اور درج کیا ہوا کھانا محفوظ رہے گا۔';
 }

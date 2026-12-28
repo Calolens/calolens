@@ -4556,17 +4556,17 @@ class AppLocalizationsAs extends AppLocalizations {
   String get startAte => 'মই সঁচাকৈয়ে এইটো খালোঁ';
 
   @override
-  String get startPlaying => 'মাত্ৰ খেলি আছিলোঁ';
+  String get startPlaying => 'এনেয়ে খেলি আছিলোঁ';
 
   @override
   String get startAteSaved => 'এইটো আপোনাৰ ডায়েৰীত আছে।';
 
   @override
-  String get startKitchen => 'কোনখন পাকঘৰ নিজৰ ঘৰ যেন লাগে?';
+  String get startKitchen => 'কোনটো ৰান্ধনত ঘৰৰ সোৱাদ পায়?';
 
   @override
   String get startKitchenNote =>
-      'ইয়াৰ দ্বাৰা আপোনাৰ আহাৰ চিনাক্ত কৰাত সহায় হয়। বাকী সকলোবোৰো খাওক।';
+      'ইয়াৰ দ্বাৰা আপোনাৰ আহাৰ চিনাক্ত কৰাত সহায় হয়। আন খাদ্যও নিশ্চিন্তে খাওক।';
 
   @override
   String get startBothKitchens => 'দুয়োটা';
@@ -4598,7 +4598,7 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'মোটামুটি এটা সংখ্যাই যথেষ্ট। ই সঠিক প্ৰ’টিন ঠিক কৰাত সহায় কৰে।';
+      'মোটামুটি এটা সংখ্যাই যথেষ্ট। আপোনাক কিমান প্ৰ’টিন লাগে, সেয়া ঠিক কৰাত ই সহায় কৰে।';
 
   @override
   String get startFatEstimate => 'অনুমান কৰি দিয়ক';
@@ -4613,7 +4613,8 @@ class AppLocalizationsAs extends AppLocalizations {
   String get startTraining => 'আপুনি ৱেট ট্ৰেইনিং কৰে নেকি?';
 
   @override
-  String get startTrainingNote => 'বজাৰৰ মোনা ধৰা নহয়। এতিয়ালৈকে।';
+  String get startTrainingNote =>
+      'বজাৰৰ মোনা কঢ়িওৱাটো ইয়াত ধৰা নহয়। এতিয়ালৈকে।';
 
   @override
   String startTrainingDays(int days) {
@@ -4630,7 +4631,7 @@ class AppLocalizationsAs extends AppLocalizations {
   String get startPlan => 'ৱৰ্কআউটৰ পৰিকল্পনা লাগিবনে?';
 
   @override
-  String get startPlanNote => 'কোন দিনা কি কৰিব লাগে, ই কৈ দিয়ে।';
+  String get startPlanNote => 'কোনদিনা কি কৰিব লাগে, ই কৈ দিয়ে।';
 
   @override
   String get startPlanFits => 'আপোনাৰ দিনৰ লগত মিলে';
@@ -4660,7 +4661,7 @@ class AppLocalizationsAs extends AppLocalizations {
   String get startApp => 'নিজৰ মতে সজাওক';
 
   @override
-  String get startAppNote => 'তিনিটা চুইচ, প্ৰতিটো বিন্দুৰ এটা।';
+  String get startAppNote => 'তিনিটা চুইচ, প্ৰতিটোতে এটাকৈ বিন্দু।';
 
   @override
   String get startLock => 'বেকআপ ফাইলত তলা মাৰক';
@@ -4670,14 +4671,14 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'এটা বাক্য বা ফটোৰ পৰা আহাৰ লিখা হৈ যায়। তাৰ বাবে কোনো AI সেৱাৰ চাবি লাগে। আপুনি যি পঠিয়ায়, সি কেৱল সেইখিনিহে পায়।';
+      'এটা বাক্য বা ফটোৰ পৰা আহাৰ লিখা হৈ যায়। তাৰ বাবে কোনো AI সেৱাৰ API চাবি লাগে। আপুনি যি পঠিয়ায়, সেৱাটোৱে কেৱল সেইখিনি পায়।';
 
   @override
   String get startAiConnect => 'সংযোগ কৰক';
 
   @override
   String startAiConnected(String name) {
-    return '$name সংযোগ হ’ল।';
+    return '$name সংযুক্ত হ’ল।';
   }
 
   @override
@@ -4695,5 +4696,5 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'আপোনাৰ উত্তৰবোৰ ভৰোৱা থাকিব আৰু আপোনাৰ আহাৰ একেদৰেই থাকিব।';
+      'আপোনাৰ উত্তৰবোৰ ভৰোৱা থাকিব আৰু ডায়েৰীৰ আহাৰ একেদৰেই থাকিব।';
 }

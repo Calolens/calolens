@@ -4558,7 +4558,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'कुछ चीज़ें टैप करें। चाय भी गिनी जाएगी। माफ़ कीजिए।';
+      'कुछ चीज़ों पर टैप करें। चाय भी गिनी जाएगी। माफ़ कीजिए।';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4582,7 +4582,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get startKitchenNote =>
-      'इससे आपका खाना पहचानने में मदद मिलती है। बाक़ी सब भी ज़रूर खाएँ।';
+      'इससे आपका खाना पहचानने में मदद मिलती है। बाक़ी सब भी शौक़ से खाएँ।';
 
   @override
   String get startBothKitchens => 'दोनों';
@@ -4614,7 +4614,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'मोटा अंदाज़ा काफ़ी है। इससे सही प्रोटीन तय करने में मदद मिलती है।';
+      'एक अंदाज़ा ही काफ़ी है। इससे सही प्रोटीन तय करने में मदद मिलती है।';
 
   @override
   String get startFatEstimate => 'अंदाज़ा लगा दें';
@@ -4629,7 +4629,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get startTraining => 'क्या आप वेट ट्रेनिंग करते हैं?';
 
   @override
-  String get startTrainingNote => 'सब्ज़ी के थैले नहीं गिने जाते। अभी तक।';
+  String get startTrainingNote => 'सब्ज़ी के थैले नहीं गिने जाते। फ़िलहाल।';
 
   @override
   String startTrainingDays(int days) {
@@ -4637,7 +4637,7 @@ class AppLocalizationsHi extends AppLocalizations {
       days,
       locale: localeName,
       other: 'हफ़्ते में $days दिन',
-      zero: 'अभी नहीं',
+      zero: 'फ़िलहाल नहीं',
     );
     return '$_temp0';
   }
@@ -4661,13 +4661,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get startAim => 'आप क्या चाहते हैं?';
 
   @override
-  String get startOwnNumber => 'मेरी अपनी संख्या है';
+  String get startOwnNumber => 'मुझे अपनी कैलोरी पता है';
 
   @override
   String get startCalculate => 'मेरे लिए हिसाब करें';
 
   @override
-  String get startOwnNote => 'आम दिन में आप जितनी कैलोरी खाना चाहते हैं।';
+  String get startOwnNote => 'आप आम दिन में कितनी कैलोरी खाना चाहते हैं?';
 
   @override
   String get startGoal => 'आपका दिन एक संख्या में';
@@ -4710,5 +4710,5 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'आपके जवाब भरे हुए मिलेंगे और आपका खाना बना रहेगा।';
+      'आपके जवाब भरे हुए मिलेंगे और दर्ज किया हुआ खाना सुरक्षित रहेगा।';
 }

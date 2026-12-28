@@ -4557,7 +4557,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'किश चीजां टैप करो। चाह् बी गिनी जंदी ऐ। माफ करेओ।';
+      'किश चीजें पर टैप करो। चाह् बी गिनी जंदी ऐ। माफ करेओ।';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4577,7 +4577,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get startAteSaved => 'एह् तुंदी डायरी च ऐ।';
 
   @override
-  String get startKitchen => 'कुस रसोई च घर बझोंदा ऐ?';
+  String get startKitchen => 'कुस रसोई च घर जनेहा बझोंदा ऐ?';
 
   @override
   String get startKitchenNote =>
@@ -4613,7 +4613,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'मोटा अंदाजा काफी ऐ। एह्दे कन्नै सेही प्रोटीन तै करने च मदद मिलदी ऐ।';
+      'इक अंदाजा गै काफी ऐ। एह्दे कन्नै स्हेई प्रोटीन तै करने च मदद मिलदी ऐ।';
 
   @override
   String get startFatEstimate => 'अंदाजा लाई देओ';
@@ -4628,7 +4628,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get startTraining => 'क्या तुस वेट ट्रेनिंग करदे ओ?';
 
   @override
-  String get startTrainingNote => 'सब्जी दे थैले नेईं गिने जंदे। अजें तगर।';
+  String get startTrainingNote => 'सब्जी दे थैले नेईं गिने जंदे। फिलहाल।';
 
   @override
   String startTrainingDays(int days) {
@@ -4660,13 +4660,13 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get startAim => 'तुस केह् चांह्दे ओ?';
 
   @override
-  String get startOwnNumber => 'मेरा अपना नंबर ऐ';
+  String get startOwnNumber => 'मिगी अपनी कैलोरी पता ऐ';
 
   @override
   String get startCalculate => 'मेरे आस्तै स्हाब करो';
 
   @override
-  String get startOwnNote => 'आम दिन तुस जिन्नी कैलोरी खाना चांह्दे ओ।';
+  String get startOwnNote => 'तुस आम दिन च किन्नी कैलोरी खानी चांह्दे ओ?';
 
   @override
   String get startGoal => 'तुंदा दिन इक नंबर च';
@@ -4685,7 +4685,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'इक वाक्य जां फोटो थमां खाना लिखेआ जंदा ऐ। एह्दे आस्तै कुसै AI सेवा दी चाबी चाहिदी ऐ। उसगी सिर्फ ओह् गै मिलदा ऐ जेह्ड़ा तुस भेजदे ओ।';
+      'इक वाक्य जां फोटो थमां खाना लिखेआ जंदा ऐ। एह्दे आस्तै कुसै AI सेवा दी कुंजी चाहिदी ऐ। उसगी सिर्फ ओह् गै मिलदा ऐ जेह्ड़ा तुस भेजदे ओ।';
 
   @override
   String get startAiConnect => 'जोड़ो';
@@ -4699,7 +4699,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get startReady => 'सब त्यार।';
 
   @override
-  String get startReadyNote => 'बिंदियां हून थोड़ा सौंगन। तुस शुरू करो।';
+  String get startReadyNote => 'बिंदियां हून थोड़ा सौङन। तुस शुरू करो।';
 
   @override
   String get startNoGoal => 'अजें कोई टीचा नेईं ऐ। एह् सैटिंग च मिलग।';
@@ -4709,5 +4709,5 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'तुंदे जवाब भरोचे दे मिलङन ते तुंदा खाना बनेआ रौह्ग।';
+      'तुंदे जवाब भरोचे दे मिलङन ते लिखे दा खाना सांभेआ रौह्ग।';
 }

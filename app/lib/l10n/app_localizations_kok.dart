@@ -4561,7 +4561,7 @@ class AppLocalizationsKok extends AppLocalizations {
   String get startAteSaved => 'हें तुमचे डायरींत आसा.';
 
   @override
-  String get startKitchen => 'खंयची रांदचीकूड घरा भशेन दिसता?';
+  String get startKitchen => 'खंयचें जेवण घरच्या भशेन दिसता?';
 
   @override
   String get startKitchenNote =>
@@ -4597,16 +4597,16 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'अदमासान आंकडो पुरो. योग्य प्रोटीन थारावपाक ताचो आदार जाता.';
+      'अदमासाचो आंकडो पुरो. योग्य प्रोटीन थारावपाक ताचो आदार जाता.';
 
   @override
-  String get startFatEstimate => 'अदमास काडात';
+  String get startFatEstimate => 'अदमास काडून दियात';
 
   @override
   String get startFatChoose => 'निवडात वा मेजात';
 
   @override
-  String get startMove => 'तुमी कितले चलता-भोंवतात?';
+  String get startMove => 'तुमची हालचाल कितली आसता?';
 
   @override
   String get startTraining => 'तुमी वेट ट्रेनिंग करतात?';
@@ -4669,7 +4669,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'एका वाक्या वा फोटो वयल्यान जेवण बरोवन जाता. ताका एका AI सेवेची चावी जाय. तुमी धाडटात तितलेंच ताका मेळटा.';
+      'एका वाक्या वयल्यान वा फोटो वयल्यान जेवणाची नोंद जाता. ते खातीर AI सेवेची चावी जाय. तुमी धाडटात तितलेंच तिका मेळटा.';
 
   @override
   String get startAiConnect => 'जोडात';
@@ -4684,7 +4684,7 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get startReadyNote =>
-      'थिपके आतां मातशे न्हिदतले. तुमी सुरू करूं येता.';
+      'थिपके आतां मातशे न्हिदतले. तुमी सुरू करूं शकतात.';
 
   @override
   String get startNoGoal => 'अजून ध्येय ना. तें सेटिंग्सांत मेळटलें.';

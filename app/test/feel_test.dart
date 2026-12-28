@@ -52,6 +52,11 @@ void main() {
     'cheer': Feel.cheer,
     'open': Feel.open,
     for (var i = 0; i < 3; i++) 'land $i': () => Feel.land(i),
+    'soft plop': () => Feel.plop(0.1),
+    'deep plop': () => Feel.plop(1),
+    'first food': () => Feel.pile(0),
+    'fourth food': () => Feel.pile(3),
+    'arrive': Feel.arrive,
   };
 
   testWidgets('each kind of action feels different', (t) async {
@@ -69,6 +74,26 @@ void main() {
       expect(note[1], allOf(greaterThan(0), lessThanOrEqualTo(1)));
       expect(note[2], greaterThanOrEqualTo(0));
     }
+  });
+
+  testWidgets('a fast pull at a ruler does not buzz', (t) async {
+    listen(t);
+    Future<void> pause() => t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await pause();
+    for (var i = 0; i < 20; i++) {
+      Feel.notch(i / 20);
+    }
+    await t.pump();
+    expect(played, hasLength(1));
+    // Higher on the ruler is a higher and stronger note.
+    await pause();
+    Feel.notch(1);
+    await t.pump();
+    expect(played.last, [
+      ['tick', 0.6, 0],
+    ]);
   });
 
   testWidgets('a value outside of the chart is still a note', (t) async {

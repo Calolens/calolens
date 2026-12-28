@@ -4587,7 +4587,7 @@ class AppLocalizationsMl extends AppLocalizations {
       'നിങ്ങളുടെ ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്. സെറ്റിങ്സിൽ നിന്ന് എപ്പോൾ വേണമെങ്കിലും തുടരാം.';
 
   @override
-  String get typeNumber => 'ടൈപ്പ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക';
+  String get typeNumber => 'ടൈപ്പ് ചെയ്യാൻ ടാപ്പ് ചെയ്യൂ';
 
   @override
   String get startHello => 'നമസ്കാരം.';
@@ -4604,7 +4604,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'കുറച്ച് വിഭവങ്ങൾ ടാപ്പ് ചെയ്യുക. ചായയും കണക്കിൽ വരും. ക്ഷമിക്കണം.';
+      'കുറച്ച് വിഭവങ്ങളിൽ ടാപ്പ് ചെയ്യൂ. ചായയും കണക്കിൽ വരും. ക്ഷമിക്കണം.';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4624,11 +4624,11 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startAteSaved => 'ഇത് നിങ്ങളുടെ ഡയറിയിലുണ്ട്.';
 
   @override
-  String get startKitchen => 'ഏത് അടുക്കളയാണ് വീട് പോലെ തോന്നുന്നത്?';
+  String get startKitchen => 'ഏത് രുചിയാണ് വീടിനെ ഓർമ്മിപ്പിക്കുന്നത്?';
 
   @override
   String get startKitchenNote =>
-      'നിങ്ങളുടെ ഭക്ഷണം തിരിച്ചറിയാൻ ഇത് സഹായിക്കും. ബാക്കി എല്ലാം കഴിച്ചോളൂ.';
+      'നിങ്ങളുടെ ഭക്ഷണം തിരിച്ചറിയാൻ ഇത് സഹായിക്കും. മറ്റു ഭക്ഷണങ്ങളും കഴിക്കാം.';
 
   @override
   String get startBothKitchens => 'രണ്ടും';
@@ -4656,11 +4656,11 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startWeightNote => 'തുടങ്ങാൻ ഒരു സംഖ്യ, അത്രമാത്രം.';
 
   @override
-  String get startFat => 'ശരീരത്തിലെ കൊഴുപ്പോ?';
+  String get startFat => 'ശരീരത്തിലെ കൊഴുപ്പ് എത്രയാണ്?';
 
   @override
   String get startFatNote =>
-      'ഏകദേശ സംഖ്യ മതി. ശരിയായ പ്രോട്ടീൻ കണ്ടെത്താൻ ഇത് സഹായിക്കും.';
+      'ഏകദേശ സംഖ്യ മതി. ശരിയായ പ്രോട്ടീൻ അളവ് കണ്ടെത്താൻ ഇത് സഹായിക്കും.';
 
   @override
   String get startFatEstimate => 'ഏകദേശം കണക്കാക്കുക';
@@ -4669,13 +4669,13 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startFatChoose => 'തിരഞ്ഞെടുക്കുക / അളക്കുക';
 
   @override
-  String get startMove => 'നിങ്ങൾ എത്രത്തോളം ചലിക്കാറുണ്ട്?';
+  String get startMove => 'നിങ്ങൾ എത്രത്തോളം ആക്റ്റീവാണ്?';
 
   @override
   String get startTraining => 'വെയ്റ്റ് ട്രെയിനിങ് ചെയ്യാറുണ്ടോ?';
 
   @override
-  String get startTrainingNote => 'പച്ചക്കറി സഞ്ചി കണക്കിലില്ല. ഇതുവരെ.';
+  String get startTrainingNote => 'പച്ചക്കറി സഞ്ചി കണക്കിൽ വരില്ല. തൽക്കാലം.';
 
   @override
   String startTrainingDays(int days) {
@@ -4707,7 +4707,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startAim => 'നിങ്ങൾക്ക് എന്താണ് വേണ്ടത്?';
 
   @override
-  String get startOwnNumber => 'എനിക്ക് സ്വന്തം സംഖ്യയുണ്ട്';
+  String get startOwnNumber => 'എന്റെ സംഖ്യ എനിക്കറിയാം';
 
   @override
   String get startCalculate => 'എനിക്കായി കണക്കാക്കുക';
@@ -4719,7 +4719,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startGoal => 'നിങ്ങളുടെ ദിവസം ഒറ്റ സംഖ്യയിൽ';
 
   @override
-  String get startApp => 'നിങ്ങളുടേതാക്കുക';
+  String get startApp => 'നിങ്ങളുടേതാക്കൂ';
 
   @override
   String get startAppNote => 'മൂന്ന് സ്വിച്ചുകൾ, ഓരോ പൊട്ടിനും ഒന്ന്.';
@@ -4728,7 +4728,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startLock => 'ബാക്കപ്പ് ഫയലുകൾ ലോക്ക് ചെയ്യുക';
 
   @override
-  String get startAi => 'പറയുക, അല്ലെങ്കിൽ ഫോട്ടോ എടുക്കുക';
+  String get startAi => 'പറയൂ, അല്ലെങ്കിൽ ഫോട്ടോ എടുക്കൂ';
 
   @override
   String get startAiNote =>
@@ -4753,9 +4753,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startNoGoal => 'ഇതുവരെ ലക്ഷ്യമില്ല. അത് സെറ്റിങ്സിൽ കാണാം.';
 
   @override
-  String get startAgain => 'തുടക്കം വീണ്ടും കളിക്കുക';
+  String get startAgain => 'തുടക്കം വീണ്ടും കാണുക';
 
   @override
   String get startAgainNote =>
-      'നിങ്ങളുടെ ഉത്തരങ്ങൾ അവിടെയുണ്ടാകും, ഭക്ഷണങ്ങൾ മാറില്ല.';
+      'നിങ്ങളുടെ ഉത്തരങ്ങൾ പൂരിപ്പിച്ചിട്ടുണ്ടാകും, രേഖപ്പെടുത്തിയ ഭക്ഷണം അതേപടി ഉണ്ടാകും.';
 }

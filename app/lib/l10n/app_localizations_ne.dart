@@ -4568,11 +4568,11 @@ class AppLocalizationsNe extends AppLocalizations {
   String get startAteSaved => 'यो तपाईंको डायरीमा छ।';
 
   @override
-  String get startKitchen => 'कुन भान्सा घरजस्तो लाग्छ?';
+  String get startKitchen => 'कुन खानामा घरको स्वाद आउँछ?';
 
   @override
   String get startKitchenNote =>
-      'यसले तपाईंको खाना चिन्न मद्दत गर्छ। बाँकी सबै पनि खानुहोस्।';
+      'यसले तपाईंको खाना चिन्न मद्दत गर्छ। अरू खाना पनि ढुक्कले खानुहोस्।';
 
   @override
   String get startBothKitchens => 'दुवै';
@@ -4604,7 +4604,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'मोटामोटी संख्या भए पुग्छ। यसले सही प्रोटिन तय गर्न मद्दत गर्छ।';
+      'मोटामोटी संख्या भए पुग्छ। कति प्रोटिन चाहिन्छ भन्ने थाहा पाउन यसले मद्दत गर्छ।';
 
   @override
   String get startFatEstimate => 'अनुमान गरिदिनुहोस्';
@@ -4619,7 +4619,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get startTraining => 'के तपाईं वेट ट्रेनिङ गर्नुहुन्छ?';
 
   @override
-  String get startTrainingNote => 'तरकारीका झोला गनिँदैनन्। अहिलेसम्म।';
+  String get startTrainingNote => 'तरकारीको झोला बोकेको गनिँदैन। अहिलेलाई।';
 
   @override
   String startTrainingDays(int days) {
@@ -4642,7 +4642,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get startPlanFits => 'तपाईंका दिनसँग मिल्छ';
 
   @override
-  String get startPlanTake => 'यो प्लान पछ्याउनुहोस्';
+  String get startPlanTake => 'यो प्लानअनुसार चल्नुहोस्';
 
   @override
   String get startNoPlan => 'प्लान चाहिँदैन';
@@ -4663,7 +4663,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get startGoal => 'एउटा संख्यामा तपाईंको दिन';
 
   @override
-  String get startApp => 'आफ्नो बनाउनुहोस्';
+  String get startApp => 'आफूअनुसार मिलाउनुहोस्';
 
   @override
   String get startAppNote => 'तीनवटा स्विच, हरेक थोप्लाको एउटा।';
@@ -4676,7 +4676,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'एउटा वाक्य वा फोटोबाट खाना लेखिन्छ। त्यसका लागि कुनै AI सेवाको की चाहिन्छ। तपाईंले पठाएको कुरा मात्र त्यहाँ पुग्छ।';
+      'एउटा वाक्य वा फोटोबाट खाना लेखिन्छ। त्यसका लागि कुनै AI सेवाको API कुञ्जी चाहिन्छ। तपाईंले पठाएको कुरा मात्र त्यहाँ पुग्छ।';
 
   @override
   String get startAiConnect => 'जोड्नुहोस्';
@@ -4701,5 +4701,5 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'तपाईंका उत्तर भरिएका हुनेछन् र तपाईंको खाना जस्ताको तस्तै रहनेछ।';
+      'तपाईंका उत्तर भरिएका हुनेछन् र डायरीको खाना जस्ताको तस्तै रहनेछ।';
 }

@@ -4547,7 +4547,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get startNotNow => 'ఇప్పుడు వద్దు';
 
   @override
-  String get startLater => 'తరువాత చూద్దాం';
+  String get startLater => 'తర్వాత చూద్దాం';
 
   @override
   String startPageOf(int n, int all) {
@@ -4596,11 +4596,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get startAteSaved => 'ఇది మీ డైరీలో ఉంది.';
 
   @override
-  String get startKitchen => 'ఏ వంటిల్లు ఇంటిలా అనిపిస్తుంది?';
+  String get startKitchen => 'ఏ వంటలు ఇంటి వంటలా అనిపిస్తాయి?';
 
   @override
   String get startKitchenNote =>
-      'మీ భోజనాన్ని గుర్తించడానికి ఇది సహాయపడుతుంది. మిగతావీ తినండి.';
+      'మీ భోజనాన్ని గుర్తించడానికి ఇది సహాయపడుతుంది. వేరే వంటలు కూడా తినవచ్చు.';
 
   @override
   String get startBothKitchens => 'రెండూ';
@@ -4632,16 +4632,16 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'సుమారు సంఖ్య చాలు. సరైన ప్రోటీన్ తెలుసుకోవడానికి ఇది సహాయపడుతుంది.';
+      'సుమారు సంఖ్య చాలు. సరైన ప్రోటీన్ పరిమాణం తెలుసుకోవడానికి ఇది సహాయపడుతుంది.';
 
   @override
-  String get startFatEstimate => 'మీరే అంచనా వేయండి';
+  String get startFatEstimate => 'నా కోసం అంచనా వేయండి';
 
   @override
   String get startFatChoose => 'ఎంచుకోండి / కొలవండి';
 
   @override
-  String get startMove => 'మీరు ఎంత కదులుతారు?';
+  String get startMove => 'మీరు ఎంత చురుకుగా ఉంటారు?';
 
   @override
   String get startTraining => 'మీరు వెయిట్ ట్రైనింగ్ చేస్తారా?';
@@ -4655,6 +4655,7 @@ class AppLocalizationsTe extends AppLocalizations {
       days,
       locale: localeName,
       other: 'వారానికి $days రోజులు',
+      one: 'వారానికి 1 రోజు',
       zero: 'ప్రస్తుతం లేదు',
     );
     return '$_temp0';
@@ -4679,7 +4680,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get startAim => 'మీకు ఏమి కావాలి?';
 
   @override
-  String get startOwnNumber => 'నా దగ్గర నా సంఖ్య ఉంది';
+  String get startOwnNumber => 'నా సంఖ్య నాకు తెలుసు';
 
   @override
   String get startCalculate => 'నా కోసం లెక్కించండి';
@@ -4725,7 +4726,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get startNoGoal => 'ఇంకా లక్ష్యం లేదు. అది సెట్టింగ్‌లలో ఉంటుంది.';
 
   @override
-  String get startAgain => 'మొదటి నుంచి మళ్లీ చూడండి';
+  String get startAgain => 'పరిచయాన్ని మళ్లీ చూడండి';
 
   @override
   String get startAgainNote =>

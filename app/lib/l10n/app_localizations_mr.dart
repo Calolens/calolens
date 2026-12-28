@@ -4577,7 +4577,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get startAteSaved => 'हे तुमच्या डायरीत आहे.';
 
   @override
-  String get startKitchen => 'कोणते स्वयंपाकघर घरासारखे वाटते?';
+  String get startKitchen => 'कोणते जेवण घरच्यासारखे वाटते?';
 
   @override
   String get startKitchenNote =>
@@ -4616,7 +4616,7 @@ class AppLocalizationsMr extends AppLocalizations {
       'अंदाजे आकडा पुरेसा आहे. योग्य प्रोटीन ठरवायला याची मदत होते.';
 
   @override
-  String get startFatEstimate => 'अंदाज लावा';
+  String get startFatEstimate => 'अंदाज काढून द्या';
 
   @override
   String get startFatChoose => 'निवडा किंवा मोजा';
@@ -4628,7 +4628,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get startTraining => 'तुम्ही वेट ट्रेनिंग करता का?';
 
   @override
-  String get startTrainingNote => 'भाजीच्या पिशव्या मोजत नाही. अजून तरी.';
+  String get startTrainingNote =>
+      'भाजीच्या पिशव्या मोजल्या जात नाहीत. अजून तरी.';
 
   @override
   String startTrainingDays(int days) {
@@ -4648,7 +4649,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get startPlanNote => 'कोणत्या दिवशी काय करायचे ते हा सांगतो.';
 
   @override
-  String get startPlanFits => 'तुमच्या दिवसांना जुळतो';
+  String get startPlanFits => 'तुमच्या दिवसांशी जुळतो';
 
   @override
   String get startPlanTake => 'हा प्लॅन सुरू करा';
@@ -4699,7 +4700,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get startReady => 'सगळे तयार.';
 
   @override
-  String get startReadyNote => 'ठिपके आता थोडे झोपतील. तुम्ही सुरू करा.';
+  String get startReadyNote => 'ठिपके आता थोडी डुलकी काढतील. तुम्ही सुरू करा.';
 
   @override
   String get startNoGoal => 'अजून ध्येय नाही. ते सेटिंग्जमध्ये आहे.';

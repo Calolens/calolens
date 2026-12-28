@@ -4572,11 +4572,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startAteSaved => 'এটি আপনার ডায়েরিতে আছে।';
 
   @override
-  String get startKitchen => 'কোন রান্নাঘর বাড়ির মতো লাগে?';
+  String get startKitchen => 'কোন রান্নায় বাড়ির স্বাদ পান?';
 
   @override
   String get startKitchenNote =>
-      'এতে আপনার খাবার চিনতে সুবিধা হয়। বাকি সবও খান।';
+      'এতে আপনার খাবার চিনতে সুবিধা হয়। অন্য খাবারও নিশ্চিন্তে খান।';
 
   @override
   String get startBothKitchens => 'দুটোই';
@@ -4601,14 +4601,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startWeight => 'আপনার ওজন কত?';
 
   @override
-  String get startWeightNote => 'শুরু করার একটি সংখ্যা, আর কিছু নয়।';
+  String get startWeightNote => 'শুরু করার জন্য একটি সংখ্যা, আর কিছু নয়।';
 
   @override
   String get startFat => 'আর শরীরের ফ্যাট?';
 
   @override
   String get startFatNote =>
-      'মোটামুটি একটি সংখ্যাই যথেষ্ট। এতে সঠিক প্রোটিন ঠিক করতে সুবিধা হয়।';
+      'মোটামুটি একটি সংখ্যাই যথেষ্ট। এতে কতটা প্রোটিন দরকার, তা বোঝা সহজ হয়।';
 
   @override
   String get startFatEstimate => 'আন্দাজ করে দিন';
@@ -4623,7 +4623,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startTraining => 'আপনি কি ওয়েট ট্রেনিং করেন?';
 
   @override
-  String get startTrainingNote => 'বাজারের থলে ধরা হয় না। আপাতত।';
+  String get startTrainingNote => 'বাজারের থলে বওয়া এতে ধরা হয় না। আপাতত।';
 
   @override
   String startTrainingDays(int days) {
@@ -4670,7 +4670,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startApp => 'নিজের মতো করে নিন';
 
   @override
-  String get startAppNote => 'তিনটি সুইচ, প্রতি বিন্দুর একটি।';
+  String get startAppNote => 'তিনটি সুইচ, প্রতিটিতে একটি করে বিন্দু।';
 
   @override
   String get startLock => 'ব্যাকআপ ফাইলে তালা দিন';
@@ -4680,7 +4680,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'একটি বাক্য বা ছবি থেকে খাবার লেখা হয়ে যায়। এর জন্য কোনো AI পরিষেবার কী লাগে। আপনি যা পাঠান, শুধু সেটুকুই সেখানে যায়।';
+      'একটি বাক্য বা ছবি থেকে খাবার লেখা হয়ে যায়। এর জন্য কোনো AI পরিষেবার API কী লাগে। আপনি যা পাঠান, শুধু সেটুকুই সেখানে যায়।';
 
   @override
   String get startAiConnect => 'যুক্ত করুন';
@@ -4704,5 +4704,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startAgain => 'শুরুটা আবার চালান';
 
   @override
-  String get startAgainNote => 'আপনার উত্তরগুলো ভরা থাকবে, আপনার খাবারও থাকবে।';
+  String get startAgainNote =>
+      'আপনার উত্তরগুলো ভরা থাকবে, ডায়েরির খাবারও থেকে যাবে।';
 }

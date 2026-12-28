@@ -4593,11 +4593,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get startAteSaved => 'ಇದು ನಿಮ್ಮ ಡೈರಿಯಲ್ಲಿದೆ.';
 
   @override
-  String get startKitchen => 'ಯಾವ ಅಡುಗೆಮನೆ ಮನೆಯಂತೆ ಅನಿಸುತ್ತದೆ?';
+  String get startKitchen => 'ಯಾವ ಅಡುಗೆ ಮನೆಯೂಟದಂತೆ ಅನಿಸುತ್ತದೆ?';
 
   @override
   String get startKitchenNote =>
-      'ನಿಮ್ಮ ಊಟವನ್ನು ಗುರುತಿಸಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಉಳಿದದ್ದನ್ನೂ ತಿನ್ನಿ.';
+      'ನಿಮ್ಮ ಊಟವನ್ನು ಗುರುತಿಸಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಬೇರೆ ಅಡುಗೆಗಳನ್ನೂ ತಿನ್ನಬಹುದು.';
 
   @override
   String get startBothKitchens => 'ಎರಡೂ';
@@ -4629,10 +4629,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'ಅಂದಾಜು ಸಂಖ್ಯೆ ಸಾಕು. ಸರಿಯಾದ ಪ್ರೋಟೀನ್ ತಿಳಿಯಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ.';
+      'ಅಂದಾಜು ಸಂಖ್ಯೆ ಸಾಕು. ಸರಿಯಾದ ಪ್ರೋಟೀನ್ ಪ್ರಮಾಣ ತಿಳಿಯಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ.';
 
   @override
-  String get startFatEstimate => 'ನೀವೇ ಅಂದಾಜಿಸಿ';
+  String get startFatEstimate => 'ನನಗಾಗಿ ಅಂದಾಜಿಸಿ';
 
   @override
   String get startFatChoose => 'ಆರಿಸಿ ಅಥವಾ ಅಳೆಯಿರಿ';
@@ -4688,7 +4688,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get startGoal => 'ನಿಮ್ಮ ದಿನ ಒಂದೇ ಸಂಖ್ಯೆಯಲ್ಲಿ';
 
   @override
-  String get startApp => 'ನಿಮಗೆ ಬೇಕಾದಂತೆ ಮಾಡಿ';
+  String get startApp => 'ನಿಮಗೆ ಬೇಕಾದಂತೆ ಬದಲಿಸಿ';
 
   @override
   String get startAppNote => 'ಮೂರು ಸ್ವಿಚ್‌ಗಳು, ಚುಕ್ಕೆಗೊಂದು.';
@@ -4719,7 +4719,8 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಚುಕ್ಕೆಗಳು ಈಗ ಸ್ವಲ್ಪ ನಿದ್ದೆ ಮಾಡಬೇಕು. ನೀವು ಶುರು ಮಾಡಬಹುದು.';
 
   @override
-  String get startNoGoal => 'ಇನ್ನೂ ಗುರಿ ಇಲ್ಲ. ಅದು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿದೆ.';
+  String get startNoGoal =>
+      'ಇನ್ನೂ ಗುರಿ ಇಲ್ಲ. ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಹೊಂದಿಸಬಹುದು.';
 
   @override
   String get startAgain => 'ಆರಂಭವನ್ನು ಮತ್ತೆ ನೋಡಿ';

@@ -4667,7 +4667,7 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'एकटा वाक्य वा फोटो सँ भोजन दर्ज भ जाइत अछि। एहि लेल कोनो AI सेवाक कुंजी चाही। ओकरा मात्र ओतबे भेटैत अछि जे अहाँ पठबैत छी।';
+      'एकटा वाक्य वा फोटो सँ भोजन दर्ज होइत अछि। एहि लेल कोनो AI सेवाक कुंजी चाही। ओहि सेवा केँ मात्र ओएह भेटैत अछि जे अहाँ पठबैत छी।';
 
   @override
   String get startAiConnect => 'जोड़ू';

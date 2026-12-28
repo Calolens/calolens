@@ -4558,7 +4558,7 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get startSkipped =>
-      'भवतः उत्तराणि रक्षितानि। विन्यासेषु कदापि अग्रे गन्तुं शक्यते।';
+      'भवदीयानि उत्तराणि रक्षितानि। विन्यासेषु यदा कदापि अग्रे गन्तुं शक्यते।';
 
   @override
   String get typeNumber => 'लेखितुं स्पृशतु';
@@ -4571,10 +4571,10 @@ class AppLocalizationsSa extends AppLocalizations {
       'वयं त्रयः बिन्दवः, अस्माकं केचन प्रश्नाः सन्ति। प्रत्येकम् उत्तरं पश्चात् परिवर्तयितुं शक्यते।';
 
   @override
-  String get startHaveBackup => 'मम समीपे प्रतिलिपिः अस्ति';
+  String get startHaveBackup => 'मम समीपे सुरक्षाप्रतिः अस्ति';
 
   @override
-  String get startPlate => 'भवतः स्थालिकायां किम् अस्ति?';
+  String get startPlate => 'भवदीयायां स्थालिकायां किम् अस्ति?';
 
   @override
   String get startPlateNote =>
@@ -4595,36 +4595,36 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startPlaying => 'केवलं क्रीडा आसीत्';
 
   @override
-  String get startAteSaved => 'एतत् भवतः दैनन्दिन्याम् अस्ति।';
+  String get startAteSaved => 'एतत् भवदीयायां दैनन्दिन्याम् अस्ति।';
 
   @override
   String get startKitchen => 'का पाकशाला गृहमिव प्रतिभाति?';
 
   @override
   String get startKitchenNote =>
-      'एतेन भवतः भोजनं प्रत्यभिज्ञातुं साहाय्यं भवति। अन्यत् सर्वम् अपि खादतु।';
+      'एतेन भवदीयं भोजनं प्रत्यभिज्ञातुं साहाय्यं भवति। अन्यत् सर्वम् अपि खादतु।';
 
   @override
   String get startBothKitchens => 'उभे';
 
   @override
-  String get startAge => 'भवतः वयः किम्?';
+  String get startAge => 'भवदीयं वयः कियत्?';
 
   @override
   String get startAgeNote => 'पिष्टकं केवलम् अलङ्काराय अस्ति।';
 
   @override
   String get startYoung =>
-      'ऊर्जागणनासाधनं केवलं प्रौढानां कृते अस्ति, अतः तान् प्रश्नान् त्यजामः। अन्यत् सर्वं भवतः कृते अपि अस्ति।';
+      'ऊर्जागणनासाधनं केवलं प्रौढानां कृते अस्ति, अतः तान् प्रश्नान् त्यजामः। अन्यत् सर्वं भवत्कृते अपि अस्ति।';
 
   @override
-  String get startHeight => 'भवतः औन्नत्यं कियत्?';
+  String get startHeight => 'भवदीयम् औन्नत्यं कियत्?';
 
   @override
   String get startHeightNote => 'प्रतिक्षणम् उन्नततरम्।';
 
   @override
-  String get startWeight => 'भवतः शरीरभारः कियान्?';
+  String get startWeight => 'भवदीयः शरीरभारः कियान्?';
 
   @override
   String get startWeightNote => 'आरम्भाय एका सङ्ख्या, एतावदेव।';
@@ -4634,7 +4634,7 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'स्थूला सङ्ख्या पर्याप्ता। एतेन योग्यं प्रोटीनं निर्णेतुं साहाय्यं भवति।';
+      'आनुमानिकी सङ्ख्या पर्याप्ता। एतेन योग्यां प्रोटीनमात्रां निर्णेतुं साहाय्यं भवति।';
 
   @override
   String get startFatEstimate => 'अनुमानं करोतु';
@@ -4643,10 +4643,10 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startFatChoose => 'चिनोतु अथवा मापयतु';
 
   @override
-  String get startMove => 'भवान् कियत् चलति?';
+  String get startMove => 'भवदीयं दैनिकं चलनं कियत्?';
 
   @override
-  String get startTraining => 'किं भवान् भारव्यायामं करोति?';
+  String get startTraining => 'किं भारव्यायामः क्रियते?';
 
   @override
   String get startTrainingNote => 'शाकस्यूताः न गण्यन्ते। अधुना यावत्।';
@@ -4657,6 +4657,8 @@ class AppLocalizationsSa extends AppLocalizations {
       days,
       locale: localeName,
       other: 'सप्ताहे $days दिनानि',
+      two: 'सप्ताहे 2 दिने',
+      one: 'सप्ताहे 1 दिनम्',
       zero: 'सम्प्रति न',
     );
     return '$_temp0';
@@ -4669,7 +4671,7 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startPlanNote => 'कस्मिन् दिने किं करणीयम् इति एषा वदति।';
 
   @override
-  String get startPlanFits => 'भवतः दिनानाम् अनुरूपा';
+  String get startPlanFits => 'भवदीयदिनानुरूपा';
 
   @override
   String get startPlanTake => 'एतां योजनाम् अनुसरतु';
@@ -4678,7 +4680,7 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startNoPlan => 'योजना मास्तु';
 
   @override
-  String get startAim => 'भवान् किम् इच्छति?';
+  String get startAim => 'भवदीया इच्छा का?';
 
   @override
   String get startOwnNumber => 'मम स्वकीया सङ्ख्या अस्ति';
@@ -4687,10 +4689,10 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startCalculate => 'मम कृते गणयतु';
 
   @override
-  String get startOwnNote => 'सामान्यदिने यावतीं ऊर्जां भवान् खादितुम् इच्छति।';
+  String get startOwnNote => 'सामान्यदिने आहारात् यावती ऊर्जा अभीष्टा।';
 
   @override
-  String get startGoal => 'एकस्यां सङ्ख्यायां भवतः दिनम्';
+  String get startGoal => 'एकस्यां सङ्ख्यायां भवदीयं दिनम्';
 
   @override
   String get startApp => 'स्वानुकूलं करोतु';
@@ -4699,14 +4701,14 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startAppNote => 'त्रयः पिञ्जाः, प्रतिबिन्दु एकः।';
 
   @override
-  String get startLock => 'प्रतिलिपिसञ्चिकाः पिदधातु';
+  String get startLock => 'सुरक्षाप्रतिसञ्चिकाः पिदधातु';
 
   @override
   String get startAi => 'वदतु अथवा चित्रं गृह्णातु';
 
   @override
   String get startAiNote =>
-      'वाक्यात् चित्रात् वा भोजनं लिख्यते। तदर्थं कस्याश्चित् AI-सेवायाः कुञ्चिका आवश्यकी। भवान् यत् प्रेषयति तदेव सा प्राप्नोति।';
+      'वाक्यात् चित्रात् वा भोजनं लिख्यते। तदर्थं कस्याश्चित् AI-सेवायाः कुञ्चिका आवश्यकी। यत् प्रेष्यते तदेव सा सेवा प्राप्नोति।';
 
   @override
   String get startAiConnect => 'योजयतु';
@@ -4720,8 +4722,7 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startReady => 'सर्वं सिद्धम्।';
 
   @override
-  String get startReadyNote =>
-      'बिन्दवः अधुना किञ्चित् स्वपन्ति। भवान् आरभताम्।';
+  String get startReadyNote => 'बिन्दवः अधुना किञ्चित् स्वपन्ति। आरभ्यताम्।';
 
   @override
   String get startNoGoal =>
@@ -4732,5 +4733,5 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'भवतः उत्तराणि पूरितानि भविष्यन्ति, भोजनानि च तथैव स्थास्यन्ति।';
+      'भवदीयानि उत्तराणि पूरितानि भविष्यन्ति, भोजनानि च तथैव स्थास्यन्ति।';
 }

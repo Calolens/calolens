@@ -4541,7 +4541,7 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଆପଣଙ୍କ ଉତ୍ତରଗୁଡ଼ିକ ରଖାଯାଇଛି। ସେଟିଂସ୍‌ରୁ ଯେକୌଣସି ସମୟରେ ଆଗକୁ ବଢ଼ିପାରିବେ।';
 
   @override
-  String get typeNumber => 'ଲେଖିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ';
+  String get typeNumber => 'ଲେଖିବାକୁ ଟାପ୍ କରନ୍ତୁ';
 
   @override
   String get startHello => 'ନମସ୍କାର।';
@@ -4558,7 +4558,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'କିଛି ଖାଦ୍ୟ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ। ଚା’ ମଧ୍ୟ ଗଣାଯାଏ। କ୍ଷମା କରିବେ।';
+      'କିଛି ଖାଦ୍ୟ ଉପରେ ଟାପ୍ କରନ୍ତୁ। ଚା’ ମଧ୍ୟ ଗଣାଯାଏ। କ୍ଷମା କରିବେ।';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4578,11 +4578,11 @@ class AppLocalizationsOr extends AppLocalizations {
   String get startAteSaved => 'ଏହା ଆପଣଙ୍କ ଡାଏରୀରେ ଅଛି।';
 
   @override
-  String get startKitchen => 'କେଉଁ ରୋଷେଇଘର ନିଜ ଘର ପରି ଲାଗେ?';
+  String get startKitchen => 'କେଉଁ ରୋଷେଇରେ ଘରର ସ୍ୱାଦ ମିଳେ?';
 
   @override
   String get startKitchenNote =>
-      'ଏହା ଆପଣଙ୍କ ଖାଦ୍ୟ ଚିହ୍ନିବାରେ ସାହାଯ୍ୟ କରେ। ବାକି ସବୁ ବି ଖାଆନ୍ତୁ।';
+      'ଏହା ଆପଣଙ୍କ ଖାଦ୍ୟ ଚିହ୍ନିବାରେ ସାହାଯ୍ୟ କରେ। ଅନ୍ୟ ଖାଦ୍ୟ ବି ନିଶ୍ଚିନ୍ତରେ ଖାଆନ୍ତୁ।';
 
   @override
   String get startBothKitchens => 'ଦୁଇଟିଯାକ';
@@ -4614,7 +4614,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'ଆନୁମାନିକ ସଂଖ୍ୟା ଯଥେଷ୍ଟ। ଏହା ସଠିକ୍ ପ୍ରୋଟିନ୍ ଜାଣିବାରେ ସାହାଯ୍ୟ କରେ।';
+      'ଆନୁମାନିକ ସଂଖ୍ୟା ଯଥେଷ୍ଟ। କେତେ ପ୍ରୋଟିନ୍ ଦରକାର, ତାହା ଜାଣିବାରେ ଏହା ସାହାଯ୍ୟ କରେ।';
 
   @override
   String get startFatEstimate => 'ଅନୁମାନ କରି ଦିଅନ୍ତୁ';
@@ -4629,7 +4629,8 @@ class AppLocalizationsOr extends AppLocalizations {
   String get startTraining => 'ଆପଣ ୱେଟ୍ ଟ୍ରେନିଂ କରନ୍ତି କି?';
 
   @override
-  String get startTrainingNote => 'ବଜାର ବ୍ୟାଗ୍ ଗଣାଯାଏ ନାହିଁ। ଏପର୍ଯ୍ୟନ୍ତ।';
+  String get startTrainingNote =>
+      'ବଜାର ବ୍ୟାଗ୍ ଉଠାଇବା ଏଥିରେ ଗଣାଯାଏ ନାହିଁ। ଏପର୍ଯ୍ୟନ୍ତ।';
 
   @override
   String startTrainingDays(int days) {
@@ -4637,7 +4638,7 @@ class AppLocalizationsOr extends AppLocalizations {
       days,
       locale: localeName,
       other: 'ସପ୍ତାହକୁ $days ଦିନ',
-      zero: 'ବର୍ତ୍ତମାନ ନୁହେଁ',
+      zero: 'ଏବେ କରୁନାହିଁ',
     );
     return '$_temp0';
   }
@@ -4674,7 +4675,7 @@ class AppLocalizationsOr extends AppLocalizations {
   String get startGoal => 'ଗୋଟିଏ ସଂଖ୍ୟାରେ ଆପଣଙ୍କ ଦିନ';
 
   @override
-  String get startApp => 'ନିଜ ପସନ୍ଦର କରନ୍ତୁ';
+  String get startApp => 'ନିଜ ପସନ୍ଦରେ ସଜାନ୍ତୁ';
 
   @override
   String get startAppNote => 'ତିନୋଟି ସ୍ୱିଚ୍, ପ୍ରତି ବିନ୍ଦୁ ପାଇଁ ଗୋଟିଏ।';
@@ -4687,7 +4688,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'ଗୋଟିଏ ବାକ୍ୟ ବା ଫଟୋରୁ ଖାଦ୍ୟ ଲେଖା ହୋଇଯାଏ। ଏଥିପାଇଁ ଏକ AI ସେବାର କୀ ଦରକାର। ଆପଣ ଯାହା ପଠାନ୍ତି, ତାକୁ କେବଳ ସେତିକି ମିଳେ।';
+      'ଗୋଟିଏ ବାକ୍ୟ ବା ଫଟୋରୁ ଖାଦ୍ୟ ଲେଖା ହୋଇଯାଏ। ଏଥିପାଇଁ ଏକ AI ସେବାର API କୀ ଦରକାର। ଆପଣ ଯାହା ପଠାନ୍ତି, ସେହି ସେବାକୁ କେବଳ ସେତିକି ମିଳେ।';
 
   @override
   String get startAiConnect => 'ସଂଯୋଗ କରନ୍ତୁ';
@@ -4709,9 +4710,9 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଲକ୍ଷ୍ୟ ନାହିଁ। ଏହା ସେଟିଂସ୍‌ରେ ମିଳିବ।';
 
   @override
-  String get startAgain => 'ଆରମ୍ଭ ପୁଣି ଚଲାନ୍ତୁ';
+  String get startAgain => 'ଆରମ୍ଭ ଅଂଶ ପୁଣି ଦେଖନ୍ତୁ';
 
   @override
   String get startAgainNote =>
-      'ଆପଣଙ୍କ ଉତ୍ତରଗୁଡ଼ିକ ଭରା ଥିବ ଏବଂ ଆପଣଙ୍କ ଖାଦ୍ୟ ସେମିତି ରହିବ।';
+      'ଆପଣଙ୍କ ଉତ୍ତରଗୁଡ଼ିକ ଭରା ଥିବ ଏବଂ ଡାଏରୀର ଖାଦ୍ୟ ସେମିତି ରହିବ।';
 }

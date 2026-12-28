@@ -4567,14 +4567,14 @@ class AppLocalizationsKs extends AppLocalizations {
       'تُہٕنٛدۍ جَواب چھِ مَحفوٗظ۔ سیٹنگز مَنٛزٕ ہیٚکِو کُنہِ تہِ وِزِ برٛونٛہہ پٔکِتھ۔';
 
   @override
-  String get typeNumber => 'لیٚکھنہٕ خٲطرٕ کٔرِو ٹیپ';
+  String get typeNumber => 'لیٚکھنہٕ خٲطرٕ دَبٲوِو';
 
   @override
-  String get startHello => 'اَسَلامُ عَلَیکُم۔';
+  String get startHello => 'آداب۔';
 
   @override
   String get startHelloNote =>
-      'أسۍ چھِ ترٛےٚ نۄقطہٕ تہٕ سانۍ چھِ کینٛہہ سَوال۔ پرٛؠتھ جَواب ہیٚکہِ پَتہٕ بَدلِتھ۔';
+      'أسۍ چھِ ترٛےٚ نۄقطہٕ تہٕ سانۍ چھِ کینٛہہ سَوال۔ تُہۍ ہیٚکِو پرٛیتھ جَواب پَتہٕ بَدلٲوِتھ۔';
 
   @override
   String get startHaveBackup => 'مےٚ نِش چھُ بیک اَپ';
@@ -4584,7 +4584,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'کینٛژَن چیٖزَن پؠٹھ کٔرِو ٹیپ۔ چاے تہِ چھِ گَنزراوان۔ مٲفی۔';
+      'کینٛژَن چیٖزَن پؠٹھ دَبٲوِو۔ چاے تہِ چھےٚ گَنزرنہٕ یِوان۔ مٲفی۔';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4608,13 +4608,13 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startKitchenNote =>
-      'یَمہِ سۭتۍ چھِ تُہُنٛد کھیٚن پَرزناوَنَس منٛز مَدَد میلان۔ باقی سورُے تہِ کھیٚیِو۔';
+      'یَمہِ سۭتۍ چھےٚ تُہُنٛد کھیٚن پَرزناوَنَس منٛز مَدَد میلان۔ باقی سورُے تہِ کھیٚیِو۔';
 
   @override
   String get startBothKitchens => 'دۄشوَے';
 
   @override
-  String get startAge => 'تُہٕنٛز وٲنٛس کٔژ چھِ؟';
+  String get startAge => 'تُہٕنٛز وٲنٛس کٔژ چھےٚ؟';
 
   @override
   String get startAgeNote => 'کیک چھُ صِرف سَجاوَٹہِ خٲطرٕ۔';
@@ -4627,7 +4627,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get startHeight => 'تُہُنٛد قَد کوٗت چھُ؟';
 
   @override
-  String get startHeightNote => 'پرٛؠتھ لَمحہٕ بیٚیہِ تھوٚد۔';
+  String get startHeightNote => 'پرٛیتھ لَمحہٕ بیٚیہِ تھوٚد۔';
 
   @override
   String get startWeight => 'تُہُنٛد وَزَن کوٗت چھُ؟';
@@ -4640,7 +4640,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'اَنٛدازٕ چھُ کٲفی۔ یَمہِ سۭتۍ چھِ صٔحیح پروٹین طَے کَرنَس منٛز مَدَد میلان۔';
+      'اَنٛدازٕ چھُ کٲفی۔ یَمہِ سۭتۍ چھےٚ صٔحیح پروٹین طَے کَرنَس منٛز مَدَد میلان۔';
 
   @override
   String get startFatEstimate => 'اَنٛدازٕ کٔرِو';
@@ -4679,7 +4679,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get startPlanFits => 'تُہنٛدیَن دۄہَن مُطٲبِق';
 
   @override
-  String get startPlanTake => 'یہِ پلان اَپناوِو';
+  String get startPlanTake => 'یہِ پلان اَپنٲوِو';
 
   @override
   String get startNoPlan => 'کانٛہہ پلان نہٕ';
@@ -4691,7 +4691,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get startOwnNumber => 'مےٚ چھُ پَنُن نَمبَر';
 
   @override
-  String get startCalculate => 'مےٚ خٲطرٕ کٔرِو حِساب';
+  String get startCalculate => 'میٛانہِ خٲطرٕ کٔرِو حِساب';
 
   @override
   String get startOwnNote => 'عام دۄہہٕ یِژٕ کیلوری تُہۍ کھیٚنہِ یَژھان چھِوٕ۔';
@@ -4703,7 +4703,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get startApp => 'پَنُن بَنٲوِو';
 
   @override
-  String get startAppNote => 'ترٛےٚ سوِچ، پرٛؠتھ نۄقطَس اَکھ۔';
+  String get startAppNote => 'ترٛےٚ سوِچ، پرٛیتھ نۄقطَس اَکھ۔';
 
   @override
   String get startLock => 'بیک اَپ فایلہٕ کٔرِو لاک';
@@ -4713,7 +4713,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startAiNote =>
-      'أکِس جُملَس یا فوٹو پؠٹھہٕ چھُ کھیٚن دَرٕج گَژھان۔ اَمہِ خٲطرٕ چھِ کُنہِ AI خٕدمَتٕچ کُنٛز ضروٗری۔ تَتھ چھُ صِرف تی میلان یہِ تُہۍ سوزان چھِوٕ۔';
+      'أکِس جُملَس یا فوٹو پؠٹھہٕ چھُ کھیٚن دَرٕج گَژھان۔ اَمہِ خٲطرٕ چھےٚ کُنہِ AI خٕدمَتٕچ کُنٛز ضروٗری۔ تَتھ چھُ صِرف تی میلان یہِ تُہۍ سوزان چھِوٕ۔';
 
   @override
   String get startAiConnect => 'جوڑِو';
@@ -4727,8 +4727,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get startReady => 'سورُے تَیار۔';
 
   @override
-  String get startReadyNote =>
-      'نۄقطہٕ کَرَن وُنۍ ژیُوٹ آرام۔ تُہۍ کٔرِو شُروٗ۔';
+  String get startReadyNote => 'نۄقطہٕ کَرَن وۄنۍ ہَنا آرام۔ تُہۍ کٔرِو شُروٗ۔';
 
   @override
   String get startNoGoal => 'وُنۍ چھُ نہٕ کانٛہہ ہَدَف۔ یہِ میلہِ سیٹنگز منٛز۔';
@@ -4738,5 +4737,5 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'تُہٕنٛدۍ جَواب آسَن بٔرِتھ تہٕ تُہُنٛد کھیٚن رَوزِ تِتھُے۔';
+      'تُہٕنٛدۍ جَواب آسَن بٔرِتھ تہٕ تُہُنٛد کھیٚن روزِ تِتھُے۔';
 }

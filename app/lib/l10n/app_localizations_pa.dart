@@ -4565,7 +4565,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'ਕੁਝ ਚੀਜ਼ਾਂ ਟੈਪ ਕਰੋ। ਚਾਹ ਵੀ ਗਿਣੀ ਜਾਂਦੀ ਹੈ। ਮਾਫ਼ ਕਰਨਾ।';
+      'ਕੁਝ ਚੀਜ਼ਾਂ ’ਤੇ ਟੈਪ ਕਰੋ। ਚਾਹ ਵੀ ਗਿਣੀ ਜਾਂਦੀ ਹੈ। ਮਾਫ਼ ਕਰਨਾ।';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4621,7 +4621,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'ਮੋਟਾ ਅੰਦਾਜ਼ਾ ਕਾਫ਼ੀ ਹੈ। ਇਸ ਨਾਲ ਸਹੀ ਪ੍ਰੋਟੀਨ ਤੈਅ ਕਰਨ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।';
+      'ਇੱਕ ਅੰਦਾਜ਼ਾ ਹੀ ਕਾਫ਼ੀ ਹੈ। ਇਸ ਨਾਲ ਸਹੀ ਪ੍ਰੋਟੀਨ ਤੈਅ ਕਰਨ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।';
 
   @override
   String get startFatEstimate => 'ਅੰਦਾਜ਼ਾ ਲਾ ਦਿਓ';
@@ -4636,7 +4636,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get startTraining => 'ਕੀ ਤੁਸੀਂ ਵੇਟ ਟ੍ਰੇਨਿੰਗ ਕਰਦੇ ਹੋ?';
 
   @override
-  String get startTrainingNote => 'ਸਬਜ਼ੀ ਦੇ ਥੈਲੇ ਨਹੀਂ ਗਿਣੇ ਜਾਂਦੇ। ਅਜੇ ਤੱਕ।';
+  String get startTrainingNote => 'ਸਬਜ਼ੀ ਦੇ ਥੈਲੇ ਨਹੀਂ ਗਿਣੇ ਜਾਂਦੇ। ਫ਼ਿਲਹਾਲ।';
 
   @override
   String startTrainingDays(int days) {
@@ -4668,13 +4668,14 @@ class AppLocalizationsPa extends AppLocalizations {
   String get startAim => 'ਤੁਸੀਂ ਕੀ ਚਾਹੁੰਦੇ ਹੋ?';
 
   @override
-  String get startOwnNumber => 'ਮੇਰਾ ਆਪਣਾ ਅੰਕੜਾ ਹੈ';
+  String get startOwnNumber => 'ਮੈਨੂੰ ਆਪਣੀਆਂ ਕੈਲੋਰੀਆਂ ਪਤਾ ਹਨ';
 
   @override
   String get startCalculate => 'ਮੇਰੇ ਲਈ ਹਿਸਾਬ ਕਰੋ';
 
   @override
-  String get startOwnNote => 'ਆਮ ਦਿਨ ਤੁਸੀਂ ਜਿੰਨੀਆਂ ਕੈਲੋਰੀਆਂ ਖਾਣਾ ਚਾਹੁੰਦੇ ਹੋ।';
+  String get startOwnNote =>
+      'ਤੁਸੀਂ ਆਮ ਦਿਨ ਵਿੱਚ ਕਿੰਨੀਆਂ ਕੈਲੋਰੀਆਂ ਖਾਣੀਆਂ ਚਾਹੁੰਦੇ ਹੋ?';
 
   @override
   String get startGoal => 'ਤੁਹਾਡਾ ਦਿਨ ਇੱਕ ਅੰਕੜੇ ਵਿੱਚ';
@@ -4717,5 +4718,5 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get startAgainNote =>
-      'ਤੁਹਾਡੇ ਜਵਾਬ ਭਰੇ ਹੋਣਗੇ ਅਤੇ ਤੁਹਾਡਾ ਖਾਣਾ ਬਣਿਆ ਰਹੇਗਾ।';
+      'ਤੁਹਾਡੇ ਜਵਾਬ ਭਰੇ ਹੋਣਗੇ ਅਤੇ ਦਰਜ ਕੀਤਾ ਖਾਣਾ ਸਾਂਭਿਆ ਰਹੇਗਾ।';
 }

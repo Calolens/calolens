@@ -4532,7 +4532,7 @@ class AppLocalizationsGu extends AppLocalizations {
       'તમારા જવાબો સાચવી લીધા છે. સેટિંગ્સમાંથી ગમે ત્યારે આગળ વધી શકો છો.';
 
   @override
-  String get typeNumber => 'લખવા માટે ટૅપ કરો';
+  String get typeNumber => 'લખવા માટે ટેપ કરો';
 
   @override
   String get startHello => 'નમસ્તે.';
@@ -4549,7 +4549,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'થોડી વાનગીઓ પર ટૅપ કરો. ચા પણ ગણાય છે. માફ કરજો.';
+      'થોડી વાનગીઓ પર ટેપ કરો. ચા પણ ગણાય છે. માફ કરજો.';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4569,11 +4569,11 @@ class AppLocalizationsGu extends AppLocalizations {
   String get startAteSaved => 'આ તમારી ડાયરીમાં છે.';
 
   @override
-  String get startKitchen => 'કયું રસોડું ઘર જેવું લાગે છે?';
+  String get startKitchen => 'કયું ભોજન ઘર જેવું લાગે છે?';
 
   @override
   String get startKitchenNote =>
-      'આનાથી તમારું ભોજન ઓળખવામાં મદદ મળે છે. બાકીનું બધું પણ ખાઓ.';
+      'આનાથી તમારું ભોજન ઓળખવામાં મદદ મળે છે. બીજું બધું પણ ખાજો.';
 
   @override
   String get startBothKitchens => 'બંને';
@@ -4614,7 +4614,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get startFatChoose => 'પસંદ કરો કે માપો';
 
   @override
-  String get startMove => 'તમે કેટલું હરોફરો છો?';
+  String get startMove => 'તમે કેટલું હલનચલન કરો છો?';
 
   @override
   String get startTraining => 'શું તમે વેઇટ ટ્રેનિંગ કરો છો?';
@@ -4643,22 +4643,22 @@ class AppLocalizationsGu extends AppLocalizations {
   String get startPlanFits => 'તમારા દિવસોને બંધબેસતો';
 
   @override
-  String get startPlanTake => 'આ પ્લાન અપનાવો';
+  String get startPlanTake => 'આ પ્લાન શરૂ કરો';
 
   @override
-  String get startNoPlan => 'પ્લાન નહીં';
+  String get startNoPlan => 'પ્લાન નથી જોઈતો';
 
   @override
   String get startAim => 'તમને શું જોઈએ છે?';
 
   @override
-  String get startOwnNumber => 'મારી પાસે પોતાનો આંકડો છે';
+  String get startOwnNumber => 'મારો પોતાનો આંકડો છે';
 
   @override
   String get startCalculate => 'મારા માટે ગણતરી કરો';
 
   @override
-  String get startOwnNote => 'સામાન્ય દિવસે તમે જેટલી કૅલરી ખાવા માગો છો.';
+  String get startOwnNote => 'સામાન્ય દિવસે તમે જેટલી કૅલરી ખાવા માગો છો તે.';
 
   @override
   String get startGoal => 'તમારો દિવસ એક આંકડામાં';

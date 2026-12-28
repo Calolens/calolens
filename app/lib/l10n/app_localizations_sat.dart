@@ -4551,14 +4551,14 @@ class AppLocalizationsSat extends AppLocalizations {
       'ᱟᱢᱟᱜ ᱛᱮᱞᱟ ᱠᱚ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ᱾ ᱥᱮᱴᱤᱝ ᱠᱷᱚᱱ ᱡᱟᱸᱦᱟᱸ ᱚᱠᱛᱚ ᱨᱮᱦᱚᱸ ᱞᱟᱦᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
 
   @override
-  String get typeNumber => 'ᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱴᱤᱯᱟᱹᱣ ᱢᱮ';
+  String get typeNumber => 'ᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ';
 
   @override
   String get startHello => 'ᱡᱚᱦᱟᱨ᱾';
 
   @override
   String get startHelloNote =>
-      'ᱟᱞᱮ ᱫᱚ ᱯᱮ ᱴᱩᱰᱟᱹᱜ, ᱟᱞᱮ ᱴᱷᱮᱱ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱠᱩᱠᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱡᱚᱛᱚ ᱛᱮᱞᱟ ᱛᱟᱭᱚᱢ ᱛᱮ ᱵᱚᱫᱚᱞ ᱜᱟᱱᱚᱜᱼᱟ᱾';
+      'ᱟᱞᱮ ᱫᱚ ᱯᱮ ᱴᱩᱰᱟᱹᱜ ᱠᱟᱱᱟ ᱞᱮ, ᱟᱞᱮ ᱴᱷᱮᱱ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱠᱩᱠᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱡᱚᱛᱚ ᱛᱮᱞᱟ ᱛᱟᱭᱚᱢ ᱛᱮ ᱵᱚᱫᱚᱞ ᱜᱟᱱᱚᱜᱼᱟ᱾';
 
   @override
   String get startHaveBackup => 'ᱤᱧ ᱴᱷᱮᱱ ᱵᱮᱠᱟᱯ ᱢᱮᱱᱟᱜᱼᱟ';
@@ -4568,7 +4568,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get startPlateNote =>
-      'ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱡᱚᱢᱟᱜ ᱨᱮ ᱴᱤᱯᱟᱹᱣ ᱢᱮ᱾ ᱪᱟ ᱦᱚᱸ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ ᱤᱠᱟᱹ ᱠᱟᱹᱧ ᱢᱮ᱾';
+      'ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱡᱚᱢᱟᱜ ᱚᱛᱟᱭ ᱢᱮ᱾ ᱪᱟ ᱦᱚᱸ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ ᱤᱠᱟᱹ ᱠᱟᱹᱧ ᱢᱮ᱾';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4579,20 +4579,20 @@ class AppLocalizationsSat extends AppLocalizations {
   String get startPlateOff => 'ᱢᱩᱪᱟᱹᱫ ᱟᱜ ᱚᱪᱚᱜ ᱢᱮ';
 
   @override
-  String get startAte => 'ᱤᱧ ᱥᱟᱹᱨᱤ ᱜᱮ ᱱᱚᱣᱟᱹᱧ ᱡᱚᱢ ᱠᱮᱫᱟ';
+  String get startAte => 'ᱥᱟᱹᱨᱤ ᱜᱮ ᱱᱚᱣᱟ ᱤᱧ ᱡᱚᱢ ᱠᱮᱫᱟ';
 
   @override
-  String get startPlaying => 'ᱮᱱᱮᱡ ᱠᱷᱟᱹᱞᱤ ᱮᱥᱠᱟᱨ ᱛᱟᱦᱮᱸᱫ';
+  String get startPlaying => 'ᱮᱱᱮᱡ ᱜᱮ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ';
 
   @override
   String get startAteSaved => 'ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱰᱟᱭᱨᱤ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾';
 
   @override
-  String get startKitchen => 'ᱚᱠᱟ ᱵᱷᱟᱱᱥᱟ ᱚᱲᱟᱜ ᱞᱮᱠᱟ ᱵᱩᱡᱷᱟᱹᱣᱚᱜᱼᱟ?';
+  String get startKitchen => 'ᱚᱠᱟ ᱡᱚᱢᱟᱜ ᱚᱲᱟᱜ ᱨᱮᱱᱟᱜ ᱞᱮᱠᱟ ᱵᱩᱡᱷᱟᱹᱣᱚᱜᱼᱟ?';
 
   @override
   String get startKitchenNote =>
-      'ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱪᱤᱱᱷᱟᱹᱣ ᱨᱮ ᱜᱚᱲᱚ ᱮᱢᱚᱜᱼᱟ᱾ ᱮᱴᱟᱜ ᱡᱚᱛᱚ ᱦᱚᱸ ᱡᱚᱢ ᱢᱮ᱾';
+      'ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱡᱚᱢᱟᱜ ᱪᱤᱱᱷᱟᱹᱣ ᱨᱮ ᱜᱚᱲᱚ ᱮᱢᱟ᱾ ᱮᱴᱟᱜ ᱡᱚᱛᱚ ᱦᱚᱸ ᱡᱚᱢ ᱢᱮ᱾';
 
   @override
   String get startBothKitchens => 'ᱵᱟᱱᱟᱨ';
@@ -4624,10 +4624,10 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get startFatNote =>
-      'ᱟᱱᱫᱟᱡ ᱮᱞ ᱜᱮ ᱰᱷᱮᱨ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱴᱷᱤᱠ ᱯᱨᱚᱴᱤᱱ ᱴᱷᱟᱹᱣᱠᱟᱹ ᱨᱮ ᱜᱚᱲᱚ ᱮᱢᱚᱜᱼᱟ᱾';
+      'ᱟᱱᱫᱟᱡ ᱮᱞ ᱛᱮ ᱦᱚᱸ ᱦᱩᱭᱩᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱴᱷᱤᱠ ᱯᱨᱚᱴᱤᱱ ᱴᱷᱟᱹᱣᱠᱟᱹ ᱨᱮ ᱜᱚᱲᱚ ᱮᱢᱟ᱾';
 
   @override
-  String get startFatEstimate => 'ᱟᱱᱫᱟᱡ ᱠᱟᱹᱧ ᱢᱮ';
+  String get startFatEstimate => 'ᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱟᱱᱫᱟᱡ ᱢᱮ';
 
   @override
   String get startFatChoose => 'ᱵᱟᱪᱷᱟᱣ ᱥᱮ ᱡᱚᱠᱷᱟ ᱢᱮ';
@@ -4636,7 +4636,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get startMove => 'ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱮᱢ ᱛᱟᱲᱟᱢᱟ?';
 
   @override
-  String get startTraining => 'ᱟᱢ ᱣᱮᱴ ᱴᱨᱮᱱᱤᱝ ᱮᱢ ᱠᱚᱨᱟᱣ ᱮᱫᱟ ᱥᱮ?';
+  String get startTraining => 'ᱟᱢ ᱣᱮᱴ ᱴᱨᱮᱱᱤᱝ ᱮᱢ ᱠᱚᱨᱟᱣ ᱮᱫᱟ ᱥᱮ ᱵᱟᱝ?';
 
   @override
   String get startTrainingNote => 'ᱟᱲᱟᱜ ᱛᱷᱮᱞᱟ ᱠᱚ ᱵᱟᱝ ᱞᱮᱠᱷᱟᱜᱼᱟ᱾ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ᱾';
@@ -4653,7 +4653,7 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get startPlan => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱯᱞᱟᱱ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ ᱥᱮ?';
+  String get startPlan => 'ᱣᱟᱨᱠᱟᱣᱩᱴ ᱯᱞᱟᱱ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ ᱥᱮ ᱵᱟᱝ?';
 
   @override
   String get startPlanNote => 'ᱚᱠᱟ ᱢᱟᱦᱟᱸ ᱪᱮᱫ ᱠᱚᱨᱟᱣ ᱦᱩᱭᱩᱜᱼᱟ, ᱱᱚᱣᱟ ᱞᱟᱹᱭᱟ᱾';
@@ -4678,7 +4678,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get startOwnNote =>
-      'ᱥᱟᱫᱷᱟᱨᱚᱱ ᱢᱟᱦᱟᱸ ᱨᱮ ᱟᱢ ᱡᱚᱛᱚ ᱠᱮᱞᱚᱨᱤ ᱮᱢ ᱡᱚᱢ ᱥᱟᱱᱟ ᱮᱫᱟ᱾';
+      'ᱥᱟᱫᱷᱟᱨᱚᱱ ᱢᱟᱦᱟᱸ ᱨᱮ ᱟᱢ ᱛᱤᱱᱟᱹᱜ ᱠᱮᱞᱚᱨᱤ ᱡᱚᱢ ᱮᱢ ᱠᱷᱚᱡᱚᱜ ᱠᱟᱱᱟ᱾';
 
   @override
   String get startGoal => 'ᱢᱤᱫ ᱮᱞ ᱨᱮ ᱟᱢᱟᱜ ᱢᱟᱦᱟᱸ';
@@ -4687,7 +4687,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get startApp => 'ᱟᱢᱟᱜ ᱞᱮᱠᱟ ᱛᱮᱭᱟᱨ ᱢᱮ';
 
   @override
-  String get startAppNote => 'ᱯᱮ ᱥᱩᱣᱤᱪ, ᱡᱚᱛᱚ ᱴᱩᱰᱟᱹᱜ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ᱾';
+  String get startAppNote => 'ᱯᱮ ᱥᱩᱣᱤᱪ, ᱢᱤᱢᱤᱫ ᱨᱮ ᱢᱤᱫ ᱴᱩᱰᱟᱹᱜ᱾';
 
   @override
   String get startLock => 'ᱵᱮᱠᱟᱯ ᱯᱷᱟᱭᱤᱞ ᱠᱚ ᱠᱩᱞᱩᱯ ᱢᱮ';
@@ -4711,7 +4711,8 @@ class AppLocalizationsSat extends AppLocalizations {
   String get startReady => 'ᱡᱚᱛᱚ ᱛᱮᱭᱟᱨ᱾';
 
   @override
-  String get startReadyNote => 'ᱴᱩᱰᱟᱹᱜ ᱠᱚ ᱱᱤᱛ ᱛᱷᱚᱲᱟ ᱠᱚ ᱡᱟᱹᱯᱤᱫᱟ᱾ ᱟᱢ ᱮᱦᱚᱵ ᱢᱮ᱾';
+  String get startReadyNote =>
+      'ᱴᱩᱰᱟᱹᱜ ᱠᱚ ᱱᱤᱛ ᱛᱷᱚᱲᱟ ᱠᱚ ᱡᱟᱹᱯᱤᱫᱟ᱾ ᱟᱢ ᱮᱦᱚᱵ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾';
 
   @override
   String get startNoGoal =>

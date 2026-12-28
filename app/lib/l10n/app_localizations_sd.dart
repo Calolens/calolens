@@ -4549,17 +4549,17 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get startHelloNote =>
-      'असीं टे टिबिका आहियूं ऐं असां जा कुझु सुवाल आहिनि। हर जवाबु पोइ बदिलाए सघिजे थो।';
+      'असीं टे टिॿिका आहियूं ऐं असां जा कुझु सुवाल आहिनि। हर जवाबु पोइ बदिलाए सघिजे थो।';
 
   @override
-  String get startHaveBackup => 'मूं वटि बैकअपु आहे';
+  String get startHaveBackup => 'मूं वटि बैकअप आहे';
 
   @override
   String get startPlate => 'तव्हां जी थाल्हीअ में छा आहे?';
 
   @override
   String get startPlateNote =>
-      'कुझु शयूं टैप करियो। चांहि बि ॻणी वेंदी आहे। माफ़ कजो।';
+      'कुझु शयुनि ते टैप करियो। चांहि बि ॻणी वेंदी आहे। माफ़ कजो।';
 
   @override
   String startPlateAdd(String food, String kcal) {
@@ -4567,19 +4567,19 @@ class AppLocalizationsSd extends AppLocalizations {
   }
 
   @override
-  String get startPlateOff => 'आख़िरीनि शइ हटायो';
+  String get startPlateOff => 'आख़िरी शइ हटायो';
 
   @override
-  String get startAte => 'मूं सचु पचु ही खाधो';
+  String get startAte => 'मूं सचु पचु हीउ खाधो';
 
   @override
   String get startPlaying => 'बसि रांदि हुई';
 
   @override
-  String get startAteSaved => 'ही तव्हां जी डायरीअ में आहे।';
+  String get startAteSaved => 'हीउ तव्हां जी डायरीअ में आहे।';
 
   @override
-  String get startKitchen => 'कहिड़ो रंधिणो घर जहिड़ो लॻे थो?';
+  String get startKitchen => 'कहिड़ो खाधो घर जहिड़ो लॻे थो?';
 
   @override
   String get startKitchenNote =>
@@ -4618,7 +4618,7 @@ class AppLocalizationsSd extends AppLocalizations {
       'अंदाज़ी अंगु काफ़ी आहे। इन सां सही प्रोटीन तइ करण में मदद मिले थी।';
 
   @override
-  String get startFatEstimate => 'अंदाज़ो लॻायो';
+  String get startFatEstimate => 'अंदाज़ो लॻाए ॾियो';
 
   @override
   String get startFatChoose => 'चूंडियो या मापियो';
@@ -4639,7 +4639,8 @@ class AppLocalizationsSd extends AppLocalizations {
       days,
       locale: localeName,
       other: 'हफ़्ते में $days ॾींहं',
-      zero: 'हाल में न',
+      one: 'हफ़्ते में 1 ॾींहुं',
+      zero: 'फ़िलहाल न',
     );
     return '$_temp0';
   }
@@ -4648,29 +4649,29 @@ class AppLocalizationsSd extends AppLocalizations {
   String get startPlan => 'वर्कआउट प्लान खपे?';
 
   @override
-  String get startPlanNote => 'ही ॿुधाए थो त कहिड़े ॾींहुं छा करिणो आहे।';
+  String get startPlanNote => 'हीउ ॿुधाए थो त कहिड़े ॾींहुं छा करिणो आहे।';
 
   @override
   String get startPlanFits => 'तव्हां जे ॾींहंनि मूजिब';
 
   @override
-  String get startPlanTake => 'ही प्लान अपनायो';
+  String get startPlanTake => 'हिन प्लान ते हलो';
 
   @override
-  String get startNoPlan => 'को बि प्लान न';
+  String get startNoPlan => 'प्लान न खपे';
 
   @override
   String get startAim => 'तव्हां छा था चाहियो?';
 
   @override
-  String get startOwnNumber => 'मुंहिंजो पंहिंजो अंगु आहे';
+  String get startOwnNumber => 'मूं वटि पंहिंजो अंगु आहे';
 
   @override
   String get startCalculate => 'मूं लाइ हिसाबु करियो';
 
   @override
   String get startOwnNote =>
-      'आम ॾींहुं तव्हां जेतिरियूं कैलोरियूं खाइणु चाहियो था।';
+      'उहे कैलोरियूं, जेके तव्हां आम ॾींहुं खाइणु चाहियो था।';
 
   @override
   String get startGoal => 'तव्हां जो ॾींहुं हिक अंग में';
@@ -4679,7 +4680,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get startApp => 'इन खे पंहिंजो बणायो';
 
   @override
-  String get startAppNote => 'टे स्विच, हर टिबिके लाइ हिकु।';
+  String get startAppNote => 'टे स्विच, हर टिॿिके लाइ हिकु।';
 
   @override
   String get startLock => 'बैकअप फ़ाइलूं लॉक करियो';
@@ -4703,7 +4704,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get startReady => 'सभु तयार।';
 
   @override
-  String get startReadyNote => 'टिबिका हाणे थोरो सुम्हंदा। तव्हां शुरू करियो।';
+  String get startReadyNote => 'टिॿिका हाणे थोरो सुम्हंदा। तव्हां शुरू करियो।';
 
   @override
   String get startNoGoal => 'अञा को लक्ष्य नाहे। इहो सेटिंगुनि में मिलंदो।';
