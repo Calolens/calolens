@@ -16,11 +16,8 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/fold.dart';
-import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/swipe_away.dart';
-import '../../widgets/waiting.dart';
 import '../../widgets/whole_words.dart';
 import '../food/portion_sheet.dart';
 import '../log/draft.dart';
@@ -28,9 +25,12 @@ import '../log/log_actions.dart';
 import '../photos/meal_photo.dart';
 import '../pictures/food_sign.dart';
 import '../workout/workout_rows.dart';
+import '../../widgets/waiting.dart';
 import 'calendar.dart';
 import 'day_parts.dart';
 import 'week_strip.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/fold.dart';
 
 /// All that the page shows of one day.
 typedef _Loaded = ({

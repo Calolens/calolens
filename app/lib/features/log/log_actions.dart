@@ -13,15 +13,15 @@ import '../../core/theme.dart';
 import '../../core/units.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
-import '../../widgets/controls.dart';
-import '../../widgets/fold.dart';
 import '../../widgets/signed_line.dart';
+import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
-import '../food/portion_sheet.dart';
-import '../pictures/food_sign.dart';
 import '../workout/workout_rows.dart';
 import 'draft.dart';
+import '../../widgets/fold.dart';
+import '../food/portion_sheet.dart';
+import '../pictures/food_sign.dart';
 
 /// The ways to log a meal. Names are also route names.
 enum LogWay { speak, photo, search, scan }

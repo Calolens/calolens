@@ -1,6 +1,7 @@
+import 'package:ai_core/ai_core.dart';
+
 import 'dart:async';
 
-import 'package:ai_core/ai_core.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_core/food_core.dart';
@@ -15,12 +16,12 @@ import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/grow.dart';
-import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
 import '../photos/meal_photo.dart';
 import 'confetti.dart';
 import 'summary.dart';
+import '../../widgets/pill_label.dart';
+import '../../widgets/grow.dart';
 
 /// Shown after saving: the meal's number, what is left of the day and a short
 /// summary.

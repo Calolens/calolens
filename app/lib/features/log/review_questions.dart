@@ -7,15 +7,14 @@ import 'package:food_core/food_core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/ai_log.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
-import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/units.dart';
-import '../../widgets/grow.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
@@ -23,6 +22,7 @@ import '../food/custom_food_screen.dart';
 import 'analyser.dart';
 import 'draft.dart';
 import 'summary.dart';
+import '../../widgets/grow.dart';
 
 /// The search page for another food in place of [item].
 String searchFor(DraftItem item) => Uri(

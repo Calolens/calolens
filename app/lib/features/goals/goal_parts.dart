@@ -5,10 +5,10 @@ import '../../core/motion.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/units.dart';
-import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/fold.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Whole percent, without a sign.
 String percent(double share) => fmt((share.abs() * 100).roundToDouble());

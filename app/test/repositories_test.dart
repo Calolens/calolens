@@ -1,10 +1,11 @@
+import 'package:ai_core/ai_core.dart';
+
 import 'dart:io';
 
-import 'package:ai_core/ai_core.dart';
+import 'package:calolens/core/engine.dart';
 import 'package:calolens/core/bootstrap.dart';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
-import 'package:calolens/core/engine.dart';
 import 'package:calolens/core/foods.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/core/settings.dart';

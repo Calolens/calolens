@@ -1,5 +1,5 @@
-import 'package:flutter/widgets.dart';
 import 'package:food_core/food_core.dart' show PortionUnit;
+import 'package:flutter/widgets.dart';
 
 /// What can be measured in either system: the metric unit, the US one, and how
 /// many of the first are in one of the second.

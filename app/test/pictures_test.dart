@@ -11,9 +11,9 @@ import 'package:calolens/features/pictures/food_sign.dart';
 import 'package:calolens/features/pictures/picture_pack.dart';
 import 'package:calolens/features/pictures/pictures.dart';
 import 'package:crypto/crypto.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
 import 'app_harness.dart';

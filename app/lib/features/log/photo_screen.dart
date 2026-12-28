@@ -10,10 +10,10 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/signs.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
-import '../../core/signs.dart';
 import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
@@ -21,7 +21,6 @@ import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/finder.dart';
-import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import '../food/portion_sheet.dart';
@@ -32,6 +31,7 @@ import 'ai_failure.dart';
 import 'analyser.dart';
 import 'draft.dart';
 import 'photo_prep.dart';
+import '../../widgets/pill_label.dart';
 
 /// Takes or imports a photo, then names the food with AI or with Quick match.
 class PhotoScreen extends ConsumerStatefulWidget {

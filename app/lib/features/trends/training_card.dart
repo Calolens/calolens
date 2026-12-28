@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:food_core/food_core.dart' show TrainingAge;
 import 'package:material_ui/material_ui.dart';
+import 'package:food_core/food_core.dart' show TrainingAge;
 import 'package:training_core/training_core.dart';
 
 import '../../core/diary.dart';
 import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../core/training.dart';
 import '../../core/units.dart';
+import '../../core/training.dart';
 import '../../widgets/choice_row.dart';
 import '../../widgets/common.dart';
 import '../../widgets/surfaces.dart';

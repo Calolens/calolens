@@ -9,13 +9,13 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../core/training.dart';
+import '../guides/guide.dart';
+import '../guides/guide_link.dart';
 import '../../widgets/choice_card.dart';
 import '../../widgets/common.dart';
 import '../../widgets/controls.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/waiting.dart';
-import '../guides/guide.dart';
-import '../guides/guide_link.dart';
 import 'workout_text.dart';
 
 final _lastWorkoutProvider = FutureProvider.autoDispose<Workout?>((ref) {

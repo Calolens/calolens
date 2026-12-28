@@ -7,8 +7,8 @@ import '../../core/motion.dart';
 import '../../core/phone_settings.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
-import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
+import '../../widgets/pill_label.dart';
 import 'summary.dart';
 
 /// One way out of a problem.

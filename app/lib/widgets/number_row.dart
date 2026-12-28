@@ -7,8 +7,8 @@ import '../core/text.dart';
 import '../core/theme.dart';
 import '../core/units.dart';
 import 'controls.dart';
-import 'signed_line.dart';
 import 'whole_words.dart';
+import 'signed_line.dart';
 
 /// A number that is typed, with the least and the most it can be. All of them
 /// are metric. The field shows them in the units of the user.

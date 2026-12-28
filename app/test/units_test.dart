@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:calolens/core/text.dart';
 import 'package:calolens/core/units.dart';
+import 'package:calolens/core/text.dart';
 import 'package:calolens/l10n/app_localizations.dart';
 import 'package:calolens/widgets/controls.dart';
 import 'package:calolens/widgets/number_row.dart';
