@@ -76,6 +76,10 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 - **Reminders, if you want them.** For meals that are not logged yet, workout days, the end of a rest, your weight, the check-in and a backup. All are off at first, each has its own switch and time, and none shows what you ate or weigh.
 - **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. One icon at the top switches them between English and Hindi, whatever language the app is in.
 
+<p align="center">
+  <img src="docs/images/faster.png" width="620" alt="Three pages: the choices above the Log button with two usual foods and four ways to log, the switches for the reminders, and a workout with a rest that counts down">
+</p>
+
 **Yours alone**
 
 - **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Summaries come in 11 of them, English included, and can be read aloud.
