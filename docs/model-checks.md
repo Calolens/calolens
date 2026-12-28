@@ -46,3 +46,18 @@ Quick match compares a photo with 113 foods and 12 things that are not food, usi
 | 72 photos | 69 | 72 |
 
 These are clear web photos of one dish each. Expect worse results with thalis, home cooking, poor light and dishes outside the list. That is why the user always picks from the suggestions and sets the amount.
+
+## Nutrition tables
+
+The Scan page reads tables with PP-OCRv6 tiny and our own code. We measured the six main values (energy, protein, carbohydrate, fat, sugar and saturated fat; fibre and sodium were not counted) on photos of products sold in India from [Open Food Facts](https://world.openfoodfacts.org), and compared them with what is printed. The code and the model were the same as in the app, run on a computer on 28 December 2026.
+
+| Photos | Values | Right | Missing | Wrong, marked | Wrong, not marked |
+| - | - | - | - | - | - |
+| 45 labels never used before, first try | 262 | 89.3% | 8 | 14 | 6 (2.3%) |
+| The same 45 after we fixed what they showed | 262 | 93.5% | 4 | 8 | 5 (1.9%) |
+| 85 labels used while writing the code | 499 | 84.0% | 35 | 43 | 2 (0.4%) |
+| 58 labels made to look like camera pictures, three pictures of each | 337 | 89.6% | 15 | 20 | 0 |
+
+The first row is the fair one. The others were seen while the code was written, so they say less about new packets. We left out photos whose table was cut off or too blurred to read by eye. The printed values were read from the photos once and not checked by a second person. Real phones, shiny foil, curved packets and bad light were not measured, and neither was the speed on a phone.
+
+With "Read with Sarvam AI", Gemma 4 (`gemma4`) copied 259 of the 262 values of the 45 labels correctly. It gives no sign for the three it misread, so its numbers go through the same checks and the same form.
