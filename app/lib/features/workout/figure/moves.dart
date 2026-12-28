@@ -548,7 +548,7 @@ Move _overheadPress() {
       at(const V3(6, 81.6, 12), const V3(0.1, -1, 0.1), nod: -4),
       // The head makes way for the bar.
       at(const V3(6.6, 95, 13), const V3(0.6, -1, 0.3), lean: -4, nod: -22),
-      at(const V3(1, 110.6, 13), const V3(0.7, -1, 0.3)),
+      at(const V3(1, 111.7, 13), const V3(0.7, -1, 0.3)),
     ]),
     turn: 46,
     still: 2,
@@ -590,13 +590,13 @@ Move _cableFly() {
     _through([
       for (final (i, hand) in bow.indexed) at(hand, V3.lerp(out, ahead, i / 4)),
     ], each: 300),
-    turn: 80,
+    turn: 62,
     still: 4,
     flows: true,
     gear: (b) => [
       for (final z in const [-48.0, 48.0]) ...tower(V3(-8, 98, z), z: z),
-      cable(const V3(-8, 98, -48), b.leftArm.end),
-      cable(const V3(-8, 98, 48), b.rightArm.end),
+      cable(const V3(-8, 98, -48), b.leftArm.end, layer: Layer.front),
+      cable(const V3(-8, 98, 48), b.rightArm.end, layer: Layer.front),
     ],
   );
 }
@@ -611,7 +611,7 @@ Move _facePull() {
   return Move(
     [
       Key(at(const V3(25, 84, 4), const V3(0, -0.7, 1))),
-      Key(at(const V3(-2, 90, 17), const V3(-0.2, -0.3, 1))),
+      Key(at(const V3(-2, 90, 17), const V3(-0.2, 0.1, 1))),
     ],
     turn: 56,
     gear: (b) => [
@@ -689,16 +689,16 @@ Move _rearDeltFly() {
 Move _oneArmRow() {
   Pose at(V3 hand) => Pose(
     hip: const V3(-8, 46),
-    lean: 80,
+    lean: 72,
     nod: -16,
     arm: ReachTo(hand, const V3(-0.6, 1, 0.2)),
-    leftArm: const ReachTo(V3(33, 24.2, -9), V3(-1, 0)),
+    leftArm: const ReachTo(V3(24, 24.2, -9), V3(-1, 0)),
     leg: const ReachTo(V3(-13, Bones.ankle, 9), _knee),
     leftLeg: const ReachTo(V3(-17, 25.8, -6), V3(1, -0.6)),
     leftFoot: 180,
   );
   return Move(
-    [Key(at(const V3(20, 19.8, 10))), Key(at(const V3(5, 37, 11)))],
+    [Key(at(const V3(20, 24, 10))), Key(at(const V3(5, 40.5, 11)))],
     turn: -18,
     oneSided: true,
     gear: (b) => [
@@ -724,30 +724,34 @@ Move _chestSupportedRow() {
     foot: -42,
     turnOut: 0,
   );
-  const pivot = V3(48, 4);
+  // The lever turns at the feet and carries the plate just past the hands.
+  const pivot = V3(-26, 4);
   return Move(
     [Key(at(const V3(22, 30, 10))), Key(at(const V3(9, 46, 12)))],
     turn: -26,
     gear: (b) {
-      final way = (b.hands - pivot).unit;
+      final along = (b.hands - pivot).unit;
+      final end = b.hands + V3(along.y, -along.x) * 12;
+      final way = (end - pivot).unit;
       final under = (b.rightFoot.toes - b.rightFoot.heel).cross(V3.right).unit;
       V3 plate(V3 Function(Foot) of) =>
           (of(b.rightFoot) + of(b.leftFoot)) * 0.5 + under * 3.6;
       return [
-        rod(const V3(16, 38), const V3(16, 1), radius: 1.4),
-        rod(const V3(-42, 1.6), const V3(50, 1.6), radius: 1.4),
+        rod(const V3(20, 50, -7), const V3(20, 1, -7), radius: 1.4),
+        rod(const V3(-42, 1.6), const V3(34, 1.6), radius: 1.4),
         board(plate((f) => f.heel), plate((f) => f.toes), wide: 10),
         board(b.onHip(8.4, 8), b.onHip(8.4, 30), wide: 7, thick: 2.2),
-        rod(pivot, b.hands, radius: 1.1),
-        disc(pivot + way * 18, pivot + way * 21, 8),
-        rod(b.leftArm.end - V3.right * 3, b.rightArm.end + V3.right * 3),
+        rod(pivot, end + way * 7, radius: 1.1),
+        disc(end + way * 2, end + way * 5, 7),
+        for (final hand in [b.leftArm.end, b.rightArm.end])
+          rod(end, hand, radius: 0.9),
       ];
     },
   );
 }
 
 /// A hinge with straight arms that hold a weight just in front of the legs.
-Pose _hinge(V3 hip, double lean, double out) {
+Pose _hinge(V3 hip, double lean, double out, {double near = 6}) {
   Pose at(double arms) => Pose(
     hip: hip,
     lean: lean,
@@ -756,7 +760,7 @@ Pose _hinge(V3 hip, double lean, double out) {
     leg: _flat(0, 6),
   );
   var arms = 30.0;
-  while (arms > -30 && fromLegs(Body(at(arms))) > 6) {
+  while (arms > -30 && fromLegs(Body(at(arms))) > near) {
     arms -= 0.5;
   }
   return at(arms);
@@ -799,8 +803,8 @@ Move _romanian({required bool bar}) {
 /// The knees go back first and make way for the bar. Then the hips come ahead.
 Move _deadlift() => Move(
   _through([
-    _hinge(const V3(-16.5, 35), 70, 6),
-    _hinge(const V3(-15.5, 41.5), 65, 6),
+    _hinge(const V3(-20, 35.5), 73, 6, near: 5),
+    _hinge(const V3(-17.5, 41.5), 67, 6, near: 5),
     _hinge(const V3(-12.5, 46.6), 54, 6),
     _hinge(const V3(-6, 50.2), 26, 6),
     _hinge(_tall, 0, 6),
@@ -1281,7 +1285,7 @@ Move _hipThrust() {
   return Move(
     [
       Key(at(-28, const V3(9.4, 22.3, 13))),
-      Key(at(3, const V3(8.6, 37.4, 13))),
+      Key(at(-1, const V3(8.9, 35.4, 13))),
     ],
     turn: 34,
     gear: (b) => [
@@ -1562,7 +1566,7 @@ Move _skip() {
     flows: true,
     gear: (b) {
       final a = b.phase * 2 * math.pi, round = math.cos(a);
-      final way = V3(math.sin(a), -round);
+      final way = V3(-math.sin(a), -round);
       final rope = [
         for (var i = 0; i <= 24; i++)
           V3.lerp(b.leftArm.end, b.rightArm.end, i / 24) +
@@ -1572,7 +1576,7 @@ Move _skip() {
       return [
         Shape(
           rope,
-          layer: math.sin(a) > 0 ? Layer.front : Layer.behind,
+          layer: math.sin(a) < 0 ? Layer.front : Layer.behind,
           stuff: Stuff.line,
           open: true,
           radius: 0,
