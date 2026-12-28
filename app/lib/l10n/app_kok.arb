@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ते {high} सेकंद",
   "rangeMinutes": "{low} ते {high} मिनटां",
   "heavierNote": "फाटले फावट तुमी दरेक सेट थारायिल्ल्या प्रमाण पुराय केलो. आयज वजन मातशें चड आसा.",
-  "sinceLastSet": "फाटल्या सेटा उपरांत {time}",
   "addSet": "सेट घालात",
   "deleteSet": "हो सेट डिलीट करात",
   "setDeleted": "सेट डिलीट जालो",

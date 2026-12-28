@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} थमां {high} सकिंट",
   "rangeMinutes": "{low} थमां {high} मिंट",
   "heavierNote": "पिछली बारी तुसें हर सैट पूरा कीता, जिन्नी बारी करना हा उन्नी बारी। अज्ज भार थोह्\u200cड़ा मता ऐ।",
-  "sinceLastSet": "पिछले सैट दे बाद {time}",
   "addSet": "सैट जोड़ो",
   "deleteSet": "एह सैट मटाओ",
   "setDeleted": "सैट मटाई दित्ता",

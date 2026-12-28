@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} થી {high} સેકન્ડ",
   "rangeMinutes": "{low} થી {high} મિનિટ",
   "heavierNote": "ગયા વખતે તમે દરેક સેટ નક્કી કર્યા પ્રમાણે પૂરો કર્યો. આજે વજન થોડું વધારે છે.",
-  "sinceLastSet": "છેલ્લા સેટ પછી {time}",
   "addSet": "સેટ ઉમેરો",
   "deleteSet": "આ સેટ ડિલીટ કરો",
   "setDeleted": "સેટ ડિલીટ થયો",

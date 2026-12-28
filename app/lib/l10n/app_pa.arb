@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ਤੋਂ {high} ਸਕਿੰਟ",
   "rangeMinutes": "{low} ਤੋਂ {high} ਮਿੰਟ",
   "heavierNote": "ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਹਰ ਸੈੱਟ ਪੂਰਾ ਕੀਤਾ, ਜਿੰਨੀ ਵਾਰ ਕਰਨਾ ਸੀ ਓਨੀ ਵਾਰ। ਅੱਜ ਭਾਰ ਥੋੜ੍ਹਾ ਵੱਧ ਹੈ।",
-  "sinceLastSet": "ਪਿਛਲੇ ਸੈੱਟ ਤੋਂ ਬਾਅਦ {time}",
   "addSet": "ਸੈੱਟ ਜੋੜੋ",
   "deleteSet": "ਇਹ ਸੈੱਟ ਮਿਟਾਓ",
   "setDeleted": "ਸੈੱਟ ਮਿਟਾਇਆ ਗਿਆ",

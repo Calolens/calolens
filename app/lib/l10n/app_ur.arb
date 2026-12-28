@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} سے {high} سیکنڈ",
   "rangeMinutes": "{low} سے {high} منٹ",
   "heavierNote": "پچھلی بار آپ نے ہر سیٹ پورا کیا، جتنی بار کرنا تھا اتنی بار۔ آج وزن تھوڑا زیادہ ہے۔",
-  "sinceLastSet": "پچھلے سیٹ کے بعد سے {time}",
   "addSet": "سیٹ شامل کریں",
   "deleteSet": "یہ سیٹ حذف کریں",
   "setDeleted": "سیٹ حذف ہو گیا",

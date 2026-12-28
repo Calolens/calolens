@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ৰ পৰা {high} ছেকেণ্ড",
   "rangeMinutes": "{low} ৰ পৰা {high} মিনিট",
   "heavierNote": "যোৱাবাৰ আপুনি প্ৰতিটো ছেটত যিমানবাৰ কৰিব লাগিছিল, সিমানবাৰেই কৰিছিল। আজি ওজন অলপ বেছি।",
-  "sinceLastSet": "শেষ ছেটৰ পিছত {time}",
   "addSet": "ছেট যোগ কৰক",
   "deleteSet": "এই ছেট মচক",
   "setDeleted": "ছেট মচা হ’ল",

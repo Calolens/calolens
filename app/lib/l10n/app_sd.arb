@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} खां {high} सेकंड",
   "rangeMinutes": "{low} खां {high} मिंट",
   "heavierNote": "पोएं वर्कआउट में तव्हां हर सेट में सभु भेरा पूरा कया। अॼु वज़नु थोरो वधीक आहे।",
-  "sinceLastSet": "पोएं सेट खे {time} थिया",
   "addSet": "सेट शामिल करियो",
   "deleteSet": "हीउ सेट मिटायो",
   "setDeleted": "सेट मिटायो वियो",

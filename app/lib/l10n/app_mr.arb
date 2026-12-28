@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ते {high} सेकंद",
   "rangeMinutes": "{low} ते {high} मिनिटे",
   "heavierNote": "मागच्या वेळी तुम्ही प्रत्येक सेट ठरल्याप्रमाणे पूर्ण केला. आज वजन थोडे जास्त आहे.",
-  "sinceLastSet": "मागच्या सेटपासून {time}",
   "addSet": "सेट जोडा",
   "deleteSet": "हा सेट हटवा",
   "setDeleted": "सेट हटवला",

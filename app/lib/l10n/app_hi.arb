@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} से {high} सेकंड",
   "rangeMinutes": "{low} से {high} मिनट",
   "heavierNote": "पिछली बार आपने हर सेट पूरा किया, जितनी बार करना था उतनी बार। आज वज़न थोड़ा ज़्यादा है।",
-  "sinceLastSet": "पिछले सेट के बाद से {time}",
   "addSet": "सेट जोड़ें",
   "deleteSet": "यह सेट मिटाएँ",
   "setDeleted": "सेट मिटाया गया",

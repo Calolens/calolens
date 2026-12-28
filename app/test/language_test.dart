@@ -110,11 +110,12 @@ void main() {
       expect(all, contains('8'), reason: a.english);
       final l = lookupAppLocalizations(a.locale);
       expect(l.time(DateTime(2026, 12, 8, 13, 5)), contains('05'));
-      // A single letter after the time, such as "1:05 p", says nothing.
+      // A single letter after the time, such as "1:05 p", says nothing. Some
+      // languages count to 24 instead.
       final half = l
           .time(DateTime(2026, 12, 8, 13, 5))
           .replaceAll(RegExp(r'[\d:.\s\u00a0]'), '');
-      expect(half.characters.length, greaterThan(1), reason: a.english);
+      expect(half.characters.length, isNot(1), reason: a.english);
     }
   });
 

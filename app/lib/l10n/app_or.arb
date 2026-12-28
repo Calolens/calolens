@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ରୁ {high} ସେକେଣ୍ଡ",
   "rangeMinutes": "{low} ରୁ {high} ମିନିଟ୍",
   "heavierNote": "ଗତ ଥର ଆପଣ ପ୍ରତ୍ୟେକ ସେଟରେ ଯେତେ ଥର କରିବାର ଥିଲା, ସେତେ ଥର କରିଥିଲେ। ଆଜି ଓଜନ ଟିକେ ଅଧିକ।",
-  "sinceLastSet": "ଶେଷ ସେଟ୍ ପରେ {time}",
   "addSet": "ସେଟ୍ ଯୋଗ କରନ୍ତୁ",
   "deleteSet": "ଏହି ସେଟ୍ ଡିଲିଟ୍ କରନ୍ତୁ",
   "setDeleted": "ସେଟ୍ ଡିଲିଟ୍ ହେଲା",

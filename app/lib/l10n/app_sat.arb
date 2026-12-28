@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ᱠᱷᱚᱱ {high} ᱥᱮᱠᱮᱱᱰ",
   "rangeMinutes": "{low} ᱠᱷᱚᱱ {high} ᱢᱤᱱᱤᱴ",
   "heavierNote": "ᱢᱟᱲᱟᱝ ᱣᱟᱨᱠᱟᱣᱩᱴ ᱨᱮ ᱟᱢ ᱡᱚᱛᱚ ᱥᱮᱴ ᱨᱮ ᱡᱚᱛᱚ ᱫᱷᱟᱣ ᱮᱢ ᱯᱩᱨᱟᱹᱣ ᱠᱮᱫᱟ᱾ ᱛᱮᱦᱮᱧ ᱚᱡᱚᱱ ᱛᱷᱚᱲᱟ ᱵᱟᱹᱲᱛᱤ ᱜᱮᱭᱟ᱾",
-  "sinceLastSet": "ᱢᱟᱲᱟᱝ ᱥᱮᱴ ᱠᱷᱚᱱ {time}",
   "addSet": "ᱥᱮᱴ ᱥᱮᱞᱮᱫ ᱢᱮ",
   "deleteSet": "ᱱᱚᱣᱟ ᱥᱮᱴ ᱢᱮᱴᱟᱣ ᱢᱮ",
   "setDeleted": "ᱥᱮᱴ ᱢᱮᱴᱟᱣ ᱮᱱᱟ",

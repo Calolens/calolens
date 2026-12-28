@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} ರಿಂದ {high} ಸೆಕೆಂಡ್",
   "rangeMinutes": "{low} ರಿಂದ {high} ನಿಮಿಷ",
   "heavierNote": "ಕಳೆದ ಸಲ ಪ್ರತಿ ಸೆಟ್\u200cನಲ್ಲೂ ಅಷ್ಟೂ ಬಾರಿ ಪೂರ್ತಿಯಾಗಿ ಮಾಡಿದಿರಿ. ಇಂದು ತೂಕ ಸ್ವಲ್ಪ ಹೆಚ್ಚು.",
-  "sinceLastSet": "ಕಳೆದ ಸೆಟ್ ನಂತರ {time}",
   "addSet": "ಸೆಟ್ ಸೇರಿಸಿ",
   "deleteSet": "ಈ ಸೆಟ್ ಅಳಿಸಿ",
   "setDeleted": "ಸೆಟ್ ಅಳಿಸಲಾಗಿದೆ",

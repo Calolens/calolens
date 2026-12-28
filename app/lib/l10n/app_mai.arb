@@ -921,7 +921,6 @@
   "rangeSeconds": "{low} सँ {high} सेकंड",
   "rangeMinutes": "{low} सँ {high} मिनट",
   "heavierNote": "पछिला बेर अहाँ हरेक सेट पूरा कएलहुँ, जतेक बेर करबाक छल ओतेक बेर। आइ वजन कनेक बेसी अछि।",
-  "sinceLastSet": "पछिला सेटक बाद सँ {time}",
   "addSet": "सेट जोड़ू",
   "deleteSet": "ई सेट मेटाउ",
   "setDeleted": "सेट मेटाओल गेल",
