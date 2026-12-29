@@ -68,7 +68,7 @@ A third kind was planned, a vision LLM on the phone. It is not built.
 
 | Dimension | Cal AI (as reported) | CaloLens |
 | - | - | - |
-| Price | Subscription. Third-party sources report about $9.99/month or $29.99/year; prices are A/B tested **[verify]** | Free. You pay the AI provider only if you bring your own key |
+| Price | Subscription. ₹999 a month or ₹2,999 a year in India (App Store list of 29 December 2026; the periods come from a third-party review of October 2026). Prices are A/B tested | Free. You pay the AI provider only if you bring your own key |
 | AI | Reportedly Anthropic and OpenAI models plus RAG (TechCrunch, 2025) | Your own key, Sarvam AI suggested first, or offline models |
 | Data | Cloud account. An alleged breach of 3M+ users was reported in March 2026, unconfirmed | Local-first, encrypted on the device, no account |
 | Source | Closed | Open source |
@@ -122,10 +122,10 @@ No app named "Calends" or "Calendz" was found. The reference app is almost certa
 | App | AI logging features | Food data | Business model | Notes |
 | - | - | - | - | - |
 | Cal AI | Photo, depth-assisted volume, barcode, text | Now MyFitnessPal database | Hard paywall subscription | Category leader, acquired by MyFitnessPal |
-| MyFitnessPal | Meal Scan, photo upload, voice log, ChatGPT Health integration (Jan 2026) | Own, 20M+ foods | Freemium. Premium about $79.99/yr, Premium+ about $99.99/yr **[verify]** | Owns Cal AI |
+| MyFitnessPal | Meal Scan, photo upload, voice log, ChatGPT Health integration (Jan 2026) | Own, 20M+ foods | Freemium. Premium $79.99/yr on its website; ₹3,099 and ₹6,700 a year in the App Store in India (29 December 2026) | Owns Cal AI |
 | Lose It! | Snap It (multi-food photo), Say It (voice) | Own, about 63M items (company claim) | Freemium **[verify pricing]** | Claims AI logging is 3.5x faster (company claim) |
 | MacroFactor | Photo plus text, broken into components and matched to its lab-analysed database; AI label scan (2026) | Own curated | Subscription only | Closest to the "AI identifies, database calculates" pattern |
-| Cronometer | Photo logging (Gold tier), "Ingredient Suggestions" for hidden oils (Apr 2026), voice | Lab-analysed database | Freemium plus Gold | Hidden-oil prompts directly tackle the under-counting problem |
+| Cronometer | Photo logging (Gold tier), "Ingredient Suggestions" for hidden oils (Apr 2026), voice | Lab-analysed database | Freemium plus Gold, $59.99/yr (29 December 2026) | Hidden-oil prompts directly tackle the under-counting problem |
 | SnapCalorie | Photo plus depth sensor plus human review; claims under 20% error | In-house set of 5K weighed meals | **[verify]** | Co-founder co-authored Nutrition5k; founder admits a US food bias |
 | Foodvisor | Photo, barcode, nutritionist plans | Own | In-app purchases $14.99 to $89.99 | App Store label shows tracking identifiers |
 | Yazio | AI photo, barcode, manual | Own | Freemium **[verify]** | Large user base (company claim) |
@@ -547,7 +547,7 @@ One Sarvam key covers all seven jobs:
 
 Sarvam's Indian-language strength is better supported. Sarvam reports 82.5 for Prism on its own Indian-language test, but that is the company's own figure.
 
-**Estimated cost:** about Rs 0.21 per photo meal, assuming 1,500 tokens in and 600 out for naming, 2,000 for Clef, and 1,000 in and 300 out for the summary. The Rs 100 credit for verified users would cover roughly 480 photo meals. Reading summaries aloud costs more than the rest combined, at about Rs 0.60 for 300 characters, so keep it optional.
+**Measured cost:** about Rs 0.06 for a typed meal, Rs 0.11 for a photo and Rs 0.14 for a spoken meal, before GST and with the summary, on 16 example meals ([how it was measured](model-checks.md#what-a-meal-costs)). The Rs 100 credit for verified users would cover roughly 950 photo meals. Reading a summary aloud adds about Rs 0.32 for 160 characters, more than the rest of the meal, so it stays optional and starts only on a tap.
 
 ### 6.3 Other providers
 

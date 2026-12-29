@@ -173,6 +173,32 @@ AI is optional. You use your own key, and the provider bills you directly. Sarva
 
 Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The privacy screen lists each call, and for Sarvam an estimated cost.
 
+### What Sarvam AI costs
+
+**About ₹0.40 a day for four photo meals, so ₹100 of credit lasts about eight months.** Search, packets, Quick match and "Same as yesterday" cost nothing, because they do not use Sarvam.
+
+| Four meals a day | A day | ₹100 of credit lasts |
+| - | - | - |
+| All typed | ₹0.23 | About 63 weeks |
+| All photos | ₹0.42 | About 34 weeks |
+| Two spoken, two photos | ₹0.49 | About 29 weeks |
+| All spoken | ₹0.55 | About 26 weeks |
+| Two spoken, two photos, and every summary read aloud | ₹1.77 | About 8 weeks |
+
+Before tax, from [16 example meals](docs/model-checks.md#what-a-meal-costs) and Sarvam's [prices](https://docs.sarvam.ai/api-reference-docs/pricing) of 29 December 2026. Large plates and long sentences cost more. Sarvam's price page says that each verified new user gets ₹100 of free credit.
+
+**Beside other apps:** a year of four photo meals a day comes to about ₹150 for the AI, and CaloLens itself is free.
+
+| App | Listed price for a year | Where |
+| - | - | - |
+| **CaloLens** with Sarvam AI | **About ₹150**, for what you use | Worked out from the table above, before tax |
+| Cal AI | ₹2,999 | [App Store in India](https://apps.apple.com/in/app/cal-ai-calorie-tracker/id6480417616). It names no period; a [review](https://asoitis.com/case-studies/cal-ai) saw it as the yearly plan |
+| MyFitnessPal Premium | ₹3,099 and ₹6,700 | [App Store in India](https://apps.apple.com/in/app/myfitnesspal-calorie-counter/id341232718) |
+| Noom | $209 | [Its price page](https://www.noom.com/support/faqs/subscription-and-billing/2025/10/noom-plan-pricing-and-what-to-expect/), in dollars |
+| Cronometer Gold | $59.99 | [Its price page](https://cronometer.com/gold/), in dollars |
+
+Read on 29 December 2026. Offers vary, and the apps are not the same: the others need no key of your own and also run on an iPhone, and some have much larger food tables. MyFitnessPal, Noom and Cronometer have free versions too. Healthify lists plans from ₹499 to ₹4,199 without a period, so it is not in the table.
+
 Only the Sarvam connection was tested with a real key. The others are tested against their documented formats.
 
 **About Google:** its [terms](https://ai.google.dev/gemini-api/terms) say that the Gemini API is for professional or business purposes, not for consumer use. With a free key, Google may use what you send to improve its products, and people may read it. The app says so before you agree.

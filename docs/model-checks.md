@@ -84,3 +84,21 @@ A wrong hint on 14 of 100 whole plates, and only half of the cut ones noticed: t
 **Do the note buttons change anything?** We sent three photos to Sarvam (Prism) with each button and without one, on 2026-12-29. The foods found stayed the same every time. With "Little oil", five of the six dishes went from the usual amount of oil to "a little"; a naan stayed at the usual amount. "No sugar" raised milk tea without sugar from 51% to 85%, in a question without a photo. "Home-made" and "Restaurant" changed no answer. A small check, not a measurement of accuracy.
 
 **When does the microphone stop?** We mixed six spoken meals in five languages, made with Sarvam's voice Bulbul v3, with four kinds of made-up noise on a computer, loud and quiet, 24 mixes for each. In a quiet room and beside a fan the app stopped 1.5 to 1.8 seconds after the last word, with clattering dishes after 1.5 to 3.5 seconds, and never in the middle of a meal. While somebody else talked nearby, it stopped by itself in only 1 of 24, and the others waited for "Done". Real voices, kitchens and phones are not tested.
+
+## What a meal costs
+
+On 29 December 2026 we sent 16 example meals through the app's own steps to the real Sarvam API, once each, with the default models. The token counts come from Sarvam's answers, the prices from its [price page](https://docs.sarvam.ai/api-reference-docs/pricing) of the same day, before GST. Eight meals were sentences in English, Hindi (once in Latin letters), Tamil, Malayalam and Bengali. Eight were photos of the dataset named above, enlarged to 1024 x 768 pixels, the size that the app sends.
+
+| Step | Sentence, average | Photo, average |
+| - | - | - |
+| Name the foods (Gemma 4) | Rs 0.040 | Rs 0.047 |
+| Decide (Prism, or Clef for a photo) | Rs 0.003 | Rs 0.044 |
+| Write the summary (Gemma 4) | Rs 0.015 | Rs 0.015 |
+| **Together** | **Rs 0.057** (0.046 to 0.069) | **Rs 0.105** (0.078 to 0.148) |
+| Hear 10 seconds of speech (Saaras v4), worked out | Rs 0.082 | |
+| Read 160 characters aloud (Bulbul v4 Flash), worked out | Rs 0.32 | Rs 0.32 |
+
+- Four meals had a food that is not in the table. The app asks for it before it saves, so our run stopped there. For these the average cost of a summary was used.
+- Naming costs more when there are more foods, and the same sentence did not always give the same number of tokens: 257 and 366 for one breakfast.
+- Sarvam charges less for a repeated beginning of a prompt. We did not count that, so the real cost can be a little lower.
+- This is a small sample. AI activity in Settings shows an estimate for each request, and the Sarvam account shows the real cost.
