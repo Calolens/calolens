@@ -65,7 +65,7 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 
 **Know your food**
 
-- **Indian dishes built in.** 76 dishes with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central and 2,600 from the UK. Almost all have a picture.
+- **Indian dishes built in.** 76 recipes of our own, with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central and 2,600 from the UK, among them more than 100 other Indian dishes. Almost all have a picture.
 - **Your food database.** Look through every food, filter the list, correct any number, name or picture, add your own foods, and choose which sources the search uses.
 
 **Reach your goal**
