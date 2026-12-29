@@ -8080,6 +8080,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type instead'**
   String get typeInstead;
+
+  /// No description provided for @sameAsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as yesterday'**
+  String get sameAsYesterday;
 }
 
 class _AppLocalizationsDelegate

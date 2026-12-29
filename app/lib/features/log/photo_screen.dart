@@ -174,7 +174,14 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
     super.didChangeDependencies();
     if (_restored) return;
     _restored = true;
-    if (GoRouterState.of(context).extra case final _Left left) {
+    final extra = GoRouterState.of(context).extra;
+    if (extra is XFile) {
+      // Shared by another app.
+      _work = _Work.preparing;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _use(extra).ignore());
+      return;
+    }
+    if (extra case final _Left left) {
       _photo = left.photo;
       _note.text = left.note;
       _notes = left.notes;

@@ -3361,5 +3361,6 @@
   "noteNoSugar": "No sugar",
   "noteWrite": "Write",
   "phoneCamera": "Use the phone’s camera app",
-  "typeInstead": "Type instead"
+  "typeInstead": "Type instead",
+  "sameAsYesterday": "Same as yesterday"
 }

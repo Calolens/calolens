@@ -5063,4 +5063,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get typeInstead => 'Type instead';
+
+  @override
+  String get sameAsYesterday => 'Same as yesterday';
 }

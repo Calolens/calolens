@@ -121,6 +121,23 @@ final selectedDayProvider = NotifierProvider<SelectedDay, DateTime>(
   SelectedDay.new,
 );
 
+/// What was eaten yesterday in this meal, while the one of today is empty.
+final sameAgainProvider = Provider.autoDispose.family<List<Meal>, MealSlot>((
+  ref,
+  slot,
+) {
+  final day = ref.watch(todayProvider);
+  final now = ref.watch(dayMealsProvider(day)).value;
+  final before = ref.watch(dayMealsProvider(addDays(day, -1))).value;
+  if (now == null || before == null || now.any((m) => m.slot == slot)) {
+    return const [];
+  }
+  return [
+    for (final m in before)
+      if (m.slot == slot && m.entries.isNotEmpty) m,
+  ];
+});
+
 final dayMealsProvider = StreamProvider.autoDispose
     .family<List<Meal>, DateTime>(
       (ref, day) => ref.watch(diaryProvider).watchDay(day),
