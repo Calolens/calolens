@@ -4913,10 +4913,18 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'കുറച്ച് നേരത്തെ';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'കുറച്ച് വൈകി';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'കലോറി കണക്കാക്കുന്നത് നിങ്ങൾക്ക് പുതിയതാണോ?';

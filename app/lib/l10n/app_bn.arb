@@ -1265,8 +1265,6 @@
   "restLeft": "বিশ্রাম: {time}",
   "restOver": "বিশ্রাম {time} আগে শেষ",
   "restLength": "বিশ্রাম {time}। বদলাতে ট্যাপ করুন।",
-  "timeEarlier": "আরও আগে",
-  "timeLater": "আরও পরে",
   "startNew": "ক্যালোরির হিসাব কি আপনার কাছে নতুন?",
   "startNewYes": "হ্যাঁ, বুঝিয়ে বলুন",
   "startNewYesNote": "5টি ছোট পাতা",

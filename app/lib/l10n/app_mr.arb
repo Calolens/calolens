@@ -1265,8 +1265,6 @@
   "restLeft": "विश्रांती: {time}",
   "restOver": "विश्रांती {time} पूर्वी संपली",
   "restLength": "{time} विश्रांती. बदलण्यासाठी टॅप करा.",
-  "timeEarlier": "थोडे आधी",
-  "timeLater": "थोडे नंतर",
   "startNew": "कॅलरी मोजणे तुमच्यासाठी नवीन आहे का?",
   "startNewYes": "हो, मला समजावून सांगा",
   "startNewYesNote": "5 छोटी पेजेस",

@@ -1265,8 +1265,6 @@
   "restLeft": "విశ్రాంతి: {time}",
   "restOver": "విశ్రాంతి ముగిసి {time}",
   "restLength": "విశ్రాంతి {time}. మార్చడానికి నొక్కండి.",
-  "timeEarlier": "ఇంకా ముందుగా",
-  "timeLater": "ఇంకా ఆలస్యంగా",
   "startNew": "కేలరీలు లెక్కించడం మీకు కొత్తా?",
   "startNewYes": "అవును, నాకు వివరించండి",
   "startNewYesNote": "5 చిన్న పేజీలు",

@@ -4851,10 +4851,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'Earlier';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'Later';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'Is counting calories new to you?';

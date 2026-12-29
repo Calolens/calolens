@@ -1265,8 +1265,6 @@
   "restLeft": "આરામ: {time}",
   "restOver": "આરામ પૂરો થયાને {time}",
   "restLength": "{time} નો આરામ. બદલવા ટેપ કરો.",
-  "timeEarlier": "વહેલું",
-  "timeLater": "મોડું",
   "startNew": "કેલરી ગણવાનું તમારા માટે નવું છે?",
   "startNewYes": "હા, મને સમજાવો",
   "startNewYesNote": "5 નાનાં પેજ",

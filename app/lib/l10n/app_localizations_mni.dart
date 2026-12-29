@@ -4849,10 +4849,18 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ꯍꯦꯟꯅ ꯉꯟꯅ';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'ꯍꯦꯟꯅ ꯊꯦꯡꯅ';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'ꯀꯦꯂꯣꯔꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯕ ꯑꯗꯣꯝꯒꯤꯗꯃꯛ ꯑꯅꯧꯕꯔꯥ?';

@@ -4858,10 +4858,18 @@ class AppLocalizationsBrx extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'सिगां';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'उनाव';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'केलरि साननाया नोंथांनि थाखाय गोदान नामा?';

@@ -217,6 +217,9 @@ class _PlansState extends State<_Plans> {
   late List<PlanCard> _cards;
   int _at = 0;
 
+  /// The card that was in front when the last swipe came to rest.
+  int _shown = 0;
+
   Answers get _a => widget.answers;
 
   @override
@@ -231,6 +234,7 @@ class _PlansState extends State<_Plans> {
       ...starters,
     ];
     _at = now == null ? 0 : _cards.indexWhere((c) => c.name(l) == now.row.name);
+    _shown = _at;
     _pages = PageController(initialPage: _at, viewportFraction: 0.86);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _a.change(() => _a.front = _cards[_at]);
@@ -248,75 +252,88 @@ class _PlansState extends State<_Plans> {
     final l = context.l, large = context.largeText;
     return SizedBox(
       height: large ? 280 : 196,
-      child: PageView.builder(
-        controller: _pages,
-        clipBehavior: Clip.none,
-        itemCount: _cards.length,
-        onPageChanged: (i) {
-          Feel.select();
-          _at = i;
-          _a.change(() => _a.front = _cards[i]);
+      child: NotificationListener<ScrollEndNotification>(
+        // The rest of the page hears of it once the swipe is over. In the
+        // middle of one, drawing it again would make the cards stumble.
+        onNotification: (_) {
+          if (_shown != _at) _a.change(() => _shown = _at);
+          return false;
         },
-        itemBuilder: (_, i) {
-          final card = _cards[i], starter = card.starter;
-          final exercise = exercisesById[starter?.sessions.first.$2.first.id];
-          final move = exercise == null ? null : moveOf(exercise.id);
-          final fits = starter?.weekdays.length == _a.form.trainingDays;
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Gap.x4),
-            child: MergeSemantics(
-              child: PaperCard(
-                padding: const EdgeInsets.all(Gap.x18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: Gap.x11,
-                  children: [
-                    Row(
-                      spacing: Gap.x13,
-                      children: [
-                        if (move != null && !large)
-                          SizedBox.square(
-                            dimension: 96,
-                            child: ExcludeSemantics(
-                              child: IgnorePointer(
-                                child: _a.front == card
-                                    ? MovingFigure(exercise!, move)
-                                    : null,
+        child: PageView.builder(
+          controller: _pages,
+          clipBehavior: Clip.none,
+          itemCount: _cards.length,
+          onPageChanged: (i) {
+            Feel.select();
+            _at = i;
+            // A tap on the button may come first.
+            _a.front = _cards[i];
+          },
+          itemBuilder: (_, i) {
+            final card = _cards[i], starter = card.starter;
+            final exercise = exercisesById[starter?.sessions.first.$2.first.id];
+            final move = exercise == null ? null : moveOf(exercise.id);
+            final fits = starter?.weekdays.length == _a.form.trainingDays;
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.x4),
+              child: MergeSemantics(
+                child: PaperCard(
+                  padding: const EdgeInsets.all(Gap.x18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: Gap.x11,
+                    children: [
+                      Row(
+                        spacing: Gap.x13,
+                        children: [
+                          if (move != null && !large)
+                            SizedBox.square(
+                              dimension: 96,
+                              child: ExcludeSemantics(
+                                child: IgnorePointer(
+                                  // Every card has its figure from the start,
+                                  // and the one in front moves.
+                                  child: TickerMode(
+                                    enabled: _shown == i,
+                                    child: MovingFigure(exercise!, move),
+                                  ),
+                                ),
                               ),
                             ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: Gap.x7,
+                              children: [
+                                Text(
+                                  card.name(l),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.text.titleLarge,
+                                ),
+                                if (fits)
+                                  Tag(l.startPlanFits, color: Hue.yellow),
+                              ],
+                            ),
                           ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: Gap.x7,
-                            children: [
-                              Text(
-                                card.name(l),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: context.text.titleLarge,
-                              ),
-                              if (fits) Tag(l.startPlanFits, color: Hue.yellow),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    Flexible(
-                      child: Text(
-                        starter != null
-                            ? l.starter(starter).$2
-                            : weekdayNames(context, card.own!.row.weekdays),
-                        style: context.text.bodySmall,
+                        ],
                       ),
-                    ),
-                  ],
+                      Flexible(
+                        child: Text(
+                          starter != null
+                              ? l.starter(starter).$2
+                              : weekdayNames(context, card.own!.row.weekdays),
+                          style: context.text.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

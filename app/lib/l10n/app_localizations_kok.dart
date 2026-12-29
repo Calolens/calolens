@@ -4847,10 +4847,18 @@ class AppLocalizationsKok extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'मात्शें आदीं';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'मात्शें मागीर';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'कॅलरी मेजप तुमचे खातीर नवें?';

@@ -4934,10 +4934,18 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'சற்று முன்னதாக';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'சற்றுத் தாமதமாக';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'கலோரி கணக்கிடுவது உங்களுக்குப் புதிதா?';

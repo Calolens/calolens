@@ -4875,10 +4875,18 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ᱟᱨᱦᱚᱸ ᱢᱟᱲᱟᱝ';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'ᱟᱨᱦᱚᱸ ᱛᱟᱭᱚᱢ';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'ᱠᱮᱞᱚᱨᱤ ᱞᱮᱠᱷᱟ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱱᱟᱶᱟ ᱠᱟᱱᱟ ᱥᱮ ᱵᱟᱝ?';

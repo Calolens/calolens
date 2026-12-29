@@ -4882,10 +4882,18 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ఇంకా ముందుగా';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'ఇంకా ఆలస్యంగా';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'కేలరీలు లెక్కించడం మీకు కొత్తా?';

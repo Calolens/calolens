@@ -7733,17 +7733,29 @@ abstract class AppLocalizations {
   /// **'Rest of {time}. Tap to change it.'**
   String restLength(String time);
 
-  /// No description provided for @timeEarlier.
+  /// No description provided for @timeHour.
   ///
   /// In en, this message translates to:
-  /// **'Earlier'**
-  String get timeEarlier;
+  /// **'Hour'**
+  String get timeHour;
 
-  /// No description provided for @timeLater.
+  /// No description provided for @timeMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Later'**
-  String get timeLater;
+  /// **'Minutes'**
+  String get timeMinutes;
+
+  /// No description provided for @timeHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half of the day'**
+  String get timeHalf;
+
+  /// No description provided for @remindFollows.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} follows your usual time'**
+  String remindFollows(String name);
 
   /// No description provided for @startNew.
   ///

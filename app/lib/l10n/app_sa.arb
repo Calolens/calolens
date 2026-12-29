@@ -1265,8 +1265,6 @@
   "restLeft": "विरामः: {time}",
   "restOver": "विरामः {time} पूर्वं समाप्तः",
   "restLength": "विरामः {time}। परिवर्तयितुं स्पृशतु।",
-  "timeEarlier": "इतः पूर्वम्",
-  "timeLater": "इतः पश्चात्",
   "startNew": "किं कैलरीगणना भवत्कृते नूतना?",
   "startNewYes": "आम्, मां बोधयतु",
   "startNewYesNote": "5 लघूनि पृष्ठानि",

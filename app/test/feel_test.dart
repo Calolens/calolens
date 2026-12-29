@@ -38,6 +38,7 @@ void main() {
     'more': () => Feel.step(up: true),
     'less': () => Feel.step(up: false),
     'end': Feel.end,
+    'spin': Feel.spin,
     'low day': () => Feel.level(0.1),
     'high day': () => Feel.level(1),
     'add': Feel.add,

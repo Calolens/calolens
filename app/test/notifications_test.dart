@@ -213,18 +213,40 @@ void main() {
     await a.stop();
   });
 
-  testWidgets('a time is changed in the sheet and can follow the habit again', (
+  testWidgets('a time is changed with wheels and can follow the habit again', (
     t,
   ) async {
     final n = FakeNotices()..isAllowed = true, a = app(t, n);
     await a.start(settings: withKinds({ReminderKind.meals}), clock: () => now);
     await a.push('/notifications');
     await a.tapText('Lunch');
-    await a.tap(find.bySemanticsLabel('Later'));
-    await a.tapText('Save');
+    final wheels = find.byType(ListWheelScrollView);
+    expect(wheels, findsNWidgets(3), reason: 'Hour, minutes, AM or PM');
+    // One number further, and nothing to save.
+    await t.drag(wheels.at(1), const Offset(0, -45));
+    await a.settle();
     await wait(a, t);
-    expect(find.textContaining('2:05'), findsOne);
     expect(titles(n).first, 'Lunch 2026-12-28 14:05');
+    // Closed while the wheel still turns.
+    await t.tapAt(t.getCenter(wheels.first) + const Offset(0, 48));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 180));
+    await t.tapAt(const Offset(20, 20));
+    await a.settle();
+    await wait(a, t);
+    expect(find.text('Lunch: 3:05\u00a0PM'), findsOne);
+    expect(titles(n).first, 'Lunch 2026-12-28 15:05');
+    await a.tapText('Undo');
+    await wait(a, t);
+    expect(titles(n).first, 'Lunch 2026-12-28 14:00');
+
+    await a.tapText('Lunch');
+    await t.drag(wheels.at(1), const Offset(0, 45));
+    await a.settle();
+    await t.tapAt(const Offset(20, 20));
+    await a.settle();
+    await wait(a, t);
+    expect(titles(n).first, 'Lunch 2026-12-28 14:55');
     await a.tapText('Lunch');
     await a.tapText('Follow my usual time');
     await wait(a, t);

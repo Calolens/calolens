@@ -1265,8 +1265,6 @@
   "restLeft": "জিৰণি: {time}",
   "restOver": "জিৰণি {time} আগতে শেষ",
   "restLength": "জিৰণি {time}। সলনি কৰিবলৈ টিপক।",
-  "timeEarlier": "আৰু আগতে",
-  "timeLater": "আৰু পিছত",
   "startNew": "কেলৰিৰ হিচাপ আপোনাৰ বাবে নতুন নেকি?",
   "startNewYes": "হয়, মোক বুজাই দিয়ক",
   "startNewYesNote": "5টা চুটি পৃষ্ঠা",

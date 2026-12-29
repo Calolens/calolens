@@ -229,8 +229,14 @@ extension Labels on AppLocalizations {
   /// The narrow space that newer date data puts before "AM" is too thin to
   /// read, so a normal one is used.
   String time(DateTime d) =>
-      DateFormat.jm(localeName).format(d).replaceAll('\u202f', '\u00a0');
+      (clock24 ? DateFormat.Hm(localeName) : DateFormat.jm(localeName))
+          .format(d)
+          .replaceAll('\u202f', '\u00a0');
 }
+
+/// Whether the phone is set to write 13:30 and not 1:30 PM. The app reads it
+/// with each build, before any page writes a time.
+bool clock24 = false;
 
 /// The three nutrients, each with its own colour and sign.
 enum Macro {

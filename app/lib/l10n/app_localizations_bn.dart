@@ -4856,10 +4856,18 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'আরও আগে';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'আরও পরে';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'ক্যালোরির হিসাব কি আপনার কাছে নতুন?';

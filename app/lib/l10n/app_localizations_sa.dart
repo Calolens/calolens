@@ -4889,10 +4889,18 @@ class AppLocalizationsSa extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'इतः पूर्वम्';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'इतः पश्चात्';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'किं कैलरीगणना भवत्कृते नूतना?';

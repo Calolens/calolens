@@ -1265,8 +1265,6 @@
   "restLeft": "ᱡᱤᱨᱟᱹᱣ: {time}",
   "restOver": "{time} ᱢᱟᱲᱟᱝ ᱡᱤᱨᱟᱹᱣ ᱪᱟᱵᱟ ᱮᱱᱟ",
   "restLength": "ᱡᱤᱨᱟᱹᱣ {time}᱾ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾",
-  "timeEarlier": "ᱟᱨᱦᱚᱸ ᱢᱟᱲᱟᱝ",
-  "timeLater": "ᱟᱨᱦᱚᱸ ᱛᱟᱭᱚᱢ",
   "startNew": "ᱠᱮᱞᱚᱨᱤ ᱞᱮᱠᱷᱟ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱱᱟᱶᱟ ᱠᱟᱱᱟ ᱥᱮ ᱵᱟᱝ?",
   "startNewYes": "ᱦᱮᱸ, ᱵᱩᱡᱷᱟᱹᱣ ᱟᱹᱧ ᱢᱮ",
   "startNewYesNote": "5 ᱠᱷᱟᱴᱚ ᱥᱟᱦᱴᱟ",

@@ -3287,8 +3287,17 @@
       }
     }
   },
-  "timeEarlier": "Earlier",
-  "timeLater": "Later",
+  "timeHour": "Hour",
+  "timeMinutes": "Minutes",
+  "timeHalf": "Half of the day",
+  "remindFollows": "{name} follows your usual time",
+  "@remindFollows": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "startNew": "Is counting calories new to you?",
   "startNewYes": "Yes, explain it to me",
   "startNewYesNote": "5 short pages",

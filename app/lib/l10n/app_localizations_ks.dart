@@ -4893,10 +4893,18 @@ class AppLocalizationsKs extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'برٛونٛہہ';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'پَتہٕ';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'تُہۍ چھِوا گۄڈنِچہِ لَٹہِ کیلوری گَنزران؟';

@@ -1265,8 +1265,6 @@
   "restLeft": "ਆਰਾਮ: {time}",
   "restOver": "ਆਰਾਮ ਪੂਰਾ ਹੋਏ ਨੂੰ {time}",
   "restLength": "{time} ਦਾ ਆਰਾਮ। ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ।",
-  "timeEarlier": "ਪਹਿਲਾਂ",
-  "timeLater": "ਬਾਅਦ ਵਿੱਚ",
   "startNew": "ਕੀ ਕੈਲੋਰੀਆਂ ਗਿਣਨਾ ਤੁਹਾਡੇ ਲਈ ਨਵਾਂ ਹੈ?",
   "startNewYes": "ਹਾਂ, ਮੈਨੂੰ ਸਮਝਾਓ",
   "startNewYesNote": "5 ਛੋਟੇ ਪੰਨੇ",

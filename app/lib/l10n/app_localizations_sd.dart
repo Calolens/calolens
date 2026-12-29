@@ -4870,10 +4870,18 @@ class AppLocalizationsSd extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'थोरो अॻु';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'थोरो पोइ';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'छा कैलोरियूं ॻणणु तव्हां लाइ नओं आहे?';

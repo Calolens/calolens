@@ -4863,10 +4863,18 @@ class AppLocalizationsDoi extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'थोह्‌ड़ा पैह्‌लें';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'थोह्‌ड़ा बाद च';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'क्या कैलोरी गिनना तुंदे आस्तै नमां ऐ?';

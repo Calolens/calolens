@@ -161,6 +161,7 @@ class CaloLensApp extends ConsumerWidget {
 /// With large text the name of a field stands above its text from the start,
 /// where it has more room.
 Widget _withBars(BuildContext context, Widget? child) {
+  clock24 = MediaQuery.alwaysUse24HourFormatOf(context);
   final theme = Theme.of(context);
   return AnnotatedRegion<SystemUiOverlayStyle>(
     value: systemBars,

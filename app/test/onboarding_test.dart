@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/units.dart';
+import 'package:calolens/features/workout/figure/figure.dart';
 import 'package:calolens/features/onboarding/stage.dart';
 import 'package:calolens/widgets/ruler.dart';
 import 'package:drift/drift.dart' show OrderingTerm;
@@ -380,6 +381,30 @@ void main() {
     await a.tap(find.text('Skip'));
     expect(find.text('Play the start again'), findsOneWidget);
     expect(await a.everything(), before);
+    await a.stop();
+  });
+
+  testWidgets('a swipe draws the page again only at its end', (t) async {
+    final a = Start(t);
+    await a.open(settings: const AppSettings(startPage: 'training'));
+    final days = t.getRect(find.bySemanticsLabel('Training days'));
+    await t.tapAt(Offset(days.left + days.width * 2.5 / 7, days.center.dy));
+    await a.settle();
+    await a.next();
+    expect(a.act, Act.plan);
+    final cards = find.byType(PageView);
+    // Every card has its figure before it comes to the front.
+    expect(find.byType(MovingFigure), findsWidgets);
+    final before = t.widget(cards);
+    final g = await t.startGesture(t.getCenter(cards));
+    for (var i = 0; i < 14; i++) {
+      await g.moveBy(const Offset(-18, 0));
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect(identical(t.widget(cards), before), isTrue);
+    await g.up();
+    await a.settle();
+    expect(identical(t.widget(cards), before), isFalse);
     await a.stop();
   });
 

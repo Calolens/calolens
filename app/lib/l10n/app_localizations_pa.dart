@@ -4869,10 +4869,18 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ਪਹਿਲਾਂ';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'ਬਾਅਦ ਵਿੱਚ';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Half of the day';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'ਕੀ ਕੈਲੋਰੀਆਂ ਗਿਣਨਾ ਤੁਹਾਡੇ ਲਈ ਨਵਾਂ ਹੈ?';
