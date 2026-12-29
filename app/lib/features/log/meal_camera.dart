@@ -225,9 +225,12 @@ class _CameraCardState extends State<CameraCard>
     _go();
   }
 
+  /// Not `isCompleted`, which is also true after the wait for a slow camera.
+  bool get _done => _way.value == 1;
+
   /// The drawing waits for the camera before it leaves.
   void _go() {
-    if (_way.isCompleted) return;
+    if (_done) return;
     widget.video == null
         ? _way.animateTo(0.6, duration: const Duration(milliseconds: 780))
         : _way.forward();
@@ -304,10 +307,8 @@ class _CameraCardState extends State<CameraCard>
                           children: [
                             AnimatedBuilder(
                               animation: _way,
-                              builder: (_, child) => Opacity(
-                                opacity: _way.isCompleted ? 1 : 0,
-                                child: child,
-                              ),
+                              builder: (_, child) =>
+                                  Opacity(opacity: _done ? 1 : 0, child: child),
                               child: SizedBox.square(
                                 key: _sign,
                                 dimension: Gap.x26,
@@ -347,7 +348,7 @@ class _CameraCardState extends State<CameraCard>
               AnimatedBuilder(
                 animation: _way,
                 builder: (context, _) {
-                  if (_way.isCompleted) return const SizedBox.shrink();
+                  if (_done) return const SizedBox.shrink();
                   final size = room.biggest, v = _shrink.value;
                   final d = math.min(size.width * 0.6, size.height * 0.5);
                   final start = Rect.fromCenter(

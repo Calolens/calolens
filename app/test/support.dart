@@ -40,6 +40,9 @@ class FakeMealCamera implements MealCamera {
   Object? fails, shootFails;
   int opened = 0, shots = 0;
 
+  /// Opens only after this.
+  Future<void>? slow;
+
   /// How the phone is held, from its motion sensor.
   final holds = StreamController<Hold>.broadcast(sync: true);
 
@@ -53,6 +56,7 @@ class FakeMealCamera implements MealCamera {
   @override
   Future<void> open() async {
     opened++;
+    await slow;
     if (fails case final f?) throw f;
     isOpen = true;
   }

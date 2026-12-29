@@ -207,6 +207,9 @@ void main() {
   late Directory own;
   late FakeMealCamera camera;
 
+  /// The camera of the next page opens only after this.
+  Future<void>? cameraOpens;
+
   setUp(() => own = Directory.systemTemp.createTempSync('calolens_input'));
   tearDown(() => own.deleteSync(recursive: true));
 
@@ -231,7 +234,7 @@ void main() {
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
-          ...(camera = FakeMealCamera()).overrides.cast(),
+          ...(camera = FakeMealCamera()..slow = cameraOpens).overrides.cast(),
           appDataProvider.overrideWithValue(
             AppData(
               db: db,
@@ -882,6 +885,37 @@ void main() {
       await t.pump(const Duration(seconds: 5));
       expect(ai.notes, isEmpty);
       expect(find.byType(ClosingRing), findsNothing);
+      await stop(t);
+    });
+
+    testWidgets('shows the plate until a slow camera is open', (t) async {
+      final opens = Completer<void>();
+      cameraOpens = opens.future;
+      addTearDown(() => cameraOpens = null);
+      await open(t, '/photo');
+      double pill() => t
+          .widget<FadeTransition>(
+            find
+                .descendant(
+                  of: find.byType(CameraCard),
+                  matching: find.byType(FadeTransition),
+                )
+                .first,
+          )
+          .opacity
+          .value;
+      // The drawing and the pill have the same words.
+      final words = find.text('Fit the whole plate in');
+      await t.pump(const Duration(seconds: 3));
+      expect(words, findsNWidgets(2));
+      expect(pill(), 0);
+      opens.complete();
+      await t.pump();
+      await t.pump();
+      await t.pump(const Duration(seconds: 2));
+      await t.pump(const Duration(seconds: 2));
+      expect(words, findsOneWidget);
+      expect(pill(), 1);
       await stop(t);
     });
 
