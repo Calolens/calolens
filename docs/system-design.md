@@ -1,11 +1,10 @@
-# Open-Source AI Calorie Tracker: System Design Draft
+# CaloLens: System Design
 
-**Working name:** OpenPlate (placeholder, check for trademark and app store name conflicts before using)
 **Author:** Aslah
-**Status:** Draft v0.2
-**Date:** 25 December 2026 (v0.1: 9 October 2026)
+**Status:** v0.3. Sections 4 to 6 describe version 0.16.0 of the app
+**Date:** 29 December 2026 (v0.1: 9 October 2026)
 
-> **About this draft.** Sections 4 to 6, 15, 16 and 18 were rewritten on 25 December 2026 for these decisions: no middleman server, users bring their own AI keys, Sarvam AI is the first suggestion, Flutter, and the AGPL-3.0 licence. Research elsewhere dates from 9 October 2026. Free-tier limits, model names, package versions and store policies change often. Anything marked **[verify]** is uncertain or likely to change and should be checked against the linked source before it is relied on. Nothing here is legal advice. Licensing points should be confirmed with a lawyer or the data owner.
+> **How to read this.** Sections 4 to 6 were brought in line with the built app on 29 December 2026. The rest is the plan behind it: sections 15, 16 and 18 are from 25 December 2026, and the research elsewhere is from 9 October 2026. What was measured is in [model-checks.md](model-checks.md). Free-tier limits, model names, package versions and store policies change often. Anything marked **[verify]** is uncertain or likely to change and should be checked against the linked source before it is relied on. Nothing here is legal advice. Licensing points should be confirmed with a lawyer or the data owner.
 
 ## Table of contents
 
@@ -43,11 +42,12 @@ A free, open-source, privacy-first calorie and macro tracker for Android and iOS
 - **Search logging.** Search a food and dish database, or scan a barcode.
 - **Voice and text logging.** Say or type something like "2 idli, sambar and coffee with sugar", in an Indian language or English.
 
-The user picks one of three AI modes:
+AI is optional, and there are two kinds:
 
-- **Quick match:** a small offline model suggests likely dishes
-- **Local AI:** a vision LLM downloaded to the phone
-- **Own key:** the phone calls the user's chosen provider directly. Sarvam AI is suggested first; OpenAI, Anthropic and others remain available
+- **On the phone:** a small model reads nutrition tables, and another one, Quick match, suggests likely dishes for a photo
+- **With the user's own key:** the phone calls the chosen provider directly. Sarvam AI is suggested first; Google, OpenAI, Anthropic and the user's own server remain available
+
+A third kind was planned, a vision LLM on the phone. It is not built.
 
 ### 1.3 Goals (v1)
 
@@ -66,7 +66,7 @@ The user picks one of three AI modes:
 
 ### 1.5 Positioning against Cal AI
 
-| Dimension | Cal AI (as reported) | OpenPlate |
+| Dimension | Cal AI (as reported) | CaloLens |
 | - | - | - |
 | Price | Subscription. Third-party sources report about $9.99/month or $29.99/year; prices are A/B tested **[verify]** | Free. You pay the AI provider only if you bring your own key |
 | AI | Reportedly Anthropic and OpenAI models plus RAG (TechCrunch, 2025) | Your own key, Sarvam AI suggested first, or offline models |
@@ -226,56 +226,57 @@ No app named "Calends" or "Calendz" was found. The reference app is almost certa
 1. **No middleman server, ever.** The project runs no backend. The phone stores the data, does the calculations and calls the user's chosen AI provider directly with the user's own key.
 2. **Ground the numbers in data.** AI identifies dishes and portions. The **food database and plain code calculate the nutrients**. Nutrient values written by an AI are a labelled fallback only.
 3. **Sarvam first, never Sarvam only.** Sarvam AI is the first suggestion at setup. Every provider sits behind the same interfaces, so the user can switch.
-4. **Three modes.** Quick match (small offline model), Local AI (downloaded vision LLM) and Own key (cloud). The app never switches from local to cloud by itself.
+4. **Several small jobs, not one big prompt.** Seven AI jobs each have their own model and provider: photo, words, decision from a photo, decision from words, summary, speech and voice. The engine on the phone calls them in a fixed order and checks every answer. The models never call each other and choose no steps themselves. Without a key, the app never sends anything to an AI provider.
 5. **Explicit consent.** Nothing goes off the device without per-provider consent and a visible indicator.
 6. **Graceful degradation.** Without any AI, the app still works through search, recent foods and favourites. Barcode lookup works for products already cached.
 
 ### 4.2 Component diagram
 
+![You give a voice note, photo, packet or words. The phone leads every step: the engine, the food search, two small models, fixed rules, the calculation, the check of the summary and the encrypted diary. Sarvam's API answers with Saaras, Gemma 4, Prism, Clef and Bulbul](images/system.png)
+
 ```mermaid
 flowchart TB
   subgraph Phone[On the phone]
-    Input[Photo, voice, typed meal, search or barcode]
-    Mode[Mode chosen by the user]
-    Quick[Quick match: small image model]
-    Local[Local AI: vision LLM]
-    Own[Own key: provider adapters]
-    Match[Food database match]
-    Decide[Decision step: dish, portion, hidden fat]
-    Calc[Nutrition calculation in code]
+    Input[Voice, photo, words, packet or search]
+    Engine[Engine: which model does which job]
+    Label[PP-OCRv6 tiny and label code]
+    Bar[ZXing barcode reader]
+    Quick[Quick match: SigLIP 2]
+    Parser[Rules for typed meals]
+    Match[Food database search]
+    Rules[Fixed rules]
+    Calc[Nutrition and range in code]
     Review[User confirms or corrects]
     Diary[(Encrypted diary)]
-    Summary[Summary: template or LLM]
-    Keys[(Keychain or Keystore)]
+    Guard[Check of the summary]
+    Keys[(Keystore)]
   end
   subgraph Direct[Called directly by the phone, no project server]
-    Sarvam[Sarvam API: first suggestion]
-    Others[OpenAI, Anthropic, Gemini, custom address]
+    Hear[Speech: Saaras v4]
+    Name[Naming: Gemma 4]
+    Decide[Decisions: Prism or Clef]
+    Sum[Summary: Gemma 4]
+    Speak[Voice: Bulbul v4 Flash]
     OFF[Open Food Facts: barcode, or a word after a tap]
     PIC[jsDelivr or GitHub: pictures of foods]
-    Files[Public file host: models and food packs]
   end
-  Input ==> Mode
-  Mode ==> Quick
-  Mode ==> Local
-  Mode ==> Own
-  Keys ==> Own
-  Own ==> Sarvam
-  Own ==> Others
-  Quick ==> Match
-  Local ==> Match
-  Own ==> Match
-  Match ==> Decide
-  Decide ==> Calc
-  Calc ==> Review
-  Review ==> Diary
-  Diary ==> Summary
-  Match ==> OFF
-  Files ==> Quick
-  Files ==> Local
+  Input --> Engine
+  Keys --> Engine
+  Engine --> Hear --> Name
+  Engine --> Name
+  Input --> Parser --> Match
+  Input --> Quick --> Match
+  Input --> Label --> Review
+  Input --> Bar --> OFF --> Review
+  Name --> Match
+  Match --> Decide --> Calc
+  Match --> Rules --> Calc
+  Calc --> Review --> Diary
+  Diary --> Sum --> Guard --> Speak
+  PIC --> Match
 ```
 
-The decision step uses a cloud decision model only in Own key mode. In the offline modes it uses fixed rules and asks the user. AI summaries follow the same rule: offline modes use a template or the local model.
+The models named are the defaults with a Sarvam key. When a decision model fails or none is set, the fixed rules answer and the app asks the user more. Without a model for the summary, or when the check fails, the app shows a fixed sentence.
 
 ### 4.3 Layering
 
@@ -342,7 +343,7 @@ An **LLM** can name anything and write a summary, but its stated confidence is l
 | Step | Order | Model type | Job |
 | - | - | - | - |
 | 1. Name | Before | Vision LLM, or speech-to-text plus LLM | List each dish or item in open wording |
-| 2. Match | Before | None (search on the phone) | Find up to about 10 database candidates per item |
+| 2. Match | Before | None (search on the phone) | Find up to 6 database candidates per item |
 | 3. Decide | Middle, all questions in one call per meal | Decision model | Pick the candidate, portion size and hidden-fat level, with probabilities |
 | 4. Calculate | Middle | None (code) | Portion grams x nutrients per 100 g / 100 |
 | 5. Confirm | Middle | None (user) | Correct anything, starting with the least certain answers |
@@ -356,10 +357,10 @@ An **LLM** can name anything and write a summary, but its stated confidence is l
 sequenceDiagram
   participant U as User
   participant App as App on the phone
-  participant V as Vision LLM on Sarvam API
+  participant V as Gemma 4 on Sarvam API
   participant DB as Food database on the phone
   participant D as Clef on Sarvam API
-  participant S as Sarvam 105B
+  participant S as Gemma 4 on Sarvam API
   U->>App: Take or import a photo
   App->>App: Resize, strip EXIF and GPS
   App->>U: Consent check on first use
@@ -374,6 +375,7 @@ sequenceDiagram
   U->>App: Confirm or edit
   App->>S: Confirmed numbers only, no photo
   S->>App: Short summary in the user's language
+  App->>App: Check numbers and script, or use a fixed sentence
 ```
 
 ### 5.3 Stages
@@ -446,13 +448,13 @@ The LLM receives confirmed numbers and goals, writes two or three sentences and 
 This is where Sarvam's own models are the strongest fit, because the input is Indian-language speech and text.
 
 1. **Speech:** Saaras v4 turns speech into text. Its documentation lists 22 Indian languages plus English, with a mode for mixed-language speech.
-2. **Items:** Sarvam 105B turns "2 idli, sambar and filter coffee with sugar" into the item list. A rule-based parser handles simple entries offline.
+2. **Items:** Gemma 4, called through Sarvam's API, turns "2 idli, sambar and filter coffee with sugar" into the item list. A rule-based parser handles simple entries offline.
 3. **Decide:** Sarvam Prism picks between database candidates and portion sizes. It is text only.
-4. **Reply:** Sarvam 105B writes the summary, and Bulbul can read it aloud.
+4. **Reply:** Gemma 4 writes the summary, code checks it (`summary_guard.dart`), and Bulbul can read it aloud.
 
 The microphone starts when the page opens and stops about two seconds after the last word. `QuietJudge` (`features/log/quiet.dart`) compares the loudness of each moment with the quietest and the loudest ones of the same recording. When it cannot tell the voice from the noise, it waits for the button. When nobody speaks for about 8 seconds, the recording is deleted and nothing is sent. The setting `types_meals` remembers whether the keyboard or the microphone was used last.
 
-Sarvam 105B and Prism cover 10 Indian languages plus English, fewer than Saaras. For other languages, translate first with Sarvam-Translate or show the summary in English.
+The first plan had Sarvam 105B for the items and the summary. In [our checks](model-checks.md) Gemma 4 kept numbers and language more often, so it is the default for both. Prism is documented for 10 Indian languages plus English, fewer than Saaras. Summaries come in the same 11 languages.
 
 ### 5.5 Item schema
 
@@ -480,12 +482,16 @@ This is the smallest format every LLM adapter must return. It is validated on th
 
 Reject or flag grams outside 1 to 2000 and any energy density above 900 kcal per 100 g. If parsing fails, retry once, then let the user choose another provider or enter the meal by hand.
 
-### 5.6 Offline modes
+### 5.6 On the phone, without internet
 
-| Mode | Naming | Deciding | Status |
-| - | - | - | - |
-| Quick match (default without a key) | SigLIP 2 compares the photo with the app's dish list | User picks from the top suggestions | One community test reported 84.3% on 941 photos of 20 Indian dishes. Repeat it before relying on it |
-| Local AI | Gemma 4 E2B or a small Qwen3.5 model | Fixed rules, then the user | Choose by testing. Gemma 4 E4B scored 0.40 F1 against 0.77 for GPT-4o on 200 mostly Italian meal photos |
+| Job | How | Status |
+| - | - | - |
+| Read a nutrition table | PP-OCRv6 tiny finds the lines (1.0 MB) and reads them (1.2 MB, and a copy of the same size for short lines) on LiteRT. Our code in `food_core/label.dart` sorts rows and columns, converts units and marks what does not add up | In the app since 0.11.0. Of 262 values on 45 new labels, 89.3% were right and 2.3% wrong without a mark |
+| Read a barcode | ZXing, which is code and not AI | In the app |
+| Recognise a dish | Quick match: SigLIP 2 (185 MB, optional download) compares the photo with 113 foods, and the user picks | Right first on 69 of 72 clear web photos on a computer. Not yet seen working on a real phone |
+| Understand a typed meal | Rules in `food_core/text_parser.dart` | In the app |
+| Decide amount and oil | Fixed rules, then the user | In the app |
+| Vision LLM on the phone | Gemma 4 E2B or a small Qwen3.5 model | Not built. Gemma 4 E4B scored 0.40 F1 against 0.77 for GPT-4o on 200 mostly Italian meal photos |
 
 **Laya** (Apache-2.0, about 0.4B parameters) is the open decision model small enough to consider for phones. Its own model card reports near-chance scores for the base checkpoints on typed decisions and over-confident probabilities. Its published ONNX build is about 1.7 GB, and no phone results were found. Treat it as an experiment for offline text decisions after fine-tuning, not as a dependency.
 
@@ -508,8 +514,16 @@ abstract interface class Summariser {
   Future<String> summarise(ConfirmedMeal meal, String language);
 }
 
+abstract interface class LabelCopier {      // a nutrition table, on request
+  Future<PrintedLabel> copyLabel(ImageInput image);
+}
+
 abstract interface class Transcriber {
-  Future<String> transcribe(AudioInput audio, String? language);
+  Future<String> transcribe(AudioInput audio);
+}
+
+abstract interface class Speaker {
+  Future<Uint8List> speak(String text, String languageCode);
 }
 ```
 
@@ -517,16 +531,17 @@ Each provider also exposes its data policy, its capabilities and a health check.
 
 ### 6.2 Sarvam AI: the first suggestion
 
-One Sarvam key covers the whole app:
+One Sarvam key covers all seven jobs:
 
 | Job | Model on the Sarvam API | Made by | Price before GST |
 | - | - | - | - |
 | Speech to text | Saaras v4 (`saaras:v4`) | Sarvam | Rs 0.49 per minute |
-| Parse text, write summary | Sarvam 105B (`sarvam-105b`) | Sarvam | Rs 10 in, Rs 25 out per 1M tokens (introductory) |
+| Parse text, write summary | Gemma 4 31B (`gemma4`) | **Google** | Rs 35 in, Rs 90 out per 1M tokens |
+| The same, if chosen on the Engine page | Sarvam 105B (`sarvam-105b`) | Sarvam | Rs 10 in, Rs 25 out per 1M tokens (introductory) |
 | Decide from text | Sarvam Prism (`sarvam-prism`) | Sarvam | Rs 4 per 1M input tokens |
 | Read text aloud | Bulbul v4 Flash (`bulbul:v4-flash`) | Sarvam | Rs 2 per 1,000 characters |
-| Read food labels | Sarvam Vision (`sarvam-vision-v1`) | Sarvam | Rs 0.50 to 2.50 per page |
-| **Name dishes in a photo** | Gemma 4 31B (`gemma4`); test against Qwen 3.8 27B (`qwen38-27b`) | **Google; Alibaba** | Rs 35 in, Rs 90 out per 1M tokens (Gemma) |
+| Copy a nutrition table, only after a tap on "Read with Sarvam AI" | Gemma 4 31B (`gemma4`) | **Google** | As above |
+| **Name dishes in a photo** | Gemma 4 31B (`gemma4`) | **Google** | Rs 35 in, Rs 90 out per 1M tokens (Gemma) |
 | **Decide from a photo** | Clef (`clef`) | **Cloudflare** | Rs 20 per 1M input tokens |
 
 **The limit to state plainly:** Sarvam's own models do not recognise meals in photos. Sarvam 105B and Prism are text only, and Sarvam Vision is documented for documents. Meal photos go to open models made by others and served through Sarvam's API. No published result was found for any of these models on Indian meal photos, so "best for Indian food photos" is untested.
@@ -561,7 +576,7 @@ Sarvam's Indian-language strength is better supported. Sarvam reports 82.5 for P
 - The models in the picker come from two places: the ones a release was built with (`knownModels` of each provider) and the provider's own list, asked for when the picker opens. Models only on the second are marked as untried.
 - Setup offers "Use Sarvam AI" first, then "Choose another provider", then "Continue offline".
 - If a call fails, the app says why and offers the next option. It does not send the photo to a second provider without asking.
-- Local models are optional downloads with a checksum, Wi-Fi only by default. Gemma 4 E2B is about 2.6 GB.
+- The model for Quick match is an optional download with a checksum. The models for nutrition tables come with the app.
 
 ### 6.6 Keys and data
 
@@ -879,6 +894,8 @@ Keep repository interfaces, UUIDs and `updated_at` fields, because backup mergin
 ## 16. Roadmap
 
 ### 16.1 Sarvam Year-End Hackathon
+
+This was the plan of 25 December. The app has grown beyond it since: see the [release notes](releases).
 
 **What the organisers' pages say, checked on 25 December 2026:**
 

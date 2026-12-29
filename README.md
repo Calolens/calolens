@@ -1,17 +1,93 @@
 # CaloLens
 
-**A free, open-source calorie and macro tracker for Android, made for Indian meals.** Say it, type it, take a photo or scan a packet. Check the result, and save it to a diary that stays on your phone.
+**Say your meal in your own language. Several AI models, a food database and plain code turn it into numbers you can check.** CaloLens is a free, open-source calorie and macro tracker for Android, made for Indian meals and for people who train. Powered by [Sarvam AI](https://www.sarvam.ai).
 
 [![Latest release](https://img.shields.io/github/v/release/Calolens/calolens?include_prereleases&label=release)](../../releases)
 [![Tests](https://github.com/Calolens/calolens/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/github/license/Calolens/calolens?label=licence)](LICENSE)
 
-**[Website](https://calolens.github.io)** · **[Download the newest APK](../../releases)** · [How to install](#install) · [What it cannot do yet](#limits-of-this-version)
+**[Watch the demo video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing)** · **[Download the newest APK](../../releases)** · [Website](https://calolens.github.io) · [How it works](#not-a-wrapper) · [What it cannot do yet](#limits-of-this-version)
 
 <p align="center">
   <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. The camera opens at once and takes a photo of a masala dosa, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
 </p>
 <p align="center"><sub>From a photo to a saved meal, with a summary in Hindi. The picture in the camera is an example, and the waiting time for the AI is shortened.</sub></p>
+
+## The problem, and our answer
+
+Counting calories sounds simple until lunch is Indian. Nobody eats in grams: it is two idlis, a katori of sambar and half a ladle of chutney. The oil in the pan is on no photo. And a chatbot that is asked "how many calories?" answers with a guess that nobody can check.
+
+CaloLens splits the question into small ones and gives each to the part that is best at it. AI hears, names and picks. A food database supplies the numbers. Plain code does the sums and shows a range. You have the last word.
+
+## Built for "Hit the Gym"
+
+This is our entry for the track **Hit the Gym** of the Sarvam Year-End Hackathon. A training plan tells you what to lift. It rarely helps with the other half: eating enough protein and the right amount of energy, from the food you really eat. CaloLens puts both into one app.
+
+| | What the app does |
+| - | - |
+| **Set a goal** | Lose fat, build muscle or both. Calories, protein, carbs and fat follow [published formulas and studies](docs/goals-and-training.md), not from an AI, and you can edit each one |
+| **Eat for it** | Every logged meal fills your protein, carbs and fat for the day |
+| **Train** | Ready plans for the gym or at home, 74 exercises with a moving figure and the working muscles in colour, sets, weights, and a rest that counts down |
+| **See if it works** | Trends for food, weight and training. With enough entries, a check-in every two weeks compares them with your goal. It suggests a change, and you decide |
+| **Understand it** | Ten short guides, from protein in Indian food to sleep, each with its studies |
+
+## Not a wrapper
+
+A wrapper sends one prompt to one model and shows what comes back. CaloLens is **multi-model orchestration**: seven AI jobs and five models, called in a fixed order by an engine on your phone. Each model gets one small job, and code checks what comes back.
+
+<p align="center">
+  <img src="docs/images/system.png" width="720" alt="You give a voice note, photo, packet or words. Your phone leads: the engine, 15,772 foods, plain code, PP-OCRv6 tiny, SigLIP 2, ZXing, fixed rules, a text check and the encrypted diary. It asks Sarvam's API for one small job at a time: Saaras v4 hears, Prism picks, Bulbul v4 Flash speaks, Gemma 4 by Google names foods, and Clef by Cloudflare picks from photos.">
+</p>
+
+### Seven jobs, one Sarvam key
+
+| Job | Model | Made by | If it fails or is missing |
+| - | - | - | - |
+| Hear a spoken meal | **Saaras v4** | **Sarvam** | You type the meal |
+| Name the foods in words | Gemma 4 31B | Google | [Rules on the phone](packages/food_core/lib/src/text_parser.dart) read simple meals |
+| Name the foods in a photo | Gemma 4 31B | Google | Search, or Quick match on the phone |
+| Pick the food, amount and oil from words | **Prism** | **Sarvam** | Fixed rules, and the app asks you |
+| Pick the food, amount and oil from a photo | Clef | Cloudflare | Fixed rules, and the app asks you |
+| Write the summary, in 11 languages | Gemma 4 31B | Google | A fixed sentence with your numbers |
+| Read it aloud | **Bulbul v4 Flash** | **Sarvam** | You read it |
+
+All seven run through Sarvam's API with one key. We name the makers, because three of the seven jobs run on Sarvam's own models and four on open models that Sarvam hosts. These are the defaults, chosen after [our own checks](docs/model-checks.md). The **Engine** page in Settings changes the model of any job.
+
+**Why Sarvam?** The app starts with speech in Indian languages, mixed with English, and ends with speech again. Saaras covers 22 Indian languages and English. Prism answers fixed questions with a probability for each option, so the app knows when to ask you. Bulbul reads the result to people who would rather listen.
+
+### One breakfast, step by step
+
+These are real answers from one spoken meal: *"Two idlis, one katori of sambar, and a filter coffee with sugar."* Four models take part, and between them stands code.
+
+<p align="center">
+  <img src="docs/images/spoken-meal.png" width="720" alt="Nine steps. Saaras hears the Hindi sentence. Gemma 4 names idli, sambar and filter coffee with sugar, without calories. The phone searches 15,772 foods. Prism picks filter coffee with sugar at 95 percent. Plain code counts 289 kcal, likely 220 to 360. You check. Gemma 4 writes a Hindi summary. Code checks its numbers and script. Bulbul reads it aloud.">
+</p>
+
+### AI that runs on your phone
+
+<p align="center">
+  <img src="docs/images/on-the-phone.png" width="720" alt="PP-OCRv6 tiny by PaddlePaddle finds the lines of a nutrition table with 1.0 MB and reads them with two copies of 1.2 MB, then our code sorts rows, columns and units. SigLIP 2 by Google, 185 MB and optional, compares a photo with 113 foods. ZXing reads barcodes and rules read typed meals, both without AI.">
+</p>
+
+| On the phone | What we measured |
+| - | - |
+| **PP-OCRv6 tiny** and our label code | On 45 labels it had never seen, 89.3% of 262 values were right and 2.3% were wrong without a mark |
+| **SigLIP 2**, Quick match | On 72 clear web photos, the right dish came first 69 times. On a computer, not yet on a phone |
+
+Photos, tables and numbers stay on the phone in both cases. We converted the text model for phones, cut it to the characters that packets use, and gave it a half-width copy for short lines. [How we measured](docs/model-checks.md).
+
+### The rules behind it
+
+- **No calories from the naming models.** They name foods and amounts. Nutrients come from the food table. Only for a food that is in no table can you ask the AI for an estimate, and it is labelled as one.
+- **80% is the line.** A decision model gives a probability for each option. [Below 0.8](app/lib/features/log/analyser.dart) it puts the question to you. Only oil that nobody mentioned in a spoken or typed meal counts as the usual amount for that dish.
+- **AI text is checked by code.** A summary with a number that is not yours, or in the wrong script, [is thrown away](packages/ai_core/lib/src/summary_guard.dart).
+- **A range, not a false exact number.** Oil and portion size decide how wide it is.
+- **Something always works.** Without AI, without a key and without internet you can still search, type, scan a table and log.
+- **No server of ours.** The phone calls the provider with your own key, which stays in the phone's secure storage. The diary is encrypted, meal photos lie in the app's own storage. See the [threat model](docs/threat-model.md).
+- **Models can be exchanged.** Each provider sits behind [the same small interfaces](packages/ai_core/lib/src/provider.dart), so the rest of the app doesn't change with it.
+- **Built to be repeated.** The food table is [built from sources](tools/food_db_builder) by a script, the [prompts](prompts) are versioned files, and more than 600 tests run in CI, with a signed build for each release.
+
+The whole story is in the [system design](docs/system-design.md).
 
 ## A look inside
 
@@ -42,95 +118,70 @@
   </tr>
 </table>
 
-<sub>Drawn from the code of version 0.11.0 with example meals, the moving picture from 0.16.0, and the onboarding below from 0.13.0 and 0.15.0. The packet is made up.</sub>
-
-There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing). It shows version 0.5.0, before scanning, workouts and the food database.
+<sub>Drawn from the code of version 0.11.0 with example meals, the moving picture at the top from 0.16.0, and the pictures below from 0.13.0 to 0.15.0. The packet is made up.</sub>
 
 ## What it does
 
-**Start by playing**
-
-- **An onboarding you play.** Three dots ask one question on each page and act it out. **New to calories?** Say so, and four short pages explain them, with a seesaw you can load with food. Then you practise logging a meal once, without saving anything. In a few minutes you have a goal, a workout plan if you want one, your language and your units. You can try a first meal, skip everything with one tap, and play it again from Settings.
-
-<p align="center">
-  <img src="docs/images/start.png" width="800" alt="Four pages of the onboarding: a seesaw with a spoon of oil and three katoris of rasam at the same height, foods on a first plate with their calories, three dots stacked as high as the chosen height, and the daily goal with the dots grown into protein, carbs and fat">
-</p>
-
 **Log a meal**
 
-- **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The camera and the microphone start as soon as you choose them: one tap takes the photo, and the app stops listening when you stop talking. The app asks about what a photo cannot show, such as the portion or the oil.
-- **Hold Log and slide.** The four ways to log and the two foods you eat most at this time of day rise above the button. Slide to one and let go.
-- **Same as yesterday.** While the meal of this time of day is empty, one tap logs what you ate yesterday.
-- **From outside the app.** Hold the app icon for photo, speaking and scanning, or share a photo from your gallery with CaloLens.
-- **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet. Each row lights up once it was read, and you compare the numbers with the photo before you save the food as your own.
-- **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
-
-**Know your food**
-
-- **Indian dishes built in.** 76 recipes of our own, with names in several languages and measures such as katori and piece, plus about 13,000 foods from USDA FoodData Central and 2,600 from the UK, among them more than 100 other Indian dishes. Almost all have a picture.
-- **Your food database.** Look through every food, filter the list, correct any number, name or picture, add your own foods, and choose which sources the search uses.
-
-**Reach your goal**
-
-- **Goal calculator.** For losing fat, building muscle or both, with protein, carbs and fat you can edit. [How the numbers are worked out](docs/goals-and-training.md).
-- **Workout log.** Ready plans for the gym or at home, a moving figure with tips for each of the 74 exercises, and a rest that counts down between sets.
-- **Trends and check-ins.** See your week, your weight and your training. Every two weeks the app says whether your goal works.
-- **Reminders, if you want them.** For meals that are not logged yet, workout days, the end of a rest, your weight, the check-in and a backup. All are off at first, each has its own switch and time, and none shows what you ate or weigh.
-- **Ten short guides** on protein from Indian food, calories, training, sleep and more, each with its studies. One icon at the top switches them between English and Hindi, whatever language the app is in.
+- **Say it, type it or take a photo.** The microphone and the camera start by themselves. The app asks about what a photo cannot show, such as the oil.
+- **Scan a packet.** One camera for the barcode and the printed nutrition table. Rows light up as they are read, without internet.
+- **One tap for the usual.** Log yesterday's breakfast again, or hold the Log button, slide to a food and let go.
+- **From outside the app.** Hold the app icon, or share a photo from your gallery with CaloLens.
 
 <p align="center">
   <img src="docs/images/faster.png" width="620" alt="Three pages: the choices above the Log button with two usual foods and four ways to log, the switches for the reminders, and a workout with a rest that counts down">
 </p>
 
+**Know your food**
+
+- **15,772 foods on the phone.** 76 Indian recipes of our own with measures such as katori and piece, more than 100 other Indian dishes in the UK data, and about 13,000 foods from USDA FoodData Central. Almost all have a picture.
+- **Change anything.** Correct a number, name or picture, add your own foods and recipes, and choose which sources the search uses.
+
+**Made for ordinary people**
+
+- **A start you play.** Three dots ask one question on each page and act out the answer. New to calories? Four short pages explain them. You leave with a goal, a plan if you want one, your language and your units.
+
+<p align="center">
+  <img src="docs/images/start.png" width="800" alt="Four pages of the onboarding: a seesaw with a spoon of oil and three katoris of rasam at the same height, foods on a first plate with their calories, three dots stacked as high as the chosen height, and the daily goal with the dots grown into protein, carbs and fat">
+</p>
+
+- **English and 22 Indian languages**, those of the Eighth Schedule of the Constitution. Metric or US units.
+- **Few taps and plain words.** Every control has a label for screen readers, texts grow with the phone's setting, and touch feedback says what happened. The rules are in our [design system](DESIGN.md).
+- **Kind.** No streaks to lose, and no reminder that says you ate too much.
+- **Reminders only if you want them.** All are off at first.
+
 **Yours alone**
 
-- **Your own language.** The app is in English and the 22 languages of the Eighth Schedule of the Indian Constitution. Summaries come in 11 of them, English included, and can be read aloud.
-- **Your own units.** Metric or US, with one switch for weight, height and food amounts. "6 oz chicken" or "half a kilo of watermelon" is understood in both.
-- **Private.** No account, no CaloLens server, no ads and no tracking. The diary is encrypted. Meal photos stay in the app's own storage on the phone, and you can delete them or switch them off.
-- **Your backup, your choice.** One file for a new phone or to keep safe. Lock it with a passphrase, or save it as a normal ZIP that any computer opens. Add your meal photos with one switch. API keys are never in it.
-- **Works offline.** Search, typed meals, nutrition tables, your own foods, products you used before, goals, workouts and trends need no internet. Quick match suggests dishes from a photo on the phone.
+- **Private.** No account, no ads and no tracking. Meal photos stay on the phone.
+- **Your backup, your choice.** One file, locked with a passphrase or as a normal ZIP, with your meal photos if you like.
+- **Open source.** The code, the recipes, the prompts and the test results are all here, under the AGPL-3.0.
 
 CaloLens gives estimates. It is not a medical device and does not replace advice from a professional.
 
-## How a meal becomes numbers
+## Your key, your provider
 
-```mermaid
-flowchart LR
-  A["Photo, voice or text"] --> B["AI names the foods"]
-  B --> C["Food database on the phone"]
-  C --> D["Plain code works out the range"]
-  P["Packet: barcode or table"] --> E
-  D --> E["You check it"]
-  E --> F[("Encrypted diary")]
-```
+AI is optional. You use your own key, and the provider bills you directly. Sarvam AI is suggested because one key does all seven jobs. Several providers can work together.
 
-Without an AI provider, typed meals are understood on the phone, and search and packets work as well. *How CaloLens works* in the app explains each step with drawings.
+| Provider | Photo | Text | Voice | Read aloud |
+| - | - | - | - | - |
+| **Sarvam AI** (suggested) | Yes | Yes | Yes | Yes |
+| Google (Gemini API) | Yes | Yes | Yes | Yes |
+| OpenAI | Yes | Yes | Yes | No |
+| Anthropic | Yes | Yes | No | No |
+| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | With a speech model | No |
+
+Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The privacy screen lists each call, and for Sarvam an estimated cost.
+
+Only the Sarvam connection was tested with a real key. The others are tested against their documented formats.
+
+**About Google:** its [terms](https://ai.google.dev/gemini-api/terms) say that the Gemini API is for professional or business purposes, not for consumer use. With a free key, Google may use what you send to improve its products, and people may read it. The app says so before you agree.
 
 ## Install
 
 Download the APK from [Releases](../../releases). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
 
 **Updating:** from v0.2.1 on, install the new APK over the old one. Your diary and settings stay. v0.1.0 and v0.2.0 had temporary signing keys, so they need this once: save a backup in Settings, uninstall, install the new version and restore the backup.
-
-## AI is optional
-
-You use your own key, and the app talks to the provider directly. The provider bills you.
-
-The **Engine** page in Settings gives each job to a provider and a model: reading a photo, understanding words, choosing the right food and amount, writing the summary, turning speech into text and reading aloud. Several providers can work together. The page suggests a setup for the keys you have.
-
-| Provider | Photo | Text | Voice | Read aloud |
-| - | - | - | - | - |
-| Sarvam AI (suggested) | Yes | Yes | Yes | Yes |
-| Google (Gemini API) | Yes | Yes | Yes | Yes |
-| OpenAI | Yes | Yes | Yes | No |
-| Anthropic | Yes | Yes | No | No |
-| Your own OpenAI-compatible address (HTTPS) | Depends on the model | Yes | With a speech model | No |
-
-Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The key stays in the phone's secure storage. The privacy screen lists each call, and for Sarvam an estimated cost.
-
-Only the Sarvam connection was tested with a real key. The others are tested against their documented formats.
-
-**About Google:** its [terms](https://ai.google.dev/gemini-api/terms) say that the Gemini API is for professional or business purposes, not for consumer use. With a free key, Google may use what you send to improve its products, and people may read it. The app says so before you agree.
 
 ## Limits of this version
 
@@ -158,7 +209,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for the checks and the code layout, [docs/re
 
 ## Documents
 
-[System design](docs/system-design.md) · [Design system](DESIGN.md) · [Implementation plan](docs/implementation-plan.md) · [Goals and training](docs/goals-and-training.md) · [Threat model](docs/threat-model.md) · [Model checks](docs/model-checks.md)
+[System design](docs/system-design.md) · [Design system](DESIGN.md) · [Model checks](docs/model-checks.md) · [Goals and training](docs/goals-and-training.md) · [Threat model](docs/threat-model.md) · [Implementation plan](docs/implementation-plan.md)
 
 ## Licences and sources
 
@@ -170,7 +221,7 @@ The code is under [AGPL-3.0](LICENSE). Data and models have their own terms:
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk) typeface: SIL Open Font License 1.1
 - Names of days and months: Flutter and [Unicode CLDR](https://cldr.unicode.org), Unicode License v3
 - Icons from [Phosphor Icons](https://phosphoricons.com): MIT licence. Four food icons from [Lucide](https://lucide.dev): ISC licence
-- The logos of Sarvam AI, Google, OpenAI and Anthropic belong to their owners. They only show which provider you use, and do not mean that these companies made or endorse CaloLens. The drawing for Google is from Phosphor Icons. The last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
+- The logos of Sarvam AI, Google, OpenAI and Anthropic belong to their owners. In the app and in the drawings above they only show whose model does a job, and do not mean that these companies made or endorse CaloLens. The drawing for Google is from Phosphor Icons. The last two come from [Lobe Icons](https://github.com/lobehub/lobe-icons): MIT licence
 - Pictures of foods: volunteers of [Wikimedia Commons](https://commons.wikimedia.org), each under its own free licence. [All names, licences and links](pictures/catalog.json). Made smaller, and some are cut
 - Packaged foods: [Open Food Facts](https://world.openfoodfacts.org), Open Database License. Fetched when you scan a barcode or tap to search, and kept apart from the other data
 - [PP-OCRv6 tiny](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx) by PaddlePaddle for reading nutrition tables: Apache 2.0. Converted for phones and cut to the characters on packets with `tools/text_reader/convert.py`
