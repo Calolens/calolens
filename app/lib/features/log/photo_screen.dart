@@ -122,6 +122,10 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
   /// an earlier one changes nothing.
   int _cameraTurn = 0;
   final _judge = HintJudge();
+
+  /// The last brightness, and for how many looks it still counts.
+  double? _light;
+  int _lightRests = 0;
   StreamSubscription<Hold>? _holds;
   Hold? _hold;
 
@@ -230,6 +234,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
     final camera = _camera = ref.read(mealCameraProvider)();
     _hasLamp = true;
     _lamp = false;
+    _light = null;
+    _lightRests = 0;
     try {
       await camera.open();
     } on CameraFailure catch (e) {
@@ -267,15 +273,21 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
   Future<void> _look() async {
     final camera = _camera, turn = _cameraTurn;
     if (camera == null || _shooting) return;
-    double? light;
-    try {
-      light = await camera.light();
-    } on Object {
-      // The angle still helps.
+    // The angle is free. Each look at the light sets the camera up again.
+    if (_lightRests > 0) {
+      _lightRests--;
+    } else {
+      _lightRests = 4;
+      try {
+        _light = await camera.light();
+      } on Object {
+        // The angle still helps.
+        _light = null;
+      }
     }
     if (!mounted || turn != _cameraTurn || _shooting) return;
     final before = _judge.now;
-    if (_judge.look(light: light, tilt: _hold?.tilt) != before) {
+    if (_judge.look(light: _light, tilt: _hold?.tilt) != before) {
       setState(() {});
     }
     _lookSoon();
@@ -320,6 +332,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
     Feel.select();
     final on = !_lamp;
     setState(() => _lamp = on);
+    // Soon, but not before the camera is used to it.
+    _lightRests = math.min(_lightRests, 1);
     final works = await _camera?.lamp(on: on) ?? false;
     if (!mounted || works) return;
     setState(() => _lamp = _hasLamp = false);

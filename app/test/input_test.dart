@@ -919,15 +919,27 @@ void main() {
       await stop(t);
     });
 
+    testWidgets('rarely sets the camera up again for the light', (t) async {
+      await open(t, '/photo');
+      final before = camera.looks;
+      for (var i = 0; i < 50; i++) {
+        await t.pump(const Duration(milliseconds: 600));
+      }
+      // In half a minute.
+      expect(camera.looks - before, inInclusiveRange(8, 11));
+      await stop(t);
+    });
+
     testWidgets('gets one hint at a time', (t) async {
       await open(t, '/photo');
       Future<void> look(Hold h) async {
         for (var i = 0; i < 12; i++) {
           camera.holds.add(h);
         }
-        // Two looks have to agree.
-        await t.pump(const Duration(milliseconds: 650));
-        await t.pump(const Duration(milliseconds: 650));
+        // Two looks have to agree, and the light is read every fifth time.
+        for (var i = 0; i < 7; i++) {
+          await t.pump(const Duration(milliseconds: 650));
+        }
         await t.pump();
       }
 

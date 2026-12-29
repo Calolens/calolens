@@ -38,7 +38,7 @@ class FakeMealCamera implements MealCamera {
   double? brightness = 120;
   bool hasLamp = true, isOn = false, isOpen = false;
   Object? fails, shootFails;
-  int opened = 0, shots = 0;
+  int opened = 0, shots = 0, looks = 0;
 
   /// Opens only after this.
   Future<void>? slow;
@@ -64,7 +64,11 @@ class FakeMealCamera implements MealCamera {
   @override
   Widget view() => const ColoredBox(key: live, color: Color(0xFF446644));
   @override
-  Future<double?> light() async => brightness;
+  Future<double?> light() async {
+    looks++;
+    return brightness;
+  }
+
   @override
   Future<XFile> shoot() async {
     shots++;
