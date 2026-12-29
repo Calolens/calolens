@@ -33,6 +33,17 @@ const _first = {
   'chai': 'Milk tea with sugar',
   'biryani': 'Chicken biryani',
   'puttu': 'Puttu',
+  'eggs': 'Eggs, chicken, whole, boiled',
+  'boiled eggs': 'Eggs, chicken, whole, boiled',
+  'boiled egg': 'Eggs, chicken, whole, boiled',
+  'apple': 'Apples, eating, raw, flesh and skin',
+  'apples': 'Apples, eating, raw, flesh and skin',
+  'bananas': 'Bananas, flesh only',
+  'chapatis': 'Roti (chapati)',
+  'idlis': 'Idli',
+  'dosas': 'Plain dosa',
+  'oranges': 'Oranges, flesh only',
+  'cashews': 'Cashew nuts, kernel only, plain',
 };
 
 void main() {

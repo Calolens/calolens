@@ -302,3 +302,34 @@ def test_the_shipped_database_is_up_to_date_with_the_pairs():
     pairs = yaml.safe_load((HERE.parent / "same.yaml").read_text())
     joined = db.execute("SELECT same, count(*), count(DISTINCT source) FROM foods WHERE same NOT NULL GROUP BY same").fetchall()
     assert len(joined) == len(pairs) and all(row[1:] == (2, 2) for row in joined)
+
+
+def test_servings_do_not_take_the_weight_of_something_else():
+    def units(*portions, name="Food", **values):
+        f = {"description": name, "foodPortions": [{"portionDescription": d, "gramWeight": g} for d, g in portions]}
+        return {s["unit"]: s["grams"] for s in build.usda_servings({**f, **values})}
+
+    # A cup of dry corn or of nuts in their shell is not a cup of the food.
+    assert units(("1 cup, unpopped, yields", 193), ("1 cup, popped", 14)) == {"cup": 14}
+    assert units(("1 cup, in shell, yields", 51), ("1 cup", 146)) == {"cup": 146}
+    assert units(("1 cup, dry, yields", 760)) == {}
+    assert units(("piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)", 191)) == {}
+    assert units(("cup, fluid (yields 2 cups whipped)", 239)) == {"cup": 239}
+    # An ounce of almonds is not one almond, and a bag is not one crisp.
+    assert units(("oz (23 whole kernels)", 28.4), ("1 large single serving bag", 85)) == {}
+    assert units(("1 whole fish, any size", 270), ("1 medium fillet", 135)) == {"piece": 135}
+    # More or less than one spoon.
+    assert units(("serving 1/2 cup", 66)) == {"cup": 132}
+    assert units(("serving (3 heaping tsp)", 27)) == {"tsp": 9}
+    assert units(("cup (8 fl oz)", 240), ("tbsp (1/8 cup)", 5)) == {"cup": 240, "tbsp": 5}
+
+
+def test_oil_starts_with_a_spoon():
+    oil = {
+        "description": "Oil, mustard",
+        "foodNutrients": [
+            {"nutrient": {"number": n}, "amount": a} for n, a in [("203", 0), ("204", 100), ("205", 0), ("208", 884)]
+        ],
+        "foodPortions": [{"modifier": "cup", "gramWeight": 218}, {"modifier": "tbsp", "gramWeight": 14}],
+    }
+    assert [s["unit"] for s in build.usda_servings(oil)] == ["tbsp", "cup"]

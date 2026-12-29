@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:training_core/training_core.dart';
@@ -10,6 +12,7 @@ import '../../../widgets/common.dart';
 import '../../../widgets/controls.dart';
 import '../../../widgets/fold.dart';
 import '../../../widgets/surfaces.dart';
+import '../../../widgets/whole_words.dart';
 import '../../guides/guide.dart';
 import '../../workout/figure/figure.dart';
 import '../../workout/figure/moves.dart';
@@ -148,7 +151,7 @@ StartPage planPage(StartContext c) {
     guide: GuideId.training,
     actions: [
       FilledButton(
-        onPressed: () => _follow(c, a.front),
+        onPressed: () => c.once(() => _follow(c, a.front)),
         child: Text(
           a.front?.name(l) == a.followed?.row.name && a.followed != null
               ? l.startNext
@@ -156,7 +159,7 @@ StartPage planPage(StartContext c) {
         ),
       ),
       OutlinedButton(
-        onPressed: () => _follow(c, null),
+        onPressed: () => c.once(() => _follow(c, null)),
         child: Text(l.startNoPlan),
       ),
     ],
@@ -235,7 +238,7 @@ class _PlansState extends State<_Plans> {
     ];
     _at = now == null ? 0 : _cards.indexWhere((c) => c.name(l) == now.row.name);
     _shown = _at;
-    _pages = PageController(initialPage: _at, viewportFraction: 0.86);
+    _pages = PageController(initialPage: _at, viewportFraction: _shows);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _a.change(() => _a.front = _cards[_at]);
     });
@@ -247,11 +250,43 @@ class _PlansState extends State<_Plans> {
     super.dispose();
   }
 
+  static const _figure = 96.0, _least = 196.0, _shows = 0.86;
+
+  static String _note(BuildContext context, PlanCard c) => c.starter != null
+      ? context.l.starter(c.starter!).$2
+      : weekdayNames(context, c.own!.row.weekdays);
+
+  /// The room that the longest card needs, so that no word is cut off.
+  double _height(BuildContext context, {required bool large}) {
+    final l = context.l, text = context.text;
+    final page = math.min(MediaQuery.sizeOf(context).width, 600.0);
+    final inside = (page - 2 * Gap.page) * _shows - 2 * (Gap.x4 + Gap.x18);
+    double tall(String s, TextStyle? style, double width) =>
+        textSize(context, s, style!, width: width).height;
+    return [
+      for (final c in _cards)
+        () {
+          final figure = !large && c.starter != null;
+          final beside = figure ? inside - _figure - Gap.x13 : inside;
+          final fits = c.starter?.weekdays.length == _a.form.trainingDays;
+          final name =
+              tall(c.name(l), text.titleLarge, beside) +
+              (fits
+                  ? tall(l.startPlanFits, text.bodyMedium, beside) + Gap.x18
+                  : 0);
+          return (figure ? math.max(_figure, name) : name) +
+              tall(_note(context, c), text.bodySmall, inside) +
+              Gap.x11 +
+              3 * Gap.x18;
+        }(),
+    ].fold(_least, math.max);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l, large = context.largeText;
     return SizedBox(
-      height: large ? 280 : 196,
+      height: _height(context, large: large),
       child: NotificationListener<ScrollEndNotification>(
         // The rest of the page hears of it once the swipe is over. In the
         // middle of one, drawing it again would make the cards stumble.
@@ -289,7 +324,7 @@ class _PlansState extends State<_Plans> {
                         children: [
                           if (move != null && !large)
                             SizedBox.square(
-                              dimension: 96,
+                              dimension: _figure,
                               child: ExcludeSemantics(
                                 child: IgnorePointer(
                                   // Every card has its figure from the start,
@@ -306,10 +341,8 @@ class _PlansState extends State<_Plans> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               spacing: Gap.x7,
                               children: [
-                                Text(
+                                WholeWords(
                                   card.name(l),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
                                   style: context.text.titleLarge,
                                 ),
                                 if (fits)
@@ -321,9 +354,7 @@ class _PlansState extends State<_Plans> {
                       ),
                       Flexible(
                         child: Text(
-                          starter != null
-                              ? l.starter(starter).$2
-                              : weekdayNames(context, card.own!.row.weekdays),
+                          _note(context, card),
                           style: context.text.bodySmall,
                         ),
                       ),

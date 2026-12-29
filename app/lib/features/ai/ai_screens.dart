@@ -725,7 +725,21 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
     final problem = focus != null && _missing?.$1 == focus
         ? _missing!.$2
         : null;
-    return TextField(
+    // Beside a button a long name would get too small to read.
+    final room = MediaQuery.sizeOf(context).width - 2 * Gap.page - 2 * Gap.x18;
+    final style = context.text.bodyLarge!;
+    final above =
+        suffix is OutlinedButton &&
+        textSize(context, label, style).width +
+                textSize(
+                  context,
+                  context.l.paste,
+                  context.text.labelMedium!,
+                ).width +
+                2 * Gap.x18 +
+                Gap.x9 >
+            room;
+    final field = TextField(
       controller: c,
       focusNode: focus,
       keyboardType: keyboard,
@@ -743,7 +757,9 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
       onChanged: (_) => _changed(),
       decoration: InputDecoration(
         // Long in some languages, and there is only one line.
-        label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+        label: above
+            ? null
+            : FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
         hintText: hint,
         helperText: helper,
         helperMaxLines: 12,
@@ -760,6 +776,15 @@ class _AiProviderScreenState extends ConsumerState<AiProviderScreen> {
                 child: SignedLine(AppIcons.warning, problem, small: true),
               ),
       ),
+    );
+    if (!above) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Gap.x7,
+      children: [
+        ExcludeSemantics(child: Text(label, style: context.text.titleMedium)),
+        Semantics(label: label, child: field),
+      ],
     );
   }
 }

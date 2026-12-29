@@ -637,7 +637,10 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
       if (draft.items.isEmpty) return _tell(_Trouble.noFood);
       _settled = true;
       Feel.found();
-      context.pushReplacement('/review', extra: draft);
+      context.pushReplacement(
+        '/review',
+        extra: draft.copyWith(sentTo: {..._sentTo, ...draft.sentTo}),
+      );
     } on Object catch (e) {
       if (mounted) {
         Feel.stop();
@@ -1189,14 +1192,16 @@ class _CameraButtons extends StatelessWidget {
           onTap: onGallery,
         ),
         Shutter(onTap: onShoot),
-        Semantics(
-          toggled: lamp,
-          child: CircleButton(
-            icon: AppIcons.idea,
-            label: l.lamp,
-            size: Gap.x53,
-            color: lamp ? Hue.yellow : null,
-            onTap: onLamp,
+        MergeSemantics(
+          child: Semantics(
+            toggled: lamp,
+            child: CircleButton(
+              icon: AppIcons.idea,
+              label: l.lamp,
+              size: Gap.x53,
+              color: lamp ? Hue.yellow : null,
+              onTap: onLamp,
+            ),
           ),
         ),
       ],

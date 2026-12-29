@@ -363,7 +363,8 @@ class FoodRepository {
       name: name.trim(),
       brand: brand == null || brand.trim().isEmpty ? null : brand.trim(),
       servingsJson: jsonEncode([for (final s in servings) s.toJson()]),
-      archived: false,
+      // Changing a hidden food does not bring it back.
+      archived: id != null && await isHidden(id),
       updatedAt: DateTime.now(),
       kind: kind?.name,
       kcal: per100g.kcal,
@@ -377,7 +378,7 @@ class FoodRepository {
     );
     final original = await unchanged(row.id);
     final food = _asEdited(row, original);
-    if (original != null && !food.edited) {
+    if (original != null && !food.edited && !row.archived) {
       // Everything is as it was, so there is nothing to keep.
       await restoreOriginal(row.id);
       return original;
@@ -447,6 +448,14 @@ class FoodRepository {
           updatedAt: Value(DateTime.now()),
         ),
       );
+
+  /// The foods that no list and no search shows.
+  Future<Set<String>> hiddenIds() async => {
+    for (final r in await (_db.select(
+      _db.customFoods,
+    )..where((t) => t.archived.equals(true))).get())
+      r.id,
+  };
 
   Future<bool> isHidden(String id) async => (await _row(id))?.archived ?? false;
 
@@ -700,6 +709,8 @@ class FoodRepository {
     final words = {
       ...normalise(query).split(' '),
       ...foldSpelling(query).split(' '),
+      // "Eggs" also finds what is called "egg".
+      ...normalise(query).split(' ').map(singular),
     }..remove('');
     final folded = foldSpelling(query);
     final grams = {

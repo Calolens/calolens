@@ -41,7 +41,8 @@ Future<void> showLogActions(
   WidgetRef ref, [
   MealSlot? slot,
 ]) async {
-  final l = context.l, now = DateTime.now(), day = logDay(context, ref);
+  final l = context.l, now = ref.read(clockProvider)();
+  final day = logDay(context, ref);
   final settings = ref.read(settingsProvider), opened = settings.logTip;
   final tip = slot == null && opened >= 4 && opened < 7;
   if (slot == null && opened >= 0 && opened < 7) {
@@ -420,7 +421,7 @@ Future<void> startLog(
 
 /// Asks how much of [food] was eaten and logs it to today, with undo.
 Future<void> logFood(BuildContext context, WidgetRef ref, Food food) async {
-  final l = context.l, slot = MealSlot.at(DateTime.now());
+  final l = context.l, slot = MealSlot.at(ref.read(clockProvider)());
   final r = await showPortionSheet(
     context,
     food,

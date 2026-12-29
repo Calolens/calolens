@@ -374,7 +374,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
           (BodySex.unspecified, l.preferNotToSay),
         ],
         value: _f.sex,
-        onChanged: (s) => setState(() => _f.sex = s),
+        onChanged: (s) => setState(() {
+          _f.sex = s;
+          // The fastest way to lose depends on it.
+          _f.fitChange();
+        }),
       ),
       const SizedBox(height: Gap.x26),
       RowTile(

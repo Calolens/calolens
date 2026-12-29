@@ -51,7 +51,9 @@ class AiException implements Exception {
     if (status != null) {
       final data = error.response?.data;
       return AiException(
-        _declined(data) ? AiErrorKind.refused : kindForStatus(status),
+        _declined(data)
+            ? AiErrorKind.refused
+            : _worded(data) ?? kindForStatus(status),
         _message(data),
       );
     }
@@ -87,6 +89,27 @@ class AiException implements Exception {
         }.contains(error['code']);
   }
 
+  /// Some services say with a general status what is wrong with the account:
+  /// Google with 400 for a wrong key, OpenAI with 429 and Anthropic with 400
+  /// when the credit is used up.
+  static AiErrorKind? _worded(Object? data) {
+    final error = data is Map ? data['error'] : null;
+    if (error is! Map) return null;
+    final text = '${error['message']}'.toLowerCase();
+    if (error['code'] == 'insufficient_quota' ||
+        error['type'] == 'insufficient_quota' ||
+        text.contains('credit balance is too low')) {
+      return AiErrorKind.payment;
+    }
+    final details = error['details'];
+    if (text.contains('api key not valid') ||
+        details is List &&
+            details.any((d) => d is Map && d['reason'] == 'API_KEY_INVALID')) {
+      return AiErrorKind.auth;
+    }
+    return null;
+  }
+
   static AiErrorKind kindForStatus(int status) => switch (status) {
     401 || 403 => AiErrorKind.auth,
     402 => AiErrorKind.payment,
@@ -102,7 +125,8 @@ class AiException implements Exception {
     Object? m = data;
     if (m is Map) m = m['error'] ?? m['message'] ?? m['detail'];
     if (m is Map) m = m['message'];
-    if (m is! String) return null;
+    // A page of HTML from a server in between says nothing to a person.
+    if (m is! String || m.trimLeft().startsWith('<')) return null;
     // Some services echo part of a wrong key back.
     final clean = m.replaceAll(
       RegExp(r'\b(sk[-_][\w-]{4,}|[\w-]{28,})'),

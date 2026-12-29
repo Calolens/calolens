@@ -27,6 +27,17 @@ StartPage agePage(StartContext c) {
     cue: Cue(Act.age, value: _place(a.years)),
     title: l.startAge,
     note: a.young ? null : l.startAgeNote,
+    onNext: () async {
+      // The goal is only for adults.
+      if (!a.young || !f.hasGoal) return;
+      final undo = await f.removeGoal();
+      if (!c.context.mounted) return;
+      showMessage(
+        c.context,
+        l.goalRemoved,
+        action: MessageAction(label: l.undo, onPressed: undo),
+      );
+    },
     children: [
       Ruler(a.years, name: l.age, unit: l.unitYears, onChanged: a.aged),
       const SizedBox(height: Gap.x18),
@@ -259,7 +270,8 @@ StartPage goalPage(StartContext c) {
     over: _Circles(g, onTap: edit),
     onNext: () async {
       final had = f.hasGoal;
-      if (had && !f.changed) return;
+      // A new weight in the diary can change the number on this page.
+      if (had && !f.changed && g.kcal.round() == f.storedKcal?.round()) return;
       final saved = await f.save();
       if (!had || !c.context.mounted) return;
       showMessage(

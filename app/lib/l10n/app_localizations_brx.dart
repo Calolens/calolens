@@ -4663,9 +4663,6 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get startApp => 'गावनि बायदि खालाम';
 
   @override
-  String get startAppNote => 'मोनथाम स्विच, मोनफा बिन्दोनि मोनसे।';
-
-  @override
   String get startLock => 'बेकआप फाइलफोरखौ लक खालाम';
 
   @override

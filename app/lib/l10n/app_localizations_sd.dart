@@ -4673,9 +4673,6 @@ class AppLocalizationsSd extends AppLocalizations {
   String get startApp => 'इन खे पंहिंजो बणायो';
 
   @override
-  String get startAppNote => 'टे स्विच, हर टिॿिके लाइ हिकु।';
-
-  @override
   String get startLock => 'बैकअप फ़ाइलूं लॉक करियो';
 
   @override

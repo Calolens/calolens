@@ -32,6 +32,15 @@ void main() {
     expect([out.width, out.height], [200, 400]);
   });
 
+  test('a grey picture stays grey', () {
+    final p = photo(64, 48).convert(numChannels: 1);
+    final out = img.decodeJpg(preparePhotoSync(img.encodePng(p))!)!;
+    final c = out.getPixel(20, 20);
+    expect(c.r, greaterThan(90));
+    expect(c.g, closeTo(c.r, 4));
+    expect(c.b, closeTo(c.r, 4));
+  });
+
   test('a file that is not a photo is refused', () {
     expect(preparePhotoSync(img.encodePng(photo(8, 8))), isNull);
     expect(preparePhotoSync(photo(8, 8).toUint8List()), isNull);

@@ -66,7 +66,10 @@ class ProductLookup {
       if (f.id == id) return f;
     }
     final cached = await foods.product(barcode);
-    if (cached != null) return cached.toFood();
+    // With the user's changes, if there are any.
+    if (cached != null) {
+      return await foods.byId('off:$barcode') ?? cached.toFood();
+    }
     if (!_ref.read(settingsProvider).barcodeLookup) {
       throw const LookupException(LookupProblem.off);
     }

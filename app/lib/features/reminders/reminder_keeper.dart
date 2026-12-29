@@ -182,8 +182,23 @@ class _ReminderKeeperState extends ConsumerState<ReminderKeeper> {
       for (final d in facts.trained)
         Reminder(ReminderKind.workout, DateTime.parse(d)).id,
     };
+    // Done since that day, so there is nothing to be reminded of.
+    bool done(int id) {
+      final was = Reminder.of(id);
+      if (was == null) return false;
+      bool since(DateTime? d) => d != null && dayKey(d).compareTo(was.$2) >= 0;
+      return switch (was.$1) {
+        ReminderKind.weight => facts.weighed.any(
+          (d) => d.compareTo(was.$2) >= 0,
+        ),
+        ReminderKind.checkIn => since(facts.checkInSince),
+        ReminderKind.backup => since(facts.lastBackup),
+        _ => false,
+      };
+    }
+
     for (final id in await notices.shown()) {
-      if (old.contains(id)) await notices.remove(id);
+      if (old.contains(id) || done(id)) await notices.remove(id);
     }
   }
 
@@ -203,6 +218,8 @@ class _ReminderKeeperState extends ConsumerState<ReminderKeeper> {
             : '/workout/${running.row.id}';
         // The page may be open already.
         if (go.state.uri.path == path) return;
+        // It is about today, also when the Diary shows another day.
+        ref.read(selectedDayProvider.notifier).today();
         go
           ..go('/')
           ..push<void>(path).ignore();

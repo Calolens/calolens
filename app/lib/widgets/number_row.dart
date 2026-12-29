@@ -99,7 +99,10 @@ class NumberEntry {
   }
 
   /// To store it: the number in metric, or what was typed when that is none.
-  String get stored => _converts && own != null ? '$own' : text.text;
+  String get stored => switch (own) {
+    final v? => show(v),
+    null => text.text,
+  };
 
   /// The number to calculate with. Half a number changes nothing yet.
   double get value => missing ? example : _last = own ?? _last;
@@ -341,6 +344,8 @@ class _FeetRowState extends State<FeetRow> {
       required bool feet,
     }) => Expanded(
       child: Row(
+        // The number comes before its unit in every language.
+        textDirection: TextDirection.ltr,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Flexible(

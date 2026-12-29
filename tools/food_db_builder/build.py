@@ -77,6 +77,35 @@ def usda_nutrients(food):
     return out
 
 
+# The weight of something else: what comes out of a cup of dry rice or of nuts in
+# their shell, a pound of raw meat, or the powder that makes half a cup.
+OTHER_WEIGHT = re.compile(
+    r"guideline|(?<!fluid \()yields|yield from|edible yield|dry, yield|to make|makes about|(topping|skin) from"
+)
+# "1 oz (23 whole kernels)" is no piece, and "1 envelope (1 tbsp)" no spoon.
+PACKED = re.compile(r"^(\d+ )?(oz|lb|package|packet|envelope|scoop)\b")
+# A bag of crisps, a whole pizza and a whole fish are many pieces.
+MANY = {"bag", "order", "bowl", "can", "pot", "drink", "pizza", "fish"}
+SPOONS = {
+    "cup": ["cup", "cups"],
+    "tbsp": ["tbsp", "tablespoon", "tablespoons"],
+    "tsp": ["tsp", "teaspoon", "teaspoons"],
+}
+
+
+def how_many(text, unit):
+    """2 for "serving (2 tbsp)" and 0.5 for "serving 1/2 cup"."""
+    names = "|".join(SPOONS[unit])
+    first = re.search(rf"\b(?:{names})\b", text)
+    n = first and re.search(r"(?:(\d+)[- ])?(?:(\d+)/(\d+)|(\d*\.?\d+)) (?:(?:heaping|rounded|level) )?$", text[: first.start()])
+    if not n:
+        return 1
+    whole, top, bottom, plain = n.groups()
+    if plain:
+        return float(plain) or 1
+    return int(whole or 0) + int(top) / int(bottom)
+
+
 def usda_servings(food):
     """Household measures worth offering, at most one per unit."""
     found = {}  # unit: (preference, grams)
@@ -93,7 +122,7 @@ def usda_servings(food):
             )
             if x and x != "undetermined"
         ).lower()
-        if not grams or "guideline" in text:
+        if not grams or OTHER_WEIGHT.search(text) or PACKED.search(text):
             continue
         ordered = [w for w in normalise(text).split() if not w.isdigit()]
         words = set(ordered)
@@ -113,11 +142,14 @@ def usda_servings(food):
             unit = "piece"
         elif words & {"slice", "slices"}:
             unit = "slice"
-        elif words & {"medium", "piece", "fruit", "egg", "large", "whole", "each"}:
+        elif ordered[:1] == ["piece"] or (
+            words & {"medium", "piece", "fruit", "egg", "large", "whole", "each"} and not words & MANY
+        ):
             unit = "piece"
         if unit is None:
             continue
-        per_unit = round(float(grams) / float(amount), 1)
+        count = how_many(text, unit) if unit in SPOONS else 1
+        per_unit = round(float(grams) / float(amount) / count, 1)
         # The plain measure is best ("1 cup" before "1 cup, mashed"), then the
         # medium size, then whichever comes first.
         plain = itself or (len(ordered) == 1 and ordered[0] not in ("medium", "large"))
@@ -140,6 +172,10 @@ def usda_servings(food):
         del grams["serving"]
         if "piece" not in grams:
             order.sort(key=lambda u: u != same)
+    # Nobody takes a cup of oil.
+    kcal = (usda_nutrients(food) or {}).get("kcal", 0)
+    if "tbsp" in grams and grams.get("cup", 0) * kcal / 100 > 800:
+        order.sort(key=lambda u: u == "cup")
     return [{"unit": u, "grams": grams[u]} for u in order if u in grams]
 
 

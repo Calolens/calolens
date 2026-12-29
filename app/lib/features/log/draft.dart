@@ -209,6 +209,7 @@ class MealDraft {
     required this.id,
     required this.loggedAt,
     required this.slot,
+    this.day,
     this.items = const [],
     this.order = const [],
     this.heardText,
@@ -233,6 +234,10 @@ class MealDraft {
 
   final String id;
   final DateTime loggedAt;
+
+  /// The day of a saved meal, as in [dayKey]. It stays the same in another time
+  /// zone, where [loggedAt] can be on the day before.
+  final String? day;
   final MealSlot slot;
   final List<DraftItem> items;
 
@@ -255,6 +260,9 @@ class MealDraft {
   final bool decisionsFailed;
   final bool isNew;
 
+  /// The day in the Diary that this meal belongs to.
+  DateTime get date => day == null ? loggedAt : DateTime.parse(day!);
+
   Nutrients get total => sumNutrients(items.map((i) => i.nutrients));
   KcalRange get range =>
       items.map((i) => i.range).fold(const KcalRange(0, 0), (a, b) => a + b);
@@ -267,6 +275,7 @@ class MealDraft {
   }) => MealDraft(
     id: id,
     loggedAt: loggedAt ?? this.loggedAt,
+    day: loggedAt == null ? day : null,
     slot: slot ?? this.slot,
     items: items ?? this.items,
     order: order,
@@ -286,7 +295,7 @@ class MealDraft {
     MealRow(
       id: id,
       loggedAt: loggedAt,
-      day: dayKey(loggedAt),
+      day: day ?? dayKey(loggedAt),
       slot: slot.name,
       note: note,
       photoPath: photoPath ?? this.photoPath,

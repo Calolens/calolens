@@ -473,7 +473,7 @@ class SectionTitle extends StatelessWidget {
 
   Widget _title(BuildContext context) => Semantics(
     header: true,
-    child: Text(title, style: context.text.headlineSmall),
+    child: WholeWords(title, style: context.text.headlineSmall),
   );
 }
 

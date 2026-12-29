@@ -56,7 +56,7 @@ void main() {
       final e = weight(70)..units = Units.us;
       expect(e.text.text, '154.3');
       expect(e.own, 70);
-      expect(e.stored, '70.0');
+      expect(e.stored, '70');
       e.units = Units.metric;
       expect((e.text.text, e.own), ('70', 70));
     });

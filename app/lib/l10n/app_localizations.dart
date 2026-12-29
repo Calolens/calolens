@@ -7391,12 +7391,6 @@ abstract class AppLocalizations {
   /// **'Make it yours'**
   String get startApp;
 
-  /// No description provided for @startAppNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Three switches, one dot each.'**
-  String get startAppNote;
-
   /// No description provided for @startLock.
   ///
   /// In en, this message translates to:

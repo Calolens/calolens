@@ -22,7 +22,6 @@ StartPage appPage(StartContext c) {
     stage: 0.17,
     cue: Cue(Act.app, on: [s.hideNumbers, s.keepPhotos, s.lockBackup]),
     title: l.startApp,
-    note: l.startAppNote,
     children: [
       SwitchRow(
         icon: AppIcons.eyeOff,
@@ -112,7 +111,7 @@ StartPage readyPage(StartContext c) {
       ActionPill(
         icon: c.again ? AppIcons.check : AppIcons.diary,
         label: c.again ? l.done : l.startDiary,
-        onPressed: () => c.finish(party: true),
+        onPressed: () => c.once(() => c.finish(party: true)),
       ),
     ],
     children: [
@@ -124,9 +123,10 @@ StartPage readyPage(StartContext c) {
             for (final (icon, text) in [
               (
                 AppIcons.goal,
-                f.hasGoal && !a.young
-                    ? l.goalSaved(fmt(f.goal.kcal))
-                    : l.startNoGoal,
+                switch (f.storedKcal) {
+                  final kcal? => l.goalSaved(fmt(kcal)),
+                  null => l.startNoGoal,
+                },
               ),
               (AppIcons.protein, a.followed?.row.name ?? l.startNoPlan),
               (

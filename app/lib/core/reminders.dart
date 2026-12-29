@@ -184,6 +184,14 @@ class Reminder {
       kind.index * 10 +
       (slot?.index ?? 0);
 
+  /// The kind and the day that an [id] stands for.
+  static (ReminderKind, String)? of(int id) => id < 100
+      ? null
+      : (
+          ReminderKind.values[id % 100 ~/ 10],
+          dayKey(DateTime.utc(1970, 1, 1 + id ~/ 100)),
+        );
+
   @override
   String toString() => '${slot?.name ?? kind.name} $at';
 }
@@ -194,8 +202,8 @@ const restNoticeId = 1;
 /// For the button that shows how a reminder looks.
 const testNoticeId = 2;
 
-/// How long meals and workouts are reminded of after the last meal. Someone
-/// who stopped is left alone.
+/// How long meals are reminded of after the last meal, and workouts after the
+/// last meal or workout. Someone who stopped is left alone.
 const quietAfter = 7;
 
 /// How long after the usual time a meal counts as not logged.
@@ -243,11 +251,19 @@ List<Reminder> planReminders(
   final lastMeal = f.meals
       .map((m) => m.at)
       .fold(since, (a, b) => b.isAfter(a) ? b : a);
-  final end = addDays(lastMeal.isAfter(now) ? today : lastMeal, quietAfter);
+  DateTime until(DateTime last) =>
+      addDays(last.isAfter(now) ? today : last, quietAfter);
+  final end = until(lastMeal);
+  // Someone who only logs workouts has not stopped.
+  final endWorkouts = until(
+    f.trained
+        .map(DateTime.parse)
+        .fold(lastMeal, (a, b) => b.isAfter(a) ? b : a),
+  );
   final logged = {for (final m in f.meals) (m.day, m.slot)};
-  for (var d = today; !d.isAfter(end); d = addDays(d, 1)) {
+  for (var d = today; !d.isAfter(endWorkouts); d = addDays(d, 1)) {
     final day = dayKey(d);
-    if (s.on.contains(ReminderKind.meals)) {
+    if (s.on.contains(ReminderKind.meals) && !d.isAfter(end)) {
       for (final slot in ReminderSettings.meals) {
         if (s.quiet.contains(slot) || logged.contains((day, slot))) continue;
         final minutes = mealTime(s, f, slot);

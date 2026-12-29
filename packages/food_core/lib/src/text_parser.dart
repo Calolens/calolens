@@ -49,7 +49,7 @@ const _numberWords = <String, double>{
 const _fractions = {'½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3};
 
 final _separators = RegExp(
-  r'\s*(?:[,;\n+&]|\s(?:and|plus|aur|und|with a side of|और|तथा|പിന്നെ|മറ്റും|மற்றும்)\s)\s*',
+  r'\s*(?:[,;\n+&]|\s(?:and|plus|aur|اور|und|with a side of|और|तथा|പിന്നെ|മറ്റും|மற்றும்)\s)\s*',
   caseSensitive: false,
 );
 
@@ -61,7 +61,13 @@ final _filler = RegExp(
 /// Splits simple meal text such as "2 idli, sambar and 1 katori dal" into
 /// items, without any AI. Longer sentences are better left to an LLM.
 List<ParsedItem> parseMealText(String text) {
-  final clean = _asciiDigits(text).replaceAll(RegExp(r'[.।]\s*$'), '');
+  final clean = _asciiDigits(text)
+      .replaceAll(RegExp(r'[.।]\s*$'), '')
+      // "1,5 cups" is one and a half. "2,3 vada" is not a number.
+      .replaceAllMapped(
+        RegExp(r'(?<!\d)(\d),(5|25|75)(?!\d)'),
+        (m) => '${m[1]}.${m[2]}',
+      );
   final items = <ParsedItem>[];
   for (final part in clean.split(_separators)) {
     final item = _parsePart(part);
@@ -143,6 +149,7 @@ ParsedItem? _parsePart(String part) {
 String _asciiDigits(String s) {
   const zeros = [
     0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, //
+    0x0660, 0x06F0, // Arabic and Urdu
   ];
   final out = StringBuffer();
   for (final r in s.runes) {

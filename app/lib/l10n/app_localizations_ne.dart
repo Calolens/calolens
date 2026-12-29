@@ -4658,9 +4658,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get startApp => 'आफूअनुसार मिलाउनुहोस्';
 
   @override
-  String get startAppNote => 'तीनवटा स्विच, हरेक थोप्लाको एउटा।';
-
-  @override
   String get startLock => 'ब्याकअप फाइलमा ताला लगाउनुहोस्';
 
   @override

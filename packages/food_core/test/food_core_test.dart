@@ -214,6 +214,8 @@ void main() {
 
   group('text parser', () {
     test('splits the example from the design', () {
+      expect(parseMealText('1,5 cup milk, 2,3 vada').first.quantity, 1.5);
+      expect(parseMealText('2 idli,2 vada'), hasLength(2));
       expect(parseMealText('2 idli, sambar and coffee with sugar'), const [
         ParsedItem('idli', quantity: 2),
         ParsedItem('sambar'),
@@ -257,6 +259,10 @@ void main() {
         const ParsedItem('pound cake'),
       ]);
       expect(parseMealText('२ रोटी'), const [ParsedItem('रोटी', quantity: 2)]);
+      expect(parseMealText('۲ روٹی اور دال'), const [
+        ParsedItem('روٹی', quantity: 2),
+        ParsedItem('دال'),
+      ]);
     });
 
     test('keeps names that contain unit or separator letters', () {

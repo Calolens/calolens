@@ -118,7 +118,7 @@ StartPage platePage(StartContext c) {
             ActionPill(
               icon: AppIcons.check,
               label: l.startAte,
-              onPressed: keep,
+              onPressed: () => c.once(keep),
             ),
             OutlinedButton(
               onPressed: () {

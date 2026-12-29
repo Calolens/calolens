@@ -4715,9 +4715,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startApp => 'നിങ്ങളുടേതാക്കൂ';
 
   @override
-  String get startAppNote => 'മൂന്ന് സ്വിച്ചുകൾ, ഓരോ പൊട്ടിനും ഒന്ന്.';
-
-  @override
   String get startLock => 'ബാക്കപ്പ് ഫയലുകൾ ലോക്ക് ചെയ്യുക';
 
   @override

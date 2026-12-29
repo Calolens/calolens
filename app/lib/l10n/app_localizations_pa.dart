@@ -4677,9 +4677,6 @@ class AppLocalizationsPa extends AppLocalizations {
   String get startApp => 'ਇਸਨੂੰ ਆਪਣਾ ਬਣਾਓ';
 
   @override
-  String get startAppNote => 'ਤਿੰਨ ਸਵਿੱਚ, ਹਰ ਬਿੰਦੀ ਲਈ ਇੱਕ।';
-
-  @override
   String get startLock => 'ਬੈਕਅੱਪ ਫ਼ਾਈਲਾਂ ਲਾਕ ਕਰੋ';
 
   @override

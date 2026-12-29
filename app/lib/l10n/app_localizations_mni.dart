@@ -4656,9 +4656,6 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startApp => 'ꯑꯗꯣꯝꯒꯤ ꯑꯣꯏꯅ ꯁꯦꯝꯕꯤꯌꯨ';
 
   @override
-  String get startAppNote => 'ꯁ꯭ꯋꯤꯆ ꯑꯍꯨꯝ, ꯈꯨꯗꯤꯡꯃꯛꯇ ꯕꯤꯟꯗꯨ ꯑꯃ꯫';
-
-  @override
   String get startLock => 'ꯕꯦꯀꯑꯞ ꯐꯥꯏꯜꯁꯤꯡ ꯂꯣꯛ ꯇꯧꯕꯤꯌꯨ';
 
   @override

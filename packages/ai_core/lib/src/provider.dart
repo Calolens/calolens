@@ -50,6 +50,9 @@ class AnalysisContext {
   ].join('\n');
 }
 
+/// A count of tokens. Some servers write 12 as 12.0.
+int? tokenCount(Object? n) => n is num && n.isFinite ? n.toInt() : null;
+
 /// Bookkeeping for one request, shown on the privacy screen.
 @immutable
 class AiUsage {

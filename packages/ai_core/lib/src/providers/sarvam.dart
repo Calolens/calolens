@@ -82,7 +82,7 @@ class SarvamProvider extends OpenAiCompatibleProvider {
         model: model,
         latency: clock.elapsed,
         inputTokens: usage is Map
-            ? (usage['input_tokens'] ?? usage['prompt_tokens']) as int?
+            ? tokenCount(usage['input_tokens'] ?? usage['prompt_tokens'])
             : null,
         raw: jsonEncode(r['answers']),
       ),

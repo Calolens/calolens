@@ -7,6 +7,7 @@ import 'package:calolens/features/workout/figure/figure.dart';
 import 'package:calolens/features/onboarding/stage.dart';
 import 'package:calolens/widgets/ruler.dart';
 import 'package:drift/drift.dart' show OrderingTerm;
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -294,6 +295,152 @@ void main() {
     await a.next('Start my diary');
     expect(await a.goals(), isEmpty);
     await a.stop();
+  });
+
+  testWidgets('under 18 is remembered, and a goal from before goes', (t) async {
+    final a = Start(t);
+    await a.open();
+    await a.body();
+    while (a.act != Act.app) {
+      await a.next(a.act == Act.plan ? 'No plan' : 'Next');
+    }
+    expect(await a.goals(), hasLength(1));
+    while (a.act != Act.age) {
+      await a.tap(find.bySemanticsLabel('Back'));
+    }
+    await a.type('16');
+    await a.next();
+    expect(find.text('Goal removed'), findsOneWidget);
+    expect(await a.goals(), isEmpty);
+    await a.next();
+    // Opened again, the questions for adults stay away.
+    await a.show(const AppSettings(startPage: 'weight'));
+    await a.next();
+    expect(a.act, Act.training);
+    await a.next();
+    expect(a.act, Act.app);
+    await a.next();
+    await a.next('Later');
+    expect(find.text('No goal yet. You find it in Settings.'), findsOneWidget);
+    await a.stop();
+  });
+
+  testWidgets('the last page names the goal that is stored', (t) async {
+    final a = Start(t);
+    await a.open();
+    await a.body();
+    while (a.act != Act.ready) {
+      await a.next(a.act == Act.ai ? 'Later' : 'Next');
+    }
+    await a.next('Start my diary');
+    final kcal = (await a.goals()).single.kcal;
+    await a.tap(find.text('Settings'));
+    await a.tapText('Play the start again');
+    while (a.act != Act.aim) {
+      await a.next(a.act == Act.log ? 'Not now' : 'Next');
+    }
+    await a.tap(find.text('I have my own number'));
+    await t.enterText(find.byType(TextField).last, '1500');
+    await a.settle();
+    await a.next();
+    await a.next();
+    expect((await a.goals()).single.kcal, 1500);
+    await a.tap(find.text('Undo'));
+    while (a.act != Act.ready) {
+      await a.next(a.act == Act.ai ? 'Later' : 'Next');
+    }
+    expect((await a.goals()).single.kcal, kcal);
+    expect(
+      find.textContaining(kcal.round().toString().substring(1)),
+      findsOneWidget,
+    );
+    await a.stop();
+  });
+
+  testWidgets('other units are no new weight', (t) async {
+    final a = Start(t);
+    await a.open();
+    await a.body();
+    while (a.act != Act.ready) {
+      await a.next(a.act == Act.ai ? 'Later' : 'Next');
+    }
+    await a.next('Start my diary');
+    await a.finish(
+      a.db.customUpdate("UPDATE body_metrics SET day = '2026-01-05'"),
+    );
+    await a.tap(find.text('Settings'));
+    await a.tapText('Play the start again');
+    while (a.act != Act.height) {
+      await a.next(a.act == Act.log ? 'Not now' : 'Next');
+    }
+    await a.tap(find.text('US'));
+    while (a.act != Act.app) {
+      await a.next();
+    }
+    expect(
+      (await a.finish(a.db.select(a.db.bodyMetrics).get())).single.day,
+      '2026-01-05',
+    );
+    await a.stop();
+  });
+
+  testWidgets('a double tap does not stop the plan', (t) async {
+    final a = Start(t);
+    await a.open(settings: const AppSettings(startPage: 'training'));
+    final days = t.getRect(find.bySemanticsLabel('Training days'));
+    await t.tapAt(Offset(days.left + days.width * 2.5 / 7, days.center.dy));
+    await a.settle();
+    await a.next();
+    await a.next('Follow this plan');
+    await a.tap(find.bySemanticsLabel('Back'));
+    await a.tap(find.bySemanticsLabel('Back'));
+    expect(a.act, Act.training);
+    final at = t.getCenter(find.text('Next'));
+    await t.tapAt(at);
+    for (var i = 0; i < 6; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 2)),
+      );
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect(a.act, Act.plan);
+    await t.tap(find.text('No plan'), warnIfMissed: false);
+    await a.settle();
+    expect(
+      (await a.finish(a.db.select(a.db.routines).get())).single.active,
+      isTrue,
+    );
+    await a.stop();
+  });
+
+  testWidgets('no plan name is cut off', (t) async {
+    for (final (width, scale) in [(320.0, 1.0), (360.0, 1.2), (411.0, 1.0)]) {
+      final b = Start(t);
+      await b.open(
+        settings: const AppSettings(startPage: 'training'),
+        size: Size(width, 760),
+        textScale: scale,
+      );
+      final days = t.getRect(find.bySemanticsLabel('Training days'));
+      await t.tapAt(Offset(days.left + days.width * 3.5 / 7, days.center.dy));
+      await b.settle();
+      await b.next();
+      expect(b.act, Act.plan);
+      for (final p in t.renderObjectList<RenderParagraph>(
+        find.descendant(
+          of: find.byType(PageView),
+          matching: find.byType(RichText),
+        ),
+      )) {
+        expect(p.didExceedMaxLines, isFalse);
+        expect(
+          p.size.height,
+          greaterThanOrEqualTo(p.getMaxIntrinsicHeight(p.size.width) - 0.5),
+          reason: '$width $scale ${p.text.toPlainText()}',
+        );
+      }
+      await b.stop();
+    }
   });
 
   testWidgets('pounds and feet are stored in metric', (t) async {

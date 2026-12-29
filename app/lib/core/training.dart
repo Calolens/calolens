@@ -16,6 +16,17 @@ class Workout {
   final List<WorkoutSetRow> sets;
 
   bool get running => row.endedAt == null;
+
+  /// The longest a workout can last. One of another day starts further back.
+  static const _longest = Duration(hours: 12);
+
+  /// Whether it goes on at [now], also after midnight. A workout that is added
+  /// to another day has no real times.
+  bool isLive(DateTime now) {
+    final since = now.difference(row.startedAt);
+    return running && !since.isNegative && since < _longest;
+  }
+
   Iterable<WorkoutSetRow> get done => sets.where((s) => s.doneAt != null);
 
   /// The sets of each exercise, in order.
@@ -183,17 +194,18 @@ class TrainingRepository {
   );
 
   /// Which workout of [plan] comes next.
-  Future<int> nextOf(Plan plan) async {
-    final last =
-        await (_db.select(_db.workouts)
-              ..where(
-                (t) => t.routineId.equals(plan.row.id) & t.endedAt.isNotNull(),
-              )
-              ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
-              ..limit(1))
-            .getSingleOrNull();
-    return nextSession(plan.sessions.length, last?.session);
-  }
+  Future<int> nextOf(Plan plan) => watchNext(plan).first;
+
+  /// The same, and again after a workout ends or is deleted.
+  Stream<int> watchNext(Plan plan) =>
+      (_db.select(_db.workouts)
+            ..where(
+              (t) => t.routineId.equals(plan.row.id) & t.endedAt.isNotNull(),
+            )
+            ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
+            ..limit(1))
+          .watchSingleOrNull()
+          .map((last) => nextSession(plan.sessions.length, last?.session));
 
   // Workouts
 
@@ -356,7 +368,9 @@ class TrainingRepository {
             minutes: !timed
                 ? null
                 : (next.elementAtOrNull(i) ?? next.lastOrNull)?.minutes ??
-                      (x.kind == ExerciseKind.hold ? (low ?? 30) / 60 : 20),
+                      (x.kind == ExerciseKind.hold
+                          ? (low ?? 30) / 60
+                          : (low ?? 20).toDouble()),
             low: low,
             high: high,
           ),
@@ -427,11 +441,15 @@ class TrainingRepository {
   /// Ends a workout. Sets that were not done go. False when none was done, and
   /// then the whole workout goes.
   Future<bool> finish(Workout w, {DateTime? now}) => _db.transaction(() async {
+    // As they are now. The page may not know yet of a set just ticked.
+    final sets = await (_db.select(
+      _db.workoutSets,
+    )..where((t) => t.workoutId.equals(w.row.id))).get();
     final open = [
-      for (final s in w.sets)
+      for (final s in sets)
         if (s.doneAt == null) s,
     ];
-    if (open.length == w.sets.length) {
+    if (open.length == sets.length) {
       await delete(w.row.id);
       return false;
     }

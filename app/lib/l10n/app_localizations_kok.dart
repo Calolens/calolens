@@ -4652,9 +4652,6 @@ class AppLocalizationsKok extends AppLocalizations {
   String get startApp => 'तुमचे आवडी प्रमाण करात';
 
   @override
-  String get startAppNote => 'तीन स्विच, दर थिपक्याक एक.';
-
-  @override
   String get startLock => 'बॅकअप फायलींक कुलूप घालात';
 
   @override

@@ -748,6 +748,55 @@ void main() {
       504: AiErrorKind.timeout,
       529: AiErrorKind.server,
     };
+    test('the words of a reply can say more than its status', () {
+      AiException read(int status, Object? data) {
+        final o = RequestOptions(path: '/');
+        return AiException.from(
+          DioException(
+            requestOptions: o,
+            response: Response(
+              requestOptions: o,
+              statusCode: status,
+              data: data,
+            ),
+          ),
+        );
+      }
+
+      expect(
+        read(400, {
+          'error': {
+            'code': 400,
+            'message': 'API key not valid. Please pass a valid API key.',
+            'status': 'INVALID_ARGUMENT',
+          },
+        }).kind,
+        AiErrorKind.auth,
+      );
+      expect(
+        read(429, {
+          'error': {'message': 'Quota', 'code': 'insufficient_quota'},
+        }).kind,
+        AiErrorKind.payment,
+      );
+      expect(
+        read(400, {
+          'error': {
+            'type': 'invalid_request_error',
+            'message': 'Your credit balance is too low to access the API.',
+          },
+        }).kind,
+        AiErrorKind.payment,
+      );
+      final down = read(502, '<html><h1>502 Bad Gateway</h1></html>');
+      expect(down.kind, AiErrorKind.server);
+      expect(down.detail, isNull);
+    });
+
+    test('tokens can be counted as 12.0', () {
+      expect([tokenCount(12.0), tokenCount(3), tokenCount('x')], [12, 3, null]);
+    });
+
     cases.forEach((status, kind) {
       test('$status is ${kind.name}', () {
         final h = FakeHttp([

@@ -4671,9 +4671,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get startApp => 'ନିଜ ପସନ୍ଦରେ ସଜାନ୍ତୁ';
 
   @override
-  String get startAppNote => 'ତିନୋଟି ସ୍ୱିଚ୍, ପ୍ରତି ବିନ୍ଦୁ ପାଇଁ ଗୋଟିଏ।';
-
-  @override
   String get startLock => 'ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ଲକ୍ କରନ୍ତୁ';
 
   @override

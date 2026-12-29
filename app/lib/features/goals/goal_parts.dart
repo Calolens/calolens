@@ -237,7 +237,10 @@ class AimPicker extends StatelessWidget {
     final weight = units == Units.metric
         ? l.measured(units, Measure.weight, (kg * 20).round() / 20, 2)
         : l.measured(units, Measure.weight, kg);
+    // The goal never goes below the minimum, and then nobody loses that much.
+    final raised = body.maintenanceKcal * (1 + change) < floorFor(body.sex);
     final note = switch (aim) {
+      Aim.lose when raised => null,
       Aim.lose => l.loseAbout(weight, percent(change)),
       Aim.keep => lifts ? l.aimBothNote : null,
       Aim.gain => l.gainAbout(weight, percent(change)),

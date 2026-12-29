@@ -4654,9 +4654,6 @@ class AppLocalizationsAs extends AppLocalizations {
   String get startApp => 'নিজৰ মতে সজাওক';
 
   @override
-  String get startAppNote => 'তিনিটা চুইচ, প্ৰতিটোতে এটাকৈ বিন্দু।';
-
-  @override
   String get startLock => 'বেকআপ ফাইলত তলা মাৰক';
 
   @override

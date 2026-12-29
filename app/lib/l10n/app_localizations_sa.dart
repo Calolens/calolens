@@ -4690,9 +4690,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get startApp => 'स्वानुकूलं करोतु';
 
   @override
-  String get startAppNote => 'त्रयः पिञ्जाः, प्रतिबिन्दु एकः।';
-
-  @override
   String get startLock => 'सुरक्षाप्रतिसञ्चिकाः पिदधातु';
 
   @override

@@ -87,6 +87,8 @@ class _BodyFatState extends State<_BodyFat> {
     example: (widget.estimate * 100).roundToDouble(),
     min: 4,
     max: 60,
+    // Many scales show a decimal.
+    step: 0.5,
     initial: widget.now.from == BodyFatFrom.own
         ? (widget.now.share! * 1000).round() / 10
         : null,

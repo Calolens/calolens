@@ -4663,9 +4663,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startApp => 'নিজের মতো করে নিন';
 
   @override
-  String get startAppNote => 'তিনটি সুইচ, প্রতিটিতে একটি করে বিন্দু।';
-
-  @override
   String get startLock => 'ব্যাকআপ ফাইলে তালা দিন';
 
   @override

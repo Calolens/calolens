@@ -64,6 +64,9 @@ class GoalForm extends ChangeNotifier {
   bool moreCarbs = false;
   bool manual = false, ready = false, hasGoal = false;
 
+  /// The energy of the goal that counts now.
+  double? storedKcal;
+
   /// The answers as they were stored, to know what the user changed.
   String stored = '', storedWeight = '';
 
@@ -85,16 +88,15 @@ class GoalForm extends ChangeNotifier {
     if (_gone) return;
     ready = true;
     hasGoal = goal != null;
+    storedKcal = goal?.kcal;
     if (weights.isNotEmpty) {
       final kg = weights.last.weightKg;
       // A weight typed in pounds has more behind the point in kg.
       weight.set(weight.units == Units.metric ? (kg * 10).round() / 10 : kg);
     }
     if (row != null) read(row.value);
-    if (goal != null && (goal.method == 'manual' || row == null)) {
-      manual = true;
-      kcal.set(goal.kcal);
-    }
+    manual = goal != null && (goal.method == 'manual' || row == null);
+    if (manual) kcal.set(goal!.kcal);
     if (row == null && plan != null) {
       days.set(
         plan.weekdays.toRadixString(2).replaceAll('0', '').length.toDouble(),
@@ -258,9 +260,27 @@ class GoalForm extends ChangeNotifier {
 
   List<NumberEntry> get needed => manual ? [kcal] : [age, height, weight];
 
-  bool get tooYoung {
-    final years = age.typed;
-    return !manual && years != null && years >= 10 && years < 18;
+  bool get tooYoung => !manual && _minor;
+
+  bool get _minor => switch (age.typed) {
+    final years? => years >= 10 && years < 18,
+    null => false,
+  };
+
+  /// Takes the goal away, and returns the way back.
+  Future<Future<void> Function()> removeGoal() async {
+    final goals = await _db.select(_db.goals).get(), kcal = storedKcal;
+    await _db.delete(_db.goals).go();
+    hasGoal = false;
+    storedKcal = null;
+    notifyListeners();
+    return () async {
+      await _db.batch((b) => b.insertAllOnConflictUpdate(_db.goals, goals));
+      if (_gone) return;
+      hasGoal = true;
+      storedKcal = kcal;
+      notifyListeners();
+    };
   }
 
   Goal get suggested => manual
@@ -302,6 +322,7 @@ class GoalForm extends ChangeNotifier {
     });
     _settle();
     hasGoal = true;
+    storedKcal = g.kcal;
     return (goal: g, weight: kg, undo: undo);
   }
 
@@ -345,7 +366,8 @@ class GoalForm extends ChangeNotifier {
           SettingRow(
             key: goalDetailsKey,
             value: jsonEncode({
-              'age': age.own,
+              // Someone under 18 is not asked for a goal, also next time.
+              'age': age.own ?? (_minor ? age.typed : null),
               'height': height.own,
               ...choices,
             }),
