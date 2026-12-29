@@ -28,9 +28,15 @@ On `main` every run ends, even when the next one has started: the next one may b
 
 ## The website
 
-`.github/workflows/site.yml` builds [the website](https://calolens.github.io/calolens/) from `site/` and publishes it with GitHub Pages. It runs when `site/`, the food table or the list of pictures changes on `main`, and after every release, so that the download button always leads to the newest APK. A pull request builds and checks the pages but publishes nothing.
+`.github/workflows/site.yml` builds [the website](https://calolens.github.io) from `site/`. It runs when `site/`, the food table or the list of pictures changes on `main`, and after every release, so that the download button always leads to the newest APK. A pull request builds and checks the pages but publishes nothing.
 
-It needs one setting in the repository, once: Settings, Pages, and under "Source" choose "GitHub Actions". Until then the publishing step fails, and nothing else is affected.
+GitHub gives the address without a folder only to a repository named `calolens.github.io`. The workflow puts the finished pages there, as one commit that replaces the last one. So change the website here, never there.
+
+It needs this set-up once:
+
+1. `Calolens/calolens.github.io` exists and is public. Its Pages settings publish the branch `main` from the folder `/ (root)`.
+2. It has a deploy key with write access: `ssh-keygen -t ed25519 -N '' -f site_key`, then `site_key.pub` under Settings, Deploy keys.
+3. This repository has the secret `SITE_KEY` with the content of `site_key`, under Settings, Secrets and variables, Actions.
 
 ## What the builds keep
 

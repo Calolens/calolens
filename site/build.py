@@ -22,7 +22,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUT = SITE / 'out'
-ADDRESS = 'https://calolens.github.io/calolens/'
+ADDRESS = 'https://calolens.github.io/'
 REPO = 'https://github.com/Calolens/calolens'
 LANGUAGES = {'en': '', 'hi': 'hi/'}
 UNITS = {
