@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- The drawings of the README and docs/system-design.md. Open it in a browser and
+     take a picture of each <main> at twice its size: system.png, spoken-meal.png, on-the-phone.png -->
+<meta charset="utf-8"><title>Drawings</title>
+<style>
+@font-face{font-family:G;src:url(../../app/assets/fonts/SpaceGrotesk-Medium.ttf);font-weight:500}
+@font-face{font-family:G;src:url(../../app/assets/fonts/SpaceGrotesk-SemiBold.ttf);font-weight:600}
+@font-face{font-family:I;src:url(../../app/assets/fonts/CaloLensIcons.ttf)}
+body{margin:0;background:#888;font-family:G,"Noto Sans Devanagari",sans-serif;color:#000;font-weight:500;letter-spacing:-.4px}
+main{width:1000px;box-sizing:border-box;margin:30px;padding:36px;background:#f9faf9;border:2px solid #000;border-radius:44px}
+h1{font-size:64px;font-weight:600;letter-spacing:-3px;line-height:1;margin:4px 0 30px}
+i{font-family:I;font-style:normal;font-weight:400;line-height:1;flex:none;letter-spacing:0}
+.box{border:2px solid #000;border-radius:36px;padding:22px}.y{background:#fcea59}.p{background:#ffd0e2}.b{background:#a7cbf6}.g{background:#ecefec}.w{background:#fff}.k{background:#000!important;color:#fff}
+.head{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:600;margin:0 0 18px 4px;letter-spacing:-1px}.head i{font-size:38px}
+.grid{display:grid;gap:12px}
+.it{background:#fff;border:2px solid #000;border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:14px}.it i{font-size:38px}.it img,.row img{width:38px;height:38px;flex:none}
+b{display:block;font-size:27px;font-weight:600;line-height:1.15}small{display:block;font-size:22px;line-height:1.2;margin-top:2px;opacity:.78}
+.down{display:flex;justify-content:center;gap:16px;align-items:center;font-size:24px;height:62px}.down i{font-size:34px}
+.row{display:grid;grid-template-columns:56px 300px 1fr;gap:18px;align-items:center;border:2px solid #000;border-radius:28px;padding:15px 22px;margin-top:10px;min-height:66px}.row>i{font-size:42px}.row p{margin:0;font-size:26px;line-height:1.25}
+.big{font-size:60px;font-weight:600;letter-spacing:-3px;line-height:1}
+</style>
+<main id="system"><h1>The whole system</h1>
+<div class="box y"><div class="head"><i data-i="body"></i>You</div><div class="grid" style="grid-template-columns:repeat(4,1fr)">
+<div class="it"><i data-i="mic"></i><b>Voice</b></div><div class="it"><i data-i="camera"></i><b>Photo</b></div><div class="it"><i data-i="barcode"></i><b>Packet</b></div><div class="it"><i data-i="chat"></i><b>Words</b></div></div></div>
+<div class="down"><i data-i="down"></i>what you ate <span style="width:60px"></span><i data-i="up"></i>you check and save</div>
+<div class="box g"><div class="head"><i data-i="phone"></i>Your phone leads</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="it k"><i data-i="engine"></i><div><b>The engine</b><small>calls each step</small></div></div>
+<div class="it"><i data-i="table"></i><div><b>15,772 foods</b><small>offline search</small></div></div>
+<div class="it"><i data-i="maths"></i><div><b>Plain code</b><small>works out ranges</small></div></div>
+<div class="it"><i data-i="eye"></i><div><b>PP-OCRv6 tiny</b><small>reads tables</small></div></div>
+<div class="it"><i data-i="photo"></i><div><b>SigLIP 2</b><small>113 foods</small></div></div>
+<div class="it"><i data-i="barcode"></i><div><b>ZXing</b><small>reads barcodes</small></div></div>
+<div class="it"><i data-i="receipt"></i><div><b>Fixed rules</b><small>if a model fails</small></div></div>
+<div class="it"><i data-i="shield"></i><div><b>Text check</b><small>numbers, script</small></div></div>
+<div class="it"><i data-i="lock"></i><div><b>Your diary</b><small>encrypted</small></div></div></div></div>
+<div class="down"><i data-i="down"></i>one small job at a time <span style="width:60px"></span><i data-i="up"></i>answers</div>
+<div class="box b"><div class="head"><img src="../../tools/icons/logos/sarvam.svg" style="width:42px">Sarvam's API, with your own key</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="it"><i data-i="mic"></i><div><b>Saaras v4</b><small>hears, by Sarvam</small></div></div>
+<div class="it"><i data-i="decide"></i><div><b>Prism</b><small>picks, by Sarvam</small></div></div>
+<div class="it"><i data-i="speaker"></i><div><b>Bulbul v4 Flash</b><small>speaks, by Sarvam</small></div></div>
+<div class="it"><i data-i="food"></i><div><b>Gemma 4</b><small>names and writes, Google</small></div></div>
+<div class="it" style="grid-column:span 2"><i data-i="decide"></i><div><b>Clef</b><small>picks from photos, by Cloudflare</small></div></div></div></div>
+</main>
+<main id="spoken-meal"><h1>One spoken breakfast</h1>
+<div class="row b"><img src="../../tools/icons/logos/sarvam.svg" style="width:46px;height:46px"><div><b>Hear</b><small>Saaras v4, by Sarvam</small></div><p>“2 इडली, 1 कटोरी सांभर और 1 filter coffee, चीनी के साथ।”</p></div>
+<div class="row b"><i data-i="food"></i><div><b>Name</b><small>Gemma 4, by Google</small></div><p>idli, 2 pieces. sambar, 1 katori. filter coffee with sugar, 1 cup. No calories.</p></div>
+<div class="row w"><i data-i="search"></i><div><b>Search</b><small>your phone, no AI</small></div><p>Up to 6 candidates for each food, out of 15,772</p></div>
+<div class="row b"><img src="../../tools/icons/logos/sarvam.svg" style="width:46px;height:46px"><div><b>Decide</b><small>Prism, by Sarvam</small></div><p>Filter coffee with sugar: 95%. Oil in the sambar: “nothing was said about it”, 87%</p></div>
+<div class="row w"><i data-i="maths"></i><div><b>Count</b><small>plain code, no AI</small></div><p>150 g of sambar × 57 kcal per 100 g = 86 kcal. The meal: 289, likely 220 to 360</p></div>
+<div class="row y"><i data-i="check"></i><div><b>Check</b><small>you</small></div><p>If something is unclear, the app asks. You can change everything, then save</p></div>
+<div class="row b"><i data-i="notes"></i><div><b>Sum up</b><small>Gemma 4, by Google</small></div><p>“नाश्ते में इडली, सांभर और फिल्टर कॉफी ली गई। इस भोजन में 289 kcal ऊर्जा है।”</p></div>
+<div class="row w"><i data-i="shield"></i><div><b>Check again</b><small>plain code, no AI</small></div><p>A number that is not yours, or the wrong script? The text is thrown away</p></div>
+<div class="row b"><img src="../../tools/icons/logos/sarvam.svg" style="width:46px;height:46px"><div><b>Speak</b><small>Bulbul v4 Flash, by Sarvam</small></div><p>Reads it aloud, if you tap</p></div>
+</main>
+<main id="on-the-phone"><h1>AI that needs no internet</h1><div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="box y"><i data-i="eye" style="font-size:52px"></i><div class="big" style="margin-top:18px">PP-OCRv6 tiny</div><small style="font-size:26px;margin:8px 0 18px">by PaddlePaddle, on LiteRT</small><div class="it"><b>1</b><div><b>Finds the lines</b><small>1.0 MB</small></div></div><div class="it" style="margin-top:10px"><b>2</b><div><b>Reads them</b><small>1.2 MB, and 1.2 MB for short lines</small></div></div><div class="it" style="margin-top:10px"><b>3</b><div><b>Our code sorts and checks</b><small>rows, columns, units, sums</small></div></div></div>
+<div class="box p"><i data-i="photo" style="font-size:52px"></i><div class="big" style="margin-top:18px">SigLIP 2</div><small style="font-size:26px;margin:8px 0 18px">by Google, on LiteRT</small><div class="it"><b>1</b><div><b>Looks at the photo</b><small>185 MB, only if you want it</small></div></div><div class="it" style="margin-top:10px"><b>2</b><div><b>Compares with 113 foods</b><small>and 12 things that are no food</small></div></div><div class="it" style="margin-top:10px"><b>3</b><div><b>You pick from five</b><small>and set the amount</small></div></div></div></div>
+<div class="row w" style="margin-top:12px"><i data-i="barcode"></i><div><b>ZXing</b><small>code, not AI</small></div><p>Reads barcodes</p></div>
+<div class="row w"><i data-i="chat"></i><div><b>Rules for words</b><small>code, not AI</small></div><p>Understand typed meals such as “2 idli and 1 katori sambar”</p></div></main>
+<script>
+const I={body:0xe3a8,mic:0xe326,camera:0xe10e,barcode:0xe0b8,chat:0xe16e,down:0xe03e,up:0xe08e,phone:0xe1e0,engine:0xe9c2,table:0xe1de,maths:0xe538,eye:0xe220,photo:0xe2ca,receipt:0xe3ec,shield:0xe40c,lock:0xe308,decide:0xeadc,speaker:0xe44a,food:0xe262,search:0xe30c,check:0xe182,notes:0xe348};
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=String.fromCodePoint(I[e.dataset.i]));
+</script>

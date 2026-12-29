@@ -670,6 +670,14 @@ The same style on more room: the page is one long sheet of paper with a few stic
 - **Languages.** English and Hindi. The round button with the translate sign leads to the same place in the other one. Other scripts use the visitor's own fonts
 - **Nothing from elsewhere.** No fonts, pictures, scripts or counters from another address, and no cookies
 
+### Drawings in the documents
+
+The README and the system design explain how CaloLens works with drawings in the same style. Their source is `docs/images/drawings.html`, and each picture is taken from it at twice its size.
+
+- 1000px wide, one drawing per picture, on Paper White with a 2px black border, so that it also stands out on GitHub's dark page. No text below 22px, because a phone shows it at about a third of its size
+- Colours say who does the work: yellow is you, blue is a provider in the cloud, white or bone is the phone. The engine is black
+- Every model stands with its maker. Sarvam's logo is unchanged and black, stands only beside Sarvam's own models and its API, and is never larger than a headline. The table or text below repeats what the drawing says
+
 ## Quick Colour Reference
 
 - Text (primary): `#000000`
