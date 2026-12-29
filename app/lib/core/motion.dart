@@ -30,6 +30,9 @@ abstract final class Motion {
   /// The start: one round of hops while the diary opens.
   static const hop = Duration(milliseconds: 900);
 
+  /// The seesaw of the start pages swings until it is level.
+  static const swing = Duration(milliseconds: 1500);
+
   /// How long a wait may be before the app says what it is doing.
   static const patience = Duration(milliseconds: 400);
 

@@ -32,6 +32,7 @@ class AppSettings {
   const AppSettings({
     this.onboarded = false,
     this.startPage = '',
+    this.newToCalories,
     this.engine = const {},
     this.hideNumbers = false,
     this.keepPhotos = true,
@@ -59,6 +60,11 @@ class AppSettings {
     return AppSettings(
       onboarded: flag('onboarded', false),
       startPage: m['start_page'] ?? '',
+      newToCalories: switch (m['new_to_calories']) {
+        '1' => true,
+        '0' => false,
+        _ => null,
+      },
       engine: decodeEngine(m['engine'] ?? '{}'),
       hideNumbers: flag('hide_numbers', false),
       keepPhotos: flag('save_photos', true),
@@ -101,6 +107,9 @@ class AppSettings {
   /// The page of the onboarding that is open, to go on there after the app was
   /// closed.
   final String startPage;
+
+  /// Whether the onboarding explains calories. Null until someone answered.
+  final bool? newToCalories;
 
   /// Who does what. Empty to stay offline.
   final Engine engine;
@@ -154,6 +163,11 @@ class AppSettings {
   Map<String, String> toMap() => {
     'onboarded': onboarded ? '1' : '0',
     'start_page': startPage,
+    'new_to_calories': switch (newToCalories) {
+      true => '1',
+      false => '0',
+      null => '',
+    },
     'engine': encodeEngine(engine),
     'hide_numbers': hideNumbers ? '1' : '0',
     'save_photos': keepPhotos ? '1' : '0',
@@ -179,6 +193,7 @@ class AppSettings {
   AppSettings copyWith({
     bool? onboarded,
     String? startPage,
+    bool? newToCalories,
     Engine? engine,
     bool? hideNumbers,
     bool? keepPhotos,
@@ -201,6 +216,7 @@ class AppSettings {
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
     startPage: startPage ?? this.startPage,
+    newToCalories: newToCalories ?? this.newToCalories,
     engine: engine ?? this.engine,
     hideNumbers: hideNumbers ?? this.hideNumbers,
     keepPhotos: keepPhotos ?? this.keepPhotos,

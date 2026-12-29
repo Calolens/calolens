@@ -4855,4 +4855,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeLater => 'Later';
+
+  @override
+  String get startNew => 'Is counting calories new to you?';
+
+  @override
+  String get startNewYes => 'Yes, explain it to me';
+
+  @override
+  String get startNewYesNote => '5 short pages';
+
+  @override
+  String get startNewNo => 'I have counted before';
+
+  @override
+  String get startNewNoNote => 'Only how to log a meal';
+
+  @override
+  String get startEnergy => 'What is a calorie?';
+
+  @override
+  String get startEnergyNote =>
+      'A small amount of energy. Food gives it, and your body uses it, even while you sleep. The app writes it as kcal.';
+
+  @override
+  String get startEnergySame =>
+      'One spoon of oil has about as much energy as one of these:';
+
+  @override
+  String get startBalance => 'Eat less, the same or more?';
+
+  @override
+  String get startBalanceNote => 'Compared with what your body uses.';
+
+  @override
+  String get startLess => 'Less';
+
+  @override
+  String get startSame => 'The same';
+
+  @override
+  String get startMore => 'More';
+
+  @override
+  String get startLessNote => 'Over weeks, your weight slowly goes down.';
+
+  @override
+  String get startSameNote => 'Your weight stays about the same.';
+
+  @override
+  String get startMoreNote => 'Over weeks, your weight slowly goes up.';
+
+  @override
+  String get startOneDay =>
+      'One day changes very little. Salt and water move the scales too.';
+
+  @override
+  String get startThree => 'We are protein, carbs and fat.';
+
+  @override
+  String get startThreeNote =>
+      'Food is a mix of us. You will see our colours all over the app.';
+
+  @override
+  String get startProtein =>
+      'Builds and repairs your body. Dal, curd, eggs, paneer, fish.';
+
+  @override
+  String get startCarbs => 'Quick energy. Rice, roti, fruit, sugar.';
+
+  @override
+  String get startFatIs => 'A lot of energy in a small space. Oil, ghee, nuts.';
+
+  @override
+  String get startDay => 'One number a day';
+
+  @override
+  String get startDayNote =>
+      'Your goal is about how much to eat in a day. This one is only an example.';
+
+  @override
+  String startDayOf(Object kcal) {
+    return 'of $kcal';
+  }
+
+  @override
+  String get startDayWeek =>
+      'A little more or less is fine. The week counts, not one day.';
+
+  @override
+  String startLog(Object log) {
+    return 'After you eat, tap $log';
+  }
+
+  @override
+  String get startLogNote =>
+      'It is the green button at the bottom of the app. Try it here. Nothing is saved.';
+
+  @override
+  String get startLogEmpty => 'Nothing here yet';
+
+  @override
+  String get startWay => 'Choose a way';
+
+  @override
+  String get startWayNote =>
+      'Voice and photos need a key from an AI service. We come to that later.';
+
+  @override
+  String get startCheck => 'Check it';
+
+  @override
+  String get startCheckSaid => 'You said: “Dal and two rotis.”';
+
+  @override
+  String get startCheckPhoto => 'You took a photo of your plate.';
+
+  @override
+  String get startCheckSearch => 'You typed “dal”.';
+
+  @override
+  String get startCheckScan => 'You held the camera on a packet.';
+
+  @override
+  String get startCheckNote =>
+      'The calories come from a food table. In the app you tap a food to change it or its amount.';
+
+  @override
+  String get startLogged => 'That is all.';
+
+  @override
+  String get startLoggedNote =>
+      'The same after every meal, snack and drink. A guess is better than nothing.';
+
+  @override
+  String get startOtherWay => 'Try another way';
 }

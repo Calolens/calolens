@@ -42,7 +42,7 @@
   </tr>
 </table>
 
-<sub>Drawn from the code of version 0.11.0 with example meals, and the onboarding below from 0.13.0. The packet is made up.</sub>
+<sub>Drawn from the code of version 0.11.0 with example meals, and the onboarding below from 0.13.0 and 0.15.0. The packet is made up.</sub>
 
 There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing). It shows version 0.5.0, before scanning, workouts and the food database.
 
@@ -50,10 +50,10 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 
 **Start by playing**
 
-- **An onboarding you play.** Three dots ask one question on each page and act it out. In a few minutes you have a goal, a workout plan if you want one, your language and your units. You can try a first meal, skip everything with one tap, and play it again from Settings.
+- **An onboarding you play.** Three dots ask one question on each page and act it out. **New to calories?** Say so, and four short pages explain them, with a seesaw you can load with food. Then you practise logging a meal once, without saving anything. In a few minutes you have a goal, a workout plan if you want one, your language and your units. You can try a first meal, skip everything with one tap, and play it again from Settings.
 
 <p align="center">
-  <img src="docs/images/start.png" width="800" alt="Four pages of the onboarding: foods on a first plate with their calories, three dots stacked as high as the chosen height, a workout plan, and the daily goal with the dots grown into protein, carbs and fat">
+  <img src="docs/images/start.png" width="800" alt="Four pages of the onboarding: a seesaw with a spoon of oil and three katoris of rasam at the same height, foods on a first plate with their calories, three dots stacked as high as the chosen height, and the daily goal with the dots grown into protein, carbs and fat">
 </p>
 
 **Log a meal**

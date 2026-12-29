@@ -67,8 +67,18 @@ class Start extends App {
     await tap(find.text('Done'));
   }
 
-  Future<void> body({String age = '30'}) async {
+  /// Past the pages that explain, up to the first plate.
+  Future<void> knows() async {
     await next();
+    expect(act, Act.known);
+    await tap(find.text('I have counted before'));
+    expect(act, Act.log);
+    await next('Not now');
+    expect(act, Act.plate);
+  }
+
+  Future<void> body({String age = '30'}) async {
+    await knows();
     await next();
     await next();
     await type(age);
@@ -110,7 +120,7 @@ void main() {
     final a = Start(t);
     await a.open();
     expect(find.text('Hello.'), findsOneWidget);
-    await a.next();
+    await a.knows();
     await a.next();
     await a.tap(find.text('Both'));
     await a.next();
@@ -191,11 +201,22 @@ void main() {
     await a.stop();
   });
 
+  testWidgets('the dishes have their names in my language', (t) async {
+    final a = Start(t);
+    await a.open(
+      settings: const AppSettings(startPage: 'plate', appLanguage: 'hi'),
+    );
+    expect(find.text('इडली'), findsOneWidget);
+    expect(find.textContaining('Idli'), findsNothing);
+    await a.stop();
+  });
+
   testWidgets('every page can be skipped, and makes up no goal', (t) async {
     final a = Start(t);
     await a.open();
     for (final act in Act.values.where((x) => x != Act.ready)) {
-      await a.show(AppSettings(startPage: act.name));
+      await a.show(AppSettings(startPage: act.name, newToCalories: true));
+      if (act.index <= Act.log.index) expect(a.act, act);
       await a.tap(find.text('Skip'));
       expect(find.text('kcal eaten today'), findsOneWidget, reason: '$act');
       expect((await a.stored())['onboarded'], '1');
@@ -335,8 +356,8 @@ void main() {
     await a.tapText('Play the start again');
     expect(find.text('I have a backup'), findsNothing);
     while (a.act != Act.ai) {
-      expect(find.text('Next'), findsOneWidget, reason: '${a.act}');
-      await a.next();
+      // Only the practice does not start with an answer.
+      await a.next(a.act == Act.log ? 'Not now' : 'Next');
     }
     await a.next('Later');
     await a.next('Done');
@@ -346,7 +367,7 @@ void main() {
     // A changed answer replaces the goal, and Undo brings it back.
     await a.tapText('Play the start again');
     while (a.act != Act.aim) {
-      await a.next();
+      await a.next(a.act == Act.log ? 'Not now' : 'Next');
     }
     await a.tap(find.text('Build muscle'));
     await a.next();
@@ -397,6 +418,69 @@ void main() {
     await a.settle();
     expect(t.binding.hasScheduledFrame, isFalse);
     await a.next();
+    expect(a.act, Act.known);
+    await a.stop();
+  });
+
+  testWidgets('who is new to calories gets them explained', (t) async {
+    final a = Start(t);
+    await a.open();
+    await a.next();
+    await a.tap(find.text('Yes, explain it to me'));
+    expect((await a.stored())['new_to_calories'], '1');
+
+    expect(a.act, Act.energy);
+    await a.next();
+    expect(a.act, Act.balance);
+    expect(find.text('Your weight stays about the same.'), findsOneWidget);
+    await a.tap(find.text('Less'));
+    expect(
+      find.text('Over weeks, your weight slowly goes down.'),
+      findsOneWidget,
+    );
+    await a.next();
+    expect(a.act, Act.three);
+    await a.tap(find.text('Carbs'));
+    await a.next();
+    expect(a.act, Act.day);
+    expect(find.text('400'), findsOneWidget);
+    await a.tap(find.text('Lunch'));
+    expect(find.text('1,050'), findsOneWidget);
+    await a.tap(find.text('Breakfast'));
+    expect(find.text('650'), findsOneWidget);
+    await a.next();
+    expect(a.act, Act.log);
+
+    // Closed here, it goes on here.
+    await a.show(AppSettings.fromMap(await a.stored()));
+    expect(a.act, Act.log);
+    await a.tap(find.bySemanticsLabel('Back'));
+    expect(a.act, Act.day);
+    await a.stop();
+  });
+
+  testWidgets('logging a meal is learned without storing one', (t) async {
+    final a = Start(t);
+    await a.open(settings: const AppSettings(startPage: 'log'));
+    for (final (way, said) in [
+      ('Say or type', 'You said: “Dal and two rotis.”'),
+      ('Photo', 'You took a photo of your plate.'),
+      ('Search', 'You typed “dal”.'),
+      ('Scan', 'You held the camera on a packet.'),
+    ]) {
+      await a.tap(find.text(way == 'Say or type' ? 'Log' : 'Try another way'));
+      expect(find.text('Choose a way'), findsOneWidget);
+      await a.tap(find.text(way));
+      expect(find.text(said), findsOneWidget);
+      // Back is one step, not one page.
+      await a.tap(find.bySemanticsLabel('Back'));
+      expect(find.text('Choose a way'), findsOneWidget);
+      await a.tap(find.text(way));
+      await a.tap(find.text('Save meal'));
+      expect(find.text('That is all.'), findsOneWidget);
+    }
+    expect(await a.finish(a.db.select(a.db.meals).get()), isEmpty);
+    await a.next();
     expect(a.act, Act.plate);
     await a.stop();
   });
@@ -412,7 +496,14 @@ void main() {
       final a = Start(t);
       await a.open(size: size, textScale: scale);
       for (final act in Act.values) {
-        await a.show(AppSettings(startPage: act.name, appLanguage: code));
+        await a.show(
+          AppSettings(
+            startPage: act.name,
+            appLanguage: code,
+            newToCalories: true,
+          ),
+        );
+        if (act.index <= Act.log.index) expect(a.act, act);
         expect(t.takeException(), isNull, reason: '$act');
         await expectLater(t, meetsGuideline(androidTapTargetGuideline));
         await expectLater(t, meetsGuideline(labeledTapTargetGuideline));

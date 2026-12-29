@@ -4886,4 +4886,141 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get timeLater => 'ఇంకా ఆలస్యంగా';
+
+  @override
+  String get startNew => 'కేలరీలు లెక్కించడం మీకు కొత్తా?';
+
+  @override
+  String get startNewYes => 'అవును, నాకు వివరించండి';
+
+  @override
+  String get startNewYesNote => '5 చిన్న పేజీలు';
+
+  @override
+  String get startNewNo => 'నేను ఇంతకు ముందు లెక్కించాను';
+
+  @override
+  String get startNewNoNote => 'భోజనాన్ని ఎలా నమోదు చేయాలో మాత్రమే';
+
+  @override
+  String get startEnergy => 'కేలరీ అంటే ఏమిటి?';
+
+  @override
+  String get startEnergyNote =>
+      'కొద్ది మొత్తంలో శక్తి. దాన్ని ఆహారం ఇస్తుంది, మీ శరీరం ఖర్చు చేస్తుంది, మీరు నిద్రపోతున్నప్పుడు కూడా. యాప్ దీన్ని kcal అని రాస్తుంది.';
+
+  @override
+  String get startEnergySame =>
+      'ఒక స్పూన్ నూనెలోని శక్తి, వీటిలో ఏదైనా ఒకదానిలోని శక్తికి దాదాపు సమానం:';
+
+  @override
+  String get startBalance => 'తక్కువ, సమానంగా లేదా ఎక్కువ తింటే?';
+
+  @override
+  String get startBalanceNote => 'మీ శరీరం ఖర్చు చేసేదానితో పోలిస్తే.';
+
+  @override
+  String get startLess => 'తక్కువ';
+
+  @override
+  String get startSame => 'సమానంగా';
+
+  @override
+  String get startMore => 'ఎక్కువ';
+
+  @override
+  String get startLessNote =>
+      'వారాలు గడిచేకొద్దీ, మీ బరువు నెమ్మదిగా తగ్గుతుంది.';
+
+  @override
+  String get startSameNote => 'మీ బరువు దాదాపు అలాగే ఉంటుంది.';
+
+  @override
+  String get startMoreNote =>
+      'వారాలు గడిచేకొద్దీ, మీ బరువు నెమ్మదిగా పెరుగుతుంది.';
+
+  @override
+  String get startOneDay =>
+      'ఒక్క రోజుతో పెద్దగా ఏమీ మారదు. ఉప్పు, నీళ్ల వల్ల కూడా బరువు పెరుగుతూ తగ్గుతూ ఉంటుంది.';
+
+  @override
+  String get startThree => 'మేమే ప్రోటీన్, కార్బ్స్, కొవ్వు.';
+
+  @override
+  String get startThreeNote =>
+      'ఆహారం అంటే మా కలయిక. యాప్ అంతటా మా రంగులు కనిపిస్తాయి.';
+
+  @override
+  String get startProtein =>
+      'మీ శరీరాన్ని నిర్మిస్తుంది, బాగు చేస్తుంది. పప్పు, పెరుగు, గుడ్లు, పనీర్, చేపలు.';
+
+  @override
+  String get startCarbs => 'త్వరగా అందే శక్తి. అన్నం, రోటీ, పండ్లు, చక్కెర.';
+
+  @override
+  String get startFatIs => 'కొంచెంలోనే చాలా శక్తి. నూనె, నెయ్యి, నట్స్.';
+
+  @override
+  String get startDay => 'రోజుకు ఒకే సంఖ్య';
+
+  @override
+  String get startDayNote =>
+      'రోజుకు సుమారు ఎంత తినాలో అదే మీ లక్ష్యం. ఇది ఒక ఉదాహరణ మాత్రమే.';
+
+  @override
+  String startDayOf(Object kcal) {
+    return 'లక్ష్యం $kcal';
+  }
+
+  @override
+  String get startDayWeek =>
+      'కొంచెం ఎక్కువైనా తక్కువైనా పర్వాలేదు. ఒక్క రోజు కాదు, వారం మొత్తం ముఖ్యం.';
+
+  @override
+  String startLog(Object log) {
+    return 'తిన్న తర్వాత “$log” నొక్కండి';
+  }
+
+  @override
+  String get startLogNote =>
+      'యాప్‌లో కింద ఉండే ఆకుపచ్చ బటన్ అది. ఇక్కడ ప్రయత్నించి చూడండి. ఏదీ సేవ్ అవ్వదు.';
+
+  @override
+  String get startLogEmpty => 'ఇంకా ఏమీ లేదు';
+
+  @override
+  String get startWay => 'ఒక పద్ధతిని ఎంచుకోండి';
+
+  @override
+  String get startWayNote =>
+      'వాయిస్‌కు, ఫోటోలకు ఒక AI సేవ కీ కావాలి. దాని గురించి తర్వాత చూద్దాం.';
+
+  @override
+  String get startCheck => 'సరిచూడండి';
+
+  @override
+  String get startCheckSaid => 'మీరు చెప్పింది: “పప్పు, రెండు రోటీలు.”';
+
+  @override
+  String get startCheckPhoto => 'మీరు మీ ప్లేటును ఫోటో తీశారు.';
+
+  @override
+  String get startCheckSearch => 'మీరు “పప్పు” అని టైప్ చేశారు.';
+
+  @override
+  String get startCheckScan => 'మీరు కెమెరాను ఒక ప్యాకెట్ వైపు పట్టుకున్నారు.';
+
+  @override
+  String get startCheckNote =>
+      'కేలరీలు ఒక ఆహార పట్టిక నుండి వస్తాయి. యాప్‌లో ఒక ఆహారాన్ని నొక్కి, దాన్ని గానీ దాని పరిమాణాన్ని గానీ మార్చవచ్చు.';
+
+  @override
+  String get startLogged => 'అంతే.';
+
+  @override
+  String get startLoggedNote =>
+      'భోజనం చేసినా, స్నాక్ తిన్నా, ఏదైనా తాగినా, ప్రతిసారీ ఇలాగే చేయండి. ఏమీ నమోదు చేయకపోవడం కన్నా, అంచనాగా నమోదు చేయడం మేలు.';
+
+  @override
+  String get startOtherWay => 'మరో పద్ధతి ప్రయత్నించండి';
 }

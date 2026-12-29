@@ -4856,4 +4856,140 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get timeLater => 'મોડું';
+
+  @override
+  String get startNew => 'કેલરી ગણવાનું તમારા માટે નવું છે?';
+
+  @override
+  String get startNewYes => 'હા, મને સમજાવો';
+
+  @override
+  String get startNewYesNote => '5 નાનાં પેજ';
+
+  @override
+  String get startNewNo => 'મેં પહેલાં કેલરી ગણી છે';
+
+  @override
+  String get startNewNoNote => 'ફક્ત ભોજન કેવી રીતે નોંધવું એ';
+
+  @override
+  String get startEnergy => 'કેલરી એટલે શું?';
+
+  @override
+  String get startEnergyNote =>
+      'ઊર્જાની એક નાની માત્રા. એ ખોરાકમાંથી મળે છે અને તમારું શરીર એને વાપરે છે, ઊંઘમાં પણ. એપ એને kcal લખે છે.';
+
+  @override
+  String get startEnergySame =>
+      'એક ચમચી તેલમાં લગભગ એટલી જ ઊર્જા હોય છે જેટલી આમાંથી કોઈ એકમાં:';
+
+  @override
+  String get startBalance => 'ઓછું, એટલું જ કે વધારે ખાઓ તો?';
+
+  @override
+  String get startBalanceNote =>
+      'તમારું શરીર જેટલી ઊર્જા વાપરે છે એની સરખામણીમાં.';
+
+  @override
+  String get startLess => 'ઓછું';
+
+  @override
+  String get startSame => 'એટલું જ';
+
+  @override
+  String get startMore => 'વધારે';
+
+  @override
+  String get startLessNote => 'અઠવાડિયાં વીતે એમ તમારું વજન ધીમે ધીમે ઘટે છે.';
+
+  @override
+  String get startSameNote => 'તમારું વજન લગભગ એટલું જ રહે છે.';
+
+  @override
+  String get startMoreNote => 'અઠવાડિયાં વીતે એમ તમારું વજન ધીમે ધીમે વધે છે.';
+
+  @override
+  String get startOneDay =>
+      'એક દિવસથી બહુ ઓછો ફરક પડે છે. મીઠા અને પાણીથી પણ વજન વધે-ઘટે છે.';
+
+  @override
+  String get startThree => 'અમે પ્રોટીન, કાર્બ્સ અને ચરબી છીએ.';
+
+  @override
+  String get startThreeNote =>
+      'ખોરાક અમારા મિશ્રણથી બને છે. અમારા રંગ તમને આખી એપમાં દેખાશે.';
+
+  @override
+  String get startProtein =>
+      'તમારા શરીરને ઘડે છે અને એનું સમારકામ કરે છે. દાળ, દહીં, ઈંડાં, પનીર, માછલી.';
+
+  @override
+  String get startCarbs => 'ઝડપથી મળતી ઊર્જા. ભાત, રોટલી, ફળ, ખાંડ.';
+
+  @override
+  String get startFatIs => 'થોડી જગ્યામાં ઘણી ઊર્જા. તેલ, ઘી, શિંગ, બદામ.';
+
+  @override
+  String get startDay => 'રોજનો એક આંકડો';
+
+  @override
+  String get startDayNote =>
+      'તમારું લક્ષ્ય કહે છે કે દિવસમાં લગભગ કેટલું ખાવું. આ આંકડો ફક્ત એક ઉદાહરણ છે.';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal માંથી';
+  }
+
+  @override
+  String get startDayWeek =>
+      'થોડું વધારે કે ઓછું ચાલે. મહત્ત્વ આખા અઠવાડિયાનું છે, એક દિવસનું નહીં.';
+
+  @override
+  String startLog(Object log) {
+    return 'ખાધા પછી “$log” પર ટેપ કરો';
+  }
+
+  @override
+  String get startLogNote =>
+      'એ એપમાં સૌથી નીચે આવેલું લીલું બટન છે. અહીં અજમાવી જુઓ. કંઈ સાચવવામાં આવતું નથી.';
+
+  @override
+  String get startLogEmpty => 'અહીં હજી કંઈ નથી';
+
+  @override
+  String get startWay => 'એક રીત પસંદ કરો';
+
+  @override
+  String get startWayNote =>
+      'અવાજ અને ફોટા માટે કોઈ AI સેવાની કી જોઈએ. એની વાત પછીથી કરીશું.';
+
+  @override
+  String get startCheck => 'તપાસી લો';
+
+  @override
+  String get startCheckSaid => 'તમે બોલ્યા: “દાળ અને બે રોટલી.”';
+
+  @override
+  String get startCheckPhoto => 'તમે તમારી થાળીનો ફોટો પાડ્યો.';
+
+  @override
+  String get startCheckSearch => 'તમે “દાળ” લખ્યું.';
+
+  @override
+  String get startCheckScan => 'તમે કેમેરા પેકેટ સામે રાખ્યો.';
+
+  @override
+  String get startCheckNote =>
+      'કેલરી ખોરાકના કોષ્ટકમાંથી આવે છે. એપમાં કોઈ ખોરાક કે એની માત્રા બદલવા માટે એના પર ટેપ કરો.';
+
+  @override
+  String get startLogged => 'બસ, આટલું જ.';
+
+  @override
+  String get startLoggedNote =>
+      'દરેક ભોજન, નાસ્તા અને પીણા પછી આમ જ કરો. કંઈ ન લખવા કરતાં અંદાજ સારો.';
+
+  @override
+  String get startOtherWay => 'બીજી રીત અજમાવો';
 }

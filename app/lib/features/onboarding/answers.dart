@@ -2,10 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:food_core/food_core.dart';
 import 'package:training_core/training_core.dart';
 
+import '../../core/diary.dart' show MealSlot;
 import '../../core/training.dart';
 import '../../widgets/number_row.dart';
 import '../../l10n/app_localizations.dart';
 import '../goals/goal_form.dart';
+import '../log/log_actions.dart' show LogWay;
 import '../workout/workout_text.dart';
 import 'stage.dart';
 
@@ -42,6 +44,17 @@ class Answers extends ChangeNotifier {
   PlanCard? front;
   bool ready = false;
 
+  /// Whether calories have to be explained. Null until it is answered. It is a
+  /// setting, so that it is known after the app was closed.
+  bool? newToCalories;
+
+  /// What the pages that explain are showing. Nothing of it is stored: the dish
+  /// on the seesaw, less or more, the dot that introduces itself, the meals of
+  /// the example day, and the step and the way of logging.
+  int weighed = 0, eaten = 1, met = 0, step = 0;
+  final day = {MealSlot.breakfast};
+  LogWay way = LogWay.speak;
+
   Future<void> load() async {
     await form.load();
     final plans = await _training.watchPlans().first;
@@ -67,6 +80,8 @@ class Answers extends ChangeNotifier {
 
   /// What the page asks for has an answer.
   bool answered(Act act) => switch (act) {
+    Act.known => newToCalories != null,
+    Act.log => step == logSteps,
     Act.age => years.own != null,
     Act.height => form.height.own != null,
     Act.weight => form.weight.own != null,
@@ -74,11 +89,22 @@ class Answers extends ChangeNotifier {
     _ => true,
   };
 
+  /// The steps of logging a meal: Log, the way, the check.
+  static const logSteps = 3;
+
   bool get hasGoalToShow => !young && answered(Act.aim);
 
   /// The pages that apply, in their order.
   List<Act> get pages => [
     Act.hello,
+    Act.known,
+    if (newToCalories ?? false) ...[
+      Act.energy,
+      Act.balance,
+      Act.three,
+      Act.day,
+    ],
+    Act.log,
     Act.plate,
     Act.kitchen,
     Act.age,

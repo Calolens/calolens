@@ -3288,5 +3288,55 @@
     }
   },
   "timeEarlier": "Earlier",
-  "timeLater": "Later"
+  "timeLater": "Later",
+  "startNew": "Is counting calories new to you?",
+  "startNewYes": "Yes, explain it to me",
+  "startNewYesNote": "5 short pages",
+  "startNewNo": "I have counted before",
+  "startNewNoNote": "Only how to log a meal",
+  "startEnergy": "What is a calorie?",
+  "startEnergyNote": "A small amount of energy. Food gives it, and your body uses it, even while you sleep. The app writes it as kcal.",
+  "startEnergySame": "One spoon of oil has about as much energy as one of these:",
+  "startBalance": "Eat less, the same or more?",
+  "startBalanceNote": "Compared with what your body uses.",
+  "startLess": "Less",
+  "startSame": "The same",
+  "startMore": "More",
+  "startLessNote": "Over weeks, your weight slowly goes down.",
+  "startSameNote": "Your weight stays about the same.",
+  "startMoreNote": "Over weeks, your weight slowly goes up.",
+  "startOneDay": "One day changes very little. Salt and water move the scales too.",
+  "startThree": "We are protein, carbs and fat.",
+  "startThreeNote": "Food is a mix of us. You will see our colours all over the app.",
+  "startProtein": "Builds and repairs your body. Dal, curd, eggs, paneer, fish.",
+  "startCarbs": "Quick energy. Rice, roti, fruit, sugar.",
+  "startFatIs": "A lot of energy in a small space. Oil, ghee, nuts.",
+  "startDay": "One number a day",
+  "startDayNote": "Your goal is about how much to eat in a day. This one is only an example.",
+  "startDayOf": "of {kcal}",
+  "@startDayOf": {
+    "placeholders": {
+      "kcal": {}
+    }
+  },
+  "startDayWeek": "A little more or less is fine. The week counts, not one day.",
+  "startLog": "After you eat, tap\u00a0{log}",
+  "@startLog": {
+    "placeholders": {
+      "log": {}
+    }
+  },
+  "startLogNote": "It is the green button at the bottom of the app. Try it here. Nothing is saved.",
+  "startLogEmpty": "Nothing here yet",
+  "startWay": "Choose a way",
+  "startWayNote": "Voice and photos need a key from an AI service. We come to that later.",
+  "startCheck": "Check it",
+  "startCheckSaid": "You said: “Dal and two rotis.”",
+  "startCheckPhoto": "You took a photo of your plate.",
+  "startCheckSearch": "You typed “dal”.",
+  "startCheckScan": "You held the camera on a packet.",
+  "startCheckNote": "The calories come from a food table. In the app you tap a food to change it or its amount.",
+  "startLogged": "That is all.",
+  "startLoggedNote": "The same after every meal, snack and drink. A guess is better than nothing.",
+  "startOtherWay": "Try another way"
 }

@@ -5,6 +5,8 @@ import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/food_sources.dart';
 import 'package:calolens/core/foods.dart';
+import 'package:calolens/features/onboarding/pages/how_pages.dart'
+    show spoonOfOil;
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:food_core/food_core.dart';
@@ -261,6 +263,19 @@ void main() {
     expect(ids.length, lessThan(20));
     expect(await foods.named('"* OR'), isA<Set<String>>());
     expect(await foods.named('  '), isEmpty);
+  });
+
+  test('the dishes on the seesaw weigh as much as a spoon of oil', () async {
+    // 14 g of oil, as the start pages say.
+    final oil = (await foods.byId('usda:2710180'))!.per100g.kcal * 0.14;
+    for (final (id, count) in spoonOfOil) {
+      final f = (await foods.byId(id))!;
+      expect(
+        f.per100g.kcal * f.defaultPortion.grams * count / 100,
+        closeTo(oil, oil * 0.05),
+        reason: f.name,
+      );
+    }
   });
 
   test('the whole list is there, once each', () async {

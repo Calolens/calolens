@@ -4851,4 +4851,139 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get timeLater => 'मात्शें मागीर';
+
+  @override
+  String get startNew => 'कॅलरी मेजप तुमचे खातीर नवें?';
+
+  @override
+  String get startNewYes => 'हय, म्हाका समजायात';
+
+  @override
+  String get startNewYesNote => '5 ल्हान पानां';
+
+  @override
+  String get startNewNo => 'हांवें आदीं कॅलरी मेजल्यात';
+
+  @override
+  String get startNewNoNote => 'फकत जेवण कशें नोंद करप तें';
+
+  @override
+  String get startEnergy => 'कॅलरी म्हणल्यार कितें?';
+
+  @override
+  String get startEnergyNote =>
+      'ऊर्जेचें एक ल्हान प्रमाण. ती खाणांतल्यान मेळटा आनी तुमची कूड ती वापरता, न्हिदेंत लेगीत. ॲप तिका kcal अशें बरयता.';
+
+  @override
+  String get startEnergySame =>
+      'एका चमच्या तेलांत आनी हातूंतल्या खंयच्याय एकांत सुमार सारकीच ऊर्जा आसता:';
+
+  @override
+  String get startBalance => 'उणें, तितलेंच वा चड खाल्यार?';
+
+  @override
+  String get startBalanceNote => 'तुमची कूड जितली ऊर्जा वापरता, तिचे तुळेंत.';
+
+  @override
+  String get startLess => 'उणें';
+
+  @override
+  String get startSame => 'तितलेंच';
+
+  @override
+  String get startMore => 'चड';
+
+  @override
+  String get startLessNote => 'सप्तकां वतात तशें तुमचें वजन सवकास उणें जाता.';
+
+  @override
+  String get startSameNote => 'तुमचें वजन सुमार तितलेंच उरता.';
+
+  @override
+  String get startMoreNote => 'सप्तकां वतात तशें तुमचें वजन सवकास वाडटा.';
+
+  @override
+  String get startOneDay =>
+      'एका दिसान खूब उणो फरक पडटा. मीठ आनी उदक हांकां लागूनय वजन उणें-चड जाता.';
+
+  @override
+  String get startThree => 'आमी प्रोटीन, कार्ब्स आनी फॅट.';
+
+  @override
+  String get startThreeNote =>
+      'खाण आमच्या मिश्रणान तयार जाता. आमचे रंग तुमकां पुराय ॲपांत दिसतले.';
+
+  @override
+  String get startProtein =>
+      'तुमची कूड घडयता आनी तिची दुरुस्ती करता. दाळ, धंय, तांतयां, पनीर, नुस्तें.';
+
+  @override
+  String get startCarbs => 'बेगीन मेळपी ऊर्जा. शीत, रोटी, फळां, साकर.';
+
+  @override
+  String get startFatIs => 'उण्या जाग्यांत खूब ऊर्जा. तेल, तूप, काजू, बदाम.';
+
+  @override
+  String get startDay => 'दिसाक एक आंकडो';
+
+  @override
+  String get startDayNote =>
+      'दिसाक सुमार कितलें खावचें तें तुमचें ध्येय सांगता. हो आंकडो फकत एक देख.';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal पयकीं';
+  }
+
+  @override
+  String get startDayWeek =>
+      'मातशें चड वा उणें जाल्यार चलता. म्हत्व पुराय सप्तकाचें, एका दिसाचें न्हय.';
+
+  @override
+  String startLog(Object log) {
+    return 'खाल्ले उपरांत “$log” हाचेर टॅप करात';
+  }
+
+  @override
+  String get startLogNote =>
+      'तें ॲपांत सगळ्यांत सकयल आशिल्लें पाचवें बटण. हांगा वापरून पळयात. कांयच सेव्ह जायना.';
+
+  @override
+  String get startLogEmpty => 'हांगा अजून कांयच ना';
+
+  @override
+  String get startWay => 'एक पद्दत वेंचात';
+
+  @override
+  String get startWayNote =>
+      'आवाज आनी फोटो हांचे खातीर AI सेवेची चावी जाय. ते विशीं मागीर सांगतले.';
+
+  @override
+  String get startCheck => 'तपासून पळयात';
+
+  @override
+  String get startCheckSaid => 'तुमी सांगलें: “दाळ आनी दोन रोट्यो.”';
+
+  @override
+  String get startCheckPhoto => 'तुमी तुमच्या ताटाचो फोटो काडलो.';
+
+  @override
+  String get startCheckSearch => 'तुमी “दाळ” टायप केलें.';
+
+  @override
+  String get startCheckScan => 'तुमी कॅमेरा पॅकेटा मुखार धरलो.';
+
+  @override
+  String get startCheckNote =>
+      'कॅलरी खाणाच्या तक्त्यांतल्यान येतात. ॲपांत एकादें खाण वा ताचें प्रमाण बदलपाक ताचेर टॅप करात.';
+
+  @override
+  String get startLogged => 'इतलेंच.';
+
+  @override
+  String get startLoggedNote =>
+      'दरेक जेवण, खाण आनी पेय जाले उपरांत अशेंच करात. कांयच बरयनासतना रावचे परस अदमास बरो.';
+
+  @override
+  String get startOtherWay => 'दुसरी पद्दत वापरात';
 }

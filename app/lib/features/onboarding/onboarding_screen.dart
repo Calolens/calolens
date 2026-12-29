@@ -21,6 +21,7 @@ import 'answers.dart';
 import 'pages/app_pages.dart';
 import 'pages/body_pages.dart';
 import 'pages/food_pages.dart';
+import 'pages/how_pages.dart';
 import 'pages/training_pages.dart';
 import 'stage.dart';
 
@@ -36,6 +37,7 @@ class StartPage {
     this.actions,
     this.onNext,
     this.stage = 0.31,
+    this.part = 0,
   });
 
   final Cue cue;
@@ -51,6 +53,9 @@ class StartPage {
 
   /// How much of the page the stage takes.
   final double stage;
+
+  /// Which part of its act it is. Another one comes in like a page.
+  final int part;
 
   /// In place of "Next".
   final List<Widget>? actions;
@@ -69,6 +74,7 @@ class StartContext {
     required this.next,
     required this.finish,
     required this.goTo,
+    required this.step,
   });
 
   final BuildContext context;
@@ -80,6 +86,9 @@ class StartContext {
   final Future<void> Function() next;
   final Future<void> Function({bool party}) finish;
   final void Function(Act) goTo;
+
+  /// Another step of the same page.
+  final void Function(int) step;
 
   GoalForm get form => answers.form;
   AppSettings get settings => ref.watch(settingsProvider);
@@ -163,7 +172,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _show(to, forward: true);
   }
 
+  /// Another step of logging a meal.
+  void _step(int to) {
+    if (_fresh?.isActive ?? false) return;
+    _fresh = Timer(Motion.move, () {});
+    _forward = to > _a.step;
+    _a.change(() => _a.step = to);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
   void _back() {
+    if (_act == Act.log && _a.step > 0 && _a.step < Answers.logSteps) {
+      Feel.turn();
+      return _step(_a.step - 1);
+    }
     final to = _a.pages.where((a) => a.index < _act.index).lastOrNull;
     if (to == null) return;
     Feel.turn();
@@ -202,6 +224,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   StartPage _page(StartContext c) => switch (_act) {
     Act.hello => helloPage(c),
+    Act.known => knownPage(c),
+    Act.energy => energyPage(c),
+    Act.balance => balancePage(c),
+    Act.three => threePage(c),
+    Act.day => dayPage(c),
+    Act.log => logPage(c),
     Act.plate => platePage(c),
     Act.kitchen => kitchenPage(c),
     Act.age => agePage(c),
@@ -220,6 +248,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // An answer given here counts at once, even before it is stored.
+    _a.newToCalories ??= ref.watch(
+      settingsProvider.select((s) => s.newToCalories),
+    );
     // The answers so far decide which pages there are.
     if (!_a.ready && _act != Act.hello) return const Scaffold();
     final l = context.l, pages = _a.pages;
@@ -240,6 +272,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         next: () async => _fresh?.isActive ?? false ? null : _next(),
         finish: _finish,
         goTo: (a) => _show(a, forward: a.index > _act.index),
+        step: _step,
       ),
     );
     // The phone's own bars are no room for the page.
@@ -357,7 +390,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           ),
                         ),
                         child: Column(
-                          key: ValueKey(_act),
+                          key: ValueKey((_act, page.part)),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Semantics(

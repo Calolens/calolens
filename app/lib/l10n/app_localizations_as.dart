@@ -4851,4 +4851,139 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get timeLater => 'আৰু পিছত';
+
+  @override
+  String get startNew => 'কেলৰিৰ হিচাপ আপোনাৰ বাবে নতুন নেকি?';
+
+  @override
+  String get startNewYes => 'হয়, মোক বুজাই দিয়ক';
+
+  @override
+  String get startNewYesNote => '5টা চুটি পৃষ্ঠা';
+
+  @override
+  String get startNewNo => 'মই আগতে হিচাপ কৰিছোঁ';
+
+  @override
+  String get startNewNoNote => 'কেৱল আহাৰ কেনেকৈ টুকি থয়';
+
+  @override
+  String get startEnergy => 'কেলৰি কি?';
+
+  @override
+  String get startEnergyNote =>
+      'অলপমান শক্তি। খাদ্যৰ পৰা ই আহে, আৰু শৰীৰে ইয়াক খৰচ কৰে, শুই থাকোঁতেও। এপত ইয়াক kcal বুলি লিখা হয়।';
+
+  @override
+  String get startEnergySame =>
+      'এচামুচ তেলত যিমান শক্তি থাকে, এইবোৰৰ যিকোনো এটাতো প্ৰায় সিমানেই থাকে:';
+
+  @override
+  String get startBalance => 'কম, সমান নে বেছি খাব?';
+
+  @override
+  String get startBalanceNote => 'আপোনাৰ শৰীৰে যিমান খৰচ কৰে, তাৰ তুলনাত।';
+
+  @override
+  String get startLess => 'কম';
+
+  @override
+  String get startSame => 'সমান';
+
+  @override
+  String get startMore => 'বেছি';
+
+  @override
+  String get startLessNote => 'কেইবাসপ্তাহ ধৰি আপোনাৰ ওজন লাহে লাহে কমে।';
+
+  @override
+  String get startSameNote => 'আপোনাৰ ওজন প্ৰায় একেই থাকে।';
+
+  @override
+  String get startMoreNote => 'কেইবাসপ্তাহ ধৰি আপোনাৰ ওজন লাহে লাহে বাঢ়ে।';
+
+  @override
+  String get startOneDay =>
+      'এদিনত বৰ কমহে সলনি হয়। নিমখ আৰু পানীৰ বাবেও ওজন কম-বেছি হয়।';
+
+  @override
+  String get startThree => 'আমি প্ৰ’টিন, শৰ্কৰা আৰু চৰ্বি।';
+
+  @override
+  String get startThreeNote =>
+      'খাদ্যত আমি মিলি-জুলি থাকোঁ। এপটোৰ সকলোতে আমাৰ ৰং দেখিব।';
+
+  @override
+  String get startProtein =>
+      'শৰীৰ গঢ়ে আৰু মেৰামতি কৰে। দাইল, দৈ, কণী, পনীৰ, মাছ।';
+
+  @override
+  String get startCarbs => 'সোনকালে শক্তি দিয়ে। ভাত, ৰুটি, ফল, চেনি।';
+
+  @override
+  String get startFatIs => 'অলপ ঠাইতে বহুত শক্তি। তেল, ঘিউ, বাদাম।';
+
+  @override
+  String get startDay => 'দিনে এটাই সংখ্যা';
+
+  @override
+  String get startDayNote =>
+      'দিনে মোটামুটি কিমান খাব, সেইটোৱেই আপোনাৰ লক্ষ্য। এই সংখ্যাটো কেৱল এটা উদাহৰণ।';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal-ৰ ভিতৰত';
+  }
+
+  @override
+  String get startDayWeek =>
+      'অলপ কম-বেছি হ’লে একো নহয়। এটা দিন নহয়, গোটেই সপ্তাহটোহে আচল।';
+
+  @override
+  String startLog(Object log) {
+    return 'খোৱাৰ পিছত “$log” টিপক';
+  }
+
+  @override
+  String get startLogNote =>
+      'এইটো এপৰ তলত থকা সেউজীয়া বুটাম। ইয়াতে চেষ্টা কৰি চাওক। একো ছেভ নহয়।';
+
+  @override
+  String get startLogEmpty => 'এতিয়াও একো নাই';
+
+  @override
+  String get startWay => 'এটা উপায় বাছক';
+
+  @override
+  String get startWayNote =>
+      'মাত আৰু ফটোৰ বাবে কোনো AI সেৱাৰ API চাবি লাগে। সেই কথালৈ পিছত আহিম।';
+
+  @override
+  String get startCheck => 'মিলাই চাওক';
+
+  @override
+  String get startCheckSaid => 'আপুনি ক’লে: “দাইল আৰু দুখন ৰুটি।”';
+
+  @override
+  String get startCheckPhoto => 'আপুনি আপোনাৰ থালৰ ফটো তুলিলে।';
+
+  @override
+  String get startCheckSearch => 'আপুনি “দাইল” লিখিলে।';
+
+  @override
+  String get startCheckScan => 'আপুনি এটা পেকেটৰ ফালে কেমেৰা ধৰিলে।';
+
+  @override
+  String get startCheckNote =>
+      'কেলৰি খাদ্য তালিকাৰ পৰা আহে। এপত কোনো খাদ্য বা তাৰ পৰিমাণ সলনি কৰিবলৈ তাত টিপক।';
+
+  @override
+  String get startLogged => 'সিমানেই।';
+
+  @override
+  String get startLoggedNote =>
+      'প্ৰতিটো আহাৰ, জলপান আৰু পানীয়ৰ পিছত একেদৰেই কৰক। একো নিলিখাতকৈ অনুমান কৰি লিখাটো ভাল।';
+
+  @override
+  String get startOtherWay => 'আন উপায় চাওক';
 }

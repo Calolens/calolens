@@ -194,7 +194,7 @@ class _Dishes extends StatelessWidget {
           Semantics(
             button: true,
             label: context.l.startPlateAdd(
-              f.name,
+              context.l.food(f),
               fmt(f.per100g.forGrams(f.defaultPortion.grams).kcal),
             ),
             excludeSemantics: true,
@@ -210,11 +210,11 @@ class _Dishes extends StatelessWidget {
                   child: Column(
                     spacing: Gap.x7,
                     children: [
-                      _Round(f, Gap.x53),
+                      FoodRound(f, Gap.x53),
                       MediaQuery.withClampedTextScaling(
                         maxScaleFactor: 1.3,
                         child: Text(
-                          f.name,
+                          context.l.food(f),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
@@ -233,8 +233,8 @@ class _Dishes extends StatelessWidget {
 }
 
 /// A dish as a round sticker.
-class _Round extends ConsumerWidget {
-  const _Round(this.food, this.size);
+class FoodRound extends ConsumerWidget {
+  const FoodRound(this.food, this.size, {super.key});
 
   final Food food;
   final double size;
@@ -329,7 +329,7 @@ class _OnPlate extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: Motion.of(context, Motion.enter),
       curve: Curves.easeOutCubic,
-      child: _Round(f, size),
+      child: FoodRound(f, size),
       builder: (_, t, child) {
         final from = Offset(plate.center.dx, height * 1.6);
         final at =

@@ -10,6 +10,12 @@ import '../../core/theme.dart';
 /// What the three dots play, one act for each page.
 enum Act {
   hello,
+  known,
+  energy,
+  balance,
+  three,
+  day,
+  log,
   plate,
   kitchen,
   age,
@@ -42,7 +48,8 @@ class Cue {
   /// The answer, from 0 to 1.
   final double value;
 
-  /// Foods on the plate, or days of training.
+  /// Foods on the plate, days of training, steps that are done, or the dot
+  /// that introduces itself.
   final int count;
 
   /// The three switches.
@@ -74,6 +81,9 @@ class Stage extends StatefulWidget {
     center: Offset(s.width / 2, s.height * 0.57),
     radius: math.min(s.height * 0.4, s.width * 0.37),
   );
+
+  /// Where the board of the seesaw rests.
+  static Offset pivotIn(Size s) => Offset(s.width / 2, s.height * 0.7 - 2);
 
   /// Where the three circles of the goal come to rest.
   static List<Rect> goalIn(Size s, List<double> shares) {
@@ -140,7 +150,7 @@ class _StageState extends State<Stage> with SingleTickerProviderStateMixin {
 
   /// The act before, whose things still leave.
   Act? _before;
-  bool _placed = false, _still = false;
+  bool _placed = false, _still = false, _rtl = false;
 
   /// The dot under the finger.
   int? _held;
@@ -160,6 +170,7 @@ class _StageState extends State<Stage> with SingleTickerProviderStateMixin {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _still = MediaQuery.disableAnimationsOf(context);
+    _rtl = Directionality.of(context) == TextDirection.rtl;
     if (_still) {
       _ticker.stop();
       _placed = false;
@@ -274,7 +285,7 @@ class _StageState extends State<Stage> with SingleTickerProviderStateMixin {
       Act.hello => 0.42,
       Act.move => _value < 0.12 ? 9.0 : 0.62 - 0.42 * _value,
       Act.plan => 0.5,
-      Act.age || Act.fat || Act.ready => 0.8,
+      Act.age || Act.fat || Act.ready || Act.known => 0.8,
       _ => 0.0,
     };
     if (every == 0 || _t < 0.9 || _live == 0) return;
@@ -408,6 +419,47 @@ class _StageState extends State<Stage> with SingleTickerProviderStateMixin {
       case Act.ready:
         final r = math.max(14.0, math.min(h * 0.17, w * 0.15));
         return (Offset(x + side * 1.3 * r, h * 0.62), r);
+      case Act.known:
+        final r = math.max(12.0, math.min(h * 0.18, w * 0.14));
+        return (Offset(x + side * 1.4 * r, g - r), r);
+      case Act.energy:
+        // One is the judge on top, the others wait below the board.
+        final r = round(0.09, 7);
+        return i == 1
+            ? (_pivot - Offset(0, r), r)
+            : (Offset(x + side * w * 0.3, g - r), r);
+      case Act.balance:
+        final r = round(0.12), a = _tilt;
+        final sway = _still ? 0.0 : math.sin(_t * 1.6) * 0.03 * w * live;
+        final along = side * w * 0.22 + sway;
+        return (
+          _middle +
+              Offset(math.cos(a), math.sin(a)) * along +
+              Offset(math.sin(a), -math.cos(a)) * r,
+          r,
+        );
+      case Act.three:
+        final r = math.min(h * 0.36, w * 0.13);
+        final big = _cue.count == i + 1;
+        return (
+          Offset(x + side * w * 0.3, h * 0.52),
+          big ? math.min(h * 0.48, r * 1.22) : r,
+        );
+      case Act.day:
+        final r = round(0.11, 7), cup = _cup;
+        final top = cup.bottom - cup.height * _level;
+        return (
+          Offset(
+            x + side * 2.3 * r,
+            top - r * 0.35 + math.sin(_t * 2.4 + i * 1.3) * 2.5 * live,
+          ),
+          r,
+        );
+      case Act.log:
+        final r = round(0.19), done = i < _cue.count;
+        // The first step stands where reading starts.
+        final at = _rtl ? -side : side;
+        return (Offset(x + at * w * 0.28, g - (done ? h * 0.4 : 0) - r), r);
       case Act.plate:
         final p = Stage.plateIn(_size), r = round(0.11);
         // They walk along the rim, away from the food that comes.
@@ -500,7 +552,19 @@ class _StageState extends State<Stage> with SingleTickerProviderStateMixin {
     );
   }
 
-  Offset get _pivot => Offset(_size.width / 2, _ground - _size.height * 0.3);
+  Offset get _pivot => Stage.pivotIn(_size);
+
+  /// The middle of the line that a weight takes.
+  Offset get _middle => Offset(_size.width / 2, _size.height * 0.56);
+
+  /// The bowl of a day, and how full it is.
+  Rect get _cup => Rect.fromLTRB(
+    _size.width / 2 - math.min(_size.width * 0.33, _size.height * 0.7),
+    _size.height * 0.2,
+    _size.width / 2 + math.min(_size.width * 0.33, _size.height * 0.7),
+    _ground,
+  );
+  double get _level => 0.1 + 0.8 * _value.clamp(0, 1.1);
 
   /// The board tips down for less and up for more.
   double get _tilt => (0.5 - _value) * 0.62;
@@ -614,11 +678,86 @@ class _StagePainter extends CustomPainter {
   void _floor(Canvas c, Size size) =>
       c.drawLine(Offset(0, s._ground), Offset(size.width, s._ground), _line);
 
+  /// What a board rests on.
+  void _foot(Canvas c, Size size) {
+    final p = s._pivot, wide = size.height * 0.14;
+    final foot = Path()
+      ..moveTo(p.dx, p.dy)
+      ..lineTo(p.dx - wide, s._ground)
+      ..lineTo(p.dx + wide, s._ground)
+      ..close();
+    c
+      ..drawPath(foot, _fill(Hue.white))
+      ..drawPath(foot, _line);
+  }
+
   void _back(Canvas c, Size size, Act act) {
     final w = size.width, h = size.height, g = s._ground, x = w / 2;
     switch (act) {
-      case Act.hello || Act.kitchen || Act.fat || Act.plan:
+      case Act.hello || Act.known || Act.kitchen || Act.fat || Act.plan:
         _floor(c, size);
+      case Act.energy:
+        _floor(c, size);
+        _foot(c, size);
+      case Act.balance:
+        // A chart of the weight over some weeks.
+        final wide = w * 0.36, at = s._middle;
+        c
+          ..drawLine(Offset(x - wide, h * 0.1), Offset(x - wide, g), _line)
+          ..drawLine(Offset(x - wide, g), Offset(x + wide, g), _line);
+        for (var d = x - wide; d < x + wide; d += 11) {
+          c.drawLine(Offset(d, at.dy), Offset(d + 5, at.dy), _line);
+        }
+        final way = Offset(math.cos(s._tilt), math.sin(s._tilt)) * wide;
+        c.drawLine(at - way, at + way, _thick);
+        _icon(c, AppIcons.scales, Offset(x - wide - 17, h * 0.1 + 11), 22);
+        _icon(c, AppIcons.calendar, Offset(x + wide + 17, g - 13), 22);
+      case Act.day:
+        _floor(c, size);
+        final cup = s._cup;
+        final inside = Path()
+          ..moveTo(cup.left, cup.top)
+          ..lineTo(cup.left + cup.width * 0.06, cup.bottom - 14)
+          ..quadraticBezierTo(
+            cup.left + cup.width * 0.07,
+            cup.bottom,
+            cup.left + cup.width * 0.18,
+            cup.bottom,
+          )
+          ..lineTo(cup.right - cup.width * 0.18, cup.bottom)
+          ..quadraticBezierTo(
+            cup.right - cup.width * 0.07,
+            cup.bottom,
+            cup.right - cup.width * 0.06,
+            cup.bottom - 14,
+          )
+          ..lineTo(cup.right, cup.top);
+        final top = cup.bottom - cup.height * s._level;
+        c
+          ..drawPath(inside, _fill(Hue.white))
+          ..save()
+          ..clipPath(inside)
+          ..drawRect(
+            Rect.fromLTRB(cup.left, top, cup.right, cup.bottom),
+            _fill(Hue.plaster),
+          )
+          ..drawLine(Offset(cup.left, top), Offset(cup.right, top), _line)
+          ..restore()
+          ..drawPath(inside, _line);
+      case Act.log:
+        _floor(c, size);
+        // What is done stands on a block, which pushes its dot up.
+        if (cue.act != act) return;
+        for (final d in s._dots.take(cue.count)) {
+          final top = d.at.dy + d.r;
+          if (top > g - 2) continue;
+          _box(
+            c,
+            Rect.fromLTRB(d.at.dx - d.r * 1.25, top, d.at.dx + d.r * 1.25, g),
+            4,
+            Hue.white,
+          );
+        }
       case Act.age:
         _floor(c, size);
         final low = Rect.fromLTRB(x - w * 0.28, g - h * 0.26, x + w * 0.28, g);
@@ -727,15 +866,8 @@ class _StagePainter extends CustomPainter {
         }
       case Act.aim:
         _floor(c, size);
+        _foot(c, size);
         final p = s._pivot;
-        final foot = Path()
-          ..moveTo(p.dx, p.dy)
-          ..lineTo(p.dx - h * 0.14, g)
-          ..lineTo(p.dx + h * 0.14, g)
-          ..close();
-        c
-          ..drawPath(foot, _fill(Hue.white))
-          ..drawPath(foot, _line);
         final way = Offset(math.cos(s._tilt), math.sin(s._tilt)) * w * 0.4;
         c.drawLine(p - way, p + way, _thick);
       case Act.app:
@@ -762,7 +894,7 @@ class _StagePainter extends CustomPainter {
             );
           }
         }
-      case Act.plate || Act.training || Act.goal || Act.ready:
+      case Act.plate || Act.training || Act.goal || Act.ready || Act.three:
         if (act == Act.training) _floor(c, size);
     }
   }
@@ -794,6 +926,27 @@ class _StagePainter extends CustomPainter {
   void _front(Canvas c, Size size) {
     final w = size.width, h = size.height, g = s._ground, x = w / 2;
     switch (cue.act) {
+      case Act.three:
+        for (final (i, icon) in [
+          AppIcons.protein,
+          AppIcons.carbs,
+          AppIcons.fat,
+        ].indexed) {
+          _icon(c, icon, s._dots[i].at, s._dots[i].r);
+        }
+      case Act.log:
+        for (final (i, icon) in [
+          AppIcons.add,
+          const [
+            AppIcons.mic,
+            AppIcons.camera,
+            AppIcons.search,
+            AppIcons.barcode,
+          ][(cue.value * 3).round()],
+          AppIcons.check,
+        ].indexed) {
+          _icon(c, icon, s._dots[i].at, s._dots[i].r);
+        }
       case Act.plate:
         final p = Stage.plateIn(size);
         final rise = s._still

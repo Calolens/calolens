@@ -4862,4 +4862,142 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get timeLater => 'उनाव';
+
+  @override
+  String get startNew => 'केलरि साननाया नोंथांनि थाखाय गोदान नामा?';
+
+  @override
+  String get startNewYes => 'औ, आंनो बुंथिदो';
+
+  @override
+  String get startNewYesNote => '5 सुंद’ बिलाइ';
+
+  @override
+  String get startNewNo => 'आं सिगां केलरि सानबाय';
+
+  @override
+  String get startNewNoNote => 'जानायखौ माबोरै लिरो, बेखौल’';
+
+  @override
+  String get startEnergy => 'केलरिया मा?';
+
+  @override
+  String get startEnergyNote =>
+      'एसे गोहो। आदारा बेखौ होयो आरो नोंथांनि देहाया बेखौ बाहायो, उन्दुनाय समावबो। एपाव बेखौ kcal लिरनाय दं।';
+
+  @override
+  String get startEnergySame =>
+      'मोनसे सामोस थावाव जेसेबां गोहो दं, बेफोरनि मोनफायाव आन्दाजि एसेबांनो गोहो दं:';
+
+  @override
+  String get startBalance => 'खम, एखे एबा बांसिन जानाय?';
+
+  @override
+  String get startBalanceNote =>
+      'नोंथांनि देहाया जेसेबां बाहायो, बेजों रुजुनानै।';
+
+  @override
+  String get startLess => 'खम';
+
+  @override
+  String get startSame => 'एखे';
+
+  @override
+  String get startMore => 'बांसिन';
+
+  @override
+  String get startLessNote =>
+      'माखासे हप्थायाव नोंथांनि गिलिरथिया लासै लासै खमायो।';
+
+  @override
+  String get startSameNote => 'नोंथांनि गिलिरथिया आन्दाजि एखे थायो।';
+
+  @override
+  String get startMoreNote =>
+      'माखासे हप्थायाव नोंथांनि गिलिरथिया लासै लासै बांयो।';
+
+  @override
+  String get startOneDay =>
+      'सानसेयाव जोबोद एसेल’ सोलायो। संख्रि आरो दैजोंबो गिलिरथिया खमायो एबा बांयो।';
+
+  @override
+  String get startThree => 'जों प्रोटिन, कार्ब आरो फेट।';
+
+  @override
+  String get startThreeNote =>
+      'आदाराव जों गलायनानै दं। एपनि गासै जायगायाव जोंनि गाबखौ नुगोन।';
+
+  @override
+  String get startProtein =>
+      'देहाखौ बानायो आरो फाहामो। दालि, दही, दावदै, पनीर, ना।';
+
+  @override
+  String get startCarbs => 'गोख्रै मोननाय गोहो। ओंखाम, रुटि, फिथाइ, सिनि।';
+
+  @override
+  String get startFatIs => 'एसे जायगायाव गोबां गोहो। थाव, घिउ, बादाम।';
+
+  @override
+  String get startDay => 'सानसेयाव मोनसे अनजिमा';
+
+  @override
+  String get startDayNote =>
+      'सानसेयाव आन्दाजि बेसेबां जानांगौ, बेखौ नोंथांनि थांखिया दिन्थियो। बेयो मोनसे बिदिन्थिल’।';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal नि गेजेराव';
+  }
+
+  @override
+  String get startDayWeek =>
+      'एसे खम एबा बांसिन जायोब्लाबो मोजां। सानसेखौ नङा, आबुं हप्थाखौ सानो।';
+
+  @override
+  String startLog(Object log) {
+    return 'जानायनि उनाव “$log” खौ नारसिनदो';
+  }
+
+  @override
+  String get startLogNote =>
+      'बेयो एपनि गाहायाव थानाय गोथां गाबनि बाटन। बेयाव नाजादो। जेबो सेभ जाया।';
+
+  @override
+  String get startLogEmpty => 'बेयाव दासिम जेबो गैया';
+
+  @override
+  String get startWay => 'मोनसे राहा सायख’दो';
+
+  @override
+  String get startWayNote =>
+      'गारां आरो फटोनि थाखाय मोनसे AI सेवानि साबि नांगौ। बेनि सोमोन्दै जों उनाव बुंगोन।';
+
+  @override
+  String get startCheck => 'नायबिजिरदो';
+
+  @override
+  String get startCheckSaid => 'नोंथाङा बुंबाय: “दालि आरो मोननै रुटि।”';
+
+  @override
+  String get startCheckPhoto => 'नोंथाङा गावनि थोरसिनि फटो लाबाय।';
+
+  @override
+  String get startCheckSearch => 'नोंथाङा “दालि” लिरबाय।';
+
+  @override
+  String get startCheckScan => 'नोंथाङा केमेराखौ पेकेटनि फारसे दोनबाय।';
+
+  @override
+  String get startCheckNote =>
+      'केलरिया आदारनि फारिलाइनिफ्राय फैयो। एपाव आदार एबा बेनि बिबांखौ सोलायनो थाखाय आदारखौ नारसिनदो।';
+
+  @override
+  String get startLogged => 'एसेबांल’।';
+
+  @override
+  String get startLoggedNote =>
+      'मोनफा जानाय, नास्था आरो लोंनायनि उनाव एखेबादिनो। जेबो लिरियै थानायनिख्रुइ आन्दाजै लिरनाया मोजांसिन।';
+
+  @override
+  String get startOtherWay => 'गुबुन राहाजों नाजादो';
 }
