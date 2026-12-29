@@ -248,7 +248,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _a.newToCalories = ref.watch(
+    // An answer given here counts at once, even before it is stored.
+    _a.newToCalories ??= ref.watch(
       settingsProvider.select((s) => s.newToCalories),
     );
     // The answers so far decide which pages there are.
