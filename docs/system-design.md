@@ -302,7 +302,7 @@ Feature folders: `features/photo_log`, `features/search`, `features/diary`, `fea
 
 The first start asks one thing on each page and sets up the app with the answers (`features/onboarding/`).
 
-- **Pages.** `Answers.pages` lists the pages that apply, in their order. Without training days there is no plan page. Without age, height and weight there is no goal, unless someone types their own number. Under 18 the pages for body fat, daily movement, the aim and the goal are left out.
+- **Pages.** `Answers.pages` lists the pages that apply, in their order. Without training days there is no plan page. Without age, height and weight there is no goal, unless someone types their own number. Under 18 the pages for body fat, daily movement, the aim and the goal are left out. The age is stored for them too, so that they stay left out later, and a goal set before is removed, with undo.
 - **New to calories or not.** The setting `new_to_calories` decides whether the four pages that explain are in the list. The practice of logging a meal is always there. Its foods, amounts and calories come from the food table, it asks no AI, and nothing of it is stored. The dishes that balance a spoon of oil are fixed in `spoonOfOil`, and a test compares them with the table.
 - **One calculator.** The goal page and the onboarding share `GoalForm`, which holds the answers, checks them, works out the goal and saves it with a way back. A test compares both results.
 - **What is stored when.** Language, units and switches at once. Answers with each "Next", as long as there is no goal yet. The plan and the goal on their own pages. The first plate only becomes a meal with "I really ate this".

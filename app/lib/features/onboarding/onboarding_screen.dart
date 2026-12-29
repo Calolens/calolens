@@ -73,6 +73,7 @@ class StartContext {
     required this.again,
     required this.next,
     required this.finish,
+    required this.once,
     required this.goTo,
     required this.step,
   });
@@ -85,6 +86,10 @@ class StartContext {
   final bool again;
   final Future<void> Function() next;
   final Future<void> Function({bool party}) finish;
+
+  /// Runs what a button does. A second tap at once, or one right after the page
+  /// came, does nothing.
+  final Future<void> Function(Future<void> Function()) once;
   final void Function(Act) goTo;
 
   /// Another step of the same page.
@@ -172,6 +177,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _show(to, forward: true);
   }
 
+  bool _acting = false;
+
+  Future<void> _once(Future<void> Function() action) async {
+    if (_acting || _leaving || (_fresh?.isActive ?? false)) return;
+    _acting = true;
+    try {
+      await action();
+    } finally {
+      _acting = false;
+    }
+  }
+
   /// Another step of logging a meal.
   void _step(int to) {
     if (_fresh?.isActive ?? false) return;
@@ -199,9 +216,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final router = GoRouter.of(context), l = context.l;
     final overlay = Navigator.of(context, rootNavigator: true).overlay!;
     final still = MediaQuery.disableAnimationsOf(context);
+    // With a goal, a new answer only counts once the goal page has taken it.
+    final dropped = _a.form.hasGoal && _a.form.changed;
     if (!_a.form.hasGoal) await _a.form.keepAnswers();
     if (!mounted) return;
-    if (!party) showMessage(context, l.startSkipped);
+    if (!party && !dropped) showMessage(context, l.startSkipped);
     if (widget.again) return Navigator.of(context).pop();
     await ref
         .read(settingsProvider.notifier)
@@ -271,6 +290,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         again: widget.again,
         next: () async => _fresh?.isActive ?? false ? null : _next(),
         finish: _finish,
+        once: _once,
         goTo: (a) => _show(a, forward: a.index > _act.index),
         step: _step,
       ),
@@ -280,11 +300,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         MediaQuery.sizeOf(context).height -
         MediaQuery.viewPaddingOf(context).vertical;
     final answered = _a.answered(_act);
-    Future<void> go() async {
-      if (_fresh?.isActive ?? false) return;
+    Future<void> go() => _once(() async {
       await page.onNext?.call();
       if (mounted) await _next();
-    }
+    });
 
     return PopScope(
       canPop: first || _leaving,

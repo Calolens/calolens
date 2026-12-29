@@ -111,7 +111,7 @@ StartPage readyPage(StartContext c) {
       ActionPill(
         icon: c.again ? AppIcons.check : AppIcons.diary,
         label: c.again ? l.done : l.startDiary,
-        onPressed: () => c.finish(party: true),
+        onPressed: () => c.once(() => c.finish(party: true)),
       ),
     ],
     children: [
@@ -123,9 +123,10 @@ StartPage readyPage(StartContext c) {
             for (final (icon, text) in [
               (
                 AppIcons.goal,
-                f.hasGoal && !a.young
-                    ? l.goalSaved(fmt(f.goal.kcal))
-                    : l.startNoGoal,
+                switch (f.storedKcal) {
+                  final kcal? => l.goalSaved(fmt(kcal)),
+                  null => l.startNoGoal,
+                },
               ),
               (AppIcons.protein, a.followed?.row.name ?? l.startNoPlan),
               (
