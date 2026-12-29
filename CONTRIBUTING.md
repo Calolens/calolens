@@ -24,6 +24,7 @@ flutter analyze
 (cd app && flutter test)
 (cd tools/food_db_builder && python3 -m pytest)
 python3 tools/pictures/build.py --check
+python3 site/build.py --check
 ```
 
 ## Where things are
@@ -41,6 +42,7 @@ python3 tools/pictures/build.py --check
 | `tools/l10n/` | Builds the names of days and months that Flutter does not have |
 | `pictures/` | Pictures of foods with their makers and licences. The app downloads them from here |
 | `tools/pictures/` | Adds, checks and packs the pictures |
+| `site/` | The website: one template, all texts in `en.json` and `hi.json`, and `build.py` |
 | `tools/quick_match/` | Builds the dish vectors for on-device photo suggestions |
 
 ## Recipes

@@ -15,7 +15,8 @@ import 'app_harness.dart';
 void main() {
   setUpAll(App.loadFont);
 
-  final now = DateTime(2026, 12, 28, 9);
+  // The real day, because "today" on the screen comes from the real clock.
+  final now = addDays(DateTime.now(), 0).copyWith(hour: 9);
   final button = find.byType(QuickAdd);
   const held = Duration(milliseconds: 300);
 

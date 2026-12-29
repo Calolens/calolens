@@ -237,6 +237,8 @@ void main() {
   });
 
   testWidgets('a tap opens the right page', (t) async {
+    // The real day, because "yesterday" on the screen comes from the real clock.
+    final today = addDays(DateTime.now(), 0), now = today.copyWith(hour: 12);
     final n = FakeNotices()..isAllowed = true, a = app(t, n);
     await a.start(settings: withKinds({ReminderKind.meals}), clock: () => now);
     await wait(a, t);

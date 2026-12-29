@@ -1,0 +1,10 @@
+[
+  {"lang": "hi", "language": "हिन्दी", "say": "दो रोटी और एक कटोरी छोले", "foods": [["roti", 2, "piece", "रोटी"], ["chole", 1, "katori", "छोले"]]},
+  {"lang": "ta", "language": "தமிழ்", "say": "இரண்டு இட்லி, ஒரு கிண்ணம் சாம்பார்", "foods": [["idli", 2, "piece", "இட்லி"], ["sambar", 1, "bowl", "சாம்பார்"]]},
+  {"lang": "ml", "language": "മലയാളം", "say": "ഒരു പുട്ടും ഒരു കിണ്ണം കടലക്കറിയും", "foods": [["puttu", 1, "piece", "പുട്ട്"], ["kadala_curry", 1, "katori", "കടലക്കറി"]]},
+  {"lang": "te", "language": "తెలుగు", "say": "ఒక మసాలా దోసె, ఒక కప్పు పాల టీ", "foods": [["masala_dosa", 1, "piece", "మసాలా దోసె"], ["masala_chai_sugar", 1, "cup", "పాల టీ, చక్కెరతో"]]},
+  {"lang": "bn", "language": "বাংলা", "say": "এক বাটি মুগ ডালের খিচুড়ি আর একটা মশলা অমলেট", "foods": [["khichdi", 1, "katori", "মুগ ডালের খিচুড়ি"], ["masala_omelette", 1, "piece", "মশলা অমলেট"]]},
+  {"lang": "mr", "language": "मराठी", "say": "एक वाटी पोहे आणि एक कप चहा", "foods": [["poha", 1, "katori", "पोहे"], ["masala_chai_sugar", 1, "cup", "दुधाचा चहा, साखर घातलेला"]]},
+  {"lang": "pa", "language": "ਪੰਜਾਬੀ", "say": "ਦੋ ਆਲੂ ਵਾਲੇ ਪਰੌਂਠੇ ਅਤੇ ਇੱਕ ਗਲਾਸ ਮਿੱਠੀ ਲੱਸੀ", "foods": [["aloo_paratha", 2, "piece", "ਆਲੂ ਵਾਲਾ ਪਰੌਂਠਾ"], ["sweet_lassi", 1, "glass", "ਮਿੱਠੀ ਲੱਸੀ"]]},
+  {"lang": "en", "language": "English", "say": "One masala dosa and a filter coffee with sugar", "foods": [["masala_dosa", 1, "piece", "Masala dosa"], ["filter_coffee_sugar", 1, "cup", "Filter coffee with sugar"]]}
+]

@@ -34,3 +34,6 @@ tools/quick_match/downloads/
 !app/assets/text_reader/*.tflite
 .DS_Store
 .kotlin/
+
+# The built website
+site/out/
