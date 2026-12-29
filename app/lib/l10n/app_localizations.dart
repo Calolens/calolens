@@ -659,12 +659,6 @@ abstract class AppLocalizations {
   /// **'Meal photo'**
   String get photoTitle;
 
-  /// No description provided for @photoTips.
-  ///
-  /// In en, this message translates to:
-  /// **'From slightly above, in good light.'**
-  String get photoTips;
-
   /// No description provided for @camera.
   ///
   /// In en, this message translates to:
@@ -7748,7 +7742,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeHalf.
   ///
   /// In en, this message translates to:
-  /// **'Half of the day'**
+  /// **'Before or after noon'**
   String get timeHalf;
 
   /// No description provided for @remindFollows.

@@ -335,7 +335,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get speakHint => 'ꯏꯗꯂꯤ 2, ꯁꯥꯝꯕꯔ ꯑꯃꯁꯨꯡ ꯆꯤꯅꯤ ꯌꯥꯎꯕ ꯐꯤꯜꯇꯔ ꯀꯣꯐꯤ';
 
   @override
-  String get listeningStops => 'Listening. It stops when you are quiet.';
+  String get listeningStops => 'ꯇꯥꯔꯤ꯫ ꯑꯗꯣꯝꯅ ꯇꯨꯃꯤꯟꯅ ꯂꯩꯔꯕꯗꯤ ꯃꯁꯥꯅ ꯂꯦꯞꯀꯅꯤ꯫';
 
   @override
   String transcribing(String provider) {
@@ -383,9 +383,6 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get photoTitle => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ';
-
-  @override
-  String get photoTips => 'ꯃꯊꯛ ꯈꯔꯗꯒꯤ, ꯃꯉꯥꯜ ꯐꯕ ꯃꯐꯝꯗ ꯂꯧꯕꯤꯌꯨ꯫';
 
   @override
   String get camera => 'ꯀꯦꯃꯦꯔꯥ';
@@ -4849,17 +4846,17 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String get timeHour => 'Hour';
+  String get timeHour => 'ꯄꯨꯡ';
 
   @override
-  String get timeMinutes => 'Minutes';
+  String get timeMinutes => 'ꯃꯤꯅꯤꯠ';
 
   @override
-  String get timeHalf => 'Half of the day';
+  String get timeHalf => 'ꯅꯨꯃꯤꯠꯀꯤ ꯇꯪꯈꯥꯢ';
 
   @override
   String remindFollows(String name) {
-    return '$name follows your usual time';
+    return '$name: ꯔꯤꯃꯥꯏꯟꯗꯔ ꯍꯧꯖꯤꯛ ꯑꯗꯣꯝꯒꯤ ꯅꯣꯔꯃꯦꯜ ꯃꯇꯝꯗ ꯂꯥꯛꯀꯅꯤ';
   }
 
   @override
@@ -4998,47 +4995,47 @@ class AppLocalizationsMni extends AppLocalizations {
   String get startOtherWay => 'ꯑꯇꯣꯞꯄ ꯃꯑꯣꯡ ꯍꯣꯠꯅꯕꯤꯌꯨ';
 
   @override
-  String get takePhoto => 'Take the photo';
+  String get takePhoto => 'ꯐꯣꯇꯣ ꯂꯧꯕꯤꯌꯨ';
 
   @override
-  String get liveCamera => 'Live picture of the camera';
+  String get liveCamera => 'ꯀꯦꯃꯦꯔꯥꯅ ꯍꯧꯖꯤꯛ ꯎꯔꯤꯕ ꯑꯗꯨ';
 
   @override
-  String get lamp => 'Light';
+  String get lamp => 'ꯂꯥꯏꯠ';
 
   @override
-  String get hintLight => 'More light';
+  String get hintLight => 'ꯃꯉꯥꯜ ꯍꯦꯟꯅ ꯃꯊꯧ ꯇꯥꯢ';
 
   @override
-  String get hintTilt => 'Tilt the phone a little, so the height shows';
+  String get hintTilt => 'ꯑꯋꯥꯡꯕ ꯎꯅꯕ ꯐꯣꯟ ꯈꯔ ꯅꯥꯛꯇꯒꯤ ꯄꯥꯢꯕꯤꯌꯨ';
 
   @override
-  String get hintAbove => 'A little more from above';
+  String get hintAbove => 'ꯃꯊꯛꯇꯒꯤ ꯈꯔ ꯍꯦꯟꯅ';
 
   @override
-  String get noteAsk => 'Anything to add?';
+  String get noteAsk => 'ꯑꯇꯩ ꯀꯔꯤꯒꯨꯝꯕ ꯍꯥꯞꯆꯤꯟꯒꯗ꯭ꯔꯥ?';
 
   @override
-  String get noteHomeMade => 'Home-made';
+  String get noteHomeMade => 'ꯌꯨꯝꯗ ꯊꯣꯡꯕ';
 
   @override
-  String get noteRestaurant => 'Restaurant';
+  String get noteRestaurant => 'ꯍꯣꯇꯦꯜꯒꯤ';
 
   @override
-  String get noteLittleOil => 'Little oil';
+  String get noteLittleOil => 'ꯊꯥꯎ ꯈꯔꯗꯪ';
 
   @override
-  String get noteNoSugar => 'No sugar';
+  String get noteNoSugar => 'ꯆꯤꯅꯤ ꯌꯥꯎꯗꯕ';
 
   @override
-  String get noteWrite => 'Write';
+  String get noteWrite => 'ꯏꯕꯤꯌꯨ';
 
   @override
-  String get phoneCamera => 'Use the phone’s camera app';
+  String get phoneCamera => 'ꯐꯣꯟꯒꯤ ꯀꯦꯃꯦꯔꯥ ꯑꯦꯞ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ';
 
   @override
-  String get typeInstead => 'Type instead';
+  String get typeInstead => 'ꯇꯥꯏꯞ ꯇꯧꯕꯤꯌꯨ';
 
   @override
-  String get sameAsYesterday => 'Same as yesterday';
+  String get sameAsYesterday => 'ꯉꯔꯥꯡꯒꯤꯒ ꯃꯥꯟꯅꯕ';
 }

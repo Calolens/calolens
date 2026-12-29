@@ -1,7 +1,7 @@
 name: calolens
 description: "Open-source, privacy-first calorie and macro tracker."
 publish_to: 'none'
-version: 0.15.0+17
+version: 0.16.0+18
 resolution: workspace
 
 environment:

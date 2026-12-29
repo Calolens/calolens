@@ -9,9 +9,9 @@
 **[Website](https://calolens.github.io)** · **[Download the newest APK](../../releases)** · [How to install](#install) · [What it cannot do yet](#limits-of-this-version)
 
 <p align="center">
-  <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. A photo of a masala dosa is chosen, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
+  <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. The camera opens at once and takes a photo of a masala dosa, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
 </p>
-<p align="center"><sub>From a photo to a saved meal, with a summary in Hindi. The waiting time for the AI is shortened.</sub></p>
+<p align="center"><sub>From a photo to a saved meal, with a summary in Hindi. The picture in the camera is an example, and the waiting time for the AI is shortened.</sub></p>
 
 ## A look inside
 
@@ -42,7 +42,7 @@
   </tr>
 </table>
 
-<sub>Drawn from the code of version 0.11.0 with example meals, and the onboarding below from 0.13.0 and 0.15.0. The packet is made up.</sub>
+<sub>Drawn from the code of version 0.11.0 with example meals, the moving picture from 0.16.0, and the onboarding below from 0.13.0 and 0.15.0. The packet is made up.</sub>
 
 There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing). It shows version 0.5.0, before scanning, workouts and the food database.
 
@@ -58,8 +58,10 @@ There is also a [30-second video](https://drive.google.com/file/d/1n0bX-LN_Wx_eb
 
 **Log a meal**
 
-- **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The app asks about what a photo cannot show, such as the portion or the oil.
+- **Photo, voice or text.** Name the meal in many Indian languages, or take a photo. The camera and the microphone start as soon as you choose them: one tap takes the photo, and the app stops listening when you stop talking. The app asks about what a photo cannot show, such as the portion or the oil.
 - **Hold Log and slide.** The four ways to log and the two foods you eat most at this time of day rise above the button. Slide to one and let go.
+- **Same as yesterday.** While the meal of this time of day is empty, one tap logs what you ate yesterday.
+- **From outside the app.** Hold the app icon for photo, speaking and scanning, or share a photo from your gallery with CaloLens.
 - **Scan a packet.** One camera for the barcode and the printed nutrition table. The table is read on the phone, without internet. Each row lights up once it was read, and you compare the numbers with the photo before you save the food as your own.
 - **Numbers come from data, not from AI.** AI names the food. A food database and plain code calculate the nutrients as a range, and you confirm them.
 
@@ -136,7 +138,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 - **Accuracy is not measured yet.** We make no accuracy claim. Small checks are in [docs/model-checks.md](docs/model-checks.md).
 - **Nutrition tables are read in English only**, and digits can be misread. In a test with 45 new labels, 89% of the values were right and 2% were wrong without a mark. That was with product photos on a computer, not with a phone in a shop.
 - **Goals are estimates.** They follow published formulas and studies. No doctor or dietitian has checked them for this app. No trainer has checked the exercise drawings and tips.
-- Tested on Android 11, 12 and 14 emulators, on Android 11 with real Sarvam calls. Reminders were tried on 12 and 14. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The camera, the microphone and real phones still need testing.
+- Tested on Android 11, 12 and 14 emulators, on Android 11 with real Sarvam calls. Reminders were tried on 12 and 14. Hindi, Urdu, Kashmiri, Manipuri and Santali were opened on Android 11, the other languages only in drawn pages on a computer. The angle hint of the camera and the moment when the microphone stops were set on a computer and still need testing on real phones.
 - **Quick match has not been seen working on a phone.** It gives answers on a computer with the same code and model. On our slow software emulator the model started but did not finish within ten minutes, so its speed on a real phone is unknown.
 - **The translations were written by AI** and checked by a second AI, not yet by native speakers. Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Sanskrit, Santali and Sindhi are marked Beta, because they probably have more mistakes. Please [report](../../issues/new) what reads wrong. The USDA foods, UK foods and packaged products keep the names they came with.
 - Built to run on iOS too, but not yet built or tested there.

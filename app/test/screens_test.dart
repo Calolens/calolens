@@ -1409,8 +1409,8 @@ void main() {
     const waits = 'Sarvam AI waits until you agree once more';
     for (final page in ['/photo', '/speak', '/engine']) {
       await open(t, page);
-      await see(t, find.text(waits));
-      expect(find.text(waits), findsOneWidget);
+      if (page == '/engine') await see(t, find.text(waits));
+      expect(find.text(waits).hitTestable(), findsOneWidget);
       if (page != '/engine') await t.binding.handlePopRoute();
       await settle(t);
     }

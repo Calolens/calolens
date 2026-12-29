@@ -219,7 +219,6 @@
   },
   "openAiSettings": "Open AI settings",
   "photoTitle": "Meal photo",
-  "photoTips": "From slightly above, in good light.",
   "camera": "Camera",
   "gallery": "Gallery",
   "noteOptional": "Note (optional)",
@@ -3289,7 +3288,7 @@
   },
   "timeHour": "Hour",
   "timeMinutes": "Minutes",
-  "timeHalf": "Half of the day",
+  "timeHalf": "Before or after noon",
   "remindFollows": "{name} follows your usual time",
   "@remindFollows": {
     "placeholders": {

@@ -335,7 +335,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get speakHint => '2টো ইডলি, সাম্বার আর চিনি দেওয়া ফিল্টার কফি';
 
   @override
-  String get listeningStops => 'Listening. It stops when you are quiet.';
+  String get listeningStops =>
+      'অ্যাপ শুনছে। আপনি চুপ করলে শোনা নিজে থেকেই বন্ধ হবে।';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +385,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get photoTitle => 'খাবারের ছবি';
-
-  @override
-  String get photoTips => 'একটু ওপর থেকে, ভালো আলোয়।';
 
   @override
   String get camera => 'ক্যামেরা';
@@ -4856,17 +4854,17 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get timeHour => 'Hour';
+  String get timeHour => 'ঘণ্টা';
 
   @override
-  String get timeMinutes => 'Minutes';
+  String get timeMinutes => 'মিনিট';
 
   @override
-  String get timeHalf => 'Half of the day';
+  String get timeHalf => 'দুপুরের আগে বা পরে';
 
   @override
   String remindFollows(String name) {
-    return '$name follows your usual time';
+    return '$name: রিমাইন্ডার এখন আপনার সাধারণ সময় মেনে আসবে';
   }
 
   @override
@@ -5005,47 +5003,47 @@ class AppLocalizationsBn extends AppLocalizations {
   String get startOtherWay => 'অন্য উপায় দেখুন';
 
   @override
-  String get takePhoto => 'Take the photo';
+  String get takePhoto => 'ছবি তুলুন';
 
   @override
-  String get liveCamera => 'Live picture of the camera';
+  String get liveCamera => 'ক্যামেরায় এখন যা দেখা যাচ্ছে';
 
   @override
-  String get lamp => 'Light';
+  String get lamp => 'আলো';
 
   @override
-  String get hintLight => 'More light';
+  String get hintLight => 'আরও একটু আলো চাই';
 
   @override
-  String get hintTilt => 'Tilt the phone a little, so the height shows';
+  String get hintTilt => 'ফোনটা একটু কাত করুন, যাতে খাবারের উচ্চতা দেখা যায়';
 
   @override
-  String get hintAbove => 'A little more from above';
+  String get hintAbove => 'আরও একটু ওপর থেকে';
 
   @override
-  String get noteAsk => 'Anything to add?';
+  String get noteAsk => 'আর কিছু জানাবেন?';
 
   @override
-  String get noteHomeMade => 'Home-made';
+  String get noteHomeMade => 'বাড়ির রান্না';
 
   @override
-  String get noteRestaurant => 'Restaurant';
+  String get noteRestaurant => 'রেস্তোরাঁর';
 
   @override
-  String get noteLittleOil => 'Little oil';
+  String get noteLittleOil => 'কম তেল';
 
   @override
-  String get noteNoSugar => 'No sugar';
+  String get noteNoSugar => 'চিনি ছাড়া';
 
   @override
-  String get noteWrite => 'Write';
+  String get noteWrite => 'লিখুন';
 
   @override
-  String get phoneCamera => 'Use the phone’s camera app';
+  String get phoneCamera => 'ফোনের ক্যামেরা অ্যাপ খুলুন';
 
   @override
-  String get typeInstead => 'Type instead';
+  String get typeInstead => 'টাইপ করুন';
 
   @override
-  String get sameAsYesterday => 'Same as yesterday';
+  String get sameAsYesterday => 'গতকালের মতোই';
 }

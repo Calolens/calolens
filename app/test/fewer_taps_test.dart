@@ -175,13 +175,15 @@ void main() {
       final file = File('${temp.path}/shared.photo')
         ..writeAsBytesSync(img.encodeJpg(img.Image(width: 64, height: 48)));
       await again(t, {'photo': file.path});
-      final cross = find.bySemanticsLabel('New photo');
-      for (var i = 0; i < 40 && cross.evaluate().isEmpty; i++) {
+      final shown = find.byWidgetPredicate(
+        (w) => w is Image && (w.image is MemoryImage || w.image is ResizeImage),
+      );
+      for (var i = 0; i < 40 && shown.evaluate().isEmpty; i++) {
         await settle(t);
       }
       expect(find.byType(PhotoScreen), findsOneWidget);
       expect(find.text('That did not work'), findsNothing);
-      expect(cross, findsOneWidget);
+      expect(shown, findsOneWidget);
       expect(file.existsSync(), isFalse);
       await app.stop();
     });

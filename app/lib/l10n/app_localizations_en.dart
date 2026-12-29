@@ -385,9 +385,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoTitle => 'Meal photo';
 
   @override
-  String get photoTips => 'From slightly above, in good light.';
-
-  @override
   String get camera => 'Camera';
 
   @override
@@ -4857,7 +4854,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timeMinutes => 'Minutes';
 
   @override
-  String get timeHalf => 'Half of the day';
+  String get timeHalf => 'Before or after noon';
 
   @override
   String remindFollows(String name) {

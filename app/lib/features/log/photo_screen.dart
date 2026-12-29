@@ -648,14 +648,6 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
       onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
       child: AppPage(
         title: l.photoTitle,
-        actions: [
-          if (ref.watch(hasPhotosProvider).value ?? false)
-            CircleButton(
-              icon: AppIcons.gallery,
-              label: l.photosTitle,
-              onTap: _busy || _shooting ? null : _openPhotos,
-            ),
-        ],
         note: found.isNotEmpty
             ? null
             : ai != null
@@ -863,14 +855,6 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
       ),
     ),
   );
-
-  Future<void> _openPhotos() async {
-    _stopRing();
-    await _closeCamera();
-    if (!mounted) return;
-    await context.push('/photos');
-    if (mounted) _wantCamera();
-  }
 
   /// The ways out of a trouble, best first. Empty when the main button is the
   /// way on.

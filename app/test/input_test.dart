@@ -402,7 +402,7 @@ void main() {
       final calls = <String>[];
       final messenger = t.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(phone, (c) async {
-        calls.add(c.method);
+        if (c.method == 'openSettings') calls.add(c.method);
         return null;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(phone, null));

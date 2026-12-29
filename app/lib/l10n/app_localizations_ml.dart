@@ -335,7 +335,8 @@ class AppLocalizationsMl extends AppLocalizations {
   String get speakHint => '2 ഇഡ്ഡലി, സാമ്പാർ, പഞ്ചസാരയിട്ട ഫിൽറ്റർ കോഫി';
 
   @override
-  String get listeningStops => 'Listening. It stops when you are quiet.';
+  String get listeningStops =>
+      'കേൾക്കുന്നുണ്ട്. നിങ്ങൾ സംസാരം നിർത്തിയാൽ ഇത് തനിയെ നിൽക്കും.';
 
   @override
   String transcribing(String provider) {
@@ -385,9 +386,6 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get photoTitle => 'ഭക്ഷണത്തിന്റെ ഫോട്ടോ';
-
-  @override
-  String get photoTips => 'അൽപം മുകളിൽ നിന്ന്, നല്ല വെളിച്ചത്തിൽ.';
 
   @override
   String get camera => 'ക്യാമറ';
@@ -4913,17 +4911,17 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get timeHour => 'Hour';
+  String get timeHour => 'മണിക്കൂർ';
 
   @override
-  String get timeMinutes => 'Minutes';
+  String get timeMinutes => 'മിനിറ്റ്';
 
   @override
-  String get timeHalf => 'Half of the day';
+  String get timeHalf => 'ഉച്ചയ്ക്ക് മുമ്പോ ശേഷമോ';
 
   @override
   String remindFollows(String name) {
-    return '$name follows your usual time';
+    return '$name: ഇനി നിങ്ങളുടെ പതിവ് സമയം നോക്കി ഓർമിപ്പിക്കും';
   }
 
   @override
@@ -5066,47 +5064,47 @@ class AppLocalizationsMl extends AppLocalizations {
   String get startOtherWay => 'മറ്റൊരു വഴി നോക്കുക';
 
   @override
-  String get takePhoto => 'Take the photo';
+  String get takePhoto => 'ഫോട്ടോ എടുക്കുക';
 
   @override
-  String get liveCamera => 'Live picture of the camera';
+  String get liveCamera => 'ക്യാമറയിൽ ഇപ്പോൾ കാണുന്ന ദൃശ്യം';
 
   @override
-  String get lamp => 'Light';
+  String get lamp => 'ലൈറ്റ്';
 
   @override
-  String get hintLight => 'More light';
+  String get hintLight => 'കുറച്ചുകൂടി വെളിച്ചം വേണം';
 
   @override
-  String get hintTilt => 'Tilt the phone a little, so the height shows';
+  String get hintTilt => 'ഫോൺ അൽപം ചരിച്ചുപിടിക്കൂ, ഭക്ഷണത്തിന്റെ ഉയരം കാണട്ടെ';
 
   @override
-  String get hintAbove => 'A little more from above';
+  String get hintAbove => 'കുറച്ചുകൂടി മുകളിൽ നിന്ന് എടുക്കൂ';
 
   @override
-  String get noteAsk => 'Anything to add?';
+  String get noteAsk => 'വേറെ എന്തെങ്കിലും പറയാനുണ്ടോ?';
 
   @override
-  String get noteHomeMade => 'Home-made';
+  String get noteHomeMade => 'വീട്ടിലെ ഭക്ഷണം';
 
   @override
-  String get noteRestaurant => 'Restaurant';
+  String get noteRestaurant => 'ഹോട്ടൽ ഭക്ഷണം';
 
   @override
-  String get noteLittleOil => 'Little oil';
+  String get noteLittleOil => 'എണ്ണ കുറവ്';
 
   @override
-  String get noteNoSugar => 'No sugar';
+  String get noteNoSugar => 'പഞ്ചസാരയില്ല';
 
   @override
-  String get noteWrite => 'Write';
+  String get noteWrite => 'എഴുതുക';
 
   @override
-  String get phoneCamera => 'Use the phone’s camera app';
+  String get phoneCamera => 'ഫോണിലെ ക്യാമറ ആപ്പ് ഉപയോഗിക്കുക';
 
   @override
-  String get typeInstead => 'Type instead';
+  String get typeInstead => 'ടൈപ്പ് ചെയ്യുക';
 
   @override
-  String get sameAsYesterday => 'Same as yesterday';
+  String get sameAsYesterday => 'ഇന്നലെ കഴിച്ചതുതന്നെ';
 }

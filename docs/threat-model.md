@@ -9,9 +9,11 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | Diary, weight, goals with the age, height and sex behind them, custom foods | SQLite database encrypted with SQLite3 Multiple Ciphers, in the app's private storage |
 | Database key | Random 256-bit key in the platform's secure storage (Android Keystore) |
 | AI provider keys | Secure storage only. Never in the database, logs or backup |
-| Meal photos | In memory while you review. The photo picker's temporary copy is deleted as soon as it is read. Photos of saved meals are kept in private storage, unencrypted, so that you can look back at them. You can switch that off, delete one or delete all. They go into a backup file only when you add them |
+| Meal photos | In memory while you review. The temporary copy of the camera, the photo picker or another app that shared the photo is deleted as soon as it is read. Photos of saved meals are kept in private storage, unencrypted, so that you can look back at them. You can switch that off, delete one or delete all. They go into a backup file only when you add them |
 | Photos of foods | Downloaded ones in private storage, unencrypted. The large ones show which foods somebody opened, unless all of them were downloaded. Pictures a person chose for a food are in the encrypted database and in the backup |
-| Voice recordings | A temporary file, deleted after sending |
+| The live picture of the camera | Only in memory, for the picture on the screen and its brightness. Never stored or sent. The camera closes when the app is not in front |
+| Motion of the phone | Read only while the meal camera is open, to see how the phone is held. Never stored or sent |
+| Voice recordings | A temporary file, deleted after sending. Without a voice it is deleted unsent |
 | Backup file | Wherever you save it. Encrypted with your passphrase, unless you switch the lock off. The app's own copy is deleted once it is saved, or at the next start |
 
 ## Threats and answers
@@ -31,6 +33,9 @@ What CaloLens protects, from whom, and what it does not cover. It adds detail to
 | A host of food photos learns what somebody eats | The small versions of all pictures come in one file, and names of foods are never sent. The large one of a food that somebody opens is loaded by its own address, which the host (jsDelivr or GitHub) sees. That is off while no AI provider is set up, and "Keep all pictures on this phone" avoids it. One switch turns all downloads off |
 | Open Food Facts learns what somebody eats | It gets a barcode, or a word after a tap on the search button. Nothing is sent while typing. One switch turns both off |
 | A changed or hostile photo file | It comes over HTTPS from this repository, has a size limit and a checksum, and only JPEG, PNG and WebP are shown. Credits can only open Wikimedia Commons. Someone who controls the repository could still change the photos |
+| The microphone or the camera runs without being noticed | They start only on the page that somebody opened for it: Say or type, Photo, Scan. The page shows it, and both stop when the app goes to the back. Other apps cannot open these pages. With a screen reader nothing starts by itself |
+| A photo goes out that nobody wanted to send | It stands still for 3 seconds with the name of the provider below and a cross that takes it back. Nothing is sent before the consent for that provider |
+| Another app shares a harmful file | Only one picture, only through the phone's own sharing, never an address of a file or of CaloLens itself. It has a size limit, is decoded to pixels like every photo, and only shows the photo page |
 | Text in a photo or a note gives the AI instructions | The model can only fill a fixed JSON format, which the code checks. It has no tools, and it never supplies nutrients for foods found in the database |
 | A nutrition table is misread, or its text gives the AI instructions | Numbers are only filled into a form beside the photo, the doubtful ones are marked, and the user saves them. A provider reads a table only after a tap and can only fill a fixed JSON format, which the same checks go through |
 | A model invents numbers | Code calculates the nutrients. AI estimates for unknown foods are checked against their protein, carbohydrate and fat, labelled, and need the user's approval |
