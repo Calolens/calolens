@@ -1,13 +1,20 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:calolens/core/db/database.dart';
 import 'package:calolens/core/secrets.dart';
 import 'package:calolens/features/backup/backup.dart';
+import 'package:calolens/features/log/camera_hint.dart';
+import 'package:calolens/features/log/meal_camera.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart' hide isNotNull, isNull;
+import 'package:image/image.dart' as img;
+import 'package:image_picker/image_picker.dart' show XFile;
+import 'package:material_ui/material_ui.dart'
+    show Color, ColoredBox, ValueKey, Widget;
 
 class MemorySecrets implements SecretStore {
   final values = <String, String>{};
@@ -18,6 +25,57 @@ class MemorySecrets implements SecretStore {
   Future<void> write(String name, String value) async => values[name] = value;
   @override
   Future<void> delete(String name) async => values.remove(name);
+}
+
+/// A camera whose light, photo and troubles a test decides.
+class FakeMealCamera implements MealCamera {
+  FakeMealCamera({XFile? photo})
+    : photo =
+          photo ??
+          XFile.fromData(img.encodeJpg(img.Image(width: 64, height: 48)));
+
+  XFile photo;
+  double? brightness = 120;
+  bool hasLamp = true, isOn = false, isOpen = false;
+  Object? fails, shootFails;
+  int opened = 0, shots = 0;
+
+  /// How the phone is held, from its motion sensor.
+  final holds = StreamController<Hold>.broadcast(sync: true);
+
+  static const live = ValueKey('live');
+
+  List<dynamic> get overrides => [
+    mealCameraProvider.overrideWithValue(() => this),
+    holdProvider.overrideWithValue(() => holds.stream),
+  ];
+
+  @override
+  Future<void> open() async {
+    opened++;
+    if (fails case final f?) throw f;
+    isOpen = true;
+  }
+
+  @override
+  Widget view() => const ColoredBox(key: live, color: Color(0xFF446644));
+  @override
+  Future<double?> light() async => brightness;
+  @override
+  Future<XFile> shoot() async {
+    shots++;
+    if (shootFails case final f?) throw f;
+    return photo;
+  }
+
+  @override
+  Future<bool> lamp({required bool on}) async {
+    isOn = on && hasLamp;
+    return hasLamp;
+  }
+
+  @override
+  Future<void> close() async => isOpen = false;
 }
 
 AppDatabase memoryDb() {

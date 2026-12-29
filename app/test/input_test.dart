@@ -11,10 +11,14 @@ import 'package:calolens/core/icons.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/state.dart';
 import 'package:calolens/features/food/barcode.dart';
+import 'package:calolens/features/log/camera_hint.dart';
 import 'package:calolens/features/log/draft.dart';
+import 'package:calolens/features/log/meal_camera.dart';
 import 'package:calolens/features/log/review_screen.dart';
 import 'package:calolens/features/quick_match/quick_match.dart';
 import 'package:calolens/main.dart';
+import 'package:calolens/widgets/closing_ring.dart';
+import 'package:calolens/widgets/controls.dart';
 import 'package:calolens/widgets/nav_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -113,11 +117,20 @@ class FakeProvider implements AiProvider, Transcriber {
   @override
   dynamic noSuchMethod(Invocation i) => switch (i.memberName) {
     #transcribe => _hear(),
-    #fromPhoto when photo != null => _see(photo!),
+    #fromPhoto when photo != null => _look(i),
     #fromText when text != null => _see(text!),
     #fromText || #fromPhoto => _fail(),
     _ => super.noSuchMethod(i),
   };
+
+  /// What came along with each photo.
+  final notes = <String?>[], photos = <Uint8List>[];
+
+  Future<AiResult<MealItems>> _look(Invocation i) {
+    notes.add((i.positionalArguments[1] as AnalysisContext).note);
+    photos.add((i.positionalArguments.first as ImageInput).jpeg);
+    return _see(photo!);
+  }
 
   Future<AiResult<String>> _hear() async {
     recordings++;
@@ -188,6 +201,7 @@ void main() {
   late AppDatabase db;
   late PackDatabase pack;
   late Directory own;
+  late FakeMealCamera camera;
 
   setUp(() => own = Directory.systemTemp.createTempSync('calolens_input'));
   tearDown(() => own.deleteSync(recursive: true));
@@ -213,6 +227,7 @@ void main() {
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
+          ...(camera = FakeMealCamera()).overrides.cast(),
           appDataProvider.overrideWithValue(
             AppData(
               db: db,
@@ -532,6 +547,28 @@ void main() {
       img.encodeJpg(img.Image(width: 64, height: 64)),
     );
 
+    /// Waits for [then] without waiting for the ring.
+    Future<void> ready(WidgetTester t, String then) async {
+      bool there() =>
+          find.text(then).evaluate().isNotEmpty &&
+          find.text('Getting it ready').evaluate().isEmpty;
+      for (var i = 0; i < 200 && !there(); i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await t.pump(const Duration(milliseconds: 20));
+      }
+      expect(find.text(then), findsOneWidget);
+      await t.pump(const Duration(milliseconds: 50));
+    }
+
+    /// The shutter, then a short look at the photo.
+    Future<void> take(WidgetTester t, {String then = 'Find foods'}) async {
+      await until(t, find.byKey(FakeMealCamera.live));
+      await t.tap(find.byType(Shutter));
+      await ready(t, then);
+    }
+
     testWidgets('that is left can be brought back with its note', (t) async {
       ImagePickerPlatform.instance = FakePicker(() async => photo);
       await open(t, '/photo?slot=dinner', ai: FakeProvider(photo: idli));
@@ -545,8 +582,10 @@ void main() {
             .push<void>('/photo?slot=dinner'),
       );
       await settle(t);
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Find foods'));
+      await take(t);
+      await t.tap(find.text('Home-made'));
+      await t.tap(find.text('Write'));
+      await t.pump();
       await t.enterText(find.byType(TextField), 'Cooked in ghee');
       await t.pump();
       await t.binding.handlePopRoute();
@@ -554,6 +593,10 @@ void main() {
       await t.tap(find.text('Undo'));
       await settle(t);
       expect(words(t), 'Cooked in ghee');
+      expect(
+        t.widget<FilterChip>(find.widgetWithText(FilterChip, 'Home-made')),
+        isA<FilterChip>().having((c) => c.selected, 'chosen', isTrue),
+      );
 
       // The photo goes on to the review, and is not lost there.
       await t.tap(find.text('Find foods'));
@@ -585,8 +628,7 @@ void main() {
           ),
         ],
       );
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Which one is it?'));
+      await take(t, then: 'Which one is it?');
       await t.binding.handlePopRoute();
       await until(t, find.text('Meal not saved'));
       await t.tap(find.text('Undo'));
@@ -599,8 +641,7 @@ void main() {
       final answer = Completer<void>();
       final ai = FakeProvider(photo: idli, wait: answer.future);
       await open(t, '/photo', ai: ai);
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Find foods'));
+      await take(t);
       await t.tap(find.text('Find foods'));
       await t.pump();
       await leaveBefore(t, answer);
@@ -614,11 +655,16 @@ void main() {
       final picker = FakePicker(() async => Unreadable());
       ImagePickerPlatform.instance = picker;
       await open(t, '/photo');
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('This file is not a photo the app can read.'));
+      camera.photo = Unreadable();
+      const said = 'This file is not a photo the app can read.';
+      await take(t, then: said);
       await t.tap(find.text('Gallery'));
       await settle(t);
-      expect(picker.calls, 2);
+      expect(picker.calls, 1);
+      expect(find.textContaining(said), findsOneWidget);
+      await t.tap(find.text('Camera'));
+      await until(t, find.byKey(FakeMealCamera.live));
+      expect(camera.opened, 2);
       await stop(t);
     });
 
@@ -627,18 +673,180 @@ void main() {
       final picker = FakePicker(() => answer.future);
       ImagePickerPlatform.instance = picker;
       await open(t, '/photo');
-      await t.tap(find.text('Camera'));
-      await t.tap(find.text('Gallery'));
+      final gallery = find.bySemanticsLabel('Gallery');
+      await t.tap(gallery);
+      await t.tap(gallery);
+      await t.tap(find.byType(Shutter));
       await settle(t);
-      expect(picker.calls, 1);
+      expect((picker.calls, camera.shots), (1, 0));
+      expect(camera.isOpen, isFalse);
+      // Nothing chosen: the camera is back.
       answer.complete(null);
+      await until(t, find.byKey(FakeMealCamera.live));
+      await t.tap(find.byType(Shutter));
+      await t.tap(find.byType(Shutter));
       await settle(t);
-      expect(find.text('The camera did not open'), findsNothing);
-      picker.pick = () async =>
-          throw PlatformException(code: 'camera_access_denied');
-      await t.tap(find.text('Camera'));
+      expect(camera.shots, 1);
+      await stop(t);
+    });
+
+    testWidgets('has a way on without the camera', (t) async {
+      final picker = FakePicker(() async => photo);
+      ImagePickerPlatform.instance = picker;
+      await open(t, '/photo', ai: FakeProvider(photo: idli));
+      camera.fails = CameraFailure.denied;
+      show(t, front: false);
+      show(t, front: true);
       await until(t, find.text('The camera is off'));
       expect(find.text('Open phone settings'), findsOneWidget);
+      camera.fails = CameraFailure.broken;
+      await t.tap(find.text('Try again'));
+      await until(t, find.text('The camera did not open'));
+      await t.tap(find.text('Use the phone’s camera app'));
+      await ready(t, 'Find foods');
+      expect(picker.calls, 1);
+      await stop(t);
+    });
+
+    testWidgets('goes out by itself after three seconds', (t) async {
+      final answer = Completer<void>();
+      final ai = FakeProvider(photo: idli, wait: answer.future);
+      await open(t, '/photo', ai: ai);
+      await take(t);
+      expect(camera.isOpen, isFalse, reason: 'The photo is taken');
+      final button = find.widgetWithText(FilledButton, 'Find foods');
+      expect(find.byType(ClosingRing), findsOneWidget);
+      // A note gives the full time again.
+      await t.pump(const Duration(milliseconds: 1800));
+      await t.tap(find.text('Little oil'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 2600));
+      expect(t.widget<FilledButton>(button).enabled, isTrue);
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pump();
+      expect(find.byType(ClosingRing), findsNothing);
+      expect(t.widget<FilledButton>(button).enabled, isFalse);
+      answer.complete();
+      await until(t, find.text('Check your meal'));
+      expect(ai.notes, ['Cooked with little oil']);
+      await stop(t);
+    });
+
+    testWidgets('waits when it is taken back, written on or put away', (
+      t,
+    ) async {
+      final ai = FakeProvider(photo: idli);
+      Future<void> rest() async {
+        await t.pump(const Duration(seconds: 5));
+        await settle(t);
+        expect(ai.notes, isEmpty);
+      }
+
+      await open(t, '/photo', ai: ai);
+      await take(t);
+      await t.tap(find.bySemanticsLabel('Take a new photo'));
+      await rest();
+      expect(find.byKey(FakeMealCamera.live), findsOneWidget);
+
+      await take(t);
+      await t.tap(find.text('Home-made'));
+      await t.tap(find.text('Restaurant'));
+      await t.tap(find.text('Write'));
+      await rest();
+      await t.enterText(find.byType(TextField), 'Half of it');
+      await t.tap(find.text('No sugar'));
+      await rest();
+      // Out of sight nothing is sent either.
+      await t.tap(find.bySemanticsLabel('Take a new photo'));
+      await take(t);
+      show(t, front: false);
+      await t.pump(const Duration(seconds: 5));
+      show(t, front: true);
+      await rest();
+      expect(find.byType(TextField), findsNothing, reason: 'A new start');
+      await t.tap(find.text('Restaurant'));
+      await t.tap(find.text('No sugar'));
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('Check your meal'));
+      expect(ai.notes, ['From a restaurant. No sugar added']);
+      await stop(t);
+    });
+
+    testWidgets('waits for a tap when a screen reader is on', (t) async {
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(accessibleNavigation: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final ai = FakeProvider(photo: idli);
+      await open(t, '/photo', ai: ai);
+      await take(t);
+      await t.pump(const Duration(seconds: 5));
+      expect(ai.notes, isEmpty);
+      expect(find.byType(ClosingRing), findsNothing);
+      await stop(t);
+    });
+
+    testWidgets('gets one hint at a time', (t) async {
+      await open(t, '/photo');
+      Future<void> look(Hold h) async {
+        for (var i = 0; i < 12; i++) {
+          camera.holds.add(h);
+        }
+        // Two looks have to agree.
+        await t.pump(const Duration(milliseconds: 650));
+        await t.pump(const Duration(milliseconds: 650));
+        await t.pump();
+      }
+
+      final plate = find.text('Fit the whole plate in');
+      const tilted = Hold(0, 6.9, 6.9), flat = Hold(0, 0.6, 9.8);
+      await look(tilted);
+      expect(plate, findsOneWidget);
+      await look(flat);
+      expect(
+        find.text('Tilt the phone a little, so the height shows'),
+        findsOneWidget,
+      );
+      camera.brightness = 20;
+      await look(flat);
+      expect(find.text('More light'), findsOneWidget);
+      await t.tap(find.bySemanticsLabel('Light'));
+      await t.pump();
+      expect(camera.isOn, isTrue);
+      camera.brightness = 90;
+      await look(const Hold(0, 9.8, 0));
+      expect(find.text('A little more from above'), findsOneWidget);
+      await look(tilted);
+      expect(plate, findsOneWidget);
+      // No lamp: the button goes quiet.
+      camera.hasLamp = false;
+      await t.tap(find.bySemanticsLabel('Light'));
+      await t.pump();
+      await t.pump();
+      expect(
+        t
+            .widget<CircleButton>(
+              find.widgetWithIcon(CircleButton, AppIcons.idea),
+            )
+            .onTap,
+        isNull,
+      );
+      await stop(t);
+    });
+
+    testWidgets('is upright however the phone was held', (t) async {
+      final picture = img.Image(width: 64, height: 48);
+      img.fill(picture, color: img.ColorRgb8(255, 255, 255));
+      final ai = FakeProvider(photo: idli);
+      await open(t, '/photo', ai: ai);
+      camera.photo = XFile.fromData(img.encodeJpg(picture));
+      for (var i = 0; i < 8; i++) {
+        camera.holds.add(const Hold(9, 1, 3));
+      }
+      await take(t);
+      await t.tap(find.text('Find foods'));
+      await until(t, find.text('Check your meal'));
+      final sent = img.decodeJpg(ai.photos.single)!;
+      expect((sent.width, sent.height), (48, 64));
       await stop(t);
     });
 
@@ -650,12 +858,13 @@ void main() {
         '/photo',
         ai: FakeProvider(photo: const MealItems(isFood: false, items: [])),
       );
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Find foods'));
+      await take(t);
       await t.tap(find.text('Find foods'));
       await until(t, find.text('No food found'));
       expect(find.text('Find foods'), findsNothing);
       expect(find.text('Search foods'), findsOneWidget);
+      await t.tap(find.text('Write'));
+      await t.pump();
       await t.enterText(find.byType(TextField), 'Rice');
       await t.pump();
       expect(find.text('Find foods'), findsOneWidget);
@@ -678,8 +887,7 @@ void main() {
           ),
         ],
       );
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Find foods'));
+      await take(t);
       await t.tap(find.text('Find foods'));
       await until(t, find.text('No connection'));
       await t.tap(find.text('Suggest on this phone'));
@@ -694,8 +902,7 @@ void main() {
     ) async {
       ImagePickerPlatform.instance = FakePicker(() async => photo);
       await open(t, '/photo', ai: FakeProvider(fails: AiErrorKind.auth));
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Find foods'));
+      await take(t);
       await t.tap(find.text('Find foods'));
       await until(t, find.text('The key does not work'));
       expect(find.textContaining('Tried '), findsNothing);
@@ -706,8 +913,8 @@ void main() {
       expect(find.text('Find foods'), findsOneWidget);
 
       // A new photo is a new start.
-      await t.tap(find.byIcon(AppIcons.camera));
-      await settle(t);
+      await t.tap(find.bySemanticsLabel('Take a new photo'));
+      await take(t);
       await t.tap(find.text('Find foods'));
       await until(t, find.text('The key does not work'));
       expect(find.textContaining('Tried '), findsNothing);
@@ -717,8 +924,7 @@ void main() {
     testWidgets('that was sent is told after a search too', (t) async {
       ImagePickerPlatform.instance = FakePicker(() async => photo);
       await open(t, '/photo', ai: FakeProvider(fails: AiErrorKind.payment));
-      await t.tap(find.text('Camera'));
-      await until(t, find.text('Find foods'));
+      await take(t);
       await t.tap(find.text('Find foods'));
       await until(t, find.text('Out of credit'));
       await t.tap(find.text('Search foods'));
@@ -736,21 +942,19 @@ void main() {
       await stop(t);
     });
 
-    testWidgets('is asked for by a card that says what a tap does', (t) async {
-      final semantics = t.ensureSemantics();
-      final picker = FakePicker(() async => null);
-      ImagePickerPlatform.instance = picker;
+    testWidgets('starts with the camera, and a drawing that becomes its pill', (
+      t,
+    ) async {
       await open(t, '/photo');
-      expect(
-        t.getSemantics(find.text('Fit the whole plate in')),
-        isSemantics(
-          label: 'Fit the whole plate in\nFrom slightly above, in good light.',
-          isButton: true,
-          hasTapAction: true,
-          onTapHint: 'Take a new photo',
-        ),
-      );
-      semantics.dispose();
+      expect(camera.opened, 1);
+      await until(t, find.byKey(FakeMealCamera.live));
+      expect(t.widget<Shutter>(find.byType(Shutter)).onTap, isNotNull);
+      await settle(t);
+      // The large drawing is gone, the small one is in the pill.
+      expect(find.text('Fit the whole plate in'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await settle(t);
+      expect(camera.isOpen, isFalse);
       await stop(t);
     });
   });

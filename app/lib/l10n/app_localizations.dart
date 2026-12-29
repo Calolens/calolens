@@ -7996,6 +7996,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another way'**
   String get startOtherWay;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the photo'**
+  String get takePhoto;
+
+  /// No description provided for @liveCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Live picture of the camera'**
+  String get liveCamera;
+
+  /// No description provided for @lamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lamp;
+
+  /// No description provided for @hintLight.
+  ///
+  /// In en, this message translates to:
+  /// **'More light'**
+  String get hintLight;
+
+  /// No description provided for @hintTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilt the phone a little, so the height shows'**
+  String get hintTilt;
+
+  /// No description provided for @hintAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more from above'**
+  String get hintAbove;
+
+  /// No description provided for @noteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to add?'**
+  String get noteAsk;
+
+  /// No description provided for @noteHomeMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Home-made'**
+  String get noteHomeMade;
+
+  /// No description provided for @noteRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get noteRestaurant;
+
+  /// No description provided for @noteLittleOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Little oil'**
+  String get noteLittleOil;
+
+  /// No description provided for @noteNoSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'No sugar'**
+  String get noteNoSugar;
+
+  /// No description provided for @noteWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get noteWrite;
+
+  /// No description provided for @phoneCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the phone’s camera app'**
+  String get phoneCamera;
 }
 
 class _AppLocalizationsDelegate

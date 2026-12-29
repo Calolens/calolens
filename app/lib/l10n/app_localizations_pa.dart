@@ -5018,4 +5018,43 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get startOtherWay => 'ਹੋਰ ਤਰੀਕਾ ਅਜ਼ਮਾਓ';
+
+  @override
+  String get takePhoto => 'Take the photo';
+
+  @override
+  String get liveCamera => 'Live picture of the camera';
+
+  @override
+  String get lamp => 'Light';
+
+  @override
+  String get hintLight => 'More light';
+
+  @override
+  String get hintTilt => 'Tilt the phone a little, so the height shows';
+
+  @override
+  String get hintAbove => 'A little more from above';
+
+  @override
+  String get noteAsk => 'Anything to add?';
+
+  @override
+  String get noteHomeMade => 'Home-made';
+
+  @override
+  String get noteRestaurant => 'Restaurant';
+
+  @override
+  String get noteLittleOil => 'Little oil';
+
+  @override
+  String get noteNoSugar => 'No sugar';
+
+  @override
+  String get noteWrite => 'Write';
+
+  @override
+  String get phoneCamera => 'Use the phone’s camera app';
 }

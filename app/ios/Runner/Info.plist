@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>To photograph a meal or scan a barcode.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>To see how you hold the phone while you photograph a meal.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>To log a meal by speaking.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

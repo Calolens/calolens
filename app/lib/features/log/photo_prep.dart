@@ -19,13 +19,15 @@ Future<Uint8List?> prepareFoodPhoto(Uint8List source) => Isolate.run(
 ///
 /// Only pixels are copied into a new image, so nothing else can come along.
 /// Returns null when the file is not a readable image.
-Future<Uint8List?> preparePhoto(Uint8List source) =>
-    Isolate.run(() => preparePhotoSync(source));
+/// [turns] are quarter turns clockwise that make it upright.
+Future<Uint8List?> preparePhoto(Uint8List source, {int turns = 0}) =>
+    Isolate.run(() => preparePhotoSync(source, turns: turns));
 
 Uint8List? preparePhotoSync(
   Uint8List source, {
   int side = photoSide,
   int quality = 85,
+  int turns = 0,
 }) {
   final img.Image? raw;
   try {
@@ -44,7 +46,10 @@ Uint8List? preparePhotoSync(
           interpolation: img.Interpolation.average,
         )
       : upright;
-  final clean = img.Image(width: small.width, height: small.height);
-  img.compositeImage(clean, small, blend: img.BlendMode.direct);
+  final turned = turns % 4 == 0
+      ? small
+      : img.copyRotate(small, angle: 90 * (turns % 4));
+  final clean = img.Image(width: turned.width, height: turned.height);
+  img.compositeImage(clean, turned, blend: img.BlendMode.direct);
   return img.encodeJpg(clean, quality: quality);
 }

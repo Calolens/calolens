@@ -18,9 +18,10 @@ import '../../core/state.dart';
 import '../../core/temp_files.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
+import '../../widgets/closing_ring.dart';
 import '../../widgets/controls.dart';
-import '../../widgets/finder.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import '../food/portion_sheet.dart';
@@ -29,11 +30,43 @@ import '../pictures/food_sign.dart';
 import '../quick_match/quick_match.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
+import 'camera_hint.dart';
 import 'draft.dart';
+import 'meal_camera.dart';
 import 'photo_prep.dart';
 import '../../widgets/pill_label.dart';
 
+/// What people often want to add to a photo. The provider gets it in English,
+/// whatever the language of the app.
+enum PhotoNote {
+  homeMade('Home-made'),
+  restaurant('From a restaurant'),
+  littleOil('Cooked with little oil'),
+  noSugar('No sugar added');
+
+  const PhotoNote(this.english);
+
+  final String english;
+
+  String label(AppLocalizations l) => switch (this) {
+    homeMade => l.noteHomeMade,
+    restaurant => l.noteRestaurant,
+    littleOil => l.noteLittleOil,
+    noSugar => l.noteNoSugar,
+  };
+
+  /// A meal is one or the other.
+  PhotoNote? get instead => switch (this) {
+    homeMade => restaurant,
+    restaurant => homeMade,
+    _ => null,
+  };
+}
+
 /// Takes or imports a photo, then names the food with AI or with Quick match.
+///
+/// The camera is open from the start. Once there is a photo, a ring closes and
+/// the photo goes to the provider, unless a hand stops it.
 class PhotoScreen extends ConsumerStatefulWidget {
   const PhotoScreen({required this.slot, super.key});
 
@@ -57,14 +90,53 @@ enum _Trouble {
 }
 
 /// The photo and its note as they were left, for undo.
-typedef _Left = ({Uint8List photo, String note, Set<String> sentTo});
+typedef _Left = ({
+  Uint8List photo,
+  String note,
+  Set<PhotoNote> notes,
+  Set<String> sentTo,
+});
 
-class _PhotoScreenState extends ConsumerState<PhotoScreen> {
+class _PhotoScreenState extends ConsumerState<PhotoScreen>
+    with SingleTickerProviderStateMixin {
   final _note = TextEditingController();
+  final _noteField = FocusNode();
+  Set<PhotoNote> _notes = const {};
+
+  /// The words are being typed.
+  bool _writes = false;
+
+  /// Closes before the photo goes out by itself. It takes its time also with
+  /// less motion, because it is a wait and no decoration.
+  late final _ring = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 3),
+    animationBehavior: AnimationBehavior.preserve,
+  )..addStatusListener(_ringClosed);
+
+  /// The live camera, null while it is closed.
+  MealCamera? _camera;
+  bool _live = false, _shooting = false, _lamp = false, _hasLamp = true;
+
+  /// Counts up when the camera is opened or closed, so that a slow answer of
+  /// an earlier one changes nothing.
+  int _cameraTurn = 0;
+  final _judge = HintJudge();
+  StreamSubscription<Hold>? _holds;
+  Hold? _hold;
+
+  /// The last time the phone was not lying flat.
+  int _turns = 0;
+  Timer? _looks;
+  late final AppLifecycleListener _app;
 
   /// Keeps the note and its keyboard when the main button comes or goes.
   final _page = GlobalKey();
   Uint8List? _photo;
+
+  /// The photo as it came, shown until it is ready, and its quarter turns.
+  Uint8List? _raw;
+  int _rawTurns = 0;
   bool _picking = false;
   _Work? _work;
   Object? _error;
@@ -87,6 +159,13 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   @override
   void initState() {
     super.initState();
+    _app = AppLifecycleListener(
+      onHide: () {
+        _stopRing();
+        if (_camera != null) unawaited(_closeCamera());
+      },
+      onShow: _wantCamera,
+    );
     _recoverLost();
   }
 
@@ -98,9 +177,12 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     if (GoRouterState.of(context).extra case final _Left left) {
       _photo = left.photo;
       _note.text = left.note;
+      _notes = left.notes;
+      _writes = left.note.isNotEmpty;
       _sentTo = left.sentTo;
       if (ref.read(jobAiProvider(AiJob.photo)).value == null) _suggestNow();
     }
+    _wantCamera();
   }
 
   /// Android may close the app while the camera is open.
@@ -116,8 +198,190 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
 
   @override
   void dispose() {
+    _app.dispose();
+    _looks?.cancel();
+    unawaited(_holds?.cancel());
+    unawaited(_camera?.close());
+    _ring.dispose();
+    _noteField.dispose();
     _note.dispose();
     super.dispose();
+  }
+
+  // ---- The live camera ----
+
+  /// Opens the camera whenever the page has no photo to show.
+  void _wantCamera() {
+    if (_photo != null || _camera != null || _busy || _settled) return;
+    // A card says what is wrong, and has the way back to the camera.
+    if (_trouble != null || _picking) return;
+    unawaited(_openCamera());
+  }
+
+  Future<void> _openCamera() async {
+    final turn = ++_cameraTurn;
+    final camera = _camera = ref.read(mealCameraProvider)();
+    _hasLamp = true;
+    _lamp = false;
+    try {
+      await camera.open();
+    } on CameraFailure catch (e) {
+      if (!mounted || turn != _cameraTurn) return;
+      _camera = null;
+      return _tell(
+        e == CameraFailure.denied ? _Trouble.cameraDenied : _Trouble.camera,
+        ImageSource.camera,
+      );
+    }
+    if (!mounted || turn != _cameraTurn) return camera.close();
+    setState(() {
+      _live = true;
+      _failing = null;
+    });
+    _holds = ref
+        .read(holdProvider)()
+        .listen(
+          (h) {
+            _hold = h.after(_hold);
+            _turns = _hold!.turns ?? _turns;
+          },
+          // A phone without the sensor gets no advice about the angle.
+          onError: (_) => _hold = null,
+          cancelOnError: true,
+        );
+    _lookSoon();
+  }
+
+  void _lookSoon() {
+    _looks?.cancel();
+    _looks = Timer(const Duration(milliseconds: 600), _look);
+  }
+
+  Future<void> _look() async {
+    final camera = _camera, turn = _cameraTurn;
+    if (camera == null || _shooting) return;
+    double? light;
+    try {
+      light = await camera.light();
+    } on Object {
+      // The angle still helps.
+    }
+    if (!mounted || turn != _cameraTurn || _shooting) return;
+    final before = _judge.now;
+    if (_judge.look(light: light, tilt: _hold?.tilt) != before) {
+      setState(() {});
+    }
+    _lookSoon();
+  }
+
+  Future<void> _closeCamera() async {
+    _cameraTurn++;
+    _looks?.cancel();
+    unawaited(_holds?.cancel());
+    _holds = null;
+    final camera = _camera;
+    _camera = null;
+    if (mounted) {
+      setState(() {
+        _live = false;
+        _lamp = false;
+      });
+    }
+    await camera?.close();
+  }
+
+  Future<void> _shoot() async {
+    final camera = _camera;
+    if (camera == null || !_live || _shooting || _picking) return;
+    Feel.press();
+    final turns = _turns;
+    setState(() => _shooting = true);
+    XFile? file;
+    try {
+      file = await camera.shoot();
+    } on Object {
+      // Told below.
+    }
+    if (!mounted) return clearTemporaryFiles();
+    _shooting = false;
+    unawaited(_closeCamera());
+    if (file == null) return _tell(_Trouble.camera, ImageSource.camera);
+    await _use(file, turns: turns);
+  }
+
+  Future<void> _switchLamp() async {
+    Feel.select();
+    final on = !_lamp;
+    setState(() => _lamp = on);
+    final works = await _camera?.lamp(on: on) ?? false;
+    if (!mounted || works) return;
+    setState(() => _lamp = _hasLamp = false);
+  }
+
+  void _backToCamera() {
+    setState(_clearProblems);
+    _wantCamera();
+  }
+
+  /// Back to the camera. Nothing was sent, so nothing is asked.
+  void _takeBack() {
+    _stopRing();
+    setState(() {
+      _photo = null;
+      _suggestions = null;
+      _notes = const {};
+      _writes = false;
+      _note.clear();
+      _clearProblems();
+    });
+    _wantCamera();
+  }
+
+  // ---- The ring ----
+
+  /// Lets the photo go out by itself, but only while someone can see it.
+  void _startRing() {
+    if (!mounted || _photo == null || _busy || _writes) return;
+    if (ref.read(jobAiProvider(AiJob.photo)).value == null) return;
+    if (MediaQuery.accessibleNavigationOf(context)) return;
+    _ring.forward(from: 0);
+    setState(() {});
+  }
+
+  void _stopRing() {
+    if (!_ring.isAnimating) return;
+    _ring.reset();
+    if (mounted) setState(() {});
+  }
+
+  void _ringClosed(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    final ai = ref.read(jobAiProvider(AiJob.photo)).value;
+    if (ai == null || !(ModalRoute.isCurrentOf(context) ?? true)) {
+      _ring.reset();
+      return setState(() {});
+    }
+    unawaited(_analyse(ai));
+  }
+
+  void _tapNote(PhotoNote n) {
+    Feel.select();
+    setState(() {
+      _notes = _notes.contains(n)
+          ? ({..._notes}..remove(n))
+          : ({..._notes, n}..remove(n.instead));
+      _clearProblems();
+      _failing = null;
+    });
+    // More time to add another one.
+    if (_ring.isAnimating) _startRing();
+  }
+
+  void _write() {
+    Feel.select();
+    _stopRing();
+    setState(() => _writes = true);
+    _noteField.requestFocus();
   }
 
   /// Leaving never asks. The way back is in the message.
@@ -126,7 +390,12 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     if (_settled || photo == null) return;
     final router = GoRouter.of(context), l = context.l;
     final page = '/photo?slot=${widget.slot.name}';
-    final _Left left = (photo: photo, note: _note.text, sentTo: _sentTo);
+    final _Left left = (
+      photo: photo,
+      note: _note.text,
+      notes: _notes,
+      sentTo: _sentTo,
+    );
     // This page is on its way out, maybe in the middle of a build.
     final navigator = Navigator.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -155,7 +424,10 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   Future<void> _pick(ImageSource source) async {
     if (_picking) return;
     _picking = true;
+    _stopRing();
     setState(_clearProblems);
+    // The phone's own camera page needs the camera for itself.
+    await _closeCamera();
     try {
       final file = await ImagePicker().pickImage(
         source: source,
@@ -175,6 +447,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       );
     } finally {
       _picking = false;
+      if (mounted) _wantCamera();
     }
   }
 
@@ -190,7 +463,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     showTop(context);
   }
 
-  Future<void> _use(XFile file) async {
+  Future<void> _use(XFile file, {int turns = 0}) async {
     if (!mounted) return clearTemporaryFiles();
     setState(() {
       _work = _Work.preparing;
@@ -198,12 +471,20 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     });
     Uint8List? ready;
     try {
-      ready = await preparePhoto(await file.readAsBytes());
+      final raw = await file.readAsBytes();
+      if (mounted) {
+        setState(() {
+          _raw = raw;
+          _rawTurns = turns;
+        });
+      }
+      ready = await preparePhoto(raw, turns: turns);
     } on Object {
       // Told below.
     } finally {
       await clearTemporaryFiles();
     }
+    _raw = null;
     if (ready == null) return _tell(_Trouble.unreadable);
     if (!mounted) return;
     setState(() {
@@ -214,10 +495,15 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       _failing = null;
     });
     // Free and private on this phone, so it needs no question.
-    if (ref.read(jobAiProvider(AiJob.photo)).value == null) _suggestNow();
+    if (ref.read(jobAiProvider(AiJob.photo)).value == null) {
+      _suggestNow();
+    } else {
+      _startRing();
+    }
   }
 
   void _suggestNow() {
+    _stopRing();
     final quick = ref.read(quickMatchProvider);
     if (quick is QuickMatchReady && _photo != null && !_busy) {
       _suggest(quick.model);
@@ -283,13 +569,19 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   Future<void> _analyse(ActiveAi ai) async {
     // Not the scope, which would bring the keyboard back later.
     FocusManager.instance.primaryFocus?.unfocus();
+    if (_busy) return;
+    _ring.reset();
     setState(() {
       _work = _Work.asking;
       _sentTo = {..._sentTo, ai.name};
       _suggestions = null;
       _clearProblems();
     });
-    final note = _note.text.trim();
+    final note = [
+      for (final n in PhotoNote.values)
+        if (_notes.contains(n)) n.english,
+      if (_note.text.trim().isNotEmpty) _note.text.trim(),
+    ].join('. ');
     try {
       final draft = await ref
           .read(analyserProvider)
@@ -324,13 +616,15 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     final l = context.l, ai = ref.watch(jobAiProvider(AiJob.photo)).value;
     final judge = ref.watch(jobAiProvider(AiJob.photoDecision)).value;
     final again = ref.watch(agreeAgainProvider(AiJob.photo));
-    final photo = _photo, quick = ref.watch(quickMatchProvider);
+    final photo = _photo ?? _raw, quick = ref.watch(quickMatchProvider);
     final found = _suggestions ?? const <Food>[];
     ref.listen(quickMatchProvider, (_, now) {
       if (now is QuickMatchReady && ai == null) _suggestNow();
     });
-    final camera = _busy ? null : () => _pick(ImageSource.camera);
-    final gallery = _busy ? null : () => _pick(ImageSource.gallery);
+    final camera = _busy ? null : _backToCamera;
+    final gallery = _busy || _shooting
+        ? null
+        : () => _pick(ImageSource.gallery);
     final steps = _steps(ai, quick, found);
     final problem = _problemCard(ai, quick, steps);
     final takePhoto = FilledButton(
@@ -341,6 +635,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
       onPressed: gallery,
       child: PillLabel(AppIcons.gallery, l.gallery),
     );
+    final live = photo == null && problem == null;
+    final rings = _ring.isAnimating;
     return PopScope(
       onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
       child: AppPage(
@@ -350,7 +646,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             CircleButton(
               icon: AppIcons.gallery,
               label: l.photosTitle,
-              onTap: _busy ? null : () => context.push('/photos'),
+              onTap: _busy || _shooting ? null : _openPhotos,
             ),
         ],
         note: found.isNotEmpty
@@ -361,17 +657,28 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
                   : l.photoGoesTo(l.names({ai.name, ?judge?.name}))
             : quick is QuickMatchReady && (photo == null || _busy)
             ? l.photoStays
+            : photo == null && again != null
+            ? l.agreeAgain(again.name)
             : null,
         action: photo == null
-            ? switch (_trouble) {
-                // The card already offers the one that failed.
-                _Trouble.cameraDenied || _Trouble.camera => choosePhoto,
-                _Trouble.gallery => OutlinedButton(
-                  onPressed: camera,
-                  child: PillLabel(AppIcons.camera, l.camera),
-                ),
-                _ => TwoPills(takePhoto, choosePhoto),
-              }
+            ? problem != null
+                  ? switch (_trouble) {
+                      // The card already offers the one that failed.
+                      _Trouble.cameraDenied || _Trouble.camera => choosePhoto,
+                      _Trouble.gallery => OutlinedButton(
+                        onPressed: camera,
+                        child: PillLabel(AppIcons.camera, l.camera),
+                      ),
+                      _ => TwoPills(takePhoto, choosePhoto),
+                    }
+                  : _CameraButtons(
+                      onGallery: gallery,
+                      onShoot: _live && !_shooting && !_busy ? _shoot : null,
+                      onLamp: _live && _hasLamp && !_shooting
+                          ? _switchLamp
+                          : null,
+                      lamp: _lamp,
+                    )
             : found.isNotEmpty
             ? OutlinedButton(
                 onPressed: _busy ? null : _search,
@@ -382,120 +689,180 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
             : ai != null
             ? FilledButton(
                 onPressed: _busy ? null : () => _analyse(ai),
-                child: BusyLabel(l.findFoods, busy: _busy),
+                child: rings
+                    ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Gap.x13,
+                        children: [
+                          ClosingRing(_ring),
+                          Flexible(child: Text(l.findFoods)),
+                        ],
+                      )
+                    : BusyLabel(l.findFoods, busy: _busy),
               )
             : FilledButton(
                 onPressed: _busy ? null : _search,
                 child: PillLabel(AppIcons.search, l.searchTheFood),
               ),
-        body: PageBody(
-          key: _page,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Gap.x13,
-              children: [
-                if (photo != null || problem == null)
-                  _Frame(
-                    photo: photo,
-                    flat: problem != null || found.isNotEmpty,
-                    doing: switch (_work) {
-                      null => null,
-                      _Work.preparing => l.photoLoading,
-                      _Work.asking => l.analysing(ai?.name ?? ''),
-                      _Work.matching => l.quickMatchLooking,
-                    },
-                    onCamera: camera,
-                    onGallery: gallery,
+        body: live
+            ? _liveBody(l)
+            : PageBody(
+                key: _page,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: Gap.x13,
+                    children: [
+                      if (photo != null)
+                        _Frame(
+                          photo: photo,
+                          turns: _photo == null ? _rawTurns : 0,
+                          flat: problem != null || found.isNotEmpty,
+                          doing: switch (_work) {
+                            null => null,
+                            _Work.preparing => l.photoLoading,
+                            _Work.asking => l.analysing(ai?.name ?? ''),
+                            _Work.matching => l.quickMatchLooking,
+                          },
+                          onTakeBack: _takeBack,
+                        ),
+                      ?problem,
+                    ],
                   ),
-                ?problem,
-              ],
-            ),
-            if (found.isNotEmpty) ...[
-              SectionTitle(l.quickMatchPick, top: Gap.x26),
-              for (final (i, f) in found.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Gap.x7),
-                  child: Appear(
-                    index: i,
-                    child: RowTile(
-                      leading: context.wide
-                          ? FoodSign(id: f.id, name: f.name)
-                          : null,
-                      title: l.food(f),
-                      onTap: () => _choose(f),
+                  if (found.isNotEmpty) ...[
+                    SectionTitle(l.quickMatchPick, top: Gap.x26),
+                    for (final (i, f) in found.indexed)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Gap.x7),
+                        child: Appear(
+                          index: i,
+                          child: RowTile(
+                            leading: context.wide
+                                ? FoodSign(id: f.id, name: f.name)
+                                : null,
+                            title: l.food(f),
+                            onTap: () => _choose(f),
+                          ),
+                        ),
+                      ),
+                    if (ai != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Gap.x13),
+                        child: OutlinedButton(
+                          onPressed: _busy ? null : () => _analyse(ai),
+                          child: PillLabel(
+                            vendorSign(ai.setup.vendor),
+                            l.photoAsk(ai.name),
+                          ),
+                        ),
+                      ),
+                  ] else if (photo != null && ai != null) ...[
+                    const SizedBox(height: Gap.x13),
+                    _Notes(
+                      chosen: _notes,
+                      writes: _writes,
+                      onTap: _busy ? null : _tapNote,
+                      onWrite: _busy ? null : _write,
                     ),
-                  ),
-                ),
-              if (ai != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: Gap.x13),
-                  child: OutlinedButton(
-                    onPressed: _busy ? null : () => _analyse(ai),
-                    child: PillLabel(
-                      vendorSign(ai.setup.vendor),
-                      l.photoAsk(ai.name),
+                    if (_writes)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Gap.x13),
+                        child: TextField(
+                          controller: _note,
+                          focusNode: _noteField,
+                          readOnly: _busy,
+                          minLines: 1,
+                          maxLines: 3,
+                          maxLength: 200,
+                          textInputAction: TextInputAction.done,
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: InputDecoration(
+                            labelText: l.noteOptional,
+                            hintText: l.noteHint,
+                            hintMaxLines: 3,
+                            counterText: '',
+                          ),
+                          onChanged: (_) => setState(() {
+                            _clearProblems();
+                            _failing = null;
+                          }),
+                        ),
+                      ),
+                    if (quick is QuickMatchReady &&
+                        problem == null &&
+                        !_busy) ...[
+                      const SizedBox(height: Gap.x13),
+                      OutlinedButton(
+                        onPressed: _suggestNow,
+                        child: PillLabel(AppIcons.phone, l.quickMatchUse),
+                      ),
+                    ],
+                  ],
+                  if (ai == null && found.isEmpty && !_busy) ...[
+                    SectionTitle(l.photoReaders, top: Gap.x26),
+                    if (photo == null && quick is QuickMatchReady)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Gap.x7),
+                        child: RowTile(
+                          icon: AppIcons.phone,
+                          title: l.quickMatch,
+                          note: l.quickMatchOn,
+                          trailing: const PlusMark(Mark.check),
+                        ),
+                      ),
+                    RowTile(
+                      icon: AppIcons.sparkle,
+                      title: l.photoAi,
+                      note: again == null
+                          ? l.photoAiNote
+                          : l.agreeAgain(again.name),
+                      onTap: () => context.push(again?.path ?? '/engine'),
                     ),
-                  ),
-                ),
-            ] else if (photo != null && ai != null) ...[
-              const SizedBox(height: Gap.x13),
-              TextField(
-                controller: _note,
-                readOnly: _busy,
-                minLines: 1,
-                maxLines: 3,
-                maxLength: 200,
-                textInputAction: TextInputAction.done,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l.noteOptional,
-                  hintText: l.noteHint,
-                  hintMaxLines: 3,
-                  counterText: '',
-                ),
-                onChanged: (_) => setState(() {
-                  _clearProblems();
-                  _failing = null;
-                }),
+                  ],
+                  // An offer only for people without AI, or when it just failed.
+                  if (quick is! QuickMatchReady &&
+                      (ai == null || _error != null))
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: ai == null ? Gap.x7 : Gap.x13,
+                      ),
+                      child: const _QuickMatchRow(),
+                    ),
+                ],
               ),
-              if (quick is QuickMatchReady && problem == null && !_busy) ...[
-                const SizedBox(height: Gap.x13),
-                OutlinedButton(
-                  onPressed: _suggestNow,
-                  child: PillLabel(AppIcons.phone, l.quickMatchUse),
-                ),
-              ],
-            ],
-            if (ai == null && (photo == null || found.isEmpty && !_busy)) ...[
-              SectionTitle(l.photoReaders, top: Gap.x26),
-              if (photo == null && quick is QuickMatchReady)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Gap.x7),
-                  child: RowTile(
-                    icon: AppIcons.phone,
-                    title: l.quickMatch,
-                    note: l.quickMatchOn,
-                    trailing: const PlusMark(Mark.check),
-                  ),
-                ),
-              RowTile(
-                icon: AppIcons.sparkle,
-                title: l.photoAi,
-                note: again == null ? l.photoAiNote : l.agreeAgain(again.name),
-                onTap: () => context.push(again?.path ?? '/engine'),
-              ),
-            ],
-            // An offer only for people without AI, or when it just failed.
-            if (quick is! QuickMatchReady && (ai == null || _error != null))
-              Padding(
-                padding: EdgeInsets.only(top: ai == null ? Gap.x7 : Gap.x13),
-                child: const _QuickMatchRow(),
-              ),
-          ],
-        ),
       ),
     );
+  }
+
+  Widget _liveBody(AppLocalizations l) => SafeArea(
+    top: false,
+    bottom: false,
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Gap.page,
+            Gap.x7,
+            Gap.page,
+            Gap.x13,
+          ),
+          child: CameraCard(
+            video: _live ? _camera?.view() : null,
+            hint: _judge.now,
+            blink: _shooting,
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Future<void> _openPhotos() async {
+    _stopRing();
+    await _closeCamera();
+    if (!mounted) return;
+    await context.push('/photos');
+    if (mounted) _wantCamera();
   }
 
   /// The ways out of a trouble, best first. Empty when the main button is the
@@ -509,6 +876,11 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     );
     WayOut again(IconData icon, ImageSource source) =>
         (icon: icon, label: l.tryAgain, onTap: () => unawaited(_pick(source)));
+    final cameraAgain = (
+      icon: AppIcons.camera,
+      label: l.tryAgain,
+      onTap: _backToCamera,
+    );
     // What the main button would do with the photo that is still here.
     final goOn = _photo == null || found.isNotEmpty
         ? null
@@ -522,11 +894,19 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
     return switch (_trouble) {
       null || _Trouble.unreadable => const [],
       _Trouble.cameraDenied => [
-        phoneSettingsStep(context, () => setState(_clearProblems)),
-        again(AppIcons.camera, ImageSource.camera),
+        phoneSettingsStep(context, _backToCamera),
+        cameraAgain,
         ?goOn,
       ],
-      _Trouble.camera => [again(AppIcons.camera, ImageSource.camera), ?goOn],
+      _Trouble.camera => [
+        cameraAgain,
+        (
+          icon: AppIcons.phone,
+          label: l.phoneCamera,
+          onTap: () => unawaited(_pick(ImageSource.camera)),
+        ),
+        ?goOn,
+      ],
       _Trouble.gallery => [again(AppIcons.gallery, ImageSource.gallery), ?goOn],
       _ when ai == null => const [],
       _Trouble.noFood => [
@@ -575,65 +955,30 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen> {
   }
 }
 
-/// The photo in a thin border, or a plate that shows how to take one. While
-/// the food is being found, a line moves over it and a tag says who looks.
+/// The photo in a thin border. While the food is being found, a line moves
+/// over it and a tag says who looks.
 class _Frame extends StatelessWidget {
   const _Frame({
     required this.photo,
+    required this.turns,
     required this.flat,
     required this.doing,
-    required this.onCamera,
-    required this.onGallery,
+    required this.onTakeBack,
   });
 
-  final Uint8List? photo;
+  final Uint8List photo;
+
+  /// Quarter turns clockwise that it still needs.
+  final int turns;
 
   /// Lower, so that what is below can be seen at once.
   final bool flat;
   final String? doing;
-  final VoidCallback? onCamera;
-  final VoidCallback? onGallery;
+  final VoidCallback onTakeBack;
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l, photo = this.photo;
-    if (photo == null) {
-      return MergeSemantics(
-        child: Semantics(
-          button: onCamera != null,
-          onTapHint: onCamera == null ? null : l.newPhoto,
-          child: PaperCard(
-            onTap: onCamera,
-            child: Column(
-              children: [
-                const _Plate(),
-                const SizedBox(height: Gap.x18),
-                Semantics(
-                  liveRegion: doing != null,
-                  child: Text(
-                    doing ?? l.photoTipTitle,
-                    textAlign: TextAlign.center,
-                    style: context.text.headlineSmall,
-                  ),
-                ),
-                SizedBox(height: doing == null ? Gap.x4 : Gap.x9),
-                if (doing == null)
-                  Text(
-                    l.photoTips,
-                    textAlign: TextAlign.center,
-                    style: context.text.bodyMedium?.copyWith(color: Hue.ash),
-                  )
-                else
-                  const SizedBox.square(
-                    dimension: 21,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
+    final l = context.l;
     final width = math.min(600, MediaQuery.sizeOf(context).width);
     final tall = MediaQuery.sizeOf(context).height > 700;
     return AnimatedContainer(
@@ -665,10 +1010,15 @@ class _Frame extends StatelessWidget {
               label: l.mealPhoto,
               image: true,
               child: SizedBox.expand(
-                child: Image.memory(
-                  photo,
-                  fit: BoxFit.cover,
-                  gaplessPlayback: true,
+                child: RotatedBox(
+                  quarterTurns: turns,
+                  child: Image.memory(
+                    photo,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    // Its own card tells of a file that is no photo.
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),
@@ -690,23 +1040,11 @@ class _Frame extends StatelessWidget {
               alignment: AlignmentDirectional.topEnd,
               child: Padding(
                 padding: const EdgeInsets.all(Gap.x9),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: Gap.x4,
-                  children: [
-                    CircleButton(
-                      icon: AppIcons.gallery,
-                      label: l.otherPhoto,
-                      color: Hue.white,
-                      onTap: onGallery,
-                    ),
-                    CircleButton(
-                      icon: AppIcons.camera,
-                      label: l.newPhoto,
-                      color: Hue.white,
-                      onTap: onCamera,
-                    ),
-                  ],
+                child: CircleButton(
+                  icon: AppIcons.close,
+                  label: l.newPhoto,
+                  color: Hue.white,
+                  onTap: onTakeBack,
                 ),
               ),
             ),
@@ -765,51 +1103,89 @@ class _ScanLineState extends State<_ScanLine>
         );
 }
 
-/// A plate from above between the corners of a viewfinder. It shows how to
-/// take the photo without a word.
-class _Plate extends StatelessWidget {
-  const _Plate();
+/// The gallery, the shutter and the light, in reach of a thumb.
+class _CameraButtons extends StatelessWidget {
+  const _CameraButtons({
+    required this.onGallery,
+    required this.onShoot,
+    required this.onLamp,
+    required this.lamp,
+  });
+
+  final VoidCallback? onGallery, onShoot, onLamp;
+  final bool lamp;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: SizedBox(
-      height: MediaQuery.sizeOf(context).height > 700 ? 190 : 149,
-      child: const AspectRatio(
-        aspectRatio: 4 / 3,
-        child: CustomPaint(painter: _PlatePainter()),
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        CircleButton(
+          icon: AppIcons.gallery,
+          label: l.gallery,
+          size: Gap.x53,
+          onTap: onGallery,
+        ),
+        Shutter(onTap: onShoot),
+        Semantics(
+          toggled: lamp,
+          child: CircleButton(
+            icon: AppIcons.idea,
+            label: l.lamp,
+            size: Gap.x53,
+            color: lamp ? Hue.yellow : null,
+            onTap: onLamp,
+          ),
+        ),
+      ],
+    );
+  }
 }
 
-class _PlatePainter extends CustomPainter {
-  const _PlatePainter();
+/// What is often worth adding, one tap each.
+class _Notes extends StatelessWidget {
+  const _Notes({
+    required this.chosen,
+    required this.writes,
+    required this.onTap,
+    required this.onWrite,
+  });
+
+  final Set<PhotoNote> chosen;
+  final bool writes;
+  final void Function(PhotoNote)? onTap;
+  final VoidCallback? onWrite;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final line = Paint()
-      ..color = Hue.carbon
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    final c = size.center(Offset.zero), r = size.height * 0.42;
-    void disc(Offset at, double radius, Color fill) {
-      canvas
-        ..drawCircle(at, radius, Paint()..color = fill)
-        ..drawCircle(at, radius, line);
-    }
-
-    disc(c, r, Hue.white);
-    disc(c, r * 0.9, Hue.bone);
-    disc(c + Offset(-r * 0.4, -r * 0.36), r * 0.29, Hue.pink);
-    disc(c + Offset(r * 0.36, -r * 0.4), r * 0.29, Hue.yellow);
-    disc(c + Offset(r * 0.46, r * 0.28), r * 0.29, Hue.blue);
-    disc(c + Offset(-r * 0.29, r * 0.36), r * 0.37, Hue.white);
-
-    paintFinder(canvas, (Offset.zero & size).deflate(1), arm: Gap.x26);
+  Widget build(BuildContext context) {
+    final l = context.l, tap = onTap;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Gap.x9,
+      children: [
+        Text(l.noteAsk, style: context.text.titleMedium),
+        Wrap(
+          spacing: Gap.x7,
+          runSpacing: Gap.x7,
+          children: [
+            for (final n in PhotoNote.values)
+              FilterChip(
+                label: Text(n.label(l)),
+                selected: chosen.contains(n),
+                onSelected: tap == null ? null : (_) => tap(n),
+              ),
+            if (!writes)
+              ActionChip(
+                avatar: const Icon(AppIcons.edit, size: 18),
+                label: Text(l.noteWrite),
+                onPressed: onWrite,
+              ),
+          ],
+        ),
+      ],
+    );
   }
-
-  @override
-  bool shouldRepaint(_PlatePainter old) => false;
 }
 
 /// Offers Quick match, and shows its download here.
