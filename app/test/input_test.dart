@@ -919,23 +919,24 @@ void main() {
       await stop(t);
     });
 
-    testWidgets('rarely sets the camera up again for the light', (t) async {
+    testWidgets('lets the camera and the motion sensor rest', (t) async {
+      camera.held = const Hold(0, 6.9, 6.9);
       await open(t, '/photo');
       final before = camera.looks;
       for (var i = 0; i < 50; i++) {
         await t.pump(const Duration(milliseconds: 600));
       }
-      // In half a minute.
+      // The light sets the camera up again, so only every few looks.
       expect(camera.looks - before, inInclusiveRange(8, 11));
+      expect(camera.asked, greaterThan(40));
+      expect(camera.listening, 0);
       await stop(t);
     });
 
     testWidgets('gets one hint at a time', (t) async {
       await open(t, '/photo');
       Future<void> look(Hold h) async {
-        for (var i = 0; i < 12; i++) {
-          camera.holds.add(h);
-        }
+        camera.held = h;
         // Two looks have to agree, and the light is read every fifth time.
         for (var i = 0; i < 7; i++) {
           await t.pump(const Duration(milliseconds: 650));
@@ -985,9 +986,8 @@ void main() {
       final ai = FakeProvider(photo: idli);
       await open(t, '/photo', ai: ai);
       camera.photo = XFile.fromData(img.encodeJpg(picture));
-      for (var i = 0; i < 8; i++) {
-        camera.holds.add(const Hold(9, 1, 3));
-      }
+      // Turned only now: the shutter asks the sensor again.
+      camera.held = const Hold(9, 1, 3);
       await take(t);
       await t.tap(find.text('Find foods'));
       await until(t, find.text('Check your meal'));

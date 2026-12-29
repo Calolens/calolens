@@ -44,13 +44,33 @@ class FakeMealCamera implements MealCamera {
   Future<void>? slow;
 
   /// How the phone is held, from its motion sensor.
-  final holds = StreamController<Hold>.broadcast(sync: true);
+  Hold? held;
+
+  /// How often the sensor was asked, and how many are listening now.
+  int asked = 0, listening = 0;
+
+  Stream<Hold> _feel() {
+    asked++;
+    late final StreamController<Hold> out;
+    out = StreamController(
+      onListen: () {
+        listening++;
+        final h = held;
+        if (h == null) return unawaited(out.close());
+        for (var i = 0; i < 9; i++) {
+          out.add(h);
+        }
+      },
+      onCancel: () => listening--,
+    );
+    return out.stream;
+  }
 
   static const live = ValueKey('live');
 
   List<dynamic> get overrides => [
     mealCameraProvider.overrideWithValue(() => this),
-    holdProvider.overrideWithValue(() => holds.stream),
+    holdProvider.overrideWithValue(_feel),
   ];
 
   @override

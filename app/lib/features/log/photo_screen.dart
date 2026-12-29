@@ -126,7 +126,6 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
   /// The last brightness, and for how many looks it still counts.
   double? _light;
   int _lightRests = 0;
-  StreamSubscription<Hold>? _holds;
   Hold? _hold;
 
   /// The last time the phone was not lying flat.
@@ -211,7 +210,6 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
   void dispose() {
     _app.dispose();
     _looks?.cancel();
-    unawaited(_holds?.cancel());
     unawaited(_camera?.close());
     _ring.dispose();
     _noteField.dispose();
@@ -251,18 +249,36 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
       _live = true;
       _failing = null;
     });
-    _holds = ref
+    _lookSoon();
+  }
+
+  /// Asks the motion sensor for three readings, and lets it rest again. A
+  /// phone may send many more than the app wants, and on a slow one they would
+  /// hold up the touches.
+  Future<void> _feel() async {
+    final done = Completer<void>();
+    void stop() => done.isCompleted ? null : done.complete();
+    Hold? held;
+    var left = 3;
+    final readings = ref
         .read(holdProvider)()
         .listen(
           (h) {
-            _hold = h.after(_hold);
-            _turns = _hold!.turns ?? _turns;
+            if (left == 0) return;
+            held = h.after(held);
+            if (--left == 0) stop();
           },
           // A phone without the sensor gets no advice about the angle.
-          onError: (_) => _hold = null,
+          onError: (_) => stop(),
+          onDone: stop,
           cancelOnError: true,
         );
-    _lookSoon();
+    final limit = Timer(const Duration(milliseconds: 500), stop);
+    await done.future;
+    limit.cancel();
+    unawaited(readings.cancel());
+    _hold = held;
+    _turns = held?.turns ?? _turns;
   }
 
   void _lookSoon() {
@@ -286,6 +302,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
       }
     }
     if (!mounted || turn != _cameraTurn || _shooting) return;
+    await _feel();
+    if (!mounted || turn != _cameraTurn || _shooting) return;
     final before = _judge.now;
     if (_judge.look(light: _light, tilt: _hold?.tilt) != before) {
       setState(() {});
@@ -296,8 +314,6 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
   Future<void> _closeCamera() async {
     _cameraTurn++;
     _looks?.cancel();
-    unawaited(_holds?.cancel());
-    _holds = null;
     final camera = _camera;
     _camera = null;
     if (mounted) {
@@ -313,19 +329,20 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
     final camera = _camera;
     if (camera == null || !_live || _shooting || _picking) return;
     Feel.press();
-    final turns = _turns;
     setState(() => _shooting = true);
+    final felt = _feel();
     XFile? file;
     try {
       file = await camera.shoot();
     } on Object {
       // Told below.
     }
+    await felt;
     if (!mounted) return clearTemporaryFiles();
     _shooting = false;
     unawaited(_closeCamera());
     if (file == null) return _tell(_Trouble.camera, ImageSource.camera);
-    await _use(file, turns: turns);
+    await _use(file, turns: _turns);
   }
 
   Future<void> _switchLamp() async {

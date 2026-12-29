@@ -46,7 +46,7 @@ final mealCameraProvider = Provider<MealCamera Function()>(
 final holdProvider = Provider<Stream<Hold> Function()>(
   (_) =>
       () => accelerometerEventStream(
-        samplingPeriod: const Duration(milliseconds: 200),
+        samplingPeriod: const Duration(milliseconds: 60),
       ).map((e) => Hold(e.x, e.y, e.z)),
 );
 
