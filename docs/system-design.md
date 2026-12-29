@@ -547,7 +547,7 @@ One Sarvam key covers all seven jobs:
 
 Sarvam's Indian-language strength is better supported. Sarvam reports 82.5 for Prism on its own Indian-language test, but that is the company's own figure.
 
-**Estimated cost:** about Rs 0.21 per photo meal, assuming 1,500 tokens in and 600 out for naming, 2,000 for Clef, and 1,000 in and 300 out for the summary. The Rs 100 credit for verified users would cover roughly 480 photo meals. Reading summaries aloud costs more than the rest combined, at about Rs 0.60 for 300 characters, so keep it optional.
+**Measured cost:** about Rs 0.06 for a typed meal, Rs 0.11 for a photo and Rs 0.14 for a spoken meal, before GST and with the summary, on 16 example meals ([how it was measured](model-checks.md#what-a-meal-costs)). The Rs 100 credit for verified users would cover roughly 950 photo meals. Reading a summary aloud adds about Rs 0.32 for 160 characters, more than the rest of the meal, so it stays optional and starts only on a tap.
 
 ### 6.3 Other providers
 

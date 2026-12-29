@@ -173,6 +173,20 @@ AI is optional. You use your own key, and the provider bills you directly. Sarva
 
 Before the first use, the app shows what is sent. Photos are made smaller and lose their location first. The privacy screen lists each call, and for Sarvam an estimated cost.
 
+### What Sarvam AI costs
+
+**About ₹0.40 a day for four photo meals, so ₹100 of credit lasts about eight months.** Search, packets, Quick match and "Same as yesterday" cost nothing, because they do not use Sarvam.
+
+| Four meals a day | A day | ₹100 of credit lasts |
+| - | - | - |
+| All typed | ₹0.23 | About 63 weeks |
+| All photos | ₹0.42 | About 34 weeks |
+| Two spoken, two photos | ₹0.49 | About 29 weeks |
+| All spoken | ₹0.55 | About 26 weeks |
+| Two spoken, two photos, and every summary read aloud | ₹1.77 | About 8 weeks |
+
+Before tax, from [16 example meals](docs/model-checks.md#what-a-meal-costs) and Sarvam's [prices](https://docs.sarvam.ai/api-reference-docs/pricing) of 29 December 2026. Large plates and long sentences cost more. Sarvam's price page says that each verified new user gets ₹100 of free credit.
+
 Only the Sarvam connection was tested with a real key. The others are tested against their documented formats.
 
 **About Google:** its [terms](https://ai.google.dev/gemini-api/terms) say that the Gemini API is for professional or business purposes, not for consumer use. With a free key, Google may use what you send to improve its products, and people may read it. The app says so before you agree.
