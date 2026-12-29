@@ -18,7 +18,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font: 500 1.125rem/1.4 "Space Grotesk", "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", system-ui, sans-serif;
-  color: var(--carbon); background: var(--white); overflow-wrap: break-word;
+  color: var(--carbon); background: var(--white); overflow-wrap: anywhere;
 }
 html[lang=hi] { --display: 1.25; --title: 1.25; }
 [lang]:not(html):not([lang=en]) { line-height: 1.45; }
@@ -34,12 +34,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip:focus { top: 9px; }
 
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
-h1 { font-size: clamp(2.6rem, 10.4vw, 6.5625rem); line-height: 1; letter-spacing: -.02em; color: var(--black); }
-h2 { font-size: clamp(2.3rem, 7.4vw, 5.25rem); line-height: 1; letter-spacing: -.02em; color: var(--black); }
+/* A part of the screen's width is the limit, for a small phone with very large text. */
+h1 { font-size: clamp(min(2.6rem, 19vw), 10.4vw, 6.5625rem); line-height: 1; letter-spacing: -.02em; color: var(--black); }
+h2 { font-size: clamp(min(2.3rem, 19vw), 7.4vw, 5.25rem); line-height: 1; letter-spacing: -.02em; color: var(--black); }
 @media (min-width: 900px) { h1, h2 { line-height: var(--display); } }
 html[lang=hi] h1 { font-size: clamp(2.2rem, 8.4vw, 5.25rem); line-height: 1.25; letter-spacing: 0; }
 html[lang=hi] h2 { font-size: clamp(2rem, 6.2vw, 4.25rem); line-height: 1.25; letter-spacing: 0; }
-h3 { font-size: 1.5625rem; line-height: 1.15; }
+h3 { font-size: min(1.5625rem, 13vw); line-height: 1.15; }
 html[lang=hi] h3 { font-size: 1.4rem; line-height: 1.35; }
 .lead { font-size: 1.3125rem; line-height: 1.35; max-width: 34em; text-wrap: pretty; }
 .eyebrow { font-size: .875rem; font-weight: 600; margin-bottom: 13px; }
@@ -174,7 +175,7 @@ section > h2 { margin-bottom: 26px; }
 .plates li:nth-child(3n+2) { transform: translateY(18px); }
 .facts { display: grid; gap: 18px; margin-top: 42px; }
 .facts div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; border-top: var(--line); padding-top: 18px; }
-.facts dt { font-size: 4.4rem; font-weight: 600; line-height: .9; letter-spacing: -.03em; min-width: 1.35em; }
+.facts dt { font-size: min(4.4rem, 23vw); font-weight: 600; line-height: .9; letter-spacing: -.03em; min-width: 1.35em; }
 
 .facts dd { flex: 1 1 9em; min-width: 0; }
 
@@ -224,7 +225,7 @@ details li { padding: 4px 0; } details a { display: inline-block; padding: 4px 0
   .steps li { grid-template-rows: 1fr auto; } .steps li > div { align-self: start; }
   .wide { grid-template-columns: 1.6fr 1fr; padding: 53px; }
   .plates img { width: 105px; height: 105px; }
-  .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); }
   .facts div { align-items: start; flex-direction: column; } .facts dd { flex: none; }
   .four { grid-template-columns: repeat(4, 1fr); }
   .providers { grid-template-columns: 1.6fr 1fr; align-items: center; gap: 53px; }
@@ -237,3 +238,4 @@ details li { padding: 4px 0; } details a { display: inline-block; padding: 4px 0
   html { scroll-behavior: auto; }
   .pill, .round, .chips button, #top-download { transition: none; }
 }
+@media (min-width: 1150px) { .facts { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }

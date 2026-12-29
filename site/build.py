@@ -64,12 +64,16 @@ def newest():
     return None
 
 
-def foods():
+def ask(question):
     db = sqlite3.connect(f'file:{ROOT}/app/assets/food/core.sqlite?mode=ro', uri=True)
     try:
-        rows = db.execute("select id, kcal, servings from foods where id like 'recipe:%'").fetchall()
+        return db.execute(question).fetchall()
     finally:
         db.close()
+
+
+def foods():
+    rows = ask("select id, kcal, servings from foods where id like 'recipe:%'")
     return {key.split(':', 1)[1]: (kcal, {s['unit']: s['grams'] for s in json.loads(servings or '[]')})
             for key, kcal, servings in rows}
 
@@ -92,7 +96,8 @@ def page(lang, table, catalog, release):
         return f'<img src="{root}images/food/{key}.webp" width="160" height="160" alt=""{later}>'
 
     cards, chips = [], []
-    # Each page starts with the example in Hindi, the language of the most speakers.
+    # Each page starts with the example in its own language, so that everyone can read the first one.
+    meals.sort(key=lambda meal: meal['lang'] != lang)
     for n, meal in enumerate(meals):
         total, rows = 0, []
         for key, count, unit, name in meal['foods']:
@@ -199,6 +204,14 @@ def problems():
     for key in english:
         if f't.{key}}}' not in template and f"text['{key}']" not in source and f'text["{key}"]' not in source:
             found.append(f'{key}: never used')
+
+    # What the page says about the size of the food table: "15,000+" and "15,772".
+    count = ask('select count(*) from foods')[0][0]
+    for lang in LANGUAGES:
+        for said, more in re.findall(r'(\d{2},\d{3})(\+?)', (SITE / f'{lang}.json').read_text('utf-8')):
+            number = int(said.replace(',', ''))
+            if number > count or (not more and number != count):
+                found.append(f'{lang}.json: says {said}{more} foods, but the table has {count:,}')
 
     css = (OUT / 'style.css').read_text('utf-8')
     for name in re.findall(r'url\(["\']?([^"\')]+)', css):
