@@ -2735,7 +2735,8 @@ void main() {
 
   testWidgets('a meal goes to the day that the page shows', (t) async {
     await start(t);
-    await addLunch(t, 1, 500);
+    // Not yesterday, or "Same as yesterday" takes a row at the time of lunch.
+    await addLunch(t, 2, 500);
     await addLunch(t, 3, 500);
     final now = DateTime.now();
     ProviderScope.containerOf(t.element(find.byType(Scaffold).last))
