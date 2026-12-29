@@ -425,7 +425,17 @@ class MealReminderSwitch extends ConsumerWidget {
       ),
     ),
     onChanged: (on) async {
-      if (!await turnReminder(ref, ReminderKind.meals, on: on)) Feel.stop();
+      if (await turnReminder(ref, ReminderKind.meals, on: on)) return;
+      Feel.stop();
+      if (!context.mounted) return;
+      showMessage(
+        context,
+        context.l.remindBlocked,
+        action: MessageAction(
+          label: context.l.openPhoneSettings,
+          onPressed: openPhoneSettings,
+        ),
+      );
     },
   );
 }

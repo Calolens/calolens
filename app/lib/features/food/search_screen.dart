@@ -44,14 +44,16 @@ final _shortcutsProvider =
       ref.watch(ownFoodsChangedProvider);
       final foods = ref.watch(foodsProvider);
       final ids = await ref.watch(favouritesProvider.future);
-      final (starred, recent, own) = await (
+      final (starred, recent, own, hidden) = await (
         foods.byIds(ids),
         foods.recent(),
         foods.ownFoods(),
+        foods.hiddenIds(),
       ).wait;
       final kept = {for (final f in own) f.id};
       // A deleted food is still known to the database.
-      bool there(Food f) => !_isOwn(f) || kept.contains(f.id);
+      bool there(Food f) =>
+          !hidden.contains(f.id) && (!_isOwn(f) || kept.contains(f.id));
       final last = {for (final r in recent) r.food.id: r};
       return (
         starred: [

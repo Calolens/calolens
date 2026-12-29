@@ -103,12 +103,11 @@ Future<ReminderFacts> loadReminderFacts(
   );
 }
 
-/// When the rest after the last set is over. Null when no workout of today
-/// runs, or the rest is over already.
+/// When the rest after the last set is over. Null when no workout goes on now, or the rest is over already.
 Future<DateTime?> restEnds(AppDatabase db, DateTime now, int seconds) async {
   final w = await TrainingRepository(db).watchRunning().first;
   final end = w == null ? null : restEndOf(w, seconds);
-  return w?.row.day == dayKey(now) && end != null && end.isAfter(now)
+  return w != null && w.isLive(now) && end != null && end.isAfter(now)
       ? end
       : null;
 }

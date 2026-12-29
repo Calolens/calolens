@@ -4669,9 +4669,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get startApp => 'तुमच्या आवडीप्रमाणे करा';
 
   @override
-  String get startAppNote => 'तीन स्विच, प्रत्येक ठिपक्याचा एक.';
-
-  @override
   String get startLock => 'बॅकअप फाइल लॉक करा';
 
   @override

@@ -433,7 +433,7 @@ class _Total extends ConsumerWidget {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final photo = _photo(draft, ref.watch(appDirProvider)),
         side = photo != null;
-    final day = l.day(draft.loggedAt);
+    final day = l.day(draft.date);
     final likely = _likely(r);
     final number = Column(
       crossAxisAlignment: side
@@ -444,7 +444,7 @@ class _Total extends ConsumerWidget {
           l.list([
             hide ? l.foodsInMeal(draft.items.length) : l.kcalInMeal,
             // A meal goes to the day that the Diary shows.
-            if (day != l.today) l.dayInText(draft.loggedAt),
+            if (day != l.today) l.dayInText(draft.date),
           ]),
           icon: hide ? null : AppIcons.fire,
           align: side ? TextAlign.start : TextAlign.center,
@@ -747,6 +747,7 @@ final _savedDraftProvider = FutureProvider.autoDispose
       return MealDraft(
         id: r.id,
         loggedAt: r.loggedAt,
+        day: r.day,
         slot: meal.slot,
         note: r.note,
         photoPath: r.photoPath,

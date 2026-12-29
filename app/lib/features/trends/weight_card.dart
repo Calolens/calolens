@@ -68,7 +68,13 @@ class _WeightCardState extends ConsumerState<WeightCard> {
     );
   }
 
+  DateTime? _deleted;
+
   void _delete(BodyMetricRow row) {
+    // A second quick tap would take the weight before, without a way back.
+    final now = DateTime.now(), before = _deleted;
+    if (before != null && now.difference(before).inMilliseconds < 900) return;
+    _deleted = now;
     final diary = ref.read(diaryProvider), l = context.l;
     setState(() {
       _open = false;

@@ -4668,9 +4668,6 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get startApp => 'इसगी अपना बनाओ';
 
   @override
-  String get startAppNote => 'त्रै स्विच, हर बिंदी आस्तै इक।';
-
-  @override
   String get startLock => 'बैकअप फाइलें गी ताला लाओ';
 
   @override

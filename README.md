@@ -2,11 +2,11 @@
 
 **Say your meal in your own language. Several AI models, a food database and plain code turn it into numbers you can check.** CaloLens is a free, open-source calorie and macro tracker for Android, made for Indian meals and for people who train. Powered by [Sarvam AI](https://www.sarvam.ai).
 
-[![Latest release](https://img.shields.io/github/v/release/Calolens/calolens?include_prereleases&label=release)](../../releases)
+[![Latest release](https://img.shields.io/github/v/release/Calolens/calolens?label=release)](../../releases/latest)
 [![Tests](https://github.com/Calolens/calolens/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/github/license/Calolens/calolens?label=licence)](LICENSE)
 
-**[Watch the demo video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing)** · **[Download the newest APK](../../releases)** · [Website](https://calolens.github.io) · [How it works](#not-a-wrapper) · [What it cannot do yet](#limits-of-this-version)
+**[Watch the demo video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing)** · **[Download the newest APK](../../releases/latest)** · [Website](https://calolens.github.io) · [How it works](#not-a-wrapper) · [What it cannot do yet](#limits-of-this-version)
 
 <p align="center">
   <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. The camera opens at once and takes a photo of a masala dosa, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
@@ -205,7 +205,7 @@ Only the Sarvam connection was tested with a real key. The others are tested aga
 
 ## Install
 
-Download the APK from [Releases](../../releases). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
+Download the APK from [the latest release](../../releases/latest). `arm64` suits almost all phones from recent years. Take `universal` if it does not install. Android asks you to allow installs from your browser or file manager. Android 8.0 or later is needed.
 
 **Updating:** from v0.2.1 on, install the new APK over the old one. Your diary and settings stay. v0.1.0 and v0.2.0 had temporary signing keys, so they need this once: save a backup in Settings, uninstall, install the new version and restore the backup.
 

@@ -23,6 +23,12 @@ class MainActivity : FlutterActivity() {
         drawBehindBars()
     }
 
+    // Any app may start this activity. What it puts into the call must not
+    // choose the page, because some pages start the microphone or the camera.
+    override fun getInitialRoute(): String = "/"
+
+    override fun shouldHandleDeeplinking(): Boolean = false
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val touch = TouchNotes(this)

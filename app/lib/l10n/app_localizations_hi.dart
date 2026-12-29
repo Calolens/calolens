@@ -4669,9 +4669,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get startApp => 'इसे अपना बनाएँ';
 
   @override
-  String get startAppNote => 'तीन स्विच, हर बिंदु के लिए एक।';
-
-  @override
   String get startLock => 'बैकअप फ़ाइलें लॉक करें';
 
   @override

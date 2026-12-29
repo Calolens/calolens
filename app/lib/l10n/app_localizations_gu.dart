@@ -4660,9 +4660,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get startApp => 'તમારી રીતે ગોઠવો';
 
   @override
-  String get startAppNote => 'ત્રણ સ્વિચ, દરેક ટપકાની એક.';
-
-  @override
   String get startLock => 'બેકઅપ ફાઇલો લૉક કરો';
 
   @override

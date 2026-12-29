@@ -4658,9 +4658,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startApp => 'Make it yours';
 
   @override
-  String get startAppNote => 'Three switches, one dot each.';
-
-  @override
   String get startLock => 'Lock backup files';
 
   @override

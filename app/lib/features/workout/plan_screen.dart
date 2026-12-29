@@ -94,13 +94,13 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   Future<void> _add(int i) async {
     final x = await context.push<Exercise>('/exercises');
     if (x == null) return;
+    final (low, high) = usualRange(x.kind);
     Feel.add();
     _setExercises(i, [
       ..._sessions[i].exercises,
       switch (x.kind) {
-        ExerciseKind.hold => PlannedExercise(x.id, 3, 30, 60),
-        ExerciseKind.cardio => PlannedExercise(x.id, 1, 20, 40),
-        _ => PlannedExercise(x.id, 3, 8, 12),
+        ExerciseKind.cardio => PlannedExercise(x.id, 1, low, high),
+        _ => PlannedExercise(x.id, 3, low, high),
       },
     ]);
   }
@@ -384,6 +384,15 @@ class _SessionName extends StatefulWidget {
 
 class _SessionNameState extends State<_SessionName> {
   late final _text = TextEditingController(text: widget.name);
+
+  /// Undo can put another workout into this row.
+  @override
+  void didUpdateWidget(_SessionName old) {
+    super.didUpdateWidget(old);
+    if (widget.name != old.name && widget.name != _text.text.trim()) {
+      _text.text = widget.name;
+    }
+  }
 
   @override
   void dispose() {

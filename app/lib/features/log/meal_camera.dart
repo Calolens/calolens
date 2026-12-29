@@ -478,6 +478,7 @@ class Shutter extends StatelessWidget {
     button: true,
     enabled: onTap != null,
     label: context.l.takePhoto,
+    onTap: onTap,
     child: ExcludeSemantics(
       child: AnimatedOpacity(
         duration: Motion.of(context, Motion.quick),

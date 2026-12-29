@@ -6,6 +6,7 @@ import '../core/icons.dart';
 import '../core/motion.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
+import 'pill_label.dart';
 import 'whole_words.dart';
 
 /// The three tabs in a bone bar with thin dividers, and the green pill that
@@ -32,64 +33,80 @@ class NavBar extends StatelessWidget {
   static const height = 58.0;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => _bar(
-      context,
-      large: context.largeText,
-      plus: !context.largeText && _roomForPlus(context, box.maxWidth),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final large = context.largeText;
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.2,
+      child: LayoutBuilder(
+        builder: (context, box) => _bar(
+          context,
+          large: large,
+          button: _button(context, box.maxWidth, large: large),
+        ),
+      ),
+    );
+  }
 
-  /// Whether the names of the tabs stay readable beside a button with a sign.
-  /// The words are long in some languages.
-  bool _roomForPlus(BuildContext context, double width) {
+  /// What the button shows, so that the names of the tabs stay readable beside
+  /// it. The words are long in some languages.
+  _Button _button(BuildContext context, double width, {required bool large}) {
     double wide(String s, TextStyle style) => textSize(context, s, style).width;
-    final button =
-        wide(context.l.log, context.text.titleMedium!) + 2 * Gap.x18 + 32;
-    final free =
-        math.min(width, 480) - 2 * Gap.page - Gap.x9 - button - items.length;
-    final names = [
-      for (final (_, n) in items) wide(n, context.text.labelMedium!),
-    ].reduce((a, b) => a + b);
-    return (free - items.length * 2 * Gap.x7) / names > 0.85;
+    final style = context.text.labelMedium!;
+    final log = wide(context.l.log, context.text.titleMedium!);
+    final names = [for (final (_, n) in items) wide(n, style)]
+        .reduce((a, b) => a + b);
+
+    /// How large the names are when the button is [inside] and its padding.
+    double size(double inside) {
+      final free =
+          math.min(width, 480) -
+          2 * Gap.page -
+          Gap.x9 -
+          (inside + 2 * Gap.x18) -
+          items.length;
+      final fit = (free - items.length * 2 * Gap.x7) / names;
+      return MediaQuery.textScalerOf(context).scale(style.fontSize!) * fit;
+    }
+
+    if (!large && size(log + 32) > 12) return _Button.both;
+    return size(log) >= (large ? 14 : 13) ? _Button.word : _Button.sign;
   }
 
   Widget _bar(
     BuildContext context, {
     required bool large,
-    required bool plus,
+    required _Button button,
   }) => ColoredBox(
     color: Hue.paper,
     child: SafeArea(
       top: false,
       minimum: const EdgeInsets.only(bottom: Gap.x13),
-      child: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: 1.2,
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.page, Gap.x9, Gap.page, 0),
-              child: Row(
-                spacing: Gap.x9,
-                children: [
-                  Expanded(child: _tabs(context, signs: !large)),
-                  around(
-                    FilledButton.icon(
-                      style: limePill(context).copyWith(
-                        padding: const WidgetStatePropertyAll(
-                          EdgeInsets.symmetric(horizontal: Gap.x18),
-                        ),
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(Gap.page, Gap.x9, Gap.page, 0),
+            child: Row(
+              spacing: Gap.x9,
+              children: [
+                Expanded(child: _tabs(context, signs: !large)),
+                around(
+                  FilledButton(
+                    style: limePill(context).copyWith(
+                      padding: const WidgetStatePropertyAll(
+                        EdgeInsets.symmetric(horizontal: Gap.x18),
                       ),
-                      onPressed: onAdd,
-                      // Large and long words need the room of the sign.
-                      icon: plus ? const Icon(AppIcons.add) : null,
-                      label: Text(context.l.log),
                     ),
+                    onPressed: onAdd,
+                    child: switch (button) {
+                      _Button.both => PillLabel(AppIcons.add, context.l.log),
+                      _Button.word => Text(context.l.log),
+                      _Button.sign => const Icon(AppIcons.add),
+                    },
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -106,7 +123,9 @@ class NavBar extends StatelessWidget {
       ];
       final all = names.reduce((a, b) => a + b), n = items.length;
       final free = box.maxWidth - n;
-      final fit = math.min(1.0, (free - n * 2 * Gap.x7) / all);
+      var fit = math.min(1.0, (free - n * 2 * Gap.x7) / all);
+      // Long names come closer together before they get too small to read.
+      if (fit < 0.95) fit = math.min(0.95, (free - n * 2 * Gap.x4) / all);
       final room = (free - all * fit) / n;
       return Container(
         height: height,
@@ -176,6 +195,10 @@ class NavBar extends StatelessWidget {
     },
   );
 }
+
+/// What the green pill shows: its word alone when words are large or long, and
+/// its sign alone when the names of the tabs would get too small.
+enum _Button { both, word, sign }
 
 /// Keeps every tab alive and fades the chosen one in.
 class FadeTabs extends StatelessWidget {

@@ -341,6 +341,8 @@ class _FeetRowState extends State<FeetRow> {
       required bool feet,
     }) => Expanded(
       child: Row(
+        // The number comes before its unit in every language.
+        textDirection: TextDirection.ltr,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Flexible(

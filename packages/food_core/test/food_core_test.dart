@@ -259,6 +259,10 @@ void main() {
         const ParsedItem('pound cake'),
       ]);
       expect(parseMealText('२ रोटी'), const [ParsedItem('रोटी', quantity: 2)]);
+      expect(parseMealText('۲ روٹی اور دال'), const [
+        ParsedItem('روٹی', quantity: 2),
+        ParsedItem('دال'),
+      ]);
     });
 
     test('keeps names that contain unit or separator letters', () {

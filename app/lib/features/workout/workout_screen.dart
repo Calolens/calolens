@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:training_core/training_core.dart';
 
 import '../../core/db/database.dart';
-import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/reminders.dart';
@@ -60,10 +59,11 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     action: MessageAction(label: context.l.undo, onPressed: undo),
   );
 
-  /// The time a set was done. A workout of another day has no real times.
+  /// The time a set was done. A correction later does not make the workout
+  /// longer.
   DateTime _now(Workout w) {
     final now = DateTime.now();
-    return dayKey(now) == w.row.day ? now : w.row.startedAt;
+    return w.isLive(now) ? now : w.row.endedAt ?? w.row.startedAt;
   }
 
   Future<void> _toggle(
@@ -539,6 +539,11 @@ class _RestState extends ConsumerState<_Rest> {
   late final Timer _tick;
   bool _choosing = false;
 
+  void _unfold() {
+    Feel.select();
+    setState(() => _choosing = !_choosing);
+  }
+
   /// The rest that a signal was given for, or that was over from the start.
   DateTime? _told;
 
@@ -595,10 +600,7 @@ class _RestState extends ConsumerState<_Rest> {
     final left = end?.difference(now);
     final since = left == null ? null : Duration(seconds: rest) - left;
     final shown =
-        since != null &&
-        since < _longest &&
-        !since.isNegative &&
-        w.row.day == dayKey(now);
+        since != null && since < _longest && !since.isNegative && w.isLive(now);
     if (!shown) return const Fold(child: null);
     // The last second counts to the end, so that 0:00 is the end.
     final s = (left!.inMilliseconds / 1000).ceil();
@@ -612,12 +614,10 @@ class _RestState extends ConsumerState<_Rest> {
               expanded: _choosing,
               label: l.restLength(clock(rest)),
               excludeSemantics: true,
+              onTap: _unfold,
               child: InkWell(
                 customBorder: const StadiumBorder(),
-                onTap: () {
-                  Feel.select();
-                  setState(() => _choosing = !_choosing);
-                },
+                onTap: _unfold,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 48),
                   child: Padding(

@@ -17,8 +17,7 @@ class Period {
     this.totals, {
     required DateTime today,
     required this.length,
-    this.goalKcal,
-    this.goalProtein,
+    this.goalOn,
   }) : today = DateTime(today.year, today.month, today.day);
 
   /// Logged days by key. May reach further back than the period.
@@ -27,8 +26,9 @@ class Period {
 
   /// Days in the period, today included.
   final int length;
-  final double? goalKcal;
-  final double? goalProtein;
+
+  /// The goal in force on a day. Null for someone without a goal.
+  final Goal? Function(DateTime)? goalOn;
 
   late final List<DateTime> days = [
     for (var i = length - 1; i >= 0; i--) addDays(today, -i),
@@ -46,11 +46,36 @@ class Period {
 
   late final Nutrients average = _average(counted);
 
+  late final List<Goal> _goals = [for (final d in counted) ?goalOn?.call(d)];
+
+  /// What an average day should have had. Days can have different goals, after
+  /// a change and with more carbs on training days.
+  late final Goal? goal = _goals.isEmpty
+      ? null
+      : () {
+          double mean(double Function(Goal) of) =>
+              _goals.map(of).reduce((a, b) => a + b) / _goals.length;
+          return Goal(
+            kcal: mean((g) => g.kcal),
+            protein: mean((g) => g.protein),
+            carbs: mean((g) => g.carbs),
+            fat: mean((g) => g.fat),
+          );
+        }();
+
+  /// The lowest and the highest goal of these days. The same without a change.
+  late final (double, double)? goalRange = _goals.isEmpty
+      ? null
+      : () {
+          final v = [for (final g in _goals) g.kcal]..sort();
+          return (v.first, v.last);
+        }();
+
   /// Null without a goal, and while today is the only day.
-  late final Closeness? closeness = switch (goalKcal) {
-    final double g when logged.isNotEmpty && !onlyToday => Closeness.of(
+  late final Closeness? closeness = switch (goal) {
+    final Goal g when logged.isNotEmpty && !onlyToday => Closeness.of(
       average.kcal,
-      g,
+      g.kcal,
     ),
     _ => null,
   };
@@ -76,13 +101,14 @@ class Period {
       ? Nutrients.zero
       : sumNutrients(of.map((d) => totals[dayKey(d)]!)).scale(1 / of.length);
 
-  /// Not mentioned when no day was close.
+  /// Each day against its own goal, as in the Diary. Not mentioned when no day
+  /// was close.
   OnTarget? get _onTarget {
-    final g = goalKcal;
-    if (g == null) return null;
-    final hit = counted.where(
-      (d) => Closeness.of(kcal(d)!, g) == Closeness.near,
-    );
+    if (_goals.isEmpty) return null;
+    final hit = counted.where((d) {
+      final g = goalOn!(d);
+      return g != null && Closeness.of(kcal(d)!, g.kcal) == Closeness.near;
+    });
     return hit.isEmpty ? null : OnTarget(hit.length, counted.length);
   }
 
@@ -113,7 +139,7 @@ class Period {
     return Highest(day, kcal(day)!);
   }
 
-  Protein? get _protein => switch (goalProtein) {
+  Protein? get _protein => switch (goal?.protein) {
     final double g when g > 0 => Protein(average.protein, g),
     _ => null,
   };

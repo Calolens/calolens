@@ -505,7 +505,7 @@ Future<T?> showAppSheet<T>(
                   Expanded(
                     child: Semantics(
                       header: true,
-                      child: Text(title, style: sheet.text.headlineSmall),
+                      child: WholeWords(title, style: sheet.text.headlineSmall),
                     ),
                   ),
                   ?action,
@@ -813,7 +813,10 @@ class _AccordionRowState extends State<AccordionRow> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(w.title, style: context.text.titleMedium),
+                            WholeWords(
+                              w.title,
+                              style: context.text.titleMedium,
+                            ),
                             if (note != null)
                               Fold(
                                 child: open

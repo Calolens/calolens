@@ -4675,9 +4675,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get startApp => 'اسے اپنا بنائیں';
 
   @override
-  String get startAppNote => 'تین سوئچ، ہر نقطے کے لیے ایک۔';
-
-  @override
   String get startLock => 'بیک اپ فائلیں لاک کریں';
 
   @override

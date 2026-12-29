@@ -67,13 +67,12 @@ class FoodSeed {
     this.tablePhoto,
   }) : _left = null;
 
-  FoodSeed._again(FoodSeed? first, _Left this._left)
+  FoodSeed._again(FoodSeed? first, _Left this._left, {this.onLate})
     : id = first?.id,
       name = first?.name,
       per100g = first?.per100g,
       servingGrams = first?.servingGrams,
       source = first?.source ?? FoodSource.user,
-      onLate = first?.onLate,
       brand = first?.brand,
       weight = first?.weight,
       label = first?.label,
@@ -205,6 +204,23 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   bool _tried = false;
   bool _saving = false;
 
+  /// The values for 100 g from which the numbers for one [_unit] were worked
+  /// out here. Until one of them is typed, they follow the weight.
+  Map<TextEditingController, double>? _base;
+
+  /// Whether the numbers came for 100 g, from a label or a food.
+  bool get _from100 => _label != null ? !_label!.perServing : _start != null;
+
+  /// Writes the numbers again for the weight that one [_unit] has now.
+  void _follow() {
+    final base = _base;
+    if (!_perOne || base == null) return;
+    if (!_typed) return _fill();
+    for (final MapEntry(key: c, value: v) in base.entries) {
+      c.text = _plain(v * _weight / 100, 2)!;
+    }
+  }
+
   bool get _estimate => _seed?.source == FoodSource.aiEstimate;
 
   /// Names from speech or a photo come in small letters.
@@ -246,6 +262,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     _macrosOpen = left.macrosOpen;
     _moreOpen = left.moreOpen;
     _typed = left.typed;
+    if (_perOne && !_typed && _from100) _base = {};
     _kind = left.kind;
     _picture = left.picture;
     _marks.addAll({
@@ -350,6 +367,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       if (seed.label != null || seed.per100g != null) {
         _grams.text = _plain(_weightOf(seed)) ?? '';
         _perOne = seed.label?.perServing ?? false;
+        _base = null;
         _macrosOpen = true;
         _typed = false;
         _fill();
@@ -417,8 +435,19 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
   }
 
   void _setPerOne(bool v) => setState(() {
+    if (v == _perOne) return;
+    final base = _base;
     _perOne = v;
-    if (!_typed) _fill();
+    if (v && _from100) {
+      _base = {for (final (c, _) in _printed) c: ?_parse(c)};
+    } else {
+      _base = null;
+    }
+    if (!_typed) return _fill();
+    if (v) return _follow();
+    for (final MapEntry(key: c, :value) in (base ?? const {}).entries) {
+      c.text = _plain(value, 2)!;
+    }
   });
 
   /// The measures push the number that is being typed down while they unfold,
@@ -441,10 +470,12 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       ..addStatusListener(done);
   }
 
-  /// The numbers stay as they are: one katori still has the same energy.
+  /// Typed numbers stay as they are: one katori still has the same energy.
   void _setUnit(PortionUnit u) => setState(() {
     _unit = u;
-    _hasMeasure = _changed = _typed = true;
+    _hasMeasure = _changed = true;
+    if (!_perOne) return;
+    _base == null ? _typed = true : _follow();
   });
 
   /// The measures can push the number that is being typed under the keyboard.
@@ -561,6 +592,20 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
       return;
     }
     setState(() => _saving = true);
+    try {
+      final saved = await _store(n);
+      Feel.success();
+      if (mounted) context.pop(saved);
+    } on Object {
+      // The phone may be full. What was typed stays on the page.
+      if (!mounted) return;
+      setState(() => _saving = false);
+      Feel.stop();
+      showMessage(context, context.l.foodNotSaved);
+    }
+  }
+
+  Future<Food> _store(Nutrients n) async {
     final changed = ref.read(ownFoodsChangedProvider.notifier);
     final foods = ref.read(foodsProvider), food = _food;
     final typedName = _name.text.trim();
@@ -595,8 +640,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
             );
     }
     changed.tell(saved.id);
-    Feel.success();
-    if (mounted) context.pop(saved);
+    return saved;
   }
 
   Future<void> _delete(Food food) async {
@@ -626,7 +670,9 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
     if (!_changed || _saving) return;
     if (_texts.every((c) => c.text.trim().isEmpty)) return;
     final router = GoRouter.of(context), l = context.l, isNew = _food == null;
-    final seed = FoodSeed._again(_seed, (
+    // Also after a scan, which brings values of its own.
+    final late = widget.seed?.onLate;
+    final seed = FoodSeed._again(_seed, onLate: late, (
       food: _food,
       texts: [for (final c in _texts) c.text],
       unit: _unit,
@@ -700,7 +746,12 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
           : TextInputAction.next,
       onEditingComplete: next?.requestFocus ?? FocusScope.of(context).unfocus,
       onChanged: (t) {
-        if (number) _typed = true;
+        if (c == _grams && _base != null) {
+          _follow();
+        } else if (number && !(c == _grams && !_perOne)) {
+          _typed = true;
+          _base = null;
+        }
         _marks.remove(c);
         _edited();
       },
@@ -840,6 +891,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
                 : _kcalFocus.unfocus,
             onChanged: (_) {
               _typed = true;
+              _base = null;
               _marks.remove(_kcal);
               _edited();
             },
@@ -892,6 +944,7 @@ class _CustomFoodScreenState extends ConsumerState<CustomFoodScreen> {
         l.useKcal(fmt(_macroKcal)),
         () {
           _typed = true;
+          _base = null;
           _kcal.text = '${_macroKcal.round()}';
           _edited();
         },

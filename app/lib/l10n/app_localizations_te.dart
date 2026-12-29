@@ -4688,9 +4688,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get startApp => 'మీకు నచ్చినట్టు మార్చండి';
 
   @override
-  String get startAppNote => 'మూడు స్విచ్‌లు, ఒక్కో చుక్కకు ఒకటి.';
-
-  @override
   String get startLock => 'బ్యాకప్ ఫైళ్లను లాక్ చేయండి';
 
   @override

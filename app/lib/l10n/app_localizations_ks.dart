@@ -4696,9 +4696,6 @@ class AppLocalizationsKs extends AppLocalizations {
   String get startApp => 'پَنُن بَنٲوِو';
 
   @override
-  String get startAppNote => 'ترٛےٚ سوِچ، پرٛیتھ نۄقطَس اَکھ۔';
-
-  @override
   String get startLock => 'بیک اَپ فایلہٕ کٔرِو لاک';
 
   @override

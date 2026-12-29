@@ -96,6 +96,36 @@ class Today extends Notifier<DateTime> {
 
 final todayProvider = NotifierProvider<Today, DateTime>(Today.new);
 
+/// The meal of this time of day. Like [Today] it moves on by itself.
+class MealTime extends Notifier<MealSlot> {
+  Timer? _next;
+
+  @override
+  MealSlot build() {
+    final life = AppLifecycleListener(onResume: refresh);
+    ref.onDispose(() {
+      life.dispose();
+      _next?.cancel();
+    });
+    return _read();
+  }
+
+  void refresh() => state = _read();
+
+  MealSlot _read() {
+    final now = ref.read(clockProvider)(), slot = MealSlot.at(now);
+    var next = DateTime(now.year, now.month, now.day, now.hour + 1);
+    while (MealSlot.at(next) == slot) {
+      next = DateTime(next.year, next.month, next.day, next.hour + 1);
+    }
+    _next?.cancel();
+    _next = Timer(next.difference(now), refresh);
+    return slot;
+  }
+}
+
+final mealTimeProvider = NotifierProvider<MealTime, MealSlot>(MealTime.new);
+
 /// The day the Diary shows and logs to. Today stays today after midnight.
 class SelectedDay extends Notifier<DateTime> {
   DateTime? _today;

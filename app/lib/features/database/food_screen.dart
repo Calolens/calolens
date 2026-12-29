@@ -63,6 +63,7 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
 
   /// Old meals keep their numbers, unless the user wants the new ones there too.
   Future<void> _offerOldMeals(Food food) async {
+    if (!mounted) return;
     final foods = ref.read(foodsProvider);
     final n = await foods.outdatedMeals(food);
     if (n == 0 || !mounted) return;
@@ -132,6 +133,11 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
     showMessage(
       context,
       l.originalBack,
+      onGone: () async {
+        // Meals logged with the changes keep them, unless the user says so.
+        final now = await foods.byId(food.id);
+        if (now != null && !now.edited) await _offerOldMeals(now);
+      },
       action: MessageAction(
         label: l.undo,
         onPressed: () async {

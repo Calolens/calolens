@@ -1,7 +1,7 @@
 # CaloLens: System Design
 
 **Author:** Aslah
-**Status:** v0.3. Sections 4 to 6 describe version 0.16.0 of the app
+**Status:** v0.3. Sections 4 to 6 describe version 1.0.0 of the app
 **Date:** 29 December 2026 (v0.1: 9 October 2026)
 
 > **How to read this.** Sections 4 to 6 were brought in line with the built app on 29 December 2026. The rest is the plan behind it: sections 15, 16 and 18 are from 25 December 2026, and the research elsewhere is from 9 October 2026. What was measured is in [model-checks.md](model-checks.md). Free-tier limits, model names, package versions and store policies change often. Anything marked **[verify]** is uncertain or likely to change and should be checked against the linked source before it is relied on. Nothing here is legal advice. Licensing points should be confirmed with a lawyer or the data owner.
@@ -317,8 +317,8 @@ Reminders are made on the phone. There is no push service and no server (`core/r
 
 - **One function decides.** `planReminders` gets the settings, what the diary says and the time, and returns the reminders to come. It reads and changes nothing, so tests cover it with fixed clocks.
 - **What it reads from the diary:** which meals were logged when, days with a workout or a weight, the days that count for a check-in, the plan that is followed and its next workout. It never sees a food or a weight.
-- **When it runs.** `ReminderKeeper` plans anew after each change in the diary or the settings, when the app comes to the front or leaves it, at midnight and in another language. It hands the phone only what is new or changed and takes back what is no longer true. It never clears everything first, because the phone may end the app at the moment it is left, and the reminders would be gone. While the app is closed, none of our code runs. With everything off it does not even start the plugin.
-- **How far ahead.** Meals and workouts for a week after the last meal. Weight, check-in and backup only once each. So a person who stops using the app is not reminded for ever.
+- **When it runs.** `ReminderKeeper` plans anew after each change in the diary or the settings, when the app comes to the front or leaves it, at midnight and in another language. It hands the phone only what is new or changed and takes back what is no longer true. It never clears everything first, because the phone may end the app at the moment it is left, and the reminders would be gone. A message for a weight, a check-in or a backup goes as soon as that is done. After a restart of the phone, `BootReceiver` first drops the reminders whose time has passed, so that they do not all come at once. While the app is closed, none of our code runs. With everything off it does not even start the plugin.
+- **How far ahead.** Meals for a week after the last meal, workouts for a week after the last meal or workout. Weight, check-in and backup only once each. So a person who stops using the app is not reminded for ever.
 - **The time of a meal** is the middle of the times it was first logged in the last four weeks, plus 45 minutes. Meals added on another day do not count. With fewer than three such days it is 10:00, 14:00 or 21:00. A meal that was not logged once in 14 days with meals gets none.
 - **Exact times** need a permission since Android 14, which is only asked for with the switch for the end of a rest. That signal is planned only while the app is not in front, and only at an exact time, because a late one would disturb the next set. The other reminders use exact times too once that is allowed. Without it, Android may wait up to an hour while the phone lies unused, and shows them soon after someone picks it up.
 - **What is stored.** The switches and times (`reminders`) and the day of the last backup (`last_backup`) stay on this phone and are not in a backup, because a new phone has to be asked again. The length of a rest (`rest_seconds`) is in it.

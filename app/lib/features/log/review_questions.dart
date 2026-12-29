@@ -19,7 +19,6 @@ import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/whole_words.dart';
 import '../food/custom_food_screen.dart';
-import 'analyser.dart';
 import 'draft.dart';
 import 'summary.dart';
 import '../../widgets/grow.dart';
@@ -501,18 +500,23 @@ class _Grid extends StatelessWidget {
             for (final c in cells)
               if (c.weight != null) c.label,
           ], large),
-          room([
-            for (final c in cells)
-              if (c.weight == null) c.label,
-          ], word),
           room([for (final c in cells) ?c.weight], small),
         ].reduce(math.min);
+        // A long word such as "Other" does not make the numbers small.
+        final wordFit = math.min(
+          fit,
+          room([
+            for (final c in cells)
+              if (c.weight == null) ...words(c.label),
+          ], word),
+        );
         Widget text(String text, TextStyle style, _Cell c) => Text(
           text,
-          maxLines: 1,
-          softWrap: false,
+          maxLines: c.weight == null ? 2 : 1,
+          softWrap: c.weight == null,
+          textAlign: TextAlign.center,
           style: style.copyWith(
-            fontSize: style.fontSize! * fit,
+            fontSize: style.fontSize! * (c.weight == null ? wordFit : fit),
             color: c.chosen ?? false ? Hue.white : Hue.obsidian,
           ),
         );
@@ -641,7 +645,7 @@ class _HowMuch extends StatelessWidget {
               (
                 label: unit.isWeight
                     ? l.foodWeight(context.units, q, unit)
-                    : formatQuantity(q),
+                    : l.quantity(q),
                 weight: unit.isWeight
                     ? null
                     : context.units == Units.metric

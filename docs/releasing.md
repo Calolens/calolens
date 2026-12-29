@@ -6,7 +6,7 @@
 
 The [release workflow](../.github/workflows/release.yml) does the rest. It runs the tests, builds and signs the arm64 and universal APKs, uploads them to a draft, downloads them again, compares checksums and signer, and publishes. A version that already has a tag is not released again. In a pull request with a new version, the same workflow builds the APKs without publishing them.
 
-If a run fails, merge a fix. A change to the app, the packages or the notes starts it again by itself, because `main` then still holds a version without a release. For any other cause, choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` are marked as pre-releases.
+If a run fails, merge a fix. A change to the app, the packages or the notes starts it again by itself, because `main` then still holds a version without a release. For any other cause, choose "Run workflow" on `main` in the Actions tab. Versions that start with `0.` were marked as pre-releases. From 1.0.0 on, each version is a normal release, and GitHub shows it as the latest one.
 
 ## What runs when
 

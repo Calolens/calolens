@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/db/database.dart';
 import '../../core/diary.dart';
 import '../../core/icons.dart';
 import '../../core/state.dart';
@@ -24,6 +23,7 @@ import 'check_in_card.dart';
 import 'insights.dart';
 import '../../widgets/waiting.dart';
 import '../../widgets/whole_words.dart';
+import '../today/day_parts.dart' show goalsProvider;
 import 'training_card.dart';
 import 'weight_card.dart';
 
@@ -84,7 +84,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             else
               ..._with(
                 ref.watch(_totalsProvider(today)),
-                ref.watch(goalProvider(today)),
+                ref.watch(goalsProvider),
                 today,
               ),
             const SizedBox(height: Gap.x42),
@@ -112,13 +112,13 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
 
   List<Widget> _with(
     AsyncValue<Map<String, Nutrients>> totals,
-    AsyncValue<GoalRow?> goal,
+    AsyncValue<GoalBook> goal,
     DateTime today,
   ) {
     final l = context.l;
-    final data = totals.value, g = goal.value;
+    final data = totals.value, book = goal.value;
     // Together with the goal, so that nothing on the page changes its mind.
-    if (data == null || !goal.hasValue) {
+    if (data == null || book == null) {
       return [
         Waiting(
           data == null ? totals : goal,
@@ -126,7 +126,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
           problem: l.trendsFailed,
           onRetry: () => ref
             ..invalidate(_totalsProvider(today))
-            ..invalidate(goalProvider(today)),
+            ..invalidate(goalsProvider),
         ),
       ];
     }
@@ -134,9 +134,19 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
       data,
       today: today,
       length: _length,
-      goalKcal: g?.kcal,
-      goalProtein: g?.protein,
+      goalOn: (d) => switch (book.on(d, now: today)) {
+        final r? => Goal(
+          kcal: r.kcal,
+          protein: r.protein,
+          carbs: r.carbs,
+          fat: r.fat,
+        ),
+        null => null,
+      },
     );
+    // The goal that was set. With more carbs on training days it is the average
+    // of the week.
+    final g = book.goals.lastOrNull;
     if (p.logged.isEmpty) return _nothing(data.keys, today);
     final missing = enoughDays - p.counted.length;
     return [
@@ -211,7 +221,13 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
             ? _name(p.counted.single)
             : l.averageDay,
       ),
-      MacroRow(p.average, goal: g == null ? null : (g.protein, g.carbs, g.fat)),
+      MacroRow(
+        p.average,
+        goal: switch (p.goal) {
+          final g? => (g.protein, g.carbs, g.fat),
+          null => null,
+        },
+      ),
     ];
   }
 
@@ -224,7 +240,7 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
   String? _meaning(Period p) {
     final l = context.l;
     if (p.onlyToday) return l.averageSoon;
-    final goal = p.goalKcal ?? 0, off = fmt((p.average.kcal - goal).abs());
+    final goal = p.goal?.kcal ?? 0, off = fmt((p.average.kcal - goal).abs());
     return switch (p.closeness) {
       Closeness.near => l.nearGoal(fmt(goal)),
       Closeness.under => l.underGoal(off, fmt(goal)),
@@ -242,7 +258,10 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
       OnTarget(:final hit, :final of) => _Said(
         AppIcons.goal,
         l.factTarget(hit, of),
-        l.factTargetNote(fmt(p.goalKcal!)),
+        l.factTargetNote(switch (p.goalRange!) {
+          (final low, final high) when fmt(low) == fmt(high) => fmt(low),
+          (final low, final high) => '${fmt(low)}\u2013${fmt(high)}',
+        }),
       ),
       Change(kcal: 0) => _Said(
         AppIcons.repeat,

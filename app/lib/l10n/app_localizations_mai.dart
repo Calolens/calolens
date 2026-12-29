@@ -4650,9 +4650,6 @@ class AppLocalizationsMai extends AppLocalizations {
   String get startApp => 'एकरा अपन बनाउ';
 
   @override
-  String get startAppNote => 'तीन टा स्विच, हर बिन्दु लेल एकटा।';
-
-  @override
   String get startLock => 'बैकअप फाइल मे ताला लगाउ';
 
   @override

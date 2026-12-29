@@ -25,6 +25,14 @@ String foldSpelling(String s) =>
         .replaceAll('w', 'v')
         .replaceAllMapped(RegExp(r'([a-z])\1'), (m) => m[1]!);
 
+/// A word without its English plural: "eggs" is "egg". "Swiss" stays.
+String singular(String word) =>
+    word.length > 3 && word.endsWith('s') && !word.endsWith('ss')
+    ? word.substring(0, word.length - 1)
+    : word;
+
+String _singulars(String s) => s.split(' ').map(singular).join(' ');
+
 /// Trigram similarity from 0 to 1 (Dice coefficient).
 double similarity(String a, String b) {
   if (a == b) return 1;
@@ -94,7 +102,7 @@ List<(String, String)> _words(String s) => [
 double textScore(String query, Food food) {
   final q = normalise(query), qf = foldSpelling(query);
   if (q.isEmpty) return 0;
-  final typed = _words(query);
+  final typed = _words(query), one = _singulars(q);
   var best = 0.0;
   for (final name in [food.name.replaceAll(_nfs, ''), ...food.aliases]) {
     final n = normalise(name);
@@ -102,7 +110,7 @@ double textScore(String query, Food food) {
     final nf = foldSpelling(name);
     // A name given on purpose beats one shortened by dropping "NFS".
     if (n == q && normalise(food.name) != '$q nfs') return 1;
-    if (nf == qf) {
+    if (nf == qf || _singulars(n) == one) {
       best = math.max(best, 0.97);
       continue;
     }

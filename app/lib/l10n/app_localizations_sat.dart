@@ -4680,9 +4680,6 @@ class AppLocalizationsSat extends AppLocalizations {
   String get startApp => 'ᱟᱢᱟᱜ ᱞᱮᱠᱟ ᱛᱮᱭᱟᱨ ᱢᱮ';
 
   @override
-  String get startAppNote => 'ᱯᱮ ᱥᱩᱣᱤᱪ, ᱢᱤᱢᱤᱫ ᱨᱮ ᱢᱤᱫ ᱴᱩᱰᱟᱹᱜ᱾';
-
-  @override
   String get startLock => 'ᱵᱮᱠᱟᱯ ᱯᱷᱟᱭᱤᱞ ᱠᱚ ᱠᱩᱞᱩᱯ ᱢᱮ';
 
   @override

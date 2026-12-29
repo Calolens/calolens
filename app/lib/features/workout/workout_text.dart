@@ -32,16 +32,24 @@ final dayWorkoutsProvider = StreamProvider.autoDispose
     );
 
 /// The plan that is followed, and which of its workouts comes next. It also
-/// changes when a workout ends.
-final nextWorkoutProvider = FutureProvider.autoDispose<(Plan, int)?>((
+/// changes when a workout ends or is deleted.
+final nextWorkoutProvider = StreamProvider.autoDispose<(Plan, int)?>((
   ref,
-) async {
+) async* {
   final plan = (await ref.watch(plansProvider.future)).firstOrNull;
-  ref.watch(runningWorkoutProvider);
-  return plan == null || !plan.row.active || plan.sessions.isEmpty
-      ? null
-      : (plan, await ref.watch(trainingProvider).nextOf(plan));
+  if (plan == null || !plan.row.active || plan.sessions.isEmpty) {
+    yield null;
+    return;
+  }
+  yield* ref.watch(trainingProvider).watchNext(plan).map((i) => (plan, i));
 });
+
+/// What an exercise starts with: repetitions, seconds or minutes.
+(int, int) usualRange(ExerciseKind k) => switch (k) {
+  ExerciseKind.hold => (30, 60),
+  ExerciseKind.cardio => (20, 40),
+  _ => (8, 12),
+};
 
 /// "62.5" or "40".
 String halves(double v) => plainNumber(v, 2);

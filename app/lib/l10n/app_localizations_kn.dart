@@ -4684,9 +4684,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get startApp => 'ನಿಮಗೆ ಬೇಕಾದಂತೆ ಬದಲಿಸಿ';
 
   @override
-  String get startAppNote => 'ಮೂರು ಸ್ವಿಚ್‌ಗಳು, ಚುಕ್ಕೆಗೊಂದು.';
-
-  @override
   String get startLock => 'ಬ್ಯಾಕಪ್ ಫೈಲ್‌ಗಳನ್ನು ಲಾಕ್ ಮಾಡಿ';
 
   @override

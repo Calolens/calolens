@@ -1383,12 +1383,16 @@ class _Table {
         case _Name.salt:
           if (hasSodium) continue;
           field = LabelField.sodium;
-          k = 1000 / 2.5;
+          // Salt in grams, unless the packet says otherwise.
+          final inMg =
+              n.unit == 'mg' ||
+              n.unit.isEmpty && RegExp(r'\bmg\b').hasMatch(words);
+          k = (inMg ? 1 : 1000) / 2.5;
         case _Name.sodium:
           field = LabelField.sodium;
           final inGrams =
               n.unit == 'g' ||
-              n.unit.isEmpty && RegExp(r'\(\s*g').hasMatch(words);
+              n.unit.isEmpty && RegExp(r'\bg\b|\bgms?\b').hasMatch(words);
           if (inGrams) k = 1000;
         case _Name.addedSugar || _Name.other || _Name.energy:
           continue;

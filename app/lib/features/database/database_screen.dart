@@ -239,11 +239,7 @@ class _SourceRow extends StatelessWidget {
           children: [
             Expanded(child: words),
             if (!large && movable) arrows,
-            if (onSwitch case final flip?)
-              Semantics(
-                label: title,
-                child: Switch(value: on, onChanged: flip),
-              ),
+            if (onSwitch case final flip?) Switch(value: on, onChanged: flip),
           ],
         ),
       ),

@@ -22,7 +22,6 @@ StartPage appPage(StartContext c) {
     stage: 0.17,
     cue: Cue(Act.app, on: [s.hideNumbers, s.keepPhotos, s.lockBackup]),
     title: l.startApp,
-    note: l.startAppNote,
     children: [
       SwitchRow(
         icon: AppIcons.eyeOff,

@@ -535,7 +535,7 @@ class _Result extends StatelessWidget {
             ),
           Text(
             context.units == Units.metric
-                ? '${fmt(grams)} g'
+                ? context.l.measure(fmt(grams), 'g')
                 : context.l.foodWeight(context.units, grams),
             style: small.copyWith(
               color: Hue.ash,
@@ -559,9 +559,9 @@ class _Macros extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final all = [
-      (Macro.protein, '${fmtGrams(n.protein)} g'),
-      (Macro.carbs, '${fmtGrams(n.carbs)} g'),
-      (Macro.fat, '${fmtGrams(n.fat)} g'),
+      (Macro.protein, l.measure(fmtGrams(n.protein), 'g')),
+      (Macro.carbs, l.measure(fmtGrams(n.carbs), 'g')),
+      (Macro.fat, l.measure(fmtGrams(n.fat), 'g')),
     ];
     const disc = Gap.x26;
     return LayoutBuilder(

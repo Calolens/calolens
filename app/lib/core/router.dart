@@ -56,6 +56,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   ];
   final router = GoRouter(
     observers: [PageMessages()],
+    // Another app can start this one with a page in its call. It gets the first
+    // page, and never the microphone or the camera.
+    overridePlatformDefaultLocation: true,
     initialLocation: ref.read(settingsProvider).onboarded ? '/' : '/welcome',
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),

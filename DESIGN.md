@@ -107,7 +107,7 @@ No fill, 1px carbon border, 35px radius, black text. The same size as the black 
 
 **Role:** The three tabs. `NavBar`
 
-Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign. The pill also drops its sign where the names would otherwise shrink below 85%, as with the long words of some languages.
+Bone (`#ecefec`) container, 9px radius, holding Diary, Trends and Settings at 13 to 14px weight 500, separated by thin 1px vertical dividers in `#0f0f0f`. Above each name stands its thin icon at 21px. The chosen tab is a carbon cell with white text. It sits at the bottom, in reach of a thumb, with the green log pill beside it. A tap on the open tab goes back to its start: the top of the page, and today in the Diary. Each tab is as wide as its name needs, with the same room around every name. With large text the names are never smaller than 14px, the tabs drop their icons, and the pill keeps its word and drops its sign. The pill also drops its sign where the names would otherwise shrink below 85%, as with the long words of some languages. When the names need more room, as in Malayalam on a small phone, the Log button beside them gives up its word first and shows only its plus sign. A screen reader still says what it does.
 
 ### Hold Menu
 
@@ -431,7 +431,7 @@ In code: a page never writes a unit itself. It asks `context.units` and the func
 
 - **Off until chosen.** Each kind has its own Switch Row: meals, workout days, end of a rest, weight, check-in, backup. The phone asks for its permission with the first switch, never before
 - **Times** unfold below a switch as white rows. A tap opens a sheet with Time Wheels. The times of the meals follow the diary until someone sets their own. Each meal has a switch too
-- **Few.** At most one for each main meal, and none for a meal that is logged already or never logged. After a week without a meal, those for meals and workouts stop. Never a series, a streak or a second message about the same thing
+- **Few.** At most one for each main meal, and none for a meal that is logged already or never logged. After a week without a meal, those for meals stop, and after a week without a meal or a workout, those for workouts. What passed while the phone was off is not shown later, and a message goes when its task is done. Never a series, a streak or a second message about the same thing
 - **What it says.** The title is the thing itself, such as "Lunch", the line below says what to do. Never a food, an amount or a weight, because others can see a locked phone. No blame, and nothing about eating too much
 - **A tap opens the place to do it:** the Log sheet for that meal and day, the workout, Trends or Backup. The one for a meal has two buttons, Say or type and Photo
 - **When the phone says no,** the switch stays off, and a Problem Card says so with a button to the phone's settings. "Send a test" shows whether it works. A closed row explains what to do when a phone holds reminders back
@@ -504,6 +504,7 @@ Provider logos stand on white circles. Lines draw themselves once in 600ms when 
 - **Rest.** After a set the rest runs down quietly at the bottom, above the black pill that ends the workout, and then counts how long it is over. A tap on the line unfolds the lengths: 1:00, 1:30, 2:00, 3:00. The choice is kept. It never makes a sound by itself. Someone who wants a signal switches it on under Notifications: a touch pattern in the open app, a notification when the app is not in front
 - **A little more.** When every set reached the top of its range last time, a Powder Blue card in the exercise says so, and the new weight is already filled in
 - **Plans.** Choice Cards, each with its days. A plan that is followed shows its next workout first
+- **Times.** A workout goes on for up to 12 hours, also past midnight. A correction after it has ended never makes it longer. A look at an empty plan does not end the one that is followed, and an own plan that stays empty is not kept
 - **In Trends.** One bar for each muscle, carbon on Plaster, with the recommended range as two thin lines and the number of sets at the end. Progress of an exercise is a line like the one for weight
 
 ### Exercise Figure

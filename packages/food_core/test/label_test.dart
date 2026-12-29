@@ -157,6 +157,23 @@ void main() {
       expect(r.isClear, isFalse);
     });
 
+    test('reads salt in mg and sodium in g from their names', () {
+      double? sodium(String name, String value) => LabelReading.of(
+        _table([
+          ['Nutrition', 'Per 100 g'],
+          ['Energy (kcal)', '200'],
+          ['Protein (g)', '8'],
+          ['Carbohydrate (g)', '30'],
+          ['Fat (g)', '5'],
+          [name, value],
+        ]),
+      )[LabelField.sodium];
+      expect(sodium('Salt (mg)', '500'), closeTo(200, 1));
+      expect(sodium('Salt (g)', '0.5'), closeTo(200, 1));
+      expect(sodium('Sodium, g', '0.4'), closeTo(400, 1));
+      expect(sodium('Sodium (mg)', '400'), closeTo(400, 1));
+    });
+
     test('turns kilojoules into kilocalories and salt into sodium', () {
       final r = LabelReading.of(
         _table(const [

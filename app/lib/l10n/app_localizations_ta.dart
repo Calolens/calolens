@@ -4736,9 +4736,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get startApp => 'உங்களுக்கேற்ப மாற்றுங்கள்';
 
   @override
-  String get startAppNote => 'மூன்று சுவிட்சுகள், புள்ளிக்கு ஒன்று.';
-
-  @override
   String get startLock => 'பேக்கப் கோப்புகளைப் பூட்டு';
 
   @override

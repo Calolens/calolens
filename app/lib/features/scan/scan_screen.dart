@@ -957,6 +957,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           _found = null;
           _tries = 0;
           _tableWanted = false;
+          // It shows another packet.
+          _photo = null;
         }),
         onEditingComplete: () =>
             _code.text.isEmpty ? _field.unfocus() : _find(),

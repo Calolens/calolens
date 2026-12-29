@@ -137,7 +137,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final goal = s.goal, total = sumNutrients(s.meals.map((m) => m.total));
     // "Same as yesterday" below already offers all there is to copy.
     final same = s.day == ref.watch(todayProvider)
-        ? ref.watch(sameAgainProvider(MealSlot.at(ref.watch(clockProvider)())))
+        ? ref.watch(sameAgainProvider(ref.watch(mealTimeProvider)))
         : const <Meal>[];
     final copies = s.before.length > same.length;
     return [
@@ -356,8 +356,7 @@ class _SlotRowState extends ConsumerState<_SlotRow>
     final slot = widget.slot;
     // Only the meal of this time of day, or the page would offer everything
     // twice.
-    final offers =
-        widget.today && slot == MealSlot.at(ref.watch(clockProvider)());
+    final offers = widget.today && slot == ref.watch(mealTimeProvider);
     final same = offers ? ref.watch(sameAgainProvider(slot)) : const <Meal>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -453,8 +452,7 @@ class _MealRow extends ConsumerWidget {
   final Meal meal;
 
   /// Tells what happened to the meal and offers the way back.
-  void _tell(BuildContext context, WidgetRef ref, String text) {
-    final diary = ref.read(diaryProvider);
+  void _tell(BuildContext context, DiaryRepository diary, String text) {
     showMessage(
       context,
       text,
@@ -465,29 +463,27 @@ class _MealRow extends ConsumerWidget {
     );
   }
 
-  void _delete(BuildContext context, WidgetRef ref) {
-    ref.read(diaryProvider).delete(meal.row.id);
+  void _delete(BuildContext context, DiaryRepository diary) {
+    diary.delete(meal.row.id);
     Feel.gone();
-    _tell(context, ref, context.l.mealDeleted);
+    _tell(context, diary, context.l.mealDeleted);
   }
 
   /// Saves the meal with [next] in place of [old], or without it.
-  Future<void> _change(WidgetRef ref, MealEntryRow old, MealEntryRow? next) =>
-      ref
-          .read(diaryProvider)
-          .save(
-            Meal(
-              // The summary was written about the old amounts.
-              meal.row.copyWith(
-                summary: const Value(null),
-                updatedAt: DateTime.now(),
-              ),
-              [
-                for (final e in meal.entries)
-                  if (e.id != old.id) e else ?next,
-              ],
-            ),
-          );
+  Future<void> _change(
+    DiaryRepository diary,
+    MealEntryRow old,
+    MealEntryRow? next,
+  ) => diary.save(
+    Meal(
+      // The summary was written about the old amounts.
+      meal.row.copyWith(summary: const Value(null), updatedAt: DateTime.now()),
+      [
+        for (final e in meal.entries)
+          if (e.id != old.id) e else ?next,
+      ],
+    ),
+  );
 
   Future<void> _open(
     BuildContext context,
@@ -498,6 +494,10 @@ class _MealRow extends ConsumerWidget {
     final food = await ref.read(foodsProvider).byId(e.foodId);
     if (!context.mounted) return;
     final item = DraftItem.saved(e, food);
+    // After midnight the Diary shows a new day, and this row is gone while its
+    // sheet is still open.
+    final page = Navigator.of(context).context;
+    final diary = ref.read(diaryProvider);
     final r = await showPortionSheet(
       context,
       item.food!,
@@ -506,10 +506,10 @@ class _MealRow extends ConsumerWidget {
       action: l.save,
       saves: true,
       onRemove: () {
-        if (meal.entries.length == 1) return _delete(context, ref);
-        _change(ref, e, null);
+        if (meal.entries.length == 1) return _delete(page, diary);
+        _change(diary, e, null);
         Feel.gone();
-        _tell(context, ref, l.removed(l.entry(e)));
+        _tell(page, diary, l.removed(l.entry(e)));
       },
     );
     if (r == null) return;
@@ -517,9 +517,9 @@ class _MealRow extends ConsumerWidget {
     if (r.$1 != item.portion) next = next.withPortion(r.$1);
     if (r.$2 != null && r.$2 != item.fat) next = next.withFat(r.$2!);
     if (next == item) return;
-    await _change(ref, e, next.toEntry(meal.row.id, e.position));
+    await _change(diary, e, next.toEntry(meal.row.id, e.position));
     Feel.success();
-    if (context.mounted) _tell(context, ref, l.foodChanged(l.entry(e)));
+    if (page.mounted) _tell(page, diary, l.foodChanged(l.entry(e)));
   }
 
   @override
@@ -528,7 +528,7 @@ class _MealRow extends ConsumerWidget {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     return SwipeAway(
       key: ValueKey('swipe-${row.id}'),
-      onGone: () => _delete(context, ref),
+      onGone: () => _delete(context, ref.read(diaryProvider)),
       child: PaperCard(
         padding: const EdgeInsets.symmetric(vertical: Gap.x7),
         child: Column(
@@ -570,7 +570,7 @@ class _MealRow extends ConsumerWidget {
               onTap: () => context.push('/meal/${row.id}'),
               actions: {
                 CustomSemanticsAction(label: l.delete): () =>
-                    _delete(context, ref),
+                    _delete(context, ref.read(diaryProvider)),
               },
               child: Wrap(
                 alignment: WrapAlignment.spaceBetween,

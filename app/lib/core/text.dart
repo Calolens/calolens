@@ -13,7 +13,7 @@ import 'theme.dart';
 import 'units.dart';
 
 /// Keep in step with pubspec.yaml. A test checks it.
-const appVersion = '0.16.0';
+const appVersion = '1.0.0';
 
 extension L10n on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
@@ -37,8 +37,12 @@ extension Labels on AppLocalizations {
 
   /// A number and its Latin unit. They keep their order in a line that runs
   /// from right to left. The texts in the language files do the same.
-  String measure(String number, String unit) =>
-      _rightToLeft ? '\u2066$number $unit\u2069' : '$number $unit';
+  String measure(String number, String unit) => _together('$number $unit');
+
+  String _together(String s) => _rightToLeft ? '\u2066$s\u2069' : s;
+
+  /// "1½". The half stays behind its number in every language.
+  String quantity(double q) => _together(formatQuantity(q));
 
   /// "Dal, Rice, Naan".
   String list(Iterable<String> all) =>
@@ -120,7 +124,7 @@ extension Labels on AppLocalizations {
       u.isWeight
       ? foodWeight(units, quantity, u)
       : list([
-          '${formatQuantity(quantity)} ${unit(u, quantity, units)}',
+          '${this.quantity(quantity)} ${unit(u, quantity, units)}',
           units == Units.metric
               ? measure(fmt(grams), 'g')
               : foodWeight(units, grams),
@@ -228,10 +232,11 @@ extension Labels on AppLocalizations {
 
   /// The narrow space that newer date data puts before "AM" is too thin to
   /// read, so a normal one is used.
-  String time(DateTime d) =>
-      (clock24 ? DateFormat.Hm(localeName) : DateFormat.jm(localeName))
-          .format(d)
-          .replaceAll('\u202f', '\u00a0');
+  String time(DateTime d) => _together(
+    (clock24 ? DateFormat.Hm(localeName) : DateFormat.jm(localeName))
+        .format(d)
+        .replaceAll('\u202f', '\u00a0'),
+  );
 }
 
 /// Whether the phone is set to write 13:30 and not 1:30 PM. The app reads it

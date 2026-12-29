@@ -24,8 +24,10 @@ Period period(
   },
   today: today,
   length: length,
-  goalKcal: goal,
-  goalProtein: protein,
+  goalOn: goal == null && protein == null
+      ? null
+      : (_) =>
+            Goal(kcal: goal ?? 2000, protein: protein ?? 0, carbs: 0, fat: 0),
 );
 
 T? fact<T extends Fact>(Period p) => p.facts.whereType<T>().firstOrNull;

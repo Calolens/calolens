@@ -17,6 +17,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/waiting.dart';
+import '../log/log_actions.dart';
 import 'meal_photo.dart';
 
 /// "Today" or "Thu 24 Dec", with the year when it is not this one.
@@ -219,8 +220,11 @@ class _NoPhotos extends ConsumerWidget {
       title: l.photosTitle,
       action: FilledButton(
         onPressed: keeps
-            ? () => context.push(
-                '/photo?slot=${MealSlot.at(DateTime.now()).name}',
+            ? () => logWay(
+                context,
+                ref,
+                MealSlot.at(ref.read(clockProvider)()),
+                LogWay.photo,
               )
             : () => ref
                   .read(settingsProvider.notifier)
@@ -348,6 +352,8 @@ class _PhotoScreenOfState extends ConsumerState<PhotoScreenOf> {
     // The page keeps its photos while it closes after one was deleted.
     final all = _shown = _deleted ? _shown : loaded.value ?? _shown;
     if (all.isEmpty) {
+      // Its last meal was deleted on the page after this one.
+      if (loaded.hasValue) return const _NoPhotos();
       return AppPage(
         title: l.photosTitle,
         children: [

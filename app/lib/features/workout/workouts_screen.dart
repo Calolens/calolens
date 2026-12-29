@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:training_core/training_core.dart';
 
+import '../../core/db/database.dart';
 import '../../core/icons.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
@@ -42,6 +43,8 @@ class _WorkoutsScreenState extends ConsumerState<WorkoutsScreen> {
   final _held = Stopwatch();
   static const _holdFor = Duration(milliseconds: 1500);
 
+  bool _starting = false;
+
   Future<void> _start(
     BuildContext context,
     WidgetRef ref, {
@@ -50,6 +53,9 @@ class _WorkoutsScreenState extends ConsumerState<WorkoutsScreen> {
     String? planId,
     int? session,
   }) async {
+    // Two quick taps are one workout.
+    if (_starting) return;
+    _starting = true;
     final day = ref.read(selectedDayProvider), now = DateTime.now();
     final id = await ref
         .read(trainingProvider)
@@ -74,15 +80,20 @@ class _WorkoutsScreenState extends ConsumerState<WorkoutsScreen> {
   }
 
   /// The same exercises again, with as many sets.
-  static List<PlannedExercise> _again(Workout w) => [
-    for (final e in w.exercises)
-      PlannedExercise(
-        e.first.exerciseId,
-        e.length,
-        e.first.low ?? 8,
-        e.first.high ?? 12,
-      ),
-  ];
+  List<PlannedExercise> _again(Workout w) {
+    final all = ref.read(exercisesProvider).value ?? const <Exercise>[];
+    PlannedExercise one(WorkoutSetRow s, int sets) {
+      final kind = all.where((x) => x.id == s.exerciseId).firstOrNull?.kind;
+      final (low, high) = usualRange(
+        kind ??
+            exercisesById[s.exerciseId]?.kind ??
+            (s.minutes == null ? ExerciseKind.load : ExerciseKind.cardio),
+      );
+      return PlannedExercise(s.exerciseId, sets, s.low ?? low, s.high ?? high);
+    }
+
+    return [for (final e in w.exercises) one(e.first, e.length)];
+  }
 
   /// Changes the plans, says so and offers the way back.
   Future<void> _change(
@@ -233,14 +244,28 @@ class _WorkoutsScreenState extends ConsumerState<WorkoutsScreen> {
               title: l.ownPlan,
               note: l.ownPlanNote,
               onTap: () async {
-                final id = await ref
-                    .read(trainingProvider)
-                    .savePlan(
-                      name: l.ownPlan,
-                      sessions: [Session('${l.workout} A', const [])],
-                      weekdays: const [],
-                    );
-                if (context.mounted) await context.push('/plan/$id');
+                final training = ref.read(trainingProvider);
+                final before = plans.where((p) => p.row.active).firstOrNull;
+                final id = await training.savePlan(
+                  name: l.ownPlan,
+                  sessions: [Session('${l.workout} A', const [])],
+                  weekdays: const [],
+                );
+                // A look at an empty plan does not end the one that is
+                // followed.
+                if (before != null) await training.follow(before.row.id);
+                if (!context.mounted) return;
+                await context.push('/plan/$id');
+                // Nothing was put into it.
+                final now = (await training.plans())
+                    .where((r) => r.id == id)
+                    .map(Plan.new)
+                    .firstOrNull;
+                if (now != null &&
+                    now.row.name == l.ownPlan &&
+                    now.sessions.every((s) => s.exercises.isEmpty)) {
+                  await training.deletePlan(id);
+                }
               },
             ),
             const SizedBox(height: Gap.x26),
