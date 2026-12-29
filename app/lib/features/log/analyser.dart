@@ -366,7 +366,7 @@ class Matched {
     final servings = food?.servings ?? const <Serving>[];
 
     // Amount
-    var portion = _namedPortion(food);
+    var (portion, clear) = _namedPortion(food);
     final a = answers['amount_$i'];
     if (a != null) {
       portion = Portion.resolve(
@@ -378,7 +378,7 @@ class Matched {
       if (!a.calibrated || a.topProbability < trustThreshold) {
         doubts.add(Doubt.amount);
       }
-    } else if (origin == Origin.photo || item.portionValue == null) {
+    } else if (origin == Origin.photo || item.portionValue == null || !clear) {
       doubts.add(Doubt.amount);
     }
     if (!portion.measured) doubts.add(Doubt.amount);
@@ -430,21 +430,62 @@ class Matched {
     return grams / value;
   }
 
-  /// The amount the user or the naming model gave, or one usual serving.
-  Portion _namedPortion(Food? food) {
+  /// The amount the user or the naming model gave, or one usual serving. False
+  /// when it is not clear what was counted, so the user has to look at it.
+  (Portion, bool) _namedPortion(Food? food) {
     final servings = food?.servings ?? const <Serving>[];
     if (item.portionValue != null) {
+      final value = _value!;
       final unit =
           _unit ??
           (servings.isEmpty ? PortionUnit.serving : servings.first.unit);
-      final p = Portion.resolve(
-        _value!,
-        unit,
-        servings,
-        guess: _unitGuess(unit),
-      );
-      if (p.isPlausible) return p;
+      final p = Portion.resolve(value, unit, servings, guess: _unitGuess(unit));
+      if (_said == null && _userGaveAmount) {
+        final (other, clear) = _counted(food, p, value);
+        if (other.isPlausible) return (other, clear);
+      } else if (p.isPlausible) {
+        return (p, true);
+      }
     }
+    return (_usualPortion(food, servings), false);
+  }
+
+  /// "10 almonds" or "a packet of biscuits": the food's first measure [p] fits
+  /// only when the weights agree, because ten almonds are not ten servings.
+  (Portion, bool) _counted(Food? food, Portion p, double value) {
+    final servings = food?.servings ?? const <Serving>[];
+    final grams = item.estimatedGrams, named = item.portionUnit != null;
+    if (grams != null && grams > 0) {
+      if (p.measured && !p.disagreesWith(grams)) return (p, true);
+      return (
+        named
+            ? Portion.resolve(grams.roundToDouble(), PortionUnit.gram, servings)
+            : Portion.resolve(
+                value,
+                PortionUnit.piece,
+                const [],
+                guess: grams / value,
+              ),
+        false,
+      );
+    }
+    if (named) return (p, false);
+    if (p.measured && p.unit != PortionUnit.serving) return (p, true);
+    final kind = food?.kind;
+    if (kind == FoodKind.drink || kind == FoodKind.hotDrink) return (p, true);
+    if (kind == FoodKind.nut) {
+      return (
+        Portion.resolve(value, PortionUnit.piece, servings, guess: _nutGrams),
+        false,
+      );
+    }
+    return (value <= 3 ? p : _usualPortion(food, servings), value == 1);
+  }
+
+  /// About one almond or cashew.
+  static const _nutGrams = 1.3;
+
+  Portion _usualPortion(Food? food, List<Serving> servings) {
     if (origin == Origin.photo && item.estimatedGrams != null) {
       return Portion.resolve(
         item.estimatedGrams!.roundToDouble(),

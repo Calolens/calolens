@@ -214,6 +214,8 @@ void main() {
 
   group('text parser', () {
     test('splits the example from the design', () {
+      expect(parseMealText('1,5 cup milk, 2,3 vada').first.quantity, 1.5);
+      expect(parseMealText('2 idli,2 vada'), hasLength(2));
       expect(parseMealText('2 idli, sambar and coffee with sugar'), const [
         ParsedItem('idli', quantity: 2),
         ParsedItem('sambar'),

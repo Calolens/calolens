@@ -61,7 +61,13 @@ final _filler = RegExp(
 /// Splits simple meal text such as "2 idli, sambar and 1 katori dal" into
 /// items, without any AI. Longer sentences are better left to an LLM.
 List<ParsedItem> parseMealText(String text) {
-  final clean = _asciiDigits(text).replaceAll(RegExp(r'[.।]\s*$'), '');
+  final clean = _asciiDigits(text)
+      .replaceAll(RegExp(r'[.।]\s*$'), '')
+      // "1,5 cups" is one and a half. "2,3 vada" is not a number.
+      .replaceAllMapped(
+        RegExp(r'(?<!\d)(\d),(5|25|75)(?!\d)'),
+        (m) => '${m[1]}.${m[2]}',
+      );
   final items = <ParsedItem>[];
   for (final part in clean.split(_separators)) {
     final item = _parsePart(part);

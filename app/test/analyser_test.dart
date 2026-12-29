@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ai_core/ai_core.dart';
@@ -129,6 +130,93 @@ void main() {
       final d = await analyser.offlineText('sambar', day, MealSlot.lunch);
       expect(d.items.single.fat, FatLevel.normal);
       expect(d.items.single.doubts, isNot(contains(Doubt.fat)));
+    });
+  });
+
+  group('a count without a measure', () {
+    // With the real foods, because their first measures are the difficulty.
+    late PackDatabase real;
+    setUp(() {
+      real = PackDatabase.open(File('assets/food/core.sqlite'));
+      analyser = MealAnalyser(FoodRepository(db, real), AiLog(db));
+    });
+    tearDown(() => real.close());
+
+    Future<DraftItem> typed(String text) async {
+      final d = await analyser.offlineText(text, day, MealSlot.snack);
+      return d.items.single;
+    }
+
+    Future<DraftItem> named(
+      String name,
+      double value,
+      String? unit,
+      double? grams,
+    ) async {
+      final http = FakeAi({
+        'v2/chat/completions': [
+          chat({
+            'is_food': true,
+            'notes': null,
+            'items': [item(name, value: value, unit: unit, grams: grams)],
+          }),
+        ],
+        'v2/systemone': [
+          {
+            'answers': {
+              'food_0': choice({'c0': 0.97, 'none': 0.03}),
+            },
+          },
+        ],
+      });
+      final ai = sarvam(http);
+      final d = await analyser.aiText(ai, ai, name, day, MealSlot.snack);
+      return d.items.single;
+    }
+
+    test('ten almonds are not ten servings', () async {
+      for (final i in [
+        await typed('10 almonds'),
+        await named('almonds', 10, null, 12),
+        await named('almonds', 10, 'almonds', 12),
+      ]) {
+        expect(i.portion.grams, inInclusiveRange(10, 15));
+        expect(i.doubts, contains(Doubt.amount));
+      }
+      final fries = await typed('10 fries');
+      expect(fries.portion.grams, lessThan(200));
+      expect(fries.doubts, contains(Doubt.amount));
+    });
+
+    test('a measure that the app does not know goes by the weight', () async {
+      final packet = await named('biscuits', 1, 'packet', 80);
+      expect(packet.portion.grams, 80);
+      expect(packet.doubts, contains(Doubt.amount));
+      // A handful of nuts is about the serving in the table.
+      final handful = await named('almonds', 1, 'handful', 30);
+      expect(handful.portion.grams, 28);
+      expect(handful.doubts, isEmpty);
+    });
+
+    test('is not asked about where it is clear', () async {
+      for (final (text, grams) in [
+        ('2 idli', 80.0),
+        ('10 grapes', 70.0),
+        ('2 beer', 720.0),
+        ('1.5 roti', 60.0),
+      ]) {
+        final i = await typed(text);
+        expect(i.portion.grams, grams, reason: text);
+        expect(i.doubts, isEmpty, reason: text);
+      }
+      final roti = await named('roti', 2, 'roti', 80);
+      expect(roti.portion.grams, 80);
+      expect(roti.doubts, isEmpty);
+    });
+
+    test('an absurd amount is asked about', () async {
+      final i = await named('rice', 10, 'plate', 2500);
+      expect(i.doubts, contains(Doubt.amount));
     });
   });
 

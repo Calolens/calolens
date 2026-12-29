@@ -137,8 +137,8 @@ class AnthropicProvider extends AiProvider {
       AiUsage(
         model: r['model'] is String ? r['model']! as String : model,
         latency: clock.elapsed,
-        inputTokens: usage is Map ? usage['input_tokens'] as int? : null,
-        outputTokens: usage is Map ? usage['output_tokens'] as int? : null,
+        inputTokens: usage is Map ? tokenCount(usage['input_tokens']) : null,
+        outputTokens: usage is Map ? tokenCount(usage['output_tokens']) : null,
         raw: text,
       ),
     );

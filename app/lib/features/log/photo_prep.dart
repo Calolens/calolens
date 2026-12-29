@@ -46,9 +46,11 @@ Uint8List? preparePhotoSync(
           interpolation: img.Interpolation.average,
         )
       : upright;
-  final turned = turns % 4 == 0
+  var turned = turns % 4 == 0
       ? small
       : img.copyRotate(small, angle: 90 * (turns % 4));
+  // One grey channel alone would turn red.
+  if (turned.numChannels < 3) turned = turned.convert(numChannels: 3);
   final clean = img.Image(width: turned.width, height: turned.height);
   img.compositeImage(clean, turned, blend: img.BlendMode.direct);
   return img.encodeJpg(clean, quality: quality);

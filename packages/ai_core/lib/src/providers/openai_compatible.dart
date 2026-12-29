@@ -198,8 +198,10 @@ class OpenAiCompatibleProvider extends AiProvider {
       AiUsage(
         model: model,
         latency: clock.elapsed,
-        inputTokens: usage is Map ? usage['prompt_tokens'] as int? : null,
-        outputTokens: usage is Map ? usage['completion_tokens'] as int? : null,
+        inputTokens: usage is Map ? tokenCount(usage['prompt_tokens']) : null,
+        outputTokens: usage is Map
+            ? tokenCount(usage['completion_tokens'])
+            : null,
         raw: content,
       ),
     );
@@ -320,7 +322,7 @@ class OpenAiCompatibleProvider extends AiProvider {
       AiUsage(
         model: decisionModel,
         latency: clock.elapsed,
-        inputTokens: usage is Map ? usage['input_tokens'] as int? : null,
+        inputTokens: usage is Map ? tokenCount(usage['input_tokens']) : null,
         raw: jsonEncode(answers),
       ),
     );
