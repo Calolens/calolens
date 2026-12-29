@@ -6,7 +6,7 @@
 [![Tests](https://github.com/Calolens/calolens/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/github/license/Calolens/calolens?label=licence)](LICENSE)
 
-**[Watch the demo video](https://drive.google.com/file/d/1n0bX-LN_Wx_ebuKsZeXy0a2TFIJTl2rB/view?usp=sharing)** · **[Download the newest APK](../../releases/latest)** · [Website](https://calolens.github.io) · [How it works](#not-a-wrapper) · [What it cannot do yet](#limits-of-this-version)
+**[Watch the demo video](https://drive.google.com/file/d/1tsVm6ltoKg2TfUD2A601Hl6gduXKa3lY/view?usp=drive_link)** · **[Download the newest APK](../../releases/latest)** · [Website](https://calolens.github.io) · [How it works](#not-a-wrapper) · [What it cannot do yet](#limits-of-this-version)
 
 <p align="center">
   <img src="docs/images/demo.gif" width="300" alt="The app opens with today's calories. The camera opens at once and takes a photo of a masala dosa, the foods in it are found, the portion is confirmed with one tap, and the meal is saved with a short summary in Hindi.">
