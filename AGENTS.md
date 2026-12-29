@@ -29,11 +29,12 @@ These rules are for everyone who changes this repository, people and coding tool
 
 ## Documents
 
-**Every change brings its documents along, without being asked.** They are part of the same pull request, not a later one.
+**Every change brings its documents and the website along, without being asked.** They are part of the same pull request, not a later one.
 
 | When this changes | Update |
 | - | - |
 | What a user can do, or a limit of the app | `README.md`, and its pictures in `docs/images/` when a shown screen looks different |
+| Something [the website](https://calolens.github.io) says or shows: a feature, a language, a provider or its models, a number, privacy, how to install the app, or a screen | `site/`: the texts in both `en.json` and `hi.json`, and the pictures in `site/images/en/` and `site/images/hi/` |
 | How something works inside, or where data goes | `docs/system-design.md`, and `docs/threat-model.md` when privacy or security is touched |
 | Goals, training or health advice | `docs/goals-and-training.md` |
 | A model, a prompt or a measured result | `docs/model-checks.md`, with how it was measured |
@@ -41,7 +42,9 @@ These rules are for everyone who changes this repository, people and coding tool
 | The version | `docs/releases/<version>.md`, see [docs/releasing.md](docs/releasing.md) |
 | Set-up, folders or checks | `CONTRIBUTING.md` |
 
-Write plainly, state only what was tested, and remove what is no longer true. A change that needs no document says so in its pull request.
+Write plainly, state only what was tested, and remove what is no longer true. A change that needs no document and no change on the website says so in its pull request.
+
+**The website is the shop window, not a list of changes.** A new feature gets a place there when it helps a newcomer to decide, and then something less important makes room. Its rules are under "Website" in [DESIGN.md](DESIGN.md#website). Run `python3 site/build.py --check` before you commit. The version and the download button update themselves after a release.
 
 ## Code
 
