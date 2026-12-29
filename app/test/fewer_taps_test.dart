@@ -72,6 +72,8 @@ void main() {
       final app = await open(t);
       await app.see(find.text('Same as yesterday'));
       expect(find.text('Same as yesterday'), findsOneWidget);
+      // There was only this meal, so nothing else to copy.
+      expect(find.textContaining('Copy 1 meal'), findsNothing);
       // Two quick taps are one meal.
       await t.tap(find.text('Same as yesterday'));
       await t.tap(find.text('Same as yesterday'), warnIfMissed: false);
@@ -90,6 +92,7 @@ void main() {
 
     testWidgets('only for the meal of this time of day', (t) async {
       final app = await open(t, at: DateTime(2026, 12, 29, 13));
+      expect(find.textContaining('Copy 1 meal'), findsOneWidget);
       await app.see(find.text('Dinner'));
       expect(find.text('Same as yesterday'), findsNothing);
       await app.stop();

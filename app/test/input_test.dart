@@ -794,6 +794,26 @@ void main() {
       await stop(t);
     });
 
+    testWidgets('shows the notes beside it on a phone held sideways', (
+      t,
+    ) async {
+      final answer = Completer<void>();
+      final ai = FakeProvider(photo: idli, wait: answer.future);
+      await open(t, '/photo', ai: ai);
+      t.view.physicalSize = const Size(740, 360);
+      await t.pump();
+      await take(t);
+      final button = t.getRect(find.widgetWithText(FilledButton, 'Find foods'));
+      final first = t.getRect(find.text('Home-made'));
+      expect(first.bottom, lessThan(button.top));
+      final photo = t.getRect(find.byType(Image).last);
+      expect(photo.right, lessThan(first.left));
+      expect(t.takeException(), isNull);
+      answer.complete();
+      await until(t, find.text('Check your meal'));
+      await stop(t);
+    });
+
     testWidgets('goes out by itself after three seconds', (t) async {
       final answer = Completer<void>();
       final ai = FakeProvider(photo: idli, wait: answer.future);

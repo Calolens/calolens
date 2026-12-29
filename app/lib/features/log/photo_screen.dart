@@ -677,6 +677,20 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
     );
     final live = photo == null && problem == null;
     final rings = _ring.isAnimating;
+    final notes = photo != null && ai != null && found.isEmpty
+        ? _Notes(
+            chosen: _notes,
+            writes: _writes,
+            onTap: _busy ? null : _tapNote,
+            onWrite: _busy ? null : _write,
+          )
+        : null;
+    // On a phone held sideways the notes would be out of sight below.
+    final beside =
+        notes != null &&
+        problem == null &&
+        !context.largeText &&
+        MediaQuery.sizeOf(context).height < 480;
     return PopScope(
       onPopInvokedWithResult: (didPop, _) => didPop ? _leave() : null,
       child: AppPage(
@@ -752,21 +766,34 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
                       spacing: Gap.x13,
                       children: [
                         if (photo != null)
-                          _Frame(
-                            photo: photo,
-                            turns: _photo == null ? _rawTurns : 0,
-                            // The notes must be in sight while the ring closes.
-                            flat:
-                                problem != null ||
-                                found.isNotEmpty ||
-                                (ai != null && !context.wide),
-                            doing: switch (_work) {
-                              null => null,
-                              _Work.preparing => l.photoLoading,
-                              _Work.asking => l.analysing(ai?.name ?? ''),
-                              _Work.matching => l.quickMatchLooking,
-                            },
-                            onTakeBack: _takeBack,
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: Gap.x13,
+                            children: [
+                              Expanded(
+                                flex: 2,
+                                child: _Frame(
+                                  photo: photo,
+                                  turns: _photo == null ? _rawTurns : 0,
+                                  // The notes must be in sight while the ring
+                                  // closes.
+                                  flat:
+                                      beside ||
+                                      problem != null ||
+                                      found.isNotEmpty ||
+                                      (ai != null && !context.wide),
+                                  share: beside ? 0.55 : 1,
+                                  doing: switch (_work) {
+                                    null => null,
+                                    _Work.preparing => l.photoLoading,
+                                    _Work.asking => l.analysing(ai?.name ?? ''),
+                                    _Work.matching => l.quickMatchLooking,
+                                  },
+                                  onTakeBack: _takeBack,
+                                ),
+                              ),
+                              if (beside) Expanded(flex: 3, child: notes),
+                            ],
                           ),
                         ?problem,
                       ],
@@ -798,14 +825,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
                             ),
                           ),
                         ),
-                    ] else if (photo != null && ai != null) ...[
-                      const SizedBox(height: Gap.x13),
-                      _Notes(
-                        chosen: _notes,
-                        writes: _writes,
-                        onTap: _busy ? null : _tapNote,
-                        onWrite: _busy ? null : _write,
-                      ),
+                    ] else if (notes != null) ...[
+                      if (!beside) ...[const SizedBox(height: Gap.x13), notes],
                       if (_writes)
                         Padding(
                           padding: const EdgeInsets.only(top: Gap.x13),
@@ -997,6 +1018,7 @@ class _Frame extends StatelessWidget {
     required this.photo,
     required this.turns,
     required this.flat,
+    required this.share,
     required this.doing,
     required this.onTakeBack,
   });
@@ -1008,6 +1030,9 @@ class _Frame extends StatelessWidget {
 
   /// Lower, so that what is below can be seen at once.
   final bool flat;
+
+  /// The part of its usual height, when it shares the row.
+  final double share;
   final String? doing;
   final VoidCallback onTakeBack;
 
@@ -1020,6 +1045,7 @@ class _Frame extends StatelessWidget {
       duration: Motion.of(context, Motion.move),
       curve: Motion.curve,
       height:
+          share *
           (width - 2 * Gap.page) /
           (flat
               ? 2

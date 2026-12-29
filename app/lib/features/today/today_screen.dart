@@ -135,6 +135,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final photos = s.meals.any((m) => m.row.photoPath != null);
     final goal = s.goal, total = sumNutrients(s.meals.map((m) => m.total));
+    // "Same as yesterday" below already offers all there is to copy.
+    final same = s.day == ref.watch(todayProvider)
+        ? ref.watch(sameAgainProvider(MealSlot.at(ref.watch(clockProvider)())))
+        : const <Meal>[];
+    final copies = s.before.length > same.length;
     return [
       MergeSemantics(
         child: Column(
@@ -157,7 +162,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
       const SizedBox(height: Gap.x26),
       Fold(
-        child: s.meals.isEmpty && s.before.isNotEmpty
+        child: s.meals.isEmpty && copies
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Gap.x26),
                 child: SizedBox(

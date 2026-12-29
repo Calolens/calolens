@@ -2832,8 +2832,10 @@ void main() {
   });
 
   testWidgets('copy all meals of the day before, with one undo', (t) async {
-    await start(t);
-    final diary = DiaryRepository(db), now = DateTime.now();
+    final now = DateTime.now();
+    // At lunchtime "Same as yesterday" would offer all of them.
+    await start(t, clock: () => DateTime(now.year, now.month, now.day, 8));
+    final diary = DiaryRepository(db);
     await addLunch(t, 1, 500);
     final lunch = await finish(t, diary.day(addDays(now, -1)));
     await finish(t, diary.copyTo(addDays(now, -1), [...lunch, ...lunch]));

@@ -258,7 +258,7 @@ Both start by themselves, because the person has just asked for them. Nothing el
 - **The hint pill.** One hint at a time at the bottom of the video, in a 35px pill. White with the small plate while nothing is wrong, Sticker Yellow with an icon when something is: "More light", "Tilt the phone a little, so the height shows", "A little more from above". A hint comes only after two looks agree, light before angle. It is advice: it never blocks the shutter, makes no sound and no touch
 - **The shutter.** A green circle in a white one with a carbon line, 70px in all, between two white circles for the gallery and the light. It is the one main action of the page, so it may be green
 - **The ring.** After the shutter the photo stands still, and a ring closes in the main button for 3 seconds with the seconds inside. Then the photo goes to the provider, whose name stands below. A tap on the button sends it at once. The white cross on the photo takes it back before anything is sent. With large text it takes 6 seconds, and scrolling the page stops it: who looks further down is not done yet. The ring keeps its time also with less motion, because it is a wait and no decoration. `ClosingRing`
-- **Note pills.** "Anything to add?" with Choice Chips: Home-made, Restaurant, Little oil, No sugar, Write. A tap starts the ring again, so that nobody is rushed. "Write" stops it and opens the keyboard
+- **Note pills.** "Anything to add?" with Choice Chips: Home-made, Restaurant, Little oil, No sugar, Write. A tap starts the ring again, so that nobody is rushed. "Write" stops it and opens the keyboard. On a phone held sideways they stand beside the photo, so that they are in sight while the ring closes
 - **No ring** with a screen reader, without a provider, or while the app is not in front. The button waits then
 - **When it cannot open**, the Problem Card offers the phone's own camera app and the gallery
 
@@ -411,7 +411,7 @@ Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The cho
 
 **Right to left.** In Urdu and Kashmiri the whole page is mirrored: rows, arrows, the way back, charts, the week, the pictures and a note that leaves the pile. Time runs from right to left. The mark of the app, photos, numbers and logos are never mirrored. In code: `start` and `end` in place of left and right, and `Turned` around a drawing that has a direction.
 
-**Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end.
+**Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end. Two buttons side by side share the width equally, unless a word needs more than its half: no word is broken in the middle. `TwoPills`
 
 ### Units
 
@@ -644,7 +644,7 @@ A page has one message. It opens with the eyebrow, the display number or headlin
 The look is loud, the behaviour is calm.
 
 - **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
-- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Holding Log makes both one movement. Holding the app icon on the home screen shows photo, speaking and scanning too. While the meal of this time of day is empty, one row offers "Same as yesterday" with its foods: one tap logs them, with undo. Never ask for something the app can work out, such as the meal of the day
+- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Holding Log makes both one movement. Holding the app icon on the home screen shows photo, speaking and scanning too. While the meal of this time of day is empty, one row offers "Same as yesterday" with its foods: one tap logs them, with undo. The button that copies the whole day before shows only when it would bring more. Never ask for something the app can work out, such as the meal of the day
 - **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet
