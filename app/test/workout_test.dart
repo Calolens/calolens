@@ -2,6 +2,7 @@ import 'package:calolens/core/diary.dart';
 import 'package:calolens/core/settings.dart';
 import 'package:calolens/core/training.dart';
 import 'package:calolens/features/workout/workout_screen.dart';
+import 'package:calolens/widgets/choice_card.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -74,6 +75,43 @@ void main() {
     await a.tapText('Undo');
     final open = await a.finish(a.db.select(a.db.workouts).getSingle());
     expect(open.endedAt, isNull);
+    await a.stop();
+  });
+
+  testWidgets('another plan moves nothing under the finger', (t) async {
+    final a = App(t);
+    await a.start();
+    await a.tapText('Log');
+    await a.tapText('Workout');
+    final cards = find.byType(ChoiceCard);
+    final names = [for (final c in t.widgetList<ChoiceCard>(cards)) c.title];
+    expect(names, hasLength(4));
+
+    // The first plan brings the large card, the next ones change its height,
+    // and a tap on the followed one takes it away.
+    for (final name in [names[1], names[3], names[0], names[0]]) {
+      final card = find.widgetWithText(ChoiceCard, name);
+      await a.see(card);
+      await t.tap(card);
+      final at = [t.getTopLeft(card).dy];
+      for (var i = 0; i < 60; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 2)),
+        );
+        await t.pump(const Duration(milliseconds: 16));
+        at.add(t.getTopLeft(card).dy);
+      }
+      final page = t.state<ScrollableState>(find.byType(Scrollable).last);
+      final steps = [
+        for (var i = 1; i < at.length; i++) (at[i] - at[i - 1]).abs(),
+      ];
+      if (page.position.pixels > 0) {
+        // While it is pressed, the card is a little smaller.
+        expect(at.last, closeTo(at.first, 4), reason: name);
+      }
+      expect(steps.every((s) => s < 60), isTrue, reason: '$name $at');
+      expect([for (final c in t.widgetList<ChoiceCard>(cards)) c.title], names);
+    }
     await a.stop();
   });
 

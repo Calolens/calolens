@@ -45,6 +45,7 @@ class AppSettings {
     this.appLanguage,
     this.language,
     this.guideLanguage,
+    this.typesMeals = false,
     this.units = Units.metric,
     this.lockBackup = true,
     this.photosInBackup = false,
@@ -83,6 +84,7 @@ class AppSettings {
           ? null
           : _said(m['language']),
       guideLanguage: _said(m['guide_language']),
+      typesMeals: flag('types_meals', false),
       units: Units.values.asNameMap()[m['units']] ?? Units.metric,
       lockBackup: flag('lock_backup', true),
       photosInBackup: flag('photos_in_backup', false),
@@ -141,6 +143,9 @@ class AppSettings {
   /// The code of the language of the guides. Null to follow the app.
   final String? guideLanguage;
 
+  /// "Say or type" was last used with the keyboard, so it opens with it.
+  final bool typesMeals;
+
   /// How amounts are shown and typed. They are always stored in metric units.
   final Units units;
 
@@ -180,6 +185,7 @@ class AppSettings {
     'app_language': appLanguage ?? '',
     'language': language ?? '',
     'guide_language': guideLanguage ?? '',
+    'types_meals': typesMeals ? '1' : '0',
     'units': units.name,
     'lock_backup': lockBackup ? '1' : '0',
     'photos_in_backup': photosInBackup ? '1' : '0',
@@ -205,6 +211,7 @@ class AppSettings {
     Set<Extra>? nutrients,
     String? language,
     String? guideLanguage,
+    bool? typesMeals,
     Units? units,
     bool? lockBackup,
     bool? photosInBackup,
@@ -229,6 +236,7 @@ class AppSettings {
     appLanguage: appLanguage,
     language: language ?? this.language,
     guideLanguage: guideLanguage ?? this.guideLanguage,
+    typesMeals: typesMeals ?? this.typesMeals,
     units: units ?? this.units,
     lockBackup: lockBackup ?? this.lockBackup,
     photosInBackup: photosInBackup ?? this.photosInBackup,

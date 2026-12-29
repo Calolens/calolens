@@ -335,7 +335,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get speakHint => '2 ఇడ్లీలు, సాంబార్, చక్కెర వేసిన ఫిల్టర్ కాఫీ';
 
   @override
-  String get listening => 'వింటున్నాం. ఆపడానికి నొక్కండి.';
+  String get listeningStops =>
+      'వింటున్నాం. మీరు మాట్లాడటం ఆపితే దానంతట అదే ఆగుతుంది.';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +385,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get photoTitle => 'భోజనం ఫోటో';
-
-  @override
-  String get photoTips => 'కొంచెం పైనుండి, మంచి వెలుతురులో తీయండి.';
 
   @override
   String get camera => 'కెమెరా';
@@ -4882,10 +4880,18 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ఇంకా ముందుగా';
+  String get timeHour => 'గంట';
 
   @override
-  String get timeLater => 'ఇంకా ఆలస్యంగా';
+  String get timeMinutes => 'నిమిషాలు';
+
+  @override
+  String get timeHalf => 'మధ్యాహ్నానికి ముందు లేదా తర్వాత';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: ఇకపై మీ మామూలు సమయాన్ని బట్టి గుర్తు చేస్తుంది';
+  }
 
   @override
   String get startNew => 'కేలరీలు లెక్కించడం మీకు కొత్తా?';
@@ -5023,4 +5029,50 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get startOtherWay => 'మరో పద్ధతి ప్రయత్నించండి';
+
+  @override
+  String get takePhoto => 'ఫోటో తీయండి';
+
+  @override
+  String get liveCamera => 'కెమెరాలో ఇప్పుడు కనిపిస్తున్న దృశ్యం';
+
+  @override
+  String get lamp => 'లైట్';
+
+  @override
+  String get hintLight => 'ఇంకా వెలుతురు కావాలి';
+
+  @override
+  String get hintTilt =>
+      'ఫోన్‌ను కొంచెం ఏటవాలుగా పట్టుకోండి, ఆహారం ఎత్తు కనిపిస్తుంది';
+
+  @override
+  String get hintAbove => 'ఇంకొంచెం పైనుండి తీయండి';
+
+  @override
+  String get noteAsk => 'ఇంకేమైనా చెప్పాలా?';
+
+  @override
+  String get noteHomeMade => 'ఇంట్లో చేసింది';
+
+  @override
+  String get noteRestaurant => 'హోటల్ ఆహారం';
+
+  @override
+  String get noteLittleOil => 'తక్కువ నూనె';
+
+  @override
+  String get noteNoSugar => 'చక్కెర లేదు';
+
+  @override
+  String get noteWrite => 'రాయండి';
+
+  @override
+  String get phoneCamera => 'ఫోన్ కెమెరా యాప్ వాడండి';
+
+  @override
+  String get typeInstead => 'టైప్ చేయండి';
+
+  @override
+  String get sameAsYesterday => 'నిన్న తిన్నదే';
 }

@@ -575,11 +575,11 @@ abstract class AppLocalizations {
   /// **'2 idli, sambar and filter coffee with sugar'**
   String get speakHint;
 
-  /// No description provided for @listening.
+  /// No description provided for @listeningStops.
   ///
   /// In en, this message translates to:
-  /// **'Listening. Tap to stop.'**
-  String get listening;
+  /// **'Listening. It stops when you are quiet.'**
+  String get listeningStops;
 
   /// No description provided for @transcribing.
   ///
@@ -658,12 +658,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meal photo'**
   String get photoTitle;
-
-  /// No description provided for @photoTips.
-  ///
-  /// In en, this message translates to:
-  /// **'From slightly above, in good light.'**
-  String get photoTips;
 
   /// No description provided for @camera.
   ///
@@ -7733,17 +7727,29 @@ abstract class AppLocalizations {
   /// **'Rest of {time}. Tap to change it.'**
   String restLength(String time);
 
-  /// No description provided for @timeEarlier.
+  /// No description provided for @timeHour.
   ///
   /// In en, this message translates to:
-  /// **'Earlier'**
-  String get timeEarlier;
+  /// **'Hour'**
+  String get timeHour;
 
-  /// No description provided for @timeLater.
+  /// No description provided for @timeMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Later'**
-  String get timeLater;
+  /// **'Minutes'**
+  String get timeMinutes;
+
+  /// No description provided for @timeHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Before or after noon'**
+  String get timeHalf;
+
+  /// No description provided for @remindFollows.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} follows your usual time'**
+  String remindFollows(String name);
 
   /// No description provided for @startNew.
   ///
@@ -7984,6 +7990,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try another way'**
   String get startOtherWay;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the photo'**
+  String get takePhoto;
+
+  /// No description provided for @liveCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Live picture of the camera'**
+  String get liveCamera;
+
+  /// No description provided for @lamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lamp;
+
+  /// No description provided for @hintLight.
+  ///
+  /// In en, this message translates to:
+  /// **'More light'**
+  String get hintLight;
+
+  /// No description provided for @hintTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilt the phone a little, so the height shows'**
+  String get hintTilt;
+
+  /// No description provided for @hintAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more from above'**
+  String get hintAbove;
+
+  /// No description provided for @noteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to add?'**
+  String get noteAsk;
+
+  /// No description provided for @noteHomeMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Home-made'**
+  String get noteHomeMade;
+
+  /// No description provided for @noteRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get noteRestaurant;
+
+  /// No description provided for @noteLittleOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Little oil'**
+  String get noteLittleOil;
+
+  /// No description provided for @noteNoSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'No sugar'**
+  String get noteNoSugar;
+
+  /// No description provided for @noteWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get noteWrite;
+
+  /// No description provided for @phoneCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the phone’s camera app'**
+  String get phoneCamera;
+
+  /// No description provided for @typeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get typeInstead;
+
+  /// No description provided for @sameAsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as yesterday'**
+  String get sameAsYesterday;
 }
 
 class _AppLocalizationsDelegate

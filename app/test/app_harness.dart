@@ -66,6 +66,7 @@ class App {
         key: UniqueKey(),
         retry: (_, _) => null,
         overrides: [
+          ...FakeMealCamera().overrides.cast(),
           appDataProvider.overrideWithValue(
             AppData(
               db: db,

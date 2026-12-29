@@ -16,6 +16,7 @@ import '../../widgets/controls.dart';
 import '../../widgets/fold.dart';
 import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
+import '../../widgets/time_wheels.dart';
 import 'notices.dart';
 import 'reminder_facts.dart';
 import 'reminder_keeper.dart' show reminderName;
@@ -147,19 +148,64 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       .change((s) => s.copyWith(reminders: f(s.reminders)))
       .ignore();
 
+  /// A time counts as soon as its wheels rest. Closing the sheet is enough.
   Future<void> _pick(
     String name,
     String title,
     int now, {
     bool learned = false,
   }) async {
-    final chosen = await showAppSheet<int>(
+    final l = context.l, settings = ref.read(settingsProvider.notifier);
+    final before = ref.read(settingsProvider).reminders.at[name];
+    int? turned;
+    final follow = await showAppSheet<bool>(
       context,
       title: title,
-      builder: (_) => _TimeSheet(now, learned: learned),
+      builder: (sheet) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gap.x18,
+        children: [
+          TimeWheels(
+            minutes: now,
+            onTurned: (m) => turned = m,
+            onChanged: (m) => _change((r) => r.move(name, m)),
+          ),
+          if (learned)
+            OutlinedButton(
+              onPressed: () => Navigator.pop(sheet, true),
+              child: Text(l.remindFollow),
+            ),
+        ],
+      ),
     );
-    if (chosen == null || !mounted) return;
-    _change((r) => chosen < 0 ? r.forget(name) : r.move(name, chosen));
+    // A wheel may still have turned when the sheet was closed.
+    final after = follow ?? false ? null : turned ?? before;
+    await settings.change(
+      (s) => s.copyWith(
+        reminders: after == null
+            ? s.reminders.forget(name)
+            : s.reminders.move(name, after),
+      ),
+    );
+    if (!mounted) return;
+    if (after == before) return;
+    Feel.success();
+    showMessage(
+      context,
+      after == null ? l.remindFollows(title) : '$title: ${_clock(after)}',
+      action: MessageAction(
+        label: l.undo,
+        onPressed: () => settings
+            .change(
+              (s) => s.copyWith(
+                reminders: before == null
+                    ? s.reminders.forget(name)
+                    : s.reminders.move(name, before),
+              ),
+            )
+            .ignore(),
+      ),
+    );
   }
 
   String _clock(int minutes) =>
@@ -361,84 +407,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           },
         ),
       ),
-    );
-  }
-}
-
-/// Changes a time in steps of five minutes. Holding a side keeps counting.
-class _TimeSheet extends StatefulWidget {
-  const _TimeSheet(this.minutes, {required this.learned});
-
-  final int minutes;
-
-  /// Offers the way back to the usual time.
-  final bool learned;
-
-  @override
-  State<_TimeSheet> createState() => _TimeSheetState();
-}
-
-class _TimeSheetState extends State<_TimeSheet> {
-  static const _day = 24 * 60;
-  late int _at = widget.minutes;
-
-  bool _step({required bool up}) {
-    // On a round time first, and round the clock.
-    final next = up ? _at - _at % 5 + 5 : _at - (_at % 5 == 0 ? 5 : _at % 5);
-    setState(() => _at = next % _day);
-    Feel.step(up: up);
-    return true;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l;
-    final time = l.time(DateTime(2000, 1, 1, _at ~/ 60, _at % 60));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Gap.x13,
-      children: [
-        Container(
-          decoration: const BoxDecoration(
-            color: Hue.plaster,
-            borderRadius: Radii.input,
-          ),
-          padding: const EdgeInsets.all(Gap.x4),
-          child: Row(
-            children: [
-              HoldButton(
-                icon: AppIcons.remove,
-                label: l.timeEarlier,
-                onStep: () => _step(up: false),
-              ),
-              Expanded(
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    time,
-                    textAlign: TextAlign.center,
-                    style: CountTo.figures(context.text.headlineSmall),
-                  ),
-                ),
-              ),
-              HoldButton(
-                icon: AppIcons.add,
-                label: l.timeLater,
-                onStep: () => _step(up: true),
-              ),
-            ],
-          ),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, _at),
-          child: Text(l.save),
-        ),
-        if (widget.learned)
-          OutlinedButton(
-            onPressed: () => Navigator.pop(context, -1),
-            child: Text(l.remindFollow),
-          ),
-      ],
     );
   }
 }

@@ -335,7 +335,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get speakHint => '2টো ইডলি, সাম্বার আর চিনি দেওয়া ফিল্টার কফি';
 
   @override
-  String get listening => 'শুনছি। থামাতে ট্যাপ করুন।';
+  String get listeningStops =>
+      'অ্যাপ শুনছে। আপনি চুপ করলে শোনা নিজে থেকেই বন্ধ হবে।';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +385,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get photoTitle => 'খাবারের ছবি';
-
-  @override
-  String get photoTips => 'একটু ওপর থেকে, ভালো আলোয়।';
 
   @override
   String get camera => 'ক্যামেরা';
@@ -4856,10 +4854,18 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'আরও আগে';
+  String get timeHour => 'ঘণ্টা';
 
   @override
-  String get timeLater => 'আরও পরে';
+  String get timeMinutes => 'মিনিট';
+
+  @override
+  String get timeHalf => 'দুপুরের আগে বা পরে';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: রিমাইন্ডার এখন আপনার সাধারণ সময় মেনে আসবে';
+  }
 
   @override
   String get startNew => 'ক্যালোরির হিসাব কি আপনার কাছে নতুন?';
@@ -4995,4 +5001,49 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get startOtherWay => 'অন্য উপায় দেখুন';
+
+  @override
+  String get takePhoto => 'ছবি তুলুন';
+
+  @override
+  String get liveCamera => 'ক্যামেরায় এখন যা দেখা যাচ্ছে';
+
+  @override
+  String get lamp => 'আলো';
+
+  @override
+  String get hintLight => 'আরও একটু আলো চাই';
+
+  @override
+  String get hintTilt => 'ফোনটা একটু কাত করুন, যাতে খাবারের উচ্চতা দেখা যায়';
+
+  @override
+  String get hintAbove => 'আরও একটু ওপর থেকে';
+
+  @override
+  String get noteAsk => 'আর কিছু জানাবেন?';
+
+  @override
+  String get noteHomeMade => 'বাড়ির রান্না';
+
+  @override
+  String get noteRestaurant => 'রেস্তোরাঁর';
+
+  @override
+  String get noteLittleOil => 'কম তেল';
+
+  @override
+  String get noteNoSugar => 'চিনি ছাড়া';
+
+  @override
+  String get noteWrite => 'লিখুন';
+
+  @override
+  String get phoneCamera => 'ফোনের ক্যামেরা অ্যাপ খুলুন';
+
+  @override
+  String get typeInstead => 'টাইপ করুন';
+
+  @override
+  String get sameAsYesterday => 'গতকালের মতোই';
 }

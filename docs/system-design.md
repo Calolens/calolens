@@ -322,6 +322,15 @@ Reminders are made on the phone. There is no push service and no server (`core/r
 - **Exact times** need a permission since Android 14, which is only asked for with the switch for the end of a rest. That signal is planned only while the app is not in front, and only at an exact time, because a late one would disturb the next set. The other reminders use exact times too once that is allowed. Without it, Android may wait up to an hour while the phone lies unused, and shows them soon after someone picks it up.
 - **What is stored.** The switches and times (`reminders`) and the day of the last backup (`last_backup`) stay on this phone and are not in a backup, because a new phone has to be asked again. The length of a rest (`rest_seconds`) is in it.
 
+### 4.6 Ways in from outside the app
+
+`MainActivity` never reads what another app puts into an intent. Two small activities write to `Doors` in the same process, and the app asks for it when it is ready (`features/log/doors.dart`):
+
+- `WayActivity` belongs to the shortcuts on the app icon: photo, speaking and scanning, with names in the language of the app. Other apps cannot start it.
+- `ShareActivity` takes one shared picture, up to 40 MB, and leaves a copy in the temporary folder. The copy is deleted once the photo is read. Sharing on iOS needs an extension and does not exist yet.
+
+Before the onboarding is finished, both wait for its end.
+
 ## 5. AI pipeline design
 
 ### 5.1 Two kinds of model, used together
@@ -368,6 +377,15 @@ sequenceDiagram
 ```
 
 ### 5.3 Stages
+
+**Before the photo: the live camera (from version 0.16.0)**
+
+- The page opens the camera at once (`features/log/meal_camera.dart`, package `camera`). The pictures of the live camera stay in memory on the phone. Only the photo of the shutter goes on.
+- `HintJudge` (`features/log/camera_hint.dart`) gives at most one hint. Brightness comes from one live picture about every 3 seconds, because each one sets the camera up again. The angle comes from the motion sensor (`sensors_plus`), which gives three quick readings every 600 ms and rests in between: below 20 degrees of tilt the phone looks straight down and hides the height of the food, above 78 degrees it is almost level with the table. Two looks in a row have to agree. These are starting values, not measured on meals. Studies often photograph food at about 45 degrees, but we found none that compares that angle with a photo from above, so the hint is only advice.
+- There is no hint for a plate that is cut off. A small model for it was wrong too often, see [model-checks.md](model-checks.md).
+- The same sensor turns the photo upright, also when the phone was held upside down.
+- After the shutter a ring closes for 3 seconds, and then the photo goes to the provider. Quick notes such as "Home-made" go along as English text. The photo can be taken back until the ring is closed. There is no ring with a screen reader or without a provider.
+- A photo that another app shares comes in through `ShareActivity`, one at a time. It gets the same ring.
 
 **Stage 0: prepare the photo (on the phone, always)**
 
@@ -431,6 +449,8 @@ This is where Sarvam's own models are the strongest fit, because the input is In
 2. **Items:** Sarvam 105B turns "2 idli, sambar and filter coffee with sugar" into the item list. A rule-based parser handles simple entries offline.
 3. **Decide:** Sarvam Prism picks between database candidates and portion sizes. It is text only.
 4. **Reply:** Sarvam 105B writes the summary, and Bulbul can read it aloud.
+
+The microphone starts when the page opens and stops about two seconds after the last word. `QuietJudge` (`features/log/quiet.dart`) compares the loudness of each moment with the quietest and the loudest ones of the same recording. When it cannot tell the voice from the noise, it waits for the button. When nobody speaks for about 8 seconds, the recording is deleted and nothing is sent. The setting `types_meals` remembers whether the keyboard or the microphone was used last.
 
 Sarvam 105B and Prism cover 10 Indian languages plus English, fewer than Saaras. For other languages, translate first with Sarvam-Translate or show the summary in English.
 

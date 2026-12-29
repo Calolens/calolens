@@ -184,7 +184,7 @@
   "usualMeasure": "Usual measure",
   "speakTitle": "Say or type",
   "speakHint": "2 idli, sambar and filter coffee with sugar",
-  "listening": "Listening. Tap to stop.",
+  "listeningStops": "Listening. It stops when you are quiet.",
   "transcribing": "{provider} is turning your speech into text",
   "@transcribing": {
     "placeholders": {
@@ -219,7 +219,6 @@
   },
   "openAiSettings": "Open AI settings",
   "photoTitle": "Meal photo",
-  "photoTips": "From slightly above, in good light.",
   "camera": "Camera",
   "gallery": "Gallery",
   "noteOptional": "Note (optional)",
@@ -3287,8 +3286,17 @@
       }
     }
   },
-  "timeEarlier": "Earlier",
-  "timeLater": "Later",
+  "timeHour": "Hour",
+  "timeMinutes": "Minutes",
+  "timeHalf": "Before or after noon",
+  "remindFollows": "{name} follows your usual time",
+  "@remindFollows": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "startNew": "Is counting calories new to you?",
   "startNewYes": "Yes, explain it to me",
   "startNewYesNote": "5 short pages",
@@ -3338,5 +3346,20 @@
   "startCheckNote": "The calories come from a food table. In the app you tap a food to change it or its amount.",
   "startLogged": "That is all.",
   "startLoggedNote": "The same after every meal, snack and drink. A guess is better than nothing.",
-  "startOtherWay": "Try another way"
+  "startOtherWay": "Try another way",
+  "takePhoto": "Take the photo",
+  "liveCamera": "Live picture of the camera",
+  "lamp": "Light",
+  "hintLight": "More light",
+  "hintTilt": "Tilt the phone a little, so the height shows",
+  "hintAbove": "A little more from above",
+  "noteAsk": "Anything to add?",
+  "noteHomeMade": "Home-made",
+  "noteRestaurant": "Restaurant",
+  "noteLittleOil": "Little oil",
+  "noteNoSugar": "No sugar",
+  "noteWrite": "Write",
+  "phoneCamera": "Use the phone’s camera app",
+  "typeInstead": "Type instead",
+  "sameAsYesterday": "Same as yesterday"
 }

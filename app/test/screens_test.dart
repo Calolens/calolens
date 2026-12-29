@@ -256,6 +256,7 @@ void main() {
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
+          ...FakeMealCamera().overrides.cast(),
           appDataProvider.overrideWithValue(
             AppData(
               db: db,
@@ -1408,8 +1409,8 @@ void main() {
     const waits = 'Sarvam AI waits until you agree once more';
     for (final page in ['/photo', '/speak', '/engine']) {
       await open(t, page);
-      await see(t, find.text(waits));
-      expect(find.text(waits), findsOneWidget);
+      if (page == '/engine') await see(t, find.text(waits));
+      expect(find.text(waits).hitTestable(), findsOneWidget);
       if (page != '/engine') await t.binding.handlePopRoute();
       await settle(t);
     }
@@ -2831,8 +2832,10 @@ void main() {
   });
 
   testWidgets('copy all meals of the day before, with one undo', (t) async {
-    await start(t);
-    final diary = DiaryRepository(db), now = DateTime.now();
+    final now = DateTime.now();
+    // At lunchtime "Same as yesterday" would offer all of them.
+    await start(t, clock: () => DateTime(now.year, now.month, now.day, 8));
+    final diary = DiaryRepository(db);
     await addLunch(t, 1, 500);
     final lunch = await finish(t, diary.day(addDays(now, -1)));
     await finish(t, diary.copyTo(addDays(now, -1), [...lunch, ...lunch]));

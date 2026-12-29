@@ -18,11 +18,13 @@ import '../../core/state.dart';
 import '../../core/text.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/pill_label.dart';
 import '../../widgets/signed_line.dart';
 import '../../widgets/surfaces.dart';
 import '../../widgets/two_pills.dart';
 import 'ai_failure.dart';
 import 'analyser.dart';
+import 'quiet.dart';
 import '../../widgets/grow.dart';
 
 /// The longest recording Sarvam accepts in one request.
@@ -41,7 +43,7 @@ class SpeakScreen extends ConsumerStatefulWidget {
 enum _Step { idle, starting, recording, transcribing, analysing }
 
 /// Why there is no recording.
-enum _MicTrouble { denied, failed, lost, left }
+enum _MicTrouble { denied, failed, lost, left, nobody }
 
 /// The words as they were left, for undo.
 typedef _Left = ({String text, String typed, bool spoken, Set<String> sentTo});
@@ -93,6 +95,10 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   final _field = FocusNode();
   bool _opened = false, _restored = false;
 
+  /// The page listens by itself once, when it opens.
+  bool _offered = false;
+  final _quiet = QuietJudge();
+
   @override
   void initState() {
     super.initState();
@@ -109,6 +115,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
       _typed = left.typed;
       _spoken = left.spoken;
       _sentTo = left.sentTo;
+      _offered = true;
     }
   }
 
@@ -192,8 +199,31 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     showTop(context);
   }
 
+  /// Remembers whether the keyboard or the microphone comes first next time.
+  void _remember({required bool types}) {
+    if (ref.read(settingsProvider).typesMeals == types) return;
+    ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(typesMeals: types))
+        .ignore();
+  }
+
+  /// Listens as soon as the page is there. Never with a screen reader, whose
+  /// own voice it would hear.
+  void _offer(ActiveAi ear) {
+    if (_offered) return;
+    _offered = true;
+    if (MediaQuery.accessibleNavigationOf(context)) return;
+    if (ref.read(settingsProvider).typesMeals) return _openKeyboard();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !(ModalRoute.isCurrentOf(context) ?? true)) return;
+      if (_text.text.isEmpty) unawaited(_start(ear));
+    });
+  }
+
   Future<void> _start(ActiveAi ai) async {
     if (_step != _Step.idle) return;
+    _quiet.reset();
     _field.unfocus();
     _clock.reset();
     _heard.fillRange(0, _Ring.parts, 0);
@@ -205,7 +235,11 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     showTop(context);
     final recorder = _mic ??= AudioRecorder();
     try {
-      if (!await recorder.hasPermission()) return _endMic(_MicTrouble.denied);
+      if (!await recorder.hasPermission()) {
+        // Not the same card again each time the page opens.
+        if (mounted) _remember(types: true);
+        return _endMic(_MicTrouble.denied);
+      }
       final dir = await getTemporaryDirectory();
       if (!mounted) return;
       if (_away) return _endMic(_MicTrouble.left);
@@ -227,13 +261,22 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     }
     Feel.listen();
     _levels = recorder
-        .onAmplitudeChanged(const Duration(milliseconds: 90))
+        .onAmplitudeChanged(QuietJudge.every)
         // Speech is roughly between -45 dB and -5 dB.
         .listen((a) {
           final v = ((a.current + 45) / 40).clamp(0.0, 1.0);
           final at = (_passed * _Ring.parts).floor().clamp(0, _Ring.parts - 1);
           _heard[at] = math.max(_heard[at], v);
           _level.value = v;
+          if (_step != _Step.recording) return;
+          switch (_quiet.hear(a.current)) {
+            case Listening.goOn:
+              break;
+            case Listening.done:
+              unawaited(_stop(ai));
+            case Listening.nobody:
+              _nobodySpoke();
+          }
         });
     _clock.start();
     _tick = Timer.periodic(const Duration(milliseconds: 250), (_) {
@@ -253,12 +296,24 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     _clock.stop();
   }
 
-  /// Throws the recording away and stays here.
-  void _discard() {
+  /// Throws the recording away, for the keyboard.
+  void _type() {
     _silence();
     Feel.heard();
+    _remember(types: true);
     setState(() => _step = _Step.idle);
     _mic?.cancel().ignore();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _field.requestFocus();
+    });
+  }
+
+  /// Nothing to send.
+  void _nobodySpoke() {
+    _silence();
+    Feel.heard();
+    _mic?.cancel().ignore();
+    _endMic(_MicTrouble.nobody);
   }
 
   Future<void> _stop(ActiveAi ai) async {
@@ -298,6 +353,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         r.value,
       ].join(', ');
       _spoken = true;
+      _remember(types: false);
       await _analyse(await ref.read(jobAiProvider(AiJob.text).future));
     } on AiException catch (e) {
       _failedBy = ai.name;
@@ -322,6 +378,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   Future<void> _analyse(ActiveAi? ai) async {
     final text = _text.text.trim();
     if (text.isEmpty) return;
+    if (!_spoken && _typed.trim().isNotEmpty) _remember(types: true);
     _field.unfocus();
     setState(() {
       _step = _Step.analysing;
@@ -411,6 +468,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
             problem != null ||
             MediaQuery.viewInsetsOf(context).bottom > 0);
     if (!canSpeak) _openKeyboard();
+    if (ear != null) _offer(ear);
     final add = _typed.trim().isNotEmpty;
 
     return PopScope(
@@ -433,8 +491,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                   child: Text(l.done),
                 ),
                 OutlinedButton(
-                  onPressed: recording ? _discard : null,
-                  child: Text(l.cancel),
+                  onPressed: recording ? _type : null,
+                  child: PillLabel(AppIcons.keyboard, l.typeInstead),
                 ),
               )
             // The card holds the ways on.
@@ -599,12 +657,14 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         _MicTrouble.failed => l.micFailedTitle,
         _MicTrouble.lost => l.failedOther,
         _MicTrouble.left => l.micLeftTitle,
+        _MicTrouble.nobody => l.failedSpeech,
       },
       text: l.again(_tries, switch (trouble) {
         _MicTrouble.denied => l.micDenied,
         _MicTrouble.failed => l.micFailed,
         _MicTrouble.lost => l.recordingLost,
         _MicTrouble.left => l.micLeft,
+        _MicTrouble.nobody => l.errorNoSpeech,
       }),
       steps: [
         if (!empty) find,
@@ -612,7 +672,9 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
           phoneSettingsStep(context, () => setState(_clearProblems)),
         (
           icon: AppIcons.mic,
-          label: trouble == _MicTrouble.left ? l.speakAgain : l.tryAgain,
+          label: trouble == _MicTrouble.left || trouble == _MicTrouble.nobody
+              ? l.speakAgain
+              : l.tryAgain,
           onTap: talk,
         ),
       ],
@@ -655,7 +717,7 @@ class _Talk extends StatelessWidget {
     final (title, note) = switch (step) {
       _Step.idle => (this.title, l.speakReadyNote),
       _Step.starting => (l.micStarting, l.micStartingNote),
-      _Step.recording => (l.secondsLeft(left), l.listening),
+      _Step.recording => (l.secondsLeft(left), l.listeningStops),
       _Step.transcribing => (l.writingDown, l.transcribing(provider)),
       _Step.analysing => (l.matching, finding),
     };

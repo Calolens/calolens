@@ -335,7 +335,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get speakHint => '2 ਇਡਲੀਆਂ, ਸਾਂਬਰ ਤੇ ਖੰਡ ਵਾਲੀ ਫ਼ਿਲਟਰ ਕੌਫ਼ੀ';
 
   @override
-  String get listening => 'ਸੁਣ ਰਹੇ ਹਾਂ। ਰੋਕਣ ਲਈ ਟੈਪ ਕਰੋ।';
+  String get listeningStops =>
+      'ਐਪ ਸੁਣ ਰਹੀ ਹੈ। ਤੁਹਾਡੇ ਚੁੱਪ ਹੋਣ ’ਤੇ ਆਪੇ ਰੁਕ ਜਾਵੇਗੀ।';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +385,6 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get photoTitle => 'ਖਾਣੇ ਦੀ ਫ਼ੋਟੋ';
-
-  @override
-  String get photoTips => 'ਥੋੜ੍ਹਾ ਉੱਪਰੋਂ, ਚੰਗੀ ਰੋਸ਼ਨੀ ਵਿੱਚ।';
 
   @override
   String get camera => 'ਕੈਮਰਾ';
@@ -4869,10 +4867,18 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ਪਹਿਲਾਂ';
+  String get timeHour => 'ਘੰਟਾ';
 
   @override
-  String get timeLater => 'ਬਾਅਦ ਵਿੱਚ';
+  String get timeMinutes => 'ਮਿੰਟ';
+
+  @override
+  String get timeHalf => 'ਦੁਪਹਿਰ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂ ਬਾਅਦ';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: ਰਿਮਾਈਂਡਰ ਹੁਣ ਤੁਹਾਡੇ ਆਮ ਸਮੇਂ ਮੁਤਾਬਕ';
+  }
 
   @override
   String get startNew => 'ਕੀ ਕੈਲੋਰੀਆਂ ਗਿਣਨਾ ਤੁਹਾਡੇ ਲਈ ਨਵਾਂ ਹੈ?';
@@ -5010,4 +5016,49 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get startOtherWay => 'ਹੋਰ ਤਰੀਕਾ ਅਜ਼ਮਾਓ';
+
+  @override
+  String get takePhoto => 'ਫ਼ੋਟੋ ਖਿੱਚੋ';
+
+  @override
+  String get liveCamera => 'ਕੈਮਰੇ ਦੀ ਲਾਈਵ ਤਸਵੀਰ';
+
+  @override
+  String get lamp => 'ਲਾਈਟ';
+
+  @override
+  String get hintLight => 'ਹੋਰ ਰੋਸ਼ਨੀ ਚਾਹੀਦੀ ਹੈ';
+
+  @override
+  String get hintTilt => 'ਫ਼ੋਨ ਥੋੜ੍ਹਾ ਟੇਢਾ ਕਰੋ, ਤਾਂ ਜੋ ਖਾਣੇ ਦੀ ਉਚਾਈ ਦਿਸੇ';
+
+  @override
+  String get hintAbove => 'ਥੋੜ੍ਹਾ ਹੋਰ ਉੱਪਰੋਂ';
+
+  @override
+  String get noteAsk => 'ਕੁਝ ਹੋਰ ਦੱਸਣਾ ਹੈ?';
+
+  @override
+  String get noteHomeMade => 'ਘਰ ਦਾ ਬਣਿਆ';
+
+  @override
+  String get noteRestaurant => 'ਰੈਸਟੋਰੈਂਟ';
+
+  @override
+  String get noteLittleOil => 'ਘੱਟ ਤੇਲ';
+
+  @override
+  String get noteNoSugar => 'ਬਿਨਾਂ ਖੰਡ';
+
+  @override
+  String get noteWrite => 'ਲਿਖੋ';
+
+  @override
+  String get phoneCamera => 'ਫ਼ੋਨ ਦੀ ਕੈਮਰਾ ਐਪ ਵਰਤੋ';
+
+  @override
+  String get typeInstead => 'ਬੋਲਣ ਦੀ ਥਾਂ ਲਿਖੋ';
+
+  @override
+  String get sameAsYesterday => 'ਉਹੀ ਜੋ ਕੱਲ੍ਹ ਖਾਧਾ ਸੀ';
 }

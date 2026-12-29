@@ -135,6 +135,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final hide = ref.watch(settingsProvider.select((s) => s.hideNumbers));
     final photos = s.meals.any((m) => m.row.photoPath != null);
     final goal = s.goal, total = sumNutrients(s.meals.map((m) => m.total));
+    // "Same as yesterday" below already offers all there is to copy.
+    final same = s.day == ref.watch(todayProvider)
+        ? ref.watch(sameAgainProvider(MealSlot.at(ref.watch(clockProvider)())))
+        : const <Meal>[];
+    final copies = s.before.length > same.length;
     return [
       MergeSemantics(
         child: Column(
@@ -157,7 +162,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
       const SizedBox(height: Gap.x26),
       Fold(
-        child: s.meals.isEmpty && s.before.isNotEmpty
+        child: s.meals.isEmpty && copies
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Gap.x26),
                 child: SizedBox(
@@ -207,6 +212,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 if (m.slot == slot) m,
             ],
             photos: photos,
+            today: l.day(s.day) == l.today,
             key: ValueKey((s.day, slot)),
           ),
         ),
@@ -314,7 +320,13 @@ class _Progress extends StatelessWidget {
 
 /// One meal of the day. Empty, a tap adds to it. With food, a tap opens it.
 class _SlotRow extends ConsumerStatefulWidget {
-  const _SlotRow(this.slot, this.meals, {required this.photos, super.key});
+  const _SlotRow(
+    this.slot,
+    this.meals, {
+    required this.photos,
+    required this.today,
+    super.key,
+  });
 
   final MealSlot slot;
   final List<Meal> meals;
@@ -322,6 +334,9 @@ class _SlotRow extends ConsumerStatefulWidget {
   /// A meal of this day has a photo. All rows then leave the room for one, so
   /// that the names stay in line.
   final bool photos;
+
+  /// Whether this is the day of now.
+  final bool today;
 
   @override
   ConsumerState<_SlotRow> createState() => _SlotRowState();
@@ -338,6 +353,49 @@ class _SlotRowState extends ConsumerState<_SlotRow>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final slot = widget.slot;
+    // Only the meal of this time of day, or the page would offer everything
+    // twice.
+    final offers =
+        widget.today && slot == MealSlot.at(ref.watch(clockProvider)());
+    final same = offers ? ref.watch(sameAgainProvider(slot)) : const <Meal>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _row(context),
+        Fold(
+          child: same.isEmpty
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(top: Gap.x7),
+                  child: SameAgain(
+                    same,
+                    leading: SizedBox(
+                      width: widget.photos ? MealThumb.size : null,
+                      child: const Icon(AppIcons.copy),
+                    ),
+                    onTap: () => _logSame(same),
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+
+  bool _logging = false;
+
+  /// Once, also after two quick taps.
+  Future<void> _logSame(List<Meal> same) async {
+    if (_logging) return;
+    _logging = true;
+    try {
+      await logSame(context, ref, same);
+    } finally {
+      _logging = false;
+    }
+  }
+
+  Widget _row(BuildContext context) {
     final l = context.l, slot = widget.slot, meals = widget.meals;
     final sign = SizedBox(
       width: widget.photos ? MealThumb.size : null,

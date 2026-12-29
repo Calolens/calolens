@@ -335,7 +335,8 @@ class AppLocalizationsKs extends AppLocalizations {
   String get speakHint => '2 اِڈلی، سامبَر تہٕ کھَنٛڈِ سان فِلٹَر کافی';
 
   @override
-  String get listening => 'ایپ چھےٚ بوزان۔ بَنٛد کَرنہٕ خٲطرٕ دَبٲوِو۔';
+  String get listeningStops =>
+      'ایپ چھےٚ بوزان۔ ییٚلہِ تُہۍ ژھۄپہٕ کٔرِو، یہِ رُکہِ پانے۔';
 
   @override
   String transcribing(String provider) {
@@ -385,9 +386,6 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get photoTitle => 'کھیٚنُک فوٹو';
-
-  @override
-  String get photoTips => 'رَژھاہ تھَزرٕ پؠٹھہٕ، جان گاشَس منٛز۔';
 
   @override
   String get camera => 'کیمرٕ';
@@ -4893,10 +4891,18 @@ class AppLocalizationsKs extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'برٛونٛہہ';
+  String get timeHour => 'گھَنٹہٕ';
 
   @override
-  String get timeLater => 'پَتہٕ';
+  String get timeMinutes => 'مِنَٹ';
+
+  @override
+  String get timeHalf => 'دۄپہرٕ برٛونٛہہ یا پَتہٕ';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: یاد دِہٲنی وۄنۍ تُہٕنٛدِس عام وَقتَس مُطٲبِق';
+  }
 
   @override
   String get startNew => 'تُہۍ چھِوا گۄڈنِچہِ لَٹہِ کیلوری گَنزران؟';
@@ -5037,4 +5043,50 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get startOtherWay => 'بیٛاکھ طَریٖقہٕ وَرتٲوِو';
+
+  @override
+  String get takePhoto => 'فوٹو تُلِو';
+
+  @override
+  String get liveCamera => 'کیمرٕچ لایِو تَصویٖر';
+
+  @override
+  String get lamp => 'لایٹ';
+
+  @override
+  String get hintLight => 'زیادٕ گاش گَژھِ آسُن';
+
+  @override
+  String get hintTilt =>
+      'فون کٔرِو رَژھاہ ہوٚل، یُتھ کھیٚنُک تھَزَر بوزنہٕ یِیہِ';
+
+  @override
+  String get hintAbove => 'رَژھاہ زیادٕ تھَزرٕ پؠٹھہٕ';
+
+  @override
+  String get noteAsk => 'بیٚیہِ کیٚنٛہہ وَنُن چھا؟';
+
+  @override
+  String get noteHomeMade => 'گَرِ رۆنمُت';
+
+  @override
+  String get noteRestaurant => 'ریستوران';
+
+  @override
+  String get noteLittleOil => 'کَم تیٖل';
+
+  @override
+  String get noteNoSugar => 'کھَنٛڈِ وَرٲے';
+
+  @override
+  String get noteWrite => 'لیکھِو';
+
+  @override
+  String get phoneCamera => 'فونٕچ کیمرٕ ایپ وَرتٲوِو';
+
+  @override
+  String get typeInstead => 'اَمہِ بَدلہٕ لیکھِو';
+
+  @override
+  String get sameAsYesterday => 'سُے یُس راتھ کھیۆوٕ';
 }

@@ -248,9 +248,25 @@ Cotton Pink card with a warning sign level with the first line, one sentence tha
 
 ### Camera and Voice
 
-**Role:** The two ways that watch or listen
+**Role:** The two ways that watch or listen. `PhotoScreen`, `SpeakScreen`
 
-A photo and a packet are framed by four thin carbon corners on a white card with 17.5px corners. Over live video the carbon lines have a white outer edge, so that they show on a dark package too. Before there is a photo, a line drawing of a plate stands inside. Voice is a round button with a carbon ring that closes as the 30 seconds run out, with the seconds written beside it.
+Both start by themselves, because the person has just asked for them. Nothing else in the app does: a camera or a microphone never opens on a page where somebody did not choose it, with a screen reader on, after a problem, or after undo.
+
+**The meal camera.** `CameraCard`
+
+- **Live at once.** The video fills a card with 17.5px corners, framed by four white corners with a carbon line. A line drawing of a plate with the words "Fit the whole plate in" covers it while the camera starts, for about a second. Then the plate shrinks into the hint pill. The shutter works from the first live picture, also during that movement
+- **The hint pill.** One hint at a time at the bottom of the video, in a 35px pill. White with the small plate while nothing is wrong, Sticker Yellow with an icon when something is: "More light", "Tilt the phone a little, so the height shows", "A little more from above". A hint comes only after two looks agree, light before angle. It is advice: it never blocks the shutter, makes no sound and no touch
+- **The shutter.** A green circle in a white one with a carbon line, 70px in all, between two white circles for the gallery and the light. It is the one main action of the page, so it may be green
+- **The ring.** After the shutter the photo stands still, and a ring closes in the main button for 3 seconds with the seconds inside. Then the photo goes to the provider, whose name stands below. A tap on the button sends it at once. The white cross on the photo takes it back before anything is sent. With large text it takes 6 seconds, and scrolling the page stops it: who looks further down is not done yet. The ring keeps its time also with less motion, because it is a wait and no decoration. `ClosingRing`
+- **Note pills.** "Anything to add?" with Choice Chips: Home-made, Restaurant, Little oil, No sugar, Write. A tap starts the ring again, so that nobody is rushed. "Write" stops it and opens the keyboard. On a phone held sideways they stand beside the photo, so that they are in sight while the ring closes
+- **No ring** with a screen reader, without a provider, or while the app is not in front. The button waits then
+- **When it cannot open**, the Problem Card offers the phone's own camera app and the gallery
+
+**Voice.** `QuietJudge`
+
+- A large Sticker Yellow card with the microphone in a ring of marks. A mark grows as loud as the voice was, and the dots that are left are the time that is left
+- **It listens on opening and stops by itself**, about two seconds after the last word, measured against the noise of the room. "Listening. It stops when you are quiet." says so. In a room that is as loud as the voice it waits for "Done". When nobody speaks for about 8 seconds, it stops and sends nothing
+- **"Type instead"** throws the recording away and opens the keyboard. The page remembers which of the two was used last and starts with that one
 
 ### Scan
 
@@ -382,6 +398,8 @@ Confetti chips in the three sticker colours fall once, in under a second, and co
 
 Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The chosen one is Pure White with a 1px carbon border and the tag "In use". A logo on a 42px circle stands in front where a provider is meant (`VendorLogo`), and the chosen one carries a small check. A tap chooses at once and the message offers undo.
 
+**A choice keeps its place.** The cards never change their order while the page is open, and what is above them may change its height only when the page moves along, so that the card stays under the finger (`HoldBelow`). In a row of cards that is swiped, the choice counts when the row has come to rest.
+
 ### Language
 
 **Role:** The choice between English and the 22 languages of the Eighth Schedule of the Constitution of India. `LanguageScreen`
@@ -393,7 +411,7 @@ Bone row, 17.5px radius, 18px padding, title at 18px and a note at 14px. The cho
 
 **Right to left.** In Urdu and Kashmiri the whole page is mirrored: rows, arrows, the way back, charts, the week, the pictures and a note that leaves the pile. Time runs from right to left. The mark of the app, photos, numbers and logos are never mirrored. In code: `start` and `end` in place of left and right, and `Turned` around a drawing that has a direction.
 
-**Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end.
+**Room.** Words in other languages can be half as long again. A label may take a second line before it shrinks, and never loses its end. Two buttons side by side share the width equally, unless a word needs more than its half: no word is broken in the middle. `TwoPills`
 
 ### Units
 
@@ -412,12 +430,18 @@ In code: a page never writes a unit itself. It asks `context.units` and the func
 **Role:** Reminders that people choose, and nothing else. `NotificationsScreen`, a row with a bell in Settings, and the switch "Remind me of meals" on the "My app" page of the onboarding
 
 - **Off until chosen.** Each kind has its own Switch Row: meals, workout days, end of a rest, weight, check-in, backup. The phone asks for its permission with the first switch, never before
-- **Times** unfold below a switch as white rows. A tap opens a sheet with earlier, the time and later, in steps of five minutes. The times of the meals follow the diary until someone sets their own. Each meal has a switch too
+- **Times** unfold below a switch as white rows. A tap opens a sheet with Time Wheels. The times of the meals follow the diary until someone sets their own. Each meal has a switch too
 - **Few.** At most one for each main meal, and none for a meal that is logged already or never logged. After a week without a meal, those for meals and workouts stop. Never a series, a streak or a second message about the same thing
 - **What it says.** The title is the thing itself, such as "Lunch", the line below says what to do. Never a food, an amount or a weight, because others can see a locked phone. No blame, and nothing about eating too much
 - **A tap opens the place to do it:** the Log sheet for that meal and day, the workout, Trends or Backup. The one for a meal has two buttons, Say or type and Photo
 - **When the phone says no,** the switch stays off, and a Problem Card says so with a button to the phone's settings. "Send a test" shows whether it works. A closed row explains what to do when a phone holds reminders back
 - **The sign** in the status bar is the lens with its four dots, in one colour
+
+### Time Wheels
+
+**Role:** Setting a time of day. `TimeWheels`
+
+Two wheels, hours and minutes in steps of five, and a third for AM and PM when the phone uses 12 hours. The chosen line stands in the middle on a Plaster bar with 35px corners, and the ones around it are faded. The hour stands before the minutes in every language. A finger spins a wheel, and a tap on a number brings it to the middle. The time counts as soon as the wheel rests. There is no Save button: closing the sheet is enough, and the message offers undo. Each step gives the `spin` touch. A screen reader raises and lowers each wheel.
 
 ### Backup
 
@@ -533,7 +557,7 @@ Carbon pill-cornered bar with white text, above the navigation bar. It always of
 
 ### Do
 
-- Use `#05c92f` exclusively for the one pill that logs or saves a meal, or starts the app. It is the only chromatic action colour in the system
+- Use `#05c92f` exclusively for the one pill that logs or saves a meal, or starts the app, and for the shutter of the meal camera. It is the only chromatic action colour in the system
 - Set the display number or headline as large as the page allows, up to 153px, with a line height of 0.77 to 0.80, to achieve the architectural cutout effect
 - Use a 17.5px radius for cards and a 35px radius for buttons and inputs. This two-tier rounding is the system's structural signature
 - Communicate elevation through surface colour shifts (`#f9faf9`, `#ffffff`, `#ecefec`) and 1px borders, never through drop shadows
@@ -599,6 +623,7 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | `stop` | Something failed, or a field needs attention | A click and a low knock |
 | `cheer` | The confetti falls | A patter of six light notes, one time |
 | `land`, `open` | The opening: a dot lands; the lens opens | Three soft notes, each higher; a faint slide up |
+| `spin` | One line of a time wheel passes the middle | A faint tick, always the same |
 | `notch` | One line of a ruler passes the needle | A faint tick, deep at the low end of the scale and high at the top |
 | `plop` | A dot of the onboarding lands, or is caught | One soft note, as deep as the fall was high |
 | `pile` | One more food on the first plate | A click that gets stronger with each food |
@@ -606,7 +631,7 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 | `arrive` | The goal appears at the end of the questions | A rise of three notes, then a full click |
 
 - Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read
-- One pattern at a time, and never one that repeats while the app waits. A ruler plays at most one note every 40ms, so that a fast pull does not buzz
+- One pattern at a time, and never one that repeats while the app waits. A ruler and a wheel play at most one note every 40ms, so that a fast pull does not buzz
 - The feedback only repeats what the page shows or says. Nothing is told by touch alone
 - The phone's setting for touch feedback decides whether there is any. A phone whose motor does not know the notes uses its own feedback for the same kind of action, and leaves out the opening and the confetti
 
@@ -619,7 +644,7 @@ A page has one message. It opens with the eyebrow, the display number or headlin
 The look is loud, the behaviour is calm.
 
 - **Today is today.** After midnight, or when the app comes back in the morning, every page moves to the new day by itself. An older day that was opened stays open
-- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Holding Log makes both one movement. Never ask for something the app can work out, such as the meal of the day
+- **Few taps.** Logging a food eaten before takes two taps from any tab. Speaking, photo, search and scanning are two taps away. Holding Log makes both one movement. Holding the app icon on the home screen shows photo, speaking and scanning too. While the meal of this time of day is empty, one row offers "Same as yesterday" with its foods: one tap logs them, with undo. The button that copies the whole day before shows only when it would bring more. Never ask for something the app can work out, such as the meal of the day
 - **Glance first.** Every screen answers its question within a second: a number, a filled shape, a short sentence. Details come after a tap
 - **Undo, not "Are you sure?".** Adding and deleting happen at once and can be undone. A question appears only before something that cannot be undone
 - **One thing at a time.** One main action per screen, one display headline, one sheet

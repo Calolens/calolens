@@ -335,7 +335,8 @@ class AppLocalizationsMai extends AppLocalizations {
   String get speakHint => '2 इडली, सांभर आ चीनी वला फिल्टर कॉफी';
 
   @override
-  String get listening => 'सुनि रहल अछि। रोकबा लेल टैप करू।';
+  String get listeningStops =>
+      'सुनल जा रहल अछि। अहाँ चुप होएब तँ ई अपने रुकि जाएत।';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +385,6 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get photoTitle => 'भोजनक फोटो';
-
-  @override
-  String get photoTips => 'कनेक ऊपर सँ, नीक इजोत मे।';
 
   @override
   String get camera => 'कैमरा';
@@ -4842,10 +4840,18 @@ class AppLocalizationsMai extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'कनेक पहिने';
+  String get timeHour => 'घंटा';
 
   @override
-  String get timeLater => 'कनेक बाद मे';
+  String get timeMinutes => 'मिनट';
+
+  @override
+  String get timeHalf => 'दुपहर सँ पहिने वा बाद';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: रिमाइंडर आब अहाँक रोजक समय पर आओत';
+  }
 
   @override
   String get startNew => 'की कैलोरी गनब अहाँ लेल नव अछि?';
@@ -4982,4 +4988,49 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get startOtherWay => 'दोसर तरीका आजमाउ';
+
+  @override
+  String get takePhoto => 'फोटो लिअ';
+
+  @override
+  String get liveCamera => 'कैमरा मे एखन जे देखाइत अछि';
+
+  @override
+  String get lamp => 'लाइट';
+
+  @override
+  String get hintLight => 'बेसी इजोत चाही';
+
+  @override
+  String get hintTilt => 'फोन कनेक तिरछा करू, जाहि सँ ऊँचाइ देखाय';
+
+  @override
+  String get hintAbove => 'कनेक आओर ऊपर सँ';
+
+  @override
+  String get noteAsk => 'किछु आओर जोड़बाक अछि?';
+
+  @override
+  String get noteHomeMade => 'घरक बनल';
+
+  @override
+  String get noteRestaurant => 'होटलक';
+
+  @override
+  String get noteLittleOil => 'कम तेल';
+
+  @override
+  String get noteNoSugar => 'बिना चीनी';
+
+  @override
+  String get noteWrite => 'लिखू';
+
+  @override
+  String get phoneCamera => 'फोनक कैमरा ऐप सँ फोटो लिअ';
+
+  @override
+  String get typeInstead => 'एकर बदला टाइप करू';
+
+  @override
+  String get sameAsYesterday => 'वैह जे काल्हि खेलहुँ';
 }

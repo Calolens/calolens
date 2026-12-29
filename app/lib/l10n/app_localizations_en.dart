@@ -335,7 +335,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speakHint => '2 idli, sambar and filter coffee with sugar';
 
   @override
-  String get listening => 'Listening. Tap to stop.';
+  String get listeningStops => 'Listening. It stops when you are quiet.';
 
   @override
   String transcribing(String provider) {
@@ -383,9 +383,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoTitle => 'Meal photo';
-
-  @override
-  String get photoTips => 'From slightly above, in good light.';
 
   @override
   String get camera => 'Camera';
@@ -4851,10 +4848,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'Earlier';
+  String get timeHour => 'Hour';
 
   @override
-  String get timeLater => 'Later';
+  String get timeMinutes => 'Minutes';
+
+  @override
+  String get timeHalf => 'Before or after noon';
+
+  @override
+  String remindFollows(String name) {
+    return '$name follows your usual time';
+  }
 
   @override
   String get startNew => 'Is counting calories new to you?';
@@ -4990,4 +4995,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startOtherWay => 'Try another way';
+
+  @override
+  String get takePhoto => 'Take the photo';
+
+  @override
+  String get liveCamera => 'Live picture of the camera';
+
+  @override
+  String get lamp => 'Light';
+
+  @override
+  String get hintLight => 'More light';
+
+  @override
+  String get hintTilt => 'Tilt the phone a little, so the height shows';
+
+  @override
+  String get hintAbove => 'A little more from above';
+
+  @override
+  String get noteAsk => 'Anything to add?';
+
+  @override
+  String get noteHomeMade => 'Home-made';
+
+  @override
+  String get noteRestaurant => 'Restaurant';
+
+  @override
+  String get noteLittleOil => 'Little oil';
+
+  @override
+  String get noteNoSugar => 'No sugar';
+
+  @override
+  String get noteWrite => 'Write';
+
+  @override
+  String get phoneCamera => 'Use the phone’s camera app';
+
+  @override
+  String get typeInstead => 'Type instead';
+
+  @override
+  String get sameAsYesterday => 'Same as yesterday';
 }

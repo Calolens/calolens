@@ -67,3 +67,20 @@ The first row is the fair one. The others were seen while the code was written, 
 Version 0.11.1 reads short lines with a half-width copy of the same reader, and gives a second look only to the lines of the table that need one. On 144 label photos, shrunk to the size of a camera picture and read once each, this took 34% less time on a computer (273 instead of 414 seconds in all, on one thread each). It read 598 of 841 values correctly instead of 596, and 62 instead of 65 were wrong without a mark. These counts are lower than those in the table, because the pictures were smaller and the values to compare with came from Open Food Facts unchecked. They only compare the two versions.
 
 With "Read with Sarvam AI", Gemma 4 (`gemma4`) copied 259 of the 262 values of the 45 labels correctly. It gives no sign for the three it misread, so its numbers go through the same checks and the same form.
+
+## Meal camera
+
+**Is the plate cut off?** The camera should have told people to move back when the plate does not fit. We tried EfficientDet-Lite0 (4.4 MB, Apache-2.0), which knows bowls and some foods but no plate, on 212 pictures sorted by eye. The hint would have come when the largest food touches an edge.
+
+| Pictures | Wanted | Result |
+|---|---|---|
+| 50 web photos with the whole dish | No hint | 10 wrong hints |
+| 50 photos of plates from above, from Nutrition5k | No hint | 4 wrong hints |
+| 62 web photos with a cut dish | Hint | 26 noticed |
+| The same 50 plates, cropped | Hint | 26 noticed |
+
+A wrong hint on 14 of 100 whole plates, and only half of the cut ones noticed: that would confuse more than it helps. So version 0.16.0 has no such model, and the camera only says "Fit the whole plate in".
+
+**Do the note buttons change anything?** We sent three photos to Sarvam (Prism) with each button and without one, on 2026-12-29. The foods found stayed the same every time. With "Little oil", five of the six dishes went from the usual amount of oil to "a little"; a naan stayed at the usual amount. "No sugar" raised milk tea without sugar from 51% to 85%, in a question without a photo. "Home-made" and "Restaurant" changed no answer. A small check, not a measurement of accuracy.
+
+**When does the microphone stop?** We mixed six spoken meals in five languages, made with Sarvam's voice Bulbul v3, with four kinds of made-up noise on a computer, loud and quiet, 24 mixes for each. In a quiet room and beside a fan the app stopped 1.5 to 1.8 seconds after the last word, with clattering dishes after 1.5 to 3.5 seconds, and never in the middle of a meal. While somebody else talked nearby, it stopped by itself in only 1 of 24, and the others waited for "Done". Real voices, kitchens and phones are not tested.

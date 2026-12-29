@@ -335,7 +335,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get speakHint => 'ꯏꯗꯂꯤ 2, ꯁꯥꯝꯕꯔ ꯑꯃꯁꯨꯡ ꯆꯤꯅꯤ ꯌꯥꯎꯕ ꯐꯤꯜꯇꯔ ꯀꯣꯐꯤ';
 
   @override
-  String get listening => 'ꯇꯥꯔꯤ꯫ ꯂꯦꯞꯅꯕ ꯅꯝꯕꯤꯌꯨ꯫';
+  String get listeningStops => 'ꯇꯥꯔꯤ꯫ ꯑꯗꯣꯝꯅ ꯇꯨꯃꯤꯟꯅ ꯂꯩꯔꯕꯗꯤ ꯃꯁꯥꯅ ꯂꯦꯞꯀꯅꯤ꯫';
 
   @override
   String transcribing(String provider) {
@@ -383,9 +383,6 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get photoTitle => 'ꯆꯥꯛꯀꯤ ꯐꯣꯇꯣ';
-
-  @override
-  String get photoTips => 'ꯃꯊꯛ ꯈꯔꯗꯒꯤ, ꯃꯉꯥꯜ ꯐꯕ ꯃꯐꯝꯗ ꯂꯧꯕꯤꯌꯨ꯫';
 
   @override
   String get camera => 'ꯀꯦꯃꯦꯔꯥ';
@@ -4849,10 +4846,18 @@ class AppLocalizationsMni extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'ꯍꯦꯟꯅ ꯉꯟꯅ';
+  String get timeHour => 'ꯄꯨꯡ';
 
   @override
-  String get timeLater => 'ꯍꯦꯟꯅ ꯊꯦꯡꯅ';
+  String get timeMinutes => 'ꯃꯤꯅꯤꯠ';
+
+  @override
+  String get timeHalf => 'ꯅꯨꯃꯤꯠꯀꯤ ꯇꯪꯈꯥꯢ';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: ꯔꯤꯃꯥꯏꯟꯗꯔ ꯍꯧꯖꯤꯛ ꯑꯗꯣꯝꯒꯤ ꯅꯣꯔꯃꯦꯜ ꯃꯇꯝꯗ ꯂꯥꯛꯀꯅꯤ';
+  }
 
   @override
   String get startNew => 'ꯀꯦꯂꯣꯔꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯕ ꯑꯗꯣꯝꯒꯤꯗꯃꯛ ꯑꯅꯧꯕꯔꯥ?';
@@ -4988,4 +4993,49 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get startOtherWay => 'ꯑꯇꯣꯞꯄ ꯃꯑꯣꯡ ꯍꯣꯠꯅꯕꯤꯌꯨ';
+
+  @override
+  String get takePhoto => 'ꯐꯣꯇꯣ ꯂꯧꯕꯤꯌꯨ';
+
+  @override
+  String get liveCamera => 'ꯀꯦꯃꯦꯔꯥꯅ ꯍꯧꯖꯤꯛ ꯎꯔꯤꯕ ꯑꯗꯨ';
+
+  @override
+  String get lamp => 'ꯂꯥꯏꯠ';
+
+  @override
+  String get hintLight => 'ꯃꯉꯥꯜ ꯍꯦꯟꯅ ꯃꯊꯧ ꯇꯥꯢ';
+
+  @override
+  String get hintTilt => 'ꯑꯋꯥꯡꯕ ꯎꯅꯕ ꯐꯣꯟ ꯈꯔ ꯅꯥꯛꯇꯒꯤ ꯄꯥꯢꯕꯤꯌꯨ';
+
+  @override
+  String get hintAbove => 'ꯃꯊꯛꯇꯒꯤ ꯈꯔ ꯍꯦꯟꯅ';
+
+  @override
+  String get noteAsk => 'ꯑꯇꯩ ꯀꯔꯤꯒꯨꯝꯕ ꯍꯥꯞꯆꯤꯟꯒꯗ꯭ꯔꯥ?';
+
+  @override
+  String get noteHomeMade => 'ꯌꯨꯝꯗ ꯊꯣꯡꯕ';
+
+  @override
+  String get noteRestaurant => 'ꯍꯣꯇꯦꯜꯒꯤ';
+
+  @override
+  String get noteLittleOil => 'ꯊꯥꯎ ꯈꯔꯗꯪ';
+
+  @override
+  String get noteNoSugar => 'ꯆꯤꯅꯤ ꯌꯥꯎꯗꯕ';
+
+  @override
+  String get noteWrite => 'ꯏꯕꯤꯌꯨ';
+
+  @override
+  String get phoneCamera => 'ꯐꯣꯟꯒꯤ ꯀꯦꯃꯦꯔꯥ ꯑꯦꯞ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ';
+
+  @override
+  String get typeInstead => 'ꯇꯥꯏꯞ ꯇꯧꯕꯤꯌꯨ';
+
+  @override
+  String get sameAsYesterday => 'ꯉꯔꯥꯡꯒꯤꯒ ꯃꯥꯟꯅꯕ';
 }

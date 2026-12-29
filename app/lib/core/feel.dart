@@ -152,6 +152,15 @@ abstract final class Feel {
     ], HapticFeedback.selectionClick);
   }
 
+  /// One number of a wheel passes the middle. A fast spin leaves some out.
+  static void spin() {
+    if (_sinceNotch.isRunning && _sinceNotch.elapsedMilliseconds < 40) return;
+    _sinceNotch
+      ..reset()
+      ..start();
+    _play([(Note.tick, 0.35, 0)], HapticFeedback.selectionClick);
+  }
+
   /// A dot of the onboarding lands after a fall of [height], from 0 to 1.
   static void plop(double height) {
     final v = height.clamp(0.0, 1.0);

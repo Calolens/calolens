@@ -58,23 +58,26 @@ Future<void> showLogActions(
       final d when d == l.yesterday => l.whatDidYouEatYesterday,
       _ => l.whatDidYouEatOn(l.dayInText(day)),
     },
-    builder: (sheet) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (tip) ...[
-          SignedLine(AppIcons.info, l.logHoldTip, small: true),
-          const SizedBox(height: Gap.x13),
+    builder: (sheet) => StatefulBuilder(
+      builder: (_, setState) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (tip) ...[
+            SignedLine(AppIcons.info, l.logHoldTip, small: true),
+            const SizedBox(height: Gap.x13),
+          ],
+          SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
+          const SizedBox(height: Gap.x18),
+          LogWays(onChoose: (w) => Navigator.pop(sheet, w)),
+          _AddAgain(
+            slot: day == ref.read(todayProvider) ? to : null,
+            tip: tip,
+            onPick: (r) => Navigator.pop(sheet, r),
+          ),
+          const SizedBox(height: Gap.x18),
+          WorkoutWay(onChoose: (path) => Navigator.pop(sheet, path)),
         ],
-        StatefulBuilder(
-          builder: (_, setState) =>
-              SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
-        ),
-        const SizedBox(height: Gap.x18),
-        LogWays(onChoose: (w) => Navigator.pop(sheet, w)),
-        _AddAgain(tip: tip, onPick: (r) => Navigator.pop(sheet, r)),
-        const SizedBox(height: Gap.x18),
-        WorkoutWay(onChoose: (path) => Navigator.pop(sheet, path)),
-      ],
+      ),
     ),
   );
   if (picked == null || !context.mounted) return;
@@ -84,6 +87,7 @@ Future<void> showLogActions(
     return;
   }
   if (picked is LogWay) return logWay(context, ref, to, picked);
+  if (picked is List<Meal>) return logSame(context, ref, picked);
   await logAgain(context, ref, to, picked as RecentFood);
 }
 
@@ -122,6 +126,58 @@ Future<void> logAgain(
   return _saveNow(context, ref, slot, [
     DraftItem.pick(r.food, r.portion, Origin.search, fat: r.fat),
   ]);
+}
+
+/// Yesterday's meal again, for the same meal of today. One tap logs it.
+class SameAgain extends ConsumerWidget {
+  const SameAgain(this.meals, {required this.onTap, super.key, this.leading});
+
+  final List<Meal> meals;
+  final VoidCallback onTap;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    return RowTile(
+      leading: leading,
+      icon: AppIcons.copy,
+      title: l.sameAsYesterday,
+      note: l.list([
+        for (final m in meals)
+          for (final e in m.entries) l.entry(e),
+      ]),
+      trailing: const PlusMark(Mark.plus),
+      onTap: onTap,
+    );
+  }
+}
+
+/// Logs yesterday's [meals] to today with the same amounts, with undo. A photo
+/// and a summary belong to the old meal and stay there.
+Future<void> logSame(
+  BuildContext context,
+  WidgetRef ref,
+  List<Meal> meals,
+) async {
+  final diary = ref.read(diaryProvider), db = ref.read(databaseProvider);
+  final l = context.l;
+  final now = ref.read(clockProvider)(), day = ref.read(todayProvider);
+  toLogDay(context, ref);
+  final ids = await db.transaction(() => diary.copyTo(day, meals, at: now));
+  Feel.success();
+  if (!context.mounted) return;
+  final entries = [for (final m in meals) ...m.entries];
+  showMessage(
+    context,
+    entries.length == 1
+        ? l.added(l.entry(entries.single))
+        : l.addedMany(entries.length),
+    action: MessageAction(
+      label: l.undo,
+      onPressed: () => ids.forEach(diary.delete),
+    ),
+  );
 }
 
 /// The height of the phone between its system bars. A sheet cannot tell,
@@ -269,16 +325,27 @@ class SlotPicker extends StatelessWidget {
 
 /// What was eaten lately, with the amount of last time. One tap logs it.
 class _AddAgain extends ConsumerWidget {
-  const _AddAgain({required this.onPick, required this.tip});
+  const _AddAgain({
+    required this.onPick,
+    required this.tip,
+    required this.slot,
+  });
+
+  /// The meal of today that is logged, null for another day.
+  final MealSlot? slot;
 
   /// A line above takes the room of a food.
   final bool tip;
 
-  final void Function(RecentFood) onPick;
+  /// Gets a [RecentFood], or the meals of yesterday.
+  final void Function(Object) onPick;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
+    final same = slot == null
+        ? const <Meal>[]
+        : ref.watch(sameAgainProvider(slot!));
     final recent = ref.watch(recentFoodsProvider).value ?? const [];
     // As many as fit without scrolling, with the workout below them.
     final rows = switch (_roomOf(context) -
@@ -291,13 +358,25 @@ class _AddAgain extends ConsumerWidget {
     };
     // The sheet grows when the foods arrive, in place of a jump.
     return Fold(
-      child: recent.isEmpty
+      child: recent.isEmpty && same.isEmpty
           ? null
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SectionTitle(l.addAgain, top: Gap.x26),
-                for (final (i, r) in recent.take(rows).indexed)
+                Fold(
+                  child: same.isEmpty
+                      ? null
+                      : Padding(
+                          padding: EdgeInsets.only(
+                            bottom: rows > 1 ? Gap.x7 : 0,
+                          ),
+                          child: SameAgain(same, onTap: () => onPick(same)),
+                        ),
+                ),
+                // It takes the place of one food.
+                for (final (i, r)
+                    in recent.take(rows - (same.isEmpty ? 0 : 1)).indexed)
                   Padding(
                     padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.x7),
                     child: RowTile(

@@ -17,11 +17,16 @@ class TwoPills extends StatelessWidget {
           spacing: Gap.x7,
           children: [first, second],
         )
-      : Row(
-          spacing: Gap.x9,
+      // Equal halves, unless a word needs more than its half.
+      : Table(
+          defaultVerticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
+          columnWidths: const {
+            0: IntrinsicColumnWidth(flex: 1),
+            1: FixedColumnWidth(Gap.x9),
+            2: IntrinsicColumnWidth(flex: 1),
+          },
           children: [
-            Expanded(child: second),
-            Expanded(child: first),
+            TableRow(children: [second, const SizedBox.shrink(), first]),
           ],
         );
 }

@@ -335,7 +335,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get speakHint => '2 اڈلی، سانبر اور چینی والی فلٹر کافی';
 
   @override
-  String get listening => 'سنا جا رہا ہے۔ روکنے کے لیے ٹیپ کریں۔';
+  String get listeningStops =>
+      'ایپ سن رہی ہے۔ آپ کے چپ ہونے پر خود رک جائے گی۔';
 
   @override
   String transcribing(String provider) {
@@ -385,9 +386,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get photoTitle => 'کھانے کی تصویر';
-
-  @override
-  String get photoTips => 'ذرا اوپر سے، اچھی روشنی میں۔';
 
   @override
   String get camera => 'کیمرا';
@@ -4867,10 +4865,18 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'پہلے';
+  String get timeHour => 'گھنٹہ';
 
   @override
-  String get timeLater => 'بعد میں';
+  String get timeMinutes => 'منٹ';
+
+  @override
+  String get timeHalf => 'دوپہر سے پہلے یا بعد';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: یاد دہانی اب آپ کے معمول کے وقت کے مطابق';
+  }
 
   @override
   String get startNew => 'کیا کیلوریز گننا آپ کے لیے نیا ہے؟';
@@ -5008,4 +5014,49 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get startOtherWay => 'دوسرا طریقہ آزمائیں';
+
+  @override
+  String get takePhoto => 'تصویر لیں';
+
+  @override
+  String get liveCamera => 'کیمرے کی لائیو تصویر';
+
+  @override
+  String get lamp => 'لائٹ';
+
+  @override
+  String get hintLight => 'زیادہ روشنی چاہیے';
+
+  @override
+  String get hintTilt => 'فون ذرا جھکائیں تاکہ کھانے کی اونچائی نظر آئے';
+
+  @override
+  String get hintAbove => 'تھوڑا اور اوپر سے';
+
+  @override
+  String get noteAsk => 'کچھ اور بتانا ہے؟';
+
+  @override
+  String get noteHomeMade => 'گھر کا بنا';
+
+  @override
+  String get noteRestaurant => 'ریستوراں';
+
+  @override
+  String get noteLittleOil => 'کم تیل';
+
+  @override
+  String get noteNoSugar => 'بغیر چینی';
+
+  @override
+  String get noteWrite => 'لکھیں';
+
+  @override
+  String get phoneCamera => 'فون کی کیمرا ایپ استعمال کریں';
+
+  @override
+  String get typeInstead => 'لکھ کر بتائیں';
+
+  @override
+  String get sameAsYesterday => 'وہی جو کل کھایا تھا';
 }

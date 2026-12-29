@@ -34,7 +34,7 @@
   "how_eyebrow": "How it works",
   "how_title": "From plate<br>to number.",
   "how": [
-    ["Tell it your way", "Say it, type it, take a photo or scan a packet. Two taps from anywhere in the app.", "log", "The page to log a meal, with four ways: say or type, photo, search and scan"],
+    ["Tell it your way", "Say it, type it, take a photo or scan a packet. The microphone and the camera start by themselves: just talk, or tap once for the photo.", "log", "The page to log a meal, with four ways: say or type, photo, search and scan"],
     ["Sarvam AI understands", "“दो रोटी और एक कटोरी छोले” becomes two foods with their amounts.", "speak", "A sentence in Hindi below a large microphone"],
     ["A table counts", "Calories, protein, carbs and fat come from a food table on your phone. Only a food that is missing there can be estimated by AI, and the app says so.", "spoken", "The meal has 394 kcal, with a question about which roti it was"],
     ["You have the last word", "The app asks what nobody can see in a photo, such as the oil or the portion. Then you save.", "review", "A photo of a masala dosa with 554 kcal and a question about the portion"]

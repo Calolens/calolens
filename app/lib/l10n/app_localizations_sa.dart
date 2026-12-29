@@ -335,7 +335,7 @@ class AppLocalizationsSa extends AppLocalizations {
   String get speakHint => '2 इडली, साम्बारः, शर्करासहिता फिल्टर-काफी च';
 
   @override
-  String get listening => 'श्रूयते। स्थगयितुं स्पृशतु।';
+  String get listeningStops => 'श्रूयते। मौने सति स्वयं विरमति।';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +384,6 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get photoTitle => 'भोजनचित्रम्';
-
-  @override
-  String get photoTips => 'किञ्चित् उपरिष्टात्, उत्तमे प्रकाशे।';
 
   @override
   String get camera => 'कैमरा';
@@ -4889,10 +4886,18 @@ class AppLocalizationsSa extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'इतः पूर्वम्';
+  String get timeHour => 'घण्टा';
 
   @override
-  String get timeLater => 'इतः पश्चात्';
+  String get timeMinutes => 'निमेषाः';
+
+  @override
+  String get timeHalf => 'दिनस्य अर्धभागः';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: स्मारणम् अधुना भवदीये सामान्यसमये आगमिष्यति';
+  }
 
   @override
   String get startNew => 'किं कैलरीगणना भवत्कृते नूतना?';
@@ -5030,4 +5035,50 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get startOtherWay => 'अन्येन प्रकारेण प्रयतताम्';
+
+  @override
+  String get takePhoto => 'चित्रं गृह्णातु';
+
+  @override
+  String get liveCamera => 'कैमरायाम् अधुना यत् दृश्यते';
+
+  @override
+  String get lamp => 'दीपः';
+
+  @override
+  String get hintLight => 'अधिकः प्रकाशः आवश्यकः';
+
+  @override
+  String get hintTilt =>
+      'दूरवाणीं किञ्चित् तिर्यक् करोतु, येन औन्नत्यं दृश्येत';
+
+  @override
+  String get hintAbove => 'इतोऽपि किञ्चित् उपरिष्टात्';
+
+  @override
+  String get noteAsk => 'अन्यत् किमपि योजनीयम्?';
+
+  @override
+  String get noteHomeMade => 'गृहे पक्वम्';
+
+  @override
+  String get noteRestaurant => 'भोजनालयात्';
+
+  @override
+  String get noteLittleOil => 'अल्पं तैलम्';
+
+  @override
+  String get noteNoSugar => 'शर्करारहितम्';
+
+  @override
+  String get noteWrite => 'लिखतु';
+
+  @override
+  String get phoneCamera => 'दूरवाण्याः कैमरा-अनुप्रयोगेण चित्रं गृह्णातु';
+
+  @override
+  String get typeInstead => 'तत्स्थाने टङ्कयतु';
+
+  @override
+  String get sameAsYesterday => 'यथा ह्यः खादितम्';
 }

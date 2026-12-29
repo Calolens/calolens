@@ -24,30 +24,49 @@ class PageBody extends StatelessWidget {
     super.key,
     this.controller,
     this.top = Gap.x7,
+    this.whole = false,
   });
 
   final List<Widget> children;
+
+  /// Lays out every part at once. For a short page with a `HoldBelow`.
+  final bool whole;
   final ScrollController? controller;
   final double top;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 600),
-      child: ListView(
-        controller: controller,
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.fromLTRB(
-          Gap.page,
-          top,
-          Gap.page,
-          Gap.x31 + MediaQuery.paddingOf(context).bottom,
-        ),
-        children: children,
+  Widget build(BuildContext context) {
+    final padding = EdgeInsets.fromLTRB(
+      Gap.page,
+      top,
+      Gap.page,
+      Gap.x31 + MediaQuery.paddingOf(context).bottom,
+    );
+    const keyboard = ScrollViewKeyboardDismissBehavior.onDrag;
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: whole
+            ? SingleChildScrollView(
+                controller: controller,
+                physics: const AlwaysScrollableScrollPhysics(),
+                keyboardDismissBehavior: keyboard,
+                padding: padding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
+                ),
+              )
+            : ListView(
+                controller: controller,
+                keyboardDismissBehavior: keyboard,
+                padding: padding,
+                children: children,
+              ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// A page with hundreds of rows, which are drawn as they come into view.

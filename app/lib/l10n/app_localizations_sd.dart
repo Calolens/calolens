@@ -335,7 +335,8 @@ class AppLocalizationsSd extends AppLocalizations {
   String get speakHint => '2 इडलियूं, सांभर ऐं खंडु वारी फ़िल्टर कॉफ़ी';
 
   @override
-  String get listening => 'ॿुधणु चालू आहे। रोकण लाइ टैप करियो।';
+  String get listeningStops =>
+      'ऐप ॿुधी रही आहे। तव्हां जे चुप थियण ते पाणेही ॿुधणु बंद कंदी।';
 
   @override
   String transcribing(String provider) {
@@ -384,9 +385,6 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get photoTitle => 'भोजन जो फ़ोटो';
-
-  @override
-  String get photoTips => 'थोरो मथां खां, सुठी रोशनीअ में।';
 
   @override
   String get camera => 'कैमरा';
@@ -4870,10 +4868,18 @@ class AppLocalizationsSd extends AppLocalizations {
   }
 
   @override
-  String get timeEarlier => 'थोरो अॻु';
+  String get timeHour => 'कलाकु';
 
   @override
-  String get timeLater => 'थोरो पोइ';
+  String get timeMinutes => 'मिंट';
+
+  @override
+  String get timeHalf => 'मंझंदि खां अॻु या पोइ';
+
+  @override
+  String remindFollows(String name) {
+    return '$name: रिमाइंडर हाणे तव्हां जे हमेशा वारे वक़्त मूजिबु';
+  }
 
   @override
   String get startNew => 'छा कैलोरियूं ॻणणु तव्हां लाइ नओं आहे?';
@@ -5013,4 +5019,49 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get startOtherWay => 'ॿियो तरीक़ो आज़मायो';
+
+  @override
+  String get takePhoto => 'फ़ोटो कढो';
+
+  @override
+  String get liveCamera => 'कैमरा जी लाइव तस्वीर';
+
+  @override
+  String get lamp => 'लाइट';
+
+  @override
+  String get hintLight => 'वधीक रोशनी घुरिजे';
+
+  @override
+  String get hintTilt => 'फ़ोन थोरो झुकायो, त खाधे जी ऊचाई नज़र अचे';
+
+  @override
+  String get hintAbove => 'थोरो वधीक मथां खां';
+
+  @override
+  String get noteAsk => 'ॿियो कुझु ॿुधाइणो आहे?';
+
+  @override
+  String get noteHomeMade => 'घर में रधल';
+
+  @override
+  String get noteRestaurant => 'रेस्टोरेंट';
+
+  @override
+  String get noteLittleOil => 'घटि तेलु';
+
+  @override
+  String get noteNoSugar => 'खंडु खां सवाइ';
+
+  @override
+  String get noteWrite => 'लिखो';
+
+  @override
+  String get phoneCamera => 'फ़ोन जी कैमरा ऐप इस्तेमाल करियो';
+
+  @override
+  String get typeInstead => 'टाइप करियो';
+
+  @override
+  String get sameAsYesterday => 'साॻियो, जेको काल्ह खाधो';
 }

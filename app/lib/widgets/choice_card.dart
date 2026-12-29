@@ -6,6 +6,7 @@ import '../core/signs.dart';
 import '../core/state.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
+import 'grow.dart';
 import 'surfaces.dart';
 
 /// One of several answers that need a line of explanation. The chosen one is
@@ -58,16 +59,29 @@ class ChoiceCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: Gap.x4,
                   children: [
-                    Wrap(
-                      spacing: Gap.x9,
-                      runSpacing: Gap.x4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(title, style: context.text.titleMedium),
-                        if (chosen) Tag(context.l.inUse, color: Hue.bone),
-                        for (final t in tags)
-                          Tag(t, color: chosen ? Hue.bone : Hue.white),
-                      ],
+                    // The tag may need a line of its own.
+                    Grow(
+                      duration: Motion.quick,
+                      alignment: AlignmentDirectional.topStart.resolve(
+                        Directionality.of(context),
+                      ),
+                      child: Wrap(
+                        spacing: Gap.x9,
+                        runSpacing: Gap.x4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(title, style: context.text.titleMedium),
+                          if (chosen || tags.isEmpty)
+                            AnimatedSwitcher(
+                              duration: Motion.of(context, Motion.quick),
+                              child: chosen
+                                  ? Tag(context.l.inUse, color: Hue.bone)
+                                  : const SizedBox.shrink(),
+                            ),
+                          for (final t in tags)
+                            Tag(t, color: chosen ? Hue.bone : Hue.white),
+                        ],
+                      ),
                     ),
                     Text(note, style: context.text.bodySmall),
                   ],

@@ -181,13 +181,18 @@ class DiaryRepository {
     }
   }
 
-  /// Copies meals to another day and returns the new IDs.
-  Future<List<String>> copyTo(DateTime day, Iterable<Meal> meals) async {
+  /// Copies meals to another day and returns the new IDs. They keep their time
+  /// of day, unless they are eaten [at] another one.
+  Future<List<String>> copyTo(
+    DateTime day,
+    Iterable<Meal> meals, {
+    DateTime? at,
+  }) async {
     const uuid = Uuid();
     final now = DateTime.now(), ids = <String>[];
     for (final m in meals) {
       final id = uuid.v4();
-      final t = m.row.loggedAt;
+      final t = at ?? m.row.loggedAt;
       await save(
         Meal(
           MealRow(

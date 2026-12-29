@@ -26,21 +26,33 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val touch = TouchNotes(this)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.calolens/phone")
-            .setMethodCallHandler { call, result ->
-                when (call.method) {
-                    "openSettings" -> {
-                        openSettings()
-                        result.success(null)
-                    }
-                    "allowExactTimes" -> {
-                        allowExactTimes()
-                        result.success(null)
-                    }
-                    "feel" -> result.success(touch.play(call.arguments()!!))
-                    else -> result.notImplemented()
+        val channel =
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.calolens/phone")
+        Doors.onOpen = { channel.invokeMethod("opened", null) }
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "openSettings" -> {
+                    openSettings()
+                    result.success(null)
                 }
+                "allowExactTimes" -> {
+                    allowExactTimes()
+                    result.success(null)
+                }
+                "takeOpened" -> result.success(Doors.take())
+                "setWays" -> {
+                    Doors.setWays(this, call.arguments()!!)
+                    result.success(null)
+                }
+                "feel" -> result.success(touch.play(call.arguments()!!))
+                else -> result.notImplemented()
             }
+        }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        Doors.onOpen = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     /** Opens this app's page in the phone's settings, or the settings themselves. */
