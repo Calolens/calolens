@@ -351,6 +351,8 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
     if (!mounted || _photo == null || _busy || _writes) return;
     if (ref.read(jobAiProvider(AiJob.photo)).value == null) return;
     if (MediaQuery.accessibleNavigationOf(context)) return;
+    // Large text takes longer to read.
+    _ring.duration = Duration(seconds: context.largeText ? 6 : 3);
     _ring.forward(from: 0);
     setState(() {});
   }
@@ -691,7 +693,7 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
                 child: rings
                     ? Row(
                         mainAxisSize: MainAxisSize.min,
-                        spacing: Gap.x13,
+                        spacing: context.wide ? Gap.x13 : Gap.x7,
                         children: [
                           ClosingRing(_ring),
                           Flexible(child: Text(l.findFoods)),
@@ -705,129 +707,140 @@ class _PhotoScreenState extends ConsumerState<PhotoScreen>
               ),
         body: live
             ? _liveBody(l)
-            : PageBody(
-                key: _page,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: Gap.x13,
-                    children: [
-                      if (photo != null)
-                        _Frame(
-                          photo: photo,
-                          turns: _photo == null ? _rawTurns : 0,
-                          flat: problem != null || found.isNotEmpty,
-                          doing: switch (_work) {
-                            null => null,
-                            _Work.preparing => l.photoLoading,
-                            _Work.asking => l.analysing(ai?.name ?? ''),
-                            _Work.matching => l.quickMatchLooking,
-                          },
-                          onTakeBack: _takeBack,
-                        ),
-                      ?problem,
-                    ],
-                  ),
-                  if (found.isNotEmpty) ...[
-                    SectionTitle(l.quickMatchPick, top: Gap.x26),
-                    for (final (i, f) in found.indexed)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Gap.x7),
-                        child: Appear(
-                          index: i,
-                          child: RowTile(
-                            leading: context.wide
-                                ? FoodSign(id: f.id, name: f.name)
-                                : null,
-                            title: l.food(f),
-                            onTap: () => _choose(f),
+            : NotificationListener<ScrollStartNotification>(
+                // Who looks further down is not done yet.
+                onNotification: (n) {
+                  if (n.dragDetails != null) _stopRing();
+                  return false;
+                },
+                child: PageBody(
+                  key: _page,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: Gap.x13,
+                      children: [
+                        if (photo != null)
+                          _Frame(
+                            photo: photo,
+                            turns: _photo == null ? _rawTurns : 0,
+                            // The notes must be in sight while the ring closes.
+                            flat:
+                                problem != null ||
+                                found.isNotEmpty ||
+                                (ai != null && !context.wide),
+                            doing: switch (_work) {
+                              null => null,
+                              _Work.preparing => l.photoLoading,
+                              _Work.asking => l.analysing(ai?.name ?? ''),
+                              _Work.matching => l.quickMatchLooking,
+                            },
+                            onTakeBack: _takeBack,
                           ),
-                        ),
-                      ),
-                    if (ai != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: Gap.x13),
-                        child: OutlinedButton(
-                          onPressed: _busy ? null : () => _analyse(ai),
-                          child: PillLabel(
-                            vendorSign(ai.setup.vendor),
-                            l.photoAsk(ai.name),
-                          ),
-                        ),
-                      ),
-                  ] else if (photo != null && ai != null) ...[
-                    const SizedBox(height: Gap.x13),
-                    _Notes(
-                      chosen: _notes,
-                      writes: _writes,
-                      onTap: _busy ? null : _tapNote,
-                      onWrite: _busy ? null : _write,
+                        ?problem,
+                      ],
                     ),
-                    if (_writes)
-                      Padding(
-                        padding: const EdgeInsets.only(top: Gap.x13),
-                        child: TextField(
-                          controller: _note,
-                          focusNode: _noteField,
-                          readOnly: _busy,
-                          minLines: 1,
-                          maxLines: 3,
-                          maxLength: 200,
-                          textInputAction: TextInputAction.done,
-                          textCapitalization: TextCapitalization.sentences,
-                          decoration: InputDecoration(
-                            labelText: l.noteOptional,
-                            hintText: l.noteHint,
-                            hintMaxLines: 3,
-                            counterText: '',
+                    if (found.isNotEmpty) ...[
+                      SectionTitle(l.quickMatchPick, top: Gap.x26),
+                      for (final (i, f) in found.indexed)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Gap.x7),
+                          child: Appear(
+                            index: i,
+                            child: RowTile(
+                              leading: context.wide
+                                  ? FoodSign(id: f.id, name: f.name)
+                                  : null,
+                              title: l.food(f),
+                              onTap: () => _choose(f),
+                            ),
                           ),
-                          onChanged: (_) => setState(() {
-                            _clearProblems();
-                            _failing = null;
-                          }),
                         ),
-                      ),
-                    if (quick is QuickMatchReady &&
-                        problem == null &&
-                        !_busy) ...[
+                      if (ai != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: Gap.x13),
+                          child: OutlinedButton(
+                            onPressed: _busy ? null : () => _analyse(ai),
+                            child: PillLabel(
+                              vendorSign(ai.setup.vendor),
+                              l.photoAsk(ai.name),
+                            ),
+                          ),
+                        ),
+                    ] else if (photo != null && ai != null) ...[
                       const SizedBox(height: Gap.x13),
-                      OutlinedButton(
-                        onPressed: _suggestNow,
-                        child: PillLabel(AppIcons.phone, l.quickMatchUse),
+                      _Notes(
+                        chosen: _notes,
+                        writes: _writes,
+                        onTap: _busy ? null : _tapNote,
+                        onWrite: _busy ? null : _write,
+                      ),
+                      if (_writes)
+                        Padding(
+                          padding: const EdgeInsets.only(top: Gap.x13),
+                          child: TextField(
+                            controller: _note,
+                            focusNode: _noteField,
+                            readOnly: _busy,
+                            minLines: 1,
+                            maxLines: 3,
+                            maxLength: 200,
+                            textInputAction: TextInputAction.done,
+                            textCapitalization: TextCapitalization.sentences,
+                            decoration: InputDecoration(
+                              labelText: l.noteOptional,
+                              hintText: l.noteHint,
+                              hintMaxLines: 3,
+                              counterText: '',
+                            ),
+                            onChanged: (_) => setState(() {
+                              _clearProblems();
+                              _failing = null;
+                            }),
+                          ),
+                        ),
+                      if (quick is QuickMatchReady &&
+                          problem == null &&
+                          !_busy) ...[
+                        const SizedBox(height: Gap.x13),
+                        OutlinedButton(
+                          onPressed: _suggestNow,
+                          child: PillLabel(AppIcons.phone, l.quickMatchUse),
+                        ),
+                      ],
+                    ],
+                    if (ai == null && found.isEmpty && !_busy) ...[
+                      SectionTitle(l.photoReaders, top: Gap.x26),
+                      if (photo == null && quick is QuickMatchReady)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Gap.x7),
+                          child: RowTile(
+                            icon: AppIcons.phone,
+                            title: l.quickMatch,
+                            note: l.quickMatchOn,
+                            trailing: const PlusMark(Mark.check),
+                          ),
+                        ),
+                      RowTile(
+                        icon: AppIcons.sparkle,
+                        title: l.photoAi,
+                        note: again == null
+                            ? l.photoAiNote
+                            : l.agreeAgain(again.name),
+                        onTap: () => context.push(again?.path ?? '/engine'),
                       ),
                     ],
-                  ],
-                  if (ai == null && found.isEmpty && !_busy) ...[
-                    SectionTitle(l.photoReaders, top: Gap.x26),
-                    if (photo == null && quick is QuickMatchReady)
+                    // An offer only for people without AI, or when it just failed.
+                    if (quick is! QuickMatchReady &&
+                        (ai == null || _error != null))
                       Padding(
-                        padding: const EdgeInsets.only(bottom: Gap.x7),
-                        child: RowTile(
-                          icon: AppIcons.phone,
-                          title: l.quickMatch,
-                          note: l.quickMatchOn,
-                          trailing: const PlusMark(Mark.check),
+                        padding: EdgeInsets.only(
+                          top: ai == null ? Gap.x7 : Gap.x13,
                         ),
+                        child: const _QuickMatchRow(),
                       ),
-                    RowTile(
-                      icon: AppIcons.sparkle,
-                      title: l.photoAi,
-                      note: again == null
-                          ? l.photoAiNote
-                          : l.agreeAgain(again.name),
-                      onTap: () => context.push(again?.path ?? '/engine'),
-                    ),
                   ],
-                  // An offer only for people without AI, or when it just failed.
-                  if (quick is! QuickMatchReady &&
-                      (ai == null || _error != null))
-                    Padding(
-                      padding: EdgeInsets.only(
-                        top: ai == null ? Gap.x7 : Gap.x13,
-                      ),
-                      child: const _QuickMatchRow(),
-                    ),
-                ],
+                ),
               ),
       ),
     );

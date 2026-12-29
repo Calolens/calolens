@@ -855,6 +855,23 @@ void main() {
       await stop(t);
     });
 
+    testWidgets('gives large text more time, and stops while one scrolls', (
+      t,
+    ) async {
+      t.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      final ai = FakeProvider(photo: idli);
+      await open(t, '/photo', ai: ai);
+      await take(t);
+      await t.pump(const Duration(seconds: 4));
+      expect(find.byType(ClosingRing), findsOneWidget);
+      await t.drag(find.text('Anything to add?'), const Offset(0, -120));
+      await t.pump(const Duration(seconds: 8));
+      expect(find.byType(ClosingRing), findsNothing);
+      expect(ai.notes, isEmpty);
+      await stop(t);
+    });
+
     testWidgets('waits for a tap when a screen reader is on', (t) async {
       t.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(accessibleNavigation: true);

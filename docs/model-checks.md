@@ -81,4 +81,6 @@ With "Read with Sarvam AI", Gemma 4 (`gemma4`) copied 259 of the 262 values of t
 
 A wrong hint on 14 of 100 whole plates, and only half of the cut ones noticed: that would confuse more than it helps. So version 0.16.0 has no such model, and the camera only says "Fit the whole plate in".
 
+**Do the note buttons change anything?** We sent three photos to Sarvam (Prism) with each button and without one, on 2026-12-29. The foods found stayed the same every time. With "Little oil", five of the six dishes went from the usual amount of oil to "a little"; a naan stayed at the usual amount. "No sugar" raised milk tea without sugar from 51% to 85%, in a question without a photo. "Home-made" and "Restaurant" changed no answer. A small check, not a measurement of accuracy.
+
 **When does the microphone stop?** We mixed six spoken meals in five languages, made with Sarvam's voice Bulbul v3, with four kinds of made-up noise on a computer, loud and quiet, 24 mixes for each. In a quiet room and beside a fan the app stopped 1.5 to 1.8 seconds after the last word, with clattering dishes after 1.5 to 3.5 seconds, and never in the middle of a meal. While somebody else talked nearby, it stopped by itself in only 1 of 24, and the others waited for "Done". Real voices, kitchens and phones are not tested.

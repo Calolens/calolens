@@ -330,7 +330,9 @@ class _CameraCardState extends State<CameraCard>
                             Flexible(
                               child: Text(
                                 _words(l),
-                                maxLines: 3,
+                                // It must not cover the whole picture.
+                                textScaler: MediaQuery.textScalerOf(context)
+                                    .clamp(maxScaleFactor: 1.4),
                                 style: context.text.bodyMedium,
                               ),
                             ),
