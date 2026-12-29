@@ -4897,4 +4897,144 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get timeLater => 'پَتہٕ';
+
+  @override
+  String get startNew => 'تُہۍ چھِوا گۄڈنِچہِ لَٹہِ کیلوری گَنزران؟';
+
+  @override
+  String get startNewYes => 'آ، مےٚ سَمجھٲوِو';
+
+  @override
+  String get startNewYesNote => '5 لۄکٕٹۍ صَفہٕ';
+
+  @override
+  String get startNewNo => 'مےٚ چھُ برٛونٛہہ تہِ یہِ حِساب کۆرمُت';
+
+  @override
+  String get startNewNoNote => 'صِرف کھیٚن دَرٕج کَرنُک طَریٖقہٕ';
+
+  @override
+  String get startEnergy => 'کیلوری کیٛا چھےٚ؟';
+
+  @override
+  String get startEnergyNote =>
+      'رَژھاہ توانٲیی۔ یہِ چھےٚ کھیٚنہٕ سۭتۍ میلان، تہٕ تُہُنٛد جِسٕم چھُ یہِ خَرٕچ کَران، نیٚنٛدرِ منٛز تہِ۔ ایپ چھےٚ یہِ kcal لیکھان۔';
+
+  @override
+  String get startEnergySame =>
+      'تیٖلٕکِس اَکِس چَمچَس منٛز تہٕ یِمَو منٛزٕ پرٛیتھ اَکِس منٛز چھےٚ تَقریٖبَن ہِشی توانٲیی:';
+
+  @override
+  String get startBalance => 'کَم کھیٚیِو، تیوٗتُے یا زیادٕ؟';
+
+  @override
+  String get startBalanceNote =>
+      'تُہُنٛد جِسٕم یوٗت خَرٕچ کَران چھُ، تَمہِ حِسابہٕ۔';
+
+  @override
+  String get startLess => 'کَم';
+
+  @override
+  String get startSame => 'تیوٗتُے';
+
+  @override
+  String get startMore => 'زیادٕ';
+
+  @override
+  String get startLessNote =>
+      'کیٚنٛژَن ہَفتَن منٛز چھُ تُہُنٛد وَزَن وارٕ وارٕ کَم گَژھان۔';
+
+  @override
+  String get startSameNote => 'تُہُنٛد وَزَن چھُ تَقریٖبَن تیوٗتُے روزان۔';
+
+  @override
+  String get startMoreNote =>
+      'کیٚنٛژَن ہَفتَن منٛز چھُ تُہُنٛد وَزَن وارٕ وارٕ زیادٕ گَژھان۔';
+
+  @override
+  String get startOneDay =>
+      'اَکہِ دۄہہٕ سۭتۍ چھُ سؠٹھاہ کَم فَرٕق پیوان۔ نوٗنہٕ تہٕ آبہٕ سۭتۍ تہِ چھُ مَشیٖنہِ پؠٹھ وَزَن کَم زیادٕ گَژھان۔';
+
+  @override
+  String get startThree => 'أسۍ چھِ پروٹیٖن، کاربز تہٕ چَربی۔';
+
+  @override
+  String get startThreeNote =>
+      'کھیٚن چھُ أسہِ سۭتۍ مِلِتھ بَنان۔ سٲنۍ رَنٛگ یِن تۄہہِ پوٗرٕ ایپِ منٛز بوزنہٕ۔';
+
+  @override
+  String get startProtein =>
+      'یہِ چھُ جِسٕم بَناوان تہٕ مَرمَت کَران۔ دال، زامُت دۄد، ٹھوٗل، ژامَن، گاڈٕ۔';
+
+  @override
+  String get startCarbs =>
+      'یِم چھِ جَلدی توانٲیی دِوان۔ بَتہٕ، چَپاتی، میوٕ، کھَنٛڈ۔';
+
+  @override
+  String get startFatIs =>
+      'کَم مِقدارَس منٛز سؠٹھاہ توانٲیی۔ تیٖل، گیَو، بادام، ڈوٗن۔';
+
+  @override
+  String get startDay => 'دۄہَس اَکھ نَمبَر';
+
+  @override
+  String get startDayNote =>
+      'تُہُنٛد ہَدَف چھُ وَنان زِ دۄہَس تَقریٖبَن کوٗتاہ چھُ کھیوٚن۔ یہِ چھےٚ صِرف اَکھ مِثال۔';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal منٛزٕ';
+  }
+
+  @override
+  String get startDayWeek =>
+      'رَژھاہ کَم یا زیادٕ چھُ ٹھیٖک۔ پوٗرٕ ہَفتہٕ چھُ اَہَم، اَکھ دۄہ نہٕ۔';
+
+  @override
+  String startLog(Object log) {
+    return 'کھیٚنہٕ پَتہٕ دَبٲوِو “$log”';
+  }
+
+  @override
+  String get startLogNote =>
+      'یہِ چھُ ایپِ منٛز بۄنہٕ کَنہِ سَبٕز بَٹَن۔ ییٚتہِ وَرتٲوِتھ وُچھِو۔ کیٚنٛہہ تہِ گَژھِ نہٕ محفوٗظ۔';
+
+  @override
+  String get startLogEmpty => 'وُنۍ چھُ نہٕ ییٚتہِ کیٚنٛہہ';
+
+  @override
+  String get startWay => 'اَکھ طَریٖقہٕ ژارِو';
+
+  @override
+  String get startWayNote =>
+      'آواز تہٕ فوٹو خٲطرٕ چھےٚ کُنہِ AI خٕدمَتٕچ کُنٛز ضَروٗری۔ اَتھ پؠٹھ کَرَو پَتہٕ کَتھ۔';
+
+  @override
+  String get startCheck => 'چیک کٔرِو';
+
+  @override
+  String get startCheckSaid => 'تۄہہِ وۆنوٕ: “دال تہٕ زٕ چَپاتی۔”';
+
+  @override
+  String get startCheckPhoto => 'تۄہہِ تُلوٕ پَنٕنہِ پلیٹہِ ہُنٛد فوٹو۔';
+
+  @override
+  String get startCheckSearch => 'تۄہہِ لیوٗکھوٕ “دال”۔';
+
+  @override
+  String get startCheckScan => 'تۄہہِ کۆروٕ کیمرٕ سۭتۍ اَکھ پیکٹ سکین۔';
+
+  @override
+  String get startCheckNote =>
+      'کیلوری چھِ کھیٚن ٹیبَلہٕ منٛزٕ یِوان۔ ایپِ منٛز کُنہِ کھیٚن چیٖزَس پؠٹھ دَبٲوِتھ ہیٚکِو تُہۍ سُہ چیٖز یا تَمٕچ مِقدار بَدلٲوِتھ۔';
+
+  @override
+  String get startLogged => 'بَس یوٗتُے۔';
+
+  @override
+  String get startLoggedNote =>
+      'کھیٚن آسہِ، سنیکس یا چیٚنُک کانٛہہ چیٖز، پرٛیتھ لَٹہِ کٔرِو یِتھے پٲٹھۍ۔ اَندازہٕ لیکھُن چھُ کیٚنٛہہ نہٕ لیکھنہٕ کھۄتہٕ بہتَر۔';
+
+  @override
+  String get startOtherWay => 'بیٛاکھ طَریٖقہٕ وَرتٲوِو';
 }

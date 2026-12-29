@@ -4938,4 +4938,146 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get timeLater => 'சற்றுத் தாமதமாக';
+
+  @override
+  String get startNew => 'கலோரி கணக்கிடுவது உங்களுக்குப் புதிதா?';
+
+  @override
+  String get startNewYes => 'ஆம், எனக்கு விளக்குங்கள்';
+
+  @override
+  String get startNewYesNote => '5 சிறிய பக்கங்கள்';
+
+  @override
+  String get startNewNo => 'நான் முன்பே கணக்கிட்டிருக்கிறேன்';
+
+  @override
+  String get startNewNoNote =>
+      'சாப்பாட்டை எப்படிப் பதிவு செய்வது என்பது மட்டும்';
+
+  @override
+  String get startEnergy => 'கலோரி என்றால் என்ன?';
+
+  @override
+  String get startEnergyNote =>
+      'ஆற்றலின் ஒரு சிறிய அளவு. உணவு அதைத் தருகிறது, உங்கள் உடல் அதைச் செலவிடுகிறது, நீங்கள் தூங்கும்போதும்கூட. ஆப் இதை kcal என்று எழுதும்.';
+
+  @override
+  String get startEnergySame =>
+      'ஒரு ஸ்பூன் எண்ணெயில் உள்ள ஆற்றல், இவற்றில் ஏதாவது ஒன்றில் உள்ள ஆற்றலுக்குக் கிட்டத்தட்டச் சமம்:';
+
+  @override
+  String get startBalance => 'குறைவாக, அதே அளவு அல்லது அதிகமாகச் சாப்பிட்டால்?';
+
+  @override
+  String get startBalanceNote =>
+      'உங்கள் உடல் செலவிடும் ஆற்றலுடன் ஒப்பிடும்போது.';
+
+  @override
+  String get startLess => 'குறைவாக';
+
+  @override
+  String get startSame => 'அதே அளவு';
+
+  @override
+  String get startMore => 'அதிகமாக';
+
+  @override
+  String get startLessNote =>
+      'வாரங்கள் செல்லச் செல்ல, உங்கள் எடை மெதுவாகக் குறையும்.';
+
+  @override
+  String get startSameNote => 'உங்கள் எடை கிட்டத்தட்ட அப்படியே இருக்கும்.';
+
+  @override
+  String get startMoreNote =>
+      'வாரங்கள் செல்லச் செல்ல, உங்கள் எடை மெதுவாகக் கூடும்.';
+
+  @override
+  String get startOneDay =>
+      'ஒரே நாளில் பெரிதாக எதுவும் மாறாது. உப்பாலும் தண்ணீராலும்கூட எடை கூடும், குறையும்.';
+
+  @override
+  String get startThree => 'நாங்கள் புரதம், மாவுச்சத்து, கொழுப்பு.';
+
+  @override
+  String get startThreeNote =>
+      'உணவு என்பது எங்கள் கலவை. ஆப் முழுவதும் எங்கள் நிறங்களைப் பார்ப்பீர்கள்.';
+
+  @override
+  String get startProtein =>
+      'உங்கள் உடலை வளர்க்கும், சரிசெய்யும். பருப்பு, தயிர், முட்டை, பன்னீர், மீன்.';
+
+  @override
+  String get startCarbs =>
+      'சீக்கிரம் கிடைக்கும் ஆற்றல். சோறு, சப்பாத்தி, பழம், சர்க்கரை.';
+
+  @override
+  String get startFatIs => 'கொஞ்சத்திலேயே நிறைய ஆற்றல். எண்ணெய், நெய், நட்ஸ்.';
+
+  @override
+  String get startDay => 'ஒரு நாளுக்கு ஒரே எண்';
+
+  @override
+  String get startDayNote =>
+      'ஒரு நாளில் சுமார் எவ்வளவு சாப்பிட வேண்டும் என்பதே உங்கள் இலக்கு. இது ஒரு உதாரணம் மட்டுமே.';
+
+  @override
+  String startDayOf(Object kcal) {
+    return 'இலக்கு $kcal';
+  }
+
+  @override
+  String get startDayWeek =>
+      'கொஞ்சம் கூடினாலும் குறைந்தாலும் பரவாயில்லை. ஒரு நாள் அல்ல, முழு வாரம்தான் முக்கியம்.';
+
+  @override
+  String startLog(Object log) {
+    return 'சாப்பிட்ட பிறகு “$log” பட்டனைத் தட்டுங்கள்';
+  }
+
+  @override
+  String get startLogNote =>
+      'ஆப்பின் கீழே உள்ள பச்சை நிற பட்டன் அது. இங்கே முயன்று பாருங்கள். எதுவும் சேமிக்கப்படாது.';
+
+  @override
+  String get startLogEmpty => 'இன்னும் எதுவும் இல்லை';
+
+  @override
+  String get startWay => 'ஒரு வழியைத் தேர்ந்தெடுங்கள்';
+
+  @override
+  String get startWayNote =>
+      'குரலுக்கும் போட்டோவுக்கும் ஒரு AI சேவையின் விசை தேவை. அதைப் பிறகு பார்ப்போம்.';
+
+  @override
+  String get startCheck => 'சரிபாருங்கள்';
+
+  @override
+  String get startCheckSaid =>
+      'நீங்கள் சொன்னது: “பருப்பும் இரண்டு சப்பாத்தியும்.”';
+
+  @override
+  String get startCheckPhoto => 'உங்கள் தட்டைப் போட்டோ எடுத்தீர்கள்.';
+
+  @override
+  String get startCheckSearch => '“பருப்பு” என்று டைப் செய்தீர்கள்.';
+
+  @override
+  String get startCheckScan =>
+      'ஒரு பாக்கெட்டுக்கு நேராகக் கேமராவைப் பிடித்தீர்கள்.';
+
+  @override
+  String get startCheckNote =>
+      'கலோரிகள் ஒரு உணவுப் பட்டியலிலிருந்து வருகின்றன. ஆப்பில் ஒரு உணவைத் தட்டி, அதையோ அதன் அளவையோ மாற்றலாம்.';
+
+  @override
+  String get startLogged => 'அவ்வளவுதான்.';
+
+  @override
+  String get startLoggedNote =>
+      'ஒவ்வொரு முறை சாப்பிட்ட பிறகும், ஸ்நாக்ஸ் அல்லது பானத்துக்குப் பிறகும் இதையே செய்யுங்கள். எதுவும் பதிவு செய்யாமல் இருப்பதைவிட, தோராயமான அளவே மேல்.';
+
+  @override
+  String get startOtherWay => 'வேறு வழியில் முயற்சி செய்';
 }

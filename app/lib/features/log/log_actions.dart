@@ -70,7 +70,7 @@ Future<void> showLogActions(
               SlotPicker(value: to, onChanged: (s) => setState(() => to = s)),
         ),
         const SizedBox(height: Gap.x18),
-        _Ways(onChoose: (w) => Navigator.pop(sheet, w)),
+        LogWays(onChoose: (w) => Navigator.pop(sheet, w)),
         _AddAgain(tip: tip, onPick: (r) => Navigator.pop(sheet, r)),
         const SizedBox(height: Gap.x18),
         WorkoutWay(onChoose: (path) => Navigator.pop(sheet, path)),
@@ -145,8 +145,8 @@ List<(LogWay, IconData, String, Color)> logWays(AppLocalizations l) => [
 
 /// The four ways: cards, and circles on a small phone, where cards would push
 /// the foods below the edge.
-class _Ways extends StatelessWidget {
-  const _Ways({required this.onChoose});
+class LogWays extends StatelessWidget {
+  const LogWays({required this.onChoose, super.key});
 
   final void Function(LogWay) onChoose;
 

@@ -4874,4 +4874,143 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get timeLater => 'थोरो पोइ';
+
+  @override
+  String get startNew => 'छा कैलोरियूं ॻणणु तव्हां लाइ नओं आहे?';
+
+  @override
+  String get startNewYes => 'हा, मूंखे समुझायो';
+
+  @override
+  String get startNewYesNote => '5 नंढा सुफ़हा';
+
+  @override
+  String get startNewNo => 'मूं अॻु बि ॻणियूं आहिनि';
+
+  @override
+  String get startNewNoNote => 'रुॻो भोजन लिखण जो तरीक़ो';
+
+  @override
+  String get startEnergy => 'कैलोरी छा आहे?';
+
+  @override
+  String get startEnergyNote =>
+      'ऊर्जा जी हिक नंढी मात्रा। इहा खाधे मां मिले थी, ऐं तव्हां जो सरीरु उन खे ख़र्च करे थो, निंड में बि। ऐप उन खे kcal लिखे थी।';
+
+  @override
+  String get startEnergySame =>
+      'हिक चमचे तेल में अटिकल ओतिरी ई ऊर्जा आहे, जेतिरी इन्हनि मां कंहिं हिक में:';
+
+  @override
+  String get startBalance => 'घटि खाओ, ओतिरो ई या वधीक?';
+
+  @override
+  String get startBalanceNote =>
+      'तव्हां जो सरीरु जेतिरो ख़र्च करे थो, उन जी भेट में।';
+
+  @override
+  String get startLess => 'घटि';
+
+  @override
+  String get startSame => 'ओतिरो ई';
+
+  @override
+  String get startMore => 'वधीक';
+
+  @override
+  String get startLessNote =>
+      'कुझु हफ़्तनि में तव्हां जो वज़नु आहिस्ते आहिस्ते घटिजे थो।';
+
+  @override
+  String get startSameNote => 'तव्हां जो वज़नु अटिकल साॻियो रहे थो।';
+
+  @override
+  String get startMoreNote =>
+      'कुझु हफ़्तनि में तव्हां जो वज़नु आहिस्ते आहिस्ते वधे थो।';
+
+  @override
+  String get startOneDay =>
+      'हिक ॾींहं सां तमामु थोरो फ़र्क़ु पवे थो। लूण ऐं पाणीअ सां बि मशीन ते वज़नु घटि वधि थिए थो।';
+
+  @override
+  String get startThree => 'असीं आहियूं प्रोटीन, कार्ब ऐं चरॿी।';
+
+  @override
+  String get startThreeNote =>
+      'खाधो असां जे मेल सां ठहे थो। असां जा रंग तव्हां खे सॼी ऐप में नज़र ईंदा।';
+
+  @override
+  String get startProtein =>
+      'सरीर खे ठाहे थो ऐं उन जी मरम्मत करे थो। दालि, ॾही, आना, पनीर, मछी।';
+
+  @override
+  String get startCarbs => 'जल्दी मिलण वारी ऊर्जा। चांवर, रोटी, मेवो, खंडु।';
+
+  @override
+  String get startFatIs =>
+      'थोरी मात्रा में घणी ऊर्जा। तेलु, गीहु, बादाम, अखरोट।';
+
+  @override
+  String get startDay => 'हर ॾींहं जो हिकु अंगु';
+
+  @override
+  String get startDayNote =>
+      'तव्हां जो लक्ष्य ॿुधाए थो त ॾींहं में अटिकल केतिरो खाइणो आहे। हीउ रुॻो हिकु मिसालु आहे।';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal मां';
+  }
+
+  @override
+  String get startDayWeek =>
+      'थोरो घटि या वधीक थिए त का ॻाल्हि नाहे। सॼो हफ़्तो अहम आहे, हिकु ॾींहुं न।';
+
+  @override
+  String startLog(Object log) {
+    return 'खाइण खां पोइ “$log” दॿायो';
+  }
+
+  @override
+  String get startLogNote =>
+      'इहो ऐप में हेठि सावो बटणु आहे। हिते आज़मायो। कुझु बि सेव न थींदो।';
+
+  @override
+  String get startLogEmpty => 'अञा हिते कुझु नाहे';
+
+  @override
+  String get startWay => 'हिकु तरीक़ो चूंडियो';
+
+  @override
+  String get startWayNote =>
+      'आवाज़ ऐं फ़ोटो लाइ कंहिं AI सेवा जी कुंजी खपे। उन जी ॻाल्हि पोइ कंदासीं।';
+
+  @override
+  String get startCheck => 'जांचियो';
+
+  @override
+  String get startCheckSaid => 'तव्हां चयो: “दालि ऐं ॿ रोटियूं।”';
+
+  @override
+  String get startCheckPhoto => 'तव्हां पंहिंजी थाल्हीअ जो फ़ोटो कढियो।';
+
+  @override
+  String get startCheckSearch => 'तव्हां “दालि” टाइप कयो।';
+
+  @override
+  String get startCheckScan => 'तव्हां कैमरा हिक पैकेट जे साम्हूं रखी।';
+
+  @override
+  String get startCheckNote =>
+      'कैलोरियूं खाधे जी टेबल मां अचनि थियूं। ऐप में कंहिं खाधे ते टैप करे उहो या उन जी मात्रा बदिलाए सघो था।';
+
+  @override
+  String get startLogged => 'बसि एतिरो ई।';
+
+  @override
+  String get startLoggedNote =>
+      'हर भोजन ऐं नाश्ते खां पोइ, ऐं कुझु पीअण खां पोइ बि, इएं ई करियो। अंदाज़ो लिखणु कुझु न लिखण खां बेहतर आहे।';
+
+  @override
+  String get startOtherWay => 'ॿियो तरीक़ो आज़मायो';
 }

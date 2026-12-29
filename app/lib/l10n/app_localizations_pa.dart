@@ -4873,4 +4873,141 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get timeLater => 'ਬਾਅਦ ਵਿੱਚ';
+
+  @override
+  String get startNew => 'ਕੀ ਕੈਲੋਰੀਆਂ ਗਿਣਨਾ ਤੁਹਾਡੇ ਲਈ ਨਵਾਂ ਹੈ?';
+
+  @override
+  String get startNewYes => 'ਹਾਂ, ਮੈਨੂੰ ਸਮਝਾਓ';
+
+  @override
+  String get startNewYesNote => '5 ਛੋਟੇ ਪੰਨੇ';
+
+  @override
+  String get startNewNo => 'ਮੈਂ ਪਹਿਲਾਂ ਕੈਲੋਰੀਆਂ ਗਿਣੀਆਂ ਹਨ';
+
+  @override
+  String get startNewNoNote => 'ਸਿਰਫ਼ ਇਹ ਕਿ ਖਾਣਾ ਕਿਵੇਂ ਦਰਜ ਕਰਨਾ ਹੈ';
+
+  @override
+  String get startEnergy => 'ਕੈਲੋਰੀ ਕੀ ਹੁੰਦੀ ਹੈ?';
+
+  @override
+  String get startEnergyNote =>
+      'ਥੋੜ੍ਹੀ ਜਿਹੀ ਊਰਜਾ। ਇਹ ਖਾਣੇ ਤੋਂ ਮਿਲਦੀ ਹੈ ਅਤੇ ਤੁਹਾਡਾ ਸਰੀਰ ਇਸ ਨੂੰ ਵਰਤਦਾ ਹੈ, ਸੌਂਦੇ ਵੇਲੇ ਵੀ। ਐਪ ਇਸ ਨੂੰ kcal ਲਿਖਦੀ ਹੈ।';
+
+  @override
+  String get startEnergySame =>
+      'ਇੱਕ ਚਮਚ ਤੇਲ ਵਿੱਚ ਲਗਭਗ ਓਨੀ ਹੀ ਊਰਜਾ ਹੁੰਦੀ ਹੈ ਜਿੰਨੀ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਵਿੱਚ:';
+
+  @override
+  String get startBalance => 'ਘੱਟ, ਓਨਾ ਹੀ ਜਾਂ ਵੱਧ ਖਾਓ ਤਾਂ?';
+
+  @override
+  String get startBalanceNote =>
+      'ਤੁਹਾਡਾ ਸਰੀਰ ਜਿੰਨੀ ਊਰਜਾ ਵਰਤਦਾ ਹੈ, ਉਸ ਦੇ ਮੁਕਾਬਲੇ।';
+
+  @override
+  String get startLess => 'ਘੱਟ';
+
+  @override
+  String get startSame => 'ਓਨਾ ਹੀ';
+
+  @override
+  String get startMore => 'ਵੱਧ';
+
+  @override
+  String get startLessNote => 'ਹਫ਼ਤੇ ਲੰਘਣ ਨਾਲ ਤੁਹਾਡਾ ਭਾਰ ਹੌਲੀ ਹੌਲੀ ਘਟਦਾ ਹੈ।';
+
+  @override
+  String get startSameNote => 'ਤੁਹਾਡਾ ਭਾਰ ਲਗਭਗ ਓਨਾ ਹੀ ਰਹਿੰਦਾ ਹੈ।';
+
+  @override
+  String get startMoreNote => 'ਹਫ਼ਤੇ ਲੰਘਣ ਨਾਲ ਤੁਹਾਡਾ ਭਾਰ ਹੌਲੀ ਹੌਲੀ ਵਧਦਾ ਹੈ।';
+
+  @override
+  String get startOneDay =>
+      'ਇੱਕ ਦਿਨ ਨਾਲ ਬਹੁਤ ਘੱਟ ਫ਼ਰਕ ਪੈਂਦਾ ਹੈ। ਲੂਣ ਅਤੇ ਪਾਣੀ ਨਾਲ ਵੀ ਭਾਰ ਵਧਦਾ-ਘਟਦਾ ਹੈ।';
+
+  @override
+  String get startThree => 'ਅਸੀਂ ਪ੍ਰੋਟੀਨ, ਕਾਰਬਜ਼ ਅਤੇ ਫ਼ੈਟ ਹਾਂ।';
+
+  @override
+  String get startThreeNote =>
+      'ਖਾਣਾ ਸਾਡੇ ਮੇਲ ਨਾਲ ਬਣਦਾ ਹੈ। ਸਾਡੇ ਰੰਗ ਤੁਹਾਨੂੰ ਪੂਰੀ ਐਪ ਵਿੱਚ ਦਿਸਣਗੇ।';
+
+  @override
+  String get startProtein =>
+      'ਤੁਹਾਡੇ ਸਰੀਰ ਨੂੰ ਬਣਾਉਂਦਾ ਅਤੇ ਉਸ ਦੀ ਮੁਰੰਮਤ ਕਰਦਾ ਹੈ। ਦਾਲ, ਦਹੀਂ, ਅੰਡੇ, ਪਨੀਰ, ਮੱਛੀ।';
+
+  @override
+  String get startCarbs => 'ਛੇਤੀ ਮਿਲਣ ਵਾਲੀ ਊਰਜਾ। ਚੌਲ, ਰੋਟੀ, ਫਲ, ਖੰਡ।';
+
+  @override
+  String get startFatIs =>
+      'ਥੋੜ੍ਹੀ ਥਾਂ ਵਿੱਚ ਬਹੁਤ ਸਾਰੀ ਊਰਜਾ। ਤੇਲ, ਘਿਓ, ਮੂੰਗਫਲੀ, ਬਦਾਮ।';
+
+  @override
+  String get startDay => 'ਰੋਜ਼ ਦਾ ਇੱਕ ਅੰਕੜਾ';
+
+  @override
+  String get startDayNote =>
+      'ਤੁਹਾਡਾ ਟੀਚਾ ਦੱਸਦਾ ਹੈ ਕਿ ਦਿਨ ਵਿੱਚ ਲਗਭਗ ਕਿੰਨਾ ਖਾਣਾ ਹੈ। ਇਹ ਅੰਕੜਾ ਸਿਰਫ਼ ਇੱਕ ਉਦਾਹਰਨ ਹੈ।';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal ਵਿੱਚੋਂ';
+  }
+
+  @override
+  String get startDayWeek =>
+      'ਥੋੜ੍ਹਾ ਵੱਧ ਜਾਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਠੀਕ ਹੈ। ਗੱਲ ਪੂਰੇ ਹਫ਼ਤੇ ਦੀ ਹੈ, ਇੱਕ ਦਿਨ ਦੀ ਨਹੀਂ।';
+
+  @override
+  String startLog(Object log) {
+    return 'ਖਾਣ ਤੋਂ ਬਾਅਦ “$log” ’ਤੇ ਟੈਪ ਕਰੋ';
+  }
+
+  @override
+  String get startLogNote =>
+      'ਇਹ ਐਪ ਵਿੱਚ ਸਭ ਤੋਂ ਹੇਠਾਂ ਹਰਾ ਬਟਨ ਹੈ। ਇੱਥੇ ਅਜ਼ਮਾ ਕੇ ਵੇਖੋ। ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।';
+
+  @override
+  String get startLogEmpty => 'ਇੱਥੇ ਅਜੇ ਕੁਝ ਨਹੀਂ';
+
+  @override
+  String get startWay => 'ਇੱਕ ਤਰੀਕਾ ਚੁਣੋ';
+
+  @override
+  String get startWayNote =>
+      'ਆਵਾਜ਼ ਅਤੇ ਫ਼ੋਟੋ ਲਈ ਕਿਸੇ AI ਸੇਵਾ ਦੀ ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ। ਇਸ ਦੀ ਗੱਲ ਬਾਅਦ ਵਿੱਚ ਕਰਾਂਗੇ।';
+
+  @override
+  String get startCheck => 'ਜਾਂਚ ਲਓ';
+
+  @override
+  String get startCheckSaid => 'ਤੁਸੀਂ ਕਿਹਾ: “ਦਾਲ ਤੇ ਦੋ ਰੋਟੀਆਂ।”';
+
+  @override
+  String get startCheckPhoto => 'ਤੁਸੀਂ ਆਪਣੀ ਥਾਲੀ ਦੀ ਫ਼ੋਟੋ ਖਿੱਚੀ।';
+
+  @override
+  String get startCheckSearch => 'ਤੁਸੀਂ “ਦਾਲ” ਲਿਖਿਆ।';
+
+  @override
+  String get startCheckScan => 'ਤੁਸੀਂ ਕੈਮਰਾ ਪੈਕਟ ਦੇ ਸਾਹਮਣੇ ਰੱਖਿਆ।';
+
+  @override
+  String get startCheckNote =>
+      'ਕੈਲੋਰੀਆਂ ਫ਼ੂਡ ਟੇਬਲ ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ। ਐਪ ਵਿੱਚ ਕੋਈ ਚੀਜ਼ ਜਾਂ ਉਸ ਦੀ ਮਾਤਰਾ ਬਦਲਣ ਲਈ ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।';
+
+  @override
+  String get startLogged => 'ਬੱਸ, ਇੰਨਾ ਹੀ।';
+
+  @override
+  String get startLoggedNote =>
+      'ਹਰ ਖਾਣੇ, ਸਨੈਕ ਅਤੇ ਪੀਣ ਵਾਲੀ ਚੀਜ਼ ਤੋਂ ਬਾਅਦ ਇਸੇ ਤਰ੍ਹਾਂ ਕਰੋ। ਕੁਝ ਨਾ ਲਿਖਣ ਨਾਲੋਂ ਅੰਦਾਜ਼ਾ ਚੰਗਾ ਹੈ।';
+
+  @override
+  String get startOtherWay => 'ਹੋਰ ਤਰੀਕਾ ਅਜ਼ਮਾਓ';
 }

@@ -7744,6 +7744,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get timeLater;
+
+  /// No description provided for @startNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Is counting calories new to you?'**
+  String get startNew;
+
+  /// No description provided for @startNewYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, explain it to me'**
+  String get startNewYes;
+
+  /// No description provided for @startNewYesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'5 short pages'**
+  String get startNewYesNote;
+
+  /// No description provided for @startNewNo.
+  ///
+  /// In en, this message translates to:
+  /// **'I have counted before'**
+  String get startNewNo;
+
+  /// No description provided for @startNewNoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only how to log a meal'**
+  String get startNewNoNote;
+
+  /// No description provided for @startEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a calorie?'**
+  String get startEnergy;
+
+  /// No description provided for @startEnergyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A small amount of energy. Food gives it, and your body uses it, even while you sleep. The app writes it as kcal.'**
+  String get startEnergyNote;
+
+  /// No description provided for @startEnergySame.
+  ///
+  /// In en, this message translates to:
+  /// **'One spoon of oil has about as much energy as one of these:'**
+  String get startEnergySame;
+
+  /// No description provided for @startBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat less, the same or more?'**
+  String get startBalance;
+
+  /// No description provided for @startBalanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with what your body uses.'**
+  String get startBalanceNote;
+
+  /// No description provided for @startLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get startLess;
+
+  /// No description provided for @startSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same'**
+  String get startSame;
+
+  /// No description provided for @startMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get startMore;
+
+  /// No description provided for @startLessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Over weeks, your weight slowly goes down.'**
+  String get startLessNote;
+
+  /// No description provided for @startSameNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight stays about the same.'**
+  String get startSameNote;
+
+  /// No description provided for @startMoreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Over weeks, your weight slowly goes up.'**
+  String get startMoreNote;
+
+  /// No description provided for @startOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'One day changes very little. Salt and water move the scales too.'**
+  String get startOneDay;
+
+  /// No description provided for @startThree.
+  ///
+  /// In en, this message translates to:
+  /// **'We are protein, carbs and fat.'**
+  String get startThree;
+
+  /// No description provided for @startThreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Food is a mix of us. You will see our colours all over the app.'**
+  String get startThreeNote;
+
+  /// No description provided for @startProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds and repairs your body. Dal, curd, eggs, paneer, fish.'**
+  String get startProtein;
+
+  /// No description provided for @startCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick energy. Rice, roti, fruit, sugar.'**
+  String get startCarbs;
+
+  /// No description provided for @startFatIs.
+  ///
+  /// In en, this message translates to:
+  /// **'A lot of energy in a small space. Oil, ghee, nuts.'**
+  String get startFatIs;
+
+  /// No description provided for @startDay.
+  ///
+  /// In en, this message translates to:
+  /// **'One number a day'**
+  String get startDay;
+
+  /// No description provided for @startDayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is about how much to eat in a day. This one is only an example.'**
+  String get startDayNote;
+
+  /// No description provided for @startDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {kcal}'**
+  String startDayOf(Object kcal);
+
+  /// No description provided for @startDayWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more or less is fine. The week counts, not one day.'**
+  String get startDayWeek;
+
+  /// No description provided for @startLog.
+  ///
+  /// In en, this message translates to:
+  /// **'After you eat, tap {log}'**
+  String startLog(Object log);
+
+  /// No description provided for @startLogNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It is the green button at the bottom of the app. Try it here. Nothing is saved.'**
+  String get startLogNote;
+
+  /// No description provided for @startLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get startLogEmpty;
+
+  /// No description provided for @startWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a way'**
+  String get startWay;
+
+  /// No description provided for @startWayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice and photos need a key from an AI service. We come to that later.'**
+  String get startWayNote;
+
+  /// No description provided for @startCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it'**
+  String get startCheck;
+
+  /// No description provided for @startCheckSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You said: “Dal and two rotis.”'**
+  String get startCheckSaid;
+
+  /// No description provided for @startCheckPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'You took a photo of your plate.'**
+  String get startCheckPhoto;
+
+  /// No description provided for @startCheckSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'You typed “dal”.'**
+  String get startCheckSearch;
+
+  /// No description provided for @startCheckScan.
+  ///
+  /// In en, this message translates to:
+  /// **'You held the camera on a packet.'**
+  String get startCheckScan;
+
+  /// No description provided for @startCheckNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The calories come from a food table. In the app you tap a food to change it or its amount.'**
+  String get startCheckNote;
+
+  /// No description provided for @startLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'That is all.'**
+  String get startLogged;
+
+  /// No description provided for @startLoggedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The same after every meal, snack and drink. A guess is better than nothing.'**
+  String get startLoggedNote;
+
+  /// No description provided for @startOtherWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another way'**
+  String get startOtherWay;
 }
 
 class _AppLocalizationsDelegate

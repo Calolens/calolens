@@ -47,14 +47,14 @@
   "look_next": "More pictures",
   "look": [
     ["diary", "Diary", "Your day in one number", "The diary shows 900 calories eaten today, with protein, carbs and fat"],
+    ["start", "New to calories?", "The app explains them in about a minute", "A page asks: What is a calorie? A spoon of oil and three katoris of rasam balance on a seesaw"],
     ["summary", "Summary", "Written by Sarvam AI from your numbers", "A saved meal with a short summary in Hindi"],
     ["scan", "Scan", "Reads the table on a packet, without internet", "A photo of a nutrition table above the numbers read from it"],
     ["foods", "Foods", "15,772 foods, and you can correct each one", "A list of foods with pictures and calories"],
     ["goal", "Goal", "Worked out from you, not from a template", "A daily goal in calories with protein, carbs and fat"],
     ["figure", "Workouts", "74 exercises that show how they move", "A drawn figure doing a barbell squat, with tips below"],
     ["trends", "Trends", "Your week, your weight, your training", "Bars for the calories of each day of the week"],
-    ["hold", "Hold and slide", "Your usual breakfast in one movement", "The choices that rise above the Log button"],
-    ["notes", "Reminders", "Only if you want them", "Switches for reminders of meals, workouts and more"]
+    ["hold", "Hold and slide", "Your usual breakfast in one movement", "The choices that rise above the Log button"]
   ],
   "look_note": "Drawn from the app's code with example meals. The packet is made up.",
 

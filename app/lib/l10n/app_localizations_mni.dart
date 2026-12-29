@@ -4853,4 +4853,139 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get timeLater => 'ꯍꯦꯟꯅ ꯊꯦꯡꯅ';
+
+  @override
+  String get startNew => 'ꯀꯦꯂꯣꯔꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯕ ꯑꯗꯣꯝꯒꯤꯗꯃꯛ ꯑꯅꯧꯕꯔꯥ?';
+
+  @override
+  String get startNewYes => 'ꯍꯣꯌ, ꯑꯩꯉꯣꯟꯗ ꯇꯥꯛꯄꯤꯌꯨ';
+
+  @override
+  String get startNewYesNote => 'ꯑꯇꯦꯟꯕ ꯄꯦꯖ 5';
+
+  @override
+  String get startNewNo => 'ꯑꯩꯅ ꯍꯥꯟꯅ ꯍꯤꯁꯥꯕ ꯇꯧꯔꯝꯃꯤ';
+
+  @override
+  String get startNewNoNote => 'ꯆꯥꯛ ꯀꯔꯝꯅ ꯏꯁꯤꯟꯒꯗꯒꯦ ꯈꯛꯇ';
+
+  @override
+  String get startEnergy => 'ꯀꯦꯂꯣꯔꯤ ꯍꯥꯢꯕꯁꯤ ꯀꯔꯤꯅꯣ?';
+
+  @override
+  String get startEnergyNote =>
+      'ꯑꯦꯅꯔꯖꯤ ꯈꯔꯅꯤ꯫ ꯃꯁꯤ ꯆꯤꯟꯖꯥꯛꯇꯒꯤ ꯐꯪꯉꯤ, ꯑꯃꯁꯨꯡ ꯑꯗꯣꯝꯒꯤ ꯍꯛꯆꯥꯡꯅ ꯃꯁꯤ ꯁꯤꯖꯤꯟꯅꯩ, ꯇꯨꯝꯂꯤꯉꯩꯗꯁꯨ꯫ ꯑꯦꯞ ꯑꯁꯤꯅ ꯃꯁꯤ kcal ꯍꯥꯢꯅ ꯏꯏ꯫';
+
+  @override
+  String get startEnergySame =>
+      'ꯊꯥꯎ ꯆꯥꯃꯆ ꯑꯃꯗ ꯌꯥꯎꯕ ꯑꯦꯅꯔꯖꯤ ꯑꯁꯤ ꯃꯈꯥꯗ ꯂꯩꯕ ꯑꯁꯤꯒꯤ ꯑꯃꯍꯦꯛꯇꯗ ꯌꯥꯎꯕꯒ ꯆꯥꯎꯔꯥꯛꯅ ꯃꯥꯟꯅꯩ:';
+
+  @override
+  String get startBalance => 'ꯍꯟꯊꯅ, ꯃꯥꯟꯅꯅ ꯅꯠꯇ꯭ꯔꯒ ꯍꯦꯟꯅ ꯆꯥꯕ?';
+
+  @override
+  String get startBalanceNote => 'ꯑꯗꯣꯝꯒꯤ ꯍꯛꯆꯥꯡꯅ ꯁꯤꯖꯤꯟꯅꯕ ꯆꯥꯡꯒ ꯆꯥꯡꯗꯝꯅꯕꯗ꯫';
+
+  @override
+  String get startLess => 'ꯍꯟꯊꯅ';
+
+  @override
+  String get startSame => 'ꯃꯥꯟꯅꯅ';
+
+  @override
+  String get startMore => 'ꯍꯦꯟꯅ';
+
+  @override
+  String get startLessNote => 'ꯆꯌꯣꯜ ꯈꯔꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕ ꯇꯞꯅ ꯇꯞꯅ ꯍꯟꯊꯢ꯫';
+
+  @override
+  String get startSameNote => 'ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕ ꯆꯥꯎꯔꯥꯛꯅ ꯃꯥꯟꯅꯅ ꯂꯩ꯫';
+
+  @override
+  String get startMoreNote => 'ꯆꯌꯣꯜ ꯈꯔꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯗꯣꯝꯒꯤ ꯑꯔꯨꯝꯕ ꯇꯞꯅ ꯇꯞꯅ ꯍꯦꯟꯒꯠꯂꯤ꯫';
+
+  @override
+  String get startOneDay =>
+      'ꯅꯨꯃꯤꯠ ꯑꯃꯅ ꯌꯥꯝꯅ ꯈꯔꯇꯪ ꯍꯣꯡꯍꯜꯂꯤ꯫ ꯊꯨꯝ ꯑꯃꯁꯨꯡ ꯏꯁꯤꯡꯅꯁꯨ ꯑꯔꯨꯝꯕ ꯍꯦꯟꯒꯠꯍꯜꯂꯤ ꯅꯠꯇ꯭ꯔꯒ ꯍꯟꯊꯍꯜꯂꯤ꯫';
+
+  @override
+  String get startThree => 'ꯑꯩꯈꯣꯌ ꯄ꯭ꯔꯣꯇꯤꯟ, ꯀꯥꯔꯕ ꯑꯃꯁꯨꯡ ꯐꯦꯠꯅꯤ꯫';
+
+  @override
+  String get startThreeNote =>
+      'ꯆꯤꯟꯖꯥꯛꯇ ꯑꯩꯈꯣꯌ ꯌꯥꯟꯁꯤꯟꯅꯗꯨꯅ ꯂꯩ꯫ ꯑꯦꯞ ꯄꯨꯝꯕꯗ ꯑꯩꯈꯣꯌꯒꯤ ꯃꯆꯨ ꯎꯒꯅꯤ꯫';
+
+  @override
+  String get startProtein =>
+      'ꯍꯛꯆꯥꯡ ꯁꯦꯝꯃꯤ ꯑꯃꯁꯨꯡ ꯁꯦꯝꯖꯤꯜꯂꯤ꯫ ꯗꯥꯜ, ꯗꯍꯤ, ꯌꯦꯔꯨꯝ, ꯄꯅꯤꯔ, ꯉꯥ꯫';
+
+  @override
+  String get startCarbs => 'ꯊꯨꯅ ꯑꯦꯅꯔꯖꯤ ꯄꯤꯢ꯫ ꯆꯥꯛ, ꯔꯣꯇꯤ, ꯎꯍꯩ, ꯆꯤꯅꯤ꯫';
+
+  @override
+  String get startFatIs => 'ꯃꯐꯝ ꯈꯔꯇꯪꯗ ꯑꯦꯅꯔꯖꯤ ꯌꯥꯝꯅ ꯌꯥꯎꯏ꯫ ꯊꯥꯎ, ꯘꯤ, ꯕꯥꯗꯥꯝ꯫';
+
+  @override
+  String get startDay => 'ꯅꯨꯃꯤꯠ ꯑꯃꯗ ꯃꯁꯤꯡ ꯑꯃ';
+
+  @override
+  String get startDayNote =>
+      'ꯅꯨꯃꯤꯠ ꯑꯃꯗ ꯆꯥꯎꯔꯥꯛꯅ ꯀꯌꯥ ꯆꯥꯒꯗꯒꯦ ꯍꯥꯢꯕꯗꯨ ꯑꯗꯣꯝꯒꯤ ꯄꯥꯟꯗꯝꯅꯤ꯫ ꯃꯁꯤꯡ ꯑꯁꯤ ꯈꯨꯗꯝ ꯑꯃ ꯈꯛꯇꯅꯤ꯫';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal ꯒꯤ ꯃꯅꯨꯡꯗ';
+  }
+
+  @override
+  String get startDayWeek =>
+      'ꯈꯔ ꯍꯦꯟꯂꯕꯁꯨ ꯍꯟꯊꯔꯕꯁꯨ ꯌꯥꯢ꯫ ꯅꯨꯃꯤꯠ ꯑꯃ ꯅꯠꯇꯦ, ꯆꯌꯣꯜ ꯑꯄꯨꯟꯕꯅ ꯃꯔꯨꯑꯣꯢ꯫';
+
+  @override
+  String startLog(Object log) {
+    return 'ꯆꯥꯔꯕ ꯃꯇꯨꯡꯗ “$log” ꯅꯝꯕꯤꯌꯨ';
+  }
+
+  @override
+  String get startLogNote =>
+      'ꯃꯁꯤ ꯑꯦꯞ ꯑꯁꯤꯒꯤ ꯃꯈꯥꯗ ꯂꯩꯕ ꯑꯁꯪꯕ ꯕꯇꯟ ꯑꯗꯨꯅꯤ꯫ ꯃꯐꯝ ꯑꯁꯤꯗ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫ ꯀꯔꯤꯃꯠꯇ ꯁꯦꯚ ꯇꯧꯔꯣꯢ꯫';
+
+  @override
+  String get startLogEmpty => 'ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯀꯔꯤꯃꯠꯇ ꯂꯩꯇ꯭ꯔꯤ';
+
+  @override
+  String get startWay => 'ꯃꯑꯣꯡ ꯑꯃ ꯈꯟꯕꯤꯌꯨ';
+
+  @override
+  String get startWayNote =>
+      'ꯈꯣꯟꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯐꯣꯇꯣꯒꯤꯗꯃꯛ AI ꯁꯦꯕꯥ ꯑꯃꯒꯤ API ꯀꯤ ꯃꯊꯧ ꯇꯥꯢ꯫ ꯃꯗꯨꯒꯤ ꯃꯔꯃꯗ ꯃꯇꯨꯡꯗ ꯇꯥꯛꯀꯅꯤ꯫';
+
+  @override
+  String get startCheck => 'ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ';
+
+  @override
+  String get startCheckSaid => 'ꯑꯗꯣꯝꯅ ꯍꯥꯢꯈꯤ: “ꯗꯥꯜ ꯑꯃꯁꯨꯡ ꯔꯣꯇꯤ ꯑꯅꯤ꯫”';
+
+  @override
+  String get startCheckPhoto => 'ꯑꯗꯣꯝꯅ ꯑꯗꯣꯝꯒꯤ ꯊꯥꯂꯤꯒꯤ ꯐꯣꯇꯣ ꯂꯧꯈꯤ꯫';
+
+  @override
+  String get startCheckSearch => 'ꯑꯗꯣꯝꯅ “ꯗꯥꯜ” ꯇꯥꯏꯞ ꯇꯧꯈꯤ꯫';
+
+  @override
+  String get startCheckScan => 'ꯑꯗꯣꯝꯅ ꯀꯦꯃꯦꯔꯥ ꯄꯦꯀꯦꯠ ꯑꯃꯗ ꯃꯥꯏꯑꯣꯟꯁꯤꯟꯈꯤ꯫';
+
+  @override
+  String get startCheckNote =>
+      'ꯀꯦꯂꯣꯔꯤ ꯑꯁꯤ ꯆꯤꯟꯖꯥꯛꯀꯤ ꯇꯦꯕꯜꯗꯒꯤ ꯂꯧꯢ꯫ ꯑꯦꯞ ꯑꯁꯤꯗ ꯆꯤꯟꯖꯥꯛ ꯅꯠꯇ꯭ꯔꯒ ꯃꯁꯤꯒꯤ ꯆꯥꯡ ꯍꯣꯡꯗꯣꯛꯅꯕ ꯆꯤꯟꯖꯥꯛ ꯑꯗꯨ ꯅꯝꯕꯤꯌꯨ꯫';
+
+  @override
+  String get startLogged => 'ꯃꯁꯤ ꯈꯛꯇꯅꯤ꯫';
+
+  @override
+  String get startLoggedNote =>
+      'ꯆꯥꯛ, ꯁ꯭ꯅꯦꯛꯁ ꯑꯃꯁꯨꯡ ꯊꯛꯅꯕ ꯈꯨꯗꯤꯡꯒꯤ ꯃꯇꯨꯡꯗ ꯃꯁꯤꯒꯨꯝꯅ ꯇꯧꯕꯤꯌꯨ꯫ ꯀꯔꯤꯃꯠꯇ ꯏꯗꯕꯗꯒꯤ ꯈꯟꯗꯨꯅ ꯏꯕꯅ ꯍꯦꯟꯅ ꯐꯩ꯫';
+
+  @override
+  String get startOtherWay => 'ꯑꯇꯣꯞꯄ ꯃꯑꯣꯡ ꯍꯣꯠꯅꯕꯤꯌꯨ';
 }

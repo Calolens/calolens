@@ -4871,4 +4871,141 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get timeLater => 'بعد میں';
+
+  @override
+  String get startNew => 'کیا کیلوریز گننا آپ کے لیے نیا ہے؟';
+
+  @override
+  String get startNewYes => 'ہاں، مجھے سمجھائیں';
+
+  @override
+  String get startNewYesNote => '5 چھوٹے صفحے';
+
+  @override
+  String get startNewNo => 'میں نے پہلے بھی گنی ہیں';
+
+  @override
+  String get startNewNoNote => 'صرف کھانا درج کرنے کا طریقہ';
+
+  @override
+  String get startEnergy => 'کیلوری کیا ہے؟';
+
+  @override
+  String get startEnergyNote =>
+      'توانائی کی ایک چھوٹی سی مقدار۔ یہ کھانے سے ملتی ہے، اور آپ کا جسم اسے استعمال کرتا ہے، سوتے وقت بھی۔ ایپ اسے kcal لکھتی ہے۔';
+
+  @override
+  String get startEnergySame =>
+      'ایک چمچ تیل میں تقریباً اتنی ہی توانائی ہے جتنی ان میں سے کسی ایک میں:';
+
+  @override
+  String get startBalance => 'کم کھائیں، اتنا ہی یا زیادہ؟';
+
+  @override
+  String get startBalanceNote =>
+      'آپ کا جسم جتنا استعمال کرتا ہے، اس کے مقابلے میں۔';
+
+  @override
+  String get startLess => 'کم';
+
+  @override
+  String get startSame => 'اتنا ہی';
+
+  @override
+  String get startMore => 'زیادہ';
+
+  @override
+  String get startLessNote => 'کئی ہفتوں میں آپ کا وزن آہستہ آہستہ کم ہوتا ہے۔';
+
+  @override
+  String get startSameNote => 'آپ کا وزن تقریباً اتنا ہی رہتا ہے۔';
+
+  @override
+  String get startMoreNote => 'کئی ہفتوں میں آپ کا وزن آہستہ آہستہ بڑھتا ہے۔';
+
+  @override
+  String get startOneDay =>
+      'ایک دن سے بہت کم فرق پڑتا ہے۔ نمک اور پانی سے بھی مشین پر وزن گھٹتا بڑھتا ہے۔';
+
+  @override
+  String get startThree => 'ہم ہیں پروٹین، کاربس اور چکنائی۔';
+
+  @override
+  String get startThreeNote =>
+      'کھانا ہم سے مل کر بنتا ہے۔ ہمارے رنگ آپ کو پوری ایپ میں نظر آئیں گے۔';
+
+  @override
+  String get startProtein =>
+      'جسم کو بناتا ہے اور اس کی مرمت کرتا ہے۔ دال، دہی، انڈے، پنیر، مچھلی۔';
+
+  @override
+  String get startCarbs => 'جلدی ملنے والی توانائی۔ چاول، روٹی، پھل، چینی۔';
+
+  @override
+  String get startFatIs =>
+      'تھوڑی سی مقدار میں بہت توانائی۔ تیل، گھی، بادام، مونگ پھلی۔';
+
+  @override
+  String get startDay => 'ہر دن کا ایک نمبر';
+
+  @override
+  String get startDayNote =>
+      'آپ کا ہدف بتاتا ہے کہ دن میں تقریباً کتنا کھانا ہے۔ یہ صرف ایک مثال ہے۔';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal میں سے';
+  }
+
+  @override
+  String get startDayWeek =>
+      'تھوڑا کم یا زیادہ ہو تو کوئی بات نہیں۔ پورا ہفتہ اہم ہے، ایک دن نہیں۔';
+
+  @override
+  String startLog(Object log) {
+    return 'کھانے کے بعد “$log” دبائیں';
+  }
+
+  @override
+  String get startLogNote =>
+      'یہ ایپ میں سب سے نیچے سبز بٹن ہے۔ یہاں آزما کر دیکھیں۔ کچھ بھی محفوظ نہیں ہوگا۔';
+
+  @override
+  String get startLogEmpty => 'ابھی یہاں کچھ نہیں';
+
+  @override
+  String get startWay => 'ایک طریقہ چنیں';
+
+  @override
+  String get startWayNote =>
+      'آواز اور تصویر کے لیے کسی AI سروس کی کلید چاہیے۔ اس کی بات ہم بعد میں کریں گے۔';
+
+  @override
+  String get startCheck => 'چیک کریں';
+
+  @override
+  String get startCheckSaid => 'آپ نے کہا: “دال اور دو روٹی۔”';
+
+  @override
+  String get startCheckPhoto => 'آپ نے اپنی پلیٹ کی تصویر لی۔';
+
+  @override
+  String get startCheckSearch => 'آپ نے “دال” لکھا۔';
+
+  @override
+  String get startCheckScan => 'آپ نے کیمرا ایک پیکٹ کے سامنے رکھا۔';
+
+  @override
+  String get startCheckNote =>
+      'کیلوریز غذائی ٹیبل سے آتی ہیں۔ ایپ میں کسی غذا یا اس کی مقدار کو بدلنے کے لیے اس غذا پر ٹیپ کریں۔';
+
+  @override
+  String get startLogged => 'بس اتنا ہی۔';
+
+  @override
+  String get startLoggedNote =>
+      'ہر کھانے اور اسنیک کے بعد، اور کچھ پینے کے بعد بھی، یہی کریں۔ اندازہ لکھنا کچھ نہ لکھنے سے بہتر ہے۔';
+
+  @override
+  String get startOtherWay => 'دوسرا طریقہ آزمائیں';
 }

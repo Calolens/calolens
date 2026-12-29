@@ -4867,4 +4867,143 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get timeLater => 'थोह्‌ड़ा बाद च';
+
+  @override
+  String get startNew => 'क्या कैलोरी गिनना तुंदे आस्तै नमां ऐ?';
+
+  @override
+  String get startNewYes => 'हां, मिगी समझाओ';
+
+  @override
+  String get startNewYesNote => '5 निक्के सफे';
+
+  @override
+  String get startNewNo => 'में पैह्‌लें कैलोरी गिनी ऐ';
+
+  @override
+  String get startNewNoNote => 'सिर्फ एह जे खाना कियां दर्ज करना ऐ';
+
+  @override
+  String get startEnergy => 'कैलोरी केह होंदी ऐ?';
+
+  @override
+  String get startEnergyNote =>
+      'थोह्‌ड़ी जनेही ऊर्जा। एह खाने थमां मिलदी ऐ ते तुंदा शरीर इसी बरतदा ऐ, सौंदे मौकै बी। ऐप इसी kcal लिखदी ऐ।';
+
+  @override
+  String get startEnergySame =>
+      'इक चमच तेल च तकरीबन उन्नी गै ऊर्जा होंदी ऐ जिन्नी इंदे चा कुसै इक च:';
+
+  @override
+  String get startBalance => 'घट्ट, उन्ना गै जां मता खाओ तां?';
+
+  @override
+  String get startBalanceNote =>
+      'तुंदा शरीर जिन्नी ऊर्जा खर्च करदा ऐ, उसदे मकाबले।';
+
+  @override
+  String get startLess => 'घट्ट';
+
+  @override
+  String get startSame => 'उन्ना गै';
+
+  @override
+  String get startMore => 'मता';
+
+  @override
+  String get startLessNote =>
+      'हफ्ते बीतने कन्नै तुंदा भार बल्लें बल्लें घटदा ऐ।';
+
+  @override
+  String get startSameNote => 'तुंदा भार तकरीबन उन्ना गै रौंह्‌दा ऐ।';
+
+  @override
+  String get startMoreNote =>
+      'हफ्ते बीतने कन्नै तुंदा भार बल्लें बल्लें बधदा ऐ।';
+
+  @override
+  String get startOneDay =>
+      'इक दिनै कन्नै बड़ा घट्ट फर्क पौंदा ऐ। लून ते पानी कन्नै बी भार बधदा-घटदा ऐ।';
+
+  @override
+  String get startThree => 'अस प्रोटीन, कार्ब्स ते वसा आं।';
+
+  @override
+  String get startThreeNote =>
+      'खाना साढ़े मेल कन्नै बनदा ऐ। साढ़े रंग तुसेंगी सारी ऐप च नजर औङन।';
+
+  @override
+  String get startProtein =>
+      'तुंदे शरीरै गी बनांदा ऐ ते उसदी मरम्मत करदा ऐ। दाल, देहीं, अंडे, पनीर, मच्छी।';
+
+  @override
+  String get startCarbs => 'तौले मिलने आह्‌ली ऊर्जा। चौल, रुट्टी, फल, खंड।';
+
+  @override
+  String get startFatIs =>
+      'थोह्‌ड़ी जगह च मती ऊर्जा। तेल, घ्यो, मूंगफली, बदाम।';
+
+  @override
+  String get startDay => 'रोज दा इक नंबर';
+
+  @override
+  String get startDayNote =>
+      'तुंदा टीचा दसदा ऐ जे दिनै च तकरीबन किन्ना खाना ऐ। एह नंबर सिर्फ इक मसाल ऐ।';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal चा';
+  }
+
+  @override
+  String get startDayWeek =>
+      'थोह्‌ड़ा बद्ध जां घट्ट होऐ तां ठीक ऐ। गल्ल पूरे हफ्ते दी ऐ, इक दिनै दी नेईं।';
+
+  @override
+  String startLog(Object log) {
+    return 'खाने दे बाद “$log” पर टैप करो';
+  }
+
+  @override
+  String get startLogNote =>
+      'एह ऐप च सभनें कोला थल्लै सैल्ला बटन ऐ। इत्थै अजमाइयै दिक्खो। किश बी सेव नेईं होंदा।';
+
+  @override
+  String get startLogEmpty => 'इत्थै अजें किश नेईं';
+
+  @override
+  String get startWay => 'इक तरीका चुनो';
+
+  @override
+  String get startWayNote =>
+      'अवाज ते फोटो आस्तै कुसै AI सेवा दी कुंजी चाहिदी ऐ। इसदी गल्ल बाद च करगे।';
+
+  @override
+  String get startCheck => 'जांची लैओ';
+
+  @override
+  String get startCheckSaid => 'तुसें आखेआ: “दाल ते दो रुट्टियां।”';
+
+  @override
+  String get startCheckPhoto => 'तुसें अपनी थाली दी फोटो खिच्ची।';
+
+  @override
+  String get startCheckSearch => 'तुसें “दाल” टाइप कीता।';
+
+  @override
+  String get startCheckScan => 'तुसें कैमरा पैकेट दे सामनै रक्खेआ।';
+
+  @override
+  String get startCheckNote =>
+      'कैलोरी खाने दी सूची थमां औंदी ऐ। ऐप च कुसै चीजा जां उसदी मात्रा गी बदलने आस्तै उस पर टैप करो।';
+
+  @override
+  String get startLogged => 'बस, इन्ना गै।';
+
+  @override
+  String get startLoggedNote =>
+      'हर खाने, नाश्ते ते पीने आह्‌ली चीजा दे बाद इयां गै करो। किश नेईं लिखने कोला अंदाजा खरा ऐ।';
+
+  @override
+  String get startOtherWay => 'होर तरीका अजमाओ';
 }

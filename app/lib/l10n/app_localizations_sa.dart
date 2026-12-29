@@ -4893,4 +4893,141 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get timeLater => 'इतः पश्चात्';
+
+  @override
+  String get startNew => 'किं कैलरीगणना भवत्कृते नूतना?';
+
+  @override
+  String get startNewYes => 'आम्, मां बोधयतु';
+
+  @override
+  String get startNewYesNote => '5 लघूनि पृष्ठानि';
+
+  @override
+  String get startNewNo => 'मया पूर्वं गणना कृता';
+
+  @override
+  String get startNewNoNote => 'केवलं भोजनं कथं लेखनीयम् इति';
+
+  @override
+  String get startEnergy => 'कैलरी नाम किम्?';
+
+  @override
+  String get startEnergyNote =>
+      'ऊर्जायाः अल्पं परिमाणम्। आहारः ऊर्जां ददाति, शरीरं च तस्याः उपयोगं करोति, निद्रायाम् अपि। अनुप्रयोगः कैलरीं kcal इति लिखति।';
+
+  @override
+  String get startEnergySame =>
+      'एकचमसमिते तैले यावती ऊर्जा अस्ति, प्रायः तावती एव एतेषु एकैकस्मिन् अस्ति:';
+
+  @override
+  String get startBalance => 'न्यूनं, समानम् अधिकं वा खादनम्?';
+
+  @override
+  String get startBalanceNote =>
+      'शरीरं यावतीम् ऊर्जाम् उपयुङ्क्ते, तया सह तुलना।';
+
+  @override
+  String get startLess => 'न्यूनम्';
+
+  @override
+  String get startSame => 'समानम्';
+
+  @override
+  String get startMore => 'अधिकम्';
+
+  @override
+  String get startLessNote =>
+      'कतिपयेषु सप्ताहेषु शरीरभारः शनैः शनैः न्यूनीभवति।';
+
+  @override
+  String get startSameNote => 'शरीरभारः प्रायः समानः तिष्ठति।';
+
+  @override
+  String get startMoreNote => 'कतिपयेषु सप्ताहेषु शरीरभारः शनैः शनैः वर्धते।';
+
+  @override
+  String get startOneDay =>
+      'एकेन दिनेन अत्यल्पं परिवर्तनं भवति। लवणेन जलेन च अपि तुलायां शरीरभारः न्यूनः अधिकः वा दृश्यते।';
+
+  @override
+  String get startThree => 'वयं प्रोटीनं, कार्बोहाइड्रेटं, वसा च।';
+
+  @override
+  String get startThreeNote =>
+      'आहारः अस्माकं मिश्रणम् अस्ति। अनुप्रयोगे सर्वत्र अस्माकं वर्णाः दृश्यन्ते।';
+
+  @override
+  String get startProtein =>
+      'शरीरस्य निर्माणं क्षतिपूरणं च करोति। दाल, दधि, अण्डानि, पनीरं, मत्स्याः।';
+
+  @override
+  String get startCarbs => 'शीघ्रं लभ्या ऊर्जा। ओदनं, रोटी, फलानि, शर्करा।';
+
+  @override
+  String get startFatIs => 'अल्पे स्थाने बह्वी ऊर्जा। तैलं, घृतं, शुष्कफलानि।';
+
+  @override
+  String get startDay => 'प्रतिदिनम् एका सङ्ख्या';
+
+  @override
+  String get startDayNote =>
+      'एकस्मिन् दिने प्रायः कियत् खादनीयम् इति भवदीयं लक्ष्यं दर्शयति। एतत् केवलम् उदाहरणम्।';
+
+  @override
+  String startDayOf(Object kcal) {
+    return '$kcal मध्ये';
+  }
+
+  @override
+  String get startDayWeek =>
+      'किञ्चित् न्यूनम् अधिकं वा भवति चेत् अपि समीचीनम्। एकं दिनं न, सम्पूर्णः सप्ताहः गण्यते।';
+
+  @override
+  String startLog(Object log) {
+    return 'भोजनात् परं “$log” इति स्पृशतु';
+  }
+
+  @override
+  String get startLogNote =>
+      'एषः अनुप्रयोगस्य अधोभागे हरितः पिञ्जः अस्ति। अत्र प्रयतताम्। किमपि न रक्ष्यते।';
+
+  @override
+  String get startLogEmpty => 'अत्र अधुना यावत् किमपि नास्ति';
+
+  @override
+  String get startWay => 'एकं प्रकारं चिनोतु';
+
+  @override
+  String get startWayNote =>
+      'ध्वनये चित्रेभ्यः च AI-सेवायाः कुञ्चिका आवश्यकी। तद्विषये पश्चात् वदामः।';
+
+  @override
+  String get startCheck => 'परिशीलयतु';
+
+  @override
+  String get startCheckSaid => 'भवदीयं वचनम्: “दाल द्वे रोट्यौ च।”';
+
+  @override
+  String get startCheckPhoto => 'भवदीयायाः स्थालिकायाः चित्रं गृहीतम्।';
+
+  @override
+  String get startCheckSearch => '“दाल” इति टङ्कितम्।';
+
+  @override
+  String get startCheckScan => 'कैमरा पुटकस्य सम्मुखे धृता।';
+
+  @override
+  String get startCheckNote =>
+      'कैलरीमानं खाद्यसारण्याः आगच्छति। अनुप्रयोगे खाद्यं तस्य परिमाणं वा परिवर्तयितुं खाद्यं स्पृशतु।';
+
+  @override
+  String get startLogged => 'एतावदेव।';
+
+  @override
+  String get startLoggedNote =>
+      'प्रत्येकस्मात् भोजनात्, अल्पाहारात्, पेयात् च परम् एवमेव। अलेखनात् अनुमानं वरम्।';
+
+  @override
+  String get startOtherWay => 'अन्येन प्रकारेण प्रयतताम्';
 }

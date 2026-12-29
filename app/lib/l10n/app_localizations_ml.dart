@@ -4917,4 +4917,143 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get timeLater => 'കുറച്ച് വൈകി';
+
+  @override
+  String get startNew => 'കലോറി കണക്കാക്കുന്നത് നിങ്ങൾക്ക് പുതിയതാണോ?';
+
+  @override
+  String get startNewYes => 'അതെ, എനിക്ക് പറഞ്ഞുതരൂ';
+
+  @override
+  String get startNewYesNote => '5 ചെറിയ പേജുകൾ';
+
+  @override
+  String get startNewNo => 'ഞാൻ മുൻപ് കണക്കാക്കിയിട്ടുണ്ട്';
+
+  @override
+  String get startNewNoNote => 'ഭക്ഷണം ചേർക്കുന്നത് എങ്ങനെ എന്ന് മാത്രം';
+
+  @override
+  String get startEnergy => 'കലോറി എന്നാൽ എന്താണ്?';
+
+  @override
+  String get startEnergyNote =>
+      'ചെറിയൊരു അളവ് ഊർജം. അത് ഭക്ഷണത്തിൽ നിന്ന് കിട്ടുന്നു, നിങ്ങളുടെ ശരീരം അത് ഉപയോഗിക്കുന്നു, ഉറങ്ങുമ്പോൾ പോലും. ആപ്പിൽ ഇത് kcal എന്നാണ് എഴുതുന്നത്.';
+
+  @override
+  String get startEnergySame =>
+      'ഒരു സ്പൂൺ എണ്ണയിലെ ഊർജം, ഇവയിൽ ഏതെങ്കിലും ഒന്നിലെ ഊർജത്തിന് ഏകദേശം തുല്യമാണ്:';
+
+  @override
+  String get startBalance => 'കുറച്ചോ അത്രതന്നെയോ കൂടുതലോ കഴിച്ചാൽ?';
+
+  @override
+  String get startBalanceNote =>
+      'നിങ്ങളുടെ ശരീരം ഉപയോഗിക്കുന്നതുമായി താരതമ്യം ചെയ്യുമ്പോൾ.';
+
+  @override
+  String get startLess => 'കുറച്ച്';
+
+  @override
+  String get startSame => 'അത്രതന്നെ';
+
+  @override
+  String get startMore => 'കൂടുതൽ';
+
+  @override
+  String get startLessNote =>
+      'ആഴ്ചകൾ കഴിയുമ്പോൾ നിങ്ങളുടെ ഭാരം പതുക്കെ കുറയും.';
+
+  @override
+  String get startSameNote => 'നിങ്ങളുടെ ഭാരം ഏകദേശം അതുപോലെ തുടരും.';
+
+  @override
+  String get startMoreNote => 'ആഴ്ചകൾ കഴിയുമ്പോൾ നിങ്ങളുടെ ഭാരം പതുക്കെ കൂടും.';
+
+  @override
+  String get startOneDay =>
+      'ഒരു ദിവസം കൊണ്ട് കാര്യമായ മാറ്റം വരില്ല. ഉപ്പും വെള്ളവും കാരണം പോലും ഭാരം കൂടുകയും കുറയുകയും ചെയ്യും.';
+
+  @override
+  String get startThree => 'ഞങ്ങൾ പ്രോട്ടീൻ, അന്നജം, കൊഴുപ്പ്.';
+
+  @override
+  String get startThreeNote =>
+      'ഞങ്ങൾ ചേർന്നതാണ് ഭക്ഷണം. ആപ്പിൽ എല്ലായിടത്തും ഞങ്ങളുടെ നിറങ്ങൾ കാണാം.';
+
+  @override
+  String get startProtein =>
+      'നിങ്ങളുടെ ശരീരം വളർത്തും, കേടുപാടുകൾ തീർക്കും. പരിപ്പ്, തൈര്, മുട്ട, പനീർ, മീൻ.';
+
+  @override
+  String get startCarbs =>
+      'പെട്ടെന്ന് കിട്ടുന്ന ഊർജം. ചോറ്, ചപ്പാത്തി, പഴങ്ങൾ, പഞ്ചസാര.';
+
+  @override
+  String get startFatIs => 'കുറച്ചിൽത്തന്നെ ധാരാളം ഊർജം. എണ്ണ, നെയ്യ്, നട്സ്.';
+
+  @override
+  String get startDay => 'ഒരു ദിവസത്തിന് ഒറ്റ സംഖ്യ';
+
+  @override
+  String get startDayNote =>
+      'ഒരു ദിവസം ഏകദേശം എത്ര കഴിക്കണം എന്നതാണ് നിങ്ങളുടെ ലക്ഷ്യം. ഇത് ഒരു ഉദാഹരണം മാത്രമാണ്.';
+
+  @override
+  String startDayOf(Object kcal) {
+    return 'ലക്ഷ്യം $kcal';
+  }
+
+  @override
+  String get startDayWeek =>
+      'അൽപം കൂടിയാലും കുറഞ്ഞാലും കുഴപ്പമില്ല. ഒരു ദിവസമല്ല, ആഴ്ച മുഴുവനാണ് പ്രധാനം.';
+
+  @override
+  String startLog(Object log) {
+    return 'കഴിച്ച ശേഷം “$log” അമർത്തൂ';
+  }
+
+  @override
+  String get startLogNote =>
+      'ആപ്പിന്റെ താഴെയുള്ള പച്ച ബട്ടണാണത്. ഇവിടെ പരീക്ഷിച്ചു നോക്കൂ. ഒന്നും സേവ് ആകില്ല.';
+
+  @override
+  String get startLogEmpty => 'ഇതുവരെ ഒന്നുമില്ല';
+
+  @override
+  String get startWay => 'ഒരു വഴി തിരഞ്ഞെടുക്കൂ';
+
+  @override
+  String get startWayNote =>
+      'ശബ്ദത്തിനും ഫോട്ടോയ്ക്കും ഒരു AI സേവനത്തിന്റെ കീ വേണം. അത് പിന്നീട് നോക്കാം.';
+
+  @override
+  String get startCheck => 'ശരിയാണോ എന്ന് നോക്കൂ';
+
+  @override
+  String get startCheckSaid =>
+      'നിങ്ങൾ പറഞ്ഞത്: “പരിപ്പുകറിയും രണ്ട് ചപ്പാത്തിയും.”';
+
+  @override
+  String get startCheckPhoto => 'നിങ്ങൾ പ്ലേറ്റിന്റെ ഫോട്ടോ എടുത്തു.';
+
+  @override
+  String get startCheckSearch => 'നിങ്ങൾ “പരിപ്പ്” എന്ന് ടൈപ്പ് ചെയ്തു.';
+
+  @override
+  String get startCheckScan => 'നിങ്ങൾ ക്യാമറ ഒരു പാക്കറ്റിന് നേരെ പിടിച്ചു.';
+
+  @override
+  String get startCheckNote =>
+      'കലോറി ഒരു ഭക്ഷണ പട്ടികയിൽ നിന്നാണ് വരുന്നത്. ആപ്പിൽ ഒരു വിഭവത്തിൽ ടാപ്പ് ചെയ്താൽ ആ വിഭവമോ അതിന്റെ അളവോ മാറ്റാം.';
+
+  @override
+  String get startLogged => 'ഇത്രയേ ഉള്ളൂ.';
+
+  @override
+  String get startLoggedNote =>
+      'ഓരോ ഭക്ഷണത്തിനും ലഘുഭക്ഷണത്തിനും പാനീയത്തിനും ശേഷം ഇതുതന്നെ ചെയ്യൂ. ഒന്നും ചേർക്കാതിരിക്കുന്നതിനേക്കാൾ നല്ലത് ഒരു ഏകദേശ കണക്കാണ്.';
+
+  @override
+  String get startOtherWay => 'മറ്റൊരു വഴി നോക്കുക';
 }
