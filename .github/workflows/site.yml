@@ -1,6 +1,8 @@
 # Builds the website from site/ and puts it into Calolens/calolens.github.io,
 # which GitHub Pages shows at https://calolens.github.io.
 # A pull request builds and checks it, but publishes nothing.
+# While main holds a version that is not released yet, the website waits, so it
+# never describes what nobody can download. The release then starts this again.
 name: Website
 on:
   push:
@@ -32,12 +34,39 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.released.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+      # Started by hand it publishes in any case.
+      - id: released
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          publish=true
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            version=$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/\1/p' app/pubspec.yaml)
+            [ -n "$version" ] || { echo "::error::app/pubspec.yaml has no version like 1.2.3+4"; exit 1; }
+            # Right after a release its tag can take a moment to show up.
+            tries=1
+            if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then tries=6; fi
+            publish=false
+            for ((i = 1; i <= tries; i++)); do
+              tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq '.[].ref')
+              if grep -qx "refs/tags/v$version" <<< "$tags"; then publish=true; break; fi
+              if [ "$i" -lt "$tries" ]; then sleep 10; fi
+            done
+            if [ "$publish" = false ]; then
+              echo "::notice::v$version is not released yet. The website stays as it is until then."
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - run: python3 site/build.py --check
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - if: github.event_name != 'pull_request'
+      - if: steps.released.outputs.publish == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: site
@@ -46,7 +75,7 @@ jobs:
 
   publish:
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

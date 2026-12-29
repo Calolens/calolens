@@ -28,7 +28,7 @@ On `main` every run ends, even when the next one has started: the next one may b
 
 ## The website
 
-`.github/workflows/site.yml` builds [the website](https://calolens.github.io) from `site/`. It runs when `site/`, the food table or the list of pictures changes on `main`, and after every release, so that the download button always leads to the newest APK. A pull request builds and checks the pages but publishes nothing.
+`.github/workflows/site.yml` builds [the website](https://calolens.github.io) from `site/`. It runs when `site/`, the food table or the list of pictures changes on `main`, and after every release, so that the download button always leads to the newest APK. While `main` holds a version that is not released yet, the website waits: the new texts, pictures and the new download go online together after the release. When the release fails, the website stays as it is. Started by hand under Actions, it publishes in any case. A pull request builds and checks the pages but publishes nothing.
 
 GitHub gives the address without a folder only to a repository named `calolens.github.io`. The workflow puts the finished pages there, as one commit that replaces the last one. So change the website here, never there.
 
