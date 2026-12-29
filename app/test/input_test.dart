@@ -79,9 +79,13 @@ class FakeMic extends RecordPlatform {
   Future<bool> isRecording(String recorderId) async => true;
   @override
   Future<bool> isPaused(String recorderId) async => false;
+
+  /// How loud it is now.
+  double loud = -20;
+
   @override
   Future<Amplitude> getAmplitude(String recorderId) async =>
-      Amplitude(current: -20, max: 0);
+      Amplitude(current: loud, max: 0);
   @override
   Stream<RecordState> onStateChanged(String recorderId) =>
       Stream.value(RecordState.record);
@@ -320,9 +324,10 @@ void main() {
       RecordPlatform.instance = mic;
     });
 
-    Future<void> speak(WidgetTester t, String button) async {
+    /// The page listens by itself when it opens, later after a tap.
+    Future<void> speak(WidgetTester t, [String? button]) async {
       await settle(t);
-      await t.tap(find.text(button));
+      if (button != null) await t.tap(find.text(button));
       await until(t, find.text('Done'));
       await t.tap(find.text('Done'));
       await until(t, find.byType(TextField));
@@ -333,7 +338,7 @@ void main() {
       t,
     ) async {
       await open(t, '/speak', ai: FakeProvider(words: '2 idli'));
-      await speak(t, 'Tap and talk');
+      await speak(t);
       expect(words(t), '2 idli');
       expect(find.text('No connection'), findsOneWidget);
       expect(find.text('Find foods'), findsNothing);
@@ -356,16 +361,14 @@ void main() {
     });
 
     testWidgets('two quick taps start one recording', (t) async {
-      await open(t, '/speak', ai: FakeProvider());
       mic.opening = Completer();
-      await t.tap(find.text('Tap and talk'));
-      await t.pump();
+      await open(t, '/speak', ai: FakeProvider());
       expect(find.text('One moment'), findsOneWidget);
       await t.tap(find.text('One moment'));
       await t.pump();
       mic.opening!.complete();
       await settle(t);
-      await until(t, find.text('Listening. Tap to stop.'));
+      await until(t, find.text('Listening. It stops when you are quiet.'));
       expect(mic.starts, 1);
       // A timer that is still running would fail the test here.
       await stop(t);
@@ -374,10 +377,8 @@ void main() {
     testWidgets('leaving before the microphone answers starts nothing', (
       t,
     ) async {
-      await open(t, '/speak', ai: FakeProvider());
       mic.opening = Completer();
-      await t.tap(find.text('Tap and talk'));
-      await t.pump();
+      await open(t, '/speak', ai: FakeProvider());
       await t.binding.handlePopRoute();
       await settle(t);
       mic.opening!.complete();
@@ -388,7 +389,7 @@ void main() {
 
     testWidgets('silence and a lost recording are told', (t) async {
       await open(t, '/speak', ai: FakeProvider());
-      await speak(t, 'Tap and talk');
+      await speak(t);
       expect(find.text('No words heard'), findsOneWidget);
       mic.loses = true;
       await speak(t, 'Speak again');
@@ -407,7 +408,6 @@ void main() {
       addTearDown(() => messenger.setMockMethodCallHandler(phone, null));
       RecordPlatform.instance = FakeMic(mic.file, allowed: false);
       await open(t, '/speak', ai: FakeProvider());
-      await t.tap(find.text('Tap and talk'));
       await until(t, find.text('The microphone is off'));
       await t.tap(find.text('Open phone settings'));
       await settle(t);
@@ -418,7 +418,7 @@ void main() {
 
     testWidgets('goes on after a visit to the AI settings', (t) async {
       await open(t, '/speak', ai: FakeProvider(deaf: AiErrorKind.auth));
-      await speak(t, 'Tap and talk');
+      await speak(t);
       expect(find.text('The key does not work'), findsOneWidget);
       expect(find.text('Speak again'), findsOneWidget);
       await openSettingsAndBack(t);
@@ -429,7 +429,7 @@ void main() {
 
     testWidgets('is offered again when the provider declines', (t) async {
       await open(t, '/speak', ai: FakeProvider(deaf: AiErrorKind.refused));
-      await speak(t, 'Tap and talk');
+      await speak(t);
       expect(find.text('Speak again'), findsOneWidget);
       await stop(t);
     });
@@ -439,7 +439,7 @@ void main() {
     ) async {
       await open(t, '/speak', ai: FakeProvider());
       final tried = find.textContaining('Tried ');
-      await speak(t, 'Tap and talk');
+      await speak(t);
       expect(tried, findsNothing);
       await speak(t, 'Speak again');
       expect(find.textContaining('Tried 2 times. Hold'), findsOneWidget);
@@ -459,7 +459,6 @@ void main() {
     testWidgets('ends when the app is left, and nothing is sent', (t) async {
       final ai = FakeProvider(words: '2 idli');
       await open(t, '/speak', ai: ai);
-      await t.tap(find.text('Tap and talk'));
       await until(t, find.text('Done'));
       show(t, front: false);
       await t.pump(const Duration(seconds: 40));
@@ -481,8 +480,89 @@ void main() {
       await stop(t);
     });
 
+    testWidgets('stops by itself when it gets quiet', (t) async {
+      final ai = FakeProvider(words: '2 idli');
+      mic.loud = -55;
+      await open(t, '/speak', ai: ai);
+      await until(t, find.text('Done'));
+      Future<void> pass(double loud, int parts) async {
+        mic.loud = loud;
+        for (var i = 0; i < parts; i++) {
+          await t.pump(const Duration(milliseconds: 90));
+        }
+      }
+
+      await pass(-12, 20);
+      // A breath between two words.
+      await pass(-55, 12);
+      await pass(-14, 12);
+      expect(find.text('Done'), findsOneWidget);
+      await pass(-55, 26);
+      await until(t, find.byType(TextField));
+      expect((ai.recordings, words(t)), (1, '2 idli'));
+      await stop(t);
+    });
+
+    testWidgets('sends nothing when nobody speaks', (t) async {
+      final ai = FakeProvider(words: '2 idli');
+      mic.loud = -55;
+      await open(t, '/speak', ai: ai);
+      await until(t, find.text('Done'));
+      for (var i = 0; i < 100; i++) {
+        await t.pump(const Duration(milliseconds: 90));
+      }
+      expect(find.text('No words heard'), findsOneWidget);
+      expect((ai.recordings, mic.thrownAway), (0, 1));
+      await stop(t);
+    });
+
+    testWidgets('gives way to the keyboard, which comes first next time', (
+      t,
+    ) async {
+      final ai = FakeProvider(words: '2 idli');
+      await open(t, '/speak', ai: ai);
+      bool typing() =>
+          t.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus;
+      await until(t, find.text('Type instead'));
+      await t.tap(find.text('Type instead'));
+      await settle(t);
+      expect(typing(), isTrue);
+      expect((ai.recordings, mic.thrownAway), (0, 1));
+      Future<void> again() async {
+        await t.binding.handlePopRoute();
+        await settle(t);
+        unawaited(
+          GoRouter.of(t.element(find.byType(Scaffold).last))
+              .push<void>('/speak'),
+        );
+        await settle(t);
+      }
+
+      await again();
+      expect(typing(), isTrue);
+      expect(mic.starts, 1);
+      // Who speaks again is listened to the next time.
+      await speak(t, 'Tap and talk');
+      await again();
+      expect(mic.starts, 3);
+      await stop(t);
+    });
+
+    testWidgets('waits for a tap when a screen reader is on', (t) async {
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(accessibleNavigation: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await open(t, '/speak', ai: FakeProvider());
+      expect(mic.starts, 0);
+      await speak(t, 'Tap and talk');
+      expect(mic.starts, 1);
+      await stop(t);
+    });
+
     testWidgets('matched on the phone still says what was sent', (t) async {
       await open(t, '/speak', ai: FakeProvider());
+      await t.tap(find.text('Type instead'));
+      await settle(t);
       await t.enterText(find.byType(TextField), '2 idli');
       await t.pump();
       await t.tap(find.text('Find foods'));
@@ -530,7 +610,10 @@ void main() {
   ) async {
     final answer = Completer<void>();
     final ai = FakeProvider(text: idli, wait: answer.future);
+    RecordPlatform.instance = FakeMic(File('${own.path}/meal.wav'));
     await open(t, '/speak', ai: ai);
+    await t.tap(find.text('Type instead'));
+    await settle(t);
     await t.enterText(find.byType(TextField), '2 idli');
     await t.pump();
     await t.tap(find.text('Find foods'));

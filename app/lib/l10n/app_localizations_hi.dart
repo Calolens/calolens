@@ -335,7 +335,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get speakHint => '2 इडली, सांभर और चीनी वाली फ़िल्टर कॉफ़ी';
 
   @override
-  String get listening => 'सुन रहे हैं। रोकने के लिए टैप करें।';
+  String get listeningStops => 'Listening. It stops when you are quiet.';
 
   @override
   String transcribing(String provider) {
@@ -5049,4 +5049,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get phoneCamera => 'Use the phone’s camera app';
+
+  @override
+  String get typeInstead => 'Type instead';
 }

@@ -335,7 +335,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get speakHint => '2 ಇಡ್ಲಿ, ಸಾಂಬಾರ್, ಸಕ್ಕರೆ ಹಾಕಿದ ಫಿಲ್ಟರ್ ಕಾಫಿ';
 
   @override
-  String get listening => 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದೆ. ನಿಲ್ಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.';
+  String get listeningStops => 'Listening. It stops when you are quiet.';
 
   @override
   String transcribing(String provider) {
@@ -5067,4 +5067,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get phoneCamera => 'Use the phone’s camera app';
+
+  @override
+  String get typeInstead => 'Type instead';
 }

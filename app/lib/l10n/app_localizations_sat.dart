@@ -335,7 +335,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get speakHint => '2 ᱤᱰᱞᱤ, ᱥᱟᱢᱵᱟᱨ ᱟᱨ ᱪᱤᱱᱤ ᱥᱟᱶ ᱯᱷᱤᱞᱴᱟᱨ ᱠᱚᱯᱷᱤ';
 
   @override
-  String get listening => 'ᱟᱸᱡᱚᱢᱚᱜ ᱠᱟᱱᱟ᱾ ᱵᱚᱸᱫᱚ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾';
+  String get listeningStops => 'Listening. It stops when you are quiet.';
 
   @override
   String transcribing(String provider) {
@@ -5064,4 +5064,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get phoneCamera => 'Use the phone’s camera app';
+
+  @override
+  String get typeInstead => 'Type instead';
 }

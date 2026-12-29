@@ -19,6 +19,8 @@ class ClosingRing extends StatelessWidget {
       child: AnimatedBuilder(
         animation: time,
         builder: (context, _) {
+          // The colour of the button that it stands on.
+          final ink = DefaultTextStyle.of(context).style.color ?? Hue.carbon;
           final seconds = (time.duration!.inMilliseconds / 1000);
           final left = (seconds * (1 - time.value)).ceil().clamp(1, 9);
           return Stack(
@@ -27,13 +29,13 @@ class ClosingRing extends StatelessWidget {
               CircularProgressIndicator(
                 value: time.value,
                 strokeWidth: 2.5,
-                color: Hue.carbon,
-                backgroundColor: Hue.carbon.withValues(alpha: 0.15),
+                color: ink,
+                backgroundColor: ink.withValues(alpha: 0.25),
               ),
               Text(
                 '$left',
                 textScaler: TextScaler.noScaling,
-                style: context.text.labelMedium,
+                style: context.text.labelMedium?.copyWith(color: ink),
               ),
             ],
           );

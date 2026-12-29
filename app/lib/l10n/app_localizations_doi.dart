@@ -335,7 +335,7 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get speakHint => '2 इडली, सांबर ते खंड आह्‌ली फिल्टर काफी';
 
   @override
-  String get listening => 'तुंदी गल्ल सुना दे आं। रोकने आस्तै टैप करो।';
+  String get listeningStops => 'Listening. It stops when you are quiet.';
 
   @override
   String transcribing(String provider) {
@@ -5053,4 +5053,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get phoneCamera => 'Use the phone’s camera app';
+
+  @override
+  String get typeInstead => 'Type instead';
 }

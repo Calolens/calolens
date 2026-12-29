@@ -184,7 +184,7 @@
   "usualMeasure": "Usual measure",
   "speakTitle": "Say or type",
   "speakHint": "2 idli, sambar and filter coffee with sugar",
-  "listening": "Listening. Tap to stop.",
+  "listeningStops": "Listening. It stops when you are quiet.",
   "transcribing": "{provider} is turning your speech into text",
   "@transcribing": {
     "placeholders": {
@@ -3360,5 +3360,6 @@
   "noteLittleOil": "Little oil",
   "noteNoSugar": "No sugar",
   "noteWrite": "Write",
-  "phoneCamera": "Use the phone’s camera app"
+  "phoneCamera": "Use the phone’s camera app",
+  "typeInstead": "Type instead"
 }

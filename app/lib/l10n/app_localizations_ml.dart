@@ -335,7 +335,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get speakHint => '2 ഇഡ്ഡലി, സാമ്പാർ, പഞ്ചസാരയിട്ട ഫിൽറ്റർ കോഫി';
 
   @override
-  String get listening => 'കേൾക്കുന്നു. നിർത്താൻ ടാപ്പ് ചെയ്യൂ.';
+  String get listeningStops => 'Listening. It stops when you are quiet.';
 
   @override
   String transcribing(String provider) {
@@ -5103,4 +5103,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get phoneCamera => 'Use the phone’s camera app';
+
+  @override
+  String get typeInstead => 'Type instead';
 }

@@ -575,11 +575,11 @@ abstract class AppLocalizations {
   /// **'2 idli, sambar and filter coffee with sugar'**
   String get speakHint;
 
-  /// No description provided for @listening.
+  /// No description provided for @listeningStops.
   ///
   /// In en, this message translates to:
-  /// **'Listening. Tap to stop.'**
-  String get listening;
+  /// **'Listening. It stops when you are quiet.'**
+  String get listeningStops;
 
   /// No description provided for @transcribing.
   ///
@@ -8074,6 +8074,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the phone’s camera app'**
   String get phoneCamera;
+
+  /// No description provided for @typeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get typeInstead;
 }
 
 class _AppLocalizationsDelegate
