@@ -46,9 +46,9 @@ A wrapper sends one prompt to one model and shows what comes back. CaloLens is *
 | Hear a spoken meal | **Saaras v4** | **Sarvam** | You type the meal |
 | Name the foods in words | Gemma 4 31B | Google | [Rules on the phone](packages/food_core/lib/src/text_parser.dart) read simple meals |
 | Name the foods in a photo | Gemma 4 31B | Google | Search, or Quick match on the phone |
-| Pick the food, amount and oil from words | **Prism** | **Sarvam** | Fixed rules, and the app asks you |
-| Pick the food, amount and oil from a photo | Clef | Cloudflare | Fixed rules, and the app asks you |
-| Write the summary, in 11 languages | Gemma 4 31B | Google | A fixed sentence with your numbers |
+| Pick the food and oil from words | **Prism** | **Sarvam** | Fixed rules, and the app asks what is unclear |
+| Pick the food, amount and oil from a photo | Clef | Cloudflare | Fixed rules, and the app asks what is unclear |
+| Write the summary, in 11 languages | Gemma 4 31B | Google | Your numbers stay, and a fixed sentence can be read aloud |
 | Read it aloud | **Bulbul v4 Flash** | **Sarvam** | You read it |
 
 All seven run through Sarvam's API with one key. We name the makers, because three of the seven jobs run on Sarvam's own models and four on open models that Sarvam hosts. These are the defaults, chosen after [our own checks](docs/model-checks.md). The **Engine** page in Settings changes the model of any job.
@@ -78,10 +78,10 @@ Photos, tables and numbers stay on the phone in both cases. We converted the tex
 
 ### The rules behind it
 
-- **No calories from the naming models.** They name foods and amounts. Nutrients come from the food table. Only for a food that is in no table can you ask the AI for an estimate, and it is labelled as one.
-- **80% is the line.** A decision model gives a probability for each option. [Below 0.8](app/lib/features/log/analyser.dart) it puts the question to you. Only oil that nobody mentioned in a spoken or typed meal counts as the usual amount for that dish.
+- **No calories from the naming models.** They name foods and amounts. Nutrients come from the food table or the packet. Only for a food that is in no table can you ask the AI for an estimate, and it is labelled as one.
+- **80% is the line.** A decision model gives a probability for each option. [Below 0.8](app/lib/features/log/analyser.dart) it puts the question to you. In spoken and typed meals there are two exceptions: a food you named exactly is taken, and unclear oil counts as the usual amount for that dish.
 - **AI text is checked by code.** A summary with a number that is not yours, or in the wrong script, [is thrown away](packages/ai_core/lib/src/summary_guard.dart).
-- **A range, not a false exact number.** Oil and portion size decide how wide it is.
+- **A range, not a false exact number.** It is narrow for food you weighed and wide for a photo. The widths are our assumptions so far, not measured errors.
 - **Something always works.** Without AI, without a key and without internet you can still search, type, scan a table and log.
 - **No server of ours.** The phone calls the provider with your own key, which stays in the phone's secure storage. The diary is encrypted, meal photos lie in the app's own storage. See the [threat model](docs/threat-model.md).
 - **Models can be exchanged.** Each provider sits behind [the same small interfaces](packages/ai_core/lib/src/provider.dart), so the rest of the app doesn't change with it.

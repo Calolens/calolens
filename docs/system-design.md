@@ -227,7 +227,7 @@ No app named "Calends" or "Calendz" was found. The reference app is almost certa
 2. **Ground the numbers in data.** AI identifies dishes and portions. The **food database and plain code calculate the nutrients**. Nutrient values written by an AI are a labelled fallback only.
 3. **Sarvam first, never Sarvam only.** Sarvam AI is the first suggestion at setup. Every provider sits behind the same interfaces, so the user can switch.
 4. **Several small jobs, not one big prompt.** Seven AI jobs each have their own model and provider: photo, words, decision from a photo, decision from words, summary, speech and voice. The engine on the phone calls them in a fixed order and checks every answer. The models never call each other and choose no steps themselves. Without a key, the app never sends anything to an AI provider.
-5. **Explicit consent.** Nothing goes off the device without per-provider consent and a visible indicator.
+5. **Explicit consent.** Nothing goes to an AI provider without consent for that provider. Looking up a barcode and loading food pictures have their own switches.
 6. **Graceful degradation.** Without any AI, the app still works through search, recent foods and favourites. Barcode lookup works for products already cached.
 
 ### 4.2 Component diagram
@@ -276,7 +276,7 @@ flowchart TB
   PIC --> Match
 ```
 
-The models named are the defaults with a Sarvam key. When a decision model fails or none is set, the fixed rules answer and the app asks the user more. Without a model for the summary, or when the check fails, the app shows a fixed sentence.
+The models named are the defaults with a Sarvam key. When a decision model fails or none is set, the fixed rules answer and the app asks the user more. Without a model for the summary, or when the check fails, the numbers stay on the page and a fixed sentence can be read aloud.
 
 ### 4.3 Layering
 
@@ -344,7 +344,7 @@ An **LLM** can name anything and write a summary, but its stated confidence is l
 | - | - | - | - |
 | 1. Name | Before | Vision LLM, or speech-to-text plus LLM | List each dish or item in open wording |
 | 2. Match | Before | None (search on the phone) | Find up to 6 database candidates per item |
-| 3. Decide | Middle, all questions in one call per meal | Decision model | Pick the candidate, portion size and hidden-fat level, with probabilities |
+| 3. Decide | Middle, all questions in one call per meal | Decision model | Pick the candidate and the hidden-fat level, for photos also the portion size, with probabilities |
 | 4. Calculate | Middle | None (code) | Portion grams x nutrients per 100 g / 100 |
 | 5. Confirm | Middle | None (user) | Correct anything, starting with the least certain answers |
 | 6. Summarise | After | Text LLM | Explain the confirmed numbers in the user's language |
@@ -375,7 +375,7 @@ sequenceDiagram
   U->>App: Confirm or edit
   App->>S: Confirmed numbers only, no photo
   S->>App: Short summary in the user's language
-  App->>App: Check numbers and script, or use a fixed sentence
+  App->>App: Check numbers and script, or leave the summary out
 ```
 
 ### 5.3 Stages
@@ -408,7 +408,7 @@ The meal slot and the user's note and cuisine preference go into the prompt. Pro
 
 **Stage 2: match to the food database (on the phone)**
 
-1. Exact or alias match in `food_aliases`, including Malayalam, Hindi, Tamil and other local names.
+1. Exact or alias match, including Malayalam, Hindi, Tamil and other local names.
 2. Full-text prefix search (SQLite FTS5).
 3. A boost for the user's cuisine pack, recent foods and favourites.
 
@@ -425,7 +425,7 @@ One decision request carries the questions for every item:
 | How much oil or ghee is likely? | score | none, little, normal, a lot |
 | Is part of the food hidden? | noul (yes/no) | |
 
-- Portion levels map to grams through the `servings` table, which stores a weight per dish and measure.
+- Portion levels map to grams through the `servings` of each food, which store a weight per dish and measure.
 - The rough grams from stage 1 are a second opinion. If the two differ by a lot, the app asks the user.
 - **Thresholds are set from our own test photos**, not from vendor claims. A starting point is to preselect an answer above 0.8 and ask the user below it. These are proposals to tune.
 - Photos show the top surface only, so hidden oil remains a guess. The app always shows the oil and ghee choice for dishes usually cooked in fat.
@@ -433,7 +433,7 @@ One decision request carries the questions for every item:
 **Stage 4: calculate**
 
 - Nutrients = per-100 g values x grams / 100, summed per item and per meal.
-- Show a **range** (for example 520 to 640 kcal). Its width comes from measured test error, not directly from model probabilities.
+- Show a **range** (for example 520 to 640 kcal). Its width depends on how the amount was given: 10% for weighed food, 20% for a household measure, 25% for typed or spoken amounts and 35% for a photo. These are assumptions (`estimate.dart`) until we have weighed enough meals to measure the error.
 
 **Stage 5: confirm**
 
@@ -449,7 +449,7 @@ This is where Sarvam's own models are the strongest fit, because the input is In
 
 1. **Speech:** Saaras v4 turns speech into text. Its documentation lists 22 Indian languages plus English, with a mode for mixed-language speech.
 2. **Items:** Gemma 4, called through Sarvam's API, turns "2 idli, sambar and filter coffee with sugar" into the item list. A rule-based parser handles simple entries offline.
-3. **Decide:** Sarvam Prism picks between database candidates and portion sizes. It is text only.
+3. **Decide:** Sarvam Prism picks between database candidates and reads what was said about oil. It is text only. The amount comes from step 2, or it is one usual serving and the app asks.
 4. **Reply:** Gemma 4 writes the summary, code checks it (`summary_guard.dart`), and Bulbul can read it aloud.
 
 The microphone starts when the page opens and stops about two seconds after the last word. `QuietJudge` (`features/log/quiet.dart`) compares the loudness of each moment with the quietest and the loudest ones of the same recording. When it cannot tell the voice from the noise, it waits for the button. When nobody speaks for about 8 seconds, the recording is deleted and nothing is sent. The setting `types_meals` remembers whether the keyboard or the microphone was used last.
@@ -506,7 +506,6 @@ abstract interface class MealNamer {        // vision or text LLM
 }
 
 abstract interface class DecisionModel {    // System One model
-  bool get acceptsImages;
   Future<List<Decision>> decide(DecisionState state, List<Question> questions);
 }
 
@@ -527,7 +526,7 @@ abstract interface class Speaker {
 }
 ```
 
-Each provider also exposes its data policy, its capabilities and a health check. If a provider has no decision model, its LLM answers the same typed questions as JSON. Those confidence values are treated as weaker.
+A provider also has a check for the key, a list of its models, and `NutrientEstimator` for foods that are in no table. If a provider has no decision model, its LLM answers the same typed questions as JSON. Those confidence values are treated as weaker.
 
 ### 6.2 Sarvam AI: the first suggestion
 
@@ -548,7 +547,7 @@ One Sarvam key covers all seven jobs:
 
 Sarvam's Indian-language strength is better supported. Sarvam reports 82.5 for Prism on its own Indian-language test, but that is the company's own figure.
 
-**Estimated cost:** about Rs 0.16 per photo meal, assuming 1,500 tokens in and 600 out for naming, 2,000 for Clef, and 1,000 in and 300 out for the summary. The Rs 100 credit for verified users would cover roughly 600 photo meals. Reading summaries aloud costs more than the rest combined, at about Rs 0.60 for 300 characters, so keep it optional.
+**Estimated cost:** about Rs 0.21 per photo meal, assuming 1,500 tokens in and 600 out for naming, 2,000 for Clef, and 1,000 in and 300 out for the summary. The Rs 100 credit for verified users would cover roughly 480 photo meals. Reading summaries aloud costs more than the rest combined, at about Rs 0.60 for 300 characters, so keep it optional.
 
 ### 6.3 Other providers
 
