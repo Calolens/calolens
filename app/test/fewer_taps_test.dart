@@ -50,7 +50,9 @@ void main() {
   setUpAll(App.loadFont);
 
   group('same as yesterday', () {
-    final now = DateTime(2026, 12, 29, 8, 30);
+    // The real day, because the page names its days by the clock of the phone.
+    final day = DateTime.now();
+    final now = DateTime(day.year, day.month, day.day, 8, 30);
     late DiaryRepository diary;
 
     Future<App> open(WidgetTester t, {DateTime? at}) async {
@@ -91,7 +93,7 @@ void main() {
     });
 
     testWidgets('only for the meal of this time of day', (t) async {
-      final app = await open(t, at: DateTime(2026, 12, 29, 13));
+      final app = await open(t, at: DateTime(day.year, day.month, day.day, 13));
       expect(find.textContaining('Copy 1 meal'), findsOneWidget);
       await app.see(find.text('Dinner'));
       expect(find.text('Same as yesterday'), findsNothing);
