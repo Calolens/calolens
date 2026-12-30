@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.os.Build
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
+import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.Settings
 import androidx.annotation.RequiresApi
@@ -28,7 +29,30 @@ class TouchNotes(private val context: Context) {
     private fun compose(notes: List<List<Any>>): Boolean {
         val vibrator = context.getSystemService(VibratorManager::class.java).defaultVibrator
         // The same answer for every pattern, so that they stay a family.
-        if (!vibrator.areAllPrimitivesSupported(*NOTES.values.toIntArray())) return false
+        val effect = when {
+            Pulses.fit(Build.MANUFACTURER) && vibrator.hasAmplitudeControl() -> pulses(notes)
+            vibrator.areAllPrimitivesSupported(*NOTES.values.toIntArray()) -> primitives(notes)
+            else -> return false
+        }
+        play(vibrator, effect)
+        return true
+    }
+
+    private fun pulses(notes: List<List<Any>>): VibrationEffect {
+        val line = Pulses.of(
+            notes.map { (name, strength, pause) ->
+                Triple(name as String, (strength as Number).toFloat(), (pause as Number).toLong())
+            },
+        )
+        return VibrationEffect.createWaveform(
+            line.map { it.first }.toLongArray(),
+            line.map { it.second }.toIntArray(),
+            -1,
+        )
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun primitives(notes: List<List<Any>>): VibrationEffect {
         val effect = VibrationEffect.startComposition()
         for ((name, strength, pause) in notes) {
             effect.addPrimitive(
@@ -37,22 +61,26 @@ class TouchNotes(private val context: Context) {
                 (pause as Number).toInt(),
             )
         }
+        return effect.compose()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun play(vibrator: Vibrator, effect: VibrationEffect) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             // Android leaves it out when touch feedback is off.
             vibrator.vibrate(
-                effect.compose(),
+                effect,
                 VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH),
             )
         } else if (touchIsOn()) {
             @Suppress("DEPRECATION")
             vibrator.vibrate(
-                effect.compose(),
+                effect,
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
                     .build(),
             )
         }
-        return true
     }
 
     @Suppress("DEPRECATION")

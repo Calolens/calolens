@@ -634,7 +634,9 @@ The app also answers the hand. `Feel` has one pattern for each kind of action, m
 - Plain navigation, scrolling and typing are silent. A touch without a meaning makes the others harder to read
 - One pattern at a time, and never one that repeats while the app waits. A ruler and a wheel play at most one note every 40ms, so that a fast pull does not buzz
 - The feedback only repeats what the page shows or says. Nothing is told by touch alone
-- The phone's setting for touch feedback decides whether there is any. A phone whose motor does not know the notes uses its own feedback for the same kind of action, and leaves out the opening and the confetti
+- The phone's setting for touch feedback decides whether there is any. Android also leaves it out while the phone saves power
+- Samsung phones get plain pulses in place of the notes, because the notes were not felt on a Galaxy S26. A pulse has no pitch, so a deep note is longer and a high one shorter. The softest is still strong enough to feel
+- Any other phone whose motor does not know the notes uses its own feedback for the same kind of action, and leaves out the opening and the confetti
 
 ## Layout
 
