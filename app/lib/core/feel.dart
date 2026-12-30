@@ -11,9 +11,10 @@ enum Note { thud, low, click, tick, rise, fall }
 /// learns what happened: up is higher than down, good news rises, something
 /// that goes away falls. Plain navigation stays silent. See DESIGN.md.
 ///
-/// Android plays the notes when the phone's motor knows them all. Any other
-/// phone gets the nearest feedback of its own. The phone's setting for touch
-/// feedback counts either way.
+/// Android plays the notes when the phone's motor knows them all. A Samsung
+/// phone gets short pulses in their place, see Pulses.kt. Any other phone gets
+/// the nearest feedback of its own. The phone's setting for touch feedback
+/// always counts.
 abstract final class Feel {
   static const _phone = MethodChannel('app.calolens/phone');
 
